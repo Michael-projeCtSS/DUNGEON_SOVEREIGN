@@ -1,0 +1,7 @@
+---
+name: ds-godot-test
+description: Implement modular Godot mechanics and validate imports, simulations and actual screenshots.
+---
+# ds-godot-test
+
+Work within the sprint and preserve accepted visuals. Run tools/test-godot.ps1 after changes. Capture actual native screenshot through editor/MCP if available. Add reproducible gameplay tests and log actual outcomes. Distinguish process smoke pass from visual and human acceptance.

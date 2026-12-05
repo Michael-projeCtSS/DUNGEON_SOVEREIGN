@@ -1,0 +1,8 @@
+# Pochodzenie materiałów
+
+Lokalne grafy Pixal3D/TRELLIS pochodzą z przekazanej konfiguracji ComfyUI. Aby odtworzyć pełną fabrykę, właściciel może wyeksportować używane grafy w trybie API do ścieżek z ASSET_FACTORY_QUICKSTART.md. Rozszerzony pakiet archiwalnego img2threejs, w tym symbole sponsorów i dane demonstracyjne, pozostaje w oryginalnym ZIP studia.
+
+- Kod gry, modele proceduralne, lokalne raporty i obrazy scen pochodzą z projektu. Właściciel nie udzielił ogólnej licencji open source na grę.
+- Dodatek Godot MCP zawiera licencję MIT w `addons/godot_mcp/LICENSE`. Dokumentacja i skille Mr. Mak mają własne MIT oraz notices w `third-party/stefan/original/`. Archiwalny img2threejs ma własną licencję Apache-2.0. Pełne oryginały można pobrać z projektu [Mr. Mak Workspace](https://github.com/witnesstodark/mr-mak-workspace). Lokalny launcher ze ścieżkami użytkownika, kopie plików Workspace i oryginalny plik README archiwalnego img2threejs zawierający ścieżkę profilu są pominięte.
+- Koncepcje komnaty powstały z projektowych promptów i referencji ART-001. Checkpoint FP8 jest dystrybucją FLUX.1 Schnell na licencji Apache-2.0. Repozytorium gry zawiera wyniki i parametry, wagi pozostają w lokalnym ComfyUI. [Karta dystrybucji FP8](https://huggingface.co/Comfy-Org/Flux-1-Schnell) · [Karta oryginalnego modelu](https://huggingface.co/black-forest-labs/FLUX.1-schnell)
+- Surowa skrzynia Pixal3D pochodzi z lokalnego eksportu właściciela w katalogu wyjściowym ComfyUI. Wagi, źródła zewnętrzne o niepotwierdzonych prawach, prywatne logi i konfiguracje klientów pozostają w studiu. Źródłem edytowalnym próbek proceduralnych są skrypty w `tools/blender/`. Lokalny .blend można odtworzyć z generatora.

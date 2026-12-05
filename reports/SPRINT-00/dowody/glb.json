@@ -1,0 +1,22 @@
+{
+  "bytes": 31728,
+  "sha256": "d129d3d801819321173dca297657cdad094878e66abad459661e22d4b7e944c9",
+  "mesh_count": 4,
+  "materials": [
+    {
+      "doubleSided": true,
+      "name": "Slate",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.18000000715255737,
+          0.23000000417232513,
+          0.27000001072883606,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "triangles": 432
+}

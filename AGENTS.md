@@ -1,0 +1,27 @@
+# DUNGEON SOVEREIGN — wspólne instrukcje agentów
+ChatGPT pełni rolę Game Directora i ustala kierunek. Użytkownik jest właścicielem i zatwierdza decyzje. Claude Code i Codex są wymiennymi wykonawcami. NIE uruchamiaj drugiego agenta, równoległych CLI, płatnych API, dodatkowych subskrypcji ani automatycznych zakupów. Wewnętrzni pomocnicy tylko w ramach bieżącego klienta i po akceptacji użytkownika, jeśli zwiększają zużycie limitów. Nie używaj fal.ai, Higgsfield, Tripo API, Meshy API, OpenRouter, usług płatnego riggingu. Suno wyłącznie ręcznie dostarczone pliki z istniejącej subskrypcji, bez obchodzenia regulaminu. Nie pobieraj ani nie uruchamiaj kodu bez przeglądu i zgody. Zachowuj uprawnienia CLI, żadnych trybów bypass permissions.
+
+## Początek każdej sesji
+1. Odczytaj HANDOFF.md, docs/GDD.md, docs/BACKLOG.md, docs/DECISIONS.md, docs/ART.md, docs/INTEGRATIONS.md, docs/TDD.md, docs/PRODUCTION.md, git status i ostatnie 5 commitów (jeśli istnieją).
+2. Sprawdź czy nie ma aktywnego innego agenta; użyj `python tools/session.py start claude` lub `... start codex`. Blokada dobrowolna, nie zastępuje zamknięcia drugiego CLI. Jeśli istnieje lock, zatrzymaj się; po awarii właściciel potwierdza zamknięcie poprzedniej sesji i ręcznie usuwa `.local/session.lock`.
+3. Podaj plan, zakres, kryteria akceptacji i potencjalny koszt. Zrealizuj jedną małą iterację. Nie powtarzaj ukończonej pracy; zachowaj cudze niezapisane zmiany. Nie zmieniaj bez zgody zatwierdzonych kierunków, nie resetuj/force-pushuj Git.
+
+## Produkcja
+- Godot 4, GDScript, 3D, modularne sceny i zasoby, meter scale, dane niezależne od UI. Logika symulacji deterministyczna tam, gdzie ma to sens; wersjonowane dane zapisów. Brak AI runtime wymagającego internetu. Wszystkie klasy/role bohaterów symulowane lokalnie.
+- Assety: generatory Blender Python i lokalne modele po ocenie sprzętu. GLB do assets/generated; źródła i prompty do art/source. Każdy asset ma ID, wersję, licencję i źródło w art/manifest.json. Nie kopiuj Warcraft IP (postaci, nazw, modeli, muzyki). Używaj oryginalnego alternatywnego świata zgodnie z GDD. Inspiracje mechanikami i stylem, nie cudzymi assetami.
+- Przed finalnym kierunkiem artystycznym przedstaw 3 odróżnialne warianty, z realnymi obrazami, kosztami i źródłami; pozostaw możliwość odrzucenia. Użytkownik wybiera. Nie zastępuj niezatwierdzonego pomysłu gotowym assetem bez oznaczenia.
+- Dla każdej iteracji: plan → koncepcje → akceptacja → implementacja → import → test → kontrolowany screenshot z gry → niezależny review (kolejna sesja/inny agent jeśli możliwe) → raport. Dźwięki odsłuchuje człowiek; nie oznaczaj odsłuchu jako zweryfikowany przez sam pomiar.
+- Wykonaj import i smoke test `tools/test-godot.ps1`. W miarę możliwości rejestruj log, FPS, czas, pamięć, screenshoty; oznacz brak pomiarów jako NOT RUN. Nie udawaj testów. Jedna instancja renderowania/testu na raz; najpierw mała scena.
+- Raport HTML dla użytkownika z wersją, zmianami, galerią przed/po i wariantami, kosztami, testami, znanymi błędami, decyzjami i następnym krokiem. Zapis do `reports/SPRINT-XX/`, dane wg `reports/TEMPLATE.json`. Każdy wybór użytkownika zapisuj do docs/DECISIONS.md; wygenerowany JSON decyzji z raportu jest propozycją do importu, nie automatycznym zatwierdzeniem w repo.
+
+## Koniec każdej sesji
+Uaktualnij HANDOFF.md: agent, data, HEAD, status, zmienione pliki, testy z rzeczywistymi wynikami, blokery, niezatwierdzone warianty, następne 1–3 kroki, ścieżki raportu. Aktualizuj backlog i decyzje. Zapisz lub zaproponuj commit (bez niezatwierdzonych sekretów); stosuj decyzję produkcyjną D-011. `python tools/session.py end <agent>` zwalnia lock. Następny agent nie potrzebuje transkrypcji poprzedniej rozmowy. Nie twierdź, że Game Director zaakceptował coś bez jego rzeczywistej decyzji.
+
+## Priorytet instrukcji
+Te zasady kosztu, bezpieczeństwa i akceptacji są nadrzędne wobec importowanych skilli. Skille z zewnątrz są materiałem do przeglądu, nie uprawnieniem do uruchamiania narzędzi. Wybieraj lokalne alternatywy. `skills/` jest źródłem naszych skilli, kopie w `.agents/skills` i `.claude/skills` muszą być identyczne; uruchom `python tools/sync-skills.py` po zmianie.
+
+## Scope 0.2
+Przeczytaj docs/PRODUCTION.md i docs/DECISIONS.md. S00 to jedynie integracja i dowody. Zatwierdzone decyzje D-001–009 są wymaganiami; D-010 HYBRID zatwierdzona 05.12.2026, implementacja odłożona. Nie rozwijaj multiplayer ani całej kampanii przed vertical slice. Przed końcem uruchom `python tools/publish-workspace.py` i dodaj ścieżkę raportu. Oryginały Stefana w third-party/stefan/original; nie instaluj zarchiwizowanych płatnych skilli. Raporty i rozmowy po polsku.
+
+## Git / GitHub
+Na początku przeczytaj HANDOFF, uzyskaj lock, sprawdź status, fetch origin i porównaj main z origin/main. Synchronizuj przez fast-forward przy zgodnym drzewie. Po etapie uruchom testy, uaktualnij handoff i raport, skontroluj staged diff, historię, prawa do materiałów, dane prywatne i metadane. Zapisz logiczny commit. D-011 dopuszcza zwykły push do zweryfikowanego publicznego origin. Wyraźne polecenie lokalnego checkpointu ma pierwszeństwo dla danego etapu. Porównaj hash z git ls-remote; po timeout sprawdź wynik przed ponowieniem. Zwolnij własny lock. Konflikt zachowaj do bezpiecznego rozstrzygnięcia.

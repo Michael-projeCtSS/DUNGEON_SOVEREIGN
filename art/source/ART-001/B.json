@@ -1,0 +1,107 @@
+{
+  "id": "ART-001-B",
+  "version": 1,
+  "prompt": "Isometric orthographic game concept art of a single square boss chamber, elevated three-quarter view from the south corner, entire diamond floor fits the frame with a narrow quiet margin. Cutaway roof and both front walls removed. Two short rear modular masonry walls. A broad empty central combat floor made of large square tiles. At the far corner one raised low dais with a single imposing original boss silhouette. At the near entrance a small group of five differently shaped adventurer silhouettes facing the boss. One chest near the left wall, one inset trap plate on the right, two magical lamps at the back. Distinct simple silhouettes, a clear walking route through the middle, consistent miniature strategy-game scale. No text, logo, HUD, collage or border. Dark gothic hand-painted fantasy, soot charcoal basalt, slender ribbed ogival arches, oxblood stained glass, cold moonlight and eerie violet magical flames. Mid-value grey floor lit clearly against the dark walls, graphic silhouettes, restrained gloom.",
+  "model": "flux1-schnell-fp8.safetensors",
+  "workflow": "tools/local_ai/workflows/flux_concept_api.json",
+  "workflow_sha256": "b897c14f68c0eedcb898b8e76bc872dbe9c26b96403783f53975293ab560eaee",
+  "executed_graph": {
+    "1": {
+      "class_type": "CheckpointLoaderSimple",
+      "inputs": {
+        "ckpt_name": "flux1-schnell-fp8.safetensors"
+      }
+    },
+    "2": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "Isometric orthographic game concept art of a single square boss chamber, elevated three-quarter view from the south corner, entire diamond floor fits the frame with a narrow quiet margin. Cutaway roof and both front walls removed. Two short rear modular masonry walls. A broad empty central combat floor made of large square tiles. At the far corner one raised low dais with a single imposing original boss silhouette. At the near entrance a small group of five differently shaped adventurer silhouettes facing the boss. One chest near the left wall, one inset trap plate on the right, two magical lamps at the back. Distinct simple silhouettes, a clear walking route through the middle, consistent miniature strategy-game scale. No text, logo, HUD, collage or border. Dark gothic hand-painted fantasy, soot charcoal basalt, slender ribbed ogival arches, oxblood stained glass, cold moonlight and eerie violet magical flames. Mid-value grey floor lit clearly against the dark walls, graphic silhouettes, restrained gloom.",
+        "clip": [
+          "1",
+          1
+        ]
+      }
+    },
+    "3": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "",
+        "clip": [
+          "1",
+          1
+        ]
+      }
+    },
+    "4": {
+      "class_type": "EmptySD3LatentImage",
+      "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    "5": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 42851,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0,
+        "model": [
+          "1",
+          0
+        ],
+        "positive": [
+          "2",
+          0
+        ],
+        "negative": [
+          "3",
+          0
+        ],
+        "latent_image": [
+          "4",
+          0
+        ]
+      }
+    },
+    "6": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "5",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      }
+    },
+    "7": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "filename_prefix": "DS_factory/ART-001-B/b067c9b3f39e4550be29c907bfbc53e2_A",
+        "images": [
+          "6",
+          0
+        ]
+      }
+    }
+  },
+  "prompt_id": "ea8b6eaa-d52e-4de0-872d-ca50ca3f5eb3",
+  "created_utc": "2026-12-05T20:58:15.320716+00:00",
+  "finished_utc": "2026-12-05T20:58:27.373204+00:00",
+  "server_seconds": 11.116,
+  "observed_poll_seconds": 12.04,
+  "sha256": "e582d8b0bf7f138eee7fac73c28095e94df0d95424fce9a50bc3c8e2cb3c92c6",
+  "seed": 42851,
+  "size": [
+    1024,
+    1024
+  ],
+  "status": "awaiting_owner_review",
+  "extra_api_cost_pln": 0
+}

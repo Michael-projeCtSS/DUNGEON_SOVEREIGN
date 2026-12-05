@@ -1,0 +1,165 @@
+{
+  "browser": "Chrome/158.0.8127.89",
+  "environment": "Lokalna strona testowa z ramką sandbox oraz CSP; bez aplikacji Mr. Mak.",
+  "initial_selection": "empty",
+  "test_choice_and_notes": "PASS",
+  "clear_group": "PASS",
+  "copy_status": "Treść zaznaczona. Naciśnij Ctrl+C, a następnie wklej ją do rozmowy.",
+  "download_matches_visible_json": true,
+  "viewports": [
+    {
+      "width": 1105,
+      "scrollWidth": 1105,
+      "images": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          960,
+          540
+        ],
+        [
+          960,
+          540
+        ],
+        [
+          960,
+          540
+        ]
+      ]
+    },
+    {
+      "width": 345,
+      "scrollWidth": 345,
+      "images": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          960,
+          540
+        ],
+        [
+          960,
+          540
+        ],
+        [
+          960,
+          540
+        ]
+      ]
+    }
+  ],
+  "links": [
+    [
+      "#galeria",
+      true
+    ],
+    [
+      "#dowody",
+      true
+    ],
+    [
+      "#przekaz",
+      true
+    ],
+    [
+      "ART-001/A.png",
+      true
+    ],
+    [
+      "ART-001/A.json",
+      true
+    ],
+    [
+      "ART-001/B.png",
+      true
+    ],
+    [
+      "ART-001/B.json",
+      true
+    ],
+    [
+      "ART-001/C.png",
+      true
+    ],
+    [
+      "ART-001/C.json",
+      true
+    ],
+    [
+      "dowody/siatka.png",
+      true
+    ],
+    [
+      "dowody/plyty-przed.png",
+      true
+    ],
+    [
+      "dowody/plyty-glb.png",
+      true
+    ],
+    [
+      "dowody/mcp.json",
+      true
+    ],
+    [
+      "dowody/mcp.json",
+      true
+    ],
+    [
+      "dowody/preflight.json",
+      true
+    ],
+    [
+      "dowody/preflight.json",
+      true
+    ],
+    [
+      "dowody/blender-export.txt",
+      true
+    ],
+    [
+      "dowody/glb.json",
+      true
+    ],
+    [
+      "dowody/godot-import.txt",
+      true
+    ],
+    [
+      "dowody/godot-smoke.txt",
+      true
+    ],
+    [
+      "dowody/godot-capture-initial.txt",
+      true
+    ],
+    [
+      "dowody/plyty-przed.png",
+      true
+    ],
+    [
+      "dowody/test-raportu.json",
+      true
+    ]
+  ]
+}

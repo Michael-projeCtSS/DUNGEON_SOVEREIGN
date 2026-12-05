@@ -1,0 +1,79 @@
+{
+  "title": "Dungeon Sovereign / S00",
+  "version": "0.1",
+  "status": "STARTER — NOT RUN",
+  "summary": "Pakiet startowy. Brak rzeczywistych renderów i testów silnika. Karty poniżej to propozycje, nie wygenerowane grafiki.",
+  "metrics": [
+    {
+      "label": "Dodatkowe płatne generacje",
+      "value": "0"
+    },
+    {
+      "label": "Testy Godot na PC",
+      "value": "NOT RUN"
+    },
+    {
+      "label": "Zatwierdzone kierunki art",
+      "value": "0 / 3"
+    }
+  ],
+  "changes": [
+    "Wspólne instrukcje agentów i handoff",
+    "Techniczna scena Godot",
+    "Pipeline Blender oraz raport HTML"
+  ],
+  "tests": [
+    {
+      "name": "Godot import/smoke",
+      "status": "NOT RUN",
+      "evidence": "Oczekuje na komputer właściciela"
+    },
+    {
+      "name": "Blender MCP / oba CLI",
+      "status": "NOT RUN",
+      "evidence": "Dodatek działa wg screenshotu, klient niezweryfikowany"
+    }
+  ],
+  "choices": [
+    {
+      "id": "art",
+      "title": "Kierunek artystyczny — koncepcje tekstowe",
+      "options": [
+        {
+          "id": "A",
+          "title": "Gotyk",
+          "description": "Ciemny kamień, niebiesko-zielona magia, mocne sylwetki.",
+          "media": ""
+        },
+        {
+          "id": "B",
+          "title": "Stylizowane fantasy",
+          "description": "Ciepłe światło, kolorowe frakcje, czytelne kształty.",
+          "media": ""
+        },
+        {
+          "id": "C",
+          "title": "Low-poly diorama",
+          "description": "Proste bryły, oszczędna geometria, styl planszowy.",
+          "media": ""
+        },
+        {
+          "id": "REJECT",
+          "title": "Żaden",
+          "description": "Zaproponować kolejne warianty.",
+          "media": ""
+        }
+      ]
+    }
+  ],
+  "blockers": [
+    "Nieznany GPU i VRAM",
+    "Skille Stefana trzeba pobrać lokalnie",
+    "MCP i silniki nieuruchomione w środowisku tworzącym ZIP"
+  ],
+  "next": [
+    "Preflight i import projektu",
+    "Sprawdzenie obu MCP osobno",
+    "Trzy rzeczywiste rendery porównawcze"
+  ]
+}

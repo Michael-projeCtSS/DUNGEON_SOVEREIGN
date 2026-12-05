@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.47 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5080
+
+siatka | (960, 540) | save OK
+Tile_0_0 | Slate | bounds [P: (-0.48, -0.1, -0.48), S: (0.96, 0.2, 0.96)] | center (-0.5, 0.1, 0.5)
+Tile_0_1 | Slate | bounds [P: (-0.48, -0.1, -0.48), S: (0.96, 0.2, 0.96)] | center (-0.5, 0.1, -0.5)
+Tile_1_0 | Slate | bounds [P: (-0.48, -0.1, -0.48), S: (0.96, 0.2, 0.96)] | center (0.5, 0.1, 0.5)
+Tile_1_1 | Slate | bounds [P: (-0.48, -0.1, -0.48), S: (0.96, 0.2, 0.96)] | center (0.5, 0.1, -0.5)
+plyty-glb | (960, 540) | save OK

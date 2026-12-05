@@ -1,0 +1,203 @@
+{
+  "title": "Komnata bossa · S00 / ART-001",
+  "version": "0.2.1 · 5 grudnia 2026",
+  "status": "Do decyzji właściciela i Game Directora",
+  "summary": "Studio przeszło próbę od eksportu z Blendera do natywnego obrazu w Godocie. Poniżej trzy koncepcje tej samej komnaty. Rekomenduję C jako bazę do próby czytelności na małej planszy.",
+  "metrics": [
+    {
+      "label": "Koncepcje FLUX",
+      "value": "3 × 1024 × 1024"
+    },
+    {
+      "label": "Czas zadań ComfyUI",
+      "value": "40,14 s łącznie"
+    },
+    {
+      "label": "Import + smoke Godota",
+      "value": "3,96 s"
+    },
+    {
+      "label": "Płatne API",
+      "value": "0 zł"
+    }
+  ],
+  "choices": [
+    {
+      "id": "ART-001",
+      "title": "Którą komnatę rozwijamy?",
+      "options": [
+        {
+          "id": "A",
+          "title": "Kolorowe fantasy",
+          "description": "Ciepłe światło, turkusowy ogień i wyraźne skrzynie. Nieregularne kamienie utrudniają ocenę odległości w polach. 23,424 s.",
+          "media": "ART-001/A.png",
+          "file": "ART-001/A.json",
+          "link_label": "Prompt, seed i czas"
+        },
+        {
+          "id": "B",
+          "title": "Gotyk",
+          "description": "Ostrołuki i fioletowe płomienie dają najsilniejszy nastrój. Ciemna sylwetka bossa zlewa się z obramowaniem podestu. 11,116 s.",
+          "media": "ART-001/B.png",
+          "file": "ART-001/B.json",
+          "link_label": "Prompt, seed i czas"
+        },
+        {
+          "id": "C",
+          "title": "Hybryda · rekomendacja",
+          "description": "Regularne jasne płyty ułatwiają liczenie pól, a miedziane światła prowadzą wzrok wzdłuż ścian. Boss wymaga mocniejszego obrysu. 5,600 s.",
+          "media": "ART-001/C.png",
+          "file": "ART-001/C.json",
+          "link_label": "Prompt, seed i czas"
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzuć lub zleć poprawkę",
+          "description": "Opisz zmianę w uwagach. Możesz również wskazać elementy do połączenia."
+        }
+      ]
+    },
+    {
+      "id": "difficulty-D010",
+      "title": "D-010 · osobna propozycja progresji trudności",
+      "options": [
+        {
+          "id": "HYBRID",
+          "title": "Hybrydowa",
+          "description": "Rekomendacja Game Directora. Rozwój odblokowuje profile, wcześniejsze pozostają dostępne. Klucze są osobną warstwą."
+        },
+        {
+          "id": "LINEAR",
+          "title": "Liniowa",
+          "description": "Loch awansuje przez kolejne trudności."
+        },
+        {
+          "id": "FREE",
+          "title": "Swobodna",
+          "description": "Władca wybiera poziom trudności."
+        },
+        {
+          "id": "REJECT",
+          "title": "Inna",
+          "description": "Opisz alternatywę lub pozostaw decyzję otwartą."
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "title": "Siatka techniczna 9 × 9 · natywny Godot, 960 × 540",
+      "media": "dowody/siatka.png"
+    },
+    {
+      "title": "Pierwszy eksport · utracony kolor łupka",
+      "media": "dowody/plyty-przed.png"
+    },
+    {
+      "title": "Po poprawce · cztery płyty Slate, ten sam kadr i światło",
+      "media": "dowody/plyty-glb.png"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Godot MCP 0.1.2",
+      "status": "PASS",
+      "evidence": "Edytor 4.7.2 połączony. DungeonStarter (Node3D) ze skryptem main.gd. Siatka powstaje po uruchomieniu.",
+      "file": "dowody/mcp.json"
+    },
+    {
+      "name": "Blender MCP",
+      "status": "PASS",
+      "evidence": "Odczyt sceny Scene. Camera, Cube i Light. Eksport uruchomiono później w procesie wsadowym.",
+      "file": "dowody/mcp.json"
+    },
+    {
+      "name": "Preflight studia",
+      "status": "PASS",
+      "evidence": "Ścieżki Godot i Blender istnieją. Porty 6520, 9876 i 8188 odpowiadają. ComfyUI 0.47.0, RTX 5080, 15,89 GiB VRAM widoczne w API, 31,14 GiB RAM. Doctor rozpoznał oba workflow.",
+      "file": "dowody/preflight.json"
+    },
+    {
+      "name": "Instrukcje i handoff",
+      "status": "PASS",
+      "evidence": "CLAUDE.md importuje AGENTS.md. Oba zestawy skilli identyczne (32 pliki, 21 skilli). Blokadę uzyskano przez session.py. Git bez pierwszego HEAD.",
+      "file": "dowody/preflight.json"
+    },
+    {
+      "name": "GLB · Blender 5.3.0",
+      "status": "PASS",
+      "evidence": "Osobny proces, cztery płyty proceduralne, końcowy eksport glTF 0,041 s.",
+      "file": "dowody/blender-export.txt"
+    },
+    {
+      "name": "GLB · materiał i geometria",
+      "status": "PASS",
+      "evidence": "31 728 B, 432 trójkąty. Sprawdzone pole baseColorFactor materiału Slate.",
+      "file": "dowody/glb.json"
+    },
+    {
+      "name": "Godot · import",
+      "status": "PASS",
+      "evidence": "Końcowe uruchomienie tools/test-godot.ps1 zakończone poprawnie. W pierwszej próbie środowisko ograniczało dostęp do plików użytkownika Windows.",
+      "file": "dowody/godot-import.txt"
+    },
+    {
+      "name": "Godot · smoke",
+      "status": "PASS",
+      "evidence": "Scena główna, limit 120 iteracji. Import i smoke łącznie 3,96 s.",
+      "file": "dowody/godot-smoke.txt"
+    },
+    {
+      "name": "Godot · obraz i skala",
+      "status": "PASS",
+      "evidence": "Siatka i GLB w osobnych ujęciach. Cztery powierzchnie po 0,96 × 0,96 m, grubość 0,20 m. Materiał poprawiony po pierwszym zrzucie.",
+      "file": "dowody/godot-capture-initial.txt"
+    },
+    {
+      "name": "Pierwotna kontrola koloru",
+      "status": "FAIL",
+      "evidence": "Pierwszy GLB zapisał kolor (0,8; 0,8; 0,8). Węzeł Principled otrzymał właściwy kolor w generatorze. Ujęcie przed poprawką pokazano powyżej.",
+      "file": "dowody/plyty-przed.png"
+    },
+    {
+      "name": "ART-001 · generacja",
+      "status": "PASS",
+      "evidence": "Trzy osobne prompty, wspólny seed 42851, FLUX.1 Schnell FP8, 4 kroki Euler. Czasy serwera pod obrazami. Oczekiwanie klienta 24,10 / 12,04 / 6,03 s."
+    },
+    {
+      "name": "Poprzednie próby właściciela",
+      "status": "PASS",
+      "evidence": "FLUX 1024 × 768 w 22,58 s oraz teksturowana skrzynia Pixal3D 5 028 972 B otwarta w Blenderze. Źródło: pomiary właściciela z 05.12."
+    },
+    {
+      "name": "Raport w przeglądarce",
+      "status": "PASS",
+      "evidence": "Chrome headless, lokalna karta w ramce z sandbox i CSP. Sprawdzono wybór, uwagi, cofnięcie, pełne zaznaczenie do Ctrl+C, zgodność pobranego JSON, 23 odnośniki i sześć obrazów w układzie szerokim i wąskim.",
+      "file": "dowody/test-raportu.json"
+    },
+    {
+      "name": "Odbiór osadzonego raportu w Mr. Mak",
+      "status": "NOT RUN",
+      "evidence": "Automatyczna obsługa okna Workspace nie uzyskała uprawnienia. Weryfikacja ręczna poniżej."
+    },
+    {
+      "name": "Rozgrywka, FPS, szczyty RAM/VRAM, Claude, TRELLIS.2, niezależny review",
+      "status": "NOT RUN",
+      "evidence": "S00 objął integracje i obraz scen testowych. Claude odłożony. Akceptacja artystyczna należy do właściciela."
+    }
+  ],
+  "changes": [
+    "Trzy obrazy powstały w lokalnym Asset Factory. Karty prowadzą do oryginalnych PNG i zapisów promptów, workflow, seedów, SHA-256 i czasów. Kwadrat wynika z opcji --size 1024.",
+    "Raport pokazuje JSON od razu po wyborze lub wpisaniu uwag. Umożliwia także usunięcie roboczego wyboru w jednej grupie. Wklejony wybór trafia do oceny w rozmowie.",
+    "W starym HTML przycisk tworzył Blob i wywoływał kliknięcie linku bez widocznego potwierdzenia. W Mr. Mak 0.6.6 zarówno ramka, jak i nagłówek CSP dopuszczają pobieranie. Szczegóły analizy zawiera dokumentacja produkcji.",
+    "Od założenia blokady do przygotowania końcowej karty upłynęło 13 min 3 s, łącznie z oczekiwaniem."
+  ],
+  "blockers": [
+    "Kompozycja trzech obrazów jest podobna, ale rozstaw ścian i wielkość podestu różnią się. FLUX umieścił bossa centralnie, pominął wyraźną drużynę przy wejściu i oznaczenie pułapki. Czytelność tych elementów wymaga osobnego sprawdzenia.",
+    "Stan pojedynczego pobrania wewnątrz WebView2 pozostaje nieweryfikowany. Test właściciela: zaznacz wariant, wpisz uwagę, kliknij „Kopiuj do rozmowy” i sprawdź oba pola po wklejeniu. Gdy schowek jest niedostępny, zaznaczoną treść skopiuj Ctrl+C."
+  ],
+  "next": [
+    "Właściciel i Game Director wybierają A/B/C/REJECT lub opisują modyfikację. D-010 pozostaje osobną otwartą propozycją.",
+    "Proponowany S01 po zgodzie: jedna komnata na istniejącej siatce, jedna ściana i jedno wejście. Sprawdzić budowę, cofnięcie i zachowanie drożnego przejścia przy dwóch ustawieniach zoomu."
+  ]
+}

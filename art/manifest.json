@@ -1,0 +1,46 @@
+{
+  "assets": [
+    {
+      "id": "test_tile",
+      "status": "tested_in_isolated_godot_scene",
+      "source": "tools/blender/generate_tile.py",
+      "output": "assets/generated/test_tile.glb",
+      "license": "original procedural project asset",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "version": "s00.1",
+      "editable": "art/source/test_tile.blend",
+      "sha256": "d129d3d801819321173dca297657cdad094878e66abad459661e22d4b7e944c9"
+    },
+    {
+      "id": "ART-001-A",
+      "version": 1,
+      "source": "art/source/ART-001/A.json",
+      "output": "reports/SPRINT-00/ART-001/A.png",
+      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; źródła i warunki komponentów w docs/SOURCES.md.",
+      "status": "approved_style_reference",
+      "approved": true,
+      "cost_extra_pln": 0
+    },
+    {
+      "id": "ART-001-B",
+      "version": 1,
+      "source": "art/source/ART-001/B.json",
+      "output": "reports/SPRINT-00/ART-001/B.png",
+      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; źródła i warunki komponentów w docs/SOURCES.md.",
+      "status": "future_biome_reference",
+      "approved": false,
+      "cost_extra_pln": 0
+    },
+    {
+      "id": "ART-001-C",
+      "version": 1,
+      "source": "art/source/ART-001/C.json",
+      "output": "reports/SPRINT-00/ART-001/C.png",
+      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; źródła i warunki komponentów w docs/SOURCES.md.",
+      "status": "approved_style_reference",
+      "approved": true,
+      "cost_extra_pln": 0
+    }
+  ]
+}

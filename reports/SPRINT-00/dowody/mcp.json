@@ -1,0 +1,93 @@
+{
+  "godot": {
+    "server_version": "0.1.2",
+    "editor_connected": true,
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "is_playing": false,
+    "unsaved_scenes": [],
+    "project": {
+      "name": "Dungeon Sovereign",
+      "configVersion": 5,
+      "godotVersion": "4.7",
+      "features": [
+        "4.7"
+      ],
+      "mainScene": "res://scenes/main.tscn",
+      "autoloads": [],
+      "inputActions": [],
+      "renderer": "gl_compatibility",
+      "enabledPlugins": [
+        "res://addons/godot_mcp/plugin.cfg"
+      ],
+      "csharp": false,
+      "testFrameworks": []
+    },
+    "tree": {
+      "node_count": 1,
+      "root": {
+        "child_count": 0,
+        "children": [],
+        "name": "DungeonStarter",
+        "path": ".",
+        "script": "res://scenes/main.gd",
+        "type": "Node3D"
+      },
+      "scene": "res://scenes/main.tscn",
+      "truncated": false,
+      "backend": "editor"
+    }
+  },
+  "blender": {
+    "status": "ok",
+    "scene_name": "Scene",
+    "active_workspace": "Układ",
+    "active_object": "Cube",
+    "object_mode": "OBJECT",
+    "camera_object": "Camera",
+    "collections": [
+      {
+        "name": "Scene Collection",
+        "exclude": false,
+        "hide_viewport": false,
+        "objects": [],
+        "children": [
+          {
+            "name": "Collection",
+            "exclude": false,
+            "hide_viewport": false,
+            "objects": [
+              {
+                "name": "Camera",
+                "type": "CAMERA",
+                "parent": null,
+                "data_name": "Camera",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "Cube",
+                "type": "MESH",
+                "parent": null,
+                "data_name": "Cube",
+                "selected": true,
+                "visible": true,
+                "hide_viewport": false
+              },
+              {
+                "name": "Light",
+                "type": "LIGHT",
+                "parent": null,
+                "data_name": "Light",
+                "selected": false,
+                "visible": true,
+                "hide_viewport": false
+              }
+            ],
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}
