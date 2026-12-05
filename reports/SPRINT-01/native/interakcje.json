@@ -1,0 +1,46 @@
+{
+  "T02": {
+    "detail": "Główna scena z project.godot",
+    "pass": true
+  },
+  "T03": {
+    "detail": "15 GLB, siatki i materiały wszystkich powierzchni",
+    "pass": true
+  },
+  "T04": {
+    "detail": "Ruch D, ograniczenie kółka i reset przez zdarzenia wejściowe",
+    "pass": true
+  },
+  "T06": {
+    "detail": "Kliknięcie w komnacie: logika i model ściany",
+    "pass": true
+  },
+  "T07": {
+    "detail": "Tryb usuwania i kliknięcie w zbudowany moduł",
+    "pass": true
+  },
+  "T08": {
+    "detail": "Cofnięcie usunięcia i budowy",
+    "pass": true
+  },
+  "T09": {
+    "detail": "Powtórne kliknięcie odrzucone",
+    "pass": true
+  },
+  "T10": {
+    "detail": "Trzy próby przy wejściu. Ostatnie zamknięcie odrzucone",
+    "pass": true
+  },
+  "T11": {
+    "detail": "Kliknięcie i kółko nad przyciskiem, stan konstrukcji i zoom",
+    "pass": true
+  },
+  "T12": {
+    "detail": "Boss i pięć osobnych modeli ról, trzy sylwetki DPS",
+    "pass": true
+  },
+  "preview_valid": {
+    "detail": "Podgląd na wskazanej krawędzi",
+    "pass": true
+  }
+}

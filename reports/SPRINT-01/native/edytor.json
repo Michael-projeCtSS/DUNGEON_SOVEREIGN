@@ -1,0 +1,40 @@
+{
+  "scene": "res://scenes/room/first_room.tscn",
+  "errors": 0,
+  "warnings": 0,
+  "tree": {
+    "run_id": "editor",
+    "count": 4,
+    "nodes": [
+      {
+        "children": 3,
+        "class": "Node3D",
+        "name": "FirstRoom",
+        "path": ".",
+        "pos": "Vector3(0, 0, 0)",
+        "script": "res://scenes/room/room.gd"
+      },
+      {
+        "children": 147,
+        "class": "Node3D",
+        "path": "Architecture",
+        "pos": "Vector3(0, 0, 0)",
+        "script": "res://scenes/room/visuals.gd"
+      },
+      {
+        "class": "Camera3D",
+        "path": "Camera",
+        "pos": "Vector3(15, 21, 19)",
+        "script": "res://scenes/room/strategy_camera.gd"
+      },
+      {
+        "children": 3,
+        "class": "CanvasLayer",
+        "path": "HUD",
+        "script": "res://scenes/room/room_hud.gd"
+      }
+    ],
+    "root": ".",
+    "truncated": false
+  }
+}

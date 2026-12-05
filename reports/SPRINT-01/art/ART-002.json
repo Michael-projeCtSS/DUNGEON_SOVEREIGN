@@ -1,0 +1,156 @@
+{
+  "references": [
+    "ART-001-C",
+    "ART-001-A"
+  ],
+  "prompt": "Isometric high-angle hand-painted fantasy strategy game room, keep the regular pale slate square grid and open floor of reference C. Bring in the amber sandstone, brass chest bindings, turquoise arcane flames and richly colored edge strokes of reference A. One crowned boss on a stepped octagonal dais at the rear, glowing carved turquoise trap inset on right, treasure along walls, split gateposts at the near entrance, dwarfed adventurers, cutaway walls on near sides. Warm torch pools and cool blue shadows. No text.",
+  "seed": 42852,
+  "graph": {
+    "1": {
+      "class_type": "CheckpointLoaderSimple",
+      "inputs": {
+        "ckpt_name": "flux1-schnell-fp8.safetensors"
+      }
+    },
+    "2": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "Isometric high-angle hand-painted fantasy strategy game room, keep the regular pale slate square grid and open floor of reference C. Bring in the amber sandstone, brass chest bindings, turquoise arcane flames and richly colored edge strokes of reference A. One crowned boss on a stepped octagonal dais at the rear, glowing carved turquoise trap inset on right, treasure along walls, split gateposts at the near entrance, dwarfed adventurers, cutaway walls on near sides. Warm torch pools and cool blue shadows. No text.",
+        "clip": [
+          "1",
+          1
+        ]
+      }
+    },
+    "3": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "text": "",
+        "clip": [
+          "1",
+          1
+        ]
+      }
+    },
+    "5": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 42852,
+        "steps": 4,
+        "cfg": 1.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.73,
+        "model": [
+          "1",
+          0
+        ],
+        "positive": [
+          "2",
+          0
+        ],
+        "negative": [
+          "3",
+          0
+        ],
+        "latent_image": [
+          "11",
+          0
+        ]
+      }
+    },
+    "6": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "5",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      }
+    },
+    "7": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "filename_prefix": "DS_factory/ART-002/8acf70fc48044fdaa2ca7695fbeaf018",
+        "images": [
+          "6",
+          0
+        ]
+      }
+    },
+    "8": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "DS_ART002_8acf70fc48044fdaa2ca7695fbeaf018_C.png"
+      }
+    },
+    "9": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "DS_ART002_8acf70fc48044fdaa2ca7695fbeaf018_A.png"
+      }
+    },
+    "10": {
+      "class_type": "ImageBlend",
+      "inputs": {
+        "image1": [
+          "8",
+          0
+        ],
+        "image2": [
+          "9",
+          0
+        ],
+        "blend_mode": "normal",
+        "blend_factor": 0.3
+      }
+    },
+    "11": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "10",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      }
+    }
+  },
+  "prompt_id": "3acbf221-fc21-46b3-ae8a-019a895e3176",
+  "elapsed_sec": 8.03,
+  "model": "flux1-schnell-fp8.safetensors",
+  "history": [
+    [
+      "execution_start",
+      {
+        "prompt_id": "3acbf221-fc21-46b3-ae8a-019a895e3176",
+        "timestamp": 1796505588581
+      }
+    ],
+    [
+      "execution_cached",
+      {
+        "nodes": [
+          "1",
+          "3"
+        ],
+        "prompt_id": "3acbf221-fc21-46b3-ae8a-019a895e3176",
+        "timestamp": 1796505588590
+      }
+    ],
+    [
+      "execution_success",
+      {
+        "prompt_id": "3acbf221-fc21-46b3-ae8a-019a895e3176",
+        "timestamp": 1796505595600
+      }
+    ]
+  ]
+}

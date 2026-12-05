@@ -41,6 +41,179 @@
       "status": "approved_style_reference",
       "approved": true,
       "cost_extra_pln": 0
+    },
+    {
+      "id": "S01-BOSS",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/boss.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 568,
+      "bytes": 52244,
+      "sha256": "7a0d69f93d435261f221f95be4cccea3c1a0f69ae004f5169d7e9fa02742ae5b"
+    },
+    {
+      "id": "S01-CHEST",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/chest.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 328,
+      "bytes": 29232,
+      "sha256": "c28c3b6e49e0b8a20439a14614d6c524ca0b4fdf01f8ba6e354d8d51e0016d28"
+    },
+    {
+      "id": "S01-DAIS",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/dais.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 272,
+      "bytes": 27368,
+      "sha256": "70f357c0b39fe6bfe5494d4f9bb88122a97d0e2d17eb5c9af5608b780e4a0dcb"
+    },
+    {
+      "id": "S01-DUELIST",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/duelist.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 356,
+      "bytes": 34040,
+      "sha256": "f2f526e3dba24537e6afec6b715750c20f15c1a09023e109cea14db6ad4d2674"
+    },
+    {
+      "id": "S01-ENTRANCE",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/entrance.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 436,
+      "bytes": 37660,
+      "sha256": "f8430910b53f47f4ab9701ad334c1378686efd3df3fc08a8b5f9db69a05e000e"
+    },
+    {
+      "id": "S01-FLOOR",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/floor.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 124,
+      "bytes": 12748,
+      "sha256": "4c41f78533ffe511119633b3e9a5d79079a776ef405317aa0cc9fadadae173d5"
+    },
+    {
+      "id": "S01-HEALER",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/healer.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 436,
+      "bytes": 41620,
+      "sha256": "cc975e3fcc905f64a60ba41ca7c51dc5dc7e46bb52e83dff0c9b83d4e842dd3c"
+    },
+    {
+      "id": "S01-MAGE",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/mage.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 386,
+      "bytes": 35692,
+      "sha256": "2e23c882ca10f61b87bacfccd74406867811e534bdcf4bd13fa776db57746739"
+    },
+    {
+      "id": "S01-PILLAR",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/pillar.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 308,
+      "bytes": 27000,
+      "sha256": "bcf97c34f47b7b002d97ca4a97114f14ac7f0538d176245c54502ba49fc862a8"
+    },
+    {
+      "id": "S01-RANGER",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/ranger.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 436,
+      "bytes": 38652,
+      "sha256": "849c8a6a954f4e1f514476ae8c370c641eec871bf0c481ef9501cca2b5c4220c"
+    },
+    {
+      "id": "S01-STANDARD",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/standard.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 512,
+      "bytes": 42296,
+      "sha256": "d3cb6b897cb8d203333326e8dc06be6332486e579c62a0f7788352e358e1812b"
+    },
+    {
+      "id": "S01-TANK",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/tank.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 460,
+      "bytes": 40740,
+      "sha256": "6a6d21bf2d2ffc901960401316d7b67fec4ca5b280c8defefce28937c7e8b358"
+    },
+    {
+      "id": "S01-TORCH",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/torch.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 144,
+      "bytes": 15900,
+      "sha256": "7ee13777888a9cd83675734d2d3978ea0ebfc0a5ca1260f249e48d4e18d6dd14"
+    },
+    {
+      "id": "S01-TRAP",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/trap.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 156,
+      "bytes": 13604,
+      "sha256": "92f62cd3c3666219830973238b4de389128b692dcd85340ef5a64ffcd35ed4c1"
+    },
+    {
+      "id": "S01-WALL",
+      "version": 1,
+      "source": "tools/blender/generate_room_kit.py",
+      "output": "assets/generated/s01/wall.glb",
+      "license": "Oryginalny model proceduralny projektu",
+      "approved": false,
+      "triangles": 396,
+      "bytes": 34728,
+      "sha256": "b6ae87ef8b57b715440fa75d41c22ce457bdcfdc8fef94568b931037f1fbb534"
+    },
+    {
+      "id": "ART-002",
+      "version": 1,
+      "source": "reports/SPRINT-01/art/ART-002.json",
+      "output": "reports/SPRINT-01/art/ART-002.png",
+      "license": "Projektowe referencje C i A; lokalny FLUX.1 Schnell FP8, docs/SOURCES.md",
+      "approved": false
     }
   ]
 }
