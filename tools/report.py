@@ -8,6 +8,11 @@ from urllib.parse import urlparse
 
 p = Path(sys.argv[1])
 d = json.loads(p.read_text(encoding='utf-8-sig'))
+if d.get('format')=='concept_atlas':
+    from art_review import render
+    render(p.parent,d)
+    print(p.parent/'index.html')
+    sys.exit(0)
 
 def e(value):
     return html.escape(str(value), quote=True)

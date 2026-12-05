@@ -1,30 +1,26 @@
-# Handoff · S01A / Obserwatorium Ćmy
+# Handoff · ART-004 / Atlas koncepcyjny
 
-**Codex, 05.12.2026. Iteracja korekcyjna gotowa do odbioru.** Właściciel skierował oprawę ART-002 i kamerę S01 do poprawy. Końcowy odbiór grywalności zależy od oceny S01A.
+**Codex, 05.12.2026. Do decyzji właściciela.** Właściciel skierował do zmiany oprawę, postacie i rozplanowanie S01A. Punktem odniesienia dla działającej kamery i budowania jest commit `cf27bfe028064a3eb050687a4e44bd3edbb545b9`. ART-004 obejmuje wyłącznie koncepcje 2D oraz dokumentację. Decyzje D-001–011 i wcześniejszy wybór ART-001 C + A obowiązują.
 
-## Uruchomienie
+## Materiał do odbioru
 
-Otwórz `project.godot` w Godot 4.7.2 i naciśnij **F5**. Scena startowa to `scenes/room/first_room.tscn`. WASD i strzałki przesuwają względem kamery, Q/E obraca, przeciąganie środkowym przyciskiem zmienia azymut i nachylenie. PgUp/PgDn zmieniają kąt, kółko reguluje zoom, R resetuje. 1 buduje, 2 rozbiera, LPM wybiera krawędź lub mur, Z cofa, Esc lub PPM anuluje. Stan konstrukcji dotyczy jednego uruchomienia.
+- W Mr. Mak otwórz kartę **ART-004 · Atlas koncepcyjny**. W repozytorium otwórz `reports/ART-004/index.html`. Wszystkie 17 plansz w pełnym rozmiarze jest w `reports/ART-004/concepts/`. Archiwalne raporty SPRINT-00, SPRINT-01 i SPRINT-01A pozostają dostępne.
+- Paczka dla Game Directora to `exports/review/ART-004_REVIEW.zip`. Rozpakuj całość i otwórz `index.html`. Informacje o commicie i porównaniu ze zdalną gałęzią przy eksporcie zawiera `GIT_INFO.md`. Publiczne repozytorium korzysta z gałęzi main. [Repozytorium Dungeon Sovereign](https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN)
+- Najpierw porównaj trzy komnaty i widok rodzin. Siedem kategorii ma niezależne decyzje ACCEPT, REVISE, REJECT i MIX. Pod każdą planszą można wskazać składnik oraz wpisać uwagę. Formularz udostępnia tekst do rozmowy i plik JSON. Wszystkie decyzje właściciela są otwarte.
 
-## Przegląd dla właściciela i Game Directora
+## Stan wykonania
 
-- Raport `reports/SPRINT-01A/index.html`. Osobna karta Workspace **Obserwatorium Ćmy** oraz zakładka **Dungeon Sovereign → SPRINT-01A**. Galeria i klip z silnika są w podkatalogu native, ART-003 i szczegółowe metryki generowania w art.
-- Paczka `exports/review/DUNGEON_SOVEREIGN_S01A_REVIEW.zip`. Rozpakuj całość i otwórz index.html. REVIEW.md zawiera rekomendację i pytania do właściciela. GIT_INFO.md podaje dokładny commit zamknięcia oraz wynik odczytu zdalnej gałęzi w chwili eksportu.
-- Poprzednie raporty SPRINT-00 i SPRINT-01 zachowano. Baza S01 to `2ba583ddc22105870efc22495ef76a6750ea9afe`. Checkpoint sceny, modeli i dowodów S01A to `e458cf1b8b2b458e4e2f7cef1c224bc587ae73d9`. Handoff oraz eksporter należą do następującego po nim commitu zamknięcia. Publiczny origin to https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN, gałąź main.
+Lokalny FLUX.1 Schnell FP8 wykonał 222 zadania 2D w 1011,995 s łącznego czasu serwera. Opłaty API wyniosły 0 zł. Rodziny obejmują orczy jaz, archiwum nieumarłych i warownię ogrodników. W każdej jest komnata z planem, arkusz obiektów i pięciu mieszkańców wraz z pięciorgiem przybyszy. Osobne plansze pokazują cztery bazy rasowe, trzy zestawy dziewięciu slotów pancerza, trzy zestawy broni i pięć poziomów sprzętu Orena. Sześć referencji wizualnych wykorzystano przez pola barwne obrazu wejściowego. Siódmy diagram służył projektowi modularności. Wszystkie materiały właściciela pozostają lokalne.
 
-## Zmiany i dowody
+- **PASS** dla plików, rozdzielczości, identyfikatorów elementów, SHA-256 i kontroli źródeł plansz. W kolejnych wersjach stroju Orena sprawdzono identyczność wybranych obszarów twarzy, dłoni i buta. Uwagi wzrokowe do każdej planszy zawiera `reports/ART-004/kontrola.json`.
+- **PASS** dla galerii i formularza w ramce Chrome z ograniczeniami Workspace, przy dwóch szerokościach. Sprawdzono uwagi do różnych elementów jednej planszy, decyzje kategorii i planszy, powiększenie, pobranie JSON i widoczny tekst do skopiowania. Kontrola pakietu obejmuje sumy kontrolne, odnośniki i otwarcie rozpakowanego HTML.
+- **NOT RUN** dla nowego importu, pomiarów gry i testu użytkownika w aplikacji Mr. Mak. Sceny, modele i projekt Godota zachowano na wersji S01A. Historyczne wyniki znajdują się w `reports/SPRINT-01A/`.
+- Źródła zmian obejmują `tools/local_ai/art004_*.py`, generator raportu i szablon, publikację Workspace i eksport ZIP, `art/manifest.json`, `docs/ART.md`, `docs/TDD.md` oraz wspólne instrukcje. Parametry i pochodzenie poszczególnych szkiców zapisano w `reports/ART-004/generacje.json`.
 
-16 GLB w assets/generated/s01a, wyjściowe siatki i materiały w art/manifest.json. Osiem modeli AI obejmuje przęsło, skrzynię i sześć postaci. Osiem modułów proceduralnych obejmuje płytę, ścianę, filar, bramę, pochodnię, podest, sztandar i pułapkę. Generator lokalny to tools/local_ai/s01a_factory.py. Obróbka i generatory są w tools/blender. Obce kadry referencyjne wskazano linkami do wydawcy.
+## Dalsze kroki
 
-- PASS dla czystego importu z indeksu Git, 120 klatek smoke, 17 testów logiki oraz 30 prób wejścia i kamery w rzeczywistej scenie. Wykonano syntetyczne zdarzenia w viewporcie, w tym obrót o 409,5°, dwie projekcje i cztery strony. Kontroler i cutaway są w scenes/room, skrypty testów i filmu w tools/godot. Na stanowisku właściciela nie przeprowadzono odbioru przez człowieka.
-- RTX 5080, 1920 × 1080 z odczytu bufora, VSync wyłączony. Compatibility z limitem 240 przez 20 s po 2 s rozgrzewki osiągnął 240,04 FPS, p99 4,233 ms. Przy wyłączonym limicie uzyskano 829,60 FPS, p99 1,835 ms. Forward+ w osobnym procesie osiągnął 240,04 FPS, p99 4,217 ms. Pamięć RAM procesu, estymacja alokacji silnika, pamięć całej karty, liczby prymitywów i wywołań rysowania są w trzech plikach perf-*.json. VRAM procesu według sterownika pozostaje NOT RUN.
-- Klip trwa 12,625 s i zawiera 303 klatki w 1280 × 720. Galerię, formularz, widoczny tekst wyborów i zgodność pobranego JSON przetestowano w Chrome w osadzonej ramce. Rozpakowany raport otwarto także z dysku. Ręczne kliknięcie w aplikacji Mr. Mak i niezależny odbiór pozostają NOT RUN.
-- Lokalna fabryka wykonała 11 obrazów i 7 nowych modeli w 299,169 s czasu serwera łącznie. Skrzynia wykorzystuje wcześniej wygenerowany obiekt właściciela. Płatne API 0 zł. TRELLIS.2 nie był potrzebny do tej próby.
+1. Właściciel wskazuje rodziny, konkretne elementy i zmiany w atlasie. Szczególnej uwagi wymagają sylwetka sędzi B oraz różnica budowy orka i człowieka.
+2. Zapisz rzeczywiste wybory w `docs/DECISIONS.md`. W przypadku MIX uzgodnij połączenie wskazanych składników. Następny etap dla zaakceptowanego elementu to indywidualna referencja produkcyjna.
+3. Po odrębnym etapie modelowania i imporcie porównaj model z zaakceptowanym konceptem. Przed zabudową sceny wymagana jest akceptacja modelu. S02 wymaga osobnego zlecenia.
 
-## Ograniczenia i kolejny krok
-
-Postacie mają statyczne pozy. Przed animacją wymagają przygotowania siatek, broni i riggu. Niektóre cienkie części uzbrojenia tracą ostrość z bliska. W widoku strategicznym tank i łucznik mają niewielki kontrast względem podłogi. Obniżanie ścian odsłania grę, ale spłaszcza widoczny profil ozdób. Powtarzalność obrysu sali i przęseł jest wyraźniejsza niż w ART-003.
-
-1. Właściciel ocenia osobno S01A-VISUAL, S01A-CHARACTERS, S01A-CAMERA i S01A-PLAYABLE. Formularz początkowo pozostawia wszystkie wybory puste.
-2. Następna sesja zapisuje rzeczywiste wybory w docs/DECISIONS.md. S02 wymaga osobnego zlecenia. Obowiązują D-001–011 i ART-001 C + A.
-3. Na początku sesji sprawdź blokadę, status, fetch i zdalną gałąź. Na zakończenie publikuj kartę i paczkę według docs/PRODUCTION.md. ZIP pozostaje poza Git.
+Scenę odniesienia można samodzielnie uruchomić przez F5 po otwarciu `project.godot`. Główna scena to `scenes/room/first_room.tscn`. Sterowanie kamerą i budowaniem opisuje README.

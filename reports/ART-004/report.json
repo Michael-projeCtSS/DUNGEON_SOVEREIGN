@@ -1,0 +1,1495 @@
+{
+  "format": "concept_atlas",
+  "title": "ART-004 · Atlas koncepcyjny",
+  "version": "ART-004",
+  "status": "Do oceny właściciela",
+  "workspace_card": true,
+  "summary": "Trzy zamieszkane fortece, modularni mieszkańcy i progresja wyposażenia. Odbiór dotyczy 17 plansz 2D i ich składników.",
+  "plates": [
+    {
+      "id": "ART-004-ROOM-A",
+      "category": "ROOM",
+      "family": "A",
+      "title": "Warownia Czerwonego Jazu",
+      "media": "concepts/ART-004-ROOM-A.webp",
+      "size": [
+        1930,
+        1040
+      ],
+      "sha256": "b4cd4c4d838ed6d22554c9c8e03ee6f80589e8808763404fedf96591aebe44be",
+      "elements": [
+        {
+          "id": "STREFA-1",
+          "label": "Korytarz dostaw",
+          "description": ""
+        },
+        {
+          "id": "STREFA-2",
+          "label": "Plac odpraw",
+          "description": ""
+        },
+        {
+          "id": "STREFA-3",
+          "label": "Galeria dowodzenia",
+          "description": ""
+        },
+        {
+          "id": "STREFA-4",
+          "label": "Wciągarka i koło",
+          "description": ""
+        },
+        {
+          "id": "STREFA-5",
+          "label": "Magazyn narzędzi",
+          "description": ""
+        }
+      ],
+      "sources": [
+        "PAINT-ROOM-A"
+      ]
+    },
+    {
+      "id": "ART-004-OBJECTS-A",
+      "category": "OBJECTS",
+      "family": "A",
+      "title": "Warownia Czerwonego Jazu",
+      "media": "concepts/ART-004-OBJECTS-A.webp",
+      "size": [
+        2022,
+        1709
+      ],
+      "sha256": "cd59e58526a0a30a7cf0746d180d242531010f5b9f9b47855c04acc4975ffab7",
+      "elements": [
+        {
+          "id": "OBJ-A-00",
+          "label": "Posadzka",
+          "description": "Budulec"
+        },
+        {
+          "id": "OBJ-A-01",
+          "label": "Ściana",
+          "description": "Architektura"
+        },
+        {
+          "id": "OBJ-A-02",
+          "label": "Narożnik",
+          "description": "Połączenie ścian"
+        },
+        {
+          "id": "OBJ-A-03",
+          "label": "Filar",
+          "description": "Podpora"
+        },
+        {
+          "id": "OBJ-A-04",
+          "label": "Wejście",
+          "description": "Ciąg komunikacji"
+        },
+        {
+          "id": "OBJ-A-05",
+          "label": "Wrota",
+          "description": "Zamknięcie"
+        },
+        {
+          "id": "OBJ-A-06",
+          "label": "Schody",
+          "description": "Zmiana poziomu"
+        },
+        {
+          "id": "OBJ-A-07",
+          "label": "Skrzynia",
+          "description": "Przechowywanie"
+        },
+        {
+          "id": "OBJ-A-08",
+          "label": "Światło",
+          "description": "Oświetlenie"
+        },
+        {
+          "id": "OBJ-A-09",
+          "label": "Sztandar",
+          "description": "Znak kultury"
+        },
+        {
+          "id": "OBJ-A-10",
+          "label": "Dekoracja",
+          "description": "Relief użytkowy"
+        },
+        {
+          "id": "OBJ-A-11",
+          "label": "Pułapka",
+          "description": "Mechanizm"
+        },
+        {
+          "id": "OBJ-A-12",
+          "label": "Narzędzie",
+          "description": "Wyposażenie kultury"
+        },
+        {
+          "id": "OBJ-A-13",
+          "label": "Stanowisko",
+          "description": "Miejsce pracy"
+        },
+        {
+          "id": "OBJ-A-14",
+          "label": "Zapas",
+          "description": "Gospodarka"
+        },
+        {
+          "id": "MAT-A-1",
+          "label": "Kamień",
+          "description": ""
+        },
+        {
+          "id": "MAT-A-2",
+          "label": "Drewno",
+          "description": ""
+        },
+        {
+          "id": "MAT-A-3",
+          "label": "Metal",
+          "description": ""
+        },
+        {
+          "id": "MAT-A-4",
+          "label": "Tkanina",
+          "description": ""
+        },
+        {
+          "id": "MAT-A-5",
+          "label": "Magiczna powierzchnia",
+          "description": ""
+        }
+      ],
+      "sources": [
+        "OBJ-A-00",
+        "OBJ-A-01",
+        "FIX-OBJ-A-02",
+        "FIX-OBJ-A-03",
+        "OBJ-A-04",
+        "OBJ-A-05",
+        "OBJ-A-06",
+        "OBJ-A-07",
+        "OBJ-A-08",
+        "OBJ-A-09",
+        "OBJ-A-10",
+        "FIX-OBJ-A-11",
+        "OBJ-A-12",
+        "OBJ-A-13",
+        "OBJ-A-14",
+        "OBJ-A-00",
+        "OBJ-A-05",
+        "FIX-ARM-A-02",
+        "OBJ-A-09",
+        "FIX-MAGIC-A"
+      ]
+    },
+    {
+      "id": "ART-004-CHARACTERS-A",
+      "category": "CHARACTERS",
+      "family": "A",
+      "title": "Warownia Czerwonego Jazu",
+      "media": "concepts/ART-004-CHARACTERS-A.webp",
+      "size": [
+        2022,
+        1514
+      ],
+      "sha256": "ab46e12bce6f5d50651b0418513959ed2c2b0711d53dc5f27f3781459dc96c15",
+      "elements": [
+        {
+          "id": "CAST-A-00",
+          "label": "Mistrz jazu",
+          "description": "Ork · dowódca"
+        },
+        {
+          "id": "CAST-A-01",
+          "label": "Cieśla grobli",
+          "description": "Ork · wartownik"
+        },
+        {
+          "id": "CAST-A-02",
+          "label": "Żelazna straż",
+          "description": "Orczyca · elita"
+        },
+        {
+          "id": "CAST-A-03",
+          "label": "Mierniczy nurtu",
+          "description": "Ork · zaklinacz"
+        },
+        {
+          "id": "CAST-A-04",
+          "label": "Łowczyni zalewów",
+          "description": "Orczyca · strzelec"
+        },
+        {
+          "id": "CAST-A-05",
+          "label": "Brana",
+          "description": "Orczyca · tank"
+        },
+        {
+          "id": "CAST-A-06",
+          "label": "Oren",
+          "description": "Człowiek · healer"
+        },
+        {
+          "id": "CAST-A-07",
+          "label": "Teren",
+          "description": "Krasnolud · DPS wręcz"
+        },
+        {
+          "id": "CAST-A-08",
+          "label": "Ivar",
+          "description": "Zmarły · DPS dystans"
+        },
+        {
+          "id": "CAST-A-09",
+          "label": "Rena",
+          "description": "Człowiek · DPS magii"
+        }
+      ],
+      "sources": [
+        "FINAL-CAST-A-00",
+        "FINAL-CAST-A-01",
+        "FINAL-CAST-A-02",
+        "FIX-CAST-A-03",
+        "CAST-A-04",
+        "FINAL-CAST-A-05",
+        "CAST-A-06",
+        "FINAL-CAST-A-07",
+        "CAST-A-08",
+        "CAST-A-09"
+      ]
+    },
+    {
+      "id": "ART-004-ARMOR-A",
+      "category": "ARMOR",
+      "family": "A",
+      "title": "Warownia Czerwonego Jazu",
+      "media": "concepts/ART-004-ARMOR-A.webp",
+      "size": [
+        1238,
+        1474
+      ],
+      "sha256": "3339bb7019dc9f93cb161194ee34607c0da1e146e43d712701dcafec1dfaf443",
+      "elements": [
+        {
+          "id": "ARM-A-00",
+          "label": "Hełm",
+          "description": "Head"
+        },
+        {
+          "id": "ARM-A-01",
+          "label": "Naramienniki",
+          "description": "Shoulders"
+        },
+        {
+          "id": "ARM-A-02",
+          "label": "Napierśnik",
+          "description": "Chest"
+        },
+        {
+          "id": "ARM-A-03",
+          "label": "Rękawice",
+          "description": "Hands"
+        },
+        {
+          "id": "ARM-A-04",
+          "label": "Karwasze",
+          "description": "Wrists"
+        },
+        {
+          "id": "ARM-A-05",
+          "label": "Pas",
+          "description": "Waist"
+        },
+        {
+          "id": "ARM-A-06",
+          "label": "Nogawice",
+          "description": "Legs"
+        },
+        {
+          "id": "ARM-A-07",
+          "label": "Buty",
+          "description": "Feet"
+        },
+        {
+          "id": "ARM-A-08",
+          "label": "Peleryna",
+          "description": "Back"
+        }
+      ],
+      "sources": [
+        "FIX-ARM-A-00",
+        "PAIR-ARM-A-01",
+        "FIX-ARM-A-02",
+        "ARM-A-03",
+        "FIX-ARM-A-04",
+        "FIX-ARM-A-05",
+        "FIX-ARM-A-06",
+        "ARM-A-07",
+        "FIX-ARM-A-08"
+      ]
+    },
+    {
+      "id": "ART-004-WEAPONS-A",
+      "category": "WEAPONS",
+      "family": "A",
+      "title": "Warownia Czerwonego Jazu",
+      "media": "concepts/ART-004-WEAPONS-A.webp",
+      "size": [
+        2022,
+        796
+      ],
+      "sha256": "51527eb602fd7a9406433d1db382fa3c213e7ec3f7cbe661ab1223fa7ebafd71",
+      "elements": [
+        {
+          "id": "WPN-A-00",
+          "label": "Młot rzeczny",
+          "description": "Main Hand"
+        },
+        {
+          "id": "WPN-A-01",
+          "label": "Tarcza przeprawy",
+          "description": "Off Hand"
+        },
+        {
+          "id": "WPN-A-02",
+          "label": "Łuk straży",
+          "description": "Main Hand"
+        },
+        {
+          "id": "WPN-A-03",
+          "label": "Pion wodny",
+          "description": "Off Hand"
+        },
+        {
+          "id": "WPN-A-04",
+          "label": "Pierścień śluzy",
+          "description": "Biżuteria"
+        }
+      ],
+      "sources": [
+        "FIX-WPN-A-00",
+        "WPN-A-01",
+        "WPN-A-02",
+        "WPN-A-03",
+        "WPN-A-04"
+      ]
+    },
+    {
+      "id": "ART-004-ROOM-B",
+      "category": "ROOM",
+      "family": "B",
+      "title": "Kancelaria Zatopionych Przysiąg",
+      "media": "concepts/ART-004-ROOM-B.webp",
+      "size": [
+        1930,
+        1040
+      ],
+      "sha256": "534c0e8e007abf2aa69a5b6e63bd3d6635e8d233e07f9336885bec88291c39e2",
+      "elements": [
+        {
+          "id": "STREFA-1",
+          "label": "Wejście przez śluzę",
+          "description": ""
+        },
+        {
+          "id": "STREFA-2",
+          "label": "Nawa przesłuchań",
+          "description": ""
+        },
+        {
+          "id": "STREFA-3",
+          "label": "Ława sędzi",
+          "description": ""
+        },
+        {
+          "id": "STREFA-4",
+          "label": "Archiwum boczne",
+          "description": ""
+        },
+        {
+          "id": "STREFA-5",
+          "label": "Kanał procesyjny",
+          "description": ""
+        }
+      ],
+      "sources": [
+        "LIT-ROOM-B"
+      ]
+    },
+    {
+      "id": "ART-004-OBJECTS-B",
+      "category": "OBJECTS",
+      "family": "B",
+      "title": "Kancelaria Zatopionych Przysiąg",
+      "media": "concepts/ART-004-OBJECTS-B.webp",
+      "size": [
+        2022,
+        1709
+      ],
+      "sha256": "67b982cbca4ca4f4f5fb9e38b323e99ef6c2422fbe32d7091be0b4e442778e4b",
+      "elements": [
+        {
+          "id": "OBJ-B-00",
+          "label": "Posadzka",
+          "description": "Budulec"
+        },
+        {
+          "id": "OBJ-B-01",
+          "label": "Ściana",
+          "description": "Architektura"
+        },
+        {
+          "id": "OBJ-B-02",
+          "label": "Narożnik",
+          "description": "Połączenie ścian"
+        },
+        {
+          "id": "OBJ-B-03",
+          "label": "Filar",
+          "description": "Podpora"
+        },
+        {
+          "id": "OBJ-B-04",
+          "label": "Wejście",
+          "description": "Ciąg komunikacji"
+        },
+        {
+          "id": "OBJ-B-05",
+          "label": "Wrota",
+          "description": "Zamknięcie"
+        },
+        {
+          "id": "OBJ-B-06",
+          "label": "Schody",
+          "description": "Zmiana poziomu"
+        },
+        {
+          "id": "OBJ-B-07",
+          "label": "Skrzynia",
+          "description": "Przechowywanie"
+        },
+        {
+          "id": "OBJ-B-08",
+          "label": "Światło",
+          "description": "Oświetlenie"
+        },
+        {
+          "id": "OBJ-B-09",
+          "label": "Sztandar",
+          "description": "Znak kultury"
+        },
+        {
+          "id": "OBJ-B-10",
+          "label": "Dekoracja",
+          "description": "Relief użytkowy"
+        },
+        {
+          "id": "OBJ-B-11",
+          "label": "Pułapka",
+          "description": "Mechanizm"
+        },
+        {
+          "id": "OBJ-B-12",
+          "label": "Narzędzie",
+          "description": "Wyposażenie kultury"
+        },
+        {
+          "id": "OBJ-B-13",
+          "label": "Stanowisko",
+          "description": "Miejsce pracy"
+        },
+        {
+          "id": "OBJ-B-14",
+          "label": "Zapas",
+          "description": "Gospodarka"
+        },
+        {
+          "id": "MAT-B-1",
+          "label": "Kamień",
+          "description": ""
+        },
+        {
+          "id": "MAT-B-2",
+          "label": "Drewno",
+          "description": ""
+        },
+        {
+          "id": "MAT-B-3",
+          "label": "Metal",
+          "description": ""
+        },
+        {
+          "id": "MAT-B-4",
+          "label": "Tkanina",
+          "description": ""
+        },
+        {
+          "id": "MAT-B-5",
+          "label": "Magiczna powierzchnia",
+          "description": ""
+        }
+      ],
+      "sources": [
+        "OBJ-B-00",
+        "FIX-OBJ-B-01",
+        "OBJ-B-02",
+        "OBJ-B-03",
+        "FIX-OBJ-B-04",
+        "OBJ-B-05",
+        "OBJ-B-06",
+        "OBJ-B-07",
+        "OBJ-B-08",
+        "OBJ-B-09",
+        "FIX-OBJ-B-10",
+        "FIX-OBJ-B-11",
+        "FIX-OBJ-B-12",
+        "FIX-OBJ-B-13",
+        "OBJ-B-14",
+        "OBJ-B-00",
+        "FIX-OBJ-B-12",
+        "FIX-ARM-B-02",
+        "OBJ-B-09",
+        "FIX-MAGIC-B"
+      ]
+    },
+    {
+      "id": "ART-004-CHARACTERS-B",
+      "category": "CHARACTERS",
+      "family": "B",
+      "title": "Kancelaria Zatopionych Przysiąg",
+      "media": "concepts/ART-004-CHARACTERS-B.webp",
+      "size": [
+        2022,
+        1514
+      ],
+      "sha256": "e42338b096c5175066cb5dfdc349de1bbaabb78a3d17e7fd6462ca50fbaa2017",
+      "elements": [
+        {
+          "id": "CAST-B-00",
+          "label": "Sędzia Bezsennej Izby",
+          "description": "Zmarła · władczyni"
+        },
+        {
+          "id": "CAST-B-01",
+          "label": "Posłaniec rejestru",
+          "description": "Zmarły · strażnik"
+        },
+        {
+          "id": "CAST-B-02",
+          "label": "Egzekutorka pieczęci",
+          "description": "Zmarła · elita"
+        },
+        {
+          "id": "CAST-B-03",
+          "label": "Czytacz śladów",
+          "description": "Zmarły · nekromanta"
+        },
+        {
+          "id": "CAST-B-04",
+          "label": "Latarnik wałów",
+          "description": "Zmarły · strzelec"
+        },
+        {
+          "id": "CAST-B-05",
+          "label": "Brana",
+          "description": "Orczyca · tank"
+        },
+        {
+          "id": "CAST-B-06",
+          "label": "Oren",
+          "description": "Człowiek · healer"
+        },
+        {
+          "id": "CAST-B-07",
+          "label": "Teren",
+          "description": "Krasnolud · DPS wręcz"
+        },
+        {
+          "id": "CAST-B-08",
+          "label": "Ivar",
+          "description": "Zmarły · DPS dystans"
+        },
+        {
+          "id": "CAST-B-09",
+          "label": "Rena",
+          "description": "Człowiek · DPS magii"
+        }
+      ],
+      "sources": [
+        "FINAL-CAST-B-00",
+        "CAST-B-01",
+        "CAST-B-02",
+        "CAST-B-03",
+        "CAST-B-04",
+        "FINAL-CAST-B-05",
+        "CAST-B-06",
+        "FINAL-CAST-B-07",
+        "CAST-B-08",
+        "CAST-B-09"
+      ]
+    },
+    {
+      "id": "ART-004-ARMOR-B",
+      "category": "ARMOR",
+      "family": "B",
+      "title": "Kancelaria Zatopionych Przysiąg",
+      "media": "concepts/ART-004-ARMOR-B.webp",
+      "size": [
+        1238,
+        1474
+      ],
+      "sha256": "b1c9ee4bf2b2fc66e14523e933e84c616d9fdab0b476205eccf95fd37fc79e9b",
+      "elements": [
+        {
+          "id": "ARM-B-00",
+          "label": "Hełm",
+          "description": "Head"
+        },
+        {
+          "id": "ARM-B-01",
+          "label": "Naramienniki",
+          "description": "Shoulders"
+        },
+        {
+          "id": "ARM-B-02",
+          "label": "Napierśnik",
+          "description": "Chest"
+        },
+        {
+          "id": "ARM-B-03",
+          "label": "Rękawice",
+          "description": "Hands"
+        },
+        {
+          "id": "ARM-B-04",
+          "label": "Karwasze",
+          "description": "Wrists"
+        },
+        {
+          "id": "ARM-B-05",
+          "label": "Pas",
+          "description": "Waist"
+        },
+        {
+          "id": "ARM-B-06",
+          "label": "Nogawice",
+          "description": "Legs"
+        },
+        {
+          "id": "ARM-B-07",
+          "label": "Buty",
+          "description": "Feet"
+        },
+        {
+          "id": "ARM-B-08",
+          "label": "Peleryna",
+          "description": "Back"
+        }
+      ],
+      "sources": [
+        "FIX-ARM-B-00",
+        "PAIR-ARM-B-01",
+        "FIX-ARM-B-02",
+        "ARM-B-03",
+        "FIX-ARM-B-04",
+        "FIX-ARM-B-05",
+        "FIX-ARM-B-06",
+        "ARM-B-07",
+        "FIX-ARM-B-08"
+      ]
+    },
+    {
+      "id": "ART-004-WEAPONS-B",
+      "category": "WEAPONS",
+      "family": "B",
+      "title": "Kancelaria Zatopionych Przysiąg",
+      "media": "concepts/ART-004-WEAPONS-B.webp",
+      "size": [
+        2022,
+        796
+      ],
+      "sha256": "766e61b5a51a2d1ec340ec044dd65d51dfc76cd2d8e9d2bba80444518ab57d23",
+      "elements": [
+        {
+          "id": "WPN-B-00",
+          "label": "Młot pieczętny",
+          "description": "Main Hand"
+        },
+        {
+          "id": "WPN-B-01",
+          "label": "Tarcza przysięgi",
+          "description": "Off Hand"
+        },
+        {
+          "id": "WPN-B-02",
+          "label": "Łuk grobli",
+          "description": "Main Hand"
+        },
+        {
+          "id": "WPN-B-03",
+          "label": "Tablica świadków",
+          "description": "Off Hand"
+        },
+        {
+          "id": "WPN-B-04",
+          "label": "Amulet rejestru",
+          "description": "Biżuteria"
+        }
+      ],
+      "sources": [
+        "WPN-B-00",
+        "WPN-B-01",
+        "WPN-B-02",
+        "WPN-B-03",
+        "WPN-B-04"
+      ]
+    },
+    {
+      "id": "ART-004-ROOM-C",
+      "category": "ROOM",
+      "family": "C",
+      "title": "Tarasy Pierwszego Deszczu",
+      "media": "concepts/ART-004-ROOM-C.webp",
+      "size": [
+        1930,
+        1040
+      ],
+      "sha256": "56664def68ee723af6933ce3cdcb848b3ccf7c81dc040e0c2d87b7f6fa6c4496",
+      "elements": [
+        {
+          "id": "STREFA-1",
+          "label": "Przejście akweduktu",
+          "description": ""
+        },
+        {
+          "id": "STREFA-2",
+          "label": "Dziedziniec zbiornika",
+          "description": ""
+        },
+        {
+          "id": "STREFA-3",
+          "label": "Galeria kustoszki",
+          "description": ""
+        },
+        {
+          "id": "STREFA-4",
+          "label": "Szkółka nasion",
+          "description": ""
+        },
+        {
+          "id": "STREFA-5",
+          "label": "Przelew dolny",
+          "description": ""
+        }
+      ],
+      "sources": [
+        "PAINT-ROOM-C"
+      ]
+    },
+    {
+      "id": "ART-004-OBJECTS-C",
+      "category": "OBJECTS",
+      "family": "C",
+      "title": "Tarasy Pierwszego Deszczu",
+      "media": "concepts/ART-004-OBJECTS-C.webp",
+      "size": [
+        2022,
+        1709
+      ],
+      "sha256": "09d7d11ad03d231d52189a0a421098cd4fa3353cb221a85afe0350490bd357a6",
+      "elements": [
+        {
+          "id": "OBJ-C-00",
+          "label": "Posadzka",
+          "description": "Budulec"
+        },
+        {
+          "id": "OBJ-C-01",
+          "label": "Ściana",
+          "description": "Architektura"
+        },
+        {
+          "id": "OBJ-C-02",
+          "label": "Narożnik",
+          "description": "Połączenie ścian"
+        },
+        {
+          "id": "OBJ-C-03",
+          "label": "Filar",
+          "description": "Podpora"
+        },
+        {
+          "id": "OBJ-C-04",
+          "label": "Wejście",
+          "description": "Ciąg komunikacji"
+        },
+        {
+          "id": "OBJ-C-05",
+          "label": "Wrota",
+          "description": "Zamknięcie"
+        },
+        {
+          "id": "OBJ-C-06",
+          "label": "Schody",
+          "description": "Zmiana poziomu"
+        },
+        {
+          "id": "OBJ-C-07",
+          "label": "Skrzynia",
+          "description": "Przechowywanie"
+        },
+        {
+          "id": "OBJ-C-08",
+          "label": "Światło",
+          "description": "Oświetlenie"
+        },
+        {
+          "id": "OBJ-C-09",
+          "label": "Sztandar",
+          "description": "Znak kultury"
+        },
+        {
+          "id": "OBJ-C-10",
+          "label": "Dekoracja",
+          "description": "Relief użytkowy"
+        },
+        {
+          "id": "OBJ-C-11",
+          "label": "Pułapka",
+          "description": "Mechanizm"
+        },
+        {
+          "id": "OBJ-C-12",
+          "label": "Narzędzie",
+          "description": "Wyposażenie kultury"
+        },
+        {
+          "id": "OBJ-C-13",
+          "label": "Stanowisko",
+          "description": "Miejsce pracy"
+        },
+        {
+          "id": "OBJ-C-14",
+          "label": "Zapas",
+          "description": "Gospodarka"
+        },
+        {
+          "id": "MAT-C-1",
+          "label": "Kamień",
+          "description": ""
+        },
+        {
+          "id": "MAT-C-2",
+          "label": "Drewno",
+          "description": ""
+        },
+        {
+          "id": "MAT-C-3",
+          "label": "Metal",
+          "description": ""
+        },
+        {
+          "id": "MAT-C-4",
+          "label": "Tkanina",
+          "description": ""
+        },
+        {
+          "id": "MAT-C-5",
+          "label": "Magiczna powierzchnia",
+          "description": ""
+        }
+      ],
+      "sources": [
+        "FIX-OBJ-C-00",
+        "FIX-OBJ-C-01",
+        "OBJ-C-02",
+        "FIX-OBJ-C-03",
+        "FIX-OBJ-C-04",
+        "FIX-OBJ-C-05",
+        "FIX-OBJ-C-06",
+        "FIX-OBJ-C-07",
+        "FIX-OBJ-C-08",
+        "FIX-OBJ-C-09",
+        "FIX-OBJ-C-10",
+        "FIX-OBJ-C-11",
+        "FIX-OBJ-C-12",
+        "FIX-OBJ-C-13",
+        "FIX-OBJ-C-14",
+        "FIX-OBJ-C-00",
+        "FIX-OBJ-C-05",
+        "FIX-ARM-C-02",
+        "FIX-OBJ-C-09",
+        "FIX-MAGIC-C"
+      ]
+    },
+    {
+      "id": "ART-004-CHARACTERS-C",
+      "category": "CHARACTERS",
+      "family": "C",
+      "title": "Tarasy Pierwszego Deszczu",
+      "media": "concepts/ART-004-CHARACTERS-C.webp",
+      "size": [
+        2022,
+        1514
+      ],
+      "sha256": "de5725dad8b545bdb3f05da05e6e31114ee719ae2592d3b41405e0d46656c2ec",
+      "elements": [
+        {
+          "id": "CAST-C-00",
+          "label": "Kustoszka pierwszego deszczu",
+          "description": "Krasnoludka · władczyni"
+        },
+        {
+          "id": "CAST-C-01",
+          "label": "Opiekun nasion",
+          "description": "Człowiek · wartownik"
+        },
+        {
+          "id": "CAST-C-02",
+          "label": "Straż teras",
+          "description": "Ork · elita"
+        },
+        {
+          "id": "CAST-C-03",
+          "label": "Tkaczka rosy",
+          "description": "Człowiek · maga"
+        },
+        {
+          "id": "CAST-C-04",
+          "label": "Strażniczka sklepienia",
+          "description": "Człowiek · strzelczyni"
+        },
+        {
+          "id": "CAST-C-05",
+          "label": "Brana",
+          "description": "Orczyca · tank"
+        },
+        {
+          "id": "CAST-C-06",
+          "label": "Oren",
+          "description": "Człowiek · healer"
+        },
+        {
+          "id": "CAST-C-07",
+          "label": "Teren",
+          "description": "Krasnolud · DPS wręcz"
+        },
+        {
+          "id": "CAST-C-08",
+          "label": "Ivar",
+          "description": "Zmarły · DPS dystans"
+        },
+        {
+          "id": "CAST-C-09",
+          "label": "Rena",
+          "description": "Człowiek · DPS magii"
+        }
+      ],
+      "sources": [
+        "FIX-CAST-C-00",
+        "FIX-CAST-C-01",
+        "FIX-CAST-C-02",
+        "FIX-CAST-C-03",
+        "CUT-CAST-C-04",
+        "FINAL-CAST-C-05",
+        "CAST-C-06",
+        "FINAL-CAST-C-07",
+        "CAST-C-08",
+        "CAST-C-09"
+      ]
+    },
+    {
+      "id": "ART-004-ARMOR-C",
+      "category": "ARMOR",
+      "family": "C",
+      "title": "Tarasy Pierwszego Deszczu",
+      "media": "concepts/ART-004-ARMOR-C.webp",
+      "size": [
+        1238,
+        1474
+      ],
+      "sha256": "1f65b544b034afc2ea8d536b981a18884f7bba3633e2417d9120f018abd8b7d4",
+      "elements": [
+        {
+          "id": "ARM-C-00",
+          "label": "Hełm",
+          "description": "Head"
+        },
+        {
+          "id": "ARM-C-01",
+          "label": "Naramienniki",
+          "description": "Shoulders"
+        },
+        {
+          "id": "ARM-C-02",
+          "label": "Napierśnik",
+          "description": "Chest"
+        },
+        {
+          "id": "ARM-C-03",
+          "label": "Rękawice",
+          "description": "Hands"
+        },
+        {
+          "id": "ARM-C-04",
+          "label": "Karwasze",
+          "description": "Wrists"
+        },
+        {
+          "id": "ARM-C-05",
+          "label": "Pas",
+          "description": "Waist"
+        },
+        {
+          "id": "ARM-C-06",
+          "label": "Nogawice",
+          "description": "Legs"
+        },
+        {
+          "id": "ARM-C-07",
+          "label": "Buty",
+          "description": "Feet"
+        },
+        {
+          "id": "ARM-C-08",
+          "label": "Peleryna",
+          "description": "Back"
+        }
+      ],
+      "sources": [
+        "FIX-ARM-C-00",
+        "PAIR-ARM-C-01",
+        "FIX-ARM-C-02",
+        "FIX-ARM-C-03",
+        "FIX-ARM-C-04",
+        "FIX-ARM-C-05",
+        "FIX-ARM-C-06",
+        "FIX-ARM-C-07",
+        "FIX-ARM-C-08"
+      ]
+    },
+    {
+      "id": "ART-004-WEAPONS-C",
+      "category": "WEAPONS",
+      "family": "C",
+      "title": "Tarasy Pierwszego Deszczu",
+      "media": "concepts/ART-004-WEAPONS-C.webp",
+      "size": [
+        2022,
+        796
+      ],
+      "sha256": "b45f0b49335b4c1794d1d1df6991a25e5378622a6f986c87ad2434becdb235cd",
+      "elements": [
+        {
+          "id": "WPN-C-00",
+          "label": "Kostur deszczu",
+          "description": "Main Hand"
+        },
+        {
+          "id": "WPN-C-01",
+          "label": "Puklerz nasion",
+          "description": "Off Hand"
+        },
+        {
+          "id": "WPN-C-02",
+          "label": "Łuk tarasowy",
+          "description": "Main Hand"
+        },
+        {
+          "id": "WPN-C-03",
+          "label": "Soczewka rosy",
+          "description": "Off Hand"
+        },
+        {
+          "id": "WPN-C-04",
+          "label": "Talizman zbiorów",
+          "description": "Biżuteria"
+        }
+      ],
+      "sources": [
+        "LONG-WPN-C-00",
+        "FIX-WPN-C-01",
+        "FIX-WPN-C-02",
+        "FIX-WPN-C-03",
+        "FIX-WPN-C-04"
+      ]
+    },
+    {
+      "id": "ART-004-RACES",
+      "category": "RACES",
+      "family": "X",
+      "title": "Rasy",
+      "media": "concepts/ART-004-RACES.webp",
+      "size": [
+        1630,
+        881
+      ],
+      "sha256": "6b911461bac362afd305c68855811851ad9380d33c0a5719a43616569c821992",
+      "elements": [
+        {
+          "id": "RACE-0",
+          "label": "Ork",
+          "description": "Masywny tułów · szeroka żuchwa"
+        },
+        {
+          "id": "RACE-1",
+          "label": "Człowiek",
+          "description": "Smukły tułów · długie kończyny"
+        },
+        {
+          "id": "RACE-2",
+          "label": "Krasnoludka",
+          "description": "Krótka goleń · szeroki bark"
+        },
+        {
+          "id": "RACE-3",
+          "label": "Zmarły",
+          "description": "Wąskie barki · zapadnięte policzki"
+        }
+      ],
+      "sources": [
+        "FINAL-RACE-0",
+        "RACE-1",
+        "FIX-RACE-2",
+        "FIX-RACE-3"
+      ]
+    },
+    {
+      "id": "ART-004-PROGRESSION",
+      "category": "PROGRESSION",
+      "family": "X",
+      "title": "Progresja",
+      "media": "concepts/ART-004-PROGRESSION.webp",
+      "size": [
+        2022,
+        861
+      ],
+      "sha256": "9ae437f7fa5bb40e8a4783730f111c0693208e52fa47f1271e1624a29387149a",
+      "elements": [
+        {
+          "id": "PROG-0",
+          "label": "Tunika polowa",
+          "description": "Common"
+        },
+        {
+          "id": "PROG-1",
+          "label": "Pikowany kaftan",
+          "description": "Uncommon"
+        },
+        {
+          "id": "PROG-2",
+          "label": "Tabard medyka",
+          "description": "Rare"
+        },
+        {
+          "id": "PROG-3",
+          "label": "Szaty mistrza",
+          "description": "Epic"
+        },
+        {
+          "id": "PROG-4",
+          "label": "Lekarz Przeprawy",
+          "description": "Legendary"
+        }
+      ],
+      "sources": [
+        "PROG-0",
+        "PROG-1",
+        "PROG-2",
+        "PROG-3",
+        "PROG-4"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "ROOM",
+      "title": "Komnaty",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "ACCEPT"
+        },
+        {
+          "id": "REVISE",
+          "title": "REVISE"
+        },
+        {
+          "id": "REJECT",
+          "title": "REJECT"
+        },
+        {
+          "id": "MIX",
+          "title": "MIX"
+        }
+      ]
+    },
+    {
+      "id": "OBJECTS",
+      "title": "Obiekty",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "ACCEPT"
+        },
+        {
+          "id": "REVISE",
+          "title": "REVISE"
+        },
+        {
+          "id": "REJECT",
+          "title": "REJECT"
+        },
+        {
+          "id": "MIX",
+          "title": "MIX"
+        }
+      ]
+    },
+    {
+      "id": "CHARACTERS",
+      "title": "Postacie",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "ACCEPT"
+        },
+        {
+          "id": "REVISE",
+          "title": "REVISE"
+        },
+        {
+          "id": "REJECT",
+          "title": "REJECT"
+        },
+        {
+          "id": "MIX",
+          "title": "MIX"
+        }
+      ]
+    },
+    {
+      "id": "RACES",
+      "title": "Rasy",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "ACCEPT"
+        },
+        {
+          "id": "REVISE",
+          "title": "REVISE"
+        },
+        {
+          "id": "REJECT",
+          "title": "REJECT"
+        },
+        {
+          "id": "MIX",
+          "title": "MIX"
+        }
+      ]
+    },
+    {
+      "id": "ARMOR",
+      "title": "Pancerze",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "ACCEPT"
+        },
+        {
+          "id": "REVISE",
+          "title": "REVISE"
+        },
+        {
+          "id": "REJECT",
+          "title": "REJECT"
+        },
+        {
+          "id": "MIX",
+          "title": "MIX"
+        }
+      ]
+    },
+    {
+      "id": "WEAPONS",
+      "title": "Uzbrojenie",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "ACCEPT"
+        },
+        {
+          "id": "REVISE",
+          "title": "REVISE"
+        },
+        {
+          "id": "REJECT",
+          "title": "REJECT"
+        },
+        {
+          "id": "MIX",
+          "title": "MIX"
+        }
+      ]
+    },
+    {
+      "id": "PROGRESSION",
+      "title": "Progresja",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "ACCEPT"
+        },
+        {
+          "id": "REVISE",
+          "title": "REVISE"
+        },
+        {
+          "id": "REJECT",
+          "title": "REJECT"
+        },
+        {
+          "id": "MIX",
+          "title": "MIX"
+        }
+      ]
+    }
+  ],
+  "review_archive": "exports/review/ART-004_REVIEW.zip",
+  "changes": [
+    "A · Warownia Czerwonego Jazu. Dowódca orczego cechu strzeże przeprawy. B · archiwum przysiąg z ławą sędzi. C · forteca zbierająca wodę dla szkółek nasion. Każda komnata ma osobny schemat dojścia, walki, stanowiska bossa i wnęk użytkowych.",
+    "Trzy arkusze obiektów obejmują architekturę, wyposażenie, pułapkę i pięć materiałów. Każda obsada zestawia pięciu mieszkańców z pięcioosobową wyprawą.",
+    "Osobno zaprojektowano bazy rasowe, dziewięć slotów odzieży na rodzinę, broń, osłony, fokus i biżuterię. Progresja Orena zachowuje twarz, dłonie i postawę.",
+    "Wprowadzono dwie bramki artystyczne. Po selekcji właściciela przygotowuje się indywidualne referencje. Po modelowaniu i porównaniu w Godocie właściciel akceptuje model przed budową sceny."
+  ],
+  "blockers": [
+    "Ujęcia komnat i schematy pokazują proponowane sąsiedztwo stref. Drożność, rzeczywiste wymiary, tyły modułów i widoczność po obrocie kamery wymagają późniejszej próby w silniku.",
+    "Wizerunek sędzi B ma skromniejszy obrys niż pozostałe dominanty. Proszę ocenić, czy urząd, pieczęć i światło wystarczą do rozpoznania bossa z kamery strategicznej.",
+    "Wizerunki ras to szkice anatomii. Pozy, wysokość i warianty dopasowania pancerza wymagają referencji produkcyjnych po wyborze właściciela. Zwłaszcza ork i człowiek są bliscy proporcjami.",
+    "Ślady pisma generatora na niektórych marginesach oraz niedookreślone szwy i mocowania pozostają do usunięcia na wybranych referencjach indywidualnych. Próbki materiałów przedstawiają fragmenty ilustracji."
+  ],
+  "next": [
+    "Najpierw porównaj układy komnat i wskaż fragmenty architektury do zachowania. Potem oceń osobno rasy, kompletne postacie i rozdzielenie slotów. Przy MIX podaj identyfikatory źródłowych plansz i elementów.",
+    "Przekaż JSON lub widoczny tekst do rozmowy. Dopiero jawna decyzja dla konkretnego składnika otwiera przygotowanie jego referencji indywidualnej."
+  ],
+  "tests": [
+    {
+      "name": "Lokalna generacja",
+      "status": "PASS",
+      "evidence": "222 zakończonych wywołań 2D, łącznie 1012.0 s czasu na serwerze. Płatne API 0 zł.",
+      "file": "generacje.json"
+    },
+    {
+      "name": "Plansze i selekcja",
+      "status": "PASS",
+      "evidence": "17 pełnowymiarowych plansz. Sprawdzono ID, rozdzielczości, hashe obrazów i przypisania komórek. Uwagi do jakości znajdują się w kontrola.json.",
+      "file": "kontrola.json"
+    },
+    {
+      "name": "Raport w ramce przeglądarki",
+      "status": "PASS",
+      "evidence": "Sprawdzono 17 różnych obrazów, widok rodzin, zbliżenie, dwie szerokości, pusty formularz i eksport trzech zakresów decyzji z uwagami.",
+      "file": "test-raportu.json"
+    },
+    {
+      "name": "Godot i nowe modele",
+      "status": "NOT RUN",
+      "evidence": "Ocena tej iteracji obejmuje koncepcje 2D. Ścieżki gry i zasoby sceny porównano z checkpointem S01A."
+    },
+    {
+      "name": "Odbiór artystyczny właściciela",
+      "status": "NOT RUN",
+      "evidence": "Każda kategoria, plansza i element pozostają do niezależnego odbioru."
+    }
+  ],
+  "review_files": [
+    {
+      "source": "reports/ART-004/analiza.md",
+      "group": "tests"
+    },
+    {
+      "source": "reports/ART-004/kontrola.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/ART-004/generacje.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/ART-004/test-raportu.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-ROOM-A.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-OBJECTS-A.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-CHARACTERS-A.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-ARMOR-A.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-WEAPONS-A.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-ROOM-B.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-OBJECTS-B.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-CHARACTERS-B.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-ARMOR-B.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-WEAPONS-B.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-ROOM-C.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-OBJECTS-C.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-CHARACTERS-C.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-ARMOR-C.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-WEAPONS-C.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-RACES.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/ART-004/concepts/ART-004-PROGRESSION.webp",
+      "group": "concepts"
+    }
+  ]
+}

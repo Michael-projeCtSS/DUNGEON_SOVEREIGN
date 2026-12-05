@@ -4,6 +4,8 @@ Izometryczna strategia fantasy typu reverse MMORPG. Gracz projektuje loch z pers
 
 ## Stan projektu
 
+ART-004 jest bieżącym etapem odbioru oprawy. Właściciel skierował do przeprojektowania grafikę, postacie i układ S01A. Atlas zawiera 17 koncepcji komnat, wyposażenia i modularnych bohaterów. [Otwórz atlas ART-004](reports/ART-004/index.html)
+
 Wersja S01A zawiera grywalną komnatę 9 × 9 pól. Gracz stawia i rozbiera ściany, cofa operacje oraz ogląda sześć testowych postaci z obrotowej kamery strategicznej. Gra chroni ostatnie przejście od wejścia do podestu bossa. Postacie służą ocenie skali i ról. Walka i trwała symulacja bohaterów są zaplanowane na kolejne iteracje.
 
 ![Komnata z działającej sceny Godota](reports/SPRINT-01A/native/ortho.webp)
@@ -20,7 +22,7 @@ WASD lub strzałki przesuwają względem kamery. Q/E obraca widok. Przytrzymaj �
 
 ## Roadmapa
 
-1. S01 i S01A — interaktywna komnata, obrotowa kamera i teksturowane postacie, w odbiorze właściciela.
+1. S01 i S01A — działający prototyp techniczny komnaty i obrotowej kamery. ART-004 — wybór nowej oprawy w 2D przed indywidualnymi referencjami i modelami.
 2. S02–S04 — trwała drużyna pięciu bohaterów, pierwsze starcie i powtórna wizyta po zdobyciu łupu.
 3. Po ocenie vertical slice — gospodarka, rywalizujący władcy i rozgałęziona kampania. Multiplayer jest kierunkiem późniejszym.
 

@@ -1,0 +1,247 @@
+{
+  "owner_approval": "pending",
+  "plates": [
+    {
+      "id": "ART-004-ROOM-A",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 5,
+      "size": [
+        1930,
+        1040
+      ],
+      "sha256": "b4cd4c4d838ed6d22554c9c8e03ee6f80589e8808763404fedf96591aebe44be",
+      "observation": "Warsztat jazu ma belki nad strefą pracy, koło przy ścianie i ciepły plac odpraw. Galerię dowódcy wskazuje schemat."
+    },
+    {
+      "id": "ART-004-ROOM-B",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 5,
+      "size": [
+        1930,
+        1040
+      ],
+      "sha256": "534c0e8e007abf2aa69a5b6e63bd3d6635e8d233e07f9336885bec88291c39e2",
+      "observation": "Sucha nawa, boczna ława i chłodne sklepienia. Miejscowo przemalowano kanał, przywracając plac walki i uwspólniając światło posadzki."
+    },
+    {
+      "id": "ART-004-ROOM-C",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 5,
+      "size": [
+        1930,
+        1040
+      ],
+      "sha256": "56664def68ee723af6933ce3cdcb848b3ccf7c81dc040e0c2d87b7f6fa6c4496",
+      "observation": "Kanał, schody i półkoliste tarasy organizują wnętrze. W kolejnym etapie trzeba wyznaczyć szerokość suchego przejścia przy przelewie."
+    },
+    {
+      "id": "ART-004-OBJECTS-A",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 20,
+      "size": [
+        2022,
+        1709
+      ],
+      "sha256": "cd59e58526a0a30a7cf0746d180d242531010f5b9f9b47855c04acc4975ffab7",
+      "observation": "15 elementów i 5 próbek. Rytm okuć i czerwona tkanina łączą wrota, kasetę i sztandar."
+    },
+    {
+      "id": "ART-004-OBJECTS-B",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 20,
+      "size": [
+        2022,
+        1709
+      ],
+      "sha256": "67b982cbca4ca4f4f5fb9e38b323e99ef6c2422fbe32d7091be0b4e442778e4b",
+      "observation": "15 elementów i 5 próbek. Prasa pieczętna i pulpit wyjaśniają przeznaczenie sali. Półka w ścianie wymaga dopracowania grubości korpusu."
+    },
+    {
+      "id": "ART-004-OBJECTS-C",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 20,
+      "size": [
+        2022,
+        1709
+      ],
+      "sha256": "09d7d11ad03d231d52189a0a421098cd4fa3353cb221a85afe0350490bd357a6",
+      "observation": "15 elementów i 5 próbek. Łącznikiem rodziny jest mosiądz, jasny kamień i śliwkowa tkanina. Narożnik nadal pokazuje fragment dziedzińca."
+    },
+    {
+      "id": "ART-004-CHARACTERS-A",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 10,
+      "size": [
+        2022,
+        1514
+      ],
+      "sha256": "ab46e12bce6f5d50651b0418513959ed2c2b0711d53dc5f27f3781459dc96c15",
+      "observation": "Pięciu mieszkańców i pięcioro przybyszy. Cieśla, mierniczy i łowczyni mają odmienne narzędzia. Poprawiono kolor skóry i twarz tanka."
+    },
+    {
+      "id": "ART-004-CHARACTERS-B",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 10,
+      "size": [
+        2022,
+        1514
+      ],
+      "sha256": "e42338b096c5175066cb5dfdc349de1bbaabb78a3d17e7fd6462ca50fbaa2017",
+      "observation": "Pięciu mieszkańców i pięcioro przybyszy. Wariant sędzi z dodatkową dłonią odrzucono. Wybrany szkic ma dwie widoczne dłonie."
+    },
+    {
+      "id": "ART-004-CHARACTERS-C",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 10,
+      "size": [
+        2022,
+        1514
+      ],
+      "sha256": "de5725dad8b545bdb3f05da05e6e31114ee719ae2592d3b41405e0d46656c2ec",
+      "observation": "Pięciu mieszkańców i pięcioro przybyszy. Kustoszkę wyróżniają proporcje i kostur, strażniczkę z łukiem wyizolowano z wnętrza."
+    },
+    {
+      "id": "ART-004-RACES",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 4,
+      "size": [
+        1630,
+        881
+      ],
+      "sha256": "6b911461bac362afd305c68855811851ad9380d33c0a5719a43616569c821992",
+      "observation": "Cztery bazy z widocznymi twarzami i odsłoniętymi kończynami. Wymieniono karykaturalny wariant orczycy. Różnice krasnoludki i zmarłego są wyraźniejsze niż orczycy i człowieka."
+    },
+    {
+      "id": "ART-004-ARMOR-A",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 9,
+      "size": [
+        1238,
+        1474
+      ],
+      "sha256": "3339bb7019dc9f93cb161194ee34607c0da1e146e43d712701dcafec1dfaf443",
+      "observation": "Dziewięć części. Okucia, czerwona skóra i czernione płyty powtarzają się. Naramienniki wyodrębniono i zestawiono w parę."
+    },
+    {
+      "id": "ART-004-ARMOR-B",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 9,
+      "size": [
+        1238,
+        1474
+      ],
+      "sha256": "b1c9ee4bf2b2fc66e14523e933e84c616d9fdab0b476205eccf95fd37fc79e9b",
+      "observation": "Dziewięć części. Zamknięty profil hełmu i chłodny metal są spójne ze strażą archiwum. Rękawica i but pokazane z jednej strony."
+    },
+    {
+      "id": "ART-004-ARMOR-C",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 9,
+      "size": [
+        1238,
+        1474
+      ],
+      "sha256": "1f65b544b034afc2ea8d536b981a18884f7bba3633e2417d9120f018abd8b7d4",
+      "observation": "Dziewięć części. Mosiężne krawędzie i śliwkowe warstwy są rozpoznawalne oddzielnie. Płyty tułowia wymagają rozdzielenia na złączach do animacji."
+    },
+    {
+      "id": "ART-004-WEAPONS-A",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 5,
+      "size": [
+        2022,
+        796
+      ],
+      "sha256": "51527eb602fd7a9406433d1db382fa3c213e7ec3f7cbe661ab1223fa7ebafd71",
+      "observation": "Pięć osobnych przedmiotów. Młot i pion pomiarowy przekładają funkcję jazu na broń i fokus."
+    },
+    {
+      "id": "ART-004-WEAPONS-B",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 5,
+      "size": [
+        2022,
+        796
+      ],
+      "sha256": "766e61b5a51a2d1ec340ec044dd65d51dfc76cd2d8e9d2bba80444518ab57d23",
+      "observation": "Pięć osobnych przedmiotów. Ciemny metal i prostokątna pieczęć powracają na tablicy, amulecie i tarczy."
+    },
+    {
+      "id": "ART-004-WEAPONS-C",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 5,
+      "size": [
+        2022,
+        796
+      ],
+      "sha256": "b45f0b49335b4c1794d1d1df6991a25e5378622a6f986c87ad2434becdb235cd",
+      "observation": "Pięć osobnych przedmiotów. Przedłużono trzon kostura i dodano dolne okucie. Soczewka i talizman zachowują bursztynowy akcent."
+    },
+    {
+      "id": "ART-004-PROGRESSION",
+      "status": "PASS",
+      "scope": "Sprawdzenie zawartości planszy do oceny",
+      "elements": 5,
+      "size": [
+        2022,
+        861
+      ],
+      "sha256": "9ae437f7fa5bb40e8a4783730f111c0693208e52fa47f1271e1624a29387149a",
+      "observation": "Pięć stopni jakości jednej postaci. Zmieniają się przekrój kołnierza, podział warstw, pas i zasobniki. Twarz zachowano poprzez maskę odzieży."
+    }
+  ],
+  "progression_source_pixel_checks": {
+    "twarz": {
+      "rect": [
+        247,
+        85,
+        310,
+        167
+      ],
+      "sha256": "fb9f5a28cef313c12f47cc98d05430feff409db3e5026f4959d11ae60209690e",
+      "identical_tiers": 5
+    },
+    "dłoń": {
+      "rect": [
+        125,
+        400,
+        153,
+        437
+      ],
+      "sha256": "3da97bffd9ecedbbc7c4bbda3eda99ec4181ca1761d34848cd0c3ed1e442974d",
+      "identical_tiers": 5
+    },
+    "but": {
+      "rect": [
+        196,
+        692,
+        230,
+        732
+      ],
+      "sha256": "04fa9a92deb0cfeb53f517f1be3b2ee80ac59dccec7f73293442380cda05c5f8",
+      "identical_tiers": 5
+    }
+  },
+  "limitations": [
+    "Ujęcia komnat i schematy pokazują proponowane sąsiedztwo stref. Drożność, rzeczywiste wymiary, tyły modułów i widoczność po obrocie kamery wymagają późniejszej próby w silniku.",
+    "Wizerunek sędzi B ma skromniejszy obrys niż pozostałe dominanty. Proszę ocenić, czy urząd, pieczęć i światło wystarczą do rozpoznania bossa z kamery strategicznej.",
+    "Wizerunki ras to szkice anatomii. Pozy, wysokość i warianty dopasowania pancerza wymagają referencji produkcyjnych po wyborze właściciela. Zwłaszcza ork i człowiek są bliscy proporcjami.",
+    "Ślady pisma generatora na niektórych marginesach oraz niedookreślone szwy i mocowania pozostają do usunięcia na wybranych referencjach indywidualnych. Próbki materiałów przedstawiają fragmenty ilustracji."
+  ]
+}

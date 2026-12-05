@@ -1,5 +1,11 @@
 # Historia zmian
 
+## ART-004 · 05.12.2026
+
+- Trzy rodziny koncepcyjne z odrębną architekturą, kulturą i obsadą. Siedemnaście plansz obejmuje również osobne rasy, sloty pancerzy, uzbrojenie i progresję tej samej postaci.
+- Karta ART-004 pozwala porównać rodziny i przekazać decyzję w sprawie pojedynczego elementu. Eksporter przygotowuje paczkę z pełnymi planszami i dowodami.
+- Ustalono kolejność akceptacji koncepcji i modeli oraz wymagania dla modularnych bohaterów. Gra i kamera pozostają na wersji S01A.
+
 ## Studio 0.3 · 05.12.2026
 
 - Pierwsza komnata startowa, moduły oryginalnego zestawu kamiennego, pięć figur drużyny i boss. Dodano kamerę, podgląd konstrukcji, rozbiórkę, cofnięcie i kontrolę osiągalności celu.

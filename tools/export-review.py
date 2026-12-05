@@ -215,10 +215,11 @@ def main():
     parser.add_argument('sprint',help='SPRINT-01A albo S01A')
     args=parser.parse_args()
     match=re.fullmatch(r'(?:SPRINT-|S)([0-9]+[A-Z]?(?:-[A-Z0-9-]+)?)',args.sprint.upper())
-    if not match:
+    art=re.fullmatch(r'ART-[0-9]+',args.sprint.upper())
+    if not match and not art:
         parser.error('Niepoprawny identyfikator sprintu')
-    tag='S'+match[1]
-    folder=ROOT/'reports'/('SPRINT-'+match[1])
+    tag=art[0] if art else 'S'+match[1]
+    folder=ROOT/'reports'/(tag if art else 'SPRINT-'+match[1])
     report=json.loads((folder/'report.json').read_text(encoding='utf-8-sig'))
     payload=collect(folder,report)
     for name in ('CHANGELOG.md','HANDOFF.md'):
@@ -226,7 +227,7 @@ def main():
     payload.update({'REVIEW.md':review_text(report),'GIT_INFO.md':git_info()})
     out=ROOT/'exports/review'
     out.mkdir(parents=True,exist_ok=True)
-    name=f'DUNGEON_SOVEREIGN_{tag}_REVIEW'
+    name=f'{tag}_REVIEW' if art else f'DUNGEON_SOVEREIGN_{tag}_REVIEW'
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         base=Path(tmp)/(name+'.zip')
         build(base,payload,tag)

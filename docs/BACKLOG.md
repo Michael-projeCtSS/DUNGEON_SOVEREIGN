@@ -9,3 +9,6 @@ S06+: rival dungeons, two factions, guilds, scouting/knowledge, pacts and counci
 Each sprint requires plan, acceptance tests, actual evidence, decision report, handoff and commit checkpoint. Stop at gate, no blind multi-sprint work.
 
 05.12.2026 · Właściciel zatwierdził C + A oraz D-010 HYBRID. S01 obejmuje pierwszą interaktywną komnatę, bez implementacji systemu trudności.
+
+## ART-004 · odbiór koncepcji
+Bieżąca bramka obejmuje 17 plansz 2D. Ocena osobno dla komnat, obiektów, postaci, ras, pancerzy, uzbrojenia i progresji. Po uzyskaniu decyzji należy zapisać wybrane ID, uwagi i elementy MIX. Utworzenie referencji indywidualnych dotyczy tylko zaakceptowanych składników. Rozbudowa sceny, generacja siatek i S02 pozostają wstrzymane.

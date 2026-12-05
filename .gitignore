@@ -39,3 +39,5 @@ exports/
 /assets/generated/s01a/*_Image_*.png
 /assets/generated/s01a/*_Image_*.png.import
 /tools/local_ai/.asset_factory.lock
+# Prywatne załączniki przekazane przez właściciela.
+/inbox/attachments/

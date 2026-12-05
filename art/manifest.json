@@ -671,6 +671,193 @@
       "approved": false,
       "license": "Grafika projektu z FLUX.1 Schnell, docs/SOURCES.md",
       "cost_extra_pln": 0
+    },
+    {
+      "id": "ART-004-ROOM-A",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-ROOM-A.webp",
+      "sha256": "b4cd4c4d838ed6d22554c9c8e03ee6f80589e8808763404fedf96591aebe44be",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-OBJECTS-A",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-OBJECTS-A.webp",
+      "sha256": "cd59e58526a0a30a7cf0746d180d242531010f5b9f9b47855c04acc4975ffab7",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-CHARACTERS-A",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-CHARACTERS-A.webp",
+      "sha256": "ab46e12bce6f5d50651b0418513959ed2c2b0711d53dc5f27f3781459dc96c15",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-ARMOR-A",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-ARMOR-A.webp",
+      "sha256": "3339bb7019dc9f93cb161194ee34607c0da1e146e43d712701dcafec1dfaf443",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-WEAPONS-A",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-WEAPONS-A.webp",
+      "sha256": "51527eb602fd7a9406433d1db382fa3c213e7ec3f7cbe661ab1223fa7ebafd71",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-ROOM-B",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-ROOM-B.webp",
+      "sha256": "534c0e8e007abf2aa69a5b6e63bd3d6635e8d233e07f9336885bec88291c39e2",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-OBJECTS-B",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-OBJECTS-B.webp",
+      "sha256": "67b982cbca4ca4f4f5fb9e38b323e99ef6c2422fbe32d7091be0b4e442778e4b",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-CHARACTERS-B",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-CHARACTERS-B.webp",
+      "sha256": "e42338b096c5175066cb5dfdc349de1bbaabb78a3d17e7fd6462ca50fbaa2017",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-ARMOR-B",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-ARMOR-B.webp",
+      "sha256": "b1c9ee4bf2b2fc66e14523e933e84c616d9fdab0b476205eccf95fd37fc79e9b",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-WEAPONS-B",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-WEAPONS-B.webp",
+      "sha256": "766e61b5a51a2d1ec340ec044dd65d51dfc76cd2d8e9d2bba80444518ab57d23",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-ROOM-C",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-ROOM-C.webp",
+      "sha256": "56664def68ee723af6933ce3cdcb848b3ccf7c81dc040e0c2d87b7f6fa6c4496",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-OBJECTS-C",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-OBJECTS-C.webp",
+      "sha256": "09d7d11ad03d231d52189a0a421098cd4fa3353cb221a85afe0350490bd357a6",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-CHARACTERS-C",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-CHARACTERS-C.webp",
+      "sha256": "de5725dad8b545bdb3f05da05e6e31114ee719ae2592d3b41405e0d46656c2ec",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-ARMOR-C",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-ARMOR-C.webp",
+      "sha256": "1f65b544b034afc2ea8d536b981a18884f7bba3633e2417d9120f018abd8b7d4",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-WEAPONS-C",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-WEAPONS-C.webp",
+      "sha256": "b45f0b49335b4c1794d1d1df6991a25e5378622a6f986c87ad2434becdb235cd",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-RACES",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-RACES.webp",
+      "sha256": "6b911461bac362afd305c68855811851ad9380d33c0a5719a43616569c821992",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-004-PROGRESSION",
+      "version": "ART-004.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-004/generacje.json",
+      "output": "reports/ART-004/concepts/ART-004-PROGRESSION.webp",
+      "sha256": "9ae437f7fa5bb40e8a4783730f111c0693208e52fa47f1271e1624a29387149a",
+      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
     }
   ]
 }

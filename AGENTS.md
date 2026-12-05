@@ -31,3 +31,6 @@ Po S01 oczekujemy na ocenę właściciela. Wcześniejszy Scope 0.2 dokumentuje z
 
 ## Zamknięcie sprintu i paczka Game Directora
 Po każdym sprincie i każdej iteracji korekcyjnej przygotuj handoff, changelog, raport i dowody. Po kontroli i synchronizacji Git wykonaj `python tools/publish-workspace.py --finalize SPRINT-XX`. Polecenie publikuje karty oraz uruchamia `tools/export-review.py`. Potwierdź integralność ZIP i działanie raportu po rozpakowaniu. Podaj właścicielowi pełną ścieżkę paczki, rozmiar i wynik weryfikacji. Archiwa są lokalne w `exports/review/`. Zasady selekcji i dzielenia materiałów opisuje docs/PRODUCTION.md. Obowiązuje w sesjach Codexa i Claude Code.
+
+## ART-004 · kolejność produkcji grafiki
+Analiza referencji → koncepcje 2D → jawny wybór właściciela dla danej grafiki lub elementu → indywidualna referencja produkcyjna dla wybranego obiektu (w razie potrzeby przód, bok, tył) → siatka 3D → obróbka w Blenderze → import do Godota → porównanie w silniku z wybranym konceptem → jawna akceptacja modelu → budowa właściwej sceny. Obie akceptacje są osobnymi bramkami. Uwagi MIX wymagają zapisania identyfikatorów składników oraz uzgodnienia wersji złożonej. Dotyczy Codexa i Claude Code.

@@ -13,3 +13,12 @@ Jeden obraz FLUX powstał z pikseli referencji C (70%) i A (30%) oraz nowego opi
 
 ## ART-003 · Obserwatorium Ćmy
 Właściciel skierował ART-002 i oprawę S01 do poprawy. C + A obowiązuje. ART-003 łączy oryginalne odgięte żebra i mosiężne skrzydła z chłodną płytą łupkową i czerwienią chorągwi. Oficjalne kadry Black Rook Hold i Darkheart Thicket służyły analizie grupowania cieni, przewężonych sylwetek i skali podpór. Referencje prowadzą do serwera wydawcy. Lokalny FLUX przygotował odrębne projektowe referencje dla Pixal3D. W grze działa sześć statycznych postaci. Przed animacją potrzebują rozdzielenia części, przeglądu topologii i riggingu. Rzeczywiste porównania dostępne są w reports/SPRINT-01A/index.html.
+
+## ART-004 · tożsamość miejsca i modularny bohater
+Właściciel skierował do przeprojektowania grafikę, postacie i rozplanowanie komnaty S01A. Działający prototyp stanowi punkt odniesienia dla mechanik i kamery. Aktualny odbiór obejmuje wyłącznie 2D. Arkusze A, B i C są propozycjami kultur, a ich wyposażenie można oceniać oddzielnie. Pełna analiza dostarczonych referencji i różnice między rodzinami są w reports/ART-004/analiza.md.
+
+Sylwetkę budujemy od rasy. Proporcja głowy do tułowia, długość przedramienia, rozstaw barków, budowa stóp i żuchwa powinny przetrwać zmianę uzbrojenia. Wygląd indywidualny obejmuje rysy, włosy, zarost, blizny, tatuaże oraz warianty barwy skóry. Klasa wpływa na postawę, animacje i charakter magii. Kultura wpływa na stop metalu, splot, krój i zdobienia. Rola tank/healer/DPS opisuje zadanie w drużynie. Tę samą rasę można obsadzić w różnych klasach i po różnych stronach wyprawy.
+
+Arkusz ras pokazuje odsłoniętą twarz, dłonie i kończyny w prostym stroju. Arkusze pancerzy, uzbrojenia i postaci pokazują odpowiednio części, osobne przedmioty i efekt złożenia. Przykład progresji ma zachować tę samą twarz i budowę ciała. Z jakością zmieniają się grubość osłon, podział płyt, sposób mocowania, obrys i wykończenie. Magia wyróżnia się własną plamą światła. Kolor rzadkości jest dodatkiem.
+
+Każdy projekt przechodzi kolejno analizę, koncepcję, wybór właściciela, indywidualne referencje, model, Blender, import, porównanie z konceptem, akceptację modelu i dopiero potem zabudowę sceny. Porównanie obejmuje sylwetkę, proporcje, twarz, materiał, liczbę części, skalę oraz odczyt z gry.

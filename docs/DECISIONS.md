@@ -20,3 +20,6 @@ OPEN: exact camera controls, starter roster size, initial character creation, ca
 Właściciel przekazał ART-002 / S01-VISUAL = REVISE oraz S01-CAMERA = REVISE. S01-PLAYABLE oczekuje na końcowy odbiór po poprawkach. Obowiązują oryginalne materiały heroic fantasy i strategiczny widok 2.5D z obrotem 360° w świecie 3D. Robocza ortografia, modele S01A i paleta Obserwatorium Ćmy pozostają propozycjami do oceny. Otwarte grupy to S01A-VISUAL, S01A-CHARACTERS, S01A-CAMERA i S01A-PLAYABLE.
 
 Właściciel wymaga lokalnej paczki ZIP dla Game Directora po każdym sprincie i korekcie, począwszy od S01A. Dozwolone materiały i kontrolę eksportu opisuje PRODUCTION.md.
+
+## ART-004 · wytyczne właściciela
+Dotychczasowe grafika, postacie i rozmieszczenie S01A nie uzyskały akceptacji. Właściciel wstrzymał modele 3D i rozbudowę sceny oraz polecił zachować mechaniki i kamerę. Nie przekazał formalnej końcowej oceny grywalności ani nowego wyboru projekcji. Rozpoczyna się odbiór rodzin 2D A/B/C oraz modularnych ras, pancerzy, uzbrojenia i progresji. W7 objaśnia wymagany rozdział warstw postaci. Lista slotów i poziomów jakości ma charakter roboczy. Następna produkcja wymaga jawnego wyboru elementów i późniejszej akceptacji modeli.
