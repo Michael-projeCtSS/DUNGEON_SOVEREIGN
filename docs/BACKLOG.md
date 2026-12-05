@@ -1,6 +1,6 @@
 # Roadmap — gated, not dates
 S00 zamknięty. Właściciel wybrał C + A i HYBRID 05.12.2026.
-S01 · komnata zaimplementowana, przetestowana i przekazana do odbioru. Otwarte S01-VISUAL, S01-CAMERA i S01-PLAYABLE.
+S01 · właściciel skierował oprawę i kamerę do poprawy. S01A · nowa komnata i kamera przekazane do odbioru. Cztery grupy decyzji S01A pozostają otwarte. S01-PLAYABLE oczekuje na wynik poprawek.
 S02: data-driven units/skills, one faction roster and 5 persistent role heroes; movement/pathfinding, encounter start/end; test roles and reproducibility.
 S03: boss threat, heal/interrupt/AoE/taunt, trap, tactics change; combat log and scripted user challenge. Establish loop.
 S04: two real loot alternatives, BiS demand, actual drop/equip and repeat run; influence/repair cost toy model, scout preview; test no duplication, demand class bias and no role violations. First vertical slice milestone.

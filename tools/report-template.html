@@ -24,7 +24,7 @@ th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertic
 </style></head><body><main>
 <header><small>$version · $status</small><h1>$title</h1><p>$summary</p>
 <nav><a href="#galeria">Galeria i wybór</a><a href="#dowody">Dowody</a><a href="#przekaz">Przekaż uwagi</a></nav></header>
-<div>$lead</div><h2>Wyniki</h2><div class="metrics">$metrics</div>
+$review_zip<div>$lead</div><h2>Wyniki</h2><div class="metrics">$metrics</div>
 <h2 id="galeria">Galeria i decyzje</h2>$choices
 <section id="przekaz"><h2>Przekaż wybór do rozmowy</h2>
 <label for="notes">Uwagi lub proponowana modyfikacja</label><textarea id="notes" rows="2"></textarea>
@@ -32,7 +32,7 @@ th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertic
 <button id="copy">Kopiuj do rozmowy</button><button id="save">Pobierz decyzje JSON</button>
 <p id="status" role="status" aria-live="polite"></p>
 <p class="muted">Wklej treść do rozmowy z agentem. Możesz też podać identyfikator wariantu i uwagi własnymi słowami. Plik JSON można pobrać po otwarciu raportu w przeglądarce. Wybory pozostają robocze do chwili przekazania.</p></section>
-<h2 id="dowody">Dowody z iteracji</h2><div class="gallery">$shots</div>
+$references<h2 id="dowody">Dowody z iteracji</h2><div class="gallery">$shots</div>
 <h2>Testy</h2><table><thead><tr><th>Test</th><th>Status</th><th>Wynik</th></tr></thead><tbody>$tests</tbody></table>
 <h2>Zmiany</h2><ul>$changes</ul><h2>Ograniczenia i otwarte sprawy</h2><ul>$blockers</ul><h2>Następne kroki</h2><ul>$next</ul></main>
 <script>

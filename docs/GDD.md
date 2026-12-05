@@ -31,3 +31,6 @@ First slice: one small dungeon, one roster, five persistent heroes, one boss, on
 
 ## S01 · zakres zrealizowany
 Pierwsza komnata demonstruje budowanie i kamerę. Boss, tank, healer oraz trzy DPS pełnią funkcję figur do oceny skali. Wybór C + A określa kierunek grafiki. System trudności HYBRID pozostaje zadaniem późniejszych iteracji.
+
+## Prezentacja strategiczna po uwagach do S01
+Pełne środowisko 3D oglądamy w strategicznej perspektywie 2.5D. Jedna płynna kamera obsługuje planowanie, widok taktyczny i bliską obserwację. Właściciel wymaga swobodnego obrotu. Ostateczna projekcja oraz parametry nachylenia oczekują na ocenę S01A.

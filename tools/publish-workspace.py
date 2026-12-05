@@ -1,16 +1,18 @@
 """Publish canonical sprint reports into a local Mr. Mak card; no network."""
-import argparse, json, shutil, re
+import argparse, json, shutil, re, subprocess, sys
 from pathlib import Path
 from datetime import date
 root=Path(__file__).resolve().parents[1]
-ap=argparse.ArgumentParser(); ap.add_argument('--workspace-root',type=Path,default=root); args=ap.parse_args()
+ap=argparse.ArgumentParser(); ap.add_argument('--workspace-root',type=Path,default=root)
+ap.add_argument('--finalize', metavar='SPRINT', help='Przy zamknięciu sprintu wyeksportuj i sprawdź paczkę Game Directora')
+args=ap.parse_args()
 ws=args.workspace_root.resolve()/'workspace'; ws.mkdir(parents=True,exist_ok=True)
 registry=ws/'workspace.json'; data=json.loads(registry.read_text(encoding='utf-8-sig')) if registry.exists() else {'entities':[]}
 folder='2026-12-05_dungeon-sovereign'; dest=ws/folder; dest.mkdir(exist_ok=True)
 steps=[]
 sprint_cards=[]
 for path in sorted((root/'reports').glob('SPRINT-*')):
-    if not path.is_dir() or not re.fullmatch(r'SPRINT-[0-9]+(?:-[A-Za-z0-9-]+)?',path.name) or not (path/'index.html').is_file(): continue
+    if not path.is_dir() or not re.fullmatch(r'SPRINT-[0-9]+[A-Za-z]?(?:-[A-Za-z0-9-]+)?',path.name) or not (path/'index.html').is_file(): continue
     if any(f.is_symlink() for f in path.rglob('*')): raise SystemExit('Refuse symlink in report '+str(path))
     shutil.copytree(path,dest/path.name,dirs_exist_ok=True)
     steps.append({'name':path.name,'path':path.name+'/index.html'})
@@ -43,3 +45,5 @@ for sprint,title in sprint_cards:
         card['steps'].insert(0,{'name':sprint,'path':'index.html'})
 tmp=registry.with_suffix('.tmp'); tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); tmp.replace(registry)
 print('Workspace card published:',registry)
+if args.finalize:
+    subprocess.run([sys.executable,str(root/'tools/export-review.py'),args.finalize],check=True)

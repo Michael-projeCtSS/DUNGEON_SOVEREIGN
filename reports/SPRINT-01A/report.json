@@ -1,0 +1,691 @@
+{
+  "title": "Obserwatorium Ćmy",
+  "version": "DUNGEON SOVEREIGN · SPRINT-01A",
+  "status": "Do odbioru właściciela",
+  "workspace_card": true,
+  "summary": "Pierwsza komnata powraca jako zbrojownia astralnego regenta. Obróć kamerę wokół drużyny, zajrzyj za mury i sprawdź budowanie z nowej strony. F5 uruchamia scenes/room/first_room.tscn w Godot 4.7.2.",
+  "lead": [
+    {
+      "media": "native/porownanie.webp",
+      "title": "Ta sama komnata 9 × 9. Po lewej bazowa wersja S01, po prawej aktualna scena w Godocie."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Komnata",
+      "value": "16 modułów GLB"
+    },
+    {
+      "label": "Drużyna i boss",
+      "value": "6 modeli Pixal3D"
+    },
+    {
+      "label": "Próby viewportu",
+      "value": "30 / 30"
+    },
+    {
+      "label": "RTX 5080 · 1080p",
+      "value": "240.04 FPS"
+    },
+    {
+      "label": "Generatory lokalne",
+      "value": "299.2 s"
+    },
+    {
+      "label": "Płatne API",
+      "value": "0 zł"
+    }
+  ],
+  "choices": [
+    {
+      "id": "S01A-VISUAL",
+      "title": "Jak oceniasz komnatę i materiały?",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Przyjmuję",
+          "description": ""
+        },
+        {
+          "id": "REVISE",
+          "title": "Proszę o poprawki",
+          "description": ""
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzucam wersję",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "S01A-CHARACTERS",
+      "title": "Jak oceniasz sylwetki i detale postaci?",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Przyjmuję",
+          "description": ""
+        },
+        {
+          "id": "REVISE",
+          "title": "Proszę o poprawki",
+          "description": ""
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzucam wersję",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "S01A-CAMERA",
+      "title": "Czy przyjmujesz obsługę i roboczą projekcję kamery?",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Przyjmuję",
+          "description": ""
+        },
+        {
+          "id": "REVISE",
+          "title": "Proszę o poprawki",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "S01A-PLAYABLE",
+      "title": "Czy przyjmujesz interakcje komnaty po poprawkach?",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Przyjmuję",
+          "description": ""
+        },
+        {
+          "id": "REVISE",
+          "title": "Proszę o poprawki",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Black Rook Hold · nawa i posąg",
+      "url": "https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/DZZDUQHO40BD1471018159103.jpg",
+      "note": "Wysoki rytm podpór prowadzi wzrok w głąb nawy. W komnacie wraca jako głęboka nisza między cięższymi filarami."
+    },
+    {
+      "title": "Black Rook Hold · sylwetka przeciwnika",
+      "url": "https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/1670FQIQWK3Z1471018159079.jpg",
+      "note": "Duży znak broni i kontrast zimnej magii oddzielają przeciwnika od kamienia. Regent otrzymał szerokie płyty w kształcie skrzydeł i chłodny akcent przy podeście."
+    },
+    {
+      "title": "Black Rook Hold · szaty i nisze",
+      "url": "https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/NSBM9KNOJMZJ1471018159193.jpg",
+      "note": "Jasny kontur naramienników i zwężenie szat pozwalają rozpoznać figurę przed odczytaniem detali. U wyroczni służą temu jasne rękawy, skrzydła i długa laska."
+    },
+    {
+      "title": "Darkheart Thicket · organiczne masy",
+      "url": "https://bnetcmsus-a.akamaihd.net/cms/content_entry_media/IR6909MOUSQM1471018159560.jpg",
+      "note": "Zwarte grupy cieni i skręcone kształty ramują jaśniejsze przejście. Własny motyw architektoniczny to odgięte żebra i mosiężne skrzydła ćmy."
+    },
+    {
+      "title": "Blizzard · oryginalna galeria Legion",
+      "url": "https://news.blizzard.com/en-us/article/20243191/legion-dungeon-preview-black-rook-hold-and-darkheart-thicket",
+      "note": "Kadry źródłowe można otworzyć na serwerze wydawcy. Obrazy w raporcie i tekstury gry powstały lokalnie."
+    }
+  ],
+  "captures": [
+    {
+      "media": "art/ART-003.png",
+      "title": "ART-003 · lokalny FLUX. Ambicją jest głęboka, sklepiona sala z ciężkimi przyporami i chłodną osią magiczną."
+    },
+    {
+      "media": "native/proba-komnaty.webp",
+      "title": "Pierwsza próba S01A. Jednolite tło i gładka płyta dawały efekt płaskiej planszy."
+    },
+    {
+      "media": "native/ortho.webp",
+      "title": "Po korekcie · widok strategiczny. Łamany łupek, spokojniejszy środek, krużganek poniżej i zejście przez bramę."
+    },
+    {
+      "media": "native/taktyczny.webp",
+      "title": "Widok taktyczny · drużyna, pułapka i miejsce na budowę."
+    },
+    {
+      "media": "native/boss.webp",
+      "title": "Widok bliski · Regent. Punkt obrotu podnosi się wraz ze zbliżeniem, co zachowuje hełm w kadrze."
+    },
+    {
+      "media": "native/druzyna.webp",
+      "title": "Drużyna pięciu postaci w tej samej scenie."
+    },
+    {
+      "media": "native/bohaterowie.webp",
+      "title": "Górny rząd to oryginalne referencje FLUX. Dolny rząd to wycinki natywnych ujęć gotowych modeli w Godocie."
+    },
+    {
+      "media": "art/boss.png",
+      "title": "Referencja 2D Regenta dla Pixal3D."
+    },
+    {
+      "media": "art/arch.png",
+      "title": "Referencja 2D przęsła. W 3D tkanina i profil podcięć są płytsze niż w obrazie."
+    },
+    {
+      "media": "art/chest.png",
+      "title": "Projektowa referencja skrzyni z wcześniejszej generacji właściciela."
+    },
+    {
+      "media": "art/proba-3d.webp",
+      "title": "Pierwsza próba trzech modeli w Godocie przed rozszerzeniem produkcji drużyny. Każdy obiekt wykadrowano według jego wymiarów."
+    },
+    {
+      "media": "art/pilot-final.webp",
+      "title": "Przęsło, skrzynia i Regent. Góra to surowe GLB, dół to końcowe pliki po Blenderze przy tym samym świetle testowym. W skrzyni zachowano mapę metalu i chropowatości."
+    },
+    {
+      "media": "native/material.webp",
+      "title": "Wycinek komnaty · kamień, płótno, oryginalna skrzynia AI i ciepłe palenisko."
+    },
+    {
+      "media": "native/pelne-mury.webp",
+      "title": "Ten sam kierunek i niski kąt · pełna architektura w próbie kontrolnej."
+    },
+    {
+      "media": "native/odsloniete.webp",
+      "title": "Cutaway włączony · wejście i bohaterowie widoczni zza frontowej ściany."
+    },
+    {
+      "media": "native/azymut-0.webp",
+      "title": "Kierunek 0° · pełna wysokość murów po przeciwnej stronie."
+    },
+    {
+      "media": "native/azymut-90.webp",
+      "title": "Kierunek 90° · pełna wysokość murów po przeciwnej stronie."
+    },
+    {
+      "media": "native/azymut-180.webp",
+      "title": "Kierunek 180° · pełna wysokość murów po przeciwnej stronie."
+    },
+    {
+      "media": "native/azymut-270.webp",
+      "title": "Kierunek 270° · pełna wysokość murów po przeciwnej stronie."
+    },
+    {
+      "media": "native/perspektywa.webp",
+      "title": "Porównanie z widokiem strategicznym · perspektywa 38° uwydatnia wejście i pomniejsza odległego bossa."
+    },
+    {
+      "media": "native/gl_compatibility.webp",
+      "title": "OpenGL Compatibility · robocze oświetlenie, czytelna faktura podłogi i granica światła przy pochodniach."
+    },
+    {
+      "media": "native/forward_plus.webp",
+      "title": "Vulkan Forward+ · ta sama kamera, światła i materiały. Gładsza, jaśniejsza posadzka, mniejszy kontrast pęknięć."
+    },
+    {
+      "media": "native/budowa-podglad.webp",
+      "title": "Po obrocie o 136° · prawidłowy podgląd konstrukcji."
+    },
+    {
+      "media": "native/budowa-zajete.webp",
+      "title": "Zajęta krawędź · podgląd błędu i komunikat HUD."
+    },
+    {
+      "media": "native/budowa.webp",
+      "title": "Moduł stoi na wskazanej krawędzi."
+    },
+    {
+      "media": "native/cofniecie.webp",
+      "title": "Ta sama pozycja po cofnięciu operacji."
+    },
+    {
+      "media": "native/kamera.mp4",
+      "title": "Godot Movie Maker · pełny obrót, nachylenie, dojście do bliższego widoku, budowa i cofnięcie. Wejście podane automatycznie do viewportu. 12,625 s, 1280 × 720, 24 kl./s."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Import i start sceny",
+      "status": "PASS",
+      "evidence": "Czysta kopia z indeksu Git. Godot odtworzył 24 mapy osadzone w GLB. Import i 120 klatek sceny głównej bez błędów.",
+      "file": "native/czysty-import.json"
+    },
+    {
+      "name": "Logika S01",
+      "status": "PASS",
+      "evidence": "18 asercji. Budowa, usuwanie, cofnięcie, rezerwacje i ochrona ostatniej trasy.",
+      "file": "native/logika.json"
+    },
+    {
+      "name": "Wejście, HUD, widoczność",
+      "status": "PASS",
+      "evidence": "30 prób viewportu. Obrót E 409.5°. Q/E i ŚPM, pan względem widoku, granice nachylenia i zoomu, reset, cztery kierunki i dwie projekcje. Rozbiórka po trafieniu w podniesioną część muru. Kliknięcia w HUD i podczas przeciągania zachowują stan.",
+      "file": "native/interakcje.json"
+    },
+    {
+      "name": "Źródła, geometria i materiały",
+      "status": "PASS",
+      "evidence": "Wszystkie powierzchnie szesnastu GLB mają materiał. Osiem teksturowanych modeli AI po obróbce, osiem proceduralnych. Per model policzono trójkąty z indeksów trójkątów w końcowym GLB.",
+      "file": "native/assets.json"
+    },
+    {
+      "name": "FLUX i Pixal3D",
+      "status": "PASS",
+      "evidence": "11 nowych obrazów i 7 nowych modeli. Skrzynia wykorzystuje wcześniejszy model. Czasy pochodzą z historii wykonania serwera.",
+      "file": "art/generacje.json"
+    },
+    {
+      "name": "ART-003",
+      "status": "PASS",
+      "evidence": "1024 × 1024, seed 53003, denoise 0,82, wejście ART-002, lokalny checkpoint FLUX.1 Schnell FP8.",
+      "file": "art/ART-003-image.json"
+    },
+    {
+      "name": "Compatibility · limit 240",
+      "status": "PASS",
+      "evidence": "1920 × 1080 odczyt z bufora. 20.001 s po 2 s rozgrzewki, VSync wyłączony. Średnio 240.04 FPS, p99 4.233 ms, maksimum 5.650 ms. 11 budów, 10 cofnięć, 0 klatek powyżej 33,33 ms. Do 1182 wywołań rysowania i 1,236,494 prymitywów w klatce. Szczyt RAM procesu 263 MiB. Cały GPU 11717–12045 MiB. Estymacja alokacji silnika 144 MiB.",
+      "file": "native/perf-gl_compatibility-240.json"
+    },
+    {
+      "name": "Compatibility · bez limitu",
+      "status": "PASS",
+      "evidence": "1920 × 1080 odczyt z bufora. 20.001 s po 2 s rozgrzewki, VSync wyłączony. Średnio 829.60 FPS, p99 1.835 ms, maksimum 5.443 ms. 11 budów, 10 cofnięć, 0 klatek powyżej 33,33 ms. Do 1182 wywołań rysowania i 1,236,494 prymitywów w klatce. Szczyt RAM procesu 263 MiB. Cały GPU 11761–12012 MiB. Estymacja alokacji silnika 146 MiB.",
+      "file": "native/perf-gl_compatibility-0.json"
+    },
+    {
+      "name": "Forward+ · limit 240",
+      "status": "PASS",
+      "evidence": "1920 × 1080 odczyt z bufora. 20.001 s po 2 s rozgrzewki, VSync wyłączony. Średnio 240.04 FPS, p99 4.217 ms, maksimum 4.437 ms. 11 budów, 10 cofnięć, 0 klatek powyżej 33,33 ms. Do 125 wywołań rysowania i 1,235,630 prymitywów w klatce. Szczyt RAM procesu 566 MiB. Cały GPU 11701–12369 MiB. Estymacja alokacji silnika 285 MiB.",
+      "file": "native/perf-forward_plus-240.json"
+    },
+    {
+      "name": "Porównanie z S01",
+      "status": "PASS",
+      "evidence": "S01 przy tej samej rozdzielczości, limicie i obciążeniu wejściowym osiągnął 240,04 FPS, p99 4,237 ms. Pomiar mierzy odstępy pętli renderowanej sceny. Obiektów i świateł przybędzie wraz z rozwojem lochu."
+    },
+    {
+      "name": "Film z silnika",
+      "status": "PASS",
+      "evidence": "Sprawdzono próbki obrazu i strumień H.264. 303 rzeczywiste klatki z renderera Godota.",
+      "file": "native/film.json"
+    },
+    {
+      "name": "Raport w ramce przeglądarki",
+      "status": "PASS",
+      "evidence": "Dekodowanie wszystkich obrazów, MP4, odnośniki lokalne, cztery puste grupy, tekst decyzji z uwagą, kopia JSON, reset wyboru i dwie szerokości.",
+      "file": "native/test-raportu.json"
+    },
+    {
+      "name": "Rozpakowana paczka Game Directora",
+      "status": "PASS",
+      "evidence": "Chrome otworzył index.html z lokalnego dysku. Zdekodował 27 obrazów i film 1280 × 720, odczytał cztery puste grupy. Porównano bajty natywnych ujęć, kategorie materiałów oraz szczegółowe wyniki w report.json.",
+      "file": "native/test-paczki.json"
+    },
+    {
+      "name": "Odbiór właściciela i interakcja w oknie Mr. Mak",
+      "status": "NOT RUN",
+      "evidence": "Osobna karta została opublikowana w rejestrze Workspace. Formularz można też otworzyć bezpośrednio w przeglądarce. Ocenę komfortu i jakości wydaje właściciel."
+    },
+    {
+      "name": "VRAM procesu według sterownika",
+      "status": "NOT RUN",
+      "evidence": "Osobno zapisano estymację alokacji Godota oraz zużycie całego GPU próbkowane przez nvidia-smi. Sterownik nie dostarczył oddzielnego, zweryfikowanego odczytu procesu."
+    }
+  ],
+  "changes": [
+    "Sterowanie: WASD lub strzałki przesuwają względem kamery. Q/E obraca o dowolny kąt. Przeciąganie ŚPM reguluje azymut i nachylenie, PgUp/PgDn zmieniają samo nachylenie. Kółko przybliża i oddala. R przywraca pełny widok.",
+    "1 wybiera budowę, 2 rozbiórkę. LPM wskazuje moduł lub krawędź. Z cofa, Esc lub PPM anuluje. Na pasku dostępne są te same działania.",
+    "Kamera obejmuje trzy skale obserwacji w jednej scenie. Wysokość widoku przy punkcie obrotu obejmuje 4,2–29 m, nachylenie 24–74°. Parametry można zmieniać na węźle Camera. Prezentacyjne obniżanie ścian uwzględnia kierunek widzenia i promień pomiędzy obserwatorem a postacią.",
+    "Kierunek C + A zachowuje regularny plan i ciepłe światło. Obraz ART-003 przekłada się na ćmę w profilach przęseł, ochłodzone wnęki, mosiężną posadzkę i szerokie naramienniki Regenta. Wstępną jednolitą posadzkę zastąpiła mieszanina dwóch lokalnych tekstur.",
+    "Rekomendacja wykonawcza: pozostawić roboczo ortografię i Compatibility. Ortografia utrzymuje podobną wielkość obu krańców sali i czytelność dalekiego celu. Forward+ poprawił grupowanie wywołań rysowania, ale zmienił odcień i kontrast posadzki oraz zwiększył pamięć procesu. Ostateczny wybór kamery należy do właściciela.",
+    "Punkt odniesienia S01 to 2ba583d. Kod, modele i natywne dowody S01A zapisano w e458cf1b8b2b458e4e2f7cef1c224bc587ae73d9. Pełny hash zamknięcia raportu i synchronizację gałęzi main zawiera GIT_INFO.md w paczce."
+  ],
+  "blockers": [
+    "Z góry nadal wyczuwalny jest kwadratowy obrys i rytm powtarzanych przęseł. ART-003 ma większą głębię sklepień, mocniejsze cienie i bardziej organiczne przejścia między salą a otoczeniem. Jego układ wejścia i liczba widocznych bohaterów nie odtwarzają dokładnie danych komnaty.",
+    "W zbliżeniu rękawice, dłonie i cienkie części uzbrojenia tracą część kształtu z ilustracji. Modele mają pozy statyczne, UV i punkt oparcia przy stopach. Retopologia pod deformacje, rozdzielenie broni, rig i animacje wymagają osobnego etapu. Łucznik i tank mają mniejszy kontrast z kamieniem w pełnym oddaleniu.",
+    "Przy obniżeniu całej strony komnaty widać spłaszczony profil ozdób muru. Wygląd palenisk, sztandarów i stopni jest nadal prostszy niż w generowanej architekturze. Efekty magii i ognia są statyczne.",
+    "Pomiary dotyczą jednej komnaty i automatycznego wejścia. S01-PLAYABLE oczekuje na końcowy odbiór po poprawkach."
+  ],
+  "next": [
+    "W Godocie uruchom F5. Obejrzyj drużynę przy dwóch wysokościach, obróć widok za wejście i spróbuj zbudować oraz rozebrać ścianę.",
+    "Wybierz osobno grafikę, postacie, kamerę i grywalność. W uwagach wskaż konkretny kadr lub rolę i wklej widoczną treść decyzji do rozmowy. S02 oczekuje na osobny zakres."
+  ],
+  "review_archive": "exports/review/DUNGEON_SOVEREIGN_S01A_REVIEW.zip",
+  "review_files": [
+    {
+      "source": "reports/SPRINT-01A/native/assets.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/azymut-0.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/azymut-180.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/azymut-270.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/azymut-90.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/bohaterowie.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/boss.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/budowa-podglad.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/budowa-zajete.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/budowa.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/cofniecie.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/czysty-import.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/druzyna.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/duelist.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/film.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/forward_plus.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/gl_compatibility.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/godot-import.txt",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/godot-smoke.txt",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/healer.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/interakcje.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/kamera.mp4",
+      "group": "videos"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/logika.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/mage.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/material.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/odsloniete.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/ortho.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/pelne-mury.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/perf-forward_plus-240.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/perf-gl_compatibility-0.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/perf-gl_compatibility-240.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/perspektywa.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/porownanie.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/proba-komnaty.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/ranger.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/taktyczny.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/tank.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/test-raportu.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/arch-finish.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/arch-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/arch-mesh.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/arch.png",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/ART-003-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/ART-003.png",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/basalt-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/basalt.png",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/boss-finish.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/boss-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/boss-mesh.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/boss.png",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/chest-finish.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/chest-source.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/chest.png",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/duelist-finish.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/duelist-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/duelist-mesh.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/duelist.png",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/floor-paint-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/floor-paint.png",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/generacje.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/healer-finish.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/healer-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/healer-mesh.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/healer.png",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/mage-finish.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/mage-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/mage-mesh.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/mage.png",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/pilot-final.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/proba-3d.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/ranger-finish.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/ranger-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/ranger-mesh.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/ranger.png",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/stone-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/stone.png",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/tank-finish.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/tank-image.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/tank-mesh.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/SPRINT-01A/art/tank.png",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/SPRINT-01/native/01-komnata.png",
+      "group": "screenshots",
+      "name": "S01-komnata.png"
+    },
+    {
+      "source": "reports/SPRINT-01A/native/test-paczki.json",
+      "group": "tests"
+    }
+  ]
+}

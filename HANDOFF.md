@@ -1,28 +1,30 @@
-# Handoff · Studio 0.3 / S01
+# Handoff · S01A / Obserwatorium Ćmy
 
-**Codex, 05.12.2026. Pierwsza komnata jest gotowa do testu właściciela.** Zakończono zakres S01. Dalsza praca wymaga decyzji w raporcie.
+**Codex, 05.12.2026. Iteracja korekcyjna gotowa do odbioru.** Właściciel skierował oprawę ART-002 i kamerę S01 do poprawy. Końcowy odbiór grywalności zależy od oceny S01A.
 
-## Uruchomienie i ocena
+## Uruchomienie
 
-Otwórz projekt w Godot 4.7.2 i naciśnij F5. Scena startowa to `scenes/room/first_room.tscn`. W otwartym edytorze sprawdzono polecenie Start projektu i odczytano żywy węzeł FirstRoom. WASD/strzałki przesuwają kamerę, kółko zmienia zoom, R resetuje. 1 buduje, 2 rozbiera, LPM wskazuje krawędź, Z cofa, Esc/PPM anuluje. Stan budowy jest lokalny dla jednego uruchomienia.
+Otwórz `project.godot` w Godot 4.7.2 i naciśnij **F5**. Scena startowa to `scenes/room/first_room.tscn`. WASD i strzałki przesuwają względem kamery, Q/E obraca, przeciąganie środkowym przyciskiem zmienia azymut i nachylenie. PgUp/PgDn zmieniają kąt, kółko reguluje zoom, R resetuje. 1 buduje, 2 rozbiera, LPM wybiera krawędź lub mur, Z cofa, Esc lub PPM anuluje. Stan konstrukcji dotyczy jednego uruchomienia.
 
-Raport: `reports/SPRINT-01/index.html`. Karta Workspace **Pierwsza grywalna komnata**, również zakładka **Dungeon Sovereign → SPRINT-01**. Natywne obrazy, MP4 i pomiary są w `reports/SPRINT-01/native/`; ART-002 i parametry w `reports/SPRINT-01/art/`. Karty lokalne można odtworzyć przez `python tools/publish-workspace.py`.
+## Przegląd dla właściciela i Game Directora
 
-## Git i źródła
+- Raport `reports/SPRINT-01A/index.html`. Osobna karta Workspace **Obserwatorium Ćmy** oraz zakładka **Dungeon Sovereign → SPRINT-01A**. Galeria i klip z silnika są w podkatalogu native, ART-003 i szczegółowe metryki generowania w art.
+- Paczka `exports/review/DUNGEON_SOVEREIGN_S01A_REVIEW.zip`. Rozpakuj całość i otwórz index.html. REVIEW.md zawiera rekomendację i pytania do właściciela. GIT_INFO.md podaje dokładny commit zamknięcia oraz wynik odczytu zdalnej gałęzi w chwili eksportu.
+- Poprzednie raporty SPRINT-00 i SPRINT-01 zachowano. Baza S01 to `2ba583ddc22105870efc22495ef76a6750ea9afe`. Checkpoint sceny, modeli i dowodów S01A to `e458cf1b8b2b458e4e2f7cef1c224bc587ae73d9`. Handoff oraz eksporter należą do następującego po nim commitu zamknięcia. Publiczny origin to https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN, gałąź main.
 
-Publiczny origin: https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN.git, main. S00 z decyzjami: `bcf3c8581950dd7b0a122649961d9eaf21df4c3e`. Checkpoint sceny S01 i dowodów: `e2229812895ed9e0385704edf675971c7b22c65e`. Końcowy commit dokumentacji zawiera ten handoff; jego identyfikator odczytaj przez `git rev-parse HEAD`. Po przejęciu uzyskaj lock, wykonaj fetch i porównaj z origin/main. Claude Code był wyłączony z prac; nie uruchamiano równoległego agenta.
+## Zmiany i dowody
 
-Zmiany: modularne skrypty i shader w `scenes/room/`, scena główna w `project.godot`, 15 GLB i manifest, generator Blendera, dwuobrazowy skrypt Asset Factory, cztery skrypty prób w `tools/godot/s01_*.gd`, generator HTML i publikator Workspace, README, changelog i dokumentacja projektu. Audyt publikacji i źródła zewnętrzne opisano w `docs/SOURCES.md`. Modele AI, prywatne ustawienia oraz surowa skrzynia pozostały lokalne.
+16 GLB w assets/generated/s01a, wyjściowe siatki i materiały w art/manifest.json. Osiem modeli AI obejmuje przęsło, skrzynię i sześć postaci. Osiem modułów proceduralnych obejmuje płytę, ścianę, filar, bramę, pochodnię, podest, sztandar i pułapkę. Generator lokalny to tools/local_ai/s01a_factory.py. Obróbka i generatory są w tools/blender. Obce kadry referencyjne wskazano linkami do wydawcy.
 
-## Wyniki i ograniczenia
+- PASS dla czystego importu z indeksu Git, 120 klatek smoke, 17 testów logiki oraz 30 prób wejścia i kamery w rzeczywistej scenie. Wykonano syntetyczne zdarzenia w viewporcie, w tym obrót o 409,5°, dwie projekcje i cztery strony. Kontroler i cutaway są w scenes/room, skrypty testów i filmu w tools/godot. Na stanowisku właściciela nie przeprowadzono odbioru przez człowieka.
+- RTX 5080, 1920 × 1080 z odczytu bufora, VSync wyłączony. Compatibility z limitem 240 przez 20 s po 2 s rozgrzewki osiągnął 240,04 FPS, p99 4,233 ms. Przy wyłączonym limicie uzyskano 829,60 FPS, p99 1,835 ms. Forward+ w osobnym procesie osiągnął 240,04 FPS, p99 4,217 ms. Pamięć RAM procesu, estymacja alokacji silnika, pamięć całej karty, liczby prymitywów i wywołań rysowania są w trzech plikach perf-*.json. VRAM procesu według sterownika pozostaje NOT RUN.
+- Klip trwa 12,625 s i zawiera 303 klatki w 1280 × 720. Galerię, formularz, widoczny tekst wyborów i zgodność pobranego JSON przetestowano w Chrome w osadzonej ramce. Rozpakowany raport otwarto także z dysku. Ręczne kliknięcie w aplikacji Mr. Mak i niezależny odbiór pozostają NOT RUN.
+- Lokalna fabryka wykonała 11 obrazów i 7 nowych modeli w 299,169 s czasu serwera łącznie. Skrzynia wykorzystuje wcześniej wygenerowany obiekt właściciela. Płatne API 0 zł. TRELLIS.2 nie był potrzebny do tej próby.
 
-- PASS S01-T01–T15 w zakresie opisanym w tabeli raportu. Oddzielne dowody dla logiki, zdarzeń GUI/viewport, obrazu z silnika oraz przeglądarki. UAT właściciela, natywne kliknięcie w Mr. Mak i niezależny review: NOT RUN.
-- RTX 5080, rzeczywisty odczyt bufora 1920 × 1080, VSync wyłączony, limit 240 FPS, 20 s po 2 s rozgrzewki. 4801 klatek, średnia 240,04 FPS, p99 4,237 ms. 11 budów i 10 cofnięć, bez błędów. W poprzednim przejściu odnotowano pojedynczą klatkę 48,223 ms. Szczegóły pamięci i liczników w performance.json.
-- Pierwsze ujęcie ujawniło zbyt jasną podłogę i ciasny zoom. Finalna wersja ma shader kamienia, poprawione światło, sztandary i widoczne wejście w zbliżeniu. Figurki nadal są uproszczone. Surowa skrzynia AI: 29 992 trójkąty; proceduralna do gry: 328. Pełne porównanie w assets.json. Lokalny podgląd surowego pliku w `.local/chest-review/audit.png`.
-- Jedna generacja ART-002 na podstawie C/A, 7,019 s na serwerze. Płatne API 0 zł. Przy preflight przejściowo wystąpił reset połączenia 10054. Kolejne wywołanie doctor oraz jedno zadanie generacji przeszły. Po testach edytor zatrzymano w trybie edycji.
+## Ograniczenia i kolejny krok
 
-## Decyzje i następny krok
+Postacie mają statyczne pozy. Przed animacją wymagają przygotowania siatek, broni i riggu. Niektóre cienkie części uzbrojenia tracą ostrość z bliska. W widoku strategicznym tank i łucznik mają niewielki kontrast względem podłogi. Obniżanie ścian odsłania grę, ale spłaszcza widoczny profil ozdób. Powtarzalność obrysu sali i przęseł jest wyraźniejsza niż w ART-003.
 
-1. Obowiązują ART-001 C + A, D-010 HYBRID i D-011 publiczny GitHub z regularnym push. Progi i balans trudności są otwarte.
-2. Właściciel ocenia osobno S01-VISUAL, S01-CAMERA i S01-PLAYABLE. Formularz ma puste grupy i widoczny tekst do przekazania w rozmowie. Bieżące modele i ART-002 czekają na odbiór.
-3. Po otrzymaniu uwag zapisać jego słowa w DECISIONS.md i uzgodnić kolejną iterację. S02 oczekuje na osobne zlecenie.
+1. Właściciel ocenia osobno S01A-VISUAL, S01A-CHARACTERS, S01A-CAMERA i S01A-PLAYABLE. Formularz początkowo pozostawia wszystkie wybory puste.
+2. Następna sesja zapisuje rzeczywiste wybory w docs/DECISIONS.md. S02 wymaga osobnego zlecenia. Obowiązują D-001–011 i ART-001 C + A.
+3. Na początku sesji sprawdź blokadę, status, fetch i zdalną gałąź. Na zakończenie publikuj kartę i paczkę według docs/PRODUCTION.md. ZIP pozostaje poza Git.

@@ -15,3 +15,8 @@ APPROVED (owner messages; implementation not implied):
 OPEN: exact camera controls, starter roster size, initial character creation, capture risk/cost, pact expiry, currencies, intervention costs, difficulty qualification metrics, save/retreat rules, art palette/UI/language localization and plot specifics. Ask only decision(s) needed for next sprint; present 2–3 alternatives with consequences, recommendation and evidence. Record owner words, date, accepted option, impact; never mark proposed as approved without explicit decision.
 
 05.12.2026 · Właściciel potwierdził zakres publikacji: „Opublikuj sprawdzone S00 i S01 na GitHubie”. S01-VISUAL, S01-CAMERA i S01-PLAYABLE oczekują na jego odpowiedź.
+
+## Odbiór S01 i wymagania produkcyjne · 05.12.2026
+Właściciel przekazał ART-002 / S01-VISUAL = REVISE oraz S01-CAMERA = REVISE. S01-PLAYABLE oczekuje na końcowy odbiór po poprawkach. Obowiązują oryginalne materiały heroic fantasy i strategiczny widok 2.5D z obrotem 360° w świecie 3D. Robocza ortografia, modele S01A i paleta Obserwatorium Ćmy pozostają propozycjami do oceny. Otwarte grupy to S01A-VISUAL, S01A-CHARACTERS, S01A-CAMERA i S01A-PLAYABLE.
+
+Właściciel wymaga lokalnej paczki ZIP dla Game Directora po każdym sprincie i korekcie, począwszy od S01A. Dozwolone materiały i kontrolę eksportu opisuje PRODUCTION.md.

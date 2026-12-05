@@ -10,3 +10,6 @@ C + A. Budujemy regularną posadzkę i czytelną kompozycję C z ciepłymi świa
 
 ## ART-002 · wykonanie do odbioru
 Jeden obraz FLUX powstał z pikseli referencji C (70%) i A (30%) oraz nowego opisu, z denoise 0,73. Natywna scena używa oryginalnych modułów GLB, zmienności pigmentu łupka i ciepłych palenisk. Przegląd przed/po i status akceptacji znajdują się w SPRINT-01.
+
+## ART-003 · Obserwatorium Ćmy
+Właściciel skierował ART-002 i oprawę S01 do poprawy. C + A obowiązuje. ART-003 łączy oryginalne odgięte żebra i mosiężne skrzydła z chłodną płytą łupkową i czerwienią chorągwi. Oficjalne kadry Black Rook Hold i Darkheart Thicket służyły analizie grupowania cieni, przewężonych sylwetek i skali podpór. Referencje prowadzą do serwera wydawcy. Lokalny FLUX przygotował odrębne projektowe referencje dla Pixal3D. W grze działa sześć statycznych postaci. Przed animacją potrzebują rozdzielenia części, przeglądu topologii i riggingu. Rzeczywiste porównania dostępne są w reports/SPRINT-01A/index.html.

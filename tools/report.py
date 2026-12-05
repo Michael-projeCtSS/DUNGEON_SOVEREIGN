@@ -60,6 +60,16 @@ def choices():
                       f'<button type="button" class="clear">Pozostaw wybór otwarty</button></fieldset>')
     return ''.join(groups)
 
+def references():
+    cards = []
+    for row in d.get('references', []):
+        url = urlparse(row['url'])
+        if url.scheme != 'https' or not url.netloc:
+            raise ValueError('Referencja wymaga adresu HTTPS')
+        cards.append(f'<article><a href="{e(row["url"])}" target="_blank" rel="noopener noreferrer">{e(row["title"])}</a>'
+                     f'<p>{e(row["note"])}</p></article>')
+    return '<h2>Referencje stylistyczne</h2><div class="gallery">'+''.join(cards)+'</div>' if cards else ''
+
 metrics = ''.join(f'<div class="metric"><small>{e(x["label"])}</small><strong>{e(x["value"])}</strong></div>' for x in d.get('metrics', []))
 tests = ''.join(f'<tr><th scope="row">{e(x["name"])}</th><td><b>{e(x["status"])}</b></td><td>{e(x["evidence"])}{evidence_link(x)}</td></tr>' for x in d.get('tests', []))
 sections = {
@@ -67,7 +77,8 @@ sections = {
     'summary': e(d['summary']), 'metrics': metrics, 'choices': choices(),
     'tests': tests, 'shots': images('captures'), 'changes': items('changes'),
     'blockers': items('blockers'), 'next': items('next'),
-    'lead': images('lead'),
+    'lead': images('lead'), 'references': references(),
+    'review_zip': ('<p><strong>Paczka dla Game Directora</strong><br><code>'+e(d['review_archive'])+'</code></p>') if d.get('review_archive') else '',
 }
 template = Path(__file__).with_name('report-template.html').read_text(encoding='utf-8')
 (p.parent / 'index.html').write_text(Template(template).substitute(sections), encoding='utf-8')
