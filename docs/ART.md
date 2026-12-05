@@ -22,3 +22,8 @@ Sylwetkę budujemy od rasy. Proporcja głowy do tułowia, długość przedramien
 Arkusz ras pokazuje odsłoniętą twarz, dłonie i kończyny w prostym stroju. Arkusze pancerzy, uzbrojenia i postaci pokazują odpowiednio części, osobne przedmioty i efekt złożenia. Przykład progresji ma zachować tę samą twarz i budowę ciała. Z jakością zmieniają się grubość osłon, podział płyt, sposób mocowania, obrys i wykończenie. Magia wyróżnia się własną plamą światła. Kolor rzadkości jest dodatkiem.
 
 Każdy projekt przechodzi kolejno analizę, koncepcję, wybór właściciela, indywidualne referencje, model, Blender, import, porównanie z konceptem, akceptację modelu i dopiero potem zabudowę sceny. Porównanie obejmuje sylwetkę, proporcje, twarz, materiał, liczbę części, skalę oraz odczyt z gry.
+
+## ART-005 · kalibracja kierunku
+Przy ocenie orka należy porównać obrys żuchwy, kark, masę rąk i długość nóg z poprzednią bazą. Ciężar wojownika niosą łopatkowe płyty barków i powracający motyw piasty. U nieumarłych sprawdzamy oczodoły, mostek i proporcje kończyn. Dzwon, łuk i obciążniki stanowią projekt tożsamości regenta. Widok strategiczny pokazuje powiązanie pięciu wnętrz. Wszystkie te decyzje artystyczne pozostają propozycjami.
+
+W ośmiokrokowym Schnell wartość denoise 0,915 w parze kontrolnej wyeliminowała obserwowalny wpływ szczegółu wejścia. Przy 0,74 pełne wejście zachowało rysunek, a pole 18 × 14 utraciło twarz i dłonie. Przy kolejnych zadaniach wymagających zgodności badaj wybrany graf, seed i zakres odszumiania. [Raport ART-005](../reports/ART-005/index.html)

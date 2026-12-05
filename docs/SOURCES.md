@@ -14,3 +14,6 @@ Materiały Blizzard stanowią odniesienie redakcyjne. Raport odsyła do oryginal
 
 ## ART-004
 Sześć obrazów World of Warcraft i schemat modularności dostarczył właściciel do prywatnej analizy. Oryginały pozostają lokalne. Receptury odwołują się do W1–W6 i odrębnie do diagramu W7. Projektowe szkice powstały w lokalnym FLUX przez Asset Factory. Kolaże robocze, cache generacji, oryginały zewnętrzne i dane lokalnego stanowiska są wyłączone z publikacji. Publiczne plansze mają własne nazwy, kompozycje i znaki, z polskimi opisami nałożonymi po przeglądzie.
+
+## ART-005
+Projektowe obrazy powstały lokalnie przez FLUX.1 Schnell FP8, przestrzenne szkice 2D, maskowanie i kompozycję. Własne obrazy ART-004 i kolorystyczne lub strukturalne cechy prywatnych W1–W7 wykorzystano w procesie. Porównania w baselines pochodzą z publicznych, wcześniej opublikowanych plansz projektu. Archiwum i repozytorium zawierają wyłącznie końcowe projektowe ilustracje oraz wycinki ART-004. Pochodzenie, parametry i testy opisują generacje.json oraz kontrola.json w raporcie ART-005.

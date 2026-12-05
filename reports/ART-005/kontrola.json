@@ -1,0 +1,127 @@
+{
+  "plates": [
+    {
+      "id": "ART-005-ORC",
+      "scope": "Gotowość planszy do oceny",
+      "status": "PASS",
+      "observation": "Żuchwa, kark, barki, dłonie i stopy tworzą szeroką, ciężką sylwetkę. ART-004 przedstawiał inną postać tej samej rasy. Zmianę najłatwiej ocenić na przejściu od skroni do obojczyka. Mocne podziały mięśni są miejscami zbyt ostre.",
+      "owner_approval": "pending",
+      "pixels": [
+        960,
+        1152
+      ],
+      "sha256": "3bd18df86e0cee4cc990c5d3fa7996aabba0c18504e87b12c5ee5883e281b899"
+    },
+    {
+      "id": "ART-005-UNDEAD",
+      "scope": "Gotowość planszy do oceny",
+      "status": "PASS",
+      "observation": "Odkryte żebra, długie przedramiona, wąska talia i odmienny blask oczu pozwalają odczytać rasę bez kostiumu. Poza odsłania pachy i dłonie. Mała głowa osłabia mimikę z daleka.",
+      "owner_approval": "pending",
+      "pixels": [
+        960,
+        1152
+      ],
+      "sha256": "b5c675983f814fe5b62d8b600f59d7d9fe993cf3fd338b6aa6dd0964ac97f323"
+    },
+    {
+      "id": "ART-005-WARRIOR",
+      "scope": "Gotowość planszy do oceny",
+      "status": "PASS",
+      "observation": "Porównanie roli wojownika. Ruk z ART-005 nosi turkusowe, warstwowe barki i młot wirnika. Zachowano obszar twarzy jego własnej bazy ART-005. Raport nie zakłada zgodności siatki ani automatycznego dopasowania wszystkich slotów.",
+      "owner_approval": "pending",
+      "pixels": [
+        960,
+        1108
+      ],
+      "sha256": "caa271bb316787f3d9a9fb95355d66fe36135c65057049e7bafe7b869da57a17"
+    },
+    {
+      "id": "ART-005-BOSS",
+      "scope": "Gotowość planszy do oceny",
+      "status": "PASS",
+      "observation": "Dzwon nad mostkiem i dłonie z odważnikami określają urząd władcy. Ciemny płaszcz daje dzwonowi tło, a arkada wyznacza pion. Osobowość bossa zależy dziś w dużej mierze od rekwizytu. Właściciel może osobno ocenić twarz i sylwetkę.",
+      "owner_approval": "pending",
+      "pixels": [
+        960,
+        1152
+      ],
+      "sha256": "142ba023c5ebdc56118a3058a3bfc18bc7f79a4eba9960bef3a3dd8b1a45fcbc"
+    },
+    {
+      "id": "ART-005-GEAR",
+      "scope": "Gotowość planszy do oceny",
+      "status": "PASS",
+      "observation": "Piasta, patynowana emalia i mosiężny rant powtarzają się na częściach. Plansza pokazuje sześć oddzielnych grup, w tym ten sam projekt młota co na wojowniku. Korpus i naramienniki na postaci są swobodniejszą interpretacją. Buty są prostsze od reszty kompletu.",
+      "owner_approval": "pending",
+      "pixels": [
+        1560,
+        1040
+      ],
+      "sha256": "f87cfb96366d33aa99d1c64db8357520ede283bf8827d8c53fa53459ec989c9b"
+    },
+    {
+      "id": "ART-005-DUNGEON",
+      "scope": "Gotowość planszy do oceny",
+      "status": "PASS",
+      "observation": "Z lewej wchodzi się przez wartownię. Kuźnia leży powyżej, plac zbiórki łączy ją z turbiną i izbą map po prawej. Drzwi i mostki utrzymano w stałych miejscach podczas lokalnych przemalowań. Zewnętrzna skała i progi przejść pozostają uproszczone. To koncept większego lochu do oceny czytelności.",
+      "owner_approval": "pending",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "sha256": "e09739cca4e68c6a8e7d63f875e46bcee3d766d2832ad70144eb17f248504a86"
+    }
+  ],
+  "ablation": [
+    {
+      "structured": "ORC-R3",
+      "field": "ORC-TEST18",
+      "seed": 620511,
+      "denoise": 0.915,
+      "steps": 8,
+      "same_output": true,
+      "rgb_mean_absolute_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "structured_input_sha256": "acc1424e6fe1ca90e5a6a1b3d49cfc36f6b28084a20558bc155e88cb5c852529",
+      "field_input_sha256": "11e842cb4290ead5812b4bbbc1c52c89fe35b5ca7ff5dbe8dff5cf201a1fd4a3",
+      "outputs": [
+        "ed5904f8f17c917916d3a6c86add3baab5cab1ed63d8e329f1251214ea317fb9",
+        "ed5904f8f17c917916d3a6c86add3baab5cab1ed63d8e329f1251214ea317fb9"
+      ]
+    },
+    {
+      "structured": "ORC-STRUCT74",
+      "field": "ORC-FIELD74",
+      "seed": 620511,
+      "denoise": 0.74,
+      "steps": 8,
+      "same_output": false,
+      "rgb_mean_absolute_error": [
+        24.025,
+        21.56,
+        24.43
+      ],
+      "structured_input_sha256": "bf8a376158e1017c04a68c1d91c8474b0ace314b933b28e437267cd170fb0dd9",
+      "field_input_sha256": "2b136cbe00217c8fedda5684345f75eae737cc8df48a4589b884fe84cdc08db2",
+      "outputs": [
+        "58b4265e965c9b4c28643c5e5ac39bd332b1283ea919351df574d6258926e537",
+        "1e442016e1641486c8369f1b34acc4889311d6e942276b19148b9d7f8364d72c"
+      ]
+    }
+  ],
+  "identity": {
+    "rect": [
+      440,
+      142,
+      522,
+      196
+    ],
+    "identical": true,
+    "sha256": "c12ce1fb6f089e75e0e612570e357b86c3380e479c14d046d4f07ff053ca1d86"
+  },
+  "decisions": "pending"
+}

@@ -1,0 +1,392 @@
+{
+  "format": "concept_atlas",
+  "version": "ART-005",
+  "title": "ART-005 · Kalibracja stylu",
+  "heading": "Kalibracja stylu",
+  "summary": "Sześć prób 2D porównanych z ART-004. Oba wizerunki Ruka łączy ta sama twarz, a komplety sprzętu i komnaty można oceniać element po elemencie.",
+  "intro": "Porównaj kształt żuchwy, podział płyt i skalę pomieszczeń. Po lewej znajduje się właściwy fragment ART-004, po prawej nowa próba. Kliknij obraz, aby obejrzeć szczegóły.",
+  "method_summary": "Przy seedzie 620511 i ośmiu krokach wejście 18 × 14 dało identyczny obraz jak pełny szkic przy denoise 0,915. Przy 0,74 pełny szkic utrzymał twarz i sylwetkę. Generacja lokalna, 0 zł.",
+  "analysis_label": "Kalibracja, dostępne wagi i alternatywy",
+  "status": "Oczekuje na decyzję właściciela",
+  "workspace_card": true,
+  "review_archive": "exports/review/ART-005_REVIEW.zip",
+  "changes": [
+    "Zarejestrowano rzeczywiste wagi i zbadano wpływ obrazu przewodniego na wynik lokalnego Schnell.",
+    "Dodano sześć koncepcji, porównania z ART-004 i wybór dotyczący poszczególnych składników.",
+    "Własny motyw łopatkowej piasty łączy wyposażenie i większy kompleks jazu."
+  ],
+  "blockers": [
+    "Ork ma szeroki kark i dużą żuchwę. Ostre przejścia na mięśniach są nadal bardziej graficzne niż malarskie.",
+    "Sloty na arkuszu i ubranym wojowniku mają wspólny materiał i broń, ale nie każdy obrys płyty jest identyczny. Tarcza stanowi dodatkowy element wizerunku wojownika.",
+    "Sala zarządzania jest czytelna po stole map. Korytarze i zewnętrzna skała są uproszczone, a drożność przedstawiono koncepcyjnie."
+  ],
+  "next": [
+    "Właściciel ocenia osobno anatomię, wojownika, regenta, wyposażenie i widok lochu. Uwagi można przypisać do pojedynczego elementu.",
+    "Jeśli akceptacja będzie zależeć od wiernej wymiany pancerza między ujęciami, do rozważenia jest test jednej postaci w Klein 4B po odrębnej zgodzie."
+  ],
+  "plates": [
+    {
+      "id": "ART-005-ORC",
+      "category": "ANATOMY",
+      "family": "",
+      "title": "Ruk · mistrz jazu",
+      "media": "concepts/ART-005-ORC.webp",
+      "review": "Żuchwa, kark, barki, dłonie i stopy tworzą szeroką, ciężką sylwetkę. ART-004 przedstawiał inną postać tej samej rasy. Zmianę najłatwiej ocenić na przejściu od skroni do obojczyka. Mocne podziały mięśni są miejscami zbyt ostre.",
+      "before": {
+        "id": "ART-004-RACES",
+        "title": "Ork",
+        "media": "baselines/ART-004-ORC.webp"
+      },
+      "elements": [
+        {
+          "id": "ORC-1",
+          "label": "Żuchwa i kły"
+        },
+        {
+          "id": "ORC-2",
+          "label": "Szerokość karku"
+        },
+        {
+          "id": "ORC-3",
+          "label": "Tułów i kończyny"
+        },
+        {
+          "id": "ORC-4",
+          "label": "Malowanie skóry"
+        }
+      ]
+    },
+    {
+      "id": "ART-005-UNDEAD",
+      "category": "ANATOMY",
+      "family": "",
+      "title": "Posłaniec z Przesmyku",
+      "media": "concepts/ART-005-UNDEAD.webp",
+      "review": "Odkryte żebra, długie przedramiona, wąska talia i odmienny blask oczu pozwalają odczytać rasę bez kostiumu. Poza odsłania pachy i dłonie. Mała głowa osłabia mimikę z daleka.",
+      "before": {
+        "id": "ART-004-RACES",
+        "title": "Zmarły",
+        "media": "baselines/ART-004-UNDEAD.webp"
+      },
+      "elements": [
+        {
+          "id": "UNDEAD-1",
+          "label": "Twarz i oczodoły"
+        },
+        {
+          "id": "UNDEAD-2",
+          "label": "Klatka piersiowa"
+        },
+        {
+          "id": "UNDEAD-3",
+          "label": "Długość ramion"
+        },
+        {
+          "id": "UNDEAD-4",
+          "label": "Stopy i postawa"
+        }
+      ]
+    },
+    {
+      "id": "ART-005-WARRIOR",
+      "category": "EQUIPMENT",
+      "family": "",
+      "title": "Ruk w regaliach Łamacza Śluz",
+      "media": "concepts/ART-005-WARRIOR.webp",
+      "review": "Porównanie roli wojownika. Ruk z ART-005 nosi turkusowe, warstwowe barki i młot wirnika. Zachowano obszar twarzy jego własnej bazy ART-005. Raport nie zakłada zgodności siatki ani automatycznego dopasowania wszystkich slotów.",
+      "before": {
+        "id": "ART-004-CHARACTERS-A",
+        "title": "Mistrz jazu",
+        "media": "baselines/ART-004-WARRIOR.webp"
+      },
+      "elements": [
+        {
+          "id": "WARRIOR-1",
+          "label": "Tożsamość twarzy"
+        },
+        {
+          "id": "WARRIOR-2",
+          "label": "Naramienniki"
+        },
+        {
+          "id": "WARRIOR-3",
+          "label": "Korpus i pas"
+        },
+        {
+          "id": "WARRIOR-4",
+          "label": "Młot oraz chwyt"
+        },
+        {
+          "id": "WARRIOR-5",
+          "label": "Tarcza boczna"
+        }
+      ]
+    },
+    {
+      "id": "ART-005-BOSS",
+      "category": "DUNGEON",
+      "family": "",
+      "title": "Regent Niemego Dzwonu",
+      "media": "concepts/ART-005-BOSS.webp",
+      "review": "Dzwon nad mostkiem i dłonie z odważnikami określają urząd władcy. Ciemny płaszcz daje dzwonowi tło, a arkada wyznacza pion. Osobowość bossa zależy dziś w dużej mierze od rekwizytu. Właściciel może osobno ocenić twarz i sylwetkę.",
+      "before": {
+        "id": "ART-004-CHARACTERS-B",
+        "title": "Sędzia Bezsennej Izby",
+        "media": "baselines/ART-004-BOSS.webp"
+      },
+      "elements": [
+        {
+          "id": "BOSS-1",
+          "label": "Twarz regenta"
+        },
+        {
+          "id": "BOSS-2",
+          "label": "Dzwon i mocowanie"
+        },
+        {
+          "id": "BOSS-3",
+          "label": "Sylwetka w płaszczu"
+        },
+        {
+          "id": "BOSS-4",
+          "label": "Dłonie i odważniki"
+        }
+      ]
+    },
+    {
+      "id": "ART-005-GEAR",
+      "category": "EQUIPMENT",
+      "family": "",
+      "title": "Regalia Łamacza Śluz",
+      "media": "concepts/ART-005-GEAR.webp",
+      "review": "Piasta, patynowana emalia i mosiężny rant powtarzają się na częściach. Plansza pokazuje sześć oddzielnych grup, w tym ten sam projekt młota co na wojowniku. Korpus i naramienniki na postaci są swobodniejszą interpretacją. Buty są prostsze od reszty kompletu.",
+      "before": {
+        "id": "ART-004-ARMOR-A",
+        "title": "Pancerz i broń A",
+        "media": "baselines/ART-004-GEAR.webp"
+      },
+      "elements": [
+        {
+          "id": "GEAR-1",
+          "label": "Naramienniki"
+        },
+        {
+          "id": "GEAR-2",
+          "label": "Korpus"
+        },
+        {
+          "id": "GEAR-3",
+          "label": "Pas"
+        },
+        {
+          "id": "GEAR-4",
+          "label": "Karwasze"
+        },
+        {
+          "id": "GEAR-5",
+          "label": "Buty"
+        },
+        {
+          "id": "GEAR-6",
+          "label": "Młot wirnika"
+        }
+      ]
+    },
+    {
+      "id": "ART-005-DUNGEON",
+      "category": "DUNGEON",
+      "family": "",
+      "title": "Kompleks Czerwonego Jazu",
+      "media": "concepts/ART-005-DUNGEON.webp",
+      "review": "Z lewej wchodzi się przez wartownię. Kuźnia leży powyżej, plac zbiórki łączy ją z turbiną i izbą map po prawej. Drzwi i mostki utrzymano w stałych miejscach podczas lokalnych przemalowań. Zewnętrzna skała i progi przejść pozostają uproszczone. To koncept większego lochu do oceny czytelności.",
+      "before": {
+        "id": "ART-004-ROOM-A",
+        "title": "Jedna komnata A",
+        "media": "baselines/ART-004-DUNGEON.webp"
+      },
+      "elements": [
+        {
+          "id": "DUNGEON-1",
+          "label": "Wartownia"
+        },
+        {
+          "id": "DUNGEON-2",
+          "label": "Kuźnia"
+        },
+        {
+          "id": "DUNGEON-3",
+          "label": "Plac zbiórki"
+        },
+        {
+          "id": "DUNGEON-4",
+          "label": "Komora turbiny"
+        },
+        {
+          "id": "DUNGEON-5",
+          "label": "Izba map"
+        },
+        {
+          "id": "DUNGEON-6",
+          "label": "Połączenia stref"
+        }
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "ANATOMY",
+      "title": "Anatomia",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "ACCEPT"
+        },
+        {
+          "id": "REVISE",
+          "title": "REVISE"
+        },
+        {
+          "id": "REJECT",
+          "title": "REJECT"
+        },
+        {
+          "id": "MIX",
+          "title": "MIX"
+        }
+      ]
+    },
+    {
+      "id": "EQUIPMENT",
+      "title": "Wyposażenie",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "ACCEPT"
+        },
+        {
+          "id": "REVISE",
+          "title": "REVISE"
+        },
+        {
+          "id": "REJECT",
+          "title": "REJECT"
+        },
+        {
+          "id": "MIX",
+          "title": "MIX"
+        }
+      ]
+    },
+    {
+      "id": "DUNGEON",
+      "title": "Miejsce i władca",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "ACCEPT"
+        },
+        {
+          "id": "REVISE",
+          "title": "REVISE"
+        },
+        {
+          "id": "REJECT",
+          "title": "REJECT"
+        },
+        {
+          "id": "MIX",
+          "title": "MIX"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "Graf lokalny i kalibracja",
+      "status": "PASS",
+      "evidence": "25 zakończonych wywołań 2D łącznie z poprawkami, strefami i próbami. 293.054 s sumy czasów serwera. Zero opłat API.",
+      "file": "generacje.json"
+    },
+    {
+      "name": "Dwie pary wejść przy stałym seedzie",
+      "status": "PASS",
+      "evidence": "Przy 0,915 zgodność pikselowa. Przy 0,74 obrys i wykończenie twarzy zmieniają się zależnie od szczegółu wejścia.",
+      "file": "kontrola.json"
+    },
+    {
+      "name": "Porównanie sześciu plansz i tożsamość orka",
+      "status": "PASS",
+      "evidence": "6 końcowych grafik, 6 odniesień z poprzedniego atlasu. Obszar twarzy 82 × 54 px jest identyczny w bezstratnych plikach bazy i wojownika.",
+      "file": "kontrola.json"
+    },
+    {
+      "name": "Galeria, decyzje i otwarcie lokalne",
+      "status": "PASS",
+      "evidence": "Test w Chrome z ograniczeniami ramki Workspace i z dysku po eksporcie. Próba ręczna w natywnej aplikacji pozostaje NOT RUN.",
+      "file": "test-raportu.json"
+    },
+    {
+      "name": "Godot · regresja techniczna S01A",
+      "status": "PASS",
+      "evidence": "Import headless i uruchomienie na 120 klatek w Godot 4.7.2. Sceny i modele bez zmian względem 44150ab.",
+      "file": "smoke.txt"
+    },
+    {
+      "name": "Redux, ControlNet, USO, IP-Adapter, Klein",
+      "status": "NOT RUN",
+      "evidence": "Spis węzłów i wag w generacje.json. Alternatywy i ich zależności opisano w analizie.",
+      "file": "analiza.md"
+    },
+    {
+      "name": "Akceptacja artystyczna właściciela",
+      "status": "NOT RUN",
+      "evidence": "Decyzje dotyczące obrazów i osobnych elementów oczekują na właściciela."
+    }
+  ],
+  "review_files": [
+    {
+      "source": "reports/ART-005/analiza.md",
+      "group": "tests"
+    },
+    {
+      "source": "reports/ART-005/generacje.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/ART-005/kontrola.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/ART-005/smoke.txt",
+      "group": "tests"
+    },
+    {
+      "source": "reports/ART-005/test-raportu.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/ART-005/baselines/ART-004-ORC.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/ART-005/baselines/ART-004-UNDEAD.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/ART-005/baselines/ART-004-WARRIOR.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/ART-005/baselines/ART-004-BOSS.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/ART-005/baselines/ART-004-GEAR.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/ART-005/baselines/ART-004-DUNGEON.webp",
+      "group": "assets_review"
+    }
+  ]
+}

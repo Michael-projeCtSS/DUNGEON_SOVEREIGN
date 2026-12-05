@@ -1,0 +1,37 @@
+{
+  "browser": "Chrome/158.0.8127.89",
+  "environment": "Lokalna ramka z CSP odpowiadającą Workspace, syntetyczny wybór w prywatnym profilu testowym.",
+  "groups": 3,
+  "initial_selection": "empty",
+  "mixed_category_and_scoped_notes": "PASS",
+  "dialog": "PASS",
+  "export": "PASS",
+  "copy": "Tekst zaznaczony. Naciśnij Ctrl+C.",
+  "link_count": 21,
+  "viewports": [
+    {
+      "width": 1105,
+      "scrollWidth": 1105,
+      "images": 12,
+      "unique": 12
+    },
+    {
+      "width": 345,
+      "scrollWidth": 345,
+      "images": 12,
+      "unique": 12
+    }
+  ],
+  "file_after_extraction": {
+    "protocol": "file:",
+    "images": 12,
+    "unique": 12,
+    "allLocal": true,
+    "dialog": true,
+    "groups": 3,
+    "decisions": []
+  },
+  "review_decisions": "Wyłącznie syntetyczne dane w osobnym profilu testowym. W opublikowanym raporcie wybory puste.",
+  "files": "PASS: wszystkie końcowe pliki WebP identyczne bajtowo po rozpakowaniu, sześć porównań z ART-004 i poprawne zależności lokalne.",
+  "native_manual": "NOT RUN"
+}

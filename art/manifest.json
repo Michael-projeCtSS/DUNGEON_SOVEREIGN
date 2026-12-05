@@ -858,6 +858,72 @@
       "output": "reports/ART-004/concepts/ART-004-PROGRESSION.webp",
       "sha256": "9ae437f7fa5bb40e8a4783730f111c0693208e52fa47f1271e1624a29387149a",
       "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+    },
+    {
+      "id": "ART-005-ORC",
+      "version": "ART-005.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-005/generacje.json",
+      "output": "reports/ART-005/concepts/ART-005-ORC.webp",
+      "sha256": "3bd18df86e0cee4cc990c5d3fa7996aabba0c18504e87b12c5ee5883e281b899",
+      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+    },
+    {
+      "id": "ART-005-UNDEAD",
+      "version": "ART-005.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-005/generacje.json",
+      "output": "reports/ART-005/concepts/ART-005-UNDEAD.webp",
+      "sha256": "b5c675983f814fe5b62d8b600f59d7d9fe993cf3fd338b6aa6dd0964ac97f323",
+      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+    },
+    {
+      "id": "ART-005-WARRIOR",
+      "version": "ART-005.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-005/generacje.json",
+      "output": "reports/ART-005/concepts/ART-005-WARRIOR.webp",
+      "sha256": "caa271bb316787f3d9a9fb95355d66fe36135c65057049e7bafe7b869da57a17",
+      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+    },
+    {
+      "id": "ART-005-BOSS",
+      "version": "ART-005.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-005/generacje.json",
+      "output": "reports/ART-005/concepts/ART-005-BOSS.webp",
+      "sha256": "142ba023c5ebdc56118a3058a3bfc18bc7f79a4eba9960bef3a3dd8b1a45fcbc",
+      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+    },
+    {
+      "id": "ART-005-GEAR",
+      "version": "ART-005.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-005/generacje.json",
+      "output": "reports/ART-005/concepts/ART-005-GEAR.webp",
+      "sha256": "f87cfb96366d33aa99d1c64db8357520ede283bf8827d8c53fa53459ec989c9b",
+      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+    },
+    {
+      "id": "ART-005-DUNGEON",
+      "version": "ART-005.1",
+      "status": "owner_review_pending",
+      "approved": false,
+      "cost_extra_pln": 0,
+      "source": "reports/ART-005/generacje.json",
+      "output": "reports/ART-005/concepts/ART-005-DUNGEON.webp",
+      "sha256": "e09739cca4e68c6a8e7d63f875e46bcee3d766d2832ad70144eb17f248504a86",
+      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
     }
   ]
 }

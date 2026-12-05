@@ -4,7 +4,9 @@ Izometryczna strategia fantasy typu reverse MMORPG. Gracz projektuje loch z pers
 
 ## Stan projektu
 
-ART-004 jest bieżącym etapem odbioru oprawy. Właściciel skierował do przeprojektowania grafikę, postacie i układ S01A. Atlas zawiera 17 koncepcji komnat, wyposażenia i modularnych bohaterów. [Otwórz atlas ART-004](reports/ART-004/index.html)
+Bieżącym etapem jest ART-005. Sześć koncepcji kalibruje anatomię, ekwipunek, sylwetkę bossa i skalę zarządzania lochem. [Porównaj ART-004 i ART-005](reports/ART-005/index.html)
+
+ART-004 obejmuje wcześniejszy atlas. Właściciel skierował do przeprojektowania grafikę, postacie i układ S01A. Atlas zawiera 17 koncepcji komnat, wyposażenia i modularnych bohaterów. [Otwórz atlas ART-004](reports/ART-004/index.html)
 
 Wersja S01A zawiera grywalną komnatę 9 × 9 pól. Gracz stawia i rozbiera ściany, cofa operacje oraz ogląda sześć testowych postaci z obrotowej kamery strategicznej. Gra chroni ostatnie przejście od wejścia do podestu bossa. Postacie służą ocenie skali i ról. Walka i trwała symulacja bohaterów są zaplanowane na kolejne iteracje.
 

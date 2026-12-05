@@ -21,3 +21,7 @@
 - Dynamiczna kamera strategiczna, obrót ŚPM i Q/E, nachylenie, płynny zoom, ruch względem widoku, prezentacyjne odsłanianie jednostek oraz rozbiórka z dowolnej strony.
 - Regresje logiki i zdarzeń viewportu, czysty import, MP4 z silnika oraz próby Compatibility i Forward+ na RTX 5080.
 - Osobna karta SPRINT-01A i automatyczny, weryfikowany eksport ZIP dla Game Directora.
+
+## ART-005 · 06.12.2026
+- Sześć porównań z ART-004, dwie pary kontrolne przy tym samym seedzie i pomiar zachowania twarzy po założeniu wyposażenia.
+- Osobna karta odbioru, bezstratne ilustracje i lokalna paczka dla Game Directora. Udokumentowano dostępne metody i wymagania dwóch alternatyw.

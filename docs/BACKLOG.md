@@ -12,3 +12,6 @@ Each sprint requires plan, acceptance tests, actual evidence, decision report, h
 
 ## ART-004 · odbiór koncepcji
 Bieżąca bramka obejmuje 17 plansz 2D. Ocena osobno dla komnat, obiektów, postaci, ras, pancerzy, uzbrojenia i progresji. Po uzyskaniu decyzji należy zapisać wybrane ID, uwagi i elementy MIX. Utworzenie referencji indywidualnych dotyczy tylko zaakceptowanych składników. Rozbudowa sceny, generacja siatek i S02 pozostają wstrzymane.
+
+## ART-005 · aktywna bramka
+Do decyzji właściciela jest sześć obrazów kalibracyjnych i ich elementy. Pojedyncza dalsza próba modelu wieloreferencyjnego albo referencja produkcyjna dla wybranego obiektu wymaga odpowiedniej zgody. Zachować atlas ART-004 i scenę S01A.

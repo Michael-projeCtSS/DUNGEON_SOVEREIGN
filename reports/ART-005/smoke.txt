@@ -1,0 +1,4 @@
+tools/test-godot.ps1 | exit 0 | PASS
+Import projektu headless, następnie 120 klatek headless.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Import: 87 linii.

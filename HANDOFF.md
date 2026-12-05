@@ -1,26 +1,26 @@
-# Handoff · ART-004 / Atlas koncepcyjny
+# Handoff · ART-005 / Kalibracja stylu
 
-**Codex, 05.12.2026. Do decyzji właściciela.** Właściciel skierował do zmiany oprawę, postacie i rozplanowanie S01A. Punktem odniesienia dla działającej kamery i budowania jest commit `cf27bfe028064a3eb050687a4e44bd3edbb545b9`. ART-004 obejmuje wyłącznie koncepcje 2D oraz dokumentację. Decyzje D-001–011 i wcześniejszy wybór ART-001 C + A obowiązują.
+**Codex, 06.12.2026. Sześć koncepcji czeka na decyzję właściciela.** Game Director pozytywnie ocenił proces, raporty i architekturę postaci w ART-004. Grafika okazała się zbyt bliska przyziemnemu średniowiecznemu RPG. Punkt odniesienia atlasu to `44150ab78d9e1fd674656a817a7610cea64225ae`. Grywalną komnatę i kamerę zachowano na wersji S01A.
 
-## Materiał do odbioru
+## Odbiór
 
-- W Mr. Mak otwórz kartę **ART-004 · Atlas koncepcyjny**. W repozytorium otwórz `reports/ART-004/index.html`. Wszystkie 17 plansz w pełnym rozmiarze jest w `reports/ART-004/concepts/`. Archiwalne raporty SPRINT-00, SPRINT-01 i SPRINT-01A pozostają dostępne.
-- Paczka dla Game Directora to `exports/review/ART-004_REVIEW.zip`. Rozpakuj całość i otwórz `index.html`. Informacje o commicie i porównaniu ze zdalną gałęzią przy eksporcie zawiera `GIT_INFO.md`. Publiczne repozytorium korzysta z gałęzi main. [Repozytorium Dungeon Sovereign](https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN)
-- Najpierw porównaj trzy komnaty i widok rodzin. Siedem kategorii ma niezależne decyzje ACCEPT, REVISE, REJECT i MIX. Pod każdą planszą można wskazać składnik oraz wpisać uwagę. Formularz udostępnia tekst do rozmowy i plik JSON. Wszystkie decyzje właściciela są otwarte.
+W Mr. Mak otwórz **ART-005 · Kalibracja stylu**. Raport kanoniczny to `reports/ART-005/index.html`. Sześć bezstratnych obrazów jest w `reports/ART-005/concepts/`, zaś `baselines/` zawiera wyłącznie zestawienia i wycinki poprzednich plansz. W raporcie kliknij dowolny obraz, aby go powiększyć. Można wskazać całą planszę lub jej element, dopisać uwagę i przekazać JSON albo zaznaczony tekst do rozmowy.
 
-## Stan wykonania
+Paczka dla Game Directora to `exports/review/ART-005_REVIEW.zip`. Po rozpakowaniu otwórz `index.html`. GIT_INFO.md wskazuje dokładny commit zamknięcia i porównanie ze zdalną gałęzią main przy eksporcie. [Repozytorium projektu](https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN)
 
-Lokalny FLUX.1 Schnell FP8 wykonał 222 zadania 2D w 1011,995 s łącznego czasu serwera. Opłaty API wyniosły 0 zł. Rodziny obejmują orczy jaz, archiwum nieumarłych i warownię ogrodników. W każdej jest komnata z planem, arkusz obiektów i pięciu mieszkańców wraz z pięciorgiem przybyszy. Osobne plansze pokazują cztery bazy rasowe, trzy zestawy dziewięciu slotów pancerza, trzy zestawy broni i pięć poziomów sprzętu Orena. Sześć referencji wizualnych wykorzystano przez pola barwne obrazu wejściowego. Siódmy diagram służył projektowi modularności. Wszystkie materiały właściciela pozostają lokalne.
+## Wyniki
 
-- **PASS** dla plików, rozdzielczości, identyfikatorów elementów, SHA-256 i kontroli źródeł plansz. W kolejnych wersjach stroju Orena sprawdzono identyczność wybranych obszarów twarzy, dłoni i buta. Uwagi wzrokowe do każdej planszy zawiera `reports/ART-004/kontrola.json`.
-- **PASS** dla galerii i formularza w ramce Chrome z ograniczeniami Workspace, przy dwóch szerokościach. Sprawdzono uwagi do różnych elementów jednej planszy, decyzje kategorii i planszy, powiększenie, pobranie JSON i widoczny tekst do skopiowania. Kontrola pakietu obejmuje sumy kontrolne, odnośniki i otwarcie rozpakowanego HTML.
-- **NOT RUN** dla nowego importu, pomiarów gry i testu użytkownika w aplikacji Mr. Mak. Sceny, modele i projekt Godota zachowano na wersji S01A. Historyczne wyniki znajdują się w `reports/SPRINT-01A/`.
-- Źródła zmian obejmują `tools/local_ai/art004_*.py`, generator raportu i szablon, publikację Workspace i eksport ZIP, `art/manifest.json`, `docs/ART.md`, `docs/TDD.md` oraz wspólne instrukcje. Parametry i pochodzenie poszczególnych szkiców zapisano w `reports/ART-004/generacje.json`.
+- 25 lokalnych wywołań 2D na FLUX.1 Schnell FP8, łącznie 293,054 s czasu serwera. Liczba obejmuje poprawki, fragmenty złożonego widoku lochu i diagnostykę. Sześć końcowych tematów. Koszt płatnych API 0 zł.
+- **PASS** dla testu przy stałym seedzie. Przy ośmiu krokach i denoise 0,915 szkic pełny i zredukowany do 18 × 14 dały identyczne obrazy. Przy 0,74 utrzymanie szczegółu wejścia pozwoliło zachować rysunek twarzy oraz dłoni. W drugiej parze średnia bezwzględna różnica kanałów RGB wyniosła odpowiednio 24,025, 21,560 i 24,430 poziomu w skali 0–255.
+- **PASS** dla sześciu par porównawczych, identyfikatorów, źródeł i zgodności pikseli twarzy Ruka w oknie 82 × 54 px. Występują różnice obrysu płyt między arkuszem a ubranym wojownikiem. Skała obrzeża i progi przejść na widoku strategicznym pozostają uproszczone.
+- **PASS** dla importu i 120 klatek smoke istniejącej sceny Godota. Badanie nie obejmowało integracji nowych modeli ani testu rozgrywki przez człowieka.
+- **PASS** dla galerii i decyzji w ramce Chrome oraz rozpakowanego HTML. Ręczna obsługa w natywnym oknie Mr. Mak pozostaje **NOT RUN**.
+- **NOT RUN** dla Redux, ControlNet, USO, IP-Adapter i Klein. Sprawdzono rzeczywiste wagi i wejścia loaderów. Alternatywy z rozmiarami i wymaganiami opisano w `reports/ART-005/analiza.md`. Nie instalowano dodatkowych wag.
 
-## Dalsze kroki
+## Źródła i dalszy krok
 
-1. Właściciel wskazuje rodziny, konkretne elementy i zmiany w atlasie. Szczególnej uwagi wymagają sylwetka sędzi B oraz różnica budowy orka i człowieka.
-2. Zapisz rzeczywiste wybory w `docs/DECISIONS.md`. W przypadku MIX uzgodnij połączenie wskazanych składników. Następny etap dla zaakceptowanego elementu to indywidualna referencja produkcyjna.
-3. Po odrębnym etapie modelowania i imporcie porównaj model z zaakceptowanym konceptem. Przed zabudową sceny wymagana jest akceptacja modelu. S02 wymaga osobnego zlecenia.
+Źródłami technicznymi są `tools/local_ai/art005_*.py`, receptury i wyniki w `reports/ART-005/generacje.json`, kontrola w `kontrola.json`, szablon raportu oraz `art/manifest.json`. Referencje właściciela i szkice robocze pozostają prywatne. ART-004 zachowuje poprzednie obrazy i swój oddzielny formularz.
 
-Scenę odniesienia można samodzielnie uruchomić przez F5 po otwarciu `project.godot`. Główna scena to `scenes/room/first_room.tscn`. Sterowanie kamerą i budowaniem opisuje README.
+1. Właściciel ocenia Ruka bez wyposażenia i w pancerzu, nieumarłego, regenta, komplet uzbrojenia oraz pięciokomnatowy kompleks. Dla MIX podaje identyfikatory oraz sposób połączenia.
+2. Następna sesja zapisuje jawne wybory w docs/DECISIONS.md. Indywidualne referencje produkcyjne dotyczą wybranych składników. Osobnej zgody wymaga próba z nowymi wagami.
+3. Bramka zatwierdzenia modelu po porównaniu w Godocie nadal obowiązuje. S02 pozostaje odłożony.

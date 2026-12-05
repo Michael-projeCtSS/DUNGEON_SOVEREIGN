@@ -1,0 +1,1029 @@
+{
+  "inventory": {
+    "comfyui": "0.47.0",
+    "ram_bytes": 33440894976,
+    "gpu": [
+      {
+        "name": "cuda:0 NVIDIA GeForce RTX 5080 : cudaMallocAsync",
+        "vram_total": 17066360832
+      }
+    ],
+    "checkpoint": [
+      "flux1-schnell-fp8.safetensors"
+    ],
+    "controlnet": [],
+    "style": [],
+    "vision": [
+      "dino_v3_L_naf_fp32.safetensors"
+    ],
+    "lora": [],
+    "patches": [],
+    "ip_adapter_nodes": [],
+    "masked_nodes": {
+      "VAEEncode": true,
+      "SetLatentNoiseMask": true,
+      "LoadImageMask": true,
+      "StyleModelApply": true,
+      "USOStyleReference": true,
+      "ReferenceLatent": true
+    }
+  },
+  "selections": [
+    {
+      "id": "ART-005-ORC",
+      "source_take": "ORC-FINAL",
+      "before": "ART-004-RACES",
+      "comparison_crop": [
+        36,
+        191,
+        418,
+        741
+      ],
+      "sha256": "3bd18df86e0cee4cc990c5d3fa7996aabba0c18504e87b12c5ee5883e281b899"
+    },
+    {
+      "id": "ART-005-UNDEAD",
+      "source_take": "UNDEAD-R4",
+      "before": "ART-004-RACES",
+      "comparison_crop": [
+        1212,
+        191,
+        1594,
+        741
+      ],
+      "sha256": "b5c675983f814fe5b62d8b600f59d7d9fe993cf3fd338b6aa6dd0964ac97f323"
+    },
+    {
+      "id": "ART-005-WARRIOR",
+      "source_take": "WARRIOR-FINAL",
+      "before": "ART-004-CHARACTERS-A",
+      "comparison_crop": [
+        36,
+        235,
+        418,
+        733
+      ],
+      "sha256": "caa271bb316787f3d9a9fb95355d66fe36135c65057049e7bafe7b869da57a17"
+    },
+    {
+      "id": "ART-005-BOSS",
+      "source_take": "BOSS-FINAL",
+      "before": "ART-004-CHARACTERS-B",
+      "comparison_crop": [
+        36,
+        235,
+        418,
+        733
+      ],
+      "sha256": "142ba023c5ebdc56118a3058a3bfc18bc7f79a4eba9960bef3a3dd8b1a45fcbc"
+    },
+    {
+      "id": "ART-005-GEAR",
+      "source_take": "GEAR-FINAL",
+      "before": "ART-004-ARMOR-A",
+      "comparison_crop": null,
+      "sha256": "f87cfb96366d33aa99d1c64db8357520ede283bf8827d8c53fa53459ec989c9b"
+    },
+    {
+      "id": "ART-005-DUNGEON",
+      "source_take": "DUNGEON-FINAL",
+      "before": "ART-004-ROOM-A",
+      "comparison_crop": [
+        32,
+        190,
+        1292,
+        1010
+      ],
+      "sha256": "e09739cca4e68c6a8e7d63f875e46bcee3d766d2832ad70144eb17f248504a86"
+    }
+  ],
+  "postprocessing": {
+    "ORC-FINAL": "ORC-R3 plus miejscowe 28% warstwy STRUCT74 na mięśniach.",
+    "BOSS-FINAL": "BOSS-R3 plus dopasowana żuchwa i oczodoły BOSS-R2.",
+    "GEAR-FINAL": "GEAR-R2: selekcja i izolacja części. Młot GEAR-MAUL.",
+    "WARRIOR-FINAL": "Maska twarzy ORC-R3, WARRIOR, ten sam młot GEAR-MAUL i przycięcie dolnego marginesu."
+  },
+  "reference_handling": "Oryginalne wejścia i pośrednie obrazy robocze znajdują się w prywatnym katalogu. Zależności i parametry każdego wywołania w jobs.",
+  "count": 25,
+  "server_seconds": 293.054,
+  "paid_pln": 0,
+  "jobs": [
+    {
+      "id": "BOSS",
+      "take": "BOSS",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Monumental full figure portrait of the ancient undead Sovereign of the Soundless Bell. Tall inverted triangular silhouette. His gaunt exposed aquiline undead face is framed by an enormous suspended BROKEN BRONZE BELL ARCH rising behind the shoulders, two segmented bell-shaped pauldrons and indigo funeral cloth cascading to the floor. His pectoral is a dark sunken bell with a small incandescent chartreuse clapper. Oxidized deep teal metal with bronze chipped rims, cascading weighty chains hanging from belt, extremely long hands, tapering robes. One ceremonial chime baton. Head bare with wispy white hair, jaw visible. Powerful original silhouette, blue-violet vault recedes behind him and mint underlight strikes the face. The arch is a single solid object, not wings. No skull ornaments, crown, demon horns or sword. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620504,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.86,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "własny łuk pękniętego dzwonu",
+        "W5: profil dużych i małych płaszczyzn",
+        "W6: światło na płycie"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "0542fb6fee6d3f584440479e33ca0b2af8be4e1e73d8d1530764f2864f48c64a",
+      "render_sha256": "9dd89b066a6bd80f9f84a71d4737ae47d96aaebe3ffd703b57ad474c079facd7",
+      "job": "4ffc81a5-6111-4707-aa54-a4fbc22db6ea",
+      "seconds": 14.604
+    },
+    {
+      "id": "BOSS",
+      "take": "BOSS-R2",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Monumental full figure portrait of the ancient undead Sovereign of the Soundless Bell. Tall inverted triangular silhouette. His gaunt exposed aquiline undead face is framed by an enormous suspended BROKEN BRONZE BELL ARCH rising behind the shoulders, two segmented bell-shaped pauldrons and indigo funeral cloth cascading to the floor. His pectoral is a dark sunken bell with a small incandescent chartreuse clapper. Oxidized deep teal metal with bronze chipped rims, cascading weighty chains hanging from belt, extremely long hands, tapering robes. One ceremonial chime baton. Head bare with wispy white hair, jaw visible. Powerful original silhouette, blue-violet vault recedes behind him and mint underlight strikes the face. The arch is a single solid object, not wings. No skull ornaments, crown, demon horns or sword. Lavishly rendered dark fantasy book-cover painting, strong foreshortening and shadow under a tangibly THICK cast bell frame with a bell yoke, articulated plated fingers, deep folds, emphasize metal patina and brush-painted skin. No outline icon or diagram. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620504,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.966,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "BOSS: własny łuk",
+        "ART-004: anatomia czaszki",
+        "W6: lokalny rozkład odbić",
+        "W1: załamania szat"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "9d3177835df2279def87ba869e18ae1650cac75c24337043a303b5dd3d9f159d",
+      "render_sha256": "53804c47adc4c2d3a1c744c64e8a01fc20f6799b74f3eb082768554dc5b0f95c",
+      "job": "b67a832d-2a86-4b50-b020-6aa87f798d76",
+      "seconds": 9.11
+    },
+    {
+      "id": "BOSS",
+      "take": "BOSS-R3",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Full figure painterly key art, an ancient undead Bell Regent in his archive. A physical vaulted doorway stands in the background on two carved straight pillars. Suspended small chimes hang from the lintel over the bare white-haired decomposed head. Silhouette of the ruler is massive through bell-shaped curved metal pauldrons and a flaring floor-length cloak, tapering wrists with two hands, solemn grey face, pitted bronze and aged blue-green plate over indigo silk. A unique hollow ceremonial bronze bell hangs over the chest with a single acid green illuminated clapper. A solemn dark fantasy creature, high quality illustrated heroic MMO dungeon boss, quiet dramatic three quarter lighting, cool shadows. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620514,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.87,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "BOSS-R2: zachowana postać i dzwon",
+        "własna architektura arkady i płaszcz"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "f597f2f9156e354bdefe19603c25fd75b54bc693dcfe005e85a3452b67cdb175",
+      "render_sha256": "371c52612f32f23611b80bd07812c38e7c85ab3803cc305efc6a66d0e5c4c869",
+      "job": "7cb0ebcc-b1e4-4402-b756-bfd5972cbcc5",
+      "seconds": 17.458
+    },
+    {
+      "id": "DUNGEON",
+      "take": "DUNGEON-FINAL",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "A single connected underground complex, strategic cutaway isometric overview with five intricately illustrated rooms lit in hot bronze, molten orange and teal accents. An entrance checkpoint, a smithy with twin furnaces, an open central mustering hall, a great turbine sanctum, a map room. Narrow walkable doorways connect their ochre stone floors across the dark violet rock. Keep the same five-chamber layout. Hand-painted heroic fantasy. Small workers mark the scale, vaulted perimeter arches cast cool shadows. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620537,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.39,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        1536,
+        1024
+      ],
+      "refs": [
+        "DUNGEON-R3: granice stref i korytarze",
+        "DUNGEON-ZONE1",
+        "DUNGEON-ZONE2",
+        "DUNGEON-ZONE3",
+        "DUNGEON-ZONE4",
+        "DUNGEON-ZONE5"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "39e58f0e6921f4a87576f0894b1a4b83afc99f49f59625a777dfac7aedb2518e",
+      "render_sha256": "47a40a7ead19dcc12469df077b92ac173a210822a98c5f8b05ff1bd76e86464e",
+      "job": "4f39007c-e336-45f5-8909-e1d94d470c85",
+      "seconds": 24.443
+    },
+    {
+      "id": "DUNGEON",
+      "take": "DUNGEON-R2",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "A spectacular readable axonometric overhead cutaway painting of a substantial underground orc hydraulic fortress. The whole composition shows FIVE DISTINCT ROOFLESS walkable chambers separated by thick dark rock, linked by short wide L-shaped lit corridors at ground level. From lower left entrance sorting yard through a central OPEN muster hall with crimson banners, west to a two-furnace smithy, upper right to the elevated amber flywheel boss hall, right to a recessed map and stores room with a long strategy table and cranes. Draw the channel of green-blue water along an outer rim, not through the playable route. Thick terraced retaining walls in cut red basalt, huge bronze impellers, stepped arches, warm lava-orange furnaces, pools of teal reflected light. Tiny workers and equipment for scale, large quiet empty floors against densely decorated wall tops. Continuous rocky mountain around the cutaway, highest camera angle, zoomed OUT strategic planning view, dark silhouette gaps separate the rooms. No text. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620506,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.945,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        1536,
+        1024
+      ],
+      "refs": [
+        "własny plan izometryczny",
+        "ART-004: detale warowni A",
+        "W2/W3: krawędzie wysokości i skały"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "59aadb1de6462165837a8e3fc025c24492c743054bff3c5d7c28f0840214255b",
+      "render_sha256": "c2a1d08f6802a280204da610364cd7cd0703e732424e12d5eafaf83a5a035c5f",
+      "job": "dfd271a5-45b1-466a-8f9b-d27454dfd64c",
+      "seconds": 23.486
+    },
+    {
+      "id": "DUNGEON",
+      "take": "DUNGEON-R3",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "A spectacular readable axonometric overhead cutaway painting of a substantial underground orc hydraulic fortress. The whole composition shows FIVE DISTINCT ROOFLESS walkable chambers separated by thick dark rock, linked by short wide L-shaped lit corridors at ground level. From lower left entrance sorting yard through a central OPEN muster hall with crimson banners, west to a two-furnace smithy, upper right to the elevated amber flywheel boss hall, right to a recessed map and stores room with a long strategy table and cranes. Draw the channel of green-blue water along an outer rim, not through the playable route. Thick terraced retaining walls in cut red basalt, huge bronze impellers, stepped arches, warm lava-orange furnaces, pools of teal reflected light. Tiny workers and equipment for scale, large quiet empty floors against densely decorated wall tops. Continuous rocky mountain around the cutaway, highest camera angle, zoomed OUT strategic planning view, dark silhouette gaps separate the rooms. No text. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620516,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.65,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        1536,
+        1024
+      ],
+      "refs": [
+        "pięć osobnych posadzek + przejścia i wyposażenie w układzie świata",
+        "S01A: tekstura skały",
+        "W3: walor skał",
+        "W1: oświetlenie obrzeży"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "1dce941d38d2ecb46d59e94d5154dab497cbc1bffc422ea2f566b9af13cffa52",
+      "render_sha256": "06255ff301e003f8f7ea95a720bdfdec5feb8e0bccbe22206e53af4db96d05bf",
+      "job": "773a4fcf-ba76-444c-af27-4aebb61db6f5",
+      "seconds": 14.175
+    },
+    {
+      "id": "DUNGEON",
+      "take": "DUNGEON-ZONE1",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "High isometric overhead view of an open ENTRY WATCH POST inside an ochre basalt hydraulic fortress. Deep vaulted rear portal and an open broad approach to the right, a small guard bench, one banner, iron supply crates, two tiny orc soldiers. Dry warm flagstones, chunky high carved masonry and a separate ochre planning floor. All objects seen from above. Painted as a miniature segment of a larger continuous dungeon, three-quarter orthographic environment, lavishly brush-painted stone and metal, tiny props, room seen in its entirety, no lettering or labels. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620530,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.935,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        736,
+        512
+      ],
+      "refs": [
+        "DUNGEON-R3: granica strefy 1",
+        "DUNGEON-R2"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "eded84f6124d8da387554823659b63b3fb6ccdc27f83fdd2a80fed45b9a11b35",
+      "render_sha256": "a0edb6e699756959540e64fa7495b65b127391eac64ce82c794d0b0fe5a0ab8a",
+      "job": "7310e06a-11fc-47d0-9b74-487b89635d48",
+      "seconds": 5.476
+    },
+    {
+      "id": "DUNGEON",
+      "take": "DUNGEON-ZONE2",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "High isometric overhead view of a square orc FORGE ROOM cut into volcanic rock, two large roaring amber crucibles, one suspended chain and a small anvil. Striped red basalt piers, dark teal metal, cutaway front wall. Furnace glow rakes across a clear ochre stone floor, a doorway in the lower right. Painted as a miniature segment of a larger continuous dungeon, three-quarter orthographic environment, lavishly brush-painted stone and metal, tiny props, room seen in its entirety, no lettering or labels. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620531,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.935,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        736,
+        512
+      ],
+      "refs": [
+        "DUNGEON-R3: granica strefy 2",
+        "DUNGEON-R2"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "2e83b7751dbd5d6657861e0f30f9b39d04ca799201a29fcb1ab447365ba714a6",
+      "render_sha256": "e7954adff247364be8ba1a65980c3d5b2cbc1d1ce0b51c0549e6e02c43c17397",
+      "job": "6ac05244-c48d-4814-b6bf-397b371e868e",
+      "seconds": 5.027
+    },
+    {
+      "id": "DUNGEON",
+      "take": "DUNGEON-ZONE3",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "High isometric overhead view of one OPEN MUSTER HALL in an underground ochre red stone fortress. Mostly empty walkable flagstone floor in the shape of an irregular octagon. Four heavy structural piers on the edges, two RED hanging banners along rear wall and just three tiny painted figures to show scale. Broad doorways face east, west and north, dark shadow grouped along wall base. Painted as a miniature segment of a larger continuous dungeon, three-quarter orthographic environment, lavishly brush-painted stone and metal, tiny props, room seen in its entirety, no lettering or labels. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620532,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.935,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        736,
+        512
+      ],
+      "refs": [
+        "DUNGEON-R3: granica strefy 3",
+        "ART-004: Warownia Czerwonego Jazu"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "0dfb14bfd386081474fa5ccdf4320bc80382df3ff7f106df5c1e849835b6be9e",
+      "render_sha256": "8082b8a78e338718e523a1c62b7565c7c99507e4c4e1cc1f4225b5337f1cc520",
+      "job": "0cd7b344-28c2-4043-b9f8-173efa0d7d37",
+      "seconds": 4.798
+    },
+    {
+      "id": "DUNGEON",
+      "take": "DUNGEON-ZONE4",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "High isometric overhead view of the TURBINE SANCTUM in an underground heroic fantasy fortress. A huge upright mechanical bronze impeller glows warm amber on its axis at the back wall. A blackened aqueduct feeds it from the side. The boss stands beside it, the ochre bronze flagstone combat floor is broad, clear and dry, red stone with massive terraced cornices. Visible doorway leading in at the front left. Painted as a miniature segment of a larger continuous dungeon, three-quarter orthographic environment, lavishly brush-painted stone and metal, tiny props, room seen in its entirety, no lettering or labels. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620533,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.935,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        736,
+        512
+      ],
+      "refs": [
+        "DUNGEON-R3: granica strefy 4",
+        "DUNGEON-R2"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "c988ec9a51f1edfa8d6641d226ac7ffeb7725bb6d6880f1157d3b2bb56db0b8f",
+      "render_sha256": "46bb34dc0e1fa932412257c9e51716dcf31e203764d47c01435fea7f2049dc96",
+      "job": "5919c057-104c-4259-a827-beb0eae56d1c",
+      "seconds": 4.801
+    },
+    {
+      "id": "DUNGEON",
+      "take": "DUNGEON-ZONE5",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "High isometric overhead view of an orc QUARTERMASTERS MAP ROOM with a broad green cloth MAP TABLE and a glowing parchment map on it, two tiny seated officers, racks of rolled plans, crates along the wall. Dry ochre flagstones, arched niche in warm basalt. One doorway from the left. A management space within a mighty hydraulic fortress. Painted as a miniature segment of a larger continuous dungeon, three-quarter orthographic environment, lavishly brush-painted stone and metal, tiny props, room seen in its entirety, no lettering or labels. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620534,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.935,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        736,
+        512
+      ],
+      "refs": [
+        "DUNGEON-R3: granica strefy 5",
+        "ART-004: Warownia Czerwonego Jazu"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "388c5881f04d96bfb86d33f8c146e8731e6d2abd570587265d31f5e89a0d78fc",
+      "render_sha256": "ac6da615a4173c3485356096039e7cecfb95d82f0ffd8e582a7e86fd4472f26c",
+      "job": "7cdcc8ae-a50c-41d0-8e3b-a5808ecd2604",
+      "seconds": 4.674
+    },
+    {
+      "id": "GEAR",
+      "take": "GEAR",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "A production asset inventory plate with EXACTLY SIX individual large detached original epic items in two clean rows of three on dark desaturated blue studio paper. Top left a pair of tall turbine-blade pauldrons with inset amber bearings, top middle empty massive layered breastplate with circular amber sunwheel, top right a broad armored belt with segmented hip guard. Bottom left two heavy gauntlets, bottom middle a matched pair of thick high greaves and boots, bottom right a single WHOLE oversized forge maul with a cuboid head pierced by a round amber turbine and a long wrapped shaft. No mannequin or wearer. All six groups together are one Sluicebreaker set for a giant orc: swept scalloped teal-black enamel plates, very broad bronze bevels, amber bearing hubs, indigo leather. Clear open space between individual items, three quarter component views, visible backing and attachment points, flat graphic composition. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620505,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.83,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        1440,
+        960
+      ],
+      "refs": [
+        "własny układ 3 × 2 i pięciopłatowa piasta",
+        "W6: krawędzie metalu",
+        "W1: szerokie plamy światła"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "942f91366f619aefb01df19ce02f23ed4892a96df84e068d455e4ca65fce63ab",
+      "render_sha256": "1a1a2934753d4d66c835a58fb57a4a5e4ed3011d4f545eb040f260dcb79418d1",
+      "job": "f4a27aeb-a966-4b93-a65f-7ca4ae703944",
+      "seconds": 15.781
+    },
+    {
+      "id": "GEAR",
+      "take": "GEAR-MAUL",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Studio painting of ONE complete vertical fantasy forge maul, chunky bevelled head at the TOP, long straight narrow dark leather-wrapped handle reaching to the bottom. Amber glowing furnace turbine hub embedded in a broad blue green rectangular bronze hammerhead, thick gold bevels, three iron bands, bone-shaped curved bronze fins at its two ends. Epic MMORPG equipment. Oblique three-quarter volume of carved metal visible, painted scratches and highlights. Simple uniform pale beige background. Entire item isolated with generous margins, no text. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620545,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.925,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        480,
+        752
+      ],
+      "refs": [
+        "GEAR-R2: piasta i konstrukcja młota",
+        "W6: odbicie z krawędzi płyty"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "aec8a3f60293cf73136a1ff4196b310dfecaaa7396d0a4862d37df8705fa5442",
+      "render_sha256": "dfc4841e5ec2f0405d38a47fd87c76a4b2408eacc95340f8e701526e8e761bca",
+      "job": "822200bf-9dcc-43df-90e6-955c8dc8dec6",
+      "seconds": 4.025
+    },
+    {
+      "id": "GEAR",
+      "take": "GEAR-R2",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "A production asset inventory plate with EXACTLY SIX individual large detached original epic items in two clean rows of three on dark desaturated blue studio paper. Top left a pair of tall turbine-blade pauldrons with inset amber bearings, top middle empty massive layered breastplate with circular amber sunwheel, top right a broad armored belt with segmented hip guard. Bottom left two heavy gauntlets, bottom middle a matched pair of thick high greaves and boots, bottom right a single WHOLE oversized forge maul with a cuboid head pierced by a round amber turbine and a long wrapped shaft. No mannequin or wearer. All six groups together are one Sluicebreaker set for a giant orc: swept scalloped teal-black enamel plates, very broad bronze bevels, amber bearing hubs, indigo leather. Clear open space between individual items, three quarter component views, visible backing and attachment points, flat graphic composition. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620505,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.947,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        1440,
+        960
+      ],
+      "refs": [
+        "własny rytm piast i sześć gniazd",
+        "ART-004: materiał naramienników, pasa, pancerza, rękawic, butów i młota",
+        "W6: faktura i krawędzie światła"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "3302c0233fe4bae56e6b9eddb086d246f2c61ad1cf55ac967616183b72a06b03",
+      "render_sha256": "d3968586ce5944daad7f3abbc0828413dca879e6f05b9c75a11f5fafe3cdf8d6",
+      "job": "db0def23-0b68-4a43-b524-33826fe95733",
+      "seconds": 10.937
+    },
+    {
+      "id": "ORC",
+      "take": "ORC-FIELD74",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Entire body of one massive adult green orc foundry captain called Ruk, straight-on relaxed neutral A-pose for a character designer. Two hands hanging apart from hips, palms inward, elbows away from waist, heavy bare feet. Barrel chest, shoulders four head widths across, thick bull neck, projecting square lower jaw, broad flattened nose, one chipped short upward tusk, split left eyebrow, black undercut with a copper-bound braid. Huge mobile forearms, short heavily muscled legs. Expressive intelligent amber eyes. Bare torso with deep mint and moss skin planes, one faded ochre diagonal guild tattoo above the collarbone. Simple indigo wrapped shorts and cord, no armor or carried items. Neutral cool lavender smoky backdrop, unbroken silhouette, generous margins. Illustrated fantasy bestiary painting, battered olive-jade skin with a weathered chin, an old cooper with an expressive asymmetrical face, massive trapezius, short thick fingers, thick oblique brush marks carve the shaped biceps. Sunset amber on his forehead, quiet violet backdrop. Anatomically painted knuckles and toes. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620511,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.74,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "ORC-STRUCT74: identyczne wejście zredukowane do pola 18 × 14"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "2b136cbe00217c8fedda5684345f75eae737cc8df48a4589b884fe84cdc08db2",
+      "render_sha256": "1e442016e1641486c8369f1b34acc4889311d6e942276b19148b9d7f8364d72c",
+      "job": "ffd3f0a3-5c4d-4e29-89d4-3620c87bf7ee",
+      "seconds": 7.77
+    },
+    {
+      "id": "ORC",
+      "take": "ORC",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Entire body of one massive adult green orc foundry captain called Ruk, straight-on relaxed neutral A-pose for a character designer. Two hands hanging apart from hips, palms inward, elbows away from waist, heavy bare feet. Barrel chest, shoulders four head widths across, thick bull neck, projecting square lower jaw, broad flattened nose, one chipped short upward tusk, split left eyebrow, black undercut with a copper-bound braid. Huge mobile forearms, short heavily muscled legs. Expressive intelligent amber eyes. Bare torso with deep mint and moss skin planes, one faded ochre diagonal guild tattoo above the collarbone. Simple indigo wrapped shorts and cord, no armor or carried items. Neutral cool lavender smoky backdrop, unbroken silhouette, generous margins. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620501,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.84,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "W7: sylwetka orka",
+        "W4: żuchwa",
+        "W1: przejścia walorowe"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "0a2f4ecce81a1880e34eaa567a4122edffa2bacadcd87917bc45e7382561c302",
+      "render_sha256": "4ce00e243591fb4d52dff4e06a807a2f6bf23257ab774aa1d1c77ac0d65f8f55",
+      "job": "a4d84fb4-1270-4027-952f-c53e62f79fbe",
+      "seconds": 13.37
+    },
+    {
+      "id": "ORC",
+      "take": "ORC-R2",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Entire body of one massive adult green orc foundry captain called Ruk, straight-on relaxed neutral A-pose for a character designer. Two hands hanging apart from hips, palms inward, elbows away from waist, heavy bare feet. Barrel chest, shoulders four head widths across, thick bull neck, projecting square lower jaw, broad flattened nose, one chipped short upward tusk, split left eyebrow, black undercut with a copper-bound braid. Huge mobile forearms, short heavily muscled legs. Expressive intelligent amber eyes. Bare torso with deep mint and moss skin planes, one faded ochre diagonal guild tattoo above the collarbone. Simple indigo wrapped shorts and cord, no armor or carried items. Neutral cool lavender smoky backdrop, unbroken silhouette, generous margins. Strong sunlit planes across his forehead, deltoids and heavy forearms, violet bounce light under the jaw. Sculpt visible traps rising like two ramps into a thick short neck; enormous hands. Matte hand-painted ochre nicks and an old narrow brow scar. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620511,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.71,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "ORC: pierwsza poza A",
+        "W1: lokalne krawędzie światłocienia"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "a91c8aa755f57129ac674121ccce9953c47f26acd51114ec4b2d887e77ec7dd7",
+      "render_sha256": "fecfcabd3dd35e5c77c9b4397aa869c71ee0258631e6b8cc9e7872e7af73796b",
+      "job": "636dd15e-032c-4055-9854-cde802778bc4",
+      "seconds": 13.384
+    },
+    {
+      "id": "ORC",
+      "take": "ORC-R3",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Entire body of one massive adult green orc foundry captain called Ruk, straight-on relaxed neutral A-pose for a character designer. Two hands hanging apart from hips, palms inward, elbows away from waist, heavy bare feet. Barrel chest, shoulders four head widths across, thick bull neck, projecting square lower jaw, broad flattened nose, one chipped short upward tusk, split left eyebrow, black undercut with a copper-bound braid. Huge mobile forearms, short heavily muscled legs. Expressive intelligent amber eyes. Bare torso with deep mint and moss skin planes, one faded ochre diagonal guild tattoo above the collarbone. Simple indigo wrapped shorts and cord, no armor or carried items. Neutral cool lavender smoky backdrop, unbroken silhouette, generous margins. Illustrated fantasy bestiary painting, battered olive-jade skin with a weathered chin, an old cooper with an expressive asymmetrical face, massive trapezius, short thick fingers, thick oblique brush marks carve the shaped biceps. Sunset amber on his forehead, quiet violet backdrop. Anatomically painted knuckles and toes. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620511,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.915,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "ORC-R2: anatomia",
+        "W2: przestrzenne światło na tułowiu i kończynach",
+        "W4: policzki i żuchwa"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "acc1424e6fe1ca90e5a6a1b3d49cfc36f6b28084a20558bc155e88cb5c852529",
+      "render_sha256": "ed5904f8f17c917916d3a6c86add3baab5cab1ed63d8e329f1251214ea317fb9",
+      "job": "52844da5-80ac-406a-948e-e03b4d789cb0",
+      "seconds": 17.112
+    },
+    {
+      "id": "ORC",
+      "take": "ORC-STRUCT74",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Entire body of one massive adult green orc foundry captain called Ruk, straight-on relaxed neutral A-pose for a character designer. Two hands hanging apart from hips, palms inward, elbows away from waist, heavy bare feet. Barrel chest, shoulders four head widths across, thick bull neck, projecting square lower jaw, broad flattened nose, one chipped short upward tusk, split left eyebrow, black undercut with a copper-bound braid. Huge mobile forearms, short heavily muscled legs. Expressive intelligent amber eyes. Bare torso with deep mint and moss skin planes, one faded ochre diagonal guild tattoo above the collarbone. Simple indigo wrapped shorts and cord, no armor or carried items. Neutral cool lavender smoky backdrop, unbroken silhouette, generous margins. Illustrated fantasy bestiary painting, battered olive-jade skin with a weathered chin, an old cooper with an expressive asymmetrical face, massive trapezius, short thick fingers, thick oblique brush marks carve the shaped biceps. Sunset amber on his forehead, quiet violet backdrop. Anatomically painted knuckles and toes. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620511,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.74,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "ORC-R3: proporcja i poza",
+        "W2: lokalne płaszczyzny ramion"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "bf8a376158e1017c04a68c1d91c8474b0ace314b933b28e437267cd170fb0dd9",
+      "render_sha256": "58b4265e965c9b4c28643c5e5ac39bd332b1283ea919351df574d6258926e537",
+      "job": "209e2327-e582-4195-b707-2f8644e4ae35",
+      "seconds": 8.134
+    },
+    {
+      "id": "ORC",
+      "take": "ORC-TEST18",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Entire body of one massive adult green orc foundry captain called Ruk, straight-on relaxed neutral A-pose for a character designer. Two hands hanging apart from hips, palms inward, elbows away from waist, heavy bare feet. Barrel chest, shoulders four head widths across, thick bull neck, projecting square lower jaw, broad flattened nose, one chipped short upward tusk, split left eyebrow, black undercut with a copper-bound braid. Huge mobile forearms, short heavily muscled legs. Expressive intelligent amber eyes. Bare torso with deep mint and moss skin planes, one faded ochre diagonal guild tattoo above the collarbone. Simple indigo wrapped shorts and cord, no armor or carried items. Neutral cool lavender smoky backdrop, unbroken silhouette, generous margins. Illustrated fantasy bestiary painting, battered olive-jade skin with a weathered chin, an old cooper with an expressive asymmetrical face, massive trapezius, short thick fingers, thick oblique brush marks carve the shaped biceps. Sunset amber on his forehead, quiet violet backdrop. Anatomically painted knuckles and toes. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620511,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.915,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "ORC-R3: to samo wejście zredukowane do pola 18 × 14"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "11e842cb4290ead5812b4bbbc1c52c89fe35b5ca7ff5dbe8dff5cf201a1fd4a3",
+      "render_sha256": "ed5904f8f17c917916d3a6c86add3baab5cab1ed63d8e329f1251214ea317fb9",
+      "job": "848c9b93-009d-4fb3-b6e3-6da758dbcddc",
+      "seconds": 9.284
+    },
+    {
+      "id": "UNDEAD",
+      "take": "UNDEAD",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "One full body neutral front anatomy portrait of an adult undead archive messenger. Extreme lanky angular silhouette, angular narrow ribcage leaning forward, very long forearms and knuckled hands away from thighs in an A-pose, hooked bony shoulders, slightly bowed thin legs, elongated bare feet. Sallow violet-blue skin pulled across the bone. Strong distinct face with hollow cheeks, deep-set yellow lantern eyes, asymmetrical missing nose bridge, gaunt jaw, swept ivory hair tuft, clean stylized silhouette. Tattered plain sleeveless indigo linen waist wrap, exposed anatomy, no armor, headgear or equipment. Front view on an uncluttered muted ground with entire head and both feet visible. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620502,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.88,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "własny szkic anatomii",
+        "W4: policzki i oczodoły",
+        "W5: rytm cieni"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "fdfdb7f6469aafdd1a4852d89f180bb2c46a7514913be575b3735e51e69dd377",
+      "render_sha256": "fa903a8fdd36ee0d064faa56687c86afb29e4ba222e88d8a4187998a0d15d996",
+      "job": "123a957c-98eb-4e9e-bb24-409f9f7baa34",
+      "seconds": 16.047
+    },
+    {
+      "id": "UNDEAD",
+      "take": "UNDEAD-R2",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Full length solitary undead ferryman on a plain aubergine grey studio ground. Front view, A-pose. Exactly ONE pair of gaunt sleeveless arms, one empty hand on each side of the hips; bare feet, two thin arched shins. Mousetrap narrow shoulders, curved sternum, greatly elongated sinewy forearms, forebent neck, projecting cheekbones, hollow grey-violet undead face with a gold glint in one deep eye, a short white crest of hair. Patched sleeveless waistcoat hangs open in front and indigo knee wrap. His strong asymmetrical face is the focal point. Deliberate sharp violet cast shadows and warm ochre rimlight picked out with painted strokes. No UI, emblems or accessories. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620512,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.78,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "ART-004: FIX-RACE-3, dwie ręce obrócone w barkach",
+        "W4: struktura twarzy"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "17f459383b34a1608505acec1cfa708e66e611be506c4e386c71f8bba8cbda82",
+      "render_sha256": "44dbca2ac66e26d1e159a5d28f0e2c425bb2e5f5abaeb0249c76a07dda6a563c",
+      "job": "ab489969-b4ea-4df4-82cd-a7c5b2a45145",
+      "seconds": 17.407
+    },
+    {
+      "id": "UNDEAD",
+      "take": "UNDEAD-R3",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "An adult revenant archivist shown in a neutral FULL BODY front view, plain torn short sleeveless tunic and loincloth, no equipment, bare pointed knees and bare feet. A lean grave-blue corpse with a long crooked neck thrust forward, tightly drawn sinews and sloping shoulders. Two elongated arms hang diagonally away from torso, empty long hands, two knees bent slightly. Detailed gaunt face, one dull amber eye in a sunken socket, cheekbones cut sharp like stone, greying hair, memorable crooked jaw and a subtle knowing grin. An expressive character study in painted heroic fantasy concept art, deep purplish ambient occlusion, warm oblique illumination across planar cheek, hand-painted anatomy and worn edges, large clear silhouette. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620512,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.935,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "UNDEAD-R2: poprawna poza i dwie ręce",
+        "W1: oświetlenie szaty i płaszczyzn"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "507362b022e925001c07289fc4f8db3b36a014234525e5219dfeffd8f9d249b7",
+      "render_sha256": "8423971f6880022ba18c6be12b4f03a5dbb3b8cbe7f7899c1b60ce30d3a94046",
+      "job": "e516b7d2-1211-40c3-962d-4f4f4cb5e478",
+      "seconds": 9.135
+    },
+    {
+      "id": "UNDEAD",
+      "take": "UNDEAD-R4",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "An adult revenant archivist shown in a neutral FULL BODY front view, plain torn short sleeveless tunic and loincloth, no equipment, bare pointed knees and bare feet. A lean grave-blue corpse with a long crooked neck thrust forward, tightly drawn sinews and sloping shoulders. Two elongated arms hang diagonally away from torso, empty long hands, two knees bent slightly. Detailed gaunt face, one dull amber eye in a sunken socket, cheekbones cut sharp like stone, greying hair, memorable crooked jaw and a subtle knowing grin. An expressive character study in painted heroic fantasy concept art, deep purplish ambient occlusion, warm oblique illumination across planar cheek, hand-painted anatomy and worn edges, large clear silhouette. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620512,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.68,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "UNDEAD-R3: dwuramienna baza",
+        "W4: światło na twarzy",
+        "W5: rytm cienia pod żebrami"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode"
+      ],
+      "init_sha256": "79379ac1595ceccba1c176971d68184b99ae29ab76f27e88fa4f503eed5ffa15",
+      "render_sha256": "4ad4307882074f4e8783d2593c1cf4ddd23e230a1812dc74f274bd4e5f1cf1c9",
+      "job": "6074e703-3a1d-42ad-8003-2935b341943f",
+      "seconds": 9.606
+    },
+    {
+      "id": "WARRIOR",
+      "take": "WARRIOR",
+      "model": "flux1-schnell-fp8.safetensors",
+      "workflow": "flux_concept_api.json",
+      "prompt": "Full body portrait of the SAME massive green orc captain in his legendary Sluicebreaker regalia. His green face and small chipped tusk are EXPOSED. Immense sweeping terraced pauldrons carved like river mill vanes, thick turquoise oxidized bronze over night-indigo enamel, molten amber circular bearing housings in each shoulder and belt, broad stepped collar below the jaw, ochre rivets, layered tidal lamellae, thick leather straps, asymmetric dark indigo divided skirt, two heavy boots. One immense bronze forge maul at his right side with a hollow amber sunwheel inside the squared head. Heroic looming power, exaggerated broad volumes over compact hips. Neutral painted background. Read as the master of the flood gates at thumbnail size. Epic painted character key art. Tilt the weight of the thick pauldrons, paint warm reflected bronze light under them and teal occlusion where they overlap the tabard. The original russet beard braid, jaw and swept crest identify the wearer. Entire body and boot soles in frame. A full-page hand painted heroic high fantasy MMORPG illustration. Sculpt the form with broad saturated gouache strokes, chunky sweeping curves, deep indigo occlusion shadows, warm sunlit bevels and deliberate exaggeration. Clear edges, energetic shape rhythm. No writing, logo, border or UI.",
+      "seed": 620503,
+      "steps": 8,
+      "cfg": 1,
+      "denoise": 0.932,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "size": [
+        960,
+        1152
+      ],
+      "refs": [
+        "ORC-R3: dokładna twarz",
+        "GEAR-R2: wybrane części pancerza i konstrukcja młota"
+      ],
+      "nodes": [
+        "CheckpointLoaderSimple",
+        "CLIPTextEncode",
+        "CLIPTextEncode",
+        "EmptySD3LatentImage",
+        "KSampler",
+        "VAEDecode",
+        "SaveImage",
+        "LoadImage",
+        "VAEEncode",
+        "LoadImageMask",
+        "SetLatentNoiseMask"
+      ],
+      "init_sha256": "6fc4ebb6044bb5d918c89aa644e394a9e12d2a4cac70c852cbd29530dffa4b6c",
+      "render_sha256": "18aa61b5f8b4a1b9200810b5839a2fb7f343061ac6caa30b9a3fea53f40130ed",
+      "job": "8db50fd1-5249-4cfd-a5db-1d1c42d90d18",
+      "seconds": 13.01,
+      "mask_sha256": "59137b7162a35c518a849d43c30a885711360f9dd4f66fb1f3c62d6c2737fbec"
+    }
+  ]
+}

@@ -23,3 +23,6 @@ Właściciel wymaga lokalnej paczki ZIP dla Game Directora po każdym sprincie i
 
 ## ART-004 · wytyczne właściciela
 Dotychczasowe grafika, postacie i rozmieszczenie S01A nie uzyskały akceptacji. Właściciel wstrzymał modele 3D i rozbudowę sceny oraz polecił zachować mechaniki i kamerę. Nie przekazał formalnej końcowej oceny grywalności ani nowego wyboru projekcji. Rozpoczyna się odbiór rodzin 2D A/B/C oraz modularnych ras, pancerzy, uzbrojenia i progresji. W7 objaśnia wymagany rozdział warstw postaci. Lista slotów i poziomów jakości ma charakter roboczy. Następna produkcja wymaga jawnego wyboru elementów i późniejszej akceptacji modeli.
+
+## ART-005 · 06.12.2026
+Game Director ocenił pozytywnie proces ART-004, raport oraz rozdzielenie ras, bohaterów, sprzętu i progresji. Wymaga dalszej kalibracji stylu heroic fantasy. Sześć nowych koncepcji pozostaje do niezależnego odbioru przez właściciela. Nie przekazano wyboru rodziny, zgody na nowy model ani akceptacji sceny 3D.
