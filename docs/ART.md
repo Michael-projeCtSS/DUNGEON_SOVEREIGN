@@ -1,5 +1,5 @@
 # Art bible — direction approved; assets not yet approved
-## ART-001 · koncepcje do wyboru
+## ART-001 · porównanie z S00
 
 Galeria w `reports/SPRINT-00/index.html`, sekcja „Galeria i decyzje”. Wariant A ma ciepły kamień i turkusowy ogień, B ostrołuki i fioletowe płomienie, C jasną modularną posadzkę i miedziane światło. Wszystkie powstały lokalnie w FLUX.1 Schnell FP8 z seedem 42851, 1024 × 1024. Kamera wynika ze wspólnego opisu i seedu. Nie jest skalibrowaną kamerą 3D. Rekomendacja wykonawcy: C. Drużyna, pułapka i czytelność sylwetek pozostają do sprawdzenia w silniku po decyzji właściciela. Oryginały, prompty, czasy i źródła wskazuje `art/manifest.json`.
 
@@ -7,3 +7,6 @@ Stylized fantasy, slightly dark and rich colour accents, chunky expressive shape
 
 ## Wybór właściciela · 05.12.2026
 C + A. Budujemy regularną posadzkę i czytelną kompozycję C z ciepłymi światłami, stylizacją i kontrastową magią A. B pozostaje odniesieniem dla przyszłych mrocznych biomów. ART-002 i modele S01 podlegają osobnemu odbiorowi.
+
+## ART-002 · wykonanie do odbioru
+Jeden obraz FLUX powstał z pikseli referencji C (70%) i A (30%) oraz nowego opisu, z denoise 0,73. Natywna scena używa oryginalnych modułów GLB, zmienności pigmentu łupka i ciepłych palenisk. Przegląd przed/po i status akceptacji znajdują się w SPRINT-01.

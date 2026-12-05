@@ -14,3 +14,5 @@ Reports: canonical `reports/SPRINT-XX/` JSON + local media + HTML, update with `
 
 ## Synchronizacja produkcyjna
 Na początku przeczytaj HANDOFF, uzyskaj lock, sprawdź status, fetch origin i porównaj main z origin/main. Synchronizuj przez fast-forward przy zgodnym drzewie. Po etapie uruchom testy, uaktualnij handoff i raport, skontroluj staged diff, historię, prawa do materiałów, dane prywatne i metadane. Zapisz logiczny commit. D-011 dopuszcza zwykły push do zweryfikowanego publicznego origin. Wyraźne polecenie lokalnego checkpointu ma pierwszeństwo dla danego etapu. Porównaj hash z git ls-remote; po timeout sprawdź wynik przed ponowieniem. Zwolnij własny lock. Konflikt zachowaj do bezpiecznego rozstrzygnięcia.
+
+05.12.2026 · Właściciel potwierdził publikację obu sprawdzonych checkpointów S00 i S01. Publiczny origin ma adres https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN.git i domyślną gałąź main. Pierwszy commit bcf3c8581950dd7b0a122649961d9eaf21df4c3e zweryfikowano przez git ls-remote. Raport z polem workspace_card otrzymuje osobną kartę oraz zakładkę projektu korzystające z tych samych lokalnych mediów.

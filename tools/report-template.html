@@ -4,6 +4,7 @@
 :root{color-scheme:dark;--bg:#141c20;--panel:#202c31;--line:#45545b;--text:#eef1e8;--accent:#f3be75;--muted:#c0cccb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
 main{max-width:1240px;margin:auto;padding:28px clamp(14px,3vw,40px) 72px}header{border-bottom:1px solid var(--line);padding-bottom:14px}
+main{overflow-wrap:anywhere}figure,article{min-width:0}
 h1,h2,legend{line-height:1.16}h1{font-size:clamp(2rem,4vw,3rem);margin:.35em 0}h2{font-size:1.45rem;margin:1.5em 0 .6em}
 p,li{max-width:88ch}p{margin:.65em 0}small,figcaption,.muted{color:var(--muted)}
 nav a,button{display:inline-block;margin:4px 8px 4px 0}a{color:var(--accent)}
@@ -23,7 +24,7 @@ th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertic
 </style></head><body><main>
 <header><small>$version · $status</small><h1>$title</h1><p>$summary</p>
 <nav><a href="#galeria">Galeria i wybór</a><a href="#dowody">Dowody</a><a href="#przekaz">Przekaż uwagi</a></nav></header>
-<h2>Wyniki</h2><div class="metrics">$metrics</div>
+<div>$lead</div><h2>Wyniki</h2><div class="metrics">$metrics</div>
 <h2 id="galeria">Galeria i decyzje</h2>$choices
 <section id="przekaz"><h2>Przekaż wybór do rozmowy</h2>
 <label for="notes">Uwagi lub proponowana modyfikacja</label><textarea id="notes" rows="2"></textarea>

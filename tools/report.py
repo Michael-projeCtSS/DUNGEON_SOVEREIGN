@@ -67,6 +67,7 @@ sections = {
     'summary': e(d['summary']), 'metrics': metrics, 'choices': choices(),
     'tests': tests, 'shots': images('captures'), 'changes': items('changes'),
     'blockers': items('blockers'), 'next': items('next'),
+    'lead': images('lead'),
 }
 template = Path(__file__).with_name('report-template.html').read_text(encoding='utf-8')
 (p.parent / 'index.html').write_text(Template(template).substitute(sections), encoding='utf-8')

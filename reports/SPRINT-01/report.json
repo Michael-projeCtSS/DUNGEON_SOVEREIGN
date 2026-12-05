@@ -1,0 +1,241 @@
+{
+  "workspace_card": true,
+  "title": "Pierwsza grywalna komnata",
+  "version": "Studio 0.3 · S01 · 05.12.2026",
+  "status": "Do odbioru",
+  "summary": "Uruchom project.godot w Godot 4.7.2 i naciśnij F5. Wybierz 1, postaw ścianę na krawędzi pola i cofnij ją klawiszem Z. Spróbuj zamknąć ostatnie przejście od turkusowych słupków wejścia do bossa.",
+  "lead": [
+    {
+      "media": "native/01-komnata.png",
+      "title": "Widok planowania · natywny Godot Compatibility. Posadzka po korekcie pigmentu i oświetlenia."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Komnata",
+      "value": "9 × 9 pól po 2 m"
+    },
+    {
+      "label": "RTX 5080 · 1080p",
+      "value": "240,04 FPS"
+    },
+    {
+      "label": "Modele w zestawie",
+      "value": "15 GLB · 472 KiB"
+    },
+    {
+      "label": "Płatne API",
+      "value": "0 zł"
+    }
+  ],
+  "captures": [
+    {
+      "media": "art/referencje.webp",
+      "title": "ART-001 · C po lewej, A po prawej. Zatwierdzone odniesienia."
+    },
+    {
+      "media": "art/ART-002.png",
+      "title": "ART-002 · nowa interpretacja FLUX. Wyraźne światło i posadzka; wejście i pięcioosobowa drużyna nadal uproszczone."
+    },
+    {
+      "media": "native/00-przed.png",
+      "title": "Przed korektą · gładka jasna podłoga i słabe zróżnicowanie materiałów. Porównaj z ujęciem otwierającym raport."
+    },
+    {
+      "media": "native/02-zblizenie.png",
+      "title": "Bliższy poziom kamery · wejście, pułapka i boss w jednym kadrze."
+    },
+    {
+      "media": "native/03-druzyna.png",
+      "title": "Kadr diagnostyczny · sylwetki bossa, tanka, healera i trzech DPS."
+    },
+    {
+      "media": "native/04-podglad.png",
+      "title": "Turkusowy podgląd · wolna krawędź pola."
+    },
+    {
+      "media": "native/05-niedozwolone.png",
+      "title": "Czerwony podgląd · zajęta krawędź po drugiej próbie."
+    },
+    {
+      "media": "native/06-zbudowano.png",
+      "title": "Ściana po zatwierdzeniu · narzędzie wyłączone."
+    },
+    {
+      "media": "native/07-cofniecie.png",
+      "title": "Po cofnięciu · przywrócony widok początkowy."
+    },
+    {
+      "media": "native/komnata.mp4",
+      "title": "Nagranie z silnika · budowa, błędna próba, cofnięcie i zbliżenie. 5,71 s, 24 kl./s."
+    }
+  ],
+  "choices": [
+    {
+      "id": "S01-VISUAL",
+      "title": "ART-002 / S01-VISUAL · wygląd komnaty",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Akceptuję",
+          "description": "Przyjmij ten aspekt prototypu."
+        },
+        {
+          "id": "REVISE",
+          "title": "Do poprawy",
+          "description": "Wskaż zakres zmian w uwagach."
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzucam",
+          "description": "Odrzuć tę interpretację artystyczną."
+        }
+      ]
+    },
+    {
+      "id": "S01-CAMERA",
+      "title": "S01-CAMERA · kadr i sterowanie",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Akceptuję",
+          "description": "Przyjmij ten aspekt prototypu."
+        },
+        {
+          "id": "REVISE",
+          "title": "Do poprawy",
+          "description": "Wskaż zakres zmian w uwagach."
+        }
+      ]
+    },
+    {
+      "id": "S01-PLAYABLE",
+      "title": "S01-PLAYABLE · konstrukcja i obsługa",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Akceptuję",
+          "description": "Przyjmij ten aspekt prototypu."
+        },
+        {
+          "id": "REVISE",
+          "title": "Do poprawy",
+          "description": "Wskaż zakres zmian w uwagach."
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "S01-T01 · Import projektu",
+      "status": "PASS",
+      "evidence": "Godot 4.7.2, import GLB i skryptów oraz 120 iteracji smoke, bez błędów.",
+      "file": "native/godot-import.txt"
+    },
+    {
+      "name": "S01-T02 · Uruchomienie głównej sceny",
+      "status": "PASS",
+      "evidence": "W otwartym edytorze polecenie Start projektu uruchomiło FirstRoom. Po synchronizacji ustawienia main_scene odczytano drzewo gry i pustą listę błędów.",
+      "file": "native/edytor.json"
+    },
+    {
+      "name": "S01-T03 · Modele i materiały",
+      "status": "PASS",
+      "evidence": "Sprawdzono siatki i materiały wszystkich powierzchni 15 GLB. Natywne ujęcia pokazują 8 typów modułów, sztandary i 6 figur.",
+      "file": "native/assets.json"
+    },
+    {
+      "name": "S01-T04 · Kamera",
+      "status": "PASS",
+      "evidence": "Zdarzenia D, kółka i R przesuwają obraz, ograniczają zbliżenie i przywracają punkt startowy.",
+      "file": "native/interakcje.json"
+    },
+    {
+      "name": "S01-T05 · Wejście i boss",
+      "status": "PASS",
+      "evidence": "Po korekcie zbliżenia turkusowe słupki wejścia i korona bossa są widoczne w obu kadrach. Ocena komfortu przez właściciela pozostaje otwarta.",
+      "file": "native/02-zblizenie.png"
+    },
+    {
+      "name": "S01-T06 · Budowa",
+      "status": "PASS",
+      "evidence": "Kliknięcie prawidłowej krawędzi zmienia stan i dodaje model ściany.",
+      "file": "native/06-zbudowano.png"
+    },
+    {
+      "name": "S01-T07 · Rozbiórka",
+      "status": "PASS",
+      "evidence": "Zdarzenia klawisza 2 i LPM usunęły wskazaną ścianę z modelu danych i sceny.",
+      "file": "native/interakcje.json"
+    },
+    {
+      "name": "S01-T08 · Cofnięcie",
+      "status": "PASS",
+      "evidence": "Cofnięto rozbiórkę, a następnie budowę. Stan początkowy i końcowy dały identyczne obrazy.",
+      "file": "native/07-cofniecie.png"
+    },
+    {
+      "name": "S01-T09 · Odrzucenie operacji",
+      "status": "PASS",
+      "evidence": "Drugi klik w tę samą krawędź dał czerwony podgląd i komunikat. Historia zyskała wyłącznie prawidłową operację.",
+      "file": "native/05-niedozwolone.png"
+    },
+    {
+      "name": "S01-T10 · Drożność",
+      "status": "PASS",
+      "evidence": "18 prób logiki oraz niezależna próba przez viewport. Ostatnie zamknięcie rzędu i ostatnia droga przy wejściu zostały odrzucone.",
+      "file": "native/logika.json"
+    },
+    {
+      "name": "S01-T11 · Izolacja HUD",
+      "status": "PASS",
+      "evidence": "Kliknięcie przycisku budowy pozostawia pustą listę ścian. Kółko nad przyciskiem zachowuje zoom.",
+      "file": "native/interakcje.json"
+    },
+    {
+      "name": "S01-T12 · Obsada",
+      "status": "PASS",
+      "evidence": "Sześć osobnych modeli. Korona i naramienniki wyróżniają bossa, drużyna ma tarczę, laskę ze znakiem, łuk, kapelusz z kulą i dwa ostrza.",
+      "file": "native/03-druzyna.png"
+    },
+    {
+      "name": "S01-T13 · Próba skrzyni AI",
+      "status": "PASS",
+      "evidence": "Izolowany import: 29 992 trójkąty, materiał PBR, 3 osadzone PNG 1024², 5 028 972 B. Pokrywa zwrócona w górę, pivot w bryle, brak kształtów kolizji. Oryginał zachowano lokalnie. W scenie skrzynia proceduralna ma 328 trójkątów i 29 232 B.",
+      "file": "native/assets.json"
+    },
+    {
+      "name": "S01-T14 · Stabilność i klatka",
+      "status": "PASS",
+      "evidence": "20,00 s po rozgrzewce 2 s, 4801 klatek, 11 budów i 10 cofnięć, zmiany zoomu i reset. Średnio 240,04 FPS, p99 4,237 ms; maksimum 4,443 ms w końcowej próbie.",
+      "file": "native/performance.json"
+    },
+    {
+      "name": "S01-T15 · Raport i formularz",
+      "status": "PASS",
+      "evidence": "Test Chrome na publikacji Workspace: 10 obrazów, odtwarzalne MP4, lokalne odnośniki, 3 początkowo puste grupy, wybór i uwagi, cofnięcie, ręczne kopiowanie zaznaczenia oraz zgodny eksport JSON. Dwa układy bez przewijania poziomego.",
+      "file": "native/test-raportu.json"
+    },
+    {
+      "name": "UAT · Odbiór właściciela",
+      "status": "NOT RUN",
+      "evidence": "Testy zdarzeń były automatyczne. Bez ręcznej oceny w Mr. Mak i bez niezależnej sesji drugiego agenta."
+    }
+  ],
+  "changes": [
+    "ART-001 C + A i D-010 HYBRID zatwierdził właściciel 05.12.2026. Posadzka i taktyczna kompozycja pochodzą z C, ciepłe paleniska i akcenty magii z A. B zachowano dla przyszłych biomów. System trudności pozostaje w dokumentacji.",
+    "ART-002 używa pikseli obu referencji: miks C/A 70/30, lokalny FLUX.1 Schnell FP8, seed 42852, 4 kroki, denoise 0,73. Jedno zadanie. Serwer 7,019 s, oczekiwanie klienta 8,03 s. Parametry i pełny graf są w art/ART-002.json.",
+    "Blender 5.3 wygenerował zestaw finalny w 0,797 s. Osiem modułów komnaty, sztandar i sześć figur łącznie zajmują 483 524 B. Edytowalnym źródłem jest tools/blender/generate_room_kit.py.",
+    "WASD lub strzałki przesuwają kamerę, kółko zmienia zoom, R przywraca widok. 1 buduje, 2 rozbiera, LPM wskazuje krawędź, Z cofa, Esc lub PPM anuluje. Dolny pasek daje dostęp do tych samych narzędzi.",
+    "Pomiar: rzeczywisty odczyt bufora 1920 × 1080, VSync wyłączony, limit 240 FPS. Szczyt working set procesu 217,3 MiB. GPU łącznie 13 050–13 188 MiB wraz z procesami studia. Estymacja alokacji renderera Godota 54,5 MiB. Sterownikowe VRAM per proces: NOT RUN. Maksima próbkowane: 1396 obiektów renderowania i 1355 wywołań rysowania.",
+    "Publiczny GitHub, main. Pierwszy checkpoint S00 bcf3c8581950dd7b0a122649961d9eaf21df4c3e. Checkpoint implementacji i natywnych dowodów S01 e2229812895ed9e0385704edf675971c7b22c65e. Raport zapisano po tym commicie."
+  ],
+  "blockers": [
+    "Komnata jest czytelniejsza po korekcie kamienia. Figurki i mury wciąż mają prostsze bryły i ostrzejsze krawędzie niż malarskie ART-002. Najdrobniejszy ekwipunek DPS trudniej odczytać z widoku ogólnego. Temperatura oświetlenia i wygoda przesuwania wymagają oceny właściciela.",
+    "W pierwszym przejściu wydajności wystąpiła jedna klatka 48,223 ms. W końcowym pomiarze żadna klatka nie przekroczyła 33,33 ms. Wynik dotyczy jednej statycznej komnaty z interakcjami konstrukcji.",
+    "Gra zachowuje stan przez bieżące uruchomienie. Graf sprawdza przejście pomiędzy komórkami przy fizycznym układzie ścian na krawędziach. Jednostki stoją w miejscu. Symulacja nawigacji, walka i ekonomia należą do przyszłych iteracji."
+  ],
+  "next": [
+    "Rekomendacja dla Game Directora: ocenić na obu zoomach tarczę tanka, trzy sylwetki DPS i widoczność wejścia. Zebrać od właściciela trzy niezależne decyzje przed ustaleniem kolejnego zakresu."
+  ]
+}

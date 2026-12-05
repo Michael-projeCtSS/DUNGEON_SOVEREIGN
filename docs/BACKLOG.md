@@ -1,7 +1,6 @@
 # Roadmap — gated, not dates
-S00 / ART-001 (05.12.2026) — wykonano testy obu MCP w Codexie, eksport i import GLB, smoke oraz kontrolowane ujęcia. Trzy koncepcje FLUX oczekują na wybór. Weryfikacja pobierania w samym Mr. Mak, oddzielny przegląd i test klienta Claude pozostają otwarte. Raport: `reports/SPRINT-00/index.html`.
-Najbliższa bramka: właściciel przekazuje A/B/C/REJECT lub modyfikację. Propozycja pierwszej iteracji S01 po zgodzie obejmuje jedną komnatę, jedną ścianę, cofnięcie i sprawdzenie przejścia przy dwóch ustawieniach zoomu.
-S01: build grid, camera, room/wall placement, valid traversal, undo/refund policy proposal; playable sandbox.
+S00 zamknięty. Właściciel wybrał C + A i HYBRID 05.12.2026.
+S01 · komnata zaimplementowana, przetestowana i przekazana do odbioru. Otwarte S01-VISUAL, S01-CAMERA i S01-PLAYABLE.
 S02: data-driven units/skills, one faction roster and 5 persistent role heroes; movement/pathfinding, encounter start/end; test roles and reproducibility.
 S03: boss threat, heal/interrupt/AoE/taunt, trap, tactics change; combat log and scripted user challenge. Establish loop.
 S04: two real loot alternatives, BiS demand, actual drop/equip and repeat run; influence/repair cost toy model, scout preview; test no duplication, demand class bias and no role violations. First vertical slice milestone.

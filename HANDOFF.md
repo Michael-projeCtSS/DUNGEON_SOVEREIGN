@@ -1,34 +1,28 @@
-# Handoff · S00 / ART-001
+# Handoff · Studio 0.3 / S01
 
-Codex, 5 grudnia 2026. **Etap oczekuje na decyzję właściciela i Game Directora.** Git na gałęzi master, bez pierwszego HEAD. Pierwotna paczka i praca właściciela pozostają w drzewie roboczym. S01 oczekuje na zgodę.
+**Codex, 05.12.2026. Pierwsza komnata jest gotowa do testu właściciela.** Zakończono zakres S01. Dalsza praca wymaga decyzji w raporcie.
 
-## Otwórz wynik
+## Uruchomienie i ocena
 
-- Raport i formularz: `reports/SPRINT-00/index.html`, sekcja „Galeria i decyzje”.
-- Obrazy 1024 × 1024 i metadane poszczególnych zadań: `reports/SPRINT-00/ART-001/`.
-- Karta Mr. Mak: Dungeon Sovereign → SPRINT-00. Kopia w `workspace/2026-12-05_dungeon-sovereign/SPRINT-00/index.html`.
+Otwórz projekt w Godot 4.7.2 i naciśnij F5. Scena startowa to `scenes/room/first_room.tscn`. W otwartym edytorze sprawdzono polecenie Start projektu i odczytano żywy węzeł FirstRoom. WASD/strzałki przesuwają kamerę, kółko zmienia zoom, R resetuje. 1 buduje, 2 rozbiera, LPM wskazuje krawędź, Z cofa, Esc/PPM anuluje. Stan budowy jest lokalny dla jednego uruchomienia.
 
-## Zweryfikowany stan
+Raport: `reports/SPRINT-01/index.html`. Karta Workspace **Pierwsza grywalna komnata**, również zakładka **Dungeon Sovereign → SPRINT-01**. Natywne obrazy, MP4 i pomiary są w `reports/SPRINT-01/native/`; ART-002 i parametry w `reports/SPRINT-01/art/`. Karty lokalne można odtworzyć przez `python tools/publish-workspace.py`.
 
-- PASS · Godot MCP 0.1.2 odczytał stan edytora 4.7.2, projekt i drzewo DungeonStarter. Blender MCP odczytał Camera, Cube i Light; po eksporcie końcowy odczyt był identyczny. Edytor Godota zakończył test na main.tscn, bez uruchomionej gry i niezapisanych scen.
-- PASS · Blender 5.3.0 wyeksportował próbkę czterech płyt. Pierwszy eksport zachował jasnoszary materiał domyślny. Po poprawce Base Color w Principled BSDF Godot pokazał łupek. GLB ma 31 728 B, 432 trójkąty i materiał Slate. Import + smoke (120 iteracji) po poprawce trwały 3,96 s. W raporcie są natywne ujęcia przed i po oraz siatka startowa. Próba w sandboxie zgłosiła ograniczenia katalogu danych Godota i magazynu certyfikatów; końcowe testy przeszły ze standardowym dostępem procesu.
-- PASS · Ścieżki Godot/Blender, porty 6520/9876/8188, doctor dla FLUX i Pixal3D. Jedna dodatkowa próba zebrania doctor zwróciła WinError 10054; kolejne wywołania przeszły. RTX 5080, 15,89 GiB VRAM widoczne w API, 31,14 GiB RAM. ComfyUI 0.47.0. Blokada sesji uzyskana standardowym poleceniem; Claude Code nieuruchamiany.
-- PASS · 3/3 generacje FLUX.1 Schnell FP8. Jeden seed 42851, cztery kroki, trzy opisy stylu. Czas serwera A/B/C odpowiednio 23,424 / 11,116 / 5,600 s. Płatne API 0 zł. Oddzielne wcześniejsze pomiary właściciela: FLUX 1024 × 768 w 22,58 s oraz skrzynia Pixal3D 5 028 972 B w Blenderze; brak oceny tej skrzyni w grze.
-- PASS · Formularz karty w Chrome w lokalnej ramce z sandbox i CSP: wybór jednej grupy przy otwartej drugiej, uwagi, cofnięcie, ręczne kopiowanie zaznaczonego JSON i pobranie identycznego pliku. 23 odnośniki, sześć obrazów w szerokim i wąskim układzie. Kopiowanie ręczne sprawdzono do etapu pełnego zaznaczenia tekstu.
-- NOT RUN · Kliknięcie i pobranie w natywnym oknie Mr. Mak: automatyzacja okna nie dostała uprawnienia. Test właściciela: wybrać wariant, dopisać uwagę, kliknąć „Kopiuj do rozmowy” i sprawdzić treść po wklejeniu. Alternatywy: Ctrl+C z widocznego pola, pobranie JSON w przeglądarce lub identyfikator z uwagą w rozmowie. NOT RUN także klient Claude, odrębny test TRELLIS.2, gameplay, FPS, szczyty zużycia pamięci i niezależny review.
+## Git i źródła
 
-## Zmienione pliki
+Publiczny origin: https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN.git, main. S00 z decyzjami: `bcf3c8581950dd7b0a122649961d9eaf21df4c3e`. Checkpoint sceny S01 i dowodów: `e2229812895ed9e0385704edf675971c7b22c65e`. Końcowy commit dokumentacji zawiera ten handoff; jego identyfikator odczytaj przez `git rev-parse HEAD`. Po przejęciu uzyskaj lock, wykonaj fetch i porównaj z origin/main. Claude Code był wyłączony z prac; nie uruchamiano równoległego agenta.
 
-- `tools/report.py`, `tools/report-template.html`, `tools/test-godot.ps1`, `tools/blender/generate_tile.py`, `tools/godot/s00_capture.gd` z UID.
-- `art/manifest.json`, `art/source/test_tile.blend`, `art/source/ART-001/`, `assets/generated/test_tile.glb` z ustawieniami importu. Pliki .gdignore w art/source, reports i workspace.
-- Raport, źródłowy JSON i dowody w `reports/SPRINT-00/`, lokalna publikacja w `workspace/`. Surowe joby Asset Factory w `reports/generated/asset_reviews/ART-001-*/`. Do checkpointu przewidziano kanoniczne PNG, metadane i raport. Surowe duplikaty, kopie ustawień i stan Mr. Mak objęto .gitignore.
-- `docs/ART.md`, `docs/TDD.md`, `docs/INTEGRATIONS.md`, `docs/ASSET_FACTORY_QUICKSTART.md`, `docs/PRODUCTION.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md`, `HANDOFF.md`.
+Zmiany: modularne skrypty i shader w `scenes/room/`, scena główna w `project.godot`, 15 GLB i manifest, generator Blendera, dwuobrazowy skrypt Asset Factory, cztery skrypty prób w `tools/godot/s01_*.gd`, generator HTML i publikator Workspace, README, changelog i dokumentacja projektu. Audyt publikacji i źródła zewnętrzne opisano w `docs/SOURCES.md`. Modele AI, prywatne ustawienia oraz surowa skrzynia pozostały lokalne.
 
-## Następne kroki
+## Wyniki i ograniczenia
 
-1. Właściciel z Game Directorem wybierają A/B/C/REJECT lub modyfikację. Rekomendacja wykonawcy: C za regularną, jasną posadzkę. Pięć czytelnych ról i oznaczenie pułapki pozostają do oceny. D-010 HYBRID jest osobną propozycją.
-2. Po otrzymaniu faktycznej decyzji zapisać jej treść, datę, zakres i wpływ. Proponowany pierwszy checkpoint po uzgodnieniu: `S00: integracje, dowody natywne i trzy koncepcje ART-001`. Bez dodawania całego wcześniejszego, nieśledzonego drzewa w ciemno.
-3. Dopiero po zgodzie wejść w mały S01: jedna komnata, jedna ściana, cofnięcie i kontrola przejścia przy dwóch ustawieniach zoomu.
+- PASS S01-T01–T15 w zakresie opisanym w tabeli raportu. Oddzielne dowody dla logiki, zdarzeń GUI/viewport, obrazu z silnika oraz przeglądarki. UAT właściciela, natywne kliknięcie w Mr. Mak i niezależny review: NOT RUN.
+- RTX 5080, rzeczywisty odczyt bufora 1920 × 1080, VSync wyłączony, limit 240 FPS, 20 s po 2 s rozgrzewki. 4801 klatek, średnia 240,04 FPS, p99 4,237 ms. 11 budów i 10 cofnięć, bez błędów. W poprzednim przejściu odnotowano pojedynczą klatkę 48,223 ms. Szczegóły pamięci i liczników w performance.json.
+- Pierwsze ujęcie ujawniło zbyt jasną podłogę i ciasny zoom. Finalna wersja ma shader kamienia, poprawione światło, sztandary i widoczne wejście w zbliżeniu. Figurki nadal są uproszczone. Surowa skrzynia AI: 29 992 trójkąty; proceduralna do gry: 328. Pełne porównanie w assets.json. Lokalny podgląd surowego pliku w `.local/chest-review/audit.png`.
+- Jedna generacja ART-002 na podstawie C/A, 7,019 s na serwerze. Płatne API 0 zł. Przy preflight przejściowo wystąpił reset połączenia 10054. Kolejne wywołanie doctor oraz jedno zadanie generacji przeszły. Po testach edytor zatrzymano w trybie edycji.
 
-## Przejęcie S01 · 05.12.2026
-Codex uzyskał blokadę i potwierdził zgodę właściciela na C + A, HYBRID i checkpoint S00. Aktualne decyzje zastępują zapis oczekiwania powyżej. GitHub CLI uwierzytelniony; historia lokalna przed checkpointem była pusta.
+## Decyzje i następny krok
+
+1. Obowiązują ART-001 C + A, D-010 HYBRID i D-011 publiczny GitHub z regularnym push. Progi i balans trudności są otwarte.
+2. Właściciel ocenia osobno S01-VISUAL, S01-CAMERA i S01-PLAYABLE. Formularz ma puste grupy i widoczny tekst do przekazania w rozmowie. Bieżące modele i ART-002 czekają na odbiór.
+3. Po otrzymaniu uwag zapisać jego słowa w DECISIONS.md i uzgodnić kolejną iterację. S02 oczekuje na osobne zlecenie.

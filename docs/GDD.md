@@ -28,3 +28,6 @@ Linear authored missions with branching paths and different endings; chapter cou
 
 ## Scope and backlog
 First slice: one small dungeon, one roster, five persistent heroes, one boss, one repeat visit, two loot choices, measurable counterstrategy. Then UI, visual polish, economy, politics, more factions and campaign chapters. Multiplayer postponed; keep stable IDs, commands and deterministic simulation interfaces so later adaptation is possible, but no network stack now. A fun, readable, stable prototype is the gate.
+
+## S01 · zakres zrealizowany
+Pierwsza komnata demonstruje budowanie i kamerę. Boss, tank, healer oraz trzy DPS pełnią funkcję figur do oceny skali. Wybór C + A określa kierunek grafiki. System trudności HYBRID pozostaje zadaniem późniejszych iteracji.

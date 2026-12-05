@@ -25,3 +25,6 @@ Przeczytaj docs/PRODUCTION.md i docs/DECISIONS.md. S00 to jedynie integracja i d
 
 ## Git / GitHub
 Na początku przeczytaj HANDOFF, uzyskaj lock, sprawdź status, fetch origin i porównaj main z origin/main. Synchronizuj przez fast-forward przy zgodnym drzewie. Po etapie uruchom testy, uaktualnij handoff i raport, skontroluj staged diff, historię, prawa do materiałów, dane prywatne i metadane. Zapisz logiczny commit. D-011 dopuszcza zwykły push do zweryfikowanego publicznego origin. Wyraźne polecenie lokalnego checkpointu ma pierwszeństwo dla danego etapu. Porównaj hash z git ls-remote; po timeout sprawdź wynik przed ponowieniem. Zwolnij własny lock. Konflikt zachowaj do bezpiecznego rozstrzygnięcia.
+
+## Studio 0.3
+Po S01 oczekujemy na ocenę właściciela. Wcześniejszy Scope 0.2 dokumentuje zakres pakietu S00. Bieżący punkt przejęcia opisuje HANDOFF.md.
