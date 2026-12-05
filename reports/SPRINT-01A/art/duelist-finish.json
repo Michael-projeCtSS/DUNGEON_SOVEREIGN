@@ -1,0 +1,38 @@
+{
+  "id": "duelist",
+  "input_bytes": 5319840,
+  "input_triangles": 29988,
+  "input_dimensions_blender": [
+    0.7856646776199341,
+    0.9566515684127808,
+    0.8731653690338135
+  ],
+  "final_triangles": 25189,
+  "height_m": 1.66,
+  "uv_layers": 1,
+  "images": [
+    [
+      "Image_0",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_1",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_2",
+      [
+        1024,
+        1024
+      ]
+    ]
+  ],
+  "bytes": 4641208,
+  "blender_seconds": 0.276
+}

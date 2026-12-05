@@ -1,0 +1,14 @@
+{
+  "id": "floor-paint",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "78287ab6-ad3b-4621-a36b-44a107ef70f9",
+  "elapsed_sec": 6.04,
+  "server_sec": 4.814,
+  "sha256": "8b33e153fcbd4eec9e9a8f619a93afaff9aad59e50485bca971fc00ff328d757",
+  "bytes": 2251576,
+  "prompt": "Diffuse albedo map only. Entire image filled edge to edge by a continuous weathered slab of muted blue gray limestone. Broad hand painted strokes, soft worn color variation, very sparse sienna mineral veins, chipped edges, very fine hairline cracks. Flat orthographic overhead material scan. No border, objects, emblems, lettering or lighting.",
+  "seed": 53012,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "2f4f7e9e469ba7520f09f76fb5c7bc5af7f49a9bb3af203f3bb411c1d6b05061"
+}

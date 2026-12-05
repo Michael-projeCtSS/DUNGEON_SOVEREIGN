@@ -1,0 +1,14 @@
+{
+  "id": "boss",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "dccbfac0-1da8-4c4b-9427-77a0a8a231af",
+  "elapsed_sec": 6.03,
+  "server_sec": 4.771,
+  "sha256": "99bcddaf53ef99aaeb1f40e1c3a689f6deb8aabb5988ddc01836ca9d44b4e03b",
+  "bytes": 1220917,
+  "prompt": "Original heroic fantasy game art of the Brass Moth Observatory, richly hand-painted gouache texture, broad sculptural shapes, soft shadow gradients painted into material, worn light-catching gold edges, blue-black shadows, deep petroleum green, deep oxblood and aged honey bronze. One full body original Moth Regent, imposing broad heavily armored male warrior monarch, standing firmly on two separated armored boots, elbows away from torso, large shoulders of overlapping brass moth-wing plates, split burgundy traveling cloak, blackened teal steel breastplate, ivory carved crested helmet with turquoise eyes, huge gauntlets and heroic proportions, arms resting apart, three-quarter front view. Single isolated whole object centered on seamless pure white background, no cast shadow, no platform, no floor, strong near-frontal three-quarter modeling reference, enough margin around the entire object. No lettering or borrowed emblems.",
+  "seed": 53005,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "33b6f577c76ace1778201325a3051dc6d25c0a2ef6c07ad4a1f0d62d813db135"
+}

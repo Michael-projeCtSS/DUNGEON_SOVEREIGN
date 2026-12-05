@@ -1,0 +1,38 @@
+{
+  "id": "chest",
+  "input_bytes": 5028972,
+  "input_triangles": 29992,
+  "input_dimensions_blender": [
+    0.9008819460868835,
+    0.8580643534660339,
+    0.6463903188705444
+  ],
+  "final_triangles": 25193,
+  "height_m": 0.92,
+  "uv_layers": 1,
+  "images": [
+    [
+      "Image_0",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_1",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_2",
+      [
+        1024,
+        1024
+      ]
+    ]
+  ],
+  "bytes": 4371392,
+  "blender_seconds": 0.89
+}

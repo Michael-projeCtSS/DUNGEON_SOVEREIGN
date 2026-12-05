@@ -41,7 +41,7 @@ func _ready() -> void:
 		button.add_theme_stylebox_override("normal",style(Color("#303446"),Color("#636276")))
 		button.add_theme_stylebox_override("hover",style(Color("#4b4250"),Color("#f2c282")))
 		button.add_theme_stylebox_override("pressed",style(Color("#64513d"),Color("#f2c282")))
-		button.tooltip_text="WASD lub strzałki · kółko myszy · R przywraca widok" if entry[0]=="reset" else entry[1]
+		button.tooltip_text="WASD / strzałki · Q/E obrót · ŚPM przeciągnij · PgUp/PgDn kąt · kółko zoom · R przywraca widok" if entry[0]=="reset" else entry[1]
 		row.add_child(button)
 		buttons[entry[0]]=button
 		button.pressed.connect(func(): action.emit(entry[0]))

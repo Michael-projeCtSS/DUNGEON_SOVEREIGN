@@ -1,0 +1,426 @@
+[
+  {
+    "id": "S01A-arch",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/arch.glb",
+    "sha256": "6918740cf027035d1fb8929cc3a9d8f104000181d0e752b11a3abfc2fb003cc9",
+    "bytes": 4849884,
+    "triangles": 20382,
+    "materials": 1,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "reports/SPRINT-01A/art/arch.png",
+    "processing": "tools/blender/finish_observatory.py",
+    "evidence": "reports/SPRINT-01A/art/arch-finish.json",
+    "raw_triangles": 29975,
+    "height_m": 3.45,
+    "map_sizes": [
+      [
+        "Image_0",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_1",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_2",
+        [
+          1024,
+          1024
+        ]
+      ]
+    ],
+    "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+    "id": "S01A-boss",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/boss.glb",
+    "sha256": "49e734b24146ac7776c5f31cfd82778bda000b446ef53e797183a096c7b1c2b8",
+    "bytes": 4360356,
+    "triangles": 25190,
+    "materials": 1,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "reports/SPRINT-01A/art/boss.png",
+    "processing": "tools/blender/finish_observatory.py",
+    "evidence": "reports/SPRINT-01A/art/boss-finish.json",
+    "raw_triangles": 29990,
+    "height_m": 3.12,
+    "map_sizes": [
+      [
+        "Image_0",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_1",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_2",
+        [
+          1024,
+          1024
+        ]
+      ]
+    ],
+    "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+    "id": "S01A-chest",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/chest.glb",
+    "sha256": "b513028897931c55c141377a42d5e4c9855caf3d7be5abbe76b00e2764828ad5",
+    "bytes": 4371392,
+    "triangles": 25193,
+    "materials": 1,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "reports/SPRINT-01A/art/chest.png",
+    "processing": "tools/blender/finish_observatory.py",
+    "evidence": "reports/SPRINT-01A/art/chest-finish.json",
+    "raw_triangles": 29992,
+    "height_m": 0.92,
+    "map_sizes": [
+      [
+        "Image_0",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_1",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_2",
+        [
+          1024,
+          1024
+        ]
+      ]
+    ],
+    "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+    "id": "S01A-dais",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/dais.glb",
+    "sha256": "c9fac9cbf46568db24a4db421ad69d5f73f51398199d8d3e044e09dc9e9262c3",
+    "bytes": 94408,
+    "triangles": 2588,
+    "materials": 2,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "tools/blender/observatory_masonry.py",
+    "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+    "id": "S01A-duelist",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/duelist.glb",
+    "sha256": "943acc4b1956f0f3038c747c3756ed16fd1b37e33012920658a2b292486bcd4d",
+    "bytes": 4641208,
+    "triangles": 25189,
+    "materials": 1,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "reports/SPRINT-01A/art/duelist.png",
+    "processing": "tools/blender/finish_observatory.py",
+    "evidence": "reports/SPRINT-01A/art/duelist-finish.json",
+    "raw_triangles": 29988,
+    "height_m": 1.66,
+    "map_sizes": [
+      [
+        "Image_0",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_1",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_2",
+        [
+          1024,
+          1024
+        ]
+      ]
+    ],
+    "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+    "id": "S01A-entrance",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/entrance.glb",
+    "sha256": "f9229517028877ccebd21c78bc4e9790bea6239d0ff0e085c0341ba5d2e3ae7b",
+    "bytes": 99048,
+    "triangles": 3360,
+    "materials": 5,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "tools/blender/observatory_masonry.py",
+    "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+    "id": "S01A-floor",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/floor.glb",
+    "sha256": "5bb58df885cdfbefba6a736f8049b083d34a67f779dc0570e36d0652bf265d1a",
+    "bytes": 4572,
+    "triangles": 44,
+    "materials": 1,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "tools/blender/observatory_masonry.py",
+    "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+    "id": "S01A-healer",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/healer.glb",
+    "sha256": "ce44ce6b14e68b7f23bd5f7c1bab7be7c8f70bda759ca8466679282f34635728",
+    "bytes": 4277644,
+    "triangles": 25188,
+    "materials": 1,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "reports/SPRINT-01A/art/healer.png",
+    "processing": "tools/blender/finish_observatory.py",
+    "evidence": "reports/SPRINT-01A/art/healer-finish.json",
+    "raw_triangles": 29988,
+    "height_m": 1.79,
+    "map_sizes": [
+      [
+        "Image_0",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_1",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_2",
+        [
+          1024,
+          1024
+        ]
+      ]
+    ],
+    "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+    "id": "S01A-mage",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/mage.glb",
+    "sha256": "54eb8fc26f9f30ce35929d6fe04b2cb85c8875be6c2c45249018f3dccc010518",
+    "bytes": 4293752,
+    "triangles": 25197,
+    "materials": 1,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "reports/SPRINT-01A/art/mage.png",
+    "processing": "tools/blender/finish_observatory.py",
+    "evidence": "reports/SPRINT-01A/art/mage-finish.json",
+    "raw_triangles": 29998,
+    "height_m": 1.86,
+    "map_sizes": [
+      [
+        "Image_0",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_1",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_2",
+        [
+          1024,
+          1024
+        ]
+      ]
+    ],
+    "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+    "id": "S01A-pillar",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/pillar.glb",
+    "sha256": "f5af1eabfdfbfb90ad8eb1a58ee46d4032fa3724e246c2d3c700f22697018d0b",
+    "bytes": 84416,
+    "triangles": 2864,
+    "materials": 5,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "tools/blender/observatory_masonry.py",
+    "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+    "id": "S01A-ranger",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/ranger.glb",
+    "sha256": "3f499955a6a25f700e0d4f81867ac025e44b7b8b2f67ef68cfba27a9827d80e6",
+    "bytes": 3987308,
+    "triangles": 25198,
+    "materials": 1,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "reports/SPRINT-01A/art/ranger.png",
+    "processing": "tools/blender/finish_observatory.py",
+    "evidence": "reports/SPRINT-01A/art/ranger-finish.json",
+    "raw_triangles": 29998,
+    "height_m": 1.67,
+    "map_sizes": [
+      [
+        "Image_0",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_1",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_2",
+        [
+          1024,
+          1024
+        ]
+      ]
+    ],
+    "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+    "id": "S01A-standard",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/standard.glb",
+    "sha256": "5e5bf319e3b88e2b6b663b2024a7369c865df88ba7cd6e55f95d71e4f2d20f99",
+    "bytes": 29300,
+    "triangles": 816,
+    "materials": 4,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "tools/blender/observatory_masonry.py",
+    "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+    "id": "S01A-tank",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/tank.glb",
+    "sha256": "61b077e7fc32c40ee9b7deb018b02f467fa660281040b6488433e92417b4399a",
+    "bytes": 5051192,
+    "triangles": 25174,
+    "materials": 1,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "reports/SPRINT-01A/art/tank.png",
+    "processing": "tools/blender/finish_observatory.py",
+    "evidence": "reports/SPRINT-01A/art/tank-finish.json",
+    "raw_triangles": 29971,
+    "height_m": 1.72,
+    "map_sizes": [
+      [
+        "Image_0",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_1",
+        [
+          1024,
+          1024
+        ]
+      ],
+      [
+        "Image_2",
+        [
+          1024,
+          1024
+        ]
+      ]
+    ],
+    "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+    "id": "S01A-torch",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/torch.glb",
+    "sha256": "d477e5e00953fc5b7940ae05d3780dceb2112a0d15cf4d32cc7bf60e0a8c2b14",
+    "bytes": 77616,
+    "triangles": 2832,
+    "materials": 4,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "tools/blender/observatory_masonry.py",
+    "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+    "id": "S01A-trap",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/trap.glb",
+    "sha256": "0ab5e6e0332e1d6b671a431e6e04e79eeab32566b3bee76f31bd044aa103af8b",
+    "bytes": 72428,
+    "triangles": 2000,
+    "materials": 3,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "tools/blender/observatory_masonry.py",
+    "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+    "id": "S01A-wall",
+    "version": "S01A.1",
+    "output": "assets/generated/s01a/wall.glb",
+    "sha256": "71d750147ec788725c73cfda72973c8db762c437ecdca5eee277ab92f0077bef",
+    "bytes": 68228,
+    "triangles": 864,
+    "materials": 7,
+    "approved": false,
+    "cost_extra_pln": 0,
+    "source": "tools/blender/observatory_masonry.py",
+    "license": "Oryginalny model proceduralny projektu"
+  }
+]

@@ -208,10 +208,11 @@ def export(name,create):
     bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
     obj.name=name
     bpy.ops.export_scene.gltf(filepath=str(OUT/(name+'.glb')),export_format='GLB',use_selection=True)
-start=time.monotonic()
-for name,fn in [('floor',tile),('wall',wall),('pillar',pillar),('entrance',entrance),('torch',torch),('dais',dais),('chest',chest),('trap',trap)]:
-    export(name,fn)
-for role in ['boss','tank','healer','ranger','mage','duelist']:
-    export(role,lambda:person(role))
-export('standard',standard)
-print('ROOM_KIT_SECONDS',round(time.monotonic()-start,3))
+if __name__=='__main__':
+    start=time.monotonic()
+    for name,fn in [('floor',tile),('wall',wall),('pillar',pillar),('entrance',entrance),('torch',torch),('dais',dais),('chest',chest),('trap',trap)]:
+        export(name,fn)
+    for role in ['boss','tank','healer','ranger','mage','duelist']:
+        export(role,lambda:person(role))
+    export('standard',standard)
+    print('ROOM_KIT_SECONDS',round(time.monotonic()-start,3))

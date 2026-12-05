@@ -1,0 +1,14 @@
+{
+  "id": "duelist",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "c3036f51-b0da-4beb-a6aa-522b967d7240",
+  "elapsed_sec": 8.04,
+  "server_sec": 6.651,
+  "sha256": "166da97b2a5a78eb826f2592bfcbddb9c6086356b032996e45f5b1710bacaf69",
+  "bytes": 876864,
+  "prompt": "Original heroic fantasy game art of the Brass Moth Observatory, richly hand-painted gouache texture, broad sculptural shapes, soft shadow gradients painted into material, worn light-catching gold edges, blue-black shadows, deep petroleum green, deep oxblood and aged honey bronze. Full body swashbuckling female mercenary wearing fitted crimson and warm leather armor, two broad curved blades held away on either side, long swept braid, high dark boots. Single isolated whole object centered on seamless pure white background, no cast shadow, no platform, no floor, strong near-frontal three-quarter modeling reference, enough margin around the entire object. No lettering or borrowed emblems.",
+  "seed": 53010,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "0344441ceb5a2c17c72015f0962fc2d45ebd0281ff297bc0553e1a6452acfbdd"
+}

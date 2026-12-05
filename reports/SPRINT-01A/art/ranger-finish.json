@@ -1,0 +1,38 @@
+{
+  "id": "ranger",
+  "input_bytes": 4668280,
+  "input_triangles": 29998,
+  "input_dimensions_blender": [
+    0.5471802353858948,
+    0.32677122950553894,
+    0.9440720081329346
+  ],
+  "final_triangles": 25198,
+  "height_m": 1.67,
+  "uv_layers": 1,
+  "images": [
+    [
+      "Image_0",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_1",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_2",
+      [
+        1024,
+        1024
+      ]
+    ]
+  ],
+  "bytes": 3987308,
+  "blender_seconds": 0.272
+}

@@ -1,0 +1,122 @@
+{
+  "F5": {
+    "detail": "Scena startowa projektu",
+    "pass": true
+  },
+  "cutaway": {
+    "detail": "Prezentacja ścian niezależna od danych i historii",
+    "pass": true
+  },
+  "drag": {
+    "detail": "Przeciągnięcie ŚPM z LPM w trakcie, bez budowy",
+    "pass": true
+  },
+  "duplicate": {
+    "detail": "Powtórne umieszczenie odrzucone",
+    "pass": true
+  },
+  "entry": {
+    "detail": "Ostatnia droga od wejścia odrzucona",
+    "pass": true
+  },
+  "hud": {
+    "detail": "Przycisk GUI przechwytuje kliknięcie, ŚPM i rolkę",
+    "pass": true
+  },
+  "krawedz-0-false": {
+    "detail": "Budowa, rozbiórka i oba cofnięcia po projekcji na ekran",
+    "pass": true
+  },
+  "krawedz-0-true": {
+    "detail": "Budowa, rozbiórka i oba cofnięcia po projekcji na ekran",
+    "pass": true
+  },
+  "krawedz-180-false": {
+    "detail": "Budowa, rozbiórka i oba cofnięcia po projekcji na ekran",
+    "pass": true
+  },
+  "krawedz-180-true": {
+    "detail": "Budowa, rozbiórka i oba cofnięcia po projekcji na ekran",
+    "pass": true
+  },
+  "krawedz-270-false": {
+    "detail": "Budowa, rozbiórka i oba cofnięcia po projekcji na ekran",
+    "pass": true
+  },
+  "krawedz-270-true": {
+    "detail": "Budowa, rozbiórka i oba cofnięcia po projekcji na ekran",
+    "pass": true
+  },
+  "krawedz-90-false": {
+    "detail": "Budowa, rozbiórka i oba cofnięcia po projekcji na ekran",
+    "pass": true
+  },
+  "krawedz-90-true": {
+    "detail": "Budowa, rozbiórka i oba cofnięcia po projekcji na ekran",
+    "pass": true
+  },
+  "materials": {
+    "detail": "Wszystkie powierzchnie GLB mają materiał. Sześć instancji postaci",
+    "pass": true
+  },
+  "mur-jednostka": {
+    "detail": "Mur przed tankiem obniżony. Rozbiórka w górnej części renderowanego muru po obrocie",
+    "pass": true
+  },
+  "orbit": {
+    "detail": "Obrót E 409.5°",
+    "pass": true
+  },
+  "pitch--1": {
+    "detail": "Bezpieczna granica nachylenia",
+    "pass": true
+  },
+  "pitch-1": {
+    "detail": "Bezpieczna granica nachylenia",
+    "pass": true
+  },
+  "preview": {
+    "detail": "Podgląd pod kursorem po obrocie",
+    "pass": true
+  },
+  "reverse": {
+    "detail": "Przeciwny obrót Q",
+    "pass": true
+  },
+  "ruch-0": {
+    "detail": "W zgodne z osią widoku",
+    "pass": true
+  },
+  "ruch-180": {
+    "detail": "W zgodne z osią widoku",
+    "pass": true
+  },
+  "ruch-270": {
+    "detail": "W zgodne z osią widoku",
+    "pass": true
+  },
+  "ruch-90": {
+    "detail": "W zgodne z osią widoku",
+    "pass": true
+  },
+  "widok-0": {
+    "detail": "Przednie moduły obniżone, przeciwległa ściana pełnej wysokości",
+    "pass": true
+  },
+  "widok-180": {
+    "detail": "Przednie moduły obniżone, przeciwległa ściana pełnej wysokości",
+    "pass": true
+  },
+  "widok-270": {
+    "detail": "Przednie moduły obniżone, przeciwległa ściana pełnej wysokości",
+    "pass": true
+  },
+  "widok-90": {
+    "detail": "Przednie moduły obniżone, przeciwległa ściana pełnej wysokości",
+    "pass": true
+  },
+  "zoom-reset": {
+    "detail": "Dwa ograniczenia zoomu, interpolacja, pełny reset R",
+    "pass": true
+  }
+}

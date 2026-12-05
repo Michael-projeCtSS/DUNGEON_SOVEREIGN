@@ -1,0 +1,14 @@
+{
+  "id": "ranger",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "598fe7d2-d1d4-40dd-a6a0-4d2079d77173",
+  "elapsed_sec": 6.02,
+  "server_sec": 4.7,
+  "sha256": "62e9f67dc290b9ccb9d6ffece9e8e0600f9408a442a560fa0295a5092b53c05d",
+  "bytes": 681098,
+  "prompt": "Original heroic fantasy game art of the Brass Moth Observatory, richly hand-painted gouache texture, broad sculptural shapes, soft shadow gradients painted into material, worn light-catching gold edges, blue-black shadows, deep petroleum green, deep oxblood and aged honey bronze. Full body lean hooded woodland scout, green and ochre leather armor, curved longbow held at side, quiver, staggered tall boots, asymmetrical fur shoulder. Single isolated whole object centered on seamless pure white background, no cast shadow, no platform, no floor, strong near-frontal three-quarter modeling reference, enough margin around the entire object. No lettering or borrowed emblems.",
+  "seed": 53008,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "e6e9516a43491b12e951c69f43b27556b8f2a7cf15b668782dd4f8b2b09f72b7"
+}

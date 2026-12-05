@@ -1,0 +1,14 @@
+{
+  "id": "arch",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "4d797823-87c6-48f4-bd89-24ced4375ffc",
+  "elapsed_sec": 10.04,
+  "server_sec": 8.595,
+  "sha256": "415275489eb021668dbd6346b9cc1a924e4dd0553e956c39c787bcfd8791cab6",
+  "bytes": 1119712,
+  "prompt": "Original heroic fantasy game art of the Brass Moth Observatory, richly hand-painted gouache texture, broad sculptural shapes, soft shadow gradients painted into material, worn light-catching gold edges, blue-black shadows, deep petroleum green, deep oxblood and aged honey bronze. A single freestanding architectural wall bay, almost square frontal profile, thick solid continuous back wall of dark indigo stone. Twin tapered wing-shaped buttresses framing a recessed blind pointed arch, one copper moth medallion over the keystone, heavy golden beveled cornice, chipped masonry, turquoise enamel and hanging burgundy textile in the niche. Single isolated whole object centered on seamless pure white background, no cast shadow, no platform, no floor, strong near-frontal three-quarter modeling reference, enough margin around the entire object. No lettering or borrowed emblems.",
+  "seed": 53004,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "5d936ec6112b56cea596e1c05841772fcf234dcb95f4e8ab67508a361578d1b6"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "tank",
+  "phase": "mesh",
+  "workflow": "pixal3d_chest_api.json",
+  "prompt_id": "cbfae45e-696a-437a-9fae-b11367466155",
+  "elapsed_sec": 48.17,
+  "server_sec": 46.343,
+  "sha256": "24b78e58e8ea6fc84c123dc6ff02aab0e9199304b3cdf03d44566e5053493296",
+  "bytes": 5751344,
+  "sampler_seeds": {
+    "12": 43,
+    "18": 42,
+    "3": 56,
+    "23": 42
+  }
+}

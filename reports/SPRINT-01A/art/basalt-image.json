@@ -1,0 +1,14 @@
+{
+  "id": "basalt",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "60a8e00f-91e9-42fb-9994-0277df77bb94",
+  "elapsed_sec": 8.04,
+  "server_sec": 7.18,
+  "sha256": "be6a2c24f340144c0317f113849577808efb5ebfdf6f9d7ef143397052191703",
+  "bytes": 2281063,
+  "prompt": "Top down hand painted game environment texture completely filled with rough stratified slate bedrock and dark moss green and blue petrol minerals. Richly detailed, broad painterly brush strokes, worn warm highlights along organic fissures, patches of oxidation and earth. Flat rock surface covering the full image, no isolated objects, no people, no furniture, no text, no frame.",
+  "seed": 53013,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "d20afd802386ac84ddf2a4d8644e913659763defc5ee21fd4c17fff1b57d4f19"
+}

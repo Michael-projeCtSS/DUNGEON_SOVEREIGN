@@ -1,0 +1,14 @@
+{
+  "id": "ART-003",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "c19000e5-c270-4a54-a555-bcbedcb1fcf1",
+  "elapsed_sec": 12.04,
+  "server_sec": 11.492,
+  "sha256": "9dde707732c337c7e4576ff2301ac9ebdf2df00dddf5cdf1dcf7ba84eb122f54",
+  "bytes": 1860768,
+  "prompt": "Original heroic fantasy game art of the Brass Moth Observatory, richly hand-painted gouache texture, broad sculptural shapes, soft shadow gradients painted into material, worn light-catching gold edges, blue-black shadows, deep petroleum green, deep oxblood and aged honey bronze. High oblique isometric cutaway of a square dungeon observatory. A broad clear slate combat floor with faded astronomical circles, massive curved tapering buttresses, carved bronze moth wing reliefs, deep arched niches, draped burgundy pennants. An enormous armored warden in the far half on stepped dais. Five small individual adventurers near the open entrance. Ember orange braziers against cool blue twilight, turquoise arcane glass and tarnished gilded edges, ornament concentrated near walls. View inside a subterranean keep. Visually rich textured MMORPG environment painting. No frame or labels.",
+  "seed": 53003,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "f0badff32b501cfcea970affb2801f23b4d29519fbdbff0932d7b07b231313f0"
+}

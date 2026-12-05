@@ -1,0 +1,98 @@
+{
+  "flux": [
+    {
+      "id": "arch",
+      "sekundy": 8.595,
+      "plik": "arch-image.json"
+    },
+    {
+      "id": "ART-003",
+      "sekundy": 11.492,
+      "plik": "ART-003-image.json"
+    },
+    {
+      "id": "basalt",
+      "sekundy": 7.18,
+      "plik": "basalt-image.json"
+    },
+    {
+      "id": "boss",
+      "sekundy": 4.771,
+      "plik": "boss-image.json"
+    },
+    {
+      "id": "duelist",
+      "sekundy": 6.651,
+      "plik": "duelist-image.json"
+    },
+    {
+      "id": "floor-paint",
+      "sekundy": 4.814,
+      "plik": "floor-paint-image.json"
+    },
+    {
+      "id": "healer",
+      "sekundy": 5.233,
+      "plik": "healer-image.json"
+    },
+    {
+      "id": "mage",
+      "sekundy": 5.475,
+      "plik": "mage-image.json"
+    },
+    {
+      "id": "ranger",
+      "sekundy": 4.7,
+      "plik": "ranger-image.json"
+    },
+    {
+      "id": "stone",
+      "sekundy": 4.879,
+      "plik": "stone-image.json"
+    },
+    {
+      "id": "tank",
+      "sekundy": 6.993,
+      "plik": "tank-image.json"
+    }
+  ],
+  "pixal3d": [
+    {
+      "id": "arch",
+      "sekundy": 31.196,
+      "plik": "arch-mesh.json"
+    },
+    {
+      "id": "boss",
+      "sekundy": 33.543,
+      "plik": "boss-mesh.json"
+    },
+    {
+      "id": "duelist",
+      "sekundy": 30.628,
+      "plik": "duelist-mesh.json"
+    },
+    {
+      "id": "healer",
+      "sekundy": 30.629,
+      "plik": "healer-mesh.json"
+    },
+    {
+      "id": "mage",
+      "sekundy": 31.599,
+      "plik": "mage-mesh.json"
+    },
+    {
+      "id": "ranger",
+      "sekundy": 24.448,
+      "plik": "ranger-mesh.json"
+    },
+    {
+      "id": "tank",
+      "sekundy": 46.343,
+      "plik": "tank-mesh.json"
+    }
+  ],
+  "sekundy_serwera": 299.169,
+  "pln": 0
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mage",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "d01e9799-2404-4548-86df-ca1c2bdcdf6e",
+  "elapsed_sec": 6.04,
+  "server_sec": 5.475,
+  "sha256": "f78250a6fd23293ccc87ec47bee52bdb0a1bbb8a3e1cdb60804504f5ae42d4a8",
+  "bytes": 805227,
+  "prompt": "Original heroic fantasy game art of the Brass Moth Observatory, richly hand-painted gouache texture, broad sculptural shapes, soft shadow gradients painted into material, worn light-catching gold edges, blue-black shadows, deep petroleum green, deep oxblood and aged honey bronze. Full body elderly astral sorcerer wearing elaborate violet robes, broad angled hat, orbit-shaped brass staff with turquoise crystal, dark beard and layered sash. Single isolated whole object centered on seamless pure white background, no cast shadow, no platform, no floor, strong near-frontal three-quarter modeling reference, enough margin around the entire object. No lettering or borrowed emblems.",
+  "seed": 53009,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "5d3a038bdf434339ed3b4348888cd9a9395755cf30408f45b6c373f2fcee4439"
+}

@@ -26,7 +26,9 @@ func _initialize() -> void:
 	state.apply(Vector3i(3,8,0),"wall")
 	state.apply(Vector3i(4,8,0),"wall")
 	tests["entry_cut"]=state.apply(Vector3i(4,7,1),"wall")=="Ostatnie przejście do bossa"
-	var f:=FileAccess.open("res://reports/SPRINT-01/native/logika.json",FileAccess.WRITE)
+	var output:=OS.get_environment("DS_LOGIC_FILE")
+	if output.is_empty(): output="res://reports/SPRINT-01/native/logika.json"
+	var f:=FileAccess.open(output,FileAccess.WRITE)
 	f.store_string(JSON.stringify(tests,"  "))
 	f.close()
 	print(JSON.stringify(tests))

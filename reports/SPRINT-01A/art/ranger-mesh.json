@@ -1,0 +1,16 @@
+{
+  "id": "ranger",
+  "phase": "mesh",
+  "workflow": "pixal3d_chest_api.json",
+  "prompt_id": "f5c1a973-c289-435c-bf55-15e4f27eb377",
+  "elapsed_sec": 26.4,
+  "server_sec": 24.448,
+  "sha256": "306b8f58529ef5c52dc1e779521aebbdc76def4ec1117b9278d7059bc1dc772c",
+  "bytes": 4668280,
+  "sampler_seeds": {
+    "12": 43,
+    "18": 42,
+    "3": 56,
+    "23": 42
+  }
+}

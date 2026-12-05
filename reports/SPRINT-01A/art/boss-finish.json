@@ -1,0 +1,38 @@
+{
+  "id": "boss",
+  "input_bytes": 5040280,
+  "input_triangles": 29990,
+  "input_dimensions_blender": [
+    0.9856672286987305,
+    0.376828134059906,
+    0.8244589567184448
+  ],
+  "final_triangles": 25190,
+  "height_m": 3.12,
+  "uv_layers": 1,
+  "images": [
+    [
+      "Image_0",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_1",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_2",
+      [
+        1024,
+        1024
+      ]
+    ]
+  ],
+  "bytes": 4360356,
+  "blender_seconds": 0.29
+}

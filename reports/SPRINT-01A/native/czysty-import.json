@@ -1,0 +1,12 @@
+{
+  "input": "Indeks Git, czysta kopia projektu Godot oraz zasobów S01A, bez cache i wyodrębnionych map.",
+  "import": {
+    "exit": 0,
+    "errors": 0
+  },
+  "smoke": {
+    "exit": 0,
+    "errors": 0
+  },
+  "extracted_maps": 24
+}

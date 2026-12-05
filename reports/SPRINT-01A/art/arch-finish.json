@@ -1,0 +1,38 @@
+{
+  "id": "arch",
+  "input_bytes": 5656484,
+  "input_triangles": 29975,
+  "input_dimensions_blender": [
+    0.9638050198554993,
+    0.1714402139186859,
+    0.9244965314865112
+  ],
+  "final_triangles": 20382,
+  "height_m": 3.45,
+  "uv_layers": 1,
+  "images": [
+    [
+      "Image_0",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_1",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_2",
+      [
+        1024,
+        1024
+      ]
+    ]
+  ],
+  "bytes": 4849884,
+  "blender_seconds": 1.101
+}

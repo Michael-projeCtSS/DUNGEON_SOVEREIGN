@@ -1,0 +1,14 @@
+{
+  "id": "healer",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "a6d6e351-5af6-4ea9-9dc2-e5910474dff9",
+  "elapsed_sec": 6.04,
+  "server_sec": 5.233,
+  "sha256": "ae67628dc6dd44d2459d06ed5c72a3e0bfe61903c0a30ffdc72e31b25edccf0c",
+  "bytes": 1290733,
+  "prompt": "Original heroic fantasy game art of the Brass Moth Observatory, richly hand-painted gouache texture, broad sculptural shapes, soft shadow gradients painted into material, worn light-catching gold edges, blue-black shadows, deep petroleum green, deep oxblood and aged honey bronze. Full body tall female oracle in flowing ivory and peacock teal embroidered vestments, flared hood, gentle human face, large ivory crescent staff to side, sleeves away from waist, standing. Single isolated whole object centered on seamless pure white background, no cast shadow, no platform, no floor, strong near-frontal three-quarter modeling reference, enough margin around the entire object. No lettering or borrowed emblems.",
+  "seed": 53007,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "dd267c341bb7c0aa35b468e32dcce8ff7469d8d7ca3a9f17a16aa8dfb70bdb5f"
+}

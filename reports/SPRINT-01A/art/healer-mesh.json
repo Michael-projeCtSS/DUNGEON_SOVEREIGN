@@ -1,0 +1,16 @@
+{
+  "id": "healer",
+  "phase": "mesh",
+  "workflow": "pixal3d_chest_api.json",
+  "prompt_id": "d1f15928-03cc-4837-a781-bb41f4235aa3",
+  "elapsed_sec": 32.35,
+  "server_sec": 30.629,
+  "sha256": "5a8e6d07bed2ad3a701163cf61496dafebd91ba18ec5f7e09aeb1d8496f5692b",
+  "bytes": 4941296,
+  "sampler_seeds": {
+    "12": 43,
+    "18": 42,
+    "3": 56,
+    "23": 42
+  }
+}

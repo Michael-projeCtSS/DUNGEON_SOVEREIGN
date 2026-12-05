@@ -1,0 +1,14 @@
+{
+  "id": "stone",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "752f79f1-757e-4967-9332-4a3471ca0456",
+  "elapsed_sec": 6.04,
+  "server_sec": 4.879,
+  "sha256": "e424616652be0f4b90dfee3fc2069013fa559c699466a62d4e6f4c78d5da555a",
+  "bytes": 2141597,
+  "prompt": "Original heroic fantasy game art of the Brass Moth Observatory, richly hand-painted gouache texture, broad sculptural shapes, soft shadow gradients painted into material, worn light-catching gold edges, blue-black shadows, deep petroleum green, deep oxblood and aged honey bronze. Seamless top-down environmental texture swatch, ancient blue grey slate flagstone, mineral washes and warm brown patina, large irregular fissures, subtle small chips, painted diffuse color, flat illumination. Fill entire square, no object, no border.",
+  "seed": 53011,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "c865fdf2e6e8e7105e9700d7b3f01a301f8db1cb8ba20df8ce9320eb3d35a6a1"
+}

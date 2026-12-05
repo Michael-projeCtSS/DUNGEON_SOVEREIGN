@@ -1,0 +1,20 @@
+{
+  "barrier_1": true,
+  "barrier_2": true,
+  "barrier_3": true,
+  "barrier_4": true,
+  "barrier_5": true,
+  "barrier_6": true,
+  "barrier_7": true,
+  "build": true,
+  "canonical_edge": true,
+  "duplicate": true,
+  "empty_removal": true,
+  "empty_undo": true,
+  "entry_cut": true,
+  "final_gap": true,
+  "outside": true,
+  "remove": true,
+  "reserved": true,
+  "restore": true
+}

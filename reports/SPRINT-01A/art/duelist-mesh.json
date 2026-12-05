@@ -1,0 +1,16 @@
+{
+  "id": "duelist",
+  "phase": "mesh",
+  "workflow": "pixal3d_chest_api.json",
+  "prompt_id": "2f8bceef-8b13-47d3-b633-aec683fe6a74",
+  "elapsed_sec": 32.38,
+  "server_sec": 30.628,
+  "sha256": "c2735a433ecab1750d3eceb2d2087a176e754772cd69ebc863645fea8d8eb22a",
+  "bytes": 5319840,
+  "sampler_seeds": {
+    "12": 43,
+    "18": 42,
+    "3": 56,
+    "23": 42
+  }
+}

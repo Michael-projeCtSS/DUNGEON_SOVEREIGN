@@ -1,0 +1,14 @@
+{
+  "id": "tank",
+  "phase": "image",
+  "workflow": "flux_concept_api.json",
+  "prompt_id": "0f8dbd1a-9780-4336-802f-5afd4ef8f934",
+  "elapsed_sec": 8.05,
+  "server_sec": 6.993,
+  "sha256": "3062526a0007e5e6d3658bf2011f057f7b7df89f989318b1cda6643008de5989",
+  "bytes": 1168564,
+  "prompt": "Original heroic fantasy game art of the Brass Moth Observatory, richly hand-painted gouache texture, broad sculptural shapes, soft shadow gradients painted into material, worn light-catching gold edges, blue-black shadows, deep petroleum green, deep oxblood and aged honey bronze. Full body stout stocky female armored guardian, massive layered blue steel armor and huge rectangular embossed bronze tower shield held to side, short hammer, rooted separated boots. Single isolated whole object centered on seamless pure white background, no cast shadow, no platform, no floor, strong near-frontal three-quarter modeling reference, enough margin around the entire object. No lettering or borrowed emblems.",
+  "seed": 53006,
+  "model": "flux1-schnell-fp8.safetensors",
+  "source_sha256": "1626070b0248992c0bdfa31c4e67ba71e57e1f2c9c58b16679433312cdd014fe"
+}

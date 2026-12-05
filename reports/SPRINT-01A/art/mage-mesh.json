@@ -1,0 +1,16 @@
+{
+  "id": "mage",
+  "phase": "mesh",
+  "workflow": "pixal3d_chest_api.json",
+  "prompt_id": "57819393-68c5-474c-828b-3c8b70cbf5ab",
+  "elapsed_sec": 32.33,
+  "server_sec": 31.599,
+  "sha256": "acf9971faf8a64274aff10739b135a5f849507f1badc243dc52f201b6720d93c",
+  "bytes": 4972976,
+  "sampler_seeds": {
+    "12": 43,
+    "18": 42,
+    "3": 56,
+    "23": 42
+  }
+}

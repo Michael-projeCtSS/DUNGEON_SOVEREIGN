@@ -1,0 +1,38 @@
+{
+  "id": "tank",
+  "input_bytes": 5751344,
+  "input_triangles": 29971,
+  "input_dimensions_blender": [
+    0.8472140431404114,
+    0.9497622847557068,
+    0.8797461986541748
+  ],
+  "final_triangles": 25174,
+  "height_m": 1.72,
+  "uv_layers": 1,
+  "images": [
+    [
+      "Image_0",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_1",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_2",
+      [
+        1024,
+        1024
+      ]
+    ]
+  ],
+  "bytes": 5051192,
+  "blender_seconds": 0.284
+}

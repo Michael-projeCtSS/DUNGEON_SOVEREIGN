@@ -1,0 +1,16 @@
+{
+  "id": "arch",
+  "phase": "mesh",
+  "workflow": "pixal3d_chest_api.json",
+  "prompt_id": "f6568105-7cd2-45cd-bcd9-e7266d07c6b9",
+  "elapsed_sec": 32.14,
+  "server_sec": 31.196,
+  "sha256": "ada6519b5ad8b08765fe6cce9c100e7bd2839afe2930f74004a010778bf1a78f",
+  "bytes": 5656484,
+  "sampler_seeds": {
+    "12": 43,
+    "18": 42,
+    "3": 56,
+    "23": 42
+  }
+}

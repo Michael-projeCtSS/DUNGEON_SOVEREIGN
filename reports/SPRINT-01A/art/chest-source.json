@@ -1,0 +1,8 @@
+{
+  "id": "chest",
+  "source": "DS_CHEST.png / DS_CHEST_00001.glb",
+  "author": "Wcześniejsza generacja właściciela, ponowna obróbka w S01A",
+  "seed": 92841,
+  "model": "flux1-schnell-fp8.safetensors",
+  "prompt": "Single isolated stylized dark fantasy treasure chest, closed lid, oversized golden metal fittings, dark wooden panels, subtle green necromantic rune, hand painted Warcraft inspired game asset, three quarter front view, entire object visible, plain light gray background, no environment, no other objects"
+}

@@ -25,11 +25,14 @@ func choose(id: String) -> void:
 	hud.update(tool,not state.history.is_empty())
 
 func pick(screen: Vector2) -> Variant:
+	if tool=="remove":
+		var module = visuals.hit_built(camera.project_ray_origin(screen),camera.project_ray_normal(screen))
+		if module!=null: return module
 	var hit = Plane(Vector3.UP,0).intersects_ray(camera.project_ray_origin(screen),camera.project_ray_normal(screen))
 	if hit==null or absf(hit.x)>9.45 or absf(hit.z)>9.45: return null
 	return Layout.snap(hit)
 func _process(_delta: float) -> void:
-	if tool=="none" or get_viewport().gui_get_hovered_control()!=null:
+	if tool=="none" or camera.dragging or get_viewport().gui_get_hovered_control()!=null:
 		visuals.ghost.hide()
 		return
 	var edge = pick(get_viewport().get_mouse_position())
@@ -47,6 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			choose(action)
 			get_viewport().set_input_as_handled()
 	if event is InputEventMouseButton and event.pressed:
+		if camera.dragging or (event.button_mask & MOUSE_BUTTON_MASK_MIDDLE)!=0: return
 		if hud.panel.get_global_rect().has_point(event.position):
 			return
 		if event.button_index==MOUSE_BUTTON_WHEEL_UP: camera.zoom(-1)

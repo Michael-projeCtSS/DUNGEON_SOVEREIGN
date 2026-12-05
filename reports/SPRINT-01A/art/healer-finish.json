@@ -1,0 +1,38 @@
+{
+  "id": "healer",
+  "input_bytes": 4941296,
+  "input_triangles": 29988,
+  "input_dimensions_blender": [
+    0.9655526280403137,
+    0.5074172019958496,
+    0.9358210563659668
+  ],
+  "final_triangles": 25188,
+  "height_m": 1.79,
+  "uv_layers": 1,
+  "images": [
+    [
+      "Image_0",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_1",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "Image_2",
+      [
+        1024,
+        1024
+      ]
+    ]
+  ],
+  "bytes": 4277644,
+  "blender_seconds": 0.267
+}
