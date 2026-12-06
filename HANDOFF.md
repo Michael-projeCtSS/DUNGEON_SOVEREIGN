@@ -1,3 +1,13 @@
+# Handoff · ART-005 / pojedynczy ork · 06.12.2026
+
+Codex zakończył jedną próbę Pixal3D z przekazanego orc.png. Szczegóły lokalne w reports/ART-005-PILOT/REVIEW.md i report.json. Surowy GLB i Blender w .local/orc-pilot. Izolowany Godot w .local/orc-pilot/godot. Cztery zdjęcia przeszły kontrolę wizualną. 30 000 trójkątów, eksport 4296172 B, trzy tekstury 1024 × 1024, 46.579 s generacji, koszt 0 zł. PASS import Blender/Godot. FAIL ścisła T-pose i rozdzielenie części. NOT RUN rigging i animacje.
+
+Właściciel zatwierdził tylko próbę orka. Zestaw DS_RACE_REFERENCE_PACK zastępuje wcześniejsze losowe referencje baz rasowych. Produkcja kolejnych ras wymaga decyzji. Priorytet werewolf i undead_dark. Zachować wilczy pysk, grzywę i digitigrade wilkołaka oraz wychudzoną, mroczną anatomię nieumarłego. Model bazowy orka zawiera zlane włosy, zarost i ubiór. Wymaga ręcznej korekty topologii i pozy przed dalszym etapem.
+
+Paczka lokalna exports/review/ART-005_PILOT_REVIEW.zip zawiera REVIEW, wyniki i cztery natywne zdjęcia. Materiały wejściowe i pochodne zachowano lokalnie, ich prawa publicznej dystrybucji wymagają potwierdzenia. Baza Git przed pilotem 8c0662f. Zmienione pliki to skrypt pojedynczej generacji, kontrola Blendera, gitignore, decyzje, backlog i handoff. S01A zachowuje działającą scenę. Następny krok to ocena orka przez właściciela.
+
+## Wcześniejszy stan
+
 # Handoff · ART-005 / Kalibracja stylu
 
 **Codex, 06.12.2026. Sześć koncepcji czeka na decyzję właściciela.** Game Director pozytywnie ocenił proces, raporty i architekturę postaci w ART-004. Grafika okazała się zbyt bliska przyziemnemu średniowiecznemu RPG. Punkt odniesienia atlasu to `44150ab78d9e1fd674656a817a7610cea64225ae`. Grywalną komnatę i kamerę zachowano na wersji S01A.

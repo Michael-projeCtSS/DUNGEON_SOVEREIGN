@@ -15,3 +15,7 @@ Bieżąca bramka obejmuje 17 plansz 2D. Ocena osobno dla komnat, obiektów, post
 
 ## ART-005 · aktywna bramka
 Do decyzji właściciela jest sześć obrazów kalibracyjnych i ich elementy. Pojedyncza dalsza próba modelu wieloreferencyjnego albo referencja produkcyjna dla wybranego obiektu wymaga odpowiedniej zgody. Zachować atlas ART-004 i scenę S01A.
+
+
+## ART-005 / pilot orka · 06.12.2026
+Próba pojedynczego orka zakończona. Odbiór modelu przed kolejnymi rasami. Następne priorytety po zgodzie to werewolf i undead_dark; osobne rodziny anatomii i kontrola T-pose.

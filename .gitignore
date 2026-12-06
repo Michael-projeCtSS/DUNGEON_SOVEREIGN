@@ -41,3 +41,4 @@ exports/
 /tools/local_ai/.asset_factory.lock
 # Prywatne załączniki przekazane przez właściciela.
 /inbox/attachments/
+/reports/ART-005-PILOT/

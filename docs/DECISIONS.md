@@ -26,3 +26,7 @@ Dotychczasowe grafika, postacie i rozmieszczenie S01A nie uzyskały akceptacji. 
 
 ## ART-005 · 06.12.2026
 Game Director ocenił pozytywnie proces ART-004, raport oraz rozdzielenie ras, bohaterów, sprzętu i progresji. Wymaga dalszej kalibracji stylu heroic fantasy. Sześć nowych koncepcji pozostaje do niezależnego odbioru przez właściciela. Nie przekazano wyboru rodziny, zgody na nowy model ani akceptacji sceny 3D.
+
+
+## ART-005 / pilot orka · 06.12.2026
+Właściciel wskazał DS_RACE_REFERENCE_PACK jako nowe referencje baz rasowych oraz zlecił wyłącznie próbę orka z 02_front_inputs. Akceptacja modelu pozostaje otwarta.
