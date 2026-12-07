@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64ba7ad34f00bab4d90563ddc22dfbcf, type: 3}
+  m_Name: Body_HighElf
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.BodyVariantDefinition
+  bodyVariantId: body.highelf.male
+  race: {fileID: 11400000, guid: f604703636cdbc14584054b32acfb29c, type: 2}
+  sex: 0
+  anatomyFamily: 5
+  heightMeters: 1.95
+  assetId: U02-BODY-HIGHELF
+  assetVersion: 1
+  riggedPrefab: {fileID: 8712891659323552468, guid: 914fd68823ff61c44872308b561f43c6, type: 3}
+  humanoid: 1
+  skinTones:
+  - id: skin.highelf
+    displayNamePl: Jasna
+    baseMap: {fileID: 2800000, guid: 11ec80901d789644688dec301dc49bc2, type: 3}
+  faceBlendShapes:
+  - Face_Brute
+  rigReady: 0
+  ownerApproved: 0
+  productionNotes: 'U02: QuadriFlow retopo + Cycles bake + landmark rig + heat weights + procedural test clips. Not owner approved.'

@@ -269,7 +269,7 @@ namespace DungeonSovereign.EditorTools
             if (!scenes.Exists(s => s.path == ScenePath)) { scenes.Add(new EditorBuildSettingsScene(ScenePath, true)); EditorBuildSettings.scenes = scenes.ToArray(); }
         }
 
-        static Material StageMaterial(string name, Color color, float smoothness)
+        public static Material StageMaterial(string name, Color color, float smoothness)
         {
             var path = StageRoot + name + ".mat";
             var m = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -279,7 +279,7 @@ namespace DungeonSovereign.EditorTools
             return m;
         }
 
-        static Camera MakeCamera(string name, Vector3 position, Vector3 target, float fov, bool main)
+        public static Camera MakeCamera(string name, Vector3 position, Vector3 target, float fov, bool main)
         {
             var go = new GameObject(name);
             var cam = go.AddComponent<Camera>();
@@ -336,7 +336,7 @@ namespace DungeonSovereign.EditorTools
             return JsonUtility.ToJson(report, true);
         }
 
-        static string Render(Camera cam, string path, int w, int h)
+        public static string Render(Camera cam, string path, int w, int h)
         {
             var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 4 };
             var previous = RenderTexture.active; var wasEnabled = cam.enabled;
@@ -357,7 +357,7 @@ namespace DungeonSovereign.EditorTools
             }
         }
 
-        static T LoadOrCreate<T>(string path) where T : ScriptableObject
+        public static T LoadOrCreate<T>(string path) where T : ScriptableObject
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);
             if (asset != null) return asset;
@@ -366,7 +366,7 @@ namespace DungeonSovereign.EditorTools
             return asset;
         }
 
-        static void EnsureFolder(string path)
+        public static void EnsureFolder(string path)
         {
             path = path.TrimEnd('/');
             if (AssetDatabase.IsValidFolder(path)) return;

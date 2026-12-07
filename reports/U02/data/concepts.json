@@ -1,0 +1,81 @@
+[
+  {
+    "id": "CU-1",
+    "take": 1,
+    "seed": 841000,
+    "steps": 4,
+    "size": [
+      1344,
+      768
+    ],
+    "prompt": "Jungle troll settlement on stilts over a misty turquoise swamp, tall thatched huts with carved tusk ornaments, rope bridges, giant mangrove roots, ritual torches, wide establishing view. Hand-painted heroic fantasy strategy game concept art, painterly brushwork, chunky stylised architecture, strong silhouettes, warm key light and cool accent, readable shapes, no text, no letters, no logo, no watermark",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 77.505,
+    "sha256": "d9addd44336db8668f118237aad05a71751c3c16de78639b00a4b9816e5324d9",
+    "paid_pln": 0
+  },
+  {
+    "id": "CU-2",
+    "take": 1,
+    "seed": 841023,
+    "steps": 4,
+    "size": [
+      1344,
+      768
+    ],
+    "prompt": "Dwarven mountain fortress carved into a granite cliff, enormous square gate with geometric bronze reliefs, forge chimneys glowing orange, snowy peaks, stone bridges over a chasm, wide establishing view. Hand-painted heroic fantasy strategy game concept art, painterly brushwork, chunky stylised architecture, strong silhouettes, warm key light and cool accent, readable shapes, no text, no letters, no logo, no watermark",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 26.421,
+    "sha256": "a5cf9af438801f4902a4e1f3cbdef8f3b2deb621e399d15cfbcac422d2819e37",
+    "paid_pln": 0
+  },
+  {
+    "id": "CU-3",
+    "take": 1,
+    "seed": 841046,
+    "steps": 4,
+    "size": [
+      1344,
+      768
+    ],
+    "prompt": "High elf city of white marble and gold, slender curved towers with leaf-shaped domes, crystal spires glowing soft blue, autumn red trees, elegant arched bridges over waterfalls, wide establishing view. Hand-painted heroic fantasy strategy game concept art, painterly brushwork, chunky stylised architecture, strong silhouettes, warm key light and cool accent, readable shapes, no text, no letters, no logo, no watermark",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 25.435,
+    "sha256": "e39264aee900c74238115e02a0524c57f470c2f4e4cd4b0039885311bf7c0f5a",
+    "paid_pln": 0
+  },
+  {
+    "id": "CU-4",
+    "take": 1,
+    "seed": 841069,
+    "steps": 4,
+    "size": [
+      1344,
+      768
+    ],
+    "prompt": "Interior of a flooded dwarven deep-mine dungeon, massive square stone pillars with bronze bands, mine cart rails, collapsed forge machinery, orange lava light against cold blue water, top-down three quarter game view of a playable dungeon room. Hand-painted heroic fantasy strategy game concept art, painterly brushwork, chunky stylised architecture, strong silhouettes, warm key light and cool accent, readable shapes, no text, no letters, no logo, no watermark",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 59.258,
+    "sha256": "1b6497495af8a86f5f415442cac74d90df457cc060b9b36b1163a51efe9c050e",
+    "paid_pln": 0
+  },
+  {
+    "id": "DA-1-v2",
+    "take": 1,
+    "base": "U01 DA-1",
+    "region": [
+      568,
+      0,
+      768,
+      204
+    ],
+    "seed": 850001,
+    "steps": 8,
+    "denoise": 0.7,
+    "prompt": "carved dark red basalt stone wall above a fortress gate, rough masonry blocks, warm lava glow, hand-painted heroic fantasy game art, no symbol, no cross, no emblem, no text",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 53.195,
+    "sha256": "51a402083aff1f4ac11eacd37cfd84f8e0410fc26dee0d46dbfb66ec8a392323",
+    "paid_pln": 0
+  }
+]

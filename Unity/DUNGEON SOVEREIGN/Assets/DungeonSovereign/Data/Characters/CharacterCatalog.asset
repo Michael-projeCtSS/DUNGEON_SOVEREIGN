@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 017c445b50803d54d90dd2887dd99f18, type: 3}
+  m_Name: CharacterCatalog
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.CharacterCatalog
+  races:
+  - {fileID: 11400000, guid: f604703636cdbc14584054b32acfb29c, type: 2}
+  - {fileID: 11400000, guid: f389c54d7d12880478e8b1285fa5b6a7, type: 2}
+  - {fileID: 11400000, guid: 42045c1ae14209e4793a438812a0419c, type: 2}
+  - {fileID: 11400000, guid: 169d869a75bf776428c8517aa767bfd9, type: 2}
+  - {fileID: 11400000, guid: c4376043b20592b47b0b835e5281c250, type: 2}
+  - {fileID: 11400000, guid: 46b8981a9aa501642a39b787fe5d6f9b, type: 2}
+  bodies:
+  - {fileID: 11400000, guid: 09bbb0d55121ca945929d2f2fbd1b6ce, type: 2}
+  - {fileID: 11400000, guid: 9cb8b81434c905143aa81cf0ecf4d2a9, type: 2}
+  - {fileID: 11400000, guid: 0a8946534f03bf44ea75a30ce1a1ce73, type: 2}
+  - {fileID: 11400000, guid: 1b6b4fd355f5f4442a986d4c7da2a681, type: 2}
+  parts:
+  - {fileID: 11400000, guid: 788e53a40b78c3345b4c6802a3e3f55e, type: 2}
+  - {fileID: 11400000, guid: dc850df51d5f2f54b90dca7b848b0b70, type: 2}
+  - {fileID: 11400000, guid: b7cc7ae616b97104aae9f0874af2cb60, type: 2}
+  - {fileID: 11400000, guid: ca7a4286ae4b23442aeaa86e16a29b5e, type: 2}
+  - {fileID: 11400000, guid: 7b70eaee21ba87c4b8a33154cae41bb9, type: 2}
+  - {fileID: 11400000, guid: 65f5230a43bba0c4383d931f16e6bded, type: 2}
+  equipment:
+  - {fileID: 11400000, guid: 00448cad2bb76fc478c008163afd1e25, type: 2}
+  - {fileID: 11400000, guid: 5f162df990feadc4abea72c521762a7e, type: 2}
+  - {fileID: 11400000, guid: fed6378eaf7dadb448e2f4ae81b504d5, type: 2}
+  - {fileID: 11400000, guid: a130d21c90771ea428182ab0c2fcded7, type: 2}
+  - {fileID: 11400000, guid: 5d335a96764377843b17864b8614dce1, type: 2}
+  - {fileID: 11400000, guid: a05b70b640e93964d916e75531909ca5, type: 2}

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10bb9d8ada4e56047979f9136cb338fd, type: 3}
+  m_Name: Item_EQ-H2-CHEST-T1_OrcMale
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.EquipmentDefinition
+  itemId: eq-h2-chest-t1.orcmale
+  displayNamePl: "Napier\u015Bnik z surowego \u017Celaza"
+  slot: 2
+  tier: 1
+  attachment: 1
+  bone: 8
+  prefab: {fileID: 2204197623467107693, guid: b686f0d775198fe4fa61a39c3c9a62a2, type: 3}
+  mirroredPrefab: {fileID: 0}
+  mirroredBone: 14
+  compatibleBodies:
+  - {fileID: 11400000, guid: 0a8946534f03bf44ea75a30ce1a1ce73, type: 2}
+  covers: 8
+  assetId: DS-EQ-H2-CHEST-T1-ORCMALE

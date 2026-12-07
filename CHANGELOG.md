@@ -1,5 +1,13 @@
 # Historia zmian
 
+## U02-RECOVERY · audyt regresu jakości postaci · 07.12.2026
+
+- Produkcja U02 wstrzymana decyzją właściciela i GD; praca U02 zachowana jako materiał roboczy odrzucony jakościowo.
+- Audyt w identycznych warunkach: przyczyną regresu był etap obróbki (remesh + QuadriFlow + wygładzanie, prostowanie ramion o 69°, ponowny bake, słaba referencja neutralna), nie generator, budżet ani Unity.
+- Test: szkielet dla oryginalnej siatki orka U01 bez upraszczania (wagi przez siatkę pomocniczą) — detal zachowany w 6 klipach; nagrania mp4.
+- D-013: zatwierdzony kierunek techniczny. Nowy etap `keep`, poprawki landmarków, narzędzia audytu i nagrań, paczka REVIEW dla identyfikatorów Uxx-NAZWA.
+- Raport `reports/U02-RECOVERY/index.html`, paczka `exports/review/DUNGEON_SOVEREIGN_U02-RECOVERY_REVIEW.zip`.
+
 ## U00 + U01 · Studio Unity i pierwsze bazy ras · 07.12.2026
 
 - Silnik zmieniono na Unity 6 URP (D-012). Godot zostaje archiwalnym prototypem; Godot MCP wyłączony z kopią do przywrócenia. Unity MCP otrzymał poprawną ścieżkę projektu.

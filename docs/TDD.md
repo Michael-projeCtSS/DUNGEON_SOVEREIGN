@@ -44,3 +44,10 @@ Po zatwierdzeniu 2D pierwsza próba techniczna powinna łączyć jedno ciało, d
 - Testy: 15 EditMode (URP, definicje, materiały, skala ±3%, pivot, budżet 40k trójkątów, sloty, build settings) i 1 PlayMode (scena ładuje się, 60 klatek, 4 ciała, kamera, brak nieoczekiwanych logów). Uruchamianie: `tools/test-unity.ps1`.
 - Sterowanie agentem: `unity command --project-path "Unity/DUNGEON SOVEREIGN" <group> <cmd>`; pliki robocze `AgentScripts/` (ignorowane przez Git).
 - Prywatność repozytorium: filtr Git `unity-cloud-ids` (tools/setup-git-filters.ps1) czyści organizationId i cloudProjectId przy stagingu; eksport FBX zastępuje lokalną ścieżkę neutralnym tokenem.
+
+## Postacie · pipeline po U02-RECOVERY (D-013)
+- `tools/blender/u02_character.py keep <key> <Key> <h> [--keep-tris N] [--nosym] [--debug]`: rig na siatce generatora (opcjonalna decymacja collapse z `delimit UV`), `skin_by_proxy` — heat diffusion (ARMATURE_AUTO) na wokselowym proxy (0,012·H/2,2), transfer `VGROUP_WEIGHTS` przez DATA_TRANSFER `POLYINTERP_NEAREST`, limit 4 wpływów i normalizacja. Bez prostowania ramion: poza spoczynkowa jak z generatora, kąt opuszczenia ramion w klipach liczony z pomiaru (`rest_drop_deg`). `--debug` trzyma wynik w `.local` (bez zapisu do Unity).
+- Etap `body` (remesh + QuadriFlow + bake + `straighten_arms`) jest wycofany z produkcji; zostaje w kodzie wyłącznie do odtworzenia audytu.
+- Landmarki: gałąź „bark z górnego obrysu” tylko dla opadu ramion > 20°; przekroje min. ±0,016 m i próg przerwy 0,03 m dla niskich sylwetek; zapasowa oś ramienia z centroidów pasm X, gdy SVD wskazuje w przód.
+- Audyt: `tools/blender/u02_audit_render.py` (ortho, 3 słońca, EEVEE Standard, widoki i zbliżenia od wysokości modelu, statystyki trójkątów/UV/tekstur), `tools/local_ai/u02_audit_sheet.py`, `tools/blender/u02_clip_video.py` (sekwencje klipów → ffmpeg), `u02_deform_sheet.py --tex`.
+- Paczki REVIEW obsługują identyfikatory `Uxx-NAZWA` (np. U02-RECOVERY).

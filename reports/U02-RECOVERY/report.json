@@ -1,0 +1,77 @@
+{
+  "title": "U02-RECOVERY · Audyt regresu jakości postaci",
+  "version": "DUNGEON SOVEREIGN · U02-RECOVERY",
+  "status": "Kierunek techniczny zatwierdzony przez GD · stop na GATE 1 (referencje 2D od GD)",
+  "workspace_card": true,
+  "summary": "Produkcja U02 wstrzymana. Audyt w identycznych warunkach (ortho, te same światła, ten sam silnik) wskazał przyczynę regresu: mój etap obróbki, nie generator, nie budżet trójkątów i nie Unity. Remesh wokselowy + QuadriFlow + wygładzanie zatarły twarz, dłonie i mięśnie, a geometryczne prostowanie ramion o 69° wyciągnęło barki. Tekstury psuła słaba referencja neutralna (czerwone dłonie, turkusowe plecy) i ponowny bake na drobne wyspy UV. Test: szkielet dla oryginalnej siatki orka U01 (30k, oryginalne UV i tekstury, wagi przez siatkę pomocniczą) zachowuje pełny detal we wszystkich klipach. 0 zł płatnych API.",
+  "lead": [
+    {"media": "media/ba_full.webp", "title": "Identyczne warunki. Góra: ork U01 (wzorzec). Środek: ork U02 po obecnym pipeline (16,5k, retopo + bake + prostowanie ramion). Dół: ten sam surowy model U02 tylko po decymacji do 30k z oryginalną teksturą generatora — geometria wraca, ale czerwone dłonie/stopy i turkusowe plecy pochodzą z referencji i generatora, więc potrzebna jest nowa referencja 2D."},
+    {"media": "media/deform_before_after.webp", "title": "Deformacja w klipach. Góra: obecny pipeline U02 (gładka bryła, rozdarte barki). Środek i dół: ork U01 z szkieletem nadanym bez upraszczania siatki (wagi liczone na siatce pomocniczej i przeniesione) — detal zachowany w każdej pozie."},
+    {"media": "videos/U01_ork_rig_tekstura.mp4", "title": "Nagranie: ork U01 z testowym szkieletem, oryginalna tekstura, ujęcie 3/4. Kolejno Idle, Walk ×2, Run ×2, Attack, Cast, Hit, Death (305 klatek, 30 kl./s, Blender EEVEE)."}
+  ],
+  "metrics": [
+    {"label": "Trójkąty: U01 / U02 surowy / U02 final", "value": "30 000 / 119 992 / 16 476"},
+    {"label": "Wyspy UV: U01 / U02 final", "value": "610 / 384 (atlas U02 pokryty w ~80%)"},
+    {"label": "Tekstury: U01 / U02", "value": "1024 / 2048 px"},
+    {"label": "Obrót ramion przed riggingiem (U02)", "value": "69,2°"},
+    {"label": "Import Unity U01 vs U02", "value": "identyczny"},
+    {"label": "Test szkieletu U01 bez upraszczania", "value": "6/6 klipów z detalem"},
+    {"label": "Koszt płatnych API", "value": "0 zł"}
+  ],
+  "choices": [
+    {"id": "U02R-POC-U01", "title": "Ork U01 z testowym szkieletem — rola w projekcie", "options": [
+      {"id": "TEST_ONLY", "title": "Tylko dowód metody", "description": "Model zostaje lokalnie jako test. Bazę produkcyjną zrobimy z referencji GD."},
+      {"id": "INTERIM", "title": "Tymczasowa baza testowa w Unity", "description": "Import do Unity jako zastępczy ork do testów kamery i animacji, oznaczony jako niezatwierdzony (ma włosy i brodę z siatki)."},
+      {"id": "REJECT", "title": "Odrzucam", "description": "Nie używać nawet jako testu."}
+    ]},
+    {"id": "U02R-AUTORIG", "title": "Ocena lokalnego auto-riggingu (np. UniRig) obok metody z siatką pomocniczą", "options": [
+      {"id": "EVALUATE", "title": "Przygotuj ocenę przed instalacją", "description": "Licencja, wymagania (RTX 5080 16 GB), rozmiar i spodziewana poprawa barków. Instalacja dopiero po zgodzie."},
+      {"id": "SKIP", "title": "Zostajemy przy obecnej metodzie", "description": "Siatka pomocnicza + transfer wag + ręczna korekta barków."}
+    ]}
+  ],
+  "captures": [
+    {"media": "media/stages_full.webp", "title": "Etapy w identycznych warunkach: U01, U02 surowy Pixal3D, U02 po pipeline — z teksturą i sama geometria (szara). Utrata formy pojawia się dopiero po moim etapie retopologii i prostowania ramion."},
+    {"media": "media/stages_close.webp", "title": "Zbliżenia: twarz (przód, bok), bark (przód, tył), dłoń, nogi. U02 final: twarz bez rysów w geometrii, bark jako rura, dłoń bez palców."},
+    {"media": "media/ba_close_clay.webp", "title": "PRZED / PO (geometria): U01, U02 obecny, ten sam surowy U02 po zwykłej decymacji do 30k — twarz, kły i palce zostają."},
+    {"media": "media/method_budget.webp", "title": "Metoda a budżet: przy tym samym budżecie 16,5k decymacja zachowuje formę, a obecny pipeline nie. Porównanie z surowym Pixal3D, TRELLIS.2 i U01."},
+    {"media": "media/atlases.webp", "title": "Atlasy: U01 — spójny atlas generatora 1024 (100% pokrycia). U02 — bake 2048 na 384 wyspach (~80% pokrycia), czerwone/turkusowe plamy z referencji i generatora, prawie płaska normal map."},
+    {"media": "videos/U01_ork_rig_geometria.mp4", "title": "Nagranie: ork U01 z testowym szkieletem, sama geometria, przód."},
+    {"media": "videos/U02_ork_obecny_geometria.mp4", "title": "Nagranie: ork U02 z obecnego pipeline, sama geometria, przód — dla porównania w tych samych warunkach."}
+  ],
+  "tests": [
+    {"name": "Rendery etapów (Blender 5.3, EEVEE, ortho, 3 światła)", "status": "PASS", "evidence": "U01, U02 surowy, U02 final, decymacja 16,5k i 30k, TRELLIS.2 — tekstura i sama geometria; widoki przód/bok/tył i zbliżenia twarzy, barku, dłoni, nóg.", "file": "data/stages.json"},
+    {"name": "Szkielet dla oryginalnej siatki U01 (etap keep)", "status": "PASS (test, nie asset)", "evidence": "30 000 trójkątów, UV i tekstury bez zmian, 22 grupy wag, heat diffusion na proxy 64 396 wierzchołków → transfer, limit 4 kości.", "file": "data/keep_poc_u01_orc.json"},
+    {"name": "Pipeline U02 orc_m (dane źródłowe audytu)", "status": "INFO", "evidence": "QuadriFlow 8238 ścian, 405 biegunów, 36 krawędzi non-manifold, ramiona 69,2° w przód przed korektą.", "file": "data/u02_orc_m_pipeline.json"},
+    {"name": "Nagrania animacji (Blender → ffmpeg)", "status": "PASS", "evidence": "3 filmy × 305 klatek, 30 kl./s: U01 tekstura 3/4, U01 geometria, U02 geometria.", "file": "data/video_clips.json"},
+    {"name": "Unity EditMode (stan U02 sprzed wstrzymania)", "status": "PASS", "evidence": "Wszystkie testy EditMode zaliczone 07.12.2026 przed audytem; w tej iteracji nie zmieniano kodu Unity."},
+    {"name": "Unity PlayMode / test-unity.ps1", "status": "NOT RUN", "evidence": "Iteracja dotyczyła narzędzi Blendera i raportu; Unity bez zmian."},
+    {"name": "Odsłuch / ocena człowieka", "status": "NOT RUN", "evidence": "Ocenę jakości wizualnej wykonuje właściciel i GD."}
+  ],
+  "changes": [
+    "Zatwierdzony przez GD kierunek: oryginalna siatka Pixal3D, oryginalne UV i tekstury, rigging przez siatkę pomocniczą i transfer wag, LOD jako osobny etap. Wycofane: remesh + QuadriFlow + ponowny bake oraz geometryczne prostowanie ramion (D-013).",
+    "Nowy etap keep w tools/blender/u02_character.py: rig na siatce generatora (opcjonalna decymacja collapse z zachowaniem UV), skin_by_proxy (wagi na wokselowym proxy → DATA_TRANSFER).",
+    "Poprawka wykrywania barku: gałąź A-pose tylko przy opadzie ramion > 20° (wcześniej psuła trolla t5 i ramiona T-pose). Próbkowanie przekrojów odporne na niskie sylwetki.",
+    "Narzędzia audytu: tools/blender/u02_audit_render.py (identyczne warunki, statystyki), tools/local_ai/u02_audit_sheet.py (arkusze), tools/blender/u02_clip_video.py (nagrania klipów), --tex w u02_deform_sheet.py.",
+    "Paczka REVIEW obsługuje identyfikatory typu U02-RECOVERY (export-review.py, publish-workspace.py).",
+    "Zachowana cała praca U02 (modele, części, przedmioty, sceny Lab i Lineup, koncepcje CU-1..4, DA-1-v2) jako materiał roboczy oznaczony jako odrzucony jakościowo."
+  ],
+  "blockers": [
+    "GATE 1: czekamy na produkcyjne referencje 2D neutralnych ras od GD. Nie generuję nowych referencji przez FLUX.",
+    "Obecne modele U02 (orki, troll, wysoki elf) są odrzucone jakościowo; nie używać ich jako bazy.",
+    "Nowa metoda nie naprawia błędów samej referencji/generatora (kolory dłoni, wymyślone plecy) — zależy od jakości grafiki wejściowej.",
+    "W teście U01 widać lekkie wybrzuszenia barków w ruchu i włosy skinowane do głowy — wymagana korekta wag i rozdzielenie włosów w modelu produkcyjnym.",
+    "Brak ręcznej retopologii pod animację: siatka generatora jest trójkątna; jakość deformacji oceniamy na podglądach, nie deklarujemy pełnej retopologii."
+  ],
+  "next": [
+    "Po otrzymaniu referencji od GD: GATE 1 — akceptacja referencji przez właściciela.",
+    "GATE 2: jeden ork z Pixal3D (target generatora 30–50k lub 120k + lekka decymacja), ocena surowego modelu w tych samych warunkach co ten raport.",
+    "GATE 3–4: etap keep + korekta wag barków, nagrania klipów, porównanie z U01; dopiero potem LOD."
+  ],
+  "review_archive": "exports/review/DUNGEON_SOVEREIGN_U02-RECOVERY_REVIEW.zip",
+  "review_files": [
+    {"source": "reports/U02-RECOVERY/AUDIT_NOTES.md", "group": "tests"},
+    {"source": "reports/U02-RECOVERY/private/references_U01_vs_U02.webp", "group": "assets_review"},
+    {"source": "reports/U02-RECOVERY/media/stages_close.webp", "group": "screenshots"},
+    {"source": "reports/U02-RECOVERY/media/ba_close_clay.webp", "group": "screenshots"}
+  ]
+}

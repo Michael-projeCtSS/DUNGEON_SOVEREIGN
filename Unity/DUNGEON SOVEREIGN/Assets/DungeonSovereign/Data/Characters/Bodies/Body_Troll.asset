@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64ba7ad34f00bab4d90563ddc22dfbcf, type: 3}
+  m_Name: Body_Troll
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.BodyVariantDefinition
+  bodyVariantId: body.troll.male
+  race: {fileID: 11400000, guid: 169d869a75bf776428c8517aa767bfd9, type: 2}
+  sex: 0
+  anatomyFamily: 2
+  heightMeters: 2.4
+  assetId: U02-BODY-TROLL
+  assetVersion: 1
+  riggedPrefab: {fileID: 1190088060511647907, guid: 4c723e32508a1e44297dd758c414f0a8, type: 3}
+  humanoid: 1
+  skinTones:
+  - id: skin.troll
+    displayNamePl: Turkusowa
+    baseMap: {fileID: 2800000, guid: 3230aa13a9236ae499875c5388365574, type: 3}
+  faceBlendShapes:
+  - Face_Brute
+  rigReady: 0
+  ownerApproved: 0
+  productionNotes: 'U02: QuadriFlow retopo + Cycles bake + landmark rig + heat weights + procedural test clips. Not owner approved.'

@@ -32,3 +32,15 @@ Cztery bazy ras w Unity (Human, Orc, Undead, Werewolf): prefaby URP, dane ras, s
 1. Dla zaakceptowanych baz ras: ręczna retopologia, oddzielenie włosów/zarostu/przepaski, korekta T-pose, korekta jasności albedo, szkielet i wagi (rodziny Humanoid, Massive, Gaunt, Digitigrade) oraz test deformacji.
 2. Pierwsza próba modularna: jedno ciało, dwa wymienne sloty i jedno mocowanie broni z wybranego zestawu U01.
 3. Biom i loch wybrane przez właściciela: indywidualne referencje produkcyjne modułów. Rozgrywka (S02) dopiero po bramkach art.
+
+## U02 · wstrzymane 07.12.2026 (jakość odrzucona)
+Zrobione technicznie i zachowane jako materiał roboczy: Character Lab, scena Lineup, dane wyglądu i ekwipunku, przedmioty modularne, kamera trzech poziomów, testy U02. Modele ciał U02 (orki, troll, wysoki elf) odrzucone; mroczna elfka, goblin, krasnolud nie przeszły pipeline. Nie kontynuować bez bramek.
+
+## U02-RECOVERY · aktywne · stop na GATE 1
+1. GATE 1 — referencje produkcyjne neutralnych ras od GD → akceptacja właściciela. Nie generować referencji przez FLUX.
+2. GATE 2 — jeden ork z Pixal3D, ocena surowego modelu w warunkach audytu.
+3. GATE 3–4 — etap `keep`, korekta wag barków, nagrania klipów, porównanie z U01; włosy i ubiór rozdzielone od ciała.
+4. GATE 5 — modularne fryzury i ekwipunek bez przenikania (ponowne dopasowanie przedmiotów do nowej bazy).
+5. GATE 6 — kamera i wydajność (1/20/50/100/200), dopiero potem LOD.
+Decyzje otwarte: U02R-POC-U01, U02R-AUTORIG.
+

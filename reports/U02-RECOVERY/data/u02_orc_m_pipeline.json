@@ -1,0 +1,69 @@
+{
+ "source": {
+  "triangles": 119992,
+  "vertices": 80969,
+  "islands_removed": 0,
+  "scale": 2.27625,
+  "symmetrized": "kept +X (character left), mirrored to -X"
+ },
+ "retopo": {
+  "method": "voxel remesh 0.0070 m -> QuadriFlow 9000 faces (symmetry True) -> shrinkwrap/relax/shrinkwrap",
+  "faces": 8238,
+  "triangles": 16476,
+  "quads_pct": 100.0,
+  "poles": 405,
+  "non_manifold_edges": 36,
+  "vertices": 8247
+ },
+ "maps": {
+  "size": 2048,
+  "roughness_mean": 0.732,
+  "ao_mean": 0.656,
+  "smoothness_cap": 0.6,
+  "metallic": 0.0
+ },
+ "lods": [
+  {
+   "name": "SK_OrcMale_LOD0",
+   "triangles": 16476
+  },
+  {
+   "name": "SK_OrcMale_LOD1",
+   "triangles": 6918
+  },
+  {
+   "name": "SK_OrcMale_LOD2",
+   "triangles": 2306
+  }
+ ],
+ "pose_correction": {
+  "arms_before": {
+   "Left": {
+    "forward_deg": 69.2,
+    "drop_deg": 5.5
+   },
+   "Right": {
+    "forward_deg": 69.2,
+    "drop_deg": 5.5
+   }
+  },
+  "relaxed_vertices": 575,
+  "target": "forward component removed, measured drop kept",
+  "method": "geometric swing about the shoulder before rigging (axis distance + along-axis blend), UVs unchanged",
+  "vertices_moved": 2126
+ },
+ "weights": {
+  "method": "heat diffusion (ARMATURE_AUTO)",
+  "unweighted_fixed": 8247,
+  "max_influences": 0,
+  "vertex_groups": 22
+ },
+ "quadriflow_attempts": [
+  {
+   "symmetry": true,
+   "seed": 7,
+   "ok": true,
+   "faces": 8238
+  }
+ ]
+}

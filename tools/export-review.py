@@ -212,11 +212,11 @@ def verify(path):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('sprint',help='SPRINT-01A, S01A, ART-005 albo U01')
+    parser.add_argument('sprint',help='SPRINT-01A, S01A, ART-005, U01 albo U02-RECOVERY')
     args=parser.parse_args()
     match=re.fullmatch(r'(?:SPRINT-|S)([0-9]+[A-Z]?(?:-[A-Z0-9-]+)?)',args.sprint.upper())
     art=re.fullmatch(r'ART-[0-9]+',args.sprint.upper())
-    unity=re.fullmatch(r'U[0-9]+[A-Z]?',args.sprint.upper())  # sprinty Unity: reports/U01 itd.
+    unity=re.fullmatch(r'U[0-9]+[A-Z]?(?:-[A-Z0-9-]+)?',args.sprint.upper())  # sprinty Unity: reports/U01, U02-RECOVERY itd.
     if not match and not art and not unity:
         parser.error('Niepoprawny identyfikator sprintu')
     if unity:

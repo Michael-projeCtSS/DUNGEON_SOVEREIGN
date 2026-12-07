@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1432e72f341afe45b854b1e3ebe3775, type: 3}
+  m_Name: Part_OrcMale_Beard_Short
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.AppearancePartDefinition
+  partId: beard.orc.male.short
+  displayNamePl: "Broda kr\xF3tka"
+  kind: 1
+  prefab: {fileID: 5437097706410333226, guid: 4b47db3c6e736d44baf4d6f58ff8bd38, type: 3}
+  bone: 10
+  compatibleBodies:
+  - {fileID: 11400000, guid: 0a8946534f03bf44ea75a30ce1a1ce73, type: 2}
+  tintWithHairColor: 1
+  assetId: DS-PART-ORCMALE-BEARD-SHORT

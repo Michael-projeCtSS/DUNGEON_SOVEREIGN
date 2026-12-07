@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64ba7ad34f00bab4d90563ddc22dfbcf, type: 3}
+  m_Name: Body_OrcFemale
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.BodyVariantDefinition
+  bodyVariantId: body.orc.female
+  race: {fileID: 11400000, guid: 42045c1ae14209e4793a438812a0419c, type: 2}
+  sex: 1
+  anatomyFamily: 1
+  heightMeters: 2.05
+  assetId: U02-BODY-ORCFEMALE
+  assetVersion: 1
+  riggedPrefab: {fileID: 8210734658975491050, guid: b9f49a67fc60f7d419d74bfcb285b80d, type: 3}
+  humanoid: 1
+  skinTones:
+  - id: skin.orcfemale
+    displayNamePl: Oliwkowa
+    baseMap: {fileID: 2800000, guid: 3ad733fdf97aa1a48aaf028efc8adcea, type: 3}
+  - id: skin.orcfemale_clay
+    displayNamePl: Gliniana
+    baseMap: {fileID: 2800000, guid: b2b94fcd4b235f64db9867d679702f91, type: 3}
+  - id: skin.orcfemale_ash
+    displayNamePl: Popielata
+    baseMap: {fileID: 2800000, guid: 8a14b9344dede634c979e8749422abd7, type: 3}
+  faceBlendShapes:
+  - Face_Brute
+  rigReady: 0
+  ownerApproved: 0
+  productionNotes: 'U02: QuadriFlow retopo + Cycles bake + landmark rig + heat weights + procedural test clips. Not owner approved.'

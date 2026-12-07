@@ -23,3 +23,13 @@ MonoBehaviour:
   rigReady: 0
   ownerApproved: 0
   productionNotes: U01 Pixal3D base from orc.png. Massive family. Hair, tusks and loincloth fused. Hands/wrists angles differ (see ART-005 pilot).
+  bodyVariants:
+  - {fileID: 11400000, guid: 9cb8b81434c905143aa81cf0ecf4d2a9, type: 2}
+  - {fileID: 11400000, guid: 0a8946534f03bf44ea75a30ce1a1ce73, type: 2}
+  hairColors:
+  - {r: 0.12, g: 0.1, b: 0.09, a: 1}
+  - {r: 0.55, g: 0.3, b: 0.14, a: 1}
+  - {r: 0.72, g: 0.7, b: 0.66, a: 1}
+  eyeColors:
+  - {r: 0.85, g: 0.55, b: 0.1, a: 1}
+  - {r: 0.75, g: 0.12, b: 0.08, a: 1}

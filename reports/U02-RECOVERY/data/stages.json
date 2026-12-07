@@ -1,0 +1,165 @@
+{
+ "A_U01": {
+  "label": "A_U01",
+  "source": "clean.glb",
+  "object": "SM_Race_Orc_Base",
+  "triangles": 30000,
+  "vertices": 23687,
+  "uv_islands": 610,
+  "height_units": 2.2,
+  "images": [
+   "Image_1:1024x1024",
+   "T_Race_Orc_BaseColor:1024x1024",
+   "T_Race_Orc_Normal:1024x1024"
+  ]
+ },
+ "A_U01_clay": {
+  "label": "A_U01_clay",
+  "source": "clean.glb",
+  "object": "SM_Race_Orc_Base",
+  "triangles": 30000,
+  "vertices": 23687,
+  "uv_islands": 610,
+  "height_units": 2.2,
+  "images": [
+   "Image_1:1024x1024",
+   "T_Race_Orc_BaseColor:1024x1024",
+   "T_Race_Orc_Normal:1024x1024"
+  ]
+ },
+ "B_U02raw": {
+  "label": "B_U02raw",
+  "source": "raw.glb",
+  "object": "Mesh_0",
+  "triangles": 119992,
+  "vertices": 80969,
+  "uv_islands": 927,
+  "height_units": 0.9665,
+  "images": [
+   "Image_0:2048x2048",
+   "Image_1:2048x2048",
+   "Image_2:2048x2048"
+  ]
+ },
+ "B_U02raw_clay": {
+  "label": "B_U02raw_clay",
+  "source": "raw.glb",
+  "object": "Mesh_0",
+  "triangles": 119992,
+  "vertices": 80969,
+  "uv_islands": 927,
+  "height_units": 0.9665,
+  "images": [
+   "Image_0:2048x2048",
+   "Image_1:2048x2048",
+   "Image_2:2048x2048"
+  ]
+ },
+ "C_U02final": {
+  "label": "C_U02final",
+  "source": "orc_m_rig.blend",
+  "object": "SK_OrcMale_LOD0",
+  "triangles": 16476,
+  "vertices": 8247,
+  "uv_islands": 384,
+  "height_units": 2.1978,
+  "images": [
+   "T_OrcMale_BaseColor.png",
+   "T_OrcMale_Normal.png"
+  ]
+ },
+ "C_U02final_clay": {
+  "label": "C_U02final_clay",
+  "source": "orc_m_rig.blend",
+  "object": "SK_OrcMale_LOD0",
+  "triangles": 16476,
+  "vertices": 8247,
+  "uv_islands": 384,
+  "height_units": 2.1978,
+  "images": []
+ },
+ "D_U02dec16500": {
+  "label": "D_U02dec16500",
+  "source": "raw.glb",
+  "object": "Mesh_0",
+  "triangles": 16500,
+  "vertices": 80969,
+  "uv_islands": 927,
+  "height_units": 0.9672,
+  "images": [
+   "Image_0:2048x2048",
+   "Image_1:2048x2048",
+   "Image_2:2048x2048"
+  ]
+ },
+ "D_U02dec16500_clay": {
+  "label": "D_U02dec16500_clay",
+  "source": "raw.glb",
+  "object": "Mesh_0",
+  "triangles": 16500,
+  "vertices": 80969,
+  "uv_islands": 927,
+  "height_units": 0.9672,
+  "images": [
+   "Image_0:2048x2048",
+   "Image_1:2048x2048",
+   "Image_2:2048x2048"
+  ]
+ },
+ "D_U02dec30000": {
+  "label": "D_U02dec30000",
+  "source": "raw.glb",
+  "object": "Mesh_0",
+  "triangles": 29999,
+  "vertices": 80969,
+  "uv_islands": 927,
+  "height_units": 0.9671,
+  "images": [
+   "Image_0:2048x2048",
+   "Image_1:2048x2048",
+   "Image_2:2048x2048"
+  ]
+ },
+ "D_U02dec30000_clay": {
+  "label": "D_U02dec30000_clay",
+  "source": "raw.glb",
+  "object": "Mesh_0",
+  "triangles": 29999,
+  "vertices": 80969,
+  "uv_islands": 927,
+  "height_units": 0.9671,
+  "images": [
+   "Image_0:2048x2048",
+   "Image_1:2048x2048",
+   "Image_2:2048x2048"
+  ]
+ },
+ "E_trellis": {
+  "label": "E_trellis",
+  "source": "raw.glb",
+  "object": "Mesh_0",
+  "triangles": 119992,
+  "vertices": 79665,
+  "uv_islands": 808,
+  "height_units": 1.0002,
+  "images": [
+   "Image_0:2048x2048",
+   "Image_1:2048x2048",
+   "Image_2:2048x2048"
+  ]
+ },
+ "E_trellis_clay": {
+  "label": "E_trellis_clay",
+  "source": "raw.glb",
+  "object": "Mesh_0",
+  "triangles": 119992,
+  "vertices": 79665,
+  "uv_islands": 808,
+  "height_units": 1.0002,
+  "images": [
+   "Image_0:2048x2048",
+   "Image_1:2048x2048",
+   "Image_2:2048x2048"
+  ]
+ }
+}

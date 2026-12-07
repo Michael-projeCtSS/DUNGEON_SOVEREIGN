@@ -1,0 +1,107 @@
+[
+  {
+    "id": "EQ-H2-CHEST",
+    "take": 1,
+    "seed": 831000,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "heavy orc breastplate armour torso piece only, hollow inside, green-patinated bronze plates with riveted iron edges, thick leather straps at the sides, small horn spikes on the collar, single isolated game equipment piece, production reference for 3D modeling, strict front orthographic view, centered, whole object visible, no character, no body, no mannequin, no text, no logo, plain flat light grey background, even studio lighting, hand-painted heroic fantasy game art, readable chunky shapes",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 27.197,
+    "sha256": "ee19347b2595f2f58ebd3068fb6666d33ea980e4a398c2963057bbc0228fd25e",
+    "paid_pln": 0
+  },
+  {
+    "id": "EQ-H2-CHEST-T1",
+    "take": 1,
+    "seed": 831029,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "crude orc breastplate armour torso piece only, hollow inside, rough dented plain iron plates tied with leather cords, simple flat shape, few rivets, single isolated game equipment piece, production reference for 3D modeling, strict front orthographic view, centered, whole object visible, no character, no body, no mannequin, no text, no logo, plain flat light grey background, even studio lighting, hand-painted heroic fantasy game art, readable chunky shapes",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 58.216,
+    "sha256": "aa0a25154277db1b8fd94410fd6c1f23eaaa92212e8f7d088f4a3cc047a97749",
+    "paid_pln": 0
+  },
+  {
+    "id": "EQ-H2-SHOULDER",
+    "take": 1,
+    "seed": 831058,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "one massive orc pauldron shoulder armour piece only, layered curved green-patinated bronze plates with a short curved horn, riveted iron rim, seen from the front, single isolated game equipment piece, production reference for 3D modeling, strict front orthographic view, centered, whole object visible, no character, no body, no mannequin, no text, no logo, plain flat light grey background, even studio lighting, hand-painted heroic fantasy game art, readable chunky shapes",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 44.845,
+    "sha256": "ac63f19ef3c4f15c2a9c5d0d2f6253e70f6a6f7c56357023cc0aa43d482ee51c",
+    "paid_pln": 0
+  },
+  {
+    "id": "EQ-H2-HELM",
+    "take": 1,
+    "seed": 831087,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "orc war helmet only, hollow, green-patinated bronze dome with two short curved horns, iron cheek guards, open face, single isolated game equipment piece, production reference for 3D modeling, strict front orthographic view, centered, whole object visible, no character, no body, no mannequin, no text, no logo, plain flat light grey background, even studio lighting, hand-painted heroic fantasy game art, readable chunky shapes",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 26.056,
+    "sha256": "8bea389408bcdbe6b6056507625e69c39aa78014fb673ecbdcbbe42e8d266372",
+    "paid_pln": 0
+  },
+  {
+    "id": "EQ-W1-AXE",
+    "take": 1,
+    "seed": 831116,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "single orc one-handed battle axe only, vertical, heavy crescent iron blade on one side, wooden haft wrapped with red leather strips, iron pommel, single isolated game equipment piece, production reference for 3D modeling, strict front orthographic view, centered, whole object visible, no character, no body, no mannequin, no text, no logo, plain flat light grey background, even studio lighting, hand-painted heroic fantasy game art, readable chunky shapes",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 17.438,
+    "sha256": "f79c1494ebd1eb0d3c99e0b937ff302123ce3889ae06380119bad45dd3519af9",
+    "paid_pln": 0
+  },
+  {
+    "id": "EQ-W1-SHIELD",
+    "take": 1,
+    "seed": 831145,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "round orc shield only, front face, thick wooden planks bound by an iron rim, central iron boss with a short spike, red leather trim, no emblem, single isolated game equipment piece, production reference for 3D modeling, strict front orthographic view, centered, whole object visible, no character, no body, no mannequin, no text, no logo, plain flat light grey background, even studio lighting, hand-painted heroic fantasy game art, readable chunky shapes",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 12.857,
+    "sha256": "7e35a250e52a2fe3ea4fa68c8d1e88c9bf53a4e7821553804ebf862f888b7dd1",
+    "paid_pln": 0
+  },
+  {
+    "id": "EQ-W1-AXE",
+    "take": 2,
+    "seed": 832116,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "single orc battle axe only, standing upright, a huge wide crescent-shaped steel axe head mounted at the top of the handle and sticking out to the right side, short thick wooden handle wrapped with red leather strips, iron pommel, flat side view of the whole axe, single isolated game equipment piece, production reference for 3D modeling, strict front orthographic view, centered, whole object visible, no character, no body, no mannequin, no text, no logo, plain flat light grey background, even studio lighting, hand-painted heroic fantasy game art, readable chunky shapes",
+    "model": "flux1-schnell-fp8.safetensors",
+    "seconds": 21.626,
+    "sha256": "8fd952eadb53153192ba7495db8a761a8c149d4a2a319bab1888e947541dd5be",
+    "paid_pln": 0
+  }
+]

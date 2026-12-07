@@ -1,7 +1,9 @@
 {
     "name": "DungeonSovereign.Runtime",
     "rootNamespace": "DungeonSovereign",
-    "references": [],
+    "references": [
+        "Unity.InputSystem"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

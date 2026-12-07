@@ -1,4 +1,30 @@
-# Handoff · U00 + U01 / Studio Unity i pierwsze bazy ras · 07.12.2026
+# Handoff · U02-RECOVERY / audyt regresu jakości postaci · 07.12.2026
+
+**Agent:** Claude Code (Opus 5.5). **Baza Git:** `6feeb17` (main = origin/main przed checkpointem). Dokładny hash checkpointu i stan zdalny: GIT_INFO.md w paczce ZIP. **Status:** kierunek techniczny zatwierdzony przez GD (D-013); **stop na GATE 1** — czekamy na referencje produkcyjne neutralnych ras od GD. Nie generować referencji przez FLUX. Nie zaczynać masowej produkcji.
+
+## Odbiór
+Raport `reports/U02-RECOVERY/index.html` (karta „U02-RECOVERY” w Mr. Mak). Paczka GD: `exports/review/DUNGEON_SOVEREIGN_U02-RECOVERY_REVIEW.zip` (rendery porównawcze, nagrania animowanego orka U01, notatki audytu, prywatne porównanie referencji tylko w ZIP). Notatki: `reports/U02-RECOVERY/AUDIT_NOTES.md`.
+
+## Wynik audytu
+Przyczyną regresu był etap obróbki U02: remesh wokselowy + QuadriFlow 9k + wygładzanie (twarz, dłonie, mięśnie zatarte; przy tym samym budżecie 16,5k zwykła decymacja zachowuje formę), geometryczne prostowanie ramion o 69° (barki jak rura), słaba neutralna referencja FLUX (czerwone dłonie/stopy, fałszywy podpis) oraz ponowny bake na 384 wyspy UV. Generator Pixal3D, budżet trójkątów i import Unity nie są przyczyną. Test: ork U01 z szkieletem bez upraszczania (etap `keep`, wagi przez proxy) zachowuje detal w Idle/Walk/Run/Attack/Cast/Hit/Death.
+
+## Zmienione pliki (ta iteracja)
+`tools/blender/u02_character.py` (etap keep, skin_by_proxy, poprawki landmarków), `u02_audit_render.py`, `u02_clip_video.py`, `u02_deform_sheet.py` (--tex), `tools/local_ai/u02_audit_sheet.py`, `tools/export-review.py` i `tools/publish-workspace.py` (identyfikatory Uxx-NAZWA), `.gitignore` (`reports/U02-RECOVERY/private/`), `reports/U02-RECOVERY/*`, docs: DECISIONS (U02, STOP, D-013), ART, TDD, BACKLOG, CHANGELOG. Checkpoint obejmuje też całą wcześniej niezacommitowaną pracę U02 (Unity: Character Lab, Lineup, ciała, części, przedmioty, animacje, testy; skrypty u02_*; reports/U02) — zachowana jako materiał roboczy odrzucony jakościowo.
+
+## Testy (rzeczywiste)
+Rendery etapów w identycznych warunkach PASS (Blender 5.3 EEVEE, ortho, 3 światła). Test szkieletu U01 PASS (test, nie asset). Nagrania 3 × 305 klatek PASS. Unity EditMode: wszystkie PASS 07.12.2026 przed audytem (bez zmian kodu Unity w tej iteracji). NOT RUN: PlayMode i `tools/test-unity.ps1` w tej iteracji, build, ocena człowieka.
+
+## Lokalne (poza Git)
+`.local/u02/recovery/` (stages, sheets, deform, video), `.local/u02/races/poc_u01_orc/` (rig testowy), surowe GLB i rigi wszystkich ras U02, nieudane próby (`troll_t5_failed`, `dwarf_t6_failed`, `dwarf_t7_landmarks_failed`). W kopii roboczej Unity pozostaje niezacommitowany folder `Art/Characters/Bodies/Dwarf` (nieudany krasnolud t7, bez prefabu) — nie usunięto zgodnie z poleceniem; właściciel decyduje o jego losie. Scena wszystkich postaci obok siebie: `Assets/DungeonSovereign/Scenes/Lab/U02_Lineup.unity` (modele U02 odrzucone, U01 dla porównania).
+
+## Otwarte decyzje i następne kroki
+Decyzje w raporcie: U02R-POC-U01 (rola testowego orka U01), U02R-AUTORIG (ocena lokalnego auto-riggingu przed instalacją).
+1. GATE 1: referencje GD → akceptacja właściciela.
+2. GATE 2: jeden ork z Pixal3D w nowym pipeline, ocena w warunkach audytu (`u02_audit_render.py`).
+3. GATE 3–4: `keep` + korekta wag barków + nagrania; dopiero potem modularne części, kamera, wydajność i LOD.
+
+## Wcześniejszy stan (U00 + U01)
+
 
 **Agent:** Claude Code (Opus 5.5). **Baza Git:** `2b53485` (main = origin/main na starcie). Commit U01 zawiera ten handoff; dokładny hash i stan zdalny podaje GIT_INFO.md w paczce ZIP. **Status:** do odbioru właściciela. Godot to archiwum (D-012).
 

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1432e72f341afe45b854b1e3ebe3775, type: 3}
+  m_Name: Part_OrcFemale_Hair_Mohawk
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.AppearancePartDefinition
+  partId: hair.orc.female.mohawk
+  displayNamePl: Irokez
+  kind: 0
+  prefab: {fileID: 1194508724009662944, guid: f1fe466480ea1f44f8da931286c68647, type: 3}
+  bone: 10
+  compatibleBodies:
+  - {fileID: 11400000, guid: 9cb8b81434c905143aa81cf0ecf4d2a9, type: 2}
+  tintWithHairColor: 1
+  assetId: DS-PART-ORCFEMALE-HAIR-MOHAWK

@@ -11,5 +11,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/DungeonSovereign/Scenes/Staging/U01_RaceLineup.unity
     guid: 31c85936e54473d4bba572cce051ac91
+  - enabled: 1
+    path: Assets/DungeonSovereign/Scenes/Lab/U02_CharacterLab.unity
+    guid: c69ef3f47e5afca42af60d45201a0204
+  - enabled: 1
+    path: Assets/DungeonSovereign/Scenes/Lab/U02_Lineup.unity
+    guid: 45fc9cbff176bdc45912d289c1b86a40
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

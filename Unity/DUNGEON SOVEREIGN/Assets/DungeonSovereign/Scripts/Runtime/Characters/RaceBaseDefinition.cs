@@ -36,5 +36,15 @@ namespace DungeonSovereign.Characters
         public bool ownerApproved;
 
         [TextArea(2, 6)] public string productionNotes = "";
+
+        [Header("U02 · modular character")]
+        [Tooltip("Rigged body variants (sex, build). Empty for static U01 bases.")]
+        public BodyVariantDefinition[] bodyVariants = new BodyVariantDefinition[0];
+
+        [Tooltip("Hair colours offered to this race (multiplied with the neutral hair texture).")]
+        public Color[] hairColors = new Color[0];
+
+        [Tooltip("Eye colours (data only in U02: the base mesh has no separate eye material yet).")]
+        public Color[] eyeColors = new Color[0];
     }
 }

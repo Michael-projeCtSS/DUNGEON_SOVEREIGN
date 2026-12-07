@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b31e994d114ff24aa2c6dd104bdf3f6, type: 3}
+  m_Name: Race_HighElf
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.RaceBaseDefinition
+  raceId: race.highelf
+  displayNamePl: Wysoki elf
+  assetId: U02-RACE-HIGHELF
+  assetVersion: 1
+  heightMeters: 1.95
+  anatomyFamily: 5
+  restPose: 0
+  basePrefab: {fileID: 0}
+  rigReady: 0
+  ownerApproved: 0
+  productionNotes: 'U02: created with the first neutral body; concept/reference approval pending.'
+  bodyVariants:
+  - {fileID: 11400000, guid: 09bbb0d55121ca945929d2f2fbd1b6ce, type: 2}
+  hairColors:
+  - {r: 0.12, g: 0.1, b: 0.09, a: 1}
+  - {r: 0.55, g: 0.3, b: 0.14, a: 1}
+  - {r: 0.72, g: 0.7, b: 0.66, a: 1}
+  eyeColors:
+  - {r: 0.85, g: 0.55, b: 0.1, a: 1}
+  - {r: 0.75, g: 0.12, b: 0.08, a: 1}

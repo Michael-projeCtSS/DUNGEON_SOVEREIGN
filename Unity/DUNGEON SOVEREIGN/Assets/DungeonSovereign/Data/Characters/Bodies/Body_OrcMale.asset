@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64ba7ad34f00bab4d90563ddc22dfbcf, type: 3}
+  m_Name: Body_OrcMale
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.BodyVariantDefinition
+  bodyVariantId: body.orc.male
+  race: {fileID: 11400000, guid: 42045c1ae14209e4793a438812a0419c, type: 2}
+  sex: 0
+  anatomyFamily: 1
+  heightMeters: 2.2
+  assetId: U02-BODY-ORCMALE
+  assetVersion: 1
+  riggedPrefab: {fileID: 931893968473831548, guid: 31af9012eee5ac243bfa5e4c773bb843, type: 3}
+  humanoid: 1
+  skinTones:
+  - id: skin.orcmale
+    displayNamePl: Oliwkowa
+    baseMap: {fileID: 2800000, guid: 364304ec602c98e4a84d8d1921bd99be, type: 3}
+  - id: skin.orcmale_clay
+    displayNamePl: Gliniana
+    baseMap: {fileID: 2800000, guid: 6acd8248e37db7046ad97fc20450f78b, type: 3}
+  - id: skin.orcmale_ash
+    displayNamePl: Popielata
+    baseMap: {fileID: 2800000, guid: 90aaf29656cfc074c963f48eea976681, type: 3}
+  faceBlendShapes:
+  - Face_Brute
+  rigReady: 0
+  ownerApproved: 0
+  productionNotes: 'U02: QuadriFlow retopo + Cycles bake + landmark rig + heat weights + procedural test clips. Not owner approved.'
