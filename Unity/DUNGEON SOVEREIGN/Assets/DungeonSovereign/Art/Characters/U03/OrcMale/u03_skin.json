@@ -1,0 +1,78 @@
+{
+ "key": "OrcMale",
+ "race": "orc",
+ "reference_skin_srgb": [
+  0.502,
+  0.451,
+  0.22
+ ],
+ "atlas_skin_srgb": [
+  0.416,
+  0.404,
+  0.165
+ ],
+ "mask_coverage": 0.708,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#7C9B55",
+   "ratio_linear": [
+    1.398,
+    2.417,
+    3.923
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#5E834B",
+   "ratio_linear": [
+    0.777,
+    1.673,
+    3.039
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#426C42",
+   "ratio_linear": [
+    0.378,
+    1.106,
+    2.353
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#6B8065",
+   "ratio_linear": [
+    1.02,
+    1.592,
+    5.621
+   ],
+   "clipped": true
+  },
+  {
+   "index": 4,
+   "srgb": "#99704D",
+   "ratio_linear": [
+    2.21,
+    1.195,
+    3.205
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#A65B49",
+   "ratio_linear": [
+    2.646,
+    0.771,
+    2.878
+   ],
+   "clipped": false
+  }
+ ]
+}

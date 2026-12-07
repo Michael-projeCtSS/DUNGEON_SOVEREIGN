@@ -1,0 +1,78 @@
+{
+ "key": "UndeadMale",
+ "race": "undead",
+ "reference_skin_srgb": [
+  0.498,
+  0.408,
+  0.357
+ ],
+ "atlas_skin_srgb": [
+  0.431,
+  0.369,
+  0.349
+ ],
+ "mask_coverage": 0.811,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#B1ADB1",
+   "ratio_linear": [
+    2.82,
+    3.733,
+    4.401
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#8B9094",
+   "ratio_linear": [
+    1.656,
+    2.492,
+    2.964
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#777F74",
+   "ratio_linear": [
+    1.183,
+    1.896,
+    1.748
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#746779",
+   "ratio_linear": [
+    1.12,
+    1.212,
+    1.914
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#625C56",
+   "ratio_linear": [
+    0.783,
+    0.956,
+    0.932
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#514B53",
+   "ratio_linear": [
+    0.528,
+    0.629,
+    0.866
+   ],
+   "clipped": false
+  }
+ ]
+}

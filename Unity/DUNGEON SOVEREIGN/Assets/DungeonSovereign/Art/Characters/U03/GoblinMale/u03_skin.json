@@ -1,0 +1,78 @@
+{
+ "key": "GoblinMale",
+ "race": "goblin",
+ "reference_skin_srgb": [
+  0.573,
+  0.518,
+  0.275
+ ],
+ "atlas_skin_srgb": [
+  0.494,
+  0.498,
+  0.302
+ ],
+ "mask_coverage": 0.414,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#B1BE69",
+   "ratio_linear": [
+    2.107,
+    2.426,
+    1.903
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#8B9F50",
+   "ratio_linear": [
+    1.237,
+    1.634,
+    1.081
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#6C8646",
+   "ratio_linear": [
+    0.719,
+    1.123,
+    0.825
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#50703F",
+   "ratio_linear": [
+    0.384,
+    0.763,
+    0.67
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#78844F",
+   "ratio_linear": [
+    0.9,
+    1.087,
+    1.054
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#4F5C38",
+   "ratio_linear": [
+    0.375,
+    0.504,
+    0.533
+   ],
+   "clipped": false
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "key": "TrollMale",
+ "displayPl": "Troll · mężczyzna",
+ "race": "troll",
+ "sex": "m",
+ "status": "REVISE · ref REVISE · gen REVISE · wygląd REVISE · rig REVISE",
+ "height": 2.35,
+ "toneNames": [
+  "turkusowa",
+  "morska",
+  "niebieska",
+  "granatowa",
+  "łupkowa",
+  "fioletowa"
+ ]
+}

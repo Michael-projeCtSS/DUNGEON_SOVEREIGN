@@ -1,0 +1,78 @@
+{
+ "key": "DwarfMale",
+ "race": "dwarf",
+ "reference_skin_srgb": [
+  0.702,
+  0.494,
+  0.353
+ ],
+ "atlas_skin_srgb": [
+  0.667,
+  0.451,
+  0.349
+ ],
+ "mask_coverage": 0.528,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#F0C0A2",
+   "ratio_linear": [
+    2.168,
+    3.075,
+    3.617
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#D49771",
+   "ratio_linear": [
+    1.638,
+    1.805,
+    1.653
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#B4764D",
+   "ratio_linear": [
+    1.135,
+    1.057,
+    0.743
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#9B6242",
+   "ratio_linear": [
+    0.815,
+    0.712,
+    0.545
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#724731",
+   "ratio_linear": [
+    0.419,
+    0.368,
+    0.307
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#54382A",
+   "ratio_linear": [
+    0.221,
+    0.231,
+    0.232
+   ],
+   "clipped": false
+  }
+ ]
+}

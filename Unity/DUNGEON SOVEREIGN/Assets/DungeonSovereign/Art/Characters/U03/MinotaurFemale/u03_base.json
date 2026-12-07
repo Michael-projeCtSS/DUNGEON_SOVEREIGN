@@ -1,0 +1,16 @@
+{
+ "key": "MinotaurFemale",
+ "displayPl": "Minotaur · kobieta",
+ "race": "minotaur",
+ "sex": "f",
+ "status": "REVISE · ref REVISE · gen PASS · wygląd REVISE · rig PASS",
+ "height": 2.3,
+ "toneNames": [
+  "płowe",
+  "brązowe",
+  "kasztanowe",
+  "ciemne",
+  "szare",
+  "kremowe"
+ ]
+}

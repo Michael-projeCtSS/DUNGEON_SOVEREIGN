@@ -1,0 +1,78 @@
+{
+ "key": "TrollFemale",
+ "race": "troll",
+ "reference_skin_srgb": [
+  0.388,
+  0.506,
+  0.529
+ ],
+ "atlas_skin_srgb": [
+  0.392,
+  0.506,
+  0.518
+ ],
+ "mask_coverage": 0.786,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#65A9AE",
+   "ratio_linear": [
+    1.021,
+    1.807,
+    1.834
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#4C8D92",
+   "ratio_linear": [
+    0.567,
+    1.213,
+    1.246
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#497FA5",
+   "ratio_linear": [
+    0.523,
+    0.967,
+    1.631
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#466A86",
+   "ratio_linear": [
+    0.481,
+    0.657,
+    1.033
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#62798B",
+   "ratio_linear": [
+    0.958,
+    0.871,
+    1.119
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#6B587F",
+   "ratio_linear": [
+    1.154,
+    0.445,
+    0.92
+   ],
+   "clipped": false
+  }
+ ]
+}

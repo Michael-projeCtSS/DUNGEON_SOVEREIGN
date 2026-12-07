@@ -1,5 +1,13 @@
 # Historia zmian
 
+## U03 · Neutralne bazy ras V2 · 08.12.2026
+
+- 22 z 24 neutralnych baz (12 ras × M/F) w Unity: osobne referencje pojedynczej postaci z koncepcji GD → Pixal3D 30k/1024 bez remeshu i re-bake → rig keep, 7 klipów, matowy materiał, 6 tonów skóry przez maskę, 5 proceduralnych blend shapes twarzy.
+- Wilkołaczka i ogrzyca: BLOCKED_REFERENCE. Macierz PASS/REVISE/BLOCKED/NOT RUN w raporcie.
+- Naprawa zwisu ramion w klipach dla baz z rękami wysuniętymi do przodu; FBX w pozie spoczynkowej; poza T/A w Race Lab z bindpose.
+- Race Lab `Scenes/Lab/U03_RaceLab.unity`, testy U03RaceBaseTests (EditMode 26/26). PlayMode 1/2 — błąd testu U02 sprzed U03.
+- Raport `reports/U03/index.html`, paczka `exports/review/DUNGEON_SOVEREIGN_U03_REVIEW.zip`.
+
 ## U02-RECOVERY · audyt regresu jakości postaci · 07.12.2026
 
 - Produkcja U02 wstrzymana decyzją właściciela i GD; praca U02 zachowana jako materiał roboczy odrzucony jakościowo.

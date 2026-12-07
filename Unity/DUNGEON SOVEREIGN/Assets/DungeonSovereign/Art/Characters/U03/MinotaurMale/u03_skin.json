@@ -1,0 +1,78 @@
+{
+ "key": "MinotaurMale",
+ "race": "minotaur",
+ "reference_skin_srgb": [
+  0.6,
+  0.373,
+  0.239
+ ],
+ "atlas_skin_srgb": [
+  0.447,
+  0.251,
+  0.169
+ ],
+ "mask_coverage": 0.697,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#CAB098",
+   "ratio_linear": [
+    3.51,
+    8.468,
+    12.997
+   ],
+   "clipped": true
+  },
+  {
+   "index": 1,
+   "srgb": "#A27A56",
+   "ratio_linear": [
+    2.147,
+    3.796,
+    3.852
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#83583E",
+   "ratio_linear": [
+    1.349,
+    1.903,
+    1.994
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#67452E",
+   "ratio_linear": [
+    0.806,
+    1.161,
+    1.131
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#544039",
+   "ratio_linear": [
+    0.527,
+    1.0,
+    1.694
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#393335",
+   "ratio_linear": [
+    0.243,
+    0.646,
+    1.474
+   ],
+   "clipped": false
+  }
+ ]
+}

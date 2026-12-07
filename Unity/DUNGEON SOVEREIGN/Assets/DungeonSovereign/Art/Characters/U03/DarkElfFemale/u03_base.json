@@ -1,0 +1,16 @@
+{
+ "key": "DarkElfFemale",
+ "displayPl": "Mroczny elf · kobieta",
+ "race": "dark_elf",
+ "sex": "f",
+ "status": "REVISE · ref PASS · gen PASS · wygląd REVISE · rig PASS",
+ "height": 1.8,
+ "toneNames": [
+  "lawendowa",
+  "fioletowa",
+  "stalowa",
+  "śliwkowa",
+  "grafitowa",
+  "nocna"
+ ]
+}

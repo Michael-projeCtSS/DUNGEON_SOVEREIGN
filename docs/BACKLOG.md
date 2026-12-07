@@ -44,3 +44,6 @@ Zrobione technicznie i zachowane jako materiał roboczy: Character Lab, scena Li
 5. GATE 6 — kamera i wydajność (1/20/50/100/200), dopiero potem LOD.
 Decyzje otwarte: U02R-POC-U01, U02R-AUTORIG.
 
+## U03 · bazy ras V2 · do odbioru
+Zrobione: 21 z 24 baz w Unity (Pixal3D z osobnych referencji pojedynczej postaci, etap keep, 7 klipów, 6 tonów skóry przez maskę, 5 proceduralnych blend shapes twarzy), Race Lab `Scenes/Lab/U03_RaceLab.unity`, testy U03. BLOCKED_REFERENCE: werewolf_f, ogre_f (2 próby referencji każda); minotaur_f — referencja do oceny. NOT RUN: fryzury i zarost jako osobne siatki, oddzielenie ubioru (przepaska zlana z ciałem → maskowanie ciała), LOD, szkielety digitigrade/kopyt (nogi traktowane jak humanoid).
+Następne po decyzji właściciela: (1) poprawki baz REVISE wg macierzy raportu (nowe ujęcia referencji bez włosów/pięści, łuk przedramienia w Attack u cienkich ramion, barki orka); (2) referencje dla baz BLOCKED; (3) pierwsza fryzura i zarost jako osobne siatki dopasowane do czaszki jednej bazy; (4) LOD po akceptacji LOD0.

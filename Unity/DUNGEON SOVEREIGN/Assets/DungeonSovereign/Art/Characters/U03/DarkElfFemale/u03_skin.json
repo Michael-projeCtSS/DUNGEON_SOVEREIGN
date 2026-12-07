@@ -1,0 +1,78 @@
+{
+ "key": "DarkElfFemale",
+ "race": "dark_elf",
+ "reference_skin_srgb": [
+  0.506,
+  0.435,
+  0.498
+ ],
+ "atlas_skin_srgb": [
+  0.525,
+  0.427,
+  0.478
+ ],
+ "mask_coverage": 0.893,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#A49DBD",
+   "ratio_linear": [
+    1.557,
+    2.205,
+    2.615
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#857FA2",
+   "ratio_linear": [
+    0.984,
+    1.388,
+    1.856
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#747D9C",
+   "ratio_linear": [
+    0.733,
+    1.341,
+    1.708
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#645775",
+   "ratio_linear": [
+    0.535,
+    0.623,
+    0.914
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#65516C",
+   "ratio_linear": [
+    0.546,
+    0.538,
+    0.771
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#49455D",
+   "ratio_linear": [
+    0.279,
+    0.389,
+    0.562
+   ],
+   "clipped": false
+  }
+ ]
+}

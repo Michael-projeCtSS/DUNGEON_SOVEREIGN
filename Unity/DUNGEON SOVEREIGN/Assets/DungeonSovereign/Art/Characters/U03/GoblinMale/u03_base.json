@@ -1,0 +1,16 @@
+{
+ "key": "GoblinMale",
+ "displayPl": "Goblin · mężczyzna",
+ "race": "goblin",
+ "sex": "m",
+ "status": "REVISE · ref PASS · gen PASS · wygląd PASS · rig REVISE",
+ "height": 1.2,
+ "toneNames": [
+  "żółtozielona",
+  "zielona",
+  "oliwkowa",
+  "bagienna",
+  "szarozielona",
+  "brunatna"
+ ]
+}

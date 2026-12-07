@@ -1,0 +1,268 @@
+{
+ "title": "U03 · Neutralne bazy ras V2",
+ "version": "DUNGEON SOVEREIGN · U03",
+ "status": "Do odbioru właściciela — 22 z 24 baz w Unity, 2 BLOCKED_REFERENCE; statusy to ocena wykonawcy",
+ "workspace_card": true,
+ "summary": "Z paczki V2 przygotowałem dla każdej brakującej bazy osobny obraz jednej postaci (wycinek figury z planszy GD, bez tekstu i emblematów, img2img 0,80), z niego siatkę Pixal3D 30k/1024 bez remeshu, re-bake i prostowania ramion, rig keep z 7 klipami, matowy materiał, 6 tonów skóry przez maskę i 5 proceduralnych wariantów twarzy jako blend shapes. W Unity działa Race Lab z 22 bazami. Wilkołaczka i ogrzyca są BLOCKED_REFERENCE (lokalne narzędzia nie dały poprawnej referencji w 2 próbach). Anatomia i proporcje są na poziomie U01; tekstury twarzy z bliska są miększe niż w U01 — to główna luka jakości. Fryzury, oddzielny ubiór i LOD: NOT RUN.",
+ "lead": [
+  {
+   "media": "media/lineup_unity.webp",
+   "title": "Race Lab w Unity: 22 wykonane bazy obok siebie w pozie spoczynkowej (natywny render URP)."
+  },
+  {
+   "media": "media/u01_vs_u03.webp",
+   "title": "U01 (wzorzec) i U03 w identycznych warunkach: neutralne bazy są bez włosów i blizn zgodnie z briefem; tekstura twarzy U03 jest miększa niż U01."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Bazy w Unity / cel",
+   "value": "22 / 24 (BLOCKED: wilkołaczka, ogrzyca)"
+  },
+  {
+   "label": "Referencje FLUX (z odrzuconymi)",
+   "value": "118 obrazów, lokalnie, 0 zł"
+  },
+  {
+   "label": "Pixal3D",
+   "value": "23 generacje, 17,1–25,5 s, łącznie 471,7 s"
+  },
+  {
+   "label": "Siatka LOD0",
+   "value": "30 000 trójkątów generatora, UV i tekstury 1024 bez zmian"
+  },
+  {
+   "label": "Szkielet / klipy",
+   "value": "22 kości, 7 klipów na bazę, wagi przez proxy"
+  },
+  {
+   "label": "Personalizacja",
+   "value": "6 tonów (maska) + 5 blend shapes twarzy na bazę"
+  },
+  {
+   "label": "Koszt",
+   "value": "0 zł, bez płatnych API i nowych instalacji"
+  }
+ ],
+ "captures": [
+  {
+   "media": "videos/clips_orc_m.mp4",
+   "title": "Nagranie: Ork M (rodzina masywna) — 7 klipów, widok 3/4, materiał matowy"
+  },
+  {
+   "media": "videos/clips_troll_f.mp4",
+   "title": "Nagranie: Trollica — ręce wysunięte do przodu w pozie spoczynkowej; zwis po poprawce, łuk przedramienia w Attack"
+  },
+  {
+   "media": "videos/clips_werewolf_m.mp4",
+   "title": "Nagranie: Wilkołak M — nogi jako humanoid (bez kości digitigrade)"
+  },
+  {
+   "media": "videos/clips_minotaur_f.mp4",
+   "title": "Nagranie: Minotaurzyca — kopyta jako stopa humanoida"
+  },
+  {
+   "media": "videos/clips_dwarf_m.mp4",
+   "title": "Nagranie: Krasnolud M (rodzina niska)"
+  },
+  {
+   "media": "media/faces_all.webp",
+   "title": "Warianty twarzy: Standard + 5 proceduralnych blend shapes na topologii każdej bazy (robocze, subtelne; nie rzeźba artysty)."
+  },
+  {
+   "media": "media/tones_all.webp",
+   "title": "6 tonów palety na rasę: zmienia się tylko skóra/futro w masce; oczy, zęby i ubiór zostają."
+  },
+  {
+   "media": "media/unity_all.webp",
+   "title": "Unity URP dla każdej bazy: poza spoczynkowa (bindpose), Idle 3/4, twarz."
+  },
+  {
+   "media": "media/base_orc_m.webp",
+   "title": "Ork · mężczyzna — barki: balon i grudki przy uniesionym ramieniu (2 próby wag, bez korekt kształtu)"
+  },
+  {
+   "media": "media/base_orc_f.webp",
+   "title": "Ork · kobieta — generator dodał kucyk z tyłu głowy; brak kłów; ciemniejsze plecy; Attack: łuk przedramienia (wagi łokcia przy cienkich/wysuniętych ramionach)"
+  },
+  {
+   "media": "media/base_troll_m.webp",
+   "title": "Troll · mężczyzna — pięści zamiast rozdzielonych palców (z koncepcji); plama na klatce w teksturze; Attack: łuk przedramienia (wagi łokcia przy cienkich/wysuniętych ramionach)"
+  },
+  {
+   "media": "media/base_troll_f.webp",
+   "title": "Troll · kobieta — włosy dodane przez generator; pięści; ręce wysunięte do przodu (zwis naprawiony); łuk przedramienia w Attack; Attack: łuk przedramienia (wagi łokcia przy cienkich/wysuniętych ramionach)"
+  },
+  {
+   "media": "media/base_dwarf_m.webp",
+   "title": "Krasnolud · mężczyzna — owijki łydek i nadgarstków zlane z ciałem"
+  },
+  {
+   "media": "media/base_dwarf_f.webp",
+   "title": "Krasnolud · kobieta — czarne dłonie (rękawice) z generatora; róż na policzkach"
+  },
+  {
+   "media": "media/base_high_elf_m.webp",
+   "title": "Wysoki elf · mężczyzna — miękka tekstura oczu w zbliżeniu"
+  },
+  {
+   "media": "media/base_high_elf_f.webp",
+   "title": "Wysoki elf · kobieta — generator dodał biały warkocz — wymaga nowej generacji, nie usuwania"
+  },
+  {
+   "media": "media/base_dark_elf_m.webp",
+   "title": "Mroczny elf · mężczyzna"
+  },
+  {
+   "media": "media/base_dark_elf_f.webp",
+   "title": "Mroczny elf · kobieta — skóra różowa zamiast fioletowej (tony palety pomagają); bardzo duże uszy"
+  },
+  {
+   "media": "media/base_undead_m.webp",
+   "title": "Nieumarły · mężczyzna"
+  },
+  {
+   "media": "media/base_undead_f.webp",
+   "title": "Nieumarły · kobieta — cienkie artefakty obok dłoni; słabo nieumarła twarz"
+  },
+  {
+   "media": "media/base_werewolf_m.webp",
+   "title": "Wilkołak · mężczyzna — wilczy pysk i futro na plecach/nogach, tors z przodu bez futra; nogi traktowane jak humanoid; Attack: łuk przedramienia (wagi łokcia przy cienkich/wysuniętych ramionach)"
+  },
+  {
+   "media": "media/base_human_m.webp",
+   "title": "Człowiek · mężczyzna — kciuk krótki; miękka tekstura twarzy z bliska"
+  },
+  {
+   "media": "media/base_human_f.webp",
+   "title": "Człowiek · kobieta — kciuk krótki"
+  },
+  {
+   "media": "media/base_goblin_m.webp",
+   "title": "Goblin · mężczyzna — owijki łydek zlane z nogą; Attack: łuk przedramienia (wagi łokcia przy cienkich/wysuniętych ramionach)"
+  },
+  {
+   "media": "media/base_goblin_f.webp",
+   "title": "Goblin · kobieta — twarz dość młoda — do oceny właściciela"
+  },
+  {
+   "media": "media/base_gnome_m.webp",
+   "title": "Gnom · mężczyzna — owijki łydek zlane z nogą"
+  },
+  {
+   "media": "media/base_gnome_f.webp",
+   "title": "Gnom · kobieta — ciemne krzaczaste brwi, lalkowa twarz"
+  },
+  {
+   "media": "media/base_ogre_m.webp",
+   "title": "Ogr · mężczyzna — tekstura twarzy miękka"
+  },
+  {
+   "media": "media/base_minotaur_m.webp",
+   "title": "Minotaur · mężczyzna — złote obręcze na rogach (ozdoba); kopyta jako stopa humanoida"
+  },
+  {
+   "media": "media/base_minotaur_f.webp",
+   "title": "Minotaur · kobieta — byczy pysk, rogi i kopyta są; grzywa na głowie (włosy/futro do decyzji), owijki łydek zlane z nogą, kciuk krótki; referencja z 2. próby (denoise 0,86)"
+  }
+ ],
+ "choices": [
+  {
+   "id": "U03-BASES",
+   "title": "Bazy U03 — dalsza droga",
+   "options": [
+    {
+     "id": "ACCEPT_PASS_FIX_REVISE",
+     "title": "Przyjmij bazy PASS, popraw REVISE",
+     "description": "Bazy oznaczone PASS (wykonawca) idą do etapu fryzur/ubioru; bazy REVISE dostają nowe referencje lub generacje wg listy luk."
+    },
+    {
+     "id": "FACE_DETAIL_FIRST",
+     "title": "Najpierw jakość twarzy",
+     "description": "Przed dalszą modularnością próba podniesienia detalu twarzy (atlas 2048, TRELLIS.2 albo lepsza referencja twarzy) na jednej bazie."
+    },
+    {
+     "id": "REJECT",
+     "title": "Odrzuć i wskaż poprawki",
+     "description": "Wpisz uwagi do konkretnych baz."
+    }
+   ]
+  },
+  {
+   "id": "U03-FACES",
+   "title": "Warianty twarzy (blend shapes)",
+   "options": [
+    {
+     "id": "KEEP_PROCEDURAL",
+     "title": "Zostaw proceduralne jako start",
+     "description": "5 kształtów na topologii bazy; wzmocnić i dopracować na bazach przyjętych."
+    },
+    {
+     "id": "SCULPTED",
+     "title": "Rzeźbione kształty",
+     "description": "Ręcznie/semi-automatycznie rzeźbione warianty na jednej bazie jako wzorzec."
+    },
+    {
+     "id": "SWAP_HEADS",
+     "title": "Wymienne głowy",
+     "description": "Osobne głowy z kompatybilnym szwem szyi zamiast blend shapes."
+    }
+   ]
+  },
+  {
+   "id": "U03-BLOCKED",
+   "title": "Bazy BLOCKED_REFERENCE (wilkołaczka, ogrzyca)",
+   "options": [
+    {
+     "id": "GD_REFERENCE",
+     "title": "Referencja od GD",
+     "description": "GD dostarcza pojedynczy obraz postaci w T/A-pose bez pięści i z widocznymi dłońmi."
+    },
+    {
+     "id": "LOCAL_RETRY",
+     "title": "Nowa diagnoza lokalnie",
+     "description": "Inna metoda (np. inny model 2D po zgodzie na instalację) — wymaga zgody."
+    },
+    {
+     "id": "DEFER",
+     "title": "Odłóż",
+     "description": "Rasy poza priorytetem vertical slice."
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "22 neutralne bazy w Unity (`Art/Characters/U03/<Key>`): FBX Humanoid z 7 klipami, mapy generatora, maska skóry i 6 tonów, materiały URP, prefaby PF_U03_<Key>, kontrolery AC_U03_<Key>.",
+  "Race Lab `Scenes/Lab/U03_RaceLab.unity`: szereg wszystkich baz, wybór bazy z kamerą bliską, klipy, poza T/A z bindpose, tony, warianty twarzy, obrót.",
+  "Etap keep: warianty twarzy (`--face-variants`), zwis ramion liczony z kierunku kości (`--hang-swing`, naprawia bazy z rękami wysuniętymi do przodu), FBX w pozie spoczynkowej, mapy bez re-bake, głębokość barku z przekroju, wygładzanie wag barków.",
+  "Narzędzia U03: u03_factory, u03_produce, u03_skin, u03_qa, u03_qasheet, u03_rerig_all, u03_videos, u03_report_media, u03_report_json, u03_face_render; testy U03RaceBaseTests.",
+  "Dokumentacja: DECISIONS (U03), BACKLOG, ART, TDD, CHANGELOG, HANDOFF, art/manifest.json (22 wpisy U03, approved=false)."
+ ],
+ "blockers": [
+  "Wilkołaczka i ogrzyca: BLOCKED_REFERENCE (2 próby referencji każda; nie generuję wadliwej siatki).",
+  "Tekstura twarzy w zbliżeniu miększa niż w U01 (atlas 1024 z generatora) we wszystkich bazach.",
+  "Wady generatora wymagające nowej referencji lub generacji (nie retuszu): włosy (wysoka elfka, orczyca, trollica), pięści (trolle), czarne dłonie (krasnoludka), artefakty przy dłoniach (nieumarła), obręcze rogów (minotaur), tors wilkołaka bez futra.",
+  "Rig: łuk przedramienia w Attack u cienkich/wysuniętych ramion; barki orka M; nogi digitigrade i kopyta jako noga humanoida.",
+  "PlayMode: test odrzuconego Character Lab U02 nie przechodzi (błąd sprzed U03).",
+  "NOT RUN: fryzury i zarost jako osobne siatki, oddzielny ubiór, LOD."
+ ],
+ "next": [
+  "Decyzje w grupach U03-BASES, U03-FACES, U03-BLOCKED; zapis do docs/DECISIONS.md.",
+  "Pierwsza poprawka: nowa referencja i generacja wysokiej elfki bez włosów oraz trolli z rozdzielonymi palcami (najwyższy priorytet ras).",
+  "Po akceptacji LOD0 jednej bazy: pierwsza fryzura i zarost jako osobne siatki dopasowane do czaszki + test zgodności z hełmem; potem LOD."
+ ],
+ "review_files": [
+  {
+   "source": "reports/U03/private/inputs_vs_models.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U03/private/blocked_refs.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U03/data/bases.json",
+   "group": "tests"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "key": "OrcFemale",
+ "displayPl": "Ork · kobieta",
+ "race": "orc",
+ "sex": "f",
+ "status": "REVISE · ref PASS · gen REVISE · wygląd REVISE · rig REVISE",
+ "height": 1.95,
+ "toneNames": [
+  "oliwkowa",
+  "leśna",
+  "ciemnozielona",
+  "szarozielona",
+  "gliniana",
+  "rdzawa"
+ ]
+}

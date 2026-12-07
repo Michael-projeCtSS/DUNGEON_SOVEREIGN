@@ -1,0 +1,49 @@
+[
+ {
+  "name": "Unity · tools/test-unity.ps1 (edytor, kompilacja C#, konsola)",
+  "status": "PASS",
+  "evidence": "Edytor ready, kompilacja bez błędów, konsola 0 błędów.",
+  "file": "data/test-unity.json",
+  "link_label": "Log JSON"
+ },
+ {
+  "name": "Unity · EditMode (26 testów, w tym 5 nowych U03RaceBaseTests)",
+  "status": "PASS",
+  "evidence": "26/26. U03: każda baza ma awatar Humanoid i 7 własnych klipów, matowy materiał (metallic 0), 6 materiałów tonów z maską skóry na tym samym atlasie, 5 blend shapes Face_*, Race Lab zawiera wszystkie wykonane bazy i przełącza warianty twarzy."
+ },
+ {
+  "name": "Unity · PlayMode (2 testy)",
+  "status": "FAIL",
+  "evidence": "1/2. Nie przechodzi test odrzuconego Character Lab z U02 (ostrzeżenie: renderer SK_OrcMale_LOD0 w dwóch LODGroup). Kod i assety U02 nie zmieniały się w U03; zmiana postprocesora dotyczy tylko ścieżek U03. W U02-RECOVERY PlayMode był NOT RUN — błąd istniał wcześniej. Nie naprawiany, bo U02 jest zamrożony; do decyzji przy porządkach U02."
+ },
+ {
+  "name": "Rendery QA 22 baz (Blender 5.3 EEVEE, ortho, 3 światła, materiał matowy jak w Unity + sama geometria)",
+  "status": "PASS",
+  "evidence": "Przód, bok, tył, zbliżenia twarzy, dłoni, nóg i barku dla każdej wykonanej bazy w identycznych warunkach; porównanie z U01 dla czterech ras U01."
+ },
+ {
+  "name": "Test deformacji (7 klipów: Idle, Walk, Run, Attack, Cast, Hit, Death; wagi ramion)",
+  "status": "REVISE",
+  "evidence": "Po poprawce zwisu ramion Idle/Walk/Cast/Hit poprawne we wszystkich 22 bazach. Pozostaje łuk przedramienia w Attack (orczyca, trolle, wilkołak, goblin M) i barki orka M. Działająca animacja nie jest dowodem poprawnej deformacji — ocena na arkuszach i nagraniach."
+ },
+ {
+  "name": "Nagrania klipów (5 baz z różnych rodzin anatomii)",
+  "status": "PASS",
+  "evidence": "mp4 720p: ork M (masywny), trollica (wysunięte ręce), wilkołak M, minotaurzyca (kopyta), krasnolud M (niski)."
+ },
+ {
+  "name": "Ujęcia natywne Unity URP (22 bazy + szereg)",
+  "status": "PASS",
+  "evidence": "Poza spoczynkowa z bindpose, Idle 3/4, twarz, bark, 7 tonów, 5 wariantów twarzy; dwa ujęcia całego szeregu."
+ },
+ {
+  "name": "Odsłuch / ocena człowieka / niezależny review",
+  "status": "NOT RUN",
+  "evidence": "Brak dźwięku w U03. Ocena właściciela i niezależny review innej sesji — po przekazaniu paczki."
+ },
+ {
+  "name": "LOD, fryzury i zarost jako osobne siatki, oddzielny ubiór, szkielety digitigrade/kopyt",
+  "status": "NOT RUN",
+  "evidence": "LOD dopiero po akceptacji LOD0. Fryzury/ubiór nie wykonane w tej sesji (przepaska zlana z ciałem — maskowanie ciała). Nogi wilkołaka i kopyta minotaurów działają jako noga humanoida."
+ }
+]

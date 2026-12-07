@@ -1,0 +1,16 @@
+{
+ "key": "HighElfMale",
+ "displayPl": "Wysoki elf · mężczyzna",
+ "race": "high_elf",
+ "sex": "m",
+ "status": "REVISE · ref PASS · gen PASS · wygląd REVISE · rig PASS",
+ "height": 1.92,
+ "toneNames": [
+  "porcelanowa",
+  "jasna",
+  "złocista",
+  "oliwkowa",
+  "opalona",
+  "brązowa"
+ ]
+}

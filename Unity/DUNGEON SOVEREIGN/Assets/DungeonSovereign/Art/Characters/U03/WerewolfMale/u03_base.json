@@ -1,0 +1,16 @@
+{
+ "key": "WerewolfMale",
+ "displayPl": "Wilkołak · mężczyzna",
+ "race": "werewolf",
+ "sex": "m",
+ "status": "REVISE · ref REVISE · gen PASS · wygląd REVISE · rig REVISE",
+ "height": 2.2,
+ "toneNames": [
+  "srebrne",
+  "szare",
+  "stalowe",
+  "czarne",
+  "brązowe",
+  "płowe"
+ ]
+}

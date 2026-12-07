@@ -1,0 +1,78 @@
+{
+ "key": "OgreMale",
+ "race": "ogre",
+ "reference_skin_srgb": [
+  0.635,
+  0.475,
+  0.357
+ ],
+ "atlas_skin_srgb": [
+  0.588,
+  0.384,
+  0.275
+ ],
+ "mask_coverage": 0.851,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#D3B398",
+   "ratio_linear": [
+    2.136,
+    3.691,
+    5.127
+   ],
+   "clipped": true
+  },
+  {
+   "index": 1,
+   "srgb": "#B9997F",
+   "ratio_linear": [
+    1.591,
+    2.608,
+    3.465
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#9C806D",
+   "ratio_linear": [
+    1.09,
+    1.767,
+    2.497
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#82766F",
+   "ratio_linear": [
+    0.732,
+    1.483,
+    2.595
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#A1848B",
+   "ratio_linear": [
+    1.169,
+    1.889,
+    4.216
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#6E5657",
+   "ratio_linear": [
+    0.511,
+    0.762,
+    1.556
+   ],
+   "clipped": false
+  }
+ ]
+}

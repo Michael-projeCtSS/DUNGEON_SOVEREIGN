@@ -1,0 +1,78 @@
+{
+ "key": "WerewolfMale",
+ "race": "werewolf",
+ "reference_skin_srgb": [
+  0.42,
+  0.325,
+  0.292
+ ],
+ "atlas_skin_srgb": [
+  0.38,
+  0.314,
+  0.318
+ ],
+ "mask_coverage": 0.703,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#B3ABA0",
+   "ratio_linear": [
+    3.771,
+    5.077,
+    4.272
+   ],
+   "clipped": true
+  },
+  {
+   "index": 1,
+   "srgb": "#797A7C",
+   "ratio_linear": [
+    1.599,
+    2.426,
+    2.45
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#535964",
+   "ratio_linear": [
+    0.724,
+    1.245,
+    1.549
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#34363C",
+   "ratio_linear": [
+    0.287,
+    0.46,
+    0.549
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#80674F",
+   "ratio_linear": [
+    1.806,
+    1.691,
+    0.95
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#A28A6D",
+   "ratio_linear": [
+    3.023,
+    3.168,
+    1.859
+   ],
+   "clipped": false
+  }
+ ]
+}

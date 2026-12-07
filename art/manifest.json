@@ -1360,6 +1360,226 @@
       "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Equipment/",
       "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; warunki wag modeli jak w U01.",
       "note": "EQ-H2-CHEST-T1, EQ-H2-CHEST, EQ-H2-HELM, EQ-H2-SHOULDER, EQ-W1-AXE (take 2), EQ-W1-SHIELD. Do ponownego dopasowania (GATE 5)."
+    },
+    {
+      "id": "U03-BASE-ORCMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Ork · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig REVISE."
+    },
+    {
+      "id": "U03-BASE-ORCFEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Ork · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen REVISE, wygląd REVISE, rig REVISE."
+    },
+    {
+      "id": "U03-BASE-TROLLMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Troll · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen REVISE, wygląd REVISE, rig REVISE."
+    },
+    {
+      "id": "U03-BASE-TROLLFEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Troll · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen REVISE, wygląd REVISE, rig REVISE."
+    },
+    {
+      "id": "U03-BASE-DWARFMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Krasnolud · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+    },
+    {
+      "id": "U03-BASE-DWARFFEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Krasnolud · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen REVISE, wygląd REVISE, rig PASS."
+    },
+    {
+      "id": "U03-BASE-HIGHELFMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Wysoki elf · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
+    },
+    {
+      "id": "U03-BASE-HIGHELFFEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfFemale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Wysoki elf · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen REVISE, wygląd REVISE, rig PASS."
+    },
+    {
+      "id": "U03-BASE-DARKELFMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DarkElfMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Mroczny elf · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+    },
+    {
+      "id": "U03-BASE-DARKELFFEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DarkElfFemale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Mroczny elf · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
+    },
+    {
+      "id": "U03-BASE-UNDEADMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/UndeadMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Nieumarły · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+    },
+    {
+      "id": "U03-BASE-UNDEADFEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/UndeadFemale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Nieumarły · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen REVISE, wygląd REVISE, rig PASS."
+    },
+    {
+      "id": "U03-BASE-WEREWOLFMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Wilkołak · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen PASS, wygląd REVISE, rig REVISE."
+    },
+    {
+      "id": "U03-BASE-HUMANMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Człowiek · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+    },
+    {
+      "id": "U03-BASE-HUMANFEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Człowiek · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+    },
+    {
+      "id": "U03-BASE-GOBLINMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GoblinMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Goblin · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig REVISE."
+    },
+    {
+      "id": "U03-BASE-GOBLINFEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GoblinFemale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Goblin · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+    },
+    {
+      "id": "U03-BASE-GNOMEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Gnom · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+    },
+    {
+      "id": "U03-BASE-GNOMEFEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Gnom · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
+    },
+    {
+      "id": "U03-BASE-OGREMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Ogr · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+    },
+    {
+      "id": "U03-BASE-MINOTAURMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Minotaur · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
+    },
+    {
+      "id": "U03-BASE-MINOTAURFEMALE",
+      "version": 1,
+      "status": "review_u03",
+      "approved": false,
+      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/",
+      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+      "note": "Neutralna baza Minotaur · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen PASS, wygląd REVISE, rig PASS."
     }
   ]
 }

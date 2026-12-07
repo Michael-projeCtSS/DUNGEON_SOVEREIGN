@@ -1,0 +1,16 @@
+{
+ "key": "GoblinFemale",
+ "displayPl": "Goblin · kobieta",
+ "race": "goblin",
+ "sex": "f",
+ "status": "PASS (wykonawca) · ref PASS · gen PASS · wygląd PASS · rig PASS",
+ "height": 1.12,
+ "toneNames": [
+  "żółtozielona",
+  "zielona",
+  "oliwkowa",
+  "bagienna",
+  "szarozielona",
+  "brunatna"
+ ]
+}

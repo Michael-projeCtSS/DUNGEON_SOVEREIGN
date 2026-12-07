@@ -1,0 +1,16 @@
+{
+ "key": "HumanFemale",
+ "displayPl": "Człowiek · kobieta",
+ "race": "human",
+ "sex": "f",
+ "status": "PASS (wykonawca) · ref PASS · gen PASS · wygląd PASS · rig PASS",
+ "height": 1.72,
+ "toneNames": [
+  "jasna",
+  "piaskowa",
+  "opalona",
+  "brązowa",
+  "ciemna",
+  "głęboka"
+ ]
+}

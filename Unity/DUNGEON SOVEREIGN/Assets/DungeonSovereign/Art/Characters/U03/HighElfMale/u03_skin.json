@@ -1,0 +1,78 @@
+{
+ "key": "HighElfMale",
+ "race": "high_elf",
+ "reference_skin_srgb": [
+  0.706,
+  0.51,
+  0.373
+ ],
+ "atlas_skin_srgb": [
+  0.651,
+  0.478,
+  0.388
+ ],
+ "mask_coverage": 0.863,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#F3D1B9",
+   "ratio_linear": [
+    2.35,
+    3.276,
+    3.888
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#E1B296",
+   "ratio_linear": [
+    1.975,
+    2.288,
+    2.444
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#C38F70",
+   "ratio_linear": [
+    1.431,
+    1.411,
+    1.299
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#AB7155",
+   "ratio_linear": [
+    1.068,
+    0.848,
+    0.728
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#875842",
+   "ratio_linear": [
+    0.635,
+    0.501,
+    0.437
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#684234",
+   "ratio_linear": [
+    0.363,
+    0.28,
+    0.275
+   ],
+   "clipped": false
+  }
+ ]
+}

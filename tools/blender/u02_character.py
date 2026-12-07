@@ -30,6 +30,11 @@ TEX = 512 if DEBUG else 2048
 AXIS_FORWARD = 'Z'
 WORK = ROOT / '.local/u02/races' / KEY
 DEST = (WORK / 'debug_out') if DEBUG else ROOT / 'Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies' / UKEY
+if '--work' in argv:        # U03: generator output folder (.local/u03/bases/<base>/<tag>)
+    WORK = (ROOT / argv[argv.index('--work') + 1]).resolve()
+    DEST = WORK / 'debug_out'
+if '--dest' in argv:        # U03: Unity folder for the exported body
+    DEST = (ROOT / argv[argv.index('--dest') + 1]).resolve()
 DEST.mkdir(parents=True, exist_ok=True)
 REPORT = {}
 T0 = time.time()
@@ -535,6 +540,13 @@ def landmarks(lo):
             shoulder = found
             REPORT['shoulder_method'] = dict(method='axis meets shoulder top outline', arm_radius=round(rad, 3),
                                              shoulder_x=round(float(found[0]), 3))
+    # U03: the joint depth comes from the shoulder's own cross-section, not from extrapolating the arm axis
+    # (arms reaching slightly forward pushed the extrapolated joint behind the deltoid: balloon in Attack/Idle)
+    sec = co[(np.abs(co[:, 0] - shoulder[0]) < 0.02 * H) & (np.abs(co[:, 2] - shoulder[2]) < 0.04 * H)]
+    if len(sec) > 20:
+        y_axis = float(shoulder[1])
+        shoulder = shoulder.copy(); shoulder[1] = 0.5 * (float(sec[:, 1].min()) + float(sec[:, 1].max()))
+        REPORT['shoulder_depth'] = dict(axis_y=round(y_axis, 3), section_mid_y=round(float(shoulder[1]), 3))
     reach = np.linalg.norm(tip - shoulder)
     hand = 0.2 * reach
     wrist = tip - d * hand
@@ -777,6 +789,49 @@ def face_shape(lo, J):
     REPORT['face_shapes'] = ['Face_Brute']
 
 
+def face_variants(lo, J):
+    """U03: five procedural face blend shapes on the base's own topology (UV and textures unchanged, the texture
+    follows the vertices). Feature points come from the mesh: nose tip = frontmost head vertex in the mid band.
+    Working shapes for review, not sculpted variants."""
+    co = coords(lo)
+    neck_z = float(J['Neck'][2]); hh = HEIGHT - neck_z                        # neck joint -> crown
+    head = co[co[:, 2] > neck_z]
+    top = head[head[:, 2] > HEIGHT - 0.2 * hh]
+    w = float(np.percentile(np.abs(top[:, 0]), 70)) if len(top) > 10 else 0.35 * hh   # skull half width (ears ignored)
+    head = head[np.abs(head[:, 0]) < 1.6 * w]
+    band = head[(head[:, 2] > neck_z + 0.3 * hh) & (head[:, 2] < neck_z + 0.65 * hh) & (np.abs(head[:, 0]) < 0.35 * w)]
+    N = band[np.argmin(band[:, 1])]
+    cy = float(np.median(head[:, 1]))
+    front = (co[:, 1] < cy) & (co[:, 2] > neck_z - 0.15 * hh)
+    def g(c, r):
+        return np.exp(-np.sum((co - np.asarray(c)) ** 2, axis=1) / (2 * r * r)) * front
+    jy = N[1] + 0.35 * (cy - N[1])
+    sx = np.sign(co[:, 0])
+    def delta(dx=0.0, dy=0.0, dz=0.0):
+        out = np.zeros_like(co); out[:, 0], out[:, 1], out[:, 2] = dx, dy, dz
+        return out
+    jaw = g((0.55 * w, jy, N[2] - 0.25 * hh), 0.16 * hh) + g((-0.55 * w, jy, N[2] - 0.25 * hh), 0.16 * hh)
+    brow = g((0, N[1] + 0.08 * hh, N[2] + 0.17 * hh), 0.12 * hh)
+    nose = g(N, 0.07 * hh)
+    cheek = g((0.5 * w, jy, N[2] - 0.06 * hh), 0.1 * hh) + g((-0.5 * w, jy, N[2] - 0.06 * hh), 0.1 * hh)
+    chin = g((0, N[1] + 0.12 * hh, N[2] - 0.36 * hh), 0.11 * hh)
+    shapes = {                                                   # front of the body is -Y
+        'Face_JawWide': delta(dx=sx * 0.07 * hh * jaw),
+        'Face_BrowHeavy': delta(dy=-0.045 * hh * brow, dz=-0.015 * hh * brow),
+        'Face_NoseBroad': delta(dx=(co[:, 0] - N[0]) * 0.45 * nose, dy=-0.02 * hh * nose),
+        'Face_CheekGaunt': delta(dx=-sx * 0.03 * hh * cheek),
+        'Face_ChinStrong': delta(dy=-0.05 * hh * chin, dz=-0.02 * hh * chin),
+    }
+    if lo.data.shape_keys is None:
+        lo.shape_key_add(name='Basis')
+    moved = {}
+    for name, off in shapes.items():
+        lo.shape_key_add(name=name, from_mix=False).data.foreach_set('co', (co + off).ravel())
+        moved[name] = round(float(np.linalg.norm(off, axis=1).max()), 4)
+    REPORT['face_variants'] = dict(shapes=moved, nose=[round(float(v), 3) for v in N], skull_half_width=round(w, 3),
+                                   head_height=round(hh, 3), method='procedural gaussian offsets on the base topology')
+
+
 def lods(lo, rig):
     out = [lo]
     for i, ratio in ((1, 0.42), (2, 0.14)):
@@ -811,8 +866,19 @@ def stance(extra=None):
     down = max(10.0, 64.0 - drop)                    # same final arm angle for T-pose and A-pose rests
     p = {'LeftShoulder': [q(Y, 10)], 'RightShoulder': [q(Y, -10)],
          'LeftArm': [q(Y, down)], 'RightArm': [q(Y, -down)],
+         }
+    J = REPORT.get('joints', {})
+    if '--hang-swing' in argv and 'LeftHand' in J:
+        # U03: rest arms may also point forward (troll F: hands 0.46 m in front of the shoulders). Swing each arm
+        # from its actual bone direction to the hanging direction the T-pose bases get (drop + down = 64 deg below
+        # horizontal, before the 10 deg shoulder drop), so the clip offsets that follow act on the same arm.
+        for side, sx in (('Left', 1.0), ('Right', -1.0)):
+            rest_dir = (Vector(J[f'{side}Hand']) - Vector(J[f'{side}Arm'])).normalized()
+            target = Vector((sx * math.cos(math.radians(64.0)), 0.0, -math.sin(math.radians(64.0))))
+            p[f'{side}Arm'] = [rest_dir.rotation_difference(target)]
+    p.update({
          'LeftForeArm': [q(Z, -14)], 'RightForeArm': [q(Z, 14)],
-         'LeftUpLeg': [q(Y, -3)], 'RightUpLeg': [q(Y, 3)]}
+         'LeftUpLeg': [q(Y, -3)], 'RightUpLeg': [q(Y, 3)]})
     for k, v in (extra or {}).items():
         p[k] = p.get(k, []) + v
     return p
@@ -1036,6 +1102,16 @@ def skin_by_proxy(lo, rig):
     proxy.data.remesh_voxel_size = 0.012 * HEIGHT / 2.2
     select_only(proxy); bpy.ops.object.voxel_remesh()
     skin(proxy, rig)
+    smooth = int(argv[argv.index('--wsmooth') + 1]) if '--wsmooth' in argv else 0
+    if smooth:   # U03: blur the shoulder/arm/clavicle weights on the dense proxy (deltoid follows the arm)
+        select_only(proxy)
+        for g in proxy.vertex_groups:
+            if any(k in g.name for k in ('Shoulder', 'Arm', 'Spine2', 'Neck')) and 'Fore' not in g.name:
+                proxy.vertex_groups.active_index = g.index
+                bpy.ops.object.mode_set(mode='WEIGHT_PAINT')
+                bpy.ops.object.vertex_group_smooth(group_select_mode='ACTIVE', factor=0.5, repeat=smooth)
+                bpy.ops.object.mode_set(mode='OBJECT')
+        bpy.ops.object.vertex_group_normalize_all(lock_active=False)
     select_only(lo, rig, active=rig)
     bpy.ops.object.parent_set(type='ARMATURE_NAME')
     for g in proxy.vertex_groups:
@@ -1050,8 +1126,41 @@ def skin_by_proxy(lo, rig):
     bpy.ops.object.vertex_group_limit_total(group_select_mode='ALL', limit=4)
     bpy.ops.object.vertex_group_normalize_all(lock_active=False)
     REPORT['weights'] = dict(method='heat diffusion on voxel proxy -> DATA_TRANSFER (POLYINTERP_NEAREST), limit 4',
+                             shoulder_smooth_repeat=int(argv[argv.index('--wsmooth') + 1]) if '--wsmooth' in argv else 0,
                              proxy_vertices=len(proxy.data.vertices), vertex_groups=len(lo.vertex_groups))
     bpy.data.objects.remove(proxy, do_unlink=True)
+
+
+def export_generator_maps(lo):
+    """U03: the generator's own maps, unchanged in colour. Only the packed glTF ORM map is re-laid for URP:
+    metallic 0 (skin, fur, cloth), G = occlusion, A = smoothness = 1 - roughness (capped 0.6, no wet look)."""
+    mat = lo.active_material
+    bsdf = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+
+    def upstream_image(sock):
+        stack = [l.from_node for l in sock.links]
+        while stack:
+            n = stack.pop()
+            if n.type == 'TEX_IMAGE':
+                return n.image
+            stack += [l.from_node for i in n.inputs for l in i.links]
+        return None
+    base, orm, nrm = (upstream_image(bsdf.inputs[k]) for k in ('Base Color', 'Roughness', 'Normal'))
+    out = {}
+    for img, name, cs in ((base, 'BaseColor', 'sRGB'), (nrm, 'Normal', 'Non-Color')):
+        dst = bpy.data.images.new(f'T_{UKEY}_{name}', *img.size, alpha=True)
+        dst.colorspace_settings.name = cs
+        out[name] = save_png(dst, f'T_{UKEY}_{name}.png', pixels(img))
+    px = pixels(orm)
+    ms = np.zeros_like(px)
+    ms[:, 1] = px[:, 0]
+    ms[:, 3] = np.clip(1.0 - px[:, 1], 0.05, 0.6)
+    dst = bpy.data.images.new(f'T_{UKEY}_MetallicSmoothness', *orm.size, alpha=True)
+    dst.colorspace_settings.name = 'Non-Color'
+    out['MetallicSmoothness'] = save_png(dst, f'T_{UKEY}_MetallicSmoothness.png', ms)
+    REPORT['maps'] = dict(files=out, size=list(base.size), source='generator maps, colour unchanged',
+                          generator_metallic_mean=round(float(px[:, 2].mean()), 3), metallic=0.0,
+                          roughness_mean=round(float(px[:, 1].mean()), 3), smoothness_cap=0.6)
 
 
 def keep():
@@ -1070,12 +1179,30 @@ def keep():
     wire_render([lo], 'wire_keep_front.png')
     J = landmarks(lo)
     log('landmarks', REPORT['landmarks'])
-    drop = REPORT['landmarks']['arm_drop_deg']['left']
-    REPORT['pose_correction'] = dict(rest_drop_deg=round(float(drop), 1), method='none (rest pose kept as generated)')
+    # U03: the clips need the drop of the actual arm bone (shoulder joint -> hand joint). The landmark axis can
+    # differ from it after the shoulder-depth correction (troll F: axis 17.9 deg, bone 39.9 deg -> arms into the torso).
+    a, h = np.array(J['LeftArm']), np.array(J['LeftHand'])
+    drop = math.degrees(math.atan2(a[2] - h[2], abs(h[0] - a[0])))
+    REPORT['pose_correction'] = dict(rest_drop_deg=round(float(drop), 1), method='none (rest pose kept as generated)',
+                                     drop_source='arm bone (LeftArm -> LeftHand joints)',
+                                     landmark_axis_drop_deg=REPORT['landmarks']['arm_drop_deg']['left'])
     REPORT['joints'] = {k: [round(v.x, 4), round(v.y, 4), round(v.z, 4)] for k, v in J.items()}
     rig = build_armature(J)
     skin_by_proxy(lo, rig)
     clips(rig)
+    if '--face-variants' in argv:
+        face_variants(lo, J)          # after the weight transfer (modifiers cannot be applied to shape-keyed meshes)
+    if '--export' in argv:
+        export_generator_maps(lo)
+        # U03: the FBX bind/default pose must be the generated rest pose (T/A), not the last sampled clip frame
+        rig.animation_data.action = None
+        for pb in rig.pose.bones:
+            pb.matrix_basis = Matrix.Identity(4)
+        bpy.context.scene.frame_set(0)
+        bpy.context.view_layer.update()
+        fbx = DEST / f'SK_{UKEY}.fbx'
+        export(rig, [lo], fbx)
+        REPORT.update(fbx=fbx.relative_to(ROOT).as_posix(), fbx_bytes=fbx.stat().st_size)
     bpy.ops.wm.save_as_mainfile(filepath=str(WORK / f'{KEY}_rig.blend'))
     REPORT.update(key=KEY, stage='keep', height_m=HEIGHT, bones=len(rig.data.bones),
                   seconds=round(time.time() - T0, 1), paid_pln=0)

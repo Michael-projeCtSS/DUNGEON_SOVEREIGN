@@ -1,0 +1,16 @@
+{
+ "key": "DwarfMale",
+ "displayPl": "Krasnolud · mężczyzna",
+ "race": "dwarf",
+ "sex": "m",
+ "status": "PASS (wykonawca) · ref PASS · gen PASS · wygląd PASS · rig PASS",
+ "height": 1.45,
+ "toneNames": [
+  "jasna",
+  "rumiana",
+  "opalona",
+  "miedziana",
+  "brązowa",
+  "ciemna"
+ ]
+}

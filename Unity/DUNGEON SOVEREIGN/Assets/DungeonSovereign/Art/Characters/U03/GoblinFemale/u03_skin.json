@@ -1,0 +1,78 @@
+{
+ "key": "GoblinFemale",
+ "race": "goblin",
+ "reference_skin_srgb": [
+  0.557,
+  0.482,
+  0.259
+ ],
+ "atlas_skin_srgb": [
+  0.506,
+  0.482,
+  0.251
+ ],
+ "mask_coverage": 0.645,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#B1BE69",
+   "ratio_linear": [
+    2.003,
+    2.6,
+    2.755
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#8B9F50",
+   "ratio_linear": [
+    1.176,
+    1.75,
+    1.565
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#6C8646",
+   "ratio_linear": [
+    0.683,
+    1.204,
+    1.195
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#50703F",
+   "ratio_linear": [
+    0.365,
+    0.818,
+    0.97
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#78844F",
+   "ratio_linear": [
+    0.856,
+    1.165,
+    1.525
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#4F5C38",
+   "ratio_linear": [
+    0.356,
+    0.54,
+    0.771
+   ],
+   "clipped": false
+  }
+ ]
+}

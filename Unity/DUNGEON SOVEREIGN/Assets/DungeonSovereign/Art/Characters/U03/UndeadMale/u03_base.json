@@ -1,0 +1,16 @@
+{
+ "key": "UndeadMale",
+ "displayPl": "Nieumarły · mężczyzna",
+ "race": "undead",
+ "sex": "m",
+ "status": "PASS (wykonawca) · ref PASS · gen PASS · wygląd PASS · rig PASS",
+ "height": 1.8,
+ "toneNames": [
+  "popielata",
+  "grafitowa",
+  "mchowa",
+  "fioletowa",
+  "ziemista",
+  "mroczna"
+ ]
+}

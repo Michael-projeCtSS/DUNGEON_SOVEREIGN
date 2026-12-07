@@ -1,0 +1,16 @@
+{
+ "key": "UndeadFemale",
+ "displayPl": "Nieumarły · kobieta",
+ "race": "undead",
+ "sex": "f",
+ "status": "REVISE · ref REVISE · gen REVISE · wygląd REVISE · rig PASS",
+ "height": 1.72,
+ "toneNames": [
+  "popielata",
+  "grafitowa",
+  "mchowa",
+  "fioletowa",
+  "ziemista",
+  "mroczna"
+ ]
+}

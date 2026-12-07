@@ -1,0 +1,16 @@
+{
+ "key": "TrollFemale",
+ "displayPl": "Troll · kobieta",
+ "race": "troll",
+ "sex": "f",
+ "status": "REVISE · ref REVISE · gen REVISE · wygląd REVISE · rig REVISE",
+ "height": 2.2,
+ "toneNames": [
+  "turkusowa",
+  "morska",
+  "niebieska",
+  "granatowa",
+  "łupkowa",
+  "fioletowa"
+ ]
+}

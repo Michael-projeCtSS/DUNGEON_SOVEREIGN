@@ -1,0 +1,16 @@
+{
+ "key": "DwarfFemale",
+ "displayPl": "Krasnolud · kobieta",
+ "race": "dwarf",
+ "sex": "f",
+ "status": "REVISE · ref PASS · gen REVISE · wygląd REVISE · rig PASS",
+ "height": 1.38,
+ "toneNames": [
+  "jasna",
+  "rumiana",
+  "opalona",
+  "miedziana",
+  "brązowa",
+  "ciemna"
+ ]
+}

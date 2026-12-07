@@ -7,6 +7,7 @@ blender -b --factory-startup --python tools/blender/u02_audit_render.py -- <out_
   --object NAME        mesh to take from a .blend
   --base PNG --normal PNG   replace the material with these textures (Unity maps)
   --clay               geometry only (uniform grey material, same lights)
+  --matte              generator material with metallic forced to 0 (as imported into Unity), roughness map kept
   --decimate N         collapse-decimate to N triangles first, keeping UVs/textures (comparison)
 
 Fixed conditions for every stage: orthographic cameras framed from the model's own height (front -Y, left side +X,
@@ -20,12 +21,12 @@ import numpy as np
 from mathutils import Vector
 
 argv = sys.argv[sys.argv.index('--') + 1:]
-OUT, LABEL, SRC = Path(argv[0]), argv[1], Path(argv[2])
+OUT, LABEL, SRC = Path(argv[0]).resolve(), argv[1], Path(argv[2]).resolve()   # Blender resolves relative render paths elsewhere
 opt = {}
 i = 3
 while i < len(argv):
-    if argv[i] == '--clay':
-        opt['clay'] = True; i += 1
+    if argv[i] in ('--clay', '--matte'):
+        opt[argv[i][2:]] = True; i += 1
     else:
         opt[argv[i][2:]] = argv[i + 1]; i += 2
 OUT.mkdir(parents=True, exist_ok=True)
@@ -126,8 +127,14 @@ if opt.get('clay') or 'base' in opt:
         stats['images'] = [f'{Path(opt["base"]).name}', Path(opt.get('normal', '')).name]
     obj.data.materials.clear(); obj.data.materials.append(mat)
 else:
-    for s in obj.material_slots:   # generator materials: keep maps, neutral roughness response
-        pass
+    for slot in obj.material_slots:   # generator materials: keep maps
+        if opt.get('matte') and slot.material and slot.material.use_nodes:
+            # Unity URP setup for skin/fur: metallic 0 (the generator packs ~0.7 metallic), roughness map kept
+            nt = slot.material.node_tree
+            for b in (n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'):
+                for l in list(b.inputs['Metallic'].links):
+                    nt.links.remove(l)
+                b.inputs['Metallic'].default_value = 0.0
 
 # --- fixed lights / world / render ---------------------------------------------------------
 sc = bpy.context.scene

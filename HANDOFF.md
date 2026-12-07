@@ -1,4 +1,34 @@
-# Handoff · U02-RECOVERY / audyt regresu jakości postaci · 07.12.2026
+# Handoff · U03 / neutralne bazy ras V2 · 08.12.2026
+
+**Agent:** Claude Code (Opus 5.5). **Baza Git:** `0f0248b` (main = origin/main na starcie). Dokładny hash commita U03 i stan zdalny: GIT_INFO.md w paczce ZIP. **Status:** do odbioru właściciela. 22 z 24 baz w Unity, 2 BLOCKED_REFERENCE. Wszystkie statusy to ocena wykonawcy; nic nie jest zatwierdzone przez właściciela ani GD.
+
+## Odbiór
+Raport `reports/U03/index.html` (karta „U03” w Mr. Mak). Paczka GD: `exports/review/DUNGEON_SOVEREIGN_U03_REVIEW.zip` (zawiera też prywatne porównania wejść z modelami i kandydatów referencji BLOCKED). Unity: `Unity/DUNGEON SOVEREIGN`, scena `Assets/DungeonSovereign/Scenes/Lab/U03_RaceLab.unity` (Play → panel: baza, kamera bliska, klipy, poza T/A, tony, warianty twarzy, obrót).
+
+## Wynik
+- Metoda referencji: wycinek figury z `01_RASY/<rasa>/01_T_pose_pair_CONCEPT_ONLY.png` (bez tekstu i emblematów) → BiRefNet → szare tło → FLUX Schnell img2img 0,80 (wilkołak 0,85, minotaur 0,86) → Pixal3D 30k/1024 → keep (bez remeshu, re-bake, prostowania ramion) → Unity.
+- Macierz 24 baz: 8 PASS (wykonawca), 14 REVISE, 2 BLOCKED (wilkołaczka, ogrzyca). Szczegóły i uwagi: `reports/U03/data/bases.json`.
+- Główna luka: tekstura twarzy z bliska miększa niż w U01. Wady generatora (włosy, pięści, czarne dłonie, artefakty) wymagają nowej referencji/generacji, nie retuszu.
+- Rig: naprawiony zwis ramion dla baz z rękami wysuniętymi do przodu (`--hang-swing`, 2. próba po nowej diagnozie). Zostaje łuk przedramienia w Attack (orczyca, trolle, wilkołak, goblin M) i barki orka M.
+
+## Zmienione pliki
+`tools/blender/u02_character.py` (face_variants, hang-swing, opad z kości, eksport pozy spoczynkowej, mapy generatora), `tools/blender/u02_audit_render.py` (--matte), `tools/blender/u03_face_render.py`, `tools/local_ai/u03_*` (factory, produce, skin, qa, qasheet, rerig_all, videos, report_media, report_json, sheet), Unity: `CharacterArtPostprocessor.cs`, `U03RaceLabBuilder.cs`, `RaceLab.cs`, `U03RaceBaseTests.cs`, `Art/Characters/U03/*` (22 bazy), `Prefabs/Characters/U03`, `Animation/U03`, `Scenes/Lab/U03_RaceLab.unity`, `EditorBuildSettings.asset`; `reports/U03/*`; docs: DECISIONS, BACKLOG, ART, TDD, CHANGELOG; `art/manifest.json`; `.gitignore`.
+
+## Testy (rzeczywiste, 08.12.2026)
+`tools/test-unity.ps1`: edytor PASS, kompilacja PASS, EditMode 26/26 PASS (w tym 5 × U03RaceBaseTests), PlayMode 1/2 FAIL — `U02CharacterLabPlayTests` (ostrzeżenie o dwóch LODGroup na orku U02; U02 zamrożony, błąd sprzed U03), konsola 0 błędów. Rendery QA 22 baz, arkusze deformacji, 5 nagrań mp4, ujęcia natywne Unity — PASS jako dowody. NOT RUN: ocena człowieka, niezależny review, LOD, fryzury, oddzielny ubiór, kości digitigrade/kopyt, build.
+
+## Lokalne (poza Git)
+`.local/u03/` — refs (118 obrazów referencji, w tym odrzucone), bases (raw.glb, input.png, rig .blend, keep.json), qa, unity, video. `reports/U03/private/` (ignorowane). W kopii roboczej pozostają nietknięte cudze/wcześniejsze zmiany: `Art/Characters/Bodies/Troll/M_Troll.mat` (zmiana sprzed U03, niezacommitowana) i nieudany folder `Art/Characters/Bodies/Dwarf` (decyzja właściciela).
+
+## Otwarte decyzje i następne kroki
+Grupy w raporcie: U03-BASES, U03-FACES, U03-BLOCKED.
+1. Zapis decyzji właściciela do docs/DECISIONS.md.
+2. Następna baza do poprawki: **high_elf_f** (nowa generacja bez włosów), potem **troll_m / troll_f** (rozdzielone palce).
+3. Po akceptacji LOD0 jednej bazy: fryzura i zarost jako osobne siatki + test z hełmem; potem LOD.
+
+## Wcześniejszy stan (U02-RECOVERY)
+
+### U02-RECOVERY / audyt regresu jakości postaci · 07.12.2026
 
 **Agent:** Claude Code (Opus 5.5). **Baza Git:** `6feeb17` (main = origin/main przed checkpointem). Dokładny hash checkpointu i stan zdalny: GIT_INFO.md w paczce ZIP. **Status:** kierunek techniczny zatwierdzony przez GD (D-013); **stop na GATE 1** — czekamy na referencje produkcyjne neutralnych ras od GD. Nie generować referencji przez FLUX. Nie zaczynać masowej produkcji.
 

@@ -1,0 +1,16 @@
+{
+ "key": "HumanMale",
+ "displayPl": "Człowiek · mężczyzna",
+ "race": "human",
+ "sex": "m",
+ "status": "PASS (wykonawca) · ref PASS · gen PASS · wygląd PASS · rig PASS",
+ "height": 1.82,
+ "toneNames": [
+  "jasna",
+  "piaskowa",
+  "opalona",
+  "brązowa",
+  "ciemna",
+  "głęboka"
+ ]
+}

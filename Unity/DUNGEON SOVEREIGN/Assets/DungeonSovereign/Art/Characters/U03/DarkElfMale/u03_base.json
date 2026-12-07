@@ -1,0 +1,16 @@
+{
+ "key": "DarkElfMale",
+ "displayPl": "Mroczny elf · mężczyzna",
+ "race": "dark_elf",
+ "sex": "m",
+ "status": "PASS (wykonawca) · ref PASS · gen PASS · wygląd PASS · rig PASS",
+ "height": 1.88,
+ "toneNames": [
+  "lawendowa",
+  "fioletowa",
+  "stalowa",
+  "śliwkowa",
+  "grafitowa",
+  "nocna"
+ ]
+}

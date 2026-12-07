@@ -1,0 +1,16 @@
+{
+ "key": "OrcMale",
+ "displayPl": "Ork · mężczyzna",
+ "race": "orc",
+ "sex": "m",
+ "status": "REVISE · ref PASS · gen PASS · wygląd PASS · rig REVISE",
+ "height": 2.1,
+ "toneNames": [
+  "oliwkowa",
+  "leśna",
+  "ciemnozielona",
+  "szarozielona",
+  "gliniana",
+  "rdzawa"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "key": "GnomeMale",
+ "displayPl": "Gnom · mężczyzna",
+ "race": "gnome",
+ "sex": "m",
+ "status": "PASS (wykonawca) · ref PASS · gen PASS · wygląd PASS · rig PASS",
+ "height": 1.05,
+ "toneNames": [
+  "jasna",
+  "różowa",
+  "piaskowa",
+  "opalona",
+  "brązowa",
+  "ciemna"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "key": "GnomeMale",
+ "race": "gnome",
+ "reference_skin_srgb": [
+  0.78,
+  0.588,
+  0.439
+ ],
+ "atlas_skin_srgb": [
+  0.596,
+  0.416,
+  0.345
+ ],
+ "mask_coverage": 0.774,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#EBC2A5",
+   "ratio_linear": [
+    2.646,
+    3.743,
+    3.856
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#D9A080",
+   "ratio_linear": [
+    2.21,
+    2.439,
+    2.212
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#BD8066",
+   "ratio_linear": [
+    1.621,
+    1.498,
+    1.362
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#A76455",
+   "ratio_linear": [
+    1.231,
+    0.884,
+    0.931
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#80503C",
+   "ratio_linear": [
+    0.687,
+    0.557,
+    0.463
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#593B30",
+   "ratio_linear": [
+    0.318,
+    0.303,
+    0.303
+   ],
+   "clipped": false
+  }
+ ]
+}

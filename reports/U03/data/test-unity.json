@@ -1,0 +1,26 @@
+{
+    "utc":  "2026-12-07T23:39:24.8887854Z",
+    "project":  "Unity/DUNGEON SOVEREIGN",
+    "steps":  {
+                  "editor":  {
+                                 "status":  "PASS",
+                                 "evidence":  "playMode: stopped\r; unityVersion: 6000.6.12f1"
+                             },
+                  "csharp-compile":  {
+                                         "status":  "PASS",
+                                         "evidence":  "recompile_status completed, failed=false"
+                                     },
+                  "tests-editmode":  {
+                                         "status":  "PASS",
+                                         "evidence":  "26 passed, 0 failed"
+                                     },
+                  "tests-playmode":  {
+                                         "status":  "FAIL",
+                                         "evidence":  "status: completed\r\nduration: 0.54\r\nsummary: {\"total\":2,\"passed\":1,\"failed\":1,\"skipped\":0,\"inconclusive\":0}\r\nresults: [{\"fullName\":\"DungeonSovereign.Tests.PlayMode.StagingScenePlayTests.RaceLineupLoadsAndRuns\",\"status\":\"Passed\",\"duration\":0.2102306,\"message\":null,\"stackTrace\":null},{\"fullName\":\"DungeonSovereign.Tests.PlayMode.U02CharacterLabPlayTests.LabHeroAnimatesAndSwapsAppearance\",\"status\":\"Failed\",\"duration\":0.3215527,\"message\":\"Unhandled log message: \u0027[Warning] Renderer \u0027SK_OrcMale_LOD0\u0027 is registered with more than one LODGroup (\u0027SK_OrcMale\u0027 and \u0027PF_Body_OrcMale(Clone)\u0027).\u0027. Use UnityEngine.TestTools.LogAssert.Expect\",\"stackTrace\":\"UnityEngine.Object:Instantiate\u003cUnityEngine.GameObject\u003e (UnityEngine.GameObject,UnityEngine.Transform,bool)\\r\\nDungeonSovereign.Characters.CharacterInstance:SpawnBody (DungeonSovereign.Characters.BodyVariantDefinition) (at Assets/DungeonSovereign/Scripts/Runtime/Characters/CharacterInstance.cs:77)\\r\\nDungeonSovereign.Characters.CharacterInstance:Rebuild () (at Assets/DungeonSovereign/Scripts/Runtime/Characters/CharacterInstance.cs:55)\\r\\nDungeonSovereign.Characters.CharacterInstance:Start () (at Assets/DungeonSovereign/Scripts/Runtime/Characters/CharacterInstance.cs:36)\\r\\n\\r\\n\"}]\r\nunity.exe : error: 1 of 2 tests failed: DungeonSovereign.Tests.PlayMode.U02CharacterLabPlayTests.LabHeroAnimatesAndSwap\r\nsAppearance\r\nAt <repo>\\tools\\test-unity.ps1:14 char:15\r\n+ ...   $output = \u0026 unity command --project-path $project @UnityArgs 2\u003e\u00261 | ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: 1 of 2 t...SwapsAppearance:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError"
+                                     },
+                  "console":  {
+                                  "status":  "PASS",
+                                  "evidence":  "consoleErrors=0, compilationFailed=false"
+                              }
+              }
+}

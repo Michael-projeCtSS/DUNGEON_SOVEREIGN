@@ -1,0 +1,16 @@
+{
+ "key": "HighElfFemale",
+ "displayPl": "Wysoki elf · kobieta",
+ "race": "high_elf",
+ "sex": "f",
+ "status": "REVISE · ref PASS · gen REVISE · wygląd REVISE · rig PASS",
+ "height": 1.85,
+ "toneNames": [
+  "porcelanowa",
+  "jasna",
+  "złocista",
+  "oliwkowa",
+  "opalona",
+  "brązowa"
+ ]
+}
