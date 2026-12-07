@@ -1,0 +1,4 @@
+status: completed
+duration: 0.39
+summary: {"total":1,"passed":1,"failed":0,"skipped":0,"inconclusive":0}
+results: [{"fullName":"DungeonSovereign.Tests.PlayMode.StagingScenePlayTests.RaceLineupLoadsAndRuns","status":"Passed","duration":0.3846228,"message":null,"stackTrace":null}]

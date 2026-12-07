@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-07",
+  "agent": "Claude Code (Opus 5.5)",
+  "git": {
+    "branch": "main",
+    "head_at_start": "2b5348527022057d8f2cc702c1d72dc4674125bb",
+    "origin_main": "2b5348527022057d8f2cc702c1d72dc4674125bb",
+    "nested_repo_in_Unity": false,
+    "session_lock": "acquired claude"
+  },
+  "checks": [
+    {
+      "name": "Unity CLI",
+      "status": "PASS",
+      "evidence": "unity 1.3.0; pipeline editors: DUNGEON SOVEREIGN pid 13588, com.unity.pipeline 1.0.1, port 7800 reachable; editor status ready, Unity 6000.6.12f1"
+    },
+    {
+      "name": "Unity MCP",
+      "status": "PASS after fix",
+      "evidence": "Before: user-scope entry pointed to Unity\\ (not a project) -> tool error 'Not a Unity project'. Fixed --project-path to Unity\\DUNGEON SOVEREIGN via claude mcp remove/add. Verified by stdio handshake: unity-mcp 1.3.0, 44 tool groups. In-session tool list refreshes after Claude Code restart."
+    },
+    {
+      "name": "Blender MCP",
+      "status": "PASS",
+      "evidence": "get_objects_summary read-only: Scene with Camera, Cube, Light; port 9876 listening. Production processing ran in separate background Blender 5.3 processes."
+    },
+    {
+      "name": "ComfyUI",
+      "status": "PASS",
+      "evidence": "/system_stats: ComfyUI 0.47.0, PyTorch 2.14.1+cu130, RTX 5080 16 GB"
+    },
+    {
+      "name": "Asset Factory",
+      "status": "PASS",
+      "evidence": "asset_factory.py doctor: workflow nodes present for flux_concept_api.json and pixal3d_chest_api.json; then real U01 batch"
+    },
+    {
+      "name": "Launcher",
+      "status": "PASS (static)",
+      "evidence": "DS_Studio_Launcher.cmd targets Unity\\DUNGEON SOVEREIGN via ProjectVersion.txt, skips already-running Unity/Blender/ComfyUI. PowerShell payload parses. Not executed in this session because all services were already running."
+    },
+    {
+      "name": "Blender -> Unity pipeline",
+      "status": "PASS",
+      "evidence": "Pixal3D GLB -> Blender cleanup/scale/pivot/channel pack -> FBX + PNG -> Unity import (CharacterArtPostprocessor) -> URP Lit materials -> prefabs -> staging scene -> native captures"
+    }
+  ],
+  "godot": {
+    "mcp": "disabled in .mcp.json, .claude/settings.local.json, .codex/config.toml; backups in .local/mcp-disabled/",
+    "prototype": "kept as archive in repo root"
+  }
+}

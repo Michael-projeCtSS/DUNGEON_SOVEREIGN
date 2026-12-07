@@ -1,4 +1,6 @@
 # Roadmap — gated, not dates
+
+**Od U00 (07.12.2026) produkcja w Unity 6 URP.** Pozycje S02–S06 opisują zakres projektowy niezależny od silnika; implementację budujemy od zera w Unity, bez migracji kodu Godota.
 S00 zamknięty. Właściciel wybrał C + A i HYBRID 05.12.2026.
 S01 · właściciel skierował oprawę i kamerę do poprawy. S01A · nowa komnata i kamera przekazane do odbioru. Cztery grupy decyzji S01A pozostają otwarte. S01-PLAYABLE oczekuje na wynik poprawek.
 S02: data-driven units/skills, one faction roster and 5 persistent role heroes; movement/pathfinding, encounter start/end; test roles and reproducibility.
@@ -19,3 +21,14 @@ Do decyzji właściciela jest sześć obrazów kalibracyjnych i ich elementy. Po
 
 ## ART-005 / pilot orka · 06.12.2026
 Próba pojedynczego orka zakończona. Odbiór modelu przed kolejnymi rasami. Następne priorytety po zgodzie to werewolf i undead_dark; osobne rodziny anatomii i kontrola T-pose.
+
+## U00 · studio Unity · 07.12.2026 · zrealizowane
+Preflight narzędzi, dokumentacja i workflow pod Unity, .gitignore i filtr identyfikatorów chmurowych, wyłączenie Godot MCP, `tools/test-unity.ps1`, skill ds-unity-test, raport/eksport dla identyfikatorów Uxx.
+
+## U01 · pierwszy pakiet produkcyjny · do odbioru
+Cztery bazy ras w Unity (Human, Orc, Undead, Werewolf): prefaby URP, dane ras, scena staging, testy. Koncepcje: 3 biomy, 3 wejścia lochów, 3 wnętrza, plansza świata; 3+3+3 zestawy pancerzy, 3 zestawy broni, plansza progresji. Raport reports/U01/index.html.
+
+## U02 · propozycja (wymaga decyzji właściciela po U01)
+1. Dla zaakceptowanych baz ras: ręczna retopologia, oddzielenie włosów/zarostu/przepaski, korekta T-pose, korekta jasności albedo, szkielet i wagi (rodziny Humanoid, Massive, Gaunt, Digitigrade) oraz test deformacji.
+2. Pierwsza próba modularna: jedno ciało, dwa wymienne sloty i jedno mocowanie broni z wybranego zestawu U01.
+3. Biom i loch wybrane przez właściciela: indywidualne referencje produkcyjne modułów. Rozgrywka (S02) dopiero po bramkach art.

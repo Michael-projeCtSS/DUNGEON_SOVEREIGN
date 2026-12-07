@@ -12,7 +12,7 @@ folder='2026-12-05_dungeon-sovereign'; dest=ws/folder; dest.mkdir(exist_ok=True)
 steps=[]
 sprint_cards=[]
 for path in sorted((root/'reports').iterdir()):
-    if not path.is_dir() or not re.fullmatch(r'(?:SPRINT-[0-9]+[A-Za-z]?(?:-[A-Za-z0-9-]+)?|ART-[0-9]+)',path.name) or not (path/'index.html').is_file(): continue
+    if not path.is_dir() or not re.fullmatch(r'(?:SPRINT-[0-9]+[A-Za-z]?(?:-[A-Za-z0-9-]+)?|ART-[0-9]+|U[0-9]+[A-Za-z]?)',path.name) or not (path/'index.html').is_file(): continue
     if any(f.is_symlink() for f in path.rglob('*')): raise SystemExit('Refuse symlink in report '+str(path))
     shutil.copytree(path,dest/path.name,dirs_exist_ok=True)
     steps.append({'name':path.name,'path':path.name+'/index.html'})

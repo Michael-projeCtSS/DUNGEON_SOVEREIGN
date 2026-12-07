@@ -1,0 +1,26 @@
+﻿{
+    "utc":  "2026-12-07T16:29:37.0395041Z",
+    "project":  "Unity/DUNGEON SOVEREIGN",
+    "steps":  {
+                  "editor":  {
+                                 "status":  "PASS",
+                                 "evidence":  "playMode: stopped\r; unityVersion: 6000.6.12f1"
+                             },
+                  "csharp-compile":  {
+                                         "status":  "PASS",
+                                         "evidence":  "recompile_status completed, failed=false"
+                                     },
+                  "tests-editmode":  {
+                                         "status":  "PASS",
+                                         "evidence":  "15 passed, 0 failed"
+                                     },
+                  "tests-playmode":  {
+                                         "status":  "PASS",
+                                         "evidence":  "summary: {\"total\":1,\"passed\":1,\"failed\":0,\"skipped\":0,\"inconclusive\":0}"
+                                     },
+                  "console":  {
+                                  "status":  "PASS",
+                                  "evidence":  "consoleErrors=0, compilationFailed=false"
+                              }
+              }
+}

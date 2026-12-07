@@ -1,0 +1,25 @@
+{
+    "unityVersion": "6000.6.12f1",
+    "renderPipeline": "PC_RPAsset",
+    "scene": "Assets/DungeonSovereign/Scenes/Staging/U01_RaceLineup.unity",
+    "utc": "2026-12-07T16:23:20.8084574Z",
+    "races": [],
+    "missing": [],
+    "captures": [
+        "reports/U01/native/lineup_front.png",
+        "reports/U01/native/lineup_strategic.png",
+        "reports/U01/native/lineup_back.png",
+        "reports/U01/native/human_front.png",
+        "reports/U01/native/human_side.png",
+        "reports/U01/native/human_back.png",
+        "reports/U01/native/orc_front.png",
+        "reports/U01/native/orc_side.png",
+        "reports/U01/native/orc_back.png",
+        "reports/U01/native/werewolf_front.png",
+        "reports/U01/native/werewolf_side.png",
+        "reports/U01/native/werewolf_back.png",
+        "reports/U01/native/undead_front.png",
+        "reports/U01/native/undead_side.png",
+        "reports/U01/native/undead_back.png"
+    ]
+}

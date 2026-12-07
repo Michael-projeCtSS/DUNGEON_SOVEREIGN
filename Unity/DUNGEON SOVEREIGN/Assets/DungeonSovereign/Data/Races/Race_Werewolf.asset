@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b31e994d114ff24aa2c6dd104bdf3f6, type: 3}
+  m_Name: Race_Werewolf
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.RaceBaseDefinition
+  raceId: race.werewolf
+  displayNamePl: "Wilko\u0142ak"
+  assetId: U01-RACE-WEREWOLF
+  assetVersion: 1
+  heightMeters: 2.35
+  anatomyFamily: 3
+  restPose: 1
+  basePrefab: {fileID: 2906757702216315297, guid: 205d762b60575114397db55ba0ea724b, type: 3}
+  rigReady: 0
+  ownerApproved: 0
+  productionNotes: U01 Pixal3D base from werewolf.png. Arms lowered (A-pose like). Digitigrade legs, muzzle, mane and claws must survive retopology.

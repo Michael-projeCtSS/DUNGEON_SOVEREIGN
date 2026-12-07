@@ -1,4 +1,6 @@
 # Art bible — direction approved; assets not yet approved
+
+> Od U00 silnik docelowy to Unity 6 URP. Zasady ART-004 (dwie bramki: koncepcja, potem model w silniku) obowiązują bez zmian; „import do Godota” czytaj jako import do Unity.
 ## ART-001 · porównanie z S00
 
 Galeria w `reports/SPRINT-00/index.html`, sekcja „Galeria i decyzje”. Wariant A ma ciepły kamień i turkusowy ogień, B ostrołuki i fioletowe płomienie, C jasną modularną posadzkę i miedziane światło. Wszystkie powstały lokalnie w FLUX.1 Schnell FP8 z seedem 42851, 1024 × 1024. Kamera wynika ze wspólnego opisu i seedu. Nie jest skalibrowaną kamerą 3D. Rekomendacja wykonawcy: C. Drużyna, pułapka i czytelność sylwetek pozostają do sprawdzenia w silniku po decyzji właściciela. Oryginały, prompty, czasy i źródła wskazuje `art/manifest.json`.
@@ -27,3 +29,12 @@ Każdy projekt przechodzi kolejno analizę, koncepcję, wybór właściciela, in
 Przy ocenie orka należy porównać obrys żuchwy, kark, masę rąk i długość nóg z poprzednią bazą. Ciężar wojownika niosą łopatkowe płyty barków i powracający motyw piasty. U nieumarłych sprawdzamy oczodoły, mostek i proporcje kończyn. Dzwon, łuk i obciążniki stanowią projekt tożsamości regenta. Widok strategiczny pokazuje powiązanie pięciu wnętrz. Wszystkie te decyzje artystyczne pozostają propozycjami.
 
 W ośmiokrokowym Schnell wartość denoise 0,915 w parze kontrolnej wyeliminowała obserwowalny wpływ szczegółu wejścia. Przy 0,74 pełne wejście zachowało rysunek, a pole 18 × 14 utraciło twarz i dłonie. Przy kolejnych zadaniach wymagających zgodności badaj wybrany graf, seed i zakres odszumiania. [Raport ART-005](../reports/ART-005/index.html)
+
+## U01 · bazy ras i koncepcje świata oraz sprzętu · 07.12.2026
+Styl obowiązujący: inspiracja Warcraftem bez kopiowania IP, oryginalne uniwersum, mocne proporcje ras, charakterystyczne sylwetki, ręcznie malowane heroic fantasy, duże czytelne kształty. Bez generycznych wróżek, przypadkowych stworów i low poly jako kierunku finalnego.
+
+**Bazy ras (Unity).** Źródło: DS_RACE_REFERENCE_PACK/02_front_inputs (human, orc, undead_dark, werewolf). Pipeline: oczyszczenie marginesu kadru → Pixal3D (ComfyUI, workflow pixal3d_chest_api.json, 30k trójkątów, tekstury 1024) → Blender 5.3 w tle (`tools/blender/u01_race_bases.py`: spawanie wierzchołków, usuwanie drobnych wysp, skala do wysokości rasy, pivot między stopami, pakowanie ORM → MetallicSmoothness z metal=0 dla ciała, pomiar pozy) → FBX → Unity (postprocessor, URP Lit, prefab, staging). Wysokości robocze: człowiek 1,85 m, ork 2,20 m, nieumarły 1,80 m, wilkołak 2,35 m. Ograniczenia: włosy, zarost i przepaska są zlane z ciałem; tył i bok są rekonstrukcją generatora z jednego przodu; topologia trójkątna po remeshu, bez pętli pod deformację; albedo ciemniejsze od referencji; brak szkieletu i wag. Modele są bazą do retopologii i riggingu, nie gotowymi postaciami.
+
+**Koncepcje.** Lokalny FLUX.1 Schnell FP8, 4 kroki, 1344×768 (świat) i 1024×1024 (sprzęt). Nazwy własne w promptach powodowały wpisywanie tekstu na obraz, dlatego kolejne prompty opisują obiekt bez nazw. Progresję jakości budujemy z czterech osobnych renderów tego samego elementu przy wspólnym seedzie, a nie z jednego kadru „czterech wersji”. Zestawy pancerzy rozpisano na sloty z TDD. Szczegóły i odrzucone próby: reports/U01/index.html, reports/U01/data/concepts.json.
+
+**Oświetlenie oceny.** Staging Unity używa neutralnego światła (klucz 2,0 ciepłobiały, słaby chłodny kontur, ambient szary). Pierwsza wersja z mocnym niebieskim konturem zafałszowała barwę wilkołaka; porównanie z referencją robimy wyłącznie w świetle neutralnym.

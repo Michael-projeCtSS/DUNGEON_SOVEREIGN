@@ -1,4 +1,6 @@
 # Technical design — proposed implementation boundaries
+
+> **Od U00 (07.12.2026) silnikiem jest Unity 6 URP (D-012).** Sekcje o Godocie (S00–S01A) dokumentują archiwalny prototyp. Zasady architektury (deterministyczna symulacja, stabilne ID, dane oddzielone od UI, wersjonowane zapisy, moduły sim/world, combat, economy, campaign) obowiązują dalej i przenoszą się do C#.
 ## Dowód integracji S00 · 05.12.2026
 
 Godot 4.7.2 Compatibility i Blender 5.3.0. Skrypt `tools/build-assets.ps1` eksportuje próbkę z osobnego procesu Blendera. W generatorze kolor trzeba zapisać w wejściu Base Color węzła Principled BSDF. Sam parametr podglądu materiału pozostawił domyślne RGB 0,8 w GLB.
@@ -33,3 +35,12 @@ Stan docelowy ma łączyć trwały identyfikator bohatera z odrębnymi danymi ra
 | Dopasowanie | Każdy wariant określa rodzinę ciała, zakryte strefy i sąsiednie sloty. Pomiary testowe różnią się dla krępej, długokończynowej i masywnej sylwetki. | Skręty i pozycje krańcowe ujawniają przenikanie. Brak wersji dopasowanej jest ograniczeniem zasobu do rozstrzygnięcia. |
 
 Po zatwierdzeniu 2D pierwsza próba techniczna powinna łączyć jedno ciało, dwa wymienne elementy i jedno mocowanie broni. Zakres wymaga osobnego zlecenia. W ART-004 powstają plansze i opis architektury.
+
+## Unity · struktura projektu (U00/U01)
+- Projekt: `Unity/DUNGEON SOVEREIGN`, Unity 6000.6.12f1, URP 17.6 (zasoby PC_RPAsset i Mobile_RPAsset przez Quality), Input System 1.20, com.unity.pipeline 1.0.1 (CLI), test-framework z zależności.
+- Kod: `Assets/DungeonSovereign/Scripts/Runtime` (asmdef DungeonSovereign.Runtime), `Scripts/Editor` (DungeonSovereign.Editor), `Tests/EditMode`, `Tests/PlayMode`. Przestrzeń nazw `DungeonSovereign.*`.
+- Dane: `RaceBaseDefinition` (ScriptableObject: raceId, assetId, wersja, wysokość, rodzina anatomii, poza spoczynkowa, prefab, flagi rigReady i ownerApproved). `EquipmentSlot` (Head, Shoulders, Chest, Hands, Wrists, Waist, Legs, Feet, Back, MainHand, OffHand), `AnatomyFamily` (Humanoid, Massive, Gaunt, Digitigrade), `RestPose`. `RaceBaseInstance` oznacza korzeń prefabu ciała. Ekwipunek będzie osobnym prefabem dopasowanym do rodziny anatomii, nigdy częścią siatki ciała.
+- Import: `CharacterArtPostprocessor` dla `Assets/DungeonSovereign/Art/Characters/` (FBX bez kamer, świateł, animacji i materiałów; tangenty Mikk; tekstury _Normal jako normal map, _MetallicSmoothness liniowo). `RaceStagingBuilder` buduje materiały URP Lit (BaseMap, BumpMap, MetallicGlossMap, OcclusionMap), prefaby, definicje, scenę `Scenes/Staging/U01_RaceLineup.unity` i natywne ujęcia.
+- Testy: 15 EditMode (URP, definicje, materiały, skala ±3%, pivot, budżet 40k trójkątów, sloty, build settings) i 1 PlayMode (scena ładuje się, 60 klatek, 4 ciała, kamera, brak nieoczekiwanych logów). Uruchamianie: `tools/test-unity.ps1`.
+- Sterowanie agentem: `unity command --project-path "Unity/DUNGEON SOVEREIGN" <group> <cmd>`; pliki robocze `AgentScripts/` (ignorowane przez Git).
+- Prywatność repozytorium: filtr Git `unity-cloud-ids` (tools/setup-git-filters.ps1) czyści organizationId i cloudProjectId przy stagingu; eksport FBX zastępuje lokalną ścieżkę neutralnym tokenem.

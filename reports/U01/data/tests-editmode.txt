@@ -1,0 +1,16 @@
+FULL NAME                                                                             STATUS  DURATION   MESSAGE  STACK TRACE
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.EquipmentSlotsCoverTheWorkingList  Passed  0.0216245           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.PrefabScalePivotAndBudget(Human)   Passed  0.0354795           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.PrefabScalePivotAndBudget(Orc)     Passed  0.0037313           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.PrefabScalePivotAndBudget(Undead)  Passed  0.0014025           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.PrefabScalePivotAndBudget(Werewolf)  Passed  0.0036735           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.PrefabUsesUrpLitWithTextures(Human)  Passed  0.0271939           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.PrefabUsesUrpLitWithTextures(Orc)  Passed  0.0051138           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.PrefabUsesUrpLitWithTextures(Undead)  Passed  0.0099231           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.PrefabUsesUrpLitWithTextures(Werewolf)  Passed  0.0236075           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.RaceDefinitionPointsToPrefab(Human)  Passed  0.001192            
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.RaceDefinitionPointsToPrefab(Orc)  Passed  0.0001261           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.RaceDefinitionPointsToPrefab(Undead)  Passed  8.07E-05            
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.RaceDefinitionPointsToPrefab(Werewolf)  Passed  7.02E-05            
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.StagingSceneIsInBuildSettings      Passed  0.0091668           
+DungeonSovereign.Tests.EditMode.RaceBaseAssetTests.UrpIsTheActivePipeline             Passed  0.006508            

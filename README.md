@@ -4,27 +4,23 @@ Izometryczna strategia fantasy typu reverse MMORPG. Gracz projektuje loch z pers
 
 ## Stan projektu
 
-Bieżącym etapem jest ART-005. Sześć koncepcji kalibruje anatomię, ekwipunek, sylwetkę bossa i skalę zarządzania lochem. [Porównaj ART-004 i ART-005](reports/ART-005/index.html)
+**Od 07.12.2026 grę budujemy w Unity 6 URP** (`Unity/DUNGEON SOVEREIGN`). Wcześniejsza implementacja w Godocie była prototypem technicznym i pozostaje w repozytorium jako archiwum (S00–S01A, ART-001–005).
 
-ART-004 obejmuje wcześniejszy atlas. Właściciel skierował do przeprojektowania grafikę, postacie i układ S01A. Atlas zawiera 17 koncepcji komnat, wyposażenia i modularnych bohaterów. [Otwórz atlas ART-004](reports/ART-004/index.html)
+Bieżący etap to **U01**: cztery bazowe modele ras (człowiek, ork, nieumarły, wilkołak) zaimportowane do Unity z materiałami URP, prefabami i sceną staging, oraz 23 koncepcje świata, lochów i modularnego sprzętu. Wszystko czeka na odbiór właściciela. [Raport U01](reports/U01/index.html)
 
-Wersja S01A zawiera grywalną komnatę 9 × 9 pól. Gracz stawia i rozbiera ściany, cofa operacje oraz ogląda sześć testowych postaci z obrotowej kamery strategicznej. Gra chroni ostatnie przejście od wejścia do podestu bossa. Postacie służą ocenie skali i ról. Walka i trwała symulacja bohaterów są zaplanowane na kolejne iteracje.
+![Bazy ras w scenie staging Unity URP](reports/U01/native/lineup_front.webp)
 
-![Komnata z działającej sceny Godota](reports/SPRINT-01A/native/ortho.webp)
-
-[Obserwatorium Ćmy · raport i film S01A](reports/SPRINT-01A/index.html) · [Raport i nagranie S01](reports/SPRINT-01/index.html) · [Koncepcje i dowody S00](reports/SPRINT-00/index.html)
+[Kierunek świata U01](reports/U01/concepts/WD-0.webp) · [Progresja jakości sprzętu](reports/U01/concepts/EQ-P0.webp) · Archiwum: [ART-005](reports/ART-005/index.html) · [ART-004](reports/ART-004/index.html) · [S01A](reports/SPRINT-01A/index.html)
 
 ## Uruchomienie
 
-Otwórz `project.godot` w Godot 4.7.2 Standard i naciśnij **F5**. Gra korzysta z renderera Compatibility oraz GDScript. Gotowe GLB i tekstury są częścią projektu. Modele pochodzą z lokalnego Pixal3D i z generatorów Blendera 5.3. ComfyUI, Blender oraz integracje MCP są narzędziami produkcji; uruchomienie sceny wymaga jedynie Godota. Raporty HTML otwierają się lokalnie w przeglądarce. `python tools/publish-workspace.py` odtwarza lokalne karty Mr. Mak.
+Otwórz `Unity/DUNGEON SOVEREIGN` w Unity 6000.6.12f1 (Unity Hub) albo uruchom `DS_Studio_Launcher.cmd`, który startuje edytor, Blender, ComfyUI i Mr. Mak. Scena staging: `Assets/DungeonSovereign/Scenes/Staging/U01_RaceLineup.unity`. Testy: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/test-unity.ps1`. Po klonowaniu uruchom raz `tools/setup-git-filters.ps1`. Modele powstają lokalnie (ComfyUI z Pixal3D, Blender 5.3); gra nie wymaga internetu ani płatnych usług. `python tools/publish-workspace.py` odtwarza lokalne karty Mr. Mak.
 
-### Sterowanie
-
-WASD lub strzałki przesuwają względem kamery. Q/E obraca widok. Przytrzymaj środkowy przycisk i przeciągnij, aby obracać i zmieniać nachylenie. PgUp/PgDn zmieniają kąt, kółko przybliża i oddala, R przywraca widok. Wybierz 1 (ściana) lub 2 (rozbiórka) i kliknij lewym przyciskiem krawędź pola. Z cofa operację, Esc lub prawy przycisk anuluje narzędzie. Te same działania są dostępne w dolnym pasku.
+Archiwalny prototyp Godota: `project.godot` w Godot 4.7.2, F5.
 
 ## Roadmapa
 
-1. S01 i S01A — działający prototyp techniczny komnaty i obrotowej kamery. ART-004 — wybór nowej oprawy w 2D przed indywidualnymi referencjami i modelami.
+1. U00–U01 — studio Unity, bazy ras, koncepcje świata i sprzętu (odbiór). Następnie retopologia i rigging wybranych ras, pierwsza próba modularnego ekwipunku. (Archiwum: S01/S01A, ART-004/005 w Godocie.)
 2. S02–S04 — trwała drużyna pięciu bohaterów, pierwsze starcie i powtórna wizyta po zdobyciu łupu.
 3. Po ocenie vertical slice — gospodarka, rywalizujący władcy i rozgałęziona kampania. Multiplayer jest kierunkiem późniejszym.
 

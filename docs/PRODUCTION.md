@@ -1,4 +1,6 @@
 # Production playbook — Stefan-first, Max Blade supplementary
+
+> **Unity (U00, 07.12.2026).** Iteracje Unity mają identyfikatory U01, U02… Raport: `reports/Uxx/report.json` → `python tools/report.py reports/Uxx/report.json` → `python tools/publish-workspace.py --finalize Uxx` (karta Mr. Mak i paczka `exports/review/DUNGEON_SOVEREIGN_Uxx_REVIEW.zip`). Dowody silnika: `tools/test-unity.ps1` oraz natywne ujęcia URP z `RaceStagingBuilder.CaptureAll` lub `unity command capture game_view`. Pozostałe zasady procesu nie zależą od silnika.
 ## Decyzje w raporcie i Workspace
 
 Generator przyjmuje dane sprintu, lokalne obrazy, pola `captures[]` z tytułem i medium oraz opcjonalne `file` przy testach i wariantach. Uruchom `python tools/report.py reports/SPRINT-00/report.json`, potem `python tools/publish-workspace.py`. W Mr. Mak otwórz **Dungeon Sovereign → SPRINT-00 → Galeria i wybór**. W samodzielnej przeglądarce otwórz `reports/SPRINT-00/index.html`.
@@ -27,3 +29,8 @@ Po każdym sprincie lub korekcie raport kanoniczny wskazuje lokalizację w polu 
 
 ## ART-004 · kolejność produkcji grafiki
 Analiza referencji → koncepcje 2D → jawny wybór właściciela dla danej grafiki lub elementu → indywidualna referencja produkcyjna dla wybranego obiektu (w razie potrzeby przód, bok, tył) → siatka 3D → obróbka w Blenderze → import do Godota → porównanie w silniku z wybranym konceptem → jawna akceptacja modelu → budowa właściwej sceny. Obie akceptacje są osobnymi bramkami. Uwagi MIX wymagają zapisania identyfikatorów składników oraz uzgodnienia wersji złożonej. Dotyczy Codexa i Claude Code.
+
+## Pipeline postaci 3D · Unity (U01)
+referencja 2D (pojedynczy kadr, oczyszczony margines) → `tools/local_ai/u01_factory.py races` (Pixal3D, jedna generacja na rasę, zapis seed/czas/hash) → `tools/blender/u01_race_bases.py` (Blender w tle, raport blender.json) → FBX i tekstury w `Assets/DungeonSovereign/Art/Characters/Races/<Rasa>/` → `RaceStagingBuilder.BuildAll()` (URP, prefab, definicja, scena) → `CaptureAll()` → `tools/test-unity.ps1` → raport z porównaniem referencja/przód/bok/tył w świetle neutralnym. Automatyczne: generacja, czyszczenie, skala, pivot, kanały, import, materiały, prefaby, testy. Ręczne (otwarte): ocena wizualna, retopologia, rozdzielenie włosów i ubioru, korekta pozy, albedo, rigging.
+
+Prywatne materiały (referencje właściciela, surowe GLB, .blend, PNG bezstratne) są w `.local/` i `reports/Uxx/private/` (ignorowane). Paczka ZIP dla Game Directora może je zawierać, repozytorium publiczne nie.

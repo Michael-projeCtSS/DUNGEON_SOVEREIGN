@@ -1,5 +1,12 @@
 # Historia zmian
 
+## U00 + U01 · Studio Unity i pierwsze bazy ras · 07.12.2026
+
+- Silnik zmieniono na Unity 6 URP (D-012). Godot zostaje archiwalnym prototypem; Godot MCP wyłączony z kopią do przywrócenia. Unity MCP otrzymał poprawną ścieżkę projektu.
+- Cztery bazy ras (człowiek, ork, nieumarły, wilkołak) z Pixal3D, oczyszczone w Blenderze, zaimportowane do Unity: materiały URP, prefaby, definicje ras, scena staging, natywne ujęcia, 16 testów i `tools/test-unity.ps1`.
+- 23 koncepcje U01: biomy, wejścia i wnętrza lochów, plansza świata, lekkie, średnie i ciężkie zestawy, broń oraz progresja jakości. Raport `reports/U01/index.html`, paczka `exports/review/DUNGEON_SOVEREIGN_U01_REVIEW.zip`.
+- Dokumentacja, skill ds-unity-test, .gitignore Unity, filtr Git czyszczący identyfikatory konta Unity, eksport raportów dla identyfikatorów Uxx.
+
 ## ART-004 · 05.12.2026
 
 - Trzy rodziny koncepcyjne z odrębną architekturą, kulturą i obsadą. Siedemnaście plansz obejmuje również osobne rasy, sloty pancerzy, uzbrojenie i progresję tej samej postaci.

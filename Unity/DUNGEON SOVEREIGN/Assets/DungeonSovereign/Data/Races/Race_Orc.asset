@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b31e994d114ff24aa2c6dd104bdf3f6, type: 3}
+  m_Name: Race_Orc
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.RaceBaseDefinition
+  raceId: race.orc
+  displayNamePl: Ork
+  assetId: U01-RACE-ORC
+  assetVersion: 1
+  heightMeters: 2.2
+  anatomyFamily: 1
+  restPose: 0
+  basePrefab: {fileID: 2156419103122856184, guid: 25762881106557c49901708ecb3d517b, type: 3}
+  rigReady: 0
+  ownerApproved: 0
+  productionNotes: U01 Pixal3D base from orc.png. Massive family. Hair, tusks and loincloth fused. Hands/wrists angles differ (see ART-005 pilot).

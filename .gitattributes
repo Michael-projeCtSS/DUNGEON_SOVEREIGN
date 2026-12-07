@@ -1,0 +1,7 @@
+# U00: Unity zapisuje identyfikatory konta chmurowego w ProjectSettings. Filtr czyści je przy stagingu;
+# kopia robocza zostaje bez zmian. Konfiguracja filtra: tools/setup-git-filters.ps1 (lokalny .git/config).
+Unity/*/ProjectSettings/ProjectSettings.asset filter=unity-cloud-ids
+# Binarne assety Unity
+*.fbx binary
+*.png binary
+*.webp binary

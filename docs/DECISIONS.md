@@ -30,3 +30,9 @@ Game Director ocenił pozytywnie proces ART-004, raport oraz rozdzielenie ras, b
 
 ## ART-005 / pilot orka · 06.12.2026
 Właściciel wskazał DS_RACE_REFERENCE_PACK jako nowe referencje baz rasowych oraz zlecił wyłącznie próbę orka z 02_front_inputs. Akceptacja modelu pozostaje otwarta.
+
+## D-012 · zmiana silnika na Unity · 07.12.2026
+Właściciel w zleceniu U00/U01: „Przejmujesz projekt Dungeon Sovereign po zmianie silnika z Godot na Unity. Nie migruj kodu ani scen z Godota. Dotychczasowa implementacja była tylko prototypem technicznym”. Zatwierdzony silnik: Unity 6.6 (6000.6.12f1), URP, Unity Personal, projekt `Unity/DUNGEON SOVEREIGN`. D-001 w części „Godot 4” zastępuje D-012; pozostałe treści D-001 (styl, świat, single-player najpierw) obowiązują. Godot pozostaje archiwalnym prototypem w repozytorium. Godot MCP wyłączony w aktywnej konfiguracji z możliwością przywrócenia. Preferowane sterowanie: Unity CLI, MCP pomocniczo. Na tym etapie bez ECS, DOTS i multiplayera.
+
+## U01 · zlecenie produkcyjne · 07.12.2026
+Właściciel zlecił: „Na podstawie grafik koncepcyjnych przygotuj pierwsze bazowe modele 3D postaci. Priorytet: Human, Orc, Undead, Worgen” oraz koncepcje świata, otoczenia i ekwipunku. To jawne polecenie wykonania modeli bazowych z DS_RACE_REFERENCE_PACK (wariant undead_dark, werewolf jako robocza nazwa Worgena). Nie oznacza akceptacji powstałych modeli ani koncepcji. Otwarte grupy w raporcie U01: U01-RACE-HUMAN, U01-RACE-ORC, U01-RACE-UNDEAD, U01-RACE-WEREWOLF, U01-BIOME, U01-DUNGEON-EXT, U01-DUNGEON-INT, U01-WORLD, U01-GEAR-LIGHT, U01-GEAR-MEDIUM, U01-GEAR-HEAVY, U01-GEAR-WEAPONS, U01-GEAR-PROGRESSION, U01-PUBLISH-REFS.

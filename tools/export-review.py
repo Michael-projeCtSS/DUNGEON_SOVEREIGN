@@ -212,12 +212,15 @@ def verify(path):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('sprint',help='SPRINT-01A albo S01A')
+    parser.add_argument('sprint',help='SPRINT-01A, S01A, ART-005 albo U01')
     args=parser.parse_args()
     match=re.fullmatch(r'(?:SPRINT-|S)([0-9]+[A-Z]?(?:-[A-Z0-9-]+)?)',args.sprint.upper())
     art=re.fullmatch(r'ART-[0-9]+',args.sprint.upper())
-    if not match and not art:
+    unity=re.fullmatch(r'U[0-9]+[A-Z]?',args.sprint.upper())  # sprinty Unity: reports/U01 itd.
+    if not match and not art and not unity:
         parser.error('Niepoprawny identyfikator sprintu')
+    if unity:
+        art=unity  # ten sam układ katalogu: reports/<ID>
     tag=art[0] if art else 'S'+match[1]
     folder=ROOT/'reports'/(tag if art else 'SPRINT-'+match[1])
     report=json.loads((folder/'report.json').read_text(encoding='utf-8-sig'))
@@ -227,7 +230,7 @@ def main():
     payload.update({'REVIEW.md':review_text(report),'GIT_INFO.md':git_info()})
     out=ROOT/'exports/review'
     out.mkdir(parents=True,exist_ok=True)
-    name=f'{tag}_REVIEW' if art else f'DUNGEON_SOVEREIGN_{tag}_REVIEW'
+    name=f'DUNGEON_SOVEREIGN_{tag}_REVIEW' if (unity or not art) else f'{tag}_REVIEW'
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         base=Path(tmp)/(name+'.zip')
         build(base,payload,tag)

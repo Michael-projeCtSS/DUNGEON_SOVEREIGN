@@ -1,5 +1,5 @@
 # Dungeon Sovereign — GDD 0.2 | 2026-12-05
-Status: owner-approved direction plus explicitly marked proposals. Not a complete specification. Use original world/names/art; Warcraft is the inspiration, not a licence. Polish player-facing text by default; code identifiers English. Scope: PC, 3D isometric strategic fantasy, offline single-player first. Later multiplayer (not in MVP).
+Status: owner-approved direction plus explicitly marked proposals. Not a complete specification. Use original world/names/art; Warcraft is the inspiration, not a licence. Polish player-facing text by default; code identifiers English. Scope: PC, 3D isometric strategic fantasy, offline single-player first. Engine since U00 (07.12.2026): Unity 6 URP (D-012); Godot S00–S01A remains an archived technical prototype. Later multiplayer (not in MVP).
 
 ## Pillars
 1. Reverse MMORPG: build the dungeon, not the hero. Persistent simulated players are customers, enemies and future risks. Readable tactics, high difficulty through interlocking systems, not inflated HP or hidden rules. Strategic depth inspired by EU IV, not a clone.
@@ -34,3 +34,8 @@ Pierwsza komnata demonstruje budowanie i kamerę. Boss, tank, healer oraz trzy D
 
 ## Prezentacja strategiczna po uwagach do S01
 Pełne środowisko 3D oglądamy w strategicznej perspektywie 2.5D. Jedna płynna kamera obsługuje planowanie, widok taktyczny i bliską obserwację. Właściciel wymaga swobodnego obrotu. Ostateczna projekcja oraz parametry nachylenia oczekują na ocenę S01A.
+
+## U01 · kierunek wizualny do odbioru
+Styl: inspirowany Warcraftem, ale oryginalne uniwersum; ręcznie malowane heroic fantasy, mocne proporcje ras, duże czytelne kształty, bez generycznego low poly jako kierunku finalnego. Pierwsze rasy produkcyjne: ludzie, orkowie, nieumarli (wariant mroczny) i wilkołaki (robocza nazwa). Propozycje regionów: Złote Wyżyny (ludzie), Wyjąca Puszcza (wilkołaki), Popielna Zaraza (nieumarli), pasmo bazaltowych gór i kuźni (orkowie). Nazwy są robocze. Koncepcje w reports/U01/index.html czekają na wybór właściciela.
+
+Prezentacja: pełne 3D, dynamiczna kamera strategiczna 2.5D z obrotem (ustalenia S01A obowiązują jako wymaganie, implementacja do odtworzenia w Unity po bramkach art).

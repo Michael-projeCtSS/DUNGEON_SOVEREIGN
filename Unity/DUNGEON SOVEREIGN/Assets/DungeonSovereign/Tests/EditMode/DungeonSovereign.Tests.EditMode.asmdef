@@ -1,0 +1,25 @@
+{
+    "name": "DungeonSovereign.Tests.EditMode",
+    "rootNamespace": "DungeonSovereign.Tests.EditMode",
+    "references": [
+        "DungeonSovereign.Runtime",
+        "DungeonSovereign.Editor",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

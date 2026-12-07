@@ -1,5 +1,7 @@
 # Local Asset Factory — S00 add-on
 
+> **U00/U01 (07.12.2026).** Silnik docelowy to Unity. Dla serii produkcyjnych używaj skryptów z kontrolą zakresu: `python tools/local_ai/u01_factory.py races|concepts [--only ID,...] [--take N]`, plansze zbiorcze `u01_boards.py`, media raportu `u01_report_media.py`. Eksport do Unity: `tools/blender/u01_race_bases.py` (FBX + tekstury). Poniższe wzmianki o Godocie dotyczą archiwalnego prototypu.
+
 ## Stan potwierdzony przez właściciela (05.12.2026)
 - RTX 5080 (16 GB VRAM), RAM 32 GB, ComfyUI 0.47.0, PyTorch 2.14.1+cu130; lokalne API 127.0.0.1:8188.
 - FLUX.1 Schnell FP8: obraz dungeonu 1024×768, log 22,58 s, wynik PNG; kolejny obraz skrzyni.

@@ -1,5 +1,15 @@
 # Integracje — bez nowych opłat
-## Godot
+## Unity (od U00 · 07.12.2026)
+**Stan lokalny potwierdzony 07.12.2026.** Unity Hub, edytor 6000.6.12f1 (Personal), URP, projekt `Unity/DUNGEON SOVEREIGN`. Unity CLI 1.3.0 (`unity`, Microsoft Store) z pakietem com.unity.pipeline 1.0.1: serwer edytora na porcie 7800–7849. Zawsze podawaj `--project-path` albo uruchamiaj z katalogu projektu (bez skanowania procesów). Podstawowe polecenia: `unity command editor status`, `script recompile` + `script recompile_status`, `script eval`, `test run`, `editor.playmode start|stop`, `capture game_view`, `console status`. Smoke: `tools/test-unity.ps1`.
+
+**Unity MCP** (`unity mcp`, serwer unity-editor-mcp, zakres użytkownika). 07.12.2026 wpis wskazywał katalog `Unity\` zamiast projektu i zwracał „Not a Unity project”. Poprawny wpis: `claude mcp add --transport stdio --scope user unity-editor-mcp -- unity mcp --tool-groups --project-path "<repo>\Unity\DUNGEON SOVEREIGN"`. Po zmianie wymagany restart sesji Claude Code. MCP jest wsparciem; Unity CLI jest tańsze w tokenach.
+
+**Git i prywatność.** Po klonowaniu uruchom `tools/setup-git-filters.ps1` (filtr czyszczący identyfikatory konta Unity w ProjectSettings.asset). Library, Temp, Logs, UserSettings, csproj/sln i AgentScripts są ignorowane.
+
+**Launcher.** `DS_Studio_Launcher.cmd` odnajduje projekt Unity po ProjectVersion.txt, uruchamia edytor, Blender, ComfyUI i Mr. Mak, pomija działające usługi i sprawdza Unity Pipeline, port Blendera 9876 i API ComfyUI 8188.
+
+## Godot (archiwum, MCP wyłączony w U00)
+Godot MCP wyłączono w `.mcp.json`, `.claude/settings.local.json` (disabledMcpjsonServers) i `.codex/config.toml` (zakomentowany blok). Kopie przed zmianą: `.local/mcp-disabled/`. Przywrócenie: skopiuj pliki z tej kopii z powrotem i zrestartuj klienta. Poniższy opis dotyczy archiwalnego prototypu.
 **Stan lokalny 05.12.2026.** Studio jest skonfigurowane. Zachować bezpośredni start serwera przez node.exe. Codex odczytał stan żywego edytora, dane projektu i drzewo sceny Godota 4.7.2. Poniższe polecenia instalacyjne dotyczą wyłącznie nowego środowiska.
 
 Zainstaluj Node.js LTS (22+) https://nodejs.org/. `npx -y @shin2344234/godot-mcp init --agents claude-code,codex --no-agents-md --no-claude-md` z katalogu gry. Sprawdź dry-run i źródło https://github.com/shin2344234/godot-mcp/blob/main/docs/setup.md. Projektowa `.mcp.json` i `.codex/config.toml` mogą zawierać ścieżki lokalne; nie commituj. Jeśli potrzeba, ustaw `GODOT_PATH` w odpowiednim wpisie serwera. Po restarcie edytora, osobno `/mcp` w Claude i `codex mcp list` w terminalu (lub `/mcp` w sesji). Poproś o `godot_status`, listę scen i screenshot. Nie uruchamiaj obu sesji naraz. CLI Godota działa niezależnie od MCP.

@@ -1,6 +1,6 @@
 @AGENTS.md
 
-Claude: przed każdą pracą zapoznaj się z HANDOFF.md. Jeśli import AGENTS.md nie został wczytany, odczytaj plik ręcznie. Nie uruchamiaj Codexa.
+Claude: przed każdą pracą zapoznaj się z HANDOFF.md. Główny silnik to Unity 6 URP (`Unity/DUNGEON SOVEREIGN`); Godot jest archiwum. Do sterowania edytorem używaj Unity CLI (skill unity-pipeline, `tools/test-unity.ps1`), MCP tylko pomocniczo. Jeśli import AGENTS.md nie został wczytany, odczytaj plik ręcznie. Nie uruchamiaj Codexa.
 
 Workflow Git oraz audyt publikacji wynikają z AGENTS.md i decyzji D-011. Przed przejęciem pracy sprawdź HANDOFF.md i blokadę.
 

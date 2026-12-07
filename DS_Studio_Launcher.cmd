@@ -12,23 +12,38 @@ exit /b %DS_RESULT%
 $ErrorActionPreference = 'Stop'
 $launcherDir = Split-Path -Parent $env:DS_LAUNCHER
 $defaultProject = Join-Path $env:USERPROFILE 'Documents\PROJEKTY_AI\DUNGEON_SOVEREIGN'
-$project = @($launcherDir, $defaultProject) | Where-Object { Test-Path -LiteralPath (Join-Path $_ 'project.godot') -PathType Leaf } | Select-Object -First 1
-if (!$project) { throw 'Project not found. Put this CMD next to project.godot and try again.' }
-$project = (Resolve-Path -LiteralPath $project).Path
+$project = $null
+$unityProject = $null
+foreach ($root in @($launcherDir, $defaultProject)) {
+    foreach ($relative in @('Unity\DUNGEON SOVEREIGN', 'Unity')) {
+        $candidate = Join-Path $root $relative
+        if (Test-Path -LiteralPath (Join-Path $candidate 'ProjectSettings\ProjectVersion.txt') -PathType Leaf) {
+            $project = (Resolve-Path -LiteralPath $root).Path
+            $unityProject = (Resolve-Path -LiteralPath $candidate).Path
+            break
+        }
+    }
+    if ($unityProject) { break }
+}
+if (!$unityProject) { throw 'Unity project not found. Expected Unity\DUNGEON SOVEREIGN\ProjectSettings\ProjectVersion.txt under the repo root.' }
 Set-Location -LiteralPath $project
 $pathsFile = Join-Path $project '.local\paths.json'
 $paths = $null
 if (Test-Path -LiteralPath $pathsFile) {
     try { $paths = Get-Content -LiteralPath $pathsFile -Raw | ConvertFrom-Json } catch { Write-Warning 'Cannot read .local/paths.json; using known installation paths.' }
 }
-$defaultGodot = Join-Path $env:USERPROFILE 'Documents\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe'
+$versionText = Get-Content -LiteralPath (Join-Path $unityProject 'ProjectSettings\ProjectVersion.txt') -Raw
+if ($versionText -notmatch '(?m)^m_EditorVersion:\s*(\S+)') { throw 'Cannot read Unity editor version from ProjectVersion.txt.' }
+$unityVersion = $Matches[1]
+$defaultUnity = Join-Path $env:ProgramFiles "Unity\Hub\Editor\$unityVersion\Editor\Unity.exe"
 $defaultBlender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 function First-File($candidates) {
     foreach ($candidate in $candidates) {
         if ($candidate -and (Test-Path -LiteralPath $candidate -PathType Leaf)) { return (Resolve-Path -LiteralPath $candidate).Path }
     }
 }
-$godot = First-File @($paths.godot, $defaultGodot)
+$unityEditor = First-File @($paths.unityEditor, $defaultUnity)
+$unityCli = Get-Command unity.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 $blender = First-File @($paths.blender, $defaultBlender)
 if ($blender -and [IO.Path]::GetFileName($blender) -eq 'blender-launcher.exe') {
     $blender = First-File @((Join-Path (Split-Path -Parent $blender) 'blender.exe'), $defaultBlender)
@@ -56,6 +71,32 @@ function Test-LocalPort([int]$port) {
     $tcp = New-Object System.Net.Sockets.TcpClient
     try { $task = $tcp.ConnectAsync('127.0.0.1', $port); return ($task.Wait(300) -and $tcp.Connected) } catch { return $false } finally { $tcp.Dispose() }
 }
+function Test-UnityPipeline {
+    if (!$unityCli) { return $false }
+    try {
+        $ErrorActionPreference = 'Continue'
+        Push-Location -LiteralPath $unityProject
+        try {
+            $output = & $unityCli.Source command 2>$null
+            $code = $LASTEXITCODE
+        } finally { Pop-Location }
+        $result = $output -join "`n"
+        return ($code -eq 0 -and $result -match '(?m)\bscene\s+\d+' -and $result -match '(?m)\bgameobject\s+\d+')
+    } catch { return $false }
+}
+function Test-UnityProjectRunning {
+    try {
+        $expected = $unityProject.Replace('/', '\').TrimEnd('\')
+        $editors = Get-CimInstance Win32_Process -Filter "Name = 'Unity.exe'" -ErrorAction Stop
+        foreach ($editor in $editors) {
+            if ($editor.CommandLine -and $editor.CommandLine -match '(?i)(?:^|\s)-projectPath\s+(?:"([^"]+)"|(\S+))') {
+                $actual = if ($Matches[1]) { $Matches[1] } else { $Matches[2] }
+                if ($actual.Replace('/', '\').TrimEnd('\') -ieq $expected) { return $true }
+            }
+        }
+    } catch { Write-Warning 'Could not inspect Unity process list.' }
+    return ((Test-Path -LiteralPath (Join-Path $unityProject 'Temp\UnityLockfile')) -and [bool](Get-Process -Name Unity -ErrorAction SilentlyContinue))
+}
 function Test-ComfyAPI {
     try {
         $response = Invoke-RestMethod -Uri 'http://127.0.0.1:8188/system_stats' -TimeoutSec 3
@@ -78,14 +119,15 @@ function Start-StudioApp([string]$label, [string]$exe, [string]$arguments) {
 }
 Write-Host 'DUNGEON SOVEREIGN - Studio Launcher' -ForegroundColor Cyan
 Write-Host "Project: $project"
+Write-Host "Unity project: $unityProject ($unityVersion)"
 Write-Host 'No agents, paid APIs or image generation will be started by this launcher.'
 Write-Host ''
-if (Test-LocalPort 6520) {
-    Write-Host 'SKIP: Godot bridge already listening on 6520.' -ForegroundColor Yellow
-} elseif (Test-ExecutableRunning $godot) {
-    Write-Warning 'Godot already running but bridge is not ready. Check that the correct project and MCP plugin are open.'
+if (Test-UnityProjectRunning) {
+    Write-Host 'SKIP: Unity project already running or starting.' -ForegroundColor Yellow
+} elseif (Test-UnityPipeline) {
+    Write-Host 'SKIP: Unity Pipeline already connected.' -ForegroundColor Yellow
 } else {
-    Start-StudioApp 'Godot editor' $godot ('--editor --path "' + $project + '"')
+    Start-StudioApp 'Unity Editor' $unityEditor ('-projectPath "' + $unityProject + '"')
 }
 if (Test-LocalPort 9876) {
     Write-Host 'SKIP: Blender bridge already listening on 9876.' -ForegroundColor Yellow
@@ -120,10 +162,10 @@ Write-Host ''
 Write-Host 'Checking local services (up to 60 seconds)...'
 $deadline = (Get-Date).AddSeconds(60)
 do {
-    $g = Test-LocalPort 6520
+    $u = Test-UnityPipeline
     $b = Test-LocalPort 9876
     $c = Test-ComfyAPI
-    if ($g -and $b -and $c) { break }
+    if ($u -and $b -and $c) { break }
     if ((Get-Date) -ge $deadline) { break }
     Start-Sleep -Seconds 2
 } while ($true)
@@ -132,14 +174,14 @@ function Show-Result([string]$name,[bool]$ok) {
     else { Write-Host "CHECK: $name" -ForegroundColor Yellow }
 }
 Write-Host ''
-Show-Result 'Godot bridge TCP 6520' $g
+Show-Result 'Unity Pipeline CLI (project-specific)' $u
 Show-Result 'Blender bridge TCP 9876' $b
 Show-Result 'ComfyUI API 8188 /system_stats' $c
 if ($c -and $comfyStarted) { Start-Process 'http://127.0.0.1:8188' }
 Write-Host ''
-Write-Host 'Port checks do not prove MCP tool calls or the active Godot project.'
+Write-Host 'Service checks do not prove MCP tool calls inside agents.'
 Write-Host 'Mr. Mak: select Codex OR Claude in the Dungeon Sovereign workspace.'
 Write-Host 'If already open on a different workspace, switch project manually.'
 Write-Host 'FFmpeg, Audacity and asset tools are available on demand; no need to run them now.'
-if (!$g -or !$b -or !$c -or !$mak) { exit 1 }
+if (!$u -or !$b -or !$c -or !$mak) { exit 1 }
 exit 0

@@ -1,4 +1,35 @@
-# Handoff · ART-005 / pojedynczy ork · 06.12.2026
+# Handoff · U00 + U01 / Studio Unity i pierwsze bazy ras · 07.12.2026
+
+**Agent:** Claude Code (Opus 5.5). **Baza Git:** `2b53485` (main = origin/main na starcie). Commit U01 zawiera ten handoff; dokładny hash i stan zdalny podaje GIT_INFO.md w paczce ZIP. **Status:** do odbioru właściciela. Godot to archiwum (D-012).
+
+## Odbiór
+W Mr. Mak otwórz **U01 · Studio Unity i pierwsze bazy ras** albo `reports/U01/index.html`. Paczka dla Game Directora: `exports/review/DUNGEON_SOVEREIGN_U01_REVIEW.zip`. W Unity otwórz `Unity/DUNGEON SOVEREIGN`, scena `Assets/DungeonSovereign/Scenes/Staging/U01_RaceLineup.unity`. Porównania z prywatnymi referencjami: `reports/U01/private/` (poza Git, w paczce ZIP).
+
+## Wykonane
+- Preflight: Unity CLI PASS, Blender MCP PASS, ComfyUI 0.47 PASS, Asset Factory doctor PASS, launcher PASS statycznie (parsowanie + test Pipeline), pipeline Blender → Unity PASS. Unity MCP: wpis użytkownika wskazywał `Unity\` — poprawiono na `Unity\DUNGEON SOVEREIGN`, handshake 44 narzędzia; lista w kliencie odświeża się po restarcie Claude Code.
+- Godot MCP wyłączony w `.mcp.json`, `.claude/settings.local.json`, `.codex/config.toml`; kopie w `.local/mcp-disabled/`.
+- Unity: `Assets/DungeonSovereign/` (Runtime: RaceBaseDefinition, RaceBaseInstance, EquipmentSlot/AnatomyFamily/RestPose; Editor: CharacterArtPostprocessor, RaceStagingBuilder; Tests: 15 EditMode + 1 PlayMode). 4 FBX + tekstury, materiały URP Lit, prefaby PF_Race_*_Base, Race_*.asset, scena staging w Build Settings.
+- Generacja lokalna, 0 zł: Pixal3D 4 × (44,0 / 26,0 / 19,7 / 25,7 s), FLUX 31 wywołań, 203,6 s (23 wymagane + 4 kadry poziomów + 4 powtórki; 5 odrzuconych prób jawnie w raporcie). Skrypty: `tools/local_ai/u01_factory.py`, `u01_boards.py`, `u01_report_media.py`, `tools/blender/u01_race_bases.py`.
+- Dokumentacja Unity: AGENTS, CLAUDE, README, GDD, TDD, ART, DECISIONS (D-012, U01), BACKLOG (U02), PRODUCTION, INTEGRATIONS, ASSET_FACTORY_QUICKSTART. Skill ds-unity-test (ds-godot-test oznaczony jako archiwum). `tools/test-unity.ps1`, `tools/setup-git-filters.ps1`, `.gitattributes`, `.gitignore` Unity. Eksport/publikacja raportów obsługuje Uxx.
+
+## Testy (rzeczywiste)
+`tools/test-unity.ps1`: editor, kompilacja C#, EditMode 15/15, PlayMode 1/1, konsola 0 błędów — PASS. Play Mode przez CLI: wejście/wyjście PASS, 300 klatek w 0,825 s w edytorze (~364 FPS, nie build). 15 natywnych renderów URP + Game View. NOT RUN: rigging, wagi, animacje, retopologia, niezależny review, ręczna obsługa karty w Mr. Mak, pełne uruchomienie launchera od zera.
+
+## Ograniczenia baz ras
+Siatka trójkątna 30k po remeshu (bez pętli pod deformację); włosy, zarost i przepaska zlane z ciałem; tył/bok rekonstruowane z jednego przodu; albedo ciemniejsze od referencji; człowiek i ork blisko T-pose, nieumarły z asymetrią nadgarstków, wilkołak A-pose ze zgiętymi łokciami. Żadna rasa nie jest gotowa do riggingu bez retopologii. Styl i tożsamość ras zachowane (ocena wykonawcy, nie właściciela).
+
+## Prywatność i Git
+Referencje ras, surowe GLB, .blend i PNG bezstratne w `.local/u01/` i `reports/U01/private/` (ignorowane). Filtr `unity-cloud-ids` czyści organizationId/cloudProjectId przy stagingu (kopia robocza bez zmian; po klonowaniu `tools/setup-git-filters.ps1`). FBX: lokalna ścieżka zastąpiona tokenem. Pliki Unity Library/Temp/csproj/AgentScripts ignorowane.
+
+## Niezatwierdzone i następne kroki
+Otwarte grupy: U01-RACE-HUMAN/ORC/UNDEAD/WEREWOLF, U01-BIOME, U01-DUNGEON-EXT, U01-DUNGEON-INT, U01-WORLD, U01-GEAR-LIGHT/MEDIUM/HEAVY/WEAPONS, U01-GEAR-PROGRESSION, U01-PUBLISH-REFS.
+1. Właściciel wybiera w raporcie U01; następna sesja zapisuje jawne wybory w docs/DECISIONS.md.
+2. U02 po decyzji: retopologia i rozdzielenie włosów/ubioru przyjętych ras, korekta pozy i albedo, szkielety rodzin anatomii, test deformacji w Unity.
+3. Pierwsza próba modularna: jedno ciało + dwa sloty + mocowanie broni z wybranego zestawu.
+
+## Wcześniejszy stan (Godot, archiwum)
+
+### ART-005 / pojedynczy ork · 06.12.2026
 
 Codex zakończył jedną próbę Pixal3D z przekazanego orc.png. Szczegóły lokalne w reports/ART-005-PILOT/REVIEW.md i report.json. Surowy GLB i Blender w .local/orc-pilot. Izolowany Godot w .local/orc-pilot/godot. Cztery zdjęcia przeszły kontrolę wizualną. 30 000 trójkątów, eksport 4296172 B, trzy tekstury 1024 × 1024, 46.579 s generacji, koszt 0 zł. PASS import Blender/Godot. FAIL ścisła T-pose i rozdzielenie części. NOT RUN rigging i animacje.
 

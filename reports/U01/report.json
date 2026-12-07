@@ -1,0 +1,726 @@
+{
+  "title": "U01 · Studio Unity i pierwsze bazy ras",
+  "version": "DUNGEON SOVEREIGN · U00 + U01",
+  "status": "Do odbioru właściciela",
+  "workspace_card": true,
+  "summary": "Studio przeszło na Unity 6 URP. Cztery bazy ras (człowiek, ork, nieumarły, wilkołak) stoją w scenie staging z materiałami URP, prefabami i testami. Obok 23 koncepcje świata, lochów i modularnego sprzętu. Wszystko lokalnie, 0 zł płatnych API.",
+  "lead": [
+    {
+      "media": "native/lineup_front.webp",
+      "title": "Natywny render Unity URP. Od lewej: człowiek 1,85 m, ork 2,20 m, nieumarły 1,80 m, wilkołak 2,35 m. Tyczka ma 2 m, pasy co 0,5 m."
+    },
+    {
+      "media": "concepts/WD-0.webp",
+      "title": "WD-0 · plansza zbiorcza kierunku świata: kontynent, trzy biomy, trzy wejścia i trzy wnętrza lochów, z paletami barw."
+    },
+    {
+      "media": "concepts/EQ-P0.webp",
+      "title": "EQ-P0 · progresja jakości: ten sam napierśnik na czterech poziomach."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Bazy ras w Unity",
+      "value": "4 / 4"
+    },
+    {
+      "label": "Koncepcje (wymagane)",
+      "value": "23 / 23"
+    },
+    {
+      "label": "Trójkąty na rasę",
+      "value": "30 000"
+    },
+    {
+      "label": "Pixal3D · 4 rasy",
+      "value": "115,5 s"
+    },
+    {
+      "label": "FLUX · 31 wywołań",
+      "value": "203,6 s"
+    },
+    {
+      "label": "Testy Unity",
+      "value": "16 / 16"
+    },
+    {
+      "label": "Płatne API",
+      "value": "0 zł"
+    }
+  ],
+  "choices": [
+    {
+      "id": "U01-RACE-HUMAN",
+      "title": "Człowiek · 1,85 m — baza modelu 3D",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Przyjmuję jako bazę do retopologii i riggingu",
+          "description": "T-pose (opadanie ramion 2,1° / 2,7°, rozpiętość 0,99 wysokości). Mocna anatomia heroiczna, czytelna twarz z zarostem, bandaże na nadgarstkach i kostkach. Włosy, broda i przepaska zlane z ciałem.",
+          "media": "native/human_turnaround.webp"
+        },
+        {
+          "id": "REVISE",
+          "title": "Poprawki przed dalszym etapem",
+          "description": "Wskaż w uwadze część ciała lub proporcję."
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzucam, nowa próba",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-RACE-ORC",
+      "title": "Ork · 2,20 m — baza modelu 3D",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Przyjmuję jako bazę do retopologii i riggingu",
+          "description": "T-pose (6,0° / 6,8°). Masywny kark, kły, szeroka klatka, krótkie ciężkie nogi. Skóra oliwkowa, ciemniejsza od referencji. Kok włosów i przepaska zlane z siatką.",
+          "media": "native/orc_turnaround.webp"
+        },
+        {
+          "id": "REVISE",
+          "title": "Poprawki przed dalszym etapem",
+          "description": "Wskaż w uwadze część ciała lub proporcję."
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzucam, nowa próba",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-RACE-UNDEAD",
+      "title": "Nieumarły (mroczny) · 1,80 m — baza modelu 3D",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Przyjmuję jako bazę do retopologii i riggingu",
+          "description": "T-pose z asymetrią nadgarstków (ocena wizualna; metryka liniowa niepewna). Odsłonięte żebra i rany zachowane jako rzeźba i tekstura, wychudzone kończyny. Barwa skóry jaśniejsza i chłodniejsza od beżowo-sinej referencji.",
+          "media": "native/undead_turnaround.webp"
+        },
+        {
+          "id": "REVISE",
+          "title": "Poprawki przed dalszym etapem",
+          "description": "Wskaż w uwadze część ciała lub proporcję."
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzucam, nowa próba",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-RACE-WEREWOLF",
+      "title": "Wilkołak · 2,35 m — baza modelu 3D",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Przyjmuję jako bazę do retopologii i riggingu",
+          "description": "A-pose ze zgiętymi łokciami i opuszczonymi szponami (ocena wizualna; metryka liniowa w blender.json błędnie sklasyfikowała pozę). Pysk, grzywa, ogon, nogi digitigrade i pazury zachowane. Futro ciemniejsze od ciepłej szarości referencji.",
+          "media": "native/werewolf_turnaround.webp"
+        },
+        {
+          "id": "REVISE",
+          "title": "Poprawki przed dalszym etapem",
+          "description": "Wskaż w uwadze część ciała lub proporcję."
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzucam, nowa próba",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-BIOME",
+      "title": "Który biom świata rozwijać jako pierwszy?",
+      "options": [
+        {
+          "id": "WB-1",
+          "title": "Złote Wyżyny · ludzie",
+          "description": "Wapienny zamek, łupkowe dachy, dęby, ciepłe słońce.",
+          "media": "concepts/WB-1.webp"
+        },
+        {
+          "id": "WB-2",
+          "title": "Wyjąca Puszcza · wilkołaki",
+          "description": "Czarne sosny, fioletowy księżyc, gotycka wioska, mgła.",
+          "media": "concepts/WB-2.webp"
+        },
+        {
+          "id": "WB-3",
+          "title": "Popielna Zaraza · nieumarli",
+          "description": "Spękana ziemia, seledynowa mgła, ruiny iglic.",
+          "media": "concepts/WB-3.webp"
+        },
+        {
+          "id": "REJECT",
+          "title": "Żaden, nowy kierunek",
+          "description": "Opisz w uwadze, czego brakuje.",
+          "media": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-DUNGEON-EXT",
+      "title": "Która architektura lochu jako pierwsza?",
+      "options": [
+        {
+          "id": "DA-1",
+          "title": "Kuźnia-twierdza orków",
+          "description": "Czerwony bazalt, brązowe turbiny, lawa. Do usunięcia: krzyż nad bramą.",
+          "media": "concepts/DA-1.webp"
+        },
+        {
+          "id": "DA-2",
+          "title": "Nekropolia Dzwonu",
+          "description": "Gotyckie żebra, pęknięty dzwon, turkusowe światło schodów.",
+          "media": "concepts/DA-2.webp"
+        },
+        {
+          "id": "DA-3",
+          "title": "Ruina kultu wilka",
+          "description": "Megality, korzenie, wilcza głowa nad wejściem.",
+          "media": "concepts/DA-3.webp"
+        },
+        {
+          "id": "REJECT",
+          "title": "Żaden, nowy kierunek",
+          "description": "Opisz w uwadze, czego brakuje.",
+          "media": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-DUNGEON-INT",
+      "title": "Które wnętrze lochu jako pierwsze?",
+      "options": [
+        {
+          "id": "DI-1",
+          "title": "Sala bossa · kuźnia",
+          "description": "Okrągła arena z fosą lawy i tronem-kowadłem.",
+          "media": "concepts/DI-1.webp"
+        },
+        {
+          "id": "DI-2",
+          "title": "Galeria krypty",
+          "description": "Sarkofagi, płyty pułapek, zielone paleniska.",
+          "media": "concepts/DI-2.webp"
+        },
+        {
+          "id": "DI-3",
+          "title": "Zalana jaskinia korzeni",
+          "description": "Wyspy podłogi, grzyby, snop księżyca.",
+          "media": "concepts/DI-3.webp"
+        },
+        {
+          "id": "REJECT",
+          "title": "Żaden, nowy kierunek",
+          "description": "Opisz w uwadze, czego brakuje.",
+          "media": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-WORLD",
+      "title": "Plansza zbiorcza kierunku świata (WD-0)",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Kierunek świata pasuje",
+          "description": "",
+          "media": "concepts/WD-0.webp"
+        },
+        {
+          "id": "REVISE",
+          "title": "Poprawki",
+          "description": "Wskaż rząd lub kadr."
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzucam kierunek",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-GEAR-LIGHT",
+      "title": "Lekki ekwipunek (tkanina): który zestaw rozwijać?",
+      "options": [
+        {
+          "id": "EQ-L1",
+          "title": "Tkacz Księżyca",
+          "description": "Indygo i srebro, półksiężyce. Części rozłożone obok figur.",
+          "media": "concepts/EQ-L1.webp"
+        },
+        {
+          "id": "EQ-L2",
+          "title": "Skryba Popiołu · nieumarli",
+          "description": "Postrzępiona szata, kościane klamry, latarnia. Pokazuje także ubrane figury.",
+          "media": "concepts/EQ-L2.webp"
+        },
+        {
+          "id": "EQ-L3",
+          "title": "Pielgrzym z Wyżyn · ludzie",
+          "description": "Biel i złoto, motyw słońca, sandały.",
+          "media": "concepts/EQ-L3.webp"
+        },
+        {
+          "id": "REJECT",
+          "title": "Żaden, nowy kierunek",
+          "description": "Opisz w uwadze, czego brakuje.",
+          "media": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-GEAR-MEDIUM",
+      "title": "Średni ekwipunek (skóra/kolczuga): który zestaw?",
+      "options": [
+        {
+          "id": "EQ-M1",
+          "title": "Tropiciel w wilczej skórze",
+          "description": "Hełm z czaszki wilka, futro, pazury, trofea.",
+          "media": "concepts/EQ-M1.webp"
+        },
+        {
+          "id": "EQ-M2",
+          "title": "Strażnik Wyżyn",
+          "description": "Zielony kaptur, kolczuga pod skórą. Druga próba; nadal dwie figury obok części.",
+          "media": "concepts/EQ-M2.webp"
+        },
+        {
+          "id": "EQ-M3",
+          "title": "Najeźdźca klanu · orkowie",
+          "description": "Rogaty hełm, ochra, kościane wiązania, chorągiew.",
+          "media": "concepts/EQ-M3.webp"
+        },
+        {
+          "id": "REJECT",
+          "title": "Żaden, nowy kierunek",
+          "description": "Opisz w uwadze, czego brakuje.",
+          "media": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-GEAR-HEAVY",
+      "title": "Ciężki ekwipunek (płyty): który zestaw?",
+      "options": [
+        {
+          "id": "EQ-H1",
+          "title": "Straż Świtu · ludzie",
+          "description": "Błękitna emalia i słońce, okrągłe naramienniki.",
+          "media": "concepts/EQ-H1.webp"
+        },
+        {
+          "id": "EQ-H2",
+          "title": "Łamacz Śluz · orkowie",
+          "description": "Zielony brąz, rogi, ogromne naramienniki (kontynuacja ART-005).",
+          "media": "concepts/EQ-H2.webp"
+        },
+        {
+          "id": "EQ-H3",
+          "title": "Dzwonnik Grozy · nieumarli",
+          "description": "Czarne żelazo, kolce, turkusowy kamień duszy.",
+          "media": "concepts/EQ-H3.webp"
+        },
+        {
+          "id": "REJECT",
+          "title": "Żaden, nowy kierunek",
+          "description": "Opisz w uwadze, czego brakuje.",
+          "media": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-GEAR-WEAPONS",
+      "title": "Zestawy broni: który rozwijać?",
+      "options": [
+        {
+          "id": "EQ-W1",
+          "title": "Broń orków",
+          "description": "Topory, buzdygan, okrągła tarcza, czerwone owijki.",
+          "media": "concepts/EQ-W1.webp"
+        },
+        {
+          "id": "EQ-W2",
+          "title": "Broń ludzi",
+          "description": "Miecz, tarcza ze słońcem, buława, łuk, kostur.",
+          "media": "concepts/EQ-W2.webp"
+        },
+        {
+          "id": "EQ-W3",
+          "title": "Broń nieumarłych i wilkołaków",
+          "description": "Kosa, kościany kostur, ostrza. Brakuje szponów i cepa z promptu.",
+          "media": "concepts/EQ-W3.webp"
+        },
+        {
+          "id": "REJECT",
+          "title": "Żaden, nowy kierunek",
+          "description": "Opisz w uwadze, czego brakuje.",
+          "media": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-GEAR-PROGRESSION",
+      "title": "Progresja jakości sprzętu (EQ-P0)",
+      "options": [
+        {
+          "id": "ACCEPT",
+          "title": "Zasada progresji pasuje",
+          "description": "Cztery poziomy różnią się konstrukcją, liczbą płyt, mocowaniem i obrysem.",
+          "media": "concepts/EQ-P0.webp"
+        },
+        {
+          "id": "REVISE",
+          "title": "Poprawki",
+          "description": ""
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzucam",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "U01-PUBLISH-REFS",
+      "title": "Czy referencje ras z DS_RACE_REFERENCE_PACK mogą być publiczne w repozytorium?",
+      "options": [
+        {
+          "id": "PRIVATE",
+          "title": "Pozostają prywatne (stan obecny)",
+          "description": "Porównania referencja/model tylko w paczce ZIP i lokalnie."
+        },
+        {
+          "id": "PUBLISH_FRONTS",
+          "title": "Publikuj pojedyncze kadry 02_front_inputs",
+          "description": "Bez plansz z emblematami (03, 04)."
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "media": "native/lineup_strategic.webp",
+      "title": "Unity URP · ujęcie strategiczne (FOV 38°, nachylenie 50°). Skala ras na tle 2-metrowej tyczki."
+    },
+    {
+      "media": "native/lineup_back.webp",
+      "title": "Unity URP · tył całej czwórki. Tył jest rekonstrukcją generatora z pojedynczego przodu."
+    },
+    {
+      "media": "native/playmode_gameview.webp",
+      "title": "Game View w Play Mode (zrzut przez Unity CLI)."
+    },
+    {
+      "media": "native/human_turnaround.webp",
+      "title": "Człowiek · 1,85 m · przód, bok, tył w neutralnym świetle oceny."
+    },
+    {
+      "media": "native/orc_turnaround.webp",
+      "title": "Ork · 2,20 m · przód, bok, tył w neutralnym świetle oceny."
+    },
+    {
+      "media": "native/undead_turnaround.webp",
+      "title": "Nieumarły (mroczny) · 1,80 m · przód, bok, tył w neutralnym świetle oceny."
+    },
+    {
+      "media": "native/werewolf_turnaround.webp",
+      "title": "Wilkołak · 2,35 m · przód, bok, tył w neutralnym świetle oceny."
+    },
+    {
+      "media": "private/compare_human.webp",
+      "title": "Człowiek · 1,85 m · porównanie z prywatną referencją (tylko lokalnie i w paczce ZIP, poza Git)."
+    },
+    {
+      "media": "private/compare_orc.webp",
+      "title": "Ork · 2,20 m · porównanie z prywatną referencją (tylko lokalnie i w paczce ZIP, poza Git)."
+    },
+    {
+      "media": "private/compare_undead.webp",
+      "title": "Nieumarły (mroczny) · 1,80 m · porównanie z prywatną referencją (tylko lokalnie i w paczce ZIP, poza Git)."
+    },
+    {
+      "media": "private/compare_werewolf.webp",
+      "title": "Wilkołak · 2,35 m · porównanie z prywatną referencją (tylko lokalnie i w paczce ZIP, poza Git)."
+    },
+    {
+      "media": "concepts/WM-0.webp",
+      "title": "WM-0 · kontynent z lotu ptaka, druga próba."
+    },
+    {
+      "media": "concepts/EQ-P1.webp",
+      "title": "EQ-P1 · poziom I (składnik planszy progresji)."
+    },
+    {
+      "media": "concepts/EQ-P4.webp",
+      "title": "EQ-P4 · poziom IV (składnik planszy progresji)."
+    },
+    {
+      "media": "concepts/rejected/WB-3-take1.webp",
+      "title": "WB-3 · odrzucona pierwsza próba: FLUX wpisał nazwę własną jako tekst."
+    },
+    {
+      "media": "concepts/rejected/WM-0-take1.webp",
+      "title": "WM-0 · odrzucona pierwsza próba: zniekształcone podpisy mapy."
+    },
+    {
+      "media": "concepts/rejected/EQ-L3-take1.webp",
+      "title": "EQ-L3 · odrzucona pierwsza próba: nazwa zestawu jako logo."
+    },
+    {
+      "media": "concepts/rejected/EQ-M2-take1.webp",
+      "title": "EQ-M2 · odrzucona pierwsza próba: ubrane figury zamiast części."
+    },
+    {
+      "media": "concepts/rejected/EQ-P0-take1.webp",
+      "title": "EQ-P0 · odrzucona pierwsza próba: za słabe różnice poziomów."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Unity CLI",
+      "status": "PASS",
+      "evidence": "unity 1.3.0, com.unity.pipeline 1.0.1, edytor 6000.6.12f1 gotowy na porcie 7800.",
+      "file": "data/preflight.json"
+    },
+    {
+      "name": "Unity MCP",
+      "status": "PASS po poprawce",
+      "evidence": "Wpis wskazywał katalog Unity\\ i zwracał „Not a Unity project”. Ścieżkę poprawiono; handshake stdio: unity-mcp 1.3.0, 44 grupy narzędzi. W bieżącej sesji lista narzędzi odświeży się po restarcie Claude Code.",
+      "file": "data/preflight.json"
+    },
+    {
+      "name": "Blender MCP",
+      "status": "PASS",
+      "evidence": "Odczyt sceny bez zmian (Camera, Cube, Light). Obróbka w osobnych procesach Blendera 5.3 w tle.",
+      "file": "data/preflight.json"
+    },
+    {
+      "name": "ComfyUI",
+      "status": "PASS",
+      "evidence": "0.47.0, PyTorch 2.14.1+cu130, RTX 5080 16 GB. 4 generacje Pixal3D i 31 FLUX zakończone sukcesem.",
+      "file": "data/concepts.json"
+    },
+    {
+      "name": "Asset Factory",
+      "status": "PASS",
+      "evidence": "doctor PASS, potem rzeczywista seria U01 (u01_factory.py).",
+      "file": "data/preflight.json"
+    },
+    {
+      "name": "Launcher studia",
+      "status": "PASS (statycznie)",
+      "evidence": "Payload PowerShell bez błędów parsowania, test Unity Pipeline launchera zwraca PASS. Pełne uruchomienie NOT RUN, bo wszystkie usługi już działały."
+    },
+    {
+      "name": "Import modelu do Unity",
+      "status": "PASS",
+      "evidence": "4 FBX, wysokość zgodna z definicją (±0,000 m), pivot na wysokości 0, środek X/Z 0.",
+      "file": "data/unity-build.json"
+    },
+    {
+      "name": "Materiały URP",
+      "status": "PASS",
+      "evidence": "URP Lit: BaseMap, BumpMap, MetallicGlossMap, OcclusionMap dla każdej rasy.",
+      "file": "data/unity-build.json"
+    },
+    {
+      "name": "Tworzenie prefabów",
+      "status": "PASS",
+      "evidence": "PF_Race_{Human,Orc,Undead,Werewolf}_Base z RaceBaseInstance i definicją Race_*.asset.",
+      "file": "data/unity-build.json"
+    },
+    {
+      "name": "Kompilacja C#",
+      "status": "PASS",
+      "evidence": "recompile_status completed, failed=false; konsola 0 błędów, 0 ostrzeżeń.",
+      "file": "data/test-unity.json"
+    },
+    {
+      "name": "Testy EditMode",
+      "status": "PASS",
+      "evidence": "15/15 (URP, definicje, materiały, skala, pivot, budżet trójkątów, sloty, build settings).",
+      "file": "data/tests-editmode.txt"
+    },
+    {
+      "name": "Smoke test PlayMode",
+      "status": "PASS",
+      "evidence": "1/1: scena U01_RaceLineup, 60 klatek, 4 ciała, kamera, brak nieoczekiwanych logów.",
+      "file": "data/tests-playmode.txt"
+    },
+    {
+      "name": "Wejście i wyjście z Play Mode",
+      "status": "PASS",
+      "evidence": "CLI start → 300 klatek w 0,825 s (~364 FPS w edytorze, nie build) → stop; konsola 0 błędów.",
+      "file": "data/playmode-probe.json"
+    },
+    {
+      "name": "Zrzut ekranu z Unity",
+      "status": "PASS",
+      "evidence": "15 renderów URP z kamer sceny + Game View z Play Mode.",
+      "file": "data/unity-capture.json"
+    },
+    {
+      "name": "Pełny smoke tools/test-unity.ps1",
+      "status": "PASS",
+      "evidence": "editor, compile, EditMode, PlayMode, console: 5/5.",
+      "file": "data/test-unity.json"
+    },
+    {
+      "name": "Dostępność assetów i koncepcji",
+      "status": "PASS",
+      "evidence": "4 bazy ras i 25 plansz w art/manifest.json; 31 wywołań FLUX i 4 Pixal3D zapisane z seedem, czasem i hashem.",
+      "file": "data/races.json"
+    },
+    {
+      "name": "Poprawność Git",
+      "status": "PASS",
+      "evidence": "main = origin/main na starcie (fast-forward niepotrzebny), brak zagnieżdżonego repo w Unity/, Library/Temp/csproj ignorowane, filtr czyści identyfikatory konta Unity, FBX bez lokalnej ścieżki. Weryfikacja push w HANDOFF.md."
+    },
+    {
+      "name": "Rigging, wagi, animacje",
+      "status": "NOT RUN",
+      "evidence": "Poza zakresem U01. Modele nie są oznaczone jako gotowe do animacji."
+    },
+    {
+      "name": "Retopologia i rozdzielenie włosów/ubioru",
+      "status": "NOT RUN",
+      "evidence": "Wymaga ręcznej pracy w Blenderze po decyzji właściciela."
+    },
+    {
+      "name": "Niezależny review innego agenta",
+      "status": "NOT RUN",
+      "evidence": "Do wykonania w kolejnej sesji."
+    },
+    {
+      "name": "Ręczna obsługa raportu w natywnym Mr. Mak",
+      "status": "NOT RUN",
+      "evidence": "Karta opublikowana skryptem; kliknięcia w aplikacji wykonuje właściciel."
+    }
+  ],
+  "changes": [
+    "Unity jest głównym silnikiem (D-012). Godot pozostaje archiwalnym prototypem; Godot MCP wyłączony z kopią do przywrócenia.",
+    "Unity MCP: poprawiona ścieżka projektu. Preferowane sterowanie przez Unity CLI; nowy smoke test tools/test-unity.ps1 i skill ds-unity-test.",
+    "Kod Unity: RaceBaseDefinition, RaceBaseInstance, EquipmentSlot (11 slotów), AnatomyFamily; postprocessor importu postaci; builder materiałów URP, prefabów, sceny staging i natywnych ujęć; 16 testów.",
+    "Pipeline postaci: kadr referencji → Pixal3D → Blender w tle (czyszczenie, skala, pivot, kanały) → FBX → Unity URP → prefab → staging → test → porównanie.",
+    "Koncepcje U01: 3 biomy, 3 wejścia lochów, 3 wnętrza, plansza świata; 3 lekkie, 3 średnie, 3 ciężkie zestawy, 3 zestawy broni, plansza progresji z czterech renderów.",
+    "Dokumentacja (AGENTS, CLAUDE, README, GDD, TDD, ART, DECISIONS, BACKLOG, PRODUCTION, INTEGRATIONS), .gitignore, filtr Git dla identyfikatorów konta Unity, eksport raportów dla identyfikatorów Uxx."
+  ],
+  "blockers": [
+    "Bazy nie są gotowe do riggingu: siatka trójkątna po remeshu (bez pętli krawędzi pod deformację), włosy, zarost i przepaska zlane z ciałem, brak szkieletu i wag.",
+    "Tył i bok są rekonstrukcją generatora z jednego przodu. Albedo z Pixal3D jest wyraźnie ciemniejsze od referencji (np. człowiek: mediana R 142 vs 213).",
+    "Poza: człowiek i ork blisko T-pose; nieumarły ma asymetryczne nadgarstki; wilkołak jest w A-pose ze zgiętymi łokciami. Automatyczna metryka pozy jest wiarygodna tylko dla prostych ramion.",
+    "Koncepcje FLUX Schnell: część plansz sprzętu pokazuje ubrane figury obok części (EQ-L2, EQ-M2), EQ-W3 nie ma szponów i cepa, DA-1 ma krzyż nad bramą do usunięcia. To propozycje kierunku, nie referencje produkcyjne.",
+    "Referencje ras pozostają prywatne; porównania referencja/model są tylko lokalnie i w paczce ZIP (decyzja U01-PUBLISH-REFS)."
+  ],
+  "next": [
+    "Właściciel ocenia każdą rasę osobno (ACCEPT/REVISE/REJECT) i wybiera kierunki biomu, lochu oraz zestawów sprzętu. MIX można opisać w uwadze z identyfikatorami.",
+    "U02 po decyzji: ręczna retopologia i rozdzielenie włosów/ubioru dla przyjętych ras, korekta pozy i albedo, szkielety rodzin anatomii, test deformacji w Unity.",
+    "Pierwsza próba modularna: jedno ciało, dwa wymienne sloty i jedno mocowanie broni z wybranego zestawu."
+  ],
+  "review_archive": "exports/review/DUNGEON_SOVEREIGN_U01_REVIEW.zip",
+  "review_files": [
+    {
+      "source": "reports/U01/data/preflight.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/U01/data/races.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/U01/data/concepts.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/U01/data/unity-build.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/U01/data/unity-capture.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/U01/data/test-unity.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/U01/data/tests-editmode.txt",
+      "group": "tests"
+    },
+    {
+      "source": "reports/U01/data/tests-playmode.txt",
+      "group": "tests"
+    },
+    {
+      "source": "reports/U01/data/playmode-probe.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/U01/native/human_front.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/human_side.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/human_back.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/orc_front.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/orc_side.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/orc_back.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/undead_front.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/undead_side.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/undead_back.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/werewolf_front.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/werewolf_side.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/native/werewolf_back.webp",
+      "group": "screenshots"
+    },
+    {
+      "source": "reports/U01/concepts/EQ-P2.webp",
+      "group": "concepts"
+    },
+    {
+      "source": "reports/U01/concepts/EQ-P3.webp",
+      "group": "concepts"
+    }
+  ]
+}
