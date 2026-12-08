@@ -81,7 +81,7 @@ namespace DungeonSovereign.Tests.EditMode
         public void EquipmentSlotsCoverTheWorkingList()
         {
             var names = System.Enum.GetNames(typeof(EquipmentSlot));
-            CollectionAssert.AreEquivalent(new[] { "Head", "Shoulders", "Chest", "Hands", "Wrists", "Waist", "Legs", "Feet", "Back", "MainHand", "OffHand" }, names);
+            CollectionAssert.AreEquivalent(new[] { "Head", "Shoulders", "Chest", "Hands", "Wrists", "Waist", "Legs", "Feet", "Back", "MainHand", "OffHand", "Ammunition" }, names);   // U07F: Ammunition (quiver, bolt case)
         }
     }
 }

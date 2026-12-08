@@ -1,28 +1,21 @@
-# Handoff · U06 / VISUAL FIRST: Death Sovereign, środowiska, głos władcy · 08.12.2026
+# Handoff · U07 / VISUAL PRODUCTION: Death Sovereign, sala tronowa, wyposażenie, głos · 09.12.2026
 
-**Agent:** Claude Code (Opus 5.5). **Baza Git:** `a2e3199` (koniec U05). Commit zamykający U06: hash i stan zdalny w GIT_INFO.md w paczce ZIP. **Status:** do odbioru właściciela i GD. Statusy to ocena wykonawcy. Rzeczywiste decyzje właściciela z U06 są w docs/DECISIONS.md (MIX → REVISE, zgoda na Chatterbox). Nic więcej nie zatwierdzono.
+**Agent:** Claude Code (Opus 5.5). **Baza Git:** `56fcc73` (koniec U06); checkpoint `8cee252`; commit zamykający i stan zdalny w GIT_INFO.md w paczce ZIP. **Status:** U07 **CZĘŚCIOWO** ukończony, do odbioru właściciela i GD. Statusy to ocena wykonawcy; ACCEPT_ART nadaje tylko właściciel. Rzeczywiste decyzje z briefu U07 zapisane w docs/DECISIONS.md.
 
 ## Odbiór
-- Raport: `reports/U06/index.html` (karta „U06”). Plansze `media/DS2_BOARD.webp` i `media/ENV_BOARD.webp`, próbki `audio/ORTHAN_REEL_EN.mp3` i `audio/ORTHAN_REEL_PL.mp3`.
-- Paczka GD: `exports/review/U06_REVIEW.zip`.
+- Raport: `reports/U07/index.html` (karta „U07”): plansza `media/DS3_BOARD.webp`, zrzuty Unity `media/TH_*`, `media/DM_*`, `media/EQ_*`, reele głosu `audio/REEL_[ABC]_[EN|PL].mp3`, porównanie wersji `audio/*_DRY|GAMEPLAY|CINEMATIC|POWER.mp3`.
+- Paczka GD: `exports/review/U07_REVIEW.zip`.
 
 ## Wynik
-- **Death Sovereign (A):**
-  - runda 1: 3 kierunki i MIX B + dzwon A;
-  - właściciel: **ART-004 REVISE** (zamknięty hełm-korona, oczy, miecz runiczny, szersze barki, aureola jako efekt; inspiracja Arthas/Lich King przy własnym projekcie);
-  - runda 2: A Frozen Death King, B Eternal Undead Emperor, C Dread Sovereign, każdy z postacią, hełmem i key artem; dla A także efekt mocy i test kamery strategicznej;
-  - rekomendacja: **A** (`DS2-A-FROZEN_s0`);
-  - **model 3D wstrzymany** do zatwierdzenia planszy.
-- **Środowiska (C):** 5 koncepcji (brama, sala tronowa, most żałobników, sanktuarium Dzwonu, krypta z kamery strategicznej). ART REVIEW REQUIRED.
-- **Dialogi (E):** `art/source/dialogue/DS_orthan_pack_v1.json`, 22 kwestie × EN/PL (intro, prowokacje, fazy walki, zwycięstwo, porażka, władca). Postać: Orthan Bezgłośny, Król Popielnego Dzwonu.
-- **Głos:**
-  - EN: Qwen3-TTS VoiceDesign (3 kandydatów, wybrany cand0 pomiarem F0) → Base 1.7B, klon dla 22 kwestii;
-  - PL: Chatterbox Multilingual z tej samej referencji;
-  - FFmpeg: rezonans hełmu, pogłos, -16 LUFS;
-  - podobieństwo mówcy do referencji: EN 0,93, PL 0,90;
-  - **odsłuch NOT RUN**.
-- **Postacie (B):** poprawki modeli **NOT RUN** w U06.
-- **Zasoby:** `tools/local_ai/gpu_guard.py` zastępuje brakujący GPU_RESOURCE_MANAGER; wyniki w `reports/U06/data/resources_summary.json`. TTS uruchamiany wyłącznie po `/free` ComfyUI.
+- **U07A referencja DS3:** 32 ujęcia FLUX (img2img z DS2-C, txt2img dla widoków, korekta 5 ujęć), korekta kolorów (czerwień → granat, złoto → srebro), plansza z paletą. MASTER `DS3-FINAL_s2_RC`. Widoki front/bok/tył mają inny hełm. ART REVIEW REQUIRED.
+- **U07B model 3D DS:** NOT RUN (czeka na DS3-REF i spójny arkusz widoków).
+- **U07C rig i animacje:** BLOCKED (`inbox/anim/quaternius` pusty; pobiera właściciel).
+- **U07D sala tronowa:** 25 modułów (`tools/blender/u07_throne_kit.py`), scena `Scenes/Dungeon/U07_ThroneHall.unity` (524 moduły, 32 światła): arena z kręgiem run, schody do 3,6 m, tarasy z posągami, tron na podeście 4 × 0,3 m, ekran i Popielny Dzwon, NavMesh, `BossArena` (3 fazy, spawny, siedzisko, kamera intro). ART REVIEW REQUIRED.
+- **U07E trasa domeny:** `Scenes/Dungeon/U07_DomainApproach.unity`: wielka brama, most nad otchłanią, sanktuarium Dzwonu, krypta królewska, NavMesh. ART REVIEW REQUIRED.
+- **U07F wyposażenie:** 20 elementów sztywnych (`tools/blender/u07_arms_kit.py`, `U07ArmsContent`), dane loot/BiS, 9 zestawów ze statusem ART REVIEW REQUIRED, lineup `Scenes/Characters/U07_ArmsLineup.unity`. Pancerze skinned: PLANNED. Poprawki ras: NOT RUN (nie ruszałem WIP krasnoluda i trolla).
+- **U07G głos:** A/B/C × 5 typów, EN (Qwen3-TTS VoiceDesign) i PL (Chatterbox), 120 wersji post. Rekomendacja pomiarowa **B** (spójność EN 0,88 / PL 0,82, rozpiętość tonu 10,8 st). Odsłuch NOT RUN, dubbing wstrzymany. Profil `art/source/voice/DS_voice_profiles_u07.json`, dialogi `art/source/dialogue/DS_orthan_pack_v2.json` (80 kwestii).
+- **U07H:** Music Director (Runtime/Audio, `U07MusicContent`) gotowy i przetestowany, nie umieszczony w scenach; pliki Suno lokalnie (RIGHTS UNVERIFIED). VFX, film i cinematic: NOT RUN.
+- **Koszty (PLN):** hipotetyczna wartość tokenów U07 111,65 PLN (cennik API, NBP 4,0913 z 08.12.2026); faktyczny dodatkowy koszt API 0 PLN; wartość kumulatywna projektu 981,47 PLN; subskrypcje NOT PROVIDED.
 
 ## Środowiska narzędzi (poza repo)
 - ComfyUI: `C:\AI\ComfyUI_windows_portable`, FLUX Schnell fp8, 127.0.0.1:8188.
@@ -32,42 +25,41 @@
   - wagi w `hf/` (3,0 GB, MIT);
   - uruchamiać z `HF_HOME=…\Chatterbox\hf HF_HUB_OFFLINE=1`.
   - Pobieranie z Hugging Face wymaga `truststore` (antywirus podmienia certyfikat TLS). Weryfikacji SSL nie wyłączam.
-- Polecenia:
+- Polecenia U07:
+  - `"$QWEN/.venv/Scripts/python.exe" -I tools/local_ai/u07_voice_factory.py design A B C`;
+  - `HF_HOME=$CB/hf HF_HUB_OFFLINE=1 "$CB/.venv/Scripts/python.exe" -I tools/local_ai/u07_voice_factory.py pl`;
+  - `"$CB/.venv/Scripts/python.exe" -I tools/local_ai/u07_voice_post.py select|plselect|post|metrics`;
+  - `python tools/local_ai/u07_ds_ref.py run [view…]` (ComfyUI; przy braku VRAM przy pustej kolejce: POST `/free`);
+  - `blender -b --factory-startup --python tools/blender/u07_throne_kit.py -- all` oraz `u07_arms_kit.py -- all`;
+  - Unity: `unity command --project-path "Unity/DUNGEON SOVEREIGN" script run --file AgentScripts/U07Env.cs --entry U07Env.Kit|Throne|Domain`, `AgentScripts/U07Arms.cs --entry U07Arms.Build|Lineup`, zrzuty `AgentScripts/U07Capture.cs`, `U07LineupShot.cs`, wydajność `U07Perf.cs`.
+- Polecenia U06:
   - `"$QWEN/.venv/Scripts/python.exe" tools/local_ai/u06_tts_qwen.py design 3 | clone <ref.wav>`;
   - `"$CB/.venv/Scripts/python.exe" -I tools/local_ai/u06_tts_chatterbox.py <ref.wav> [ID…]`;
   - `"$CB/.venv/Scripts/python.exe" -I tools/local_ai/u06_audio_post.py <ref.wav> <ve.pt>`.
 
 ## Zmienione pliki
-- Narzędzia: `tools/local_ai/gpu_guard.py`, `u06_factory.py`, `u06_clean.py`, `u06_mix_bells.py`, `u06_ds2.py`, `u06_tts_qwen.py`, `u06_tts_chatterbox.py`, `u06_audio_post.py`, `u06_report.py`.
-- Dane: `art/source/dialogue/DS_orthan_pack_v1.json`, `art/manifest.json` (U06-DS-CONCEPTS, U06-ENV-CONCEPTS, U06-DLG-DS-ORTHAN, U06-VO-DS-ORTHAN).
-- Dokumentacja: DECISIONS, ART, BACKLOG, CHANGELOG, HANDOFF, `.gitignore`.
-- Raport `reports/U06/*`: media webp, audio mp3, data.
-- Unity: bez zmian w U06.
+- Narzędzia: `tools/blender/u07_throne_kit.py`, `u07_arms_kit.py`, `tools/local_ai/u07_ds_ref.py`, `u07_voice_factory.py`, `u07_voice_post.py`, `gpu_guard.py`, `tools/art/u07_ds_recolor.py`, `tools/audio/u07_music_import.py`, `tools/cost_tracking/*`, `tools/report.py` (sekcja kosztów).
+- Unity: `U07ThroneBuilder`, `U07DomainBuilder`, `U07ArmsContent`, `U07EquipmentContent`, `U07MusicContent`, `U04CryptBuilder` (parametry BuildPiece), `BossArena`, Runtime/Audio, `AttachmentSockets`, `ItemTaxonomy`, `EquipmentSetDefinition`, `StatWeightsDefinition`, `CharacterInstance`, `EquipmentDefinition`, `EquipmentSlot`; testy `U07*Tests`, `RaceBaseAssetTests` (slot Ammunition); asmdef Editor + Unity.AI.Navigation.
+- Dane i dokumentacja: `art/manifest.json`, `art/source/voice`, `art/source/dialogue`, `art/source/music`, DECISIONS, BACKLOG, ART, ENVIRONMENT, EQUIPMENT (nowy), CHANGELOG, AGENTS/CLAUDE (koszty i GPU), skille handoff i visual-review.
 
-## Testy (rzeczywiste, 08.12.2026)
-- `tools/test-unity.ps1`: edytor, kompilacja i konsola (0 błędów) PASS; **EditMode 68/68 PASS**; **PlayMode 5/5 PASS** (Unity bez zmian, test regresji).
-- TTS: 3 + 22 + 22 pliki wygenerowane, metryki w `reports/U06/data/voice_metrics.json`.
-- NOT RUN:
-  - odsłuch człowieka i ASR;
-  - poprawki postaci;
-  - scena środowiska w Unity;
-  - niezależny review.
-- BLOCKED: model 3D Death Sovereign (decyzja właściciela) i animacje (Quaternius).
+## Testy (rzeczywiste, 09.12.2026)
+- `tools/test-unity.ps1`: edytor, kompilacja, konsola PASS; **EditMode 97/97**; **PlayMode 5/5**.
+- U07ThroneTests 9/9, U07DomainTests 5/5, U07ArmsTests 3/3, U07EquipmentTests 5/5, U07MusicTests 7/7, regresja U04CryptTests 10/10.
+- Wydajność w edytorze (1080p, 120 klatek): tron 2,78 ms (p95 4,21), domena 1,89 ms, krypta 3,99 ms (`reports/U07/data/perf_editor.json`).
+- GPU: 9 zadań, 0 równoległych, szczyt VRAM 15,1 GB, maks. 72 °C (`reports/U07/data/resources_summary.json`).
+- NOT RUN: odsłuch, build gracza, film z rozgrywki, niezależny review, model 3D DS. BLOCKED: animacje.
 
 ## Znane problemy
-- FLUX Schnell przy inpaintingu wpisuje w maskę nowy tekst, więc pseudo-podpisy przycinam. Część renderów ma znaki wodne z danych treningowych; takich ujęć nie wybieram.
-- Wariant A ma metalową, czaszkopodobną zasłonę twarzy. Właściciel kazał usunąć „odsłoniętą czaszkę”, więc trzeba ocenić, czy zasłona jest dopuszczalna. C ma pazurzaste sabatony.
-- W PL kilka kwestii ma wyższy ton (F0 > 110 Hz: AMBIENT_01, PHASE_02, TAUNT_01, TAUNT_03, VICTORY_03). Wymaga odsłuchu.
-- Zbliżenia hełmów to crop + img2img, a nie nowe projekty; detal jest ograniczony rozdzielczością źródła.
-- Z U05 pozostaje: walka w wyprawie jako pauza, UI IMGUI (TECHNICAL PLACEHOLDER).
+- Broń w pozie A wisi ostrzem w dół (kalibracja chwytu z animacjami); hełm i naramienniki ogra odstają.
+- Sala tronowa ~2 mln trójkątów bez LOD; światło monochromatyczne; posągi bryłowate.
+- FLUX Schnell: brak aureoli, pseudo-podpisy, czerwień i złoto wracają w img2img; brzegi płaszcza w MASTER nadal lekko bordowe.
+- B_anger EN: mediana F0 262 Hz (krzyk); DRY PL do -17 LUFS.
 
 ## Następne kroki
-1. Wybory z raportu: DS2-VARIANT, ENV-U06, VOICE-ORTHAN, CHARACTER-FIX. Zapis do DECISIONS.
-2. Po wyborze DS2: referencja produkcyjna przód/bok/tył (`character-sheet-pipeline`), potem model 3D (TRELLIS.2 lokalnie + Blender) i osobna akceptacja modelu.
-3. Po odsłuchu: import głosu do Unity (dane dialogów + AudioClip + wyzwalacze); wybrane środowisko do sceny; poprawka dłoni ogra i głowy orka.
+1. Decyzje z raportu U07: VOICE-U07, VOICE-POST, DS3-REF, ENV-U07, EQUIP-U07, ANIM-SOURCE → DECISIONS.
+2. Po DS3-REF: spójny arkusz front/bok/tył → model 3D DS (części, UV, PBR, LOD, prefab) → porównanie i akceptacja; po pobraniu biblioteki animacji: rig i 15 animacji.
+3. Dubbing wybranym głosem i import do Unity; VFX aureoli/mgły, Music Director w scenach, pancerze skinned, build i film.
 
 ## Lokalne (poza Git)
-- `reports/U06/concepts/` (PNG FLUX, ok. 160 plików) i `reports/U06/audio/raw/` (WAV i kandydaci głosu).
-- Nie ruszane, czekają na decyzję właściciela:
-  - pliki krasnoluda U02 (`Art/Characters/Bodies/Dwarf`, `PF_Body_Dwarf`, `Race_Dwarf`, `Body_Dwarf`);
-  - `M_Troll.mat` i `M_Troll_RawAlbedo.mat`.
+- `reports/U07/concepts/` (PNG FLUX i plansza), `reports/U07/unity/` (PNG z Unity), `reports/U07/audio/raw/` i `audio/post/` (WAV, 120 MP3), `Audio/Music/Local/` (Suno), `.local/u07/` (.blend).
+- Nie ruszane: pliki krasnoluda U02 (`Art/Characters/Bodies/Dwarf`, `PF_Body_Dwarf`, `Race_Dwarf`, `Body_Dwarf`) oraz `M_Troll.mat`, `M_Troll_RawAlbedo.mat`.

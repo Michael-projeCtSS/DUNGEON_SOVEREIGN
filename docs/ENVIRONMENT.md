@@ -52,3 +52,9 @@ Obrót tylko co 90° (`DungeonGrid.SnapYaw`). Testy `U04CryptTests.DemoModulesSn
 
 - `StrategyCameraController`: obrót 360°, płynny zoom 0,8–90 m bez sztucznego limitu, przesuw, nachylenie 8–85°. Widoki: strategiczny, taktyczny, bliski.
 - `WallCutaway`: moduł zasłaniający (ściana, narożnik, pilaster, przejście, portal), którego strona pomieszczenia jest odwrócona od kamery i który stoi między kamerą a punktem obserwacji, renderuje tylko cień. Rekwizyty na ścianie znikają razem z nią.
+
+## U07 · kit tronowy i domena
+- Generator: `tools/blender/u07_throne_kit.py` (na bibliotece U04; materiały zimne, emisja `U07_IceRune/IceFlame/IceGlass`). Wyjście: `Art/Environment/Throne/<ID>/`, prefaby `PF_U07_<ID>` (`U07ThroneBuilder.BuildKit`).
+- Wysokie ściany 10 m (`WALL_TALL`, `WALL_TALL_WINDOW` = 2 krawędzie, `WALL_TALL_TOP` nad PORTAL/PASSAGE z U04), `TERRACE` piętrowany co 1,2 m, `STAIRS_GRAND` 5×2 komórek, `FLOOR_RUNE_RING` 3×3 (znacznik fazy), `THRONE` (podest 4 × 0,3 m), `THRONE_SCREEN` 7 krawędzi, `GATE_GRAND` 5 krawędzi z kratą `Gate`, `BRIDGE_SPAN` 3×2, `BRIDGE_PIER`, `ALTAR_ASH`, `BELL_FRAME`.
+- Kamera: yaw 0 = kamera po stronie −Z patrzy na +Z.
+- Sceny: `U07_ThroneHall` (`U07ThroneBuilder.BuildScene`), `U07_DomainApproach` (`U07DomainBuilder.BuildScene`); NavMesh zapisany obok sceny; `BossArena` trzyma kotwice faz, spawnów, tronu i kamery intro.

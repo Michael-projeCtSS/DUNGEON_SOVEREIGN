@@ -130,3 +130,25 @@ Rutynowe decyzje wykonawcy:
 - znak wodny Perth w wyjściu Chatterboxa zostaje (oznacza audio jako wygenerowane przez AI);
 - pseudo-podpisy FLUX przycinam, bo inpainting Schnella wpisuje w maskę nowy tekst;
 - `gpu_guard.py` zastępuje brakujący w repo GPU_RESOURCE_MANAGER.
+
+## U07 · VISUAL PRODUCTION, DEATH SOVEREIGN & AUDIO IDENTITY · 08.12.2026
+Decyzje właściciela (brief U07, rzeczywiste odpowiedzi):
+- **DS2-VARIANT: C jako baza** + lodowobłękitna kolorystyka i efekty magiczne z A.
+- **DS2-DARKNESS: INCREASE** (stal bliższa czerni, srebrne krawędzie, ograniczona poświata, czarna mgła, aureola tylko przy mocy).
+- **ENV-U06: wszystkie koncepcje przyjęte jako koncepcje.**
+- **ART-004: produkcja dozwolona** (referencja, model, środowiska, wyposażenie, animacje); akceptacja gotowego modelu przed sceną pozostaje osobną bramką.
+- **VOICE-ORTHAN: REVISE PL i EN** — głos U06 „zbyt zwyczajny, monotonny i nudny”; nowe tożsamości A/B/C, bez masowego dubbingu przed wyborem.
+- **COST_TRACKING i GPU_RESOURCE_MANAGER: obowiązkowe** (AGENTS.md).
+- Nie wracamy do odrzuconych wariantów (odsłonięta czaszka, broda, dzwony na pancerzu, glewia).
+
+### U07 · propozycje wyborów do importu (z raportu, NIE zatwierdzone)
+- VOICE-U07 (A, B rekomendacja pomiarowa, C, REVISE); VOICE-POST (GAMEPLAY, CINEMATIC, DRY);
+- DS3-REF (ACCEPT, REVISE, REJECT); ENV-U07 (ACCEPT_ART, REVISE); EQUIP-U07 (ACCEPT_ART, REVISE);
+- ANIM-SOURCE (QUATERNIUS, MIXAMO, OTHER).
+
+Rutynowe decyzje wykonawcy:
+- wyposażenie sztywne proceduralnie w Blenderze zamiast image-to-3D (przedmioty Pixal3D z U02 odrzucone za jakość);
+- odstępstwa DS2 (czerwień → granat, złoto → srebro) nałożone deterministyczną korektą kolorów, bo FLUX Schnell img2img ich nie usuwa;
+- podest tronu: 4 stopnie po 0,3 m (walka fazy 3 na podeście dostępna dla drużyny);
+- w repo tylko WebP i wybrane MP3; PNG z Unity, pełne wersje głosów i pliki Suno lokalnie;
+- `/free` ComfyUI przed zadaniem FLUX, gdy kolejka pusta, a model z poprzedniego zadania zajmował VRAM.

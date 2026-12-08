@@ -137,3 +137,13 @@ Otwarte:
 4. Poprawki postaci z audytu U05 (ogr, ork, krasnoludka, nieumarła): NOT RUN w U06. Scena lineup na koniec prac nad postaciami.
 5. Brakujące koncepcje U05: 4 archetypy, Król Wojownik, HUD.
 6. Lokalny ASR (np. Whisper) do automatycznej kontroli zrozumiałości próbek: opcjonalnie, wymaga zgody na instalację.
+
+## U07 · VISUAL PRODUCTION · CZĘŚCIOWO, DO ODBIORU (09.12.2026)
+Zrobione: U07D sala tronowa, U07E trasa domeny (4 lokacje w jednej scenie), U07F wyposażenie sztywne 20/9 zestawów, U07G Voice Factory A/B/C EN/PL, U07H Music Director (bez scen), koszty i GPU guard, U07A referencja DS3 (ART REVIEW REQUIRED).
+Pozostało:
+1. Decyzje właściciela z raportu U07 (VOICE-U07, DS3-REF, ENV-U07, EQUIP-U07, ANIM-SOURCE).
+2. U07B model 3D DS: spójny arkusz front/bok/tył z hełmem MASTER → TRELLIS.2/Pixal3D → Blender (części: miecz, hełm, płaszcz, pancerz), UV, PBR, LOD, prefab URP, porównanie z referencją, akceptacja.
+3. U07C rig + 15 animacji (BLOCKED: biblioteka CC0/Mixamo pobierana przez właściciela), kalibracja chwytu broni.
+4. U07F pancerze skinned (napierśniki, rękawice, pasy, spodnie, buty, peleryny), topory dwuręczne, tarcze, kołczany; nadpisania socketów dla ogra, trolla, gnoma.
+5. U07G dubbing 80 kwestii wybranym głosem i import do Unity; U07H VFX aureoli i mgły, światło mniej monochromatyczne, Music Director w scenach, film z rozgrywki, cinematic PoC.
+6. U07I build gracza, pomiar FPS/pamięci w buildzie, LOD modułów tronu (~2 mln trójkątów).

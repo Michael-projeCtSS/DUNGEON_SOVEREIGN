@@ -1,0 +1,5 @@
+[
+{"scene":"U07_ThroneHall","frames":120,"ms_mean":2.78,"ms_p95":4.21,"renderers":531,"lights":32,"tris":1994640,"mono_mb":107,"allocated_mb":1876,"gfx_mb":1231},
+{"scene":"U07_DomainApproach","frames":120,"ms_mean":1.89,"ms_p95":3.21,"renderers":311,"lights":27,"tris":983056,"mono_mb":119,"allocated_mb":1884,"gfx_mb":1294},
+{"scene":"U04_CryptDemo","frames":120,"ms_mean":3.99,"ms_p95":6.75,"renderers":429,"lights":51,"tris":1051253,"mono_mb":117,"allocated_mb":1765,"gfx_mb":1240}
+]

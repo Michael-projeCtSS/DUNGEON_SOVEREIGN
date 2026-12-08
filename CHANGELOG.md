@@ -1,5 +1,15 @@
 # Historia zmian
 
+## U07 · VISUAL PRODUCTION: Death Sovereign, sala tronowa, wyposażenie, głos · 08–09.12.2026 (częściowo)
+
+- Sala tronowa (U07D): 25 modułów kitu w standardzie U04, scena `U07_ThroneHall` z NavMesh i `BossArena` (3 fazy). Trasa domeny (U07E): brama, most, sanktuarium Dzwonu, krypta królewska (`U07_DomainApproach`).
+- Wyposażenie (U07F): 20 elementów sztywnych (broń, tarcze, hełmy, naramienniki) dla 9 zestawów; sockety barków, lustrzane naramienniki, skala socketu; dane loot/BiS; lineup 9 ras.
+- Voice Factory (U07G): głosy A/B/C, 5 typów próbek, EN (Qwen3-TTS) i PL (Chatterbox), wersje DRY/GAMEPLAY/CINEMATIC/POWER, profile i 80 kwestii EN/PL. Odsłuch NOT RUN.
+- Music Director (U07H): shuffle bag, priorytety, crossfade, ducking, szyny; OST z prawami RIGHTS UNVERIFIED tylko lokalnie.
+- Referencja DS3 (U07A): 32 ujęcia FLUX, korekta kolorów, plansza. Model 3D (U07B) NOT RUN, animacje (U07C) BLOCKED.
+- COST_TRACKING i GPU_RESOURCE_MANAGER; testy EditMode 97/97, PlayMode 5/5.
+- Raport `reports/U07/index.html`, paczka `exports/review/U07_REVIEW.zip`.
+
 ## U06 · VISUAL FIRST: Death Sovereign, środowiska, głos władcy · 08.12.2026
 
 - Death Sovereign, runda 1: 3 kierunki (dzwon, aureola, kostnica), popiersia, key arty, MIX B + dzwon A. Właściciel: REVISE.

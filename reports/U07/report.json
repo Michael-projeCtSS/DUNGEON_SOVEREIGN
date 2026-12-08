@@ -1,0 +1,536 @@
+{
+ "title": "U07 · VISUAL PRODUCTION: Death Sovereign, sala tronowa, wyposażenie i nowa tożsamość głosu",
+ "version": "DUNGEON SOVEREIGN · U07 (częściowo ukończony)",
+ "status": "Do odbioru, CZĘŚCIOWO. Gotowe: sala tronowa (U07D) i trasa domeny (U07E) w Unity z NavMesh i testami, 20 elementów wyposażenia na socketach (U07F), Voice Factory A/B/C EN/PL (U07G), Music Director (U07H), koszty i GPU guard. Referencja DS3 (U07A): ART REVIEW REQUIRED. Model 3D DS (U07B), rig i animacje (U07C): NOT RUN. Animacje: BLOCKED (biblioteka CC0 do pobrania przez właściciela).",
+ "workspace_card": true,
+ "review_archive": "exports/review/U07_REVIEW.zip",
+ "summary": "U07 przeniósł produkcję z koncepcji do rzeczywistych scen. Sala tronowa jest zbudowana wyłącznie z 25 modułów kitu (standard U04, siatka 2 m, poziomy 1,2 m): arena z kręgiem run, trzy biegi schodów do 3,6 m, tarasy z posągami, tron na dostępnym podeście, ekran tronowy z Popielnym Dzwonem, NavMesh i kotwice walki trzyfazowej. Trasa domeny łączy wielką bramę, most nad otchłanią, sanktuarium Dzwonu i kryptę królewską. Wyposażenie: 20 proceduralnych elementów sztywnych dla 9 zestawów, podpiętych przez sockety do 9 ras (pancerze skinned: PLANNED). Głos: trzy tożsamości (A Zamarznięty Monarcha, B Pradawny Cesarz Śmierci, C Władca Grozy) w 5 typach próbek EN i PL, z wersjami DRY/GAMEPLAY/CINEMATIC/POWER; pomiar wskazuje B, decyzja po odsłuchu. Referencja produkcyjna DS3 powstała, ale widoki front/bok/tył nie są spójne z ujęciem MASTER, więc model 3D nie został uruchomiony. Wszystkie oceny artystyczne mają status ART REVIEW REQUIRED; ACCEPT_ART nadaje tylko właściciel.",
+ "lead": [
+  {
+   "media": "media/DS3_BOARD.webp",
+   "title": "DS3: referencja produkcyjna Death Sovereigna (MASTER 3/4 po korekcie kolorów, hełm, ciemna scena, front/bok/tył, miecz, materiały, paleta)."
+  },
+  {
+   "media": "media/TH_03_from_entrance_low.webp",
+   "title": "Sala tronowa w Unity (URP, rzeczywista scena z modułów kitu)."
+  },
+  {
+   "media": "media/EQ_01_lineup.webp",
+   "title": "Wyposażeni bohaterowie: 9 zestawów na socketach."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Moduły kitu U07 (tron + domena)",
+   "value": "25"
+  },
+  {
+   "label": "Moduły w scenie sali tronowej",
+   "value": "524"
+  },
+  {
+   "label": "Elementy wyposażenia (sztywne)",
+   "value": "20 / 9 zestawów"
+  },
+  {
+   "label": "Próbki głosu",
+   "value": "33 EN + 30 PL → 120 wersji post"
+  },
+  {
+   "label": "Kwestie dialogowe",
+   "value": "80 · EN/PL"
+  },
+  {
+   "label": "Testy EditMode / PlayMode",
+   "value": "97/97 · 5/5"
+  },
+  {
+   "label": "Czas klatki (edytor, 1080p) tron / domena",
+   "value": "2,8 / 1,9 ms"
+  },
+  {
+   "label": "Zadania GPU (sekwencyjnie)",
+   "value": "9 · 0 równoległych"
+  },
+  {
+   "label": "Faktyczny dodatkowy koszt API",
+   "value": "0 PLN"
+  },
+  {
+   "label": "Hipotetyczna wartość tokenów U07",
+   "value": "111.65 PLN"
+  },
+  {
+   "label": "Wartość kumulatywna (hipotet.)",
+   "value": "981.47 PLN"
+  }
+ ],
+ "captures": [
+  {
+   "media": "media/U06_DS2_BOARD.webp",
+   "title": "PRZED: plansza DS2 z U06 (warianty A/B/C, wybór C + kolorystyka A)."
+  },
+  {
+   "media": "media/DS3-FINAL_s2.webp",
+   "title": "DS3 przed korektą kolorów: FLUX img2img zachowuje czerwony tabard i złotą linkę z C."
+  },
+  {
+   "media": "media/DS3-FINAL_s2_RC.webp",
+   "title": "DS3 MASTER po korekcie: granat zamiast czerwieni, srebro zamiast złota (edycja kolorów, bez generowania)."
+  },
+  {
+   "media": "media/DS3-HELM_s0.webp",
+   "title": "Hełm-korona: wizjer, lodowe oczy, srebrne krawędzie."
+  },
+  {
+   "media": "media/DS3-TURNAROUND_s1_RC.webp",
+   "title": "Przód, bok, tył (txt2img): proporcje i płaszcz; hełm różni się od MASTER."
+  },
+  {
+   "media": "media/DS3-DARKSCENE_s0_RC.webp",
+   "title": "Czytelność w ciemnej scenie."
+  },
+  {
+   "media": "media/DS3-POWER_s0_RC.webp",
+   "title": "Stan mocy: aureola nie powstała w FLUX, będzie efektem VFX."
+  },
+  {
+   "media": "media/DS3-FRONT_s2.webp",
+   "title": "Odrzucone ujęcie txt2img: inny hełm (rogi) niż DS2-C."
+  },
+  {
+   "media": "media/DS3-SWORD_s2.webp",
+   "title": "Studium miecza (txt2img, generyczne ostrze)."
+  },
+  {
+   "media": "media/DS3-ARMOUR_s0.webp",
+   "title": "Studium elementów pancerza."
+  },
+  {
+   "media": "media/DS3-MATERIALS_s1.webp",
+   "title": "Studium materiałów."
+  },
+  {
+   "media": "media/TH_01_overview.webp",
+   "title": "Sala tronowa: widok strategiczny (cutaway ścian)."
+  },
+  {
+   "media": "media/TH_03_from_entrance_low.webp",
+   "title": "Od wejścia: arena, trzy biegi schodów, tarasy z posągami, tron i ekran."
+  },
+  {
+   "media": "media/TH_04_arena_tactical.webp",
+   "title": "Arena (faza 1) z kręgiem run i drużyną dla skali."
+  },
+  {
+   "media": "media/TH_05_stairs_terraces.webp",
+   "title": "Schody główne, schody boczne i tarasy (faza 2)."
+  },
+  {
+   "media": "media/TH_06_throne_close.webp",
+   "title": "Tron na czterostopniowym podeście (faza 3, podest dostępny dla drużyny)."
+  },
+  {
+   "media": "media/TH_07_throne_screen_bell.webp",
+   "title": "Ekran tronowy z wieżami i pękniętym Popielnym Dzwonem."
+  },
+  {
+   "media": "media/TH_08_terrace_statues.webp",
+   "title": "Posągi królów na tarasach."
+  },
+  {
+   "media": "media/TH_09_party_scale.webp",
+   "title": "Skala: drużyna U03/U03F przy wejściu (postacie z wcześniejszych sprintów)."
+  },
+  {
+   "media": "media/TH_10_side_orbit.webp",
+   "title": "Ujęcie z boku."
+  },
+  {
+   "media": "media/DM_01_overview.webp",
+   "title": "Domena: brama, most nad otchłanią, sanktuarium, krypta królewska (jedna przechodnia trasa)."
+  },
+  {
+   "media": "media/DM_03_gate_outside.webp",
+   "title": "Wielka brama od zewnątrz."
+  },
+  {
+   "media": "media/DM_04_bridge_chasm.webp",
+   "title": "Most z filarami nad otchłanią."
+  },
+  {
+   "media": "media/DM_05_bridge_walk.webp",
+   "title": "Na moście."
+  },
+  {
+   "media": "media/DM_06_sanctuary_bell.webp",
+   "title": "Sanktuarium Popielnego Dzwonu."
+  },
+  {
+   "media": "media/DM_07_altar_close.webp",
+   "title": "Ołtarz z reliefem pękniętego dzwonu."
+  },
+  {
+   "media": "media/DM_08_royal_crypt.webp",
+   "title": "Krypta królewska (kit U04 + posąg U07)."
+  },
+  {
+   "media": "media/EQ_01_lineup.webp",
+   "title": "U07F: 9 bohaterów z elementami zestawów na socketach (broń, tarcze, hełmy, naramienniki); poza A, bez animacji."
+  },
+  {
+   "media": "media/EQ_10_hero.webp",
+   "title": "Wojownik · Bastion (człowiek)"
+  },
+  {
+   "media": "media/EQ_11_hero.webp",
+   "title": "Paladyn · Strażnik Świtu (człowiek)"
+  },
+  {
+   "media": "media/EQ_12_hero.webp",
+   "title": "Mag · Planetarium (wysoki elf, U03)"
+  },
+  {
+   "media": "media/EQ_13_hero.webp",
+   "title": "Kapłan · Czuwanie (krasnoludka)"
+  },
+  {
+   "media": "media/EQ_14_hero.webp",
+   "title": "Łowca · Tropiciel (troll)"
+  },
+  {
+   "media": "media/EQ_15_hero.webp",
+   "title": "Łotrzyk · Nocne Szkło (gnom)"
+  },
+  {
+   "media": "media/EQ_16_hero.webp",
+   "title": "Nieumarły wojownik · Grobowa Stal"
+  },
+  {
+   "media": "media/EQ_17_hero.webp",
+   "title": "Nieumarły mag · Popielna Zasłona"
+  },
+  {
+   "media": "media/EQ_18_hero.webp",
+   "title": "Elitarna gwardia władcy (ogr): hełm i naramienniki odstają, znany problem"
+  }
+ ],
+ "choices": [
+  {
+   "id": "VOICE-U07",
+   "title": "Głos Death Sovereigna (po odsłuchu reeli EN/PL)",
+   "options": [
+    {
+     "id": "A",
+     "title": "A · Zamarznięty Monarcha",
+     "description": "Spójność EN 0,83 / PL 0,76, rozpiętość tonu 9,3 st.",
+     "media": "audio/REEL_A_EN.mp3"
+    },
+    {
+     "id": "B",
+     "title": "B · Pradawny Cesarz Śmierci (rekomendacja pomiarowa)",
+     "description": "Spójność EN 0,88 / PL 0,82, rozpiętość 10,8 st (najmniej monotonny). Ryzyko: krzyk w anger EN ucieka w górę.",
+     "media": "audio/REEL_B_EN.mp3"
+    },
+    {
+     "id": "C",
+     "title": "C · Władca Grozy",
+     "description": "Spójność EN 0,87 / PL 0,83, rozpiętość 8,9 st, najwyższy ton bazowy (152 Hz).",
+     "media": "audio/REEL_C_EN.mp3"
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Opisz, czego brakuje (barwa, tempo, wersja post)."
+    }
+   ]
+  },
+  {
+   "id": "VOICE-POST",
+   "title": "Wersja postprodukcji do gry",
+   "options": [
+    {
+     "id": "GAMEPLAY",
+     "title": "GAMEPLAY jako domyślna",
+     "description": "Lekki pogłos i warstwa oktawy, -16 LUFS.",
+     "media": "audio/B_calm_EN_GAMEPLAY.mp3"
+    },
+    {
+     "id": "CINEMATIC",
+     "title": "CINEMATIC dla cutscen",
+     "description": "Długi pogłos, warstwa „duszy”, -18 LUFS.",
+     "media": "audio/B_calm_EN_CINEMATIC.mp3"
+    },
+    {
+     "id": "DRY",
+     "title": "DRY (bez efektów)",
+     "description": "Master po kompresji, -16 LUFS.",
+     "media": "audio/B_calm_EN_DRY.mp3"
+    }
+   ]
+  },
+  {
+   "id": "DS3-REF",
+   "title": "Referencja produkcyjna DS3 (bramka ART-004 przed modelem 3D)",
+   "options": [
+    {
+     "id": "ACCEPT",
+     "title": "Przyjmij MASTER + hełm",
+     "description": "Model 3D według MASTER 3/4 i zbliżenia hełmu; front/bok/tył tylko dla proporcji.",
+     "media": "media/DS3-FINAL_s2_RC.webp"
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Np. spójny arkusz front/bok/tył z hełmem MASTER (paint-over), inny miecz, kolor płaszcza."
+    },
+    {
+     "id": "REJECT",
+     "title": "Odrzuć",
+     "description": "Wróć do planszy DS2."
+    }
+   ]
+  },
+  {
+   "id": "ENV-U07",
+   "title": "Sala tronowa i trasa domeny (bramka ART-004: model w silniku)",
+   "options": [
+    {
+     "id": "ACCEPT_ART",
+     "title": "Akceptuję jako bazę",
+     "description": "Dalej: VFX, światło, detal posągów.",
+     "media": "media/TH_03_from_entrance_low.webp"
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Np. mniej monochromatyczne światło, bogatsze posągi, wyższy ekran."
+    }
+   ]
+  },
+  {
+   "id": "EQUIP-U07",
+   "title": "Wyposażenie U07F (broń, tarcze, hełmy, naramienniki)",
+   "options": [
+    {
+     "id": "ACCEPT_ART",
+     "title": "Akceptuję kierunek",
+     "description": "Dalej: pancerze skinned (napierśniki, spodnie, buty, peleryny) i dopasowanie do rodzin sylwetek.",
+     "media": "media/EQ_01_lineup.webp"
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Wskaż zestawy lub elementy do zmiany."
+    }
+   ]
+  },
+  {
+   "id": "ANIM-SOURCE",
+   "title": "Źródło animacji Death Sovereigna (U07C)",
+   "options": [
+    {
+     "id": "QUATERNIUS",
+     "title": "Quaternius UAL 1+2 (CC0)",
+     "description": "Właściciel pobiera ręcznie do inbox/anim/quaternius; retarget Humanoid + korekty."
+    },
+    {
+     "id": "MIXAMO",
+     "title": "Mixamo",
+     "description": "Pobranie przez właściciela (konto Adobe); surowe pliki tylko lokalnie."
+    },
+    {
+     "id": "OTHER",
+     "title": "Inne",
+     "description": "Opisz."
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "U07D: kit sali tronowej (25 modułów) z tools/blender/u07_throne_kit.py, prefaby URP, scena U07_ThroneHall z NavMesh, BossArena (3 fazy, spawny, siedzisko tronu, kamera intro), HUD z punktami widokowymi.",
+  "U07E: moduły GATE_GRAND, BRIDGE_SPAN, BRIDGE_PIER, ALTAR_ASH, BELL_FRAME; scena U07_DomainApproach (brama, most, sanktuarium, krypta) jako jedna trasa.",
+  "U04CryptBuilder: BuildPiece sparametryzowany (folder, prefiks, kolor LightIce) bez zmiany zachowania krypty (testy U04 10/10).",
+  "U07F: 20 elementów sztywnych z tools/blender/u07_arms_kit.py; dane EquipmentDefinition (slot, rodzaj broni, ręce, sockety, rzadkość, poziom, statystyki) podpięte do 9 zestawów; sockety barków, lustrzane naramienniki, skala socketu per ciało; scena U07_ArmsLineup.",
+  "U07G: Voice Factory (Qwen3-TTS VoiceDesign EN, Chatterbox PL), wybór ujęć po spójności i dryfie F0, łańcuch DRY/GAMEPLAY/CINEMATIC/POWER, profile głosów i 80 kwestii EN/PL.",
+  "U07H: Music Director (shuffle bag, priorytety, crossfade, ducking, szyny), katalog OST z prawami RIGHTS UNVERIFIED; pliki Suno tylko lokalnie.",
+  "U07A: 27 ujęć FLUX + korekta 5 ujęć, deterministyczna korekta kolorów (tools/art/u07_ds_recolor.py), plansza DS3.",
+  "COST_TRACKING (tools/cost_tracking) i GPU_RESOURCE_MANAGER (gpu_guard.heavy_job: blokada, RAM, commit, VRAM, temperatura, moc, dysk)."
+ ],
+ "blockers": [
+  "U07B model 3D Death Sovereigna: NOT RUN. Do img→3D potrzebny spójny arkusz przód/bok/tył z hełmem MASTER; obecne widoki txt2img mają inny hełm (decyzja DS3-REF).",
+  "U07C animacje: BLOCKED. inbox/anim/quaternius jest pusty; pobranie biblioteki CC0 lub Mixamo wymaga właściciela.",
+  "Odsłuch głosów: NOT RUN (wymagany człowiek). Masowy dubbing wstrzymany do wyboru głosu.",
+  "Chwyt broni: w pozie A broń wisi ostrzem w dół; orientację socketów dłoni skalibrować z animacjami.",
+  "Dopasowanie hełmu i naramienników do ogra (i innych dużych sylwetek): odstają. Potrzebne nadpisania socketów per rodzina anatomii.",
+  "Sala tronowa: ~2 mln trójkątów bez LOD modułów; światło dość monochromatyczne; posągi proceduralne są bryłowate.",
+  "FLUX Schnell img2img nie usuwa czerwieni ani złota i dodaje pseudo-podpisy; aureola mocy nie powstała (będzie VFX).",
+  "Build gracza: NOT RUN w U07. Pomiar wydajności tylko w edytorze."
+ ],
+ "next": [
+  "Decyzje: VOICE-U07, DS3-REF, ENV-U07, EQUIP-U07, ANIM-SOURCE.",
+  "Po DS3-REF: spójny arkusz front/bok/tył → model 3D DS (TRELLIS.2/Pixal3D + Blender, części: miecz, hełm, płaszcz, pancerz; UV, PBR, LOD, prefab URP).",
+  "Po wyborze głosu: dubbing 80 kwestii EN/PL i import do Unity; po pobraniu biblioteki: rig i 15 animacji, chwyt broni, VFX aureoli i mgły, Music Director w scenach, film z rozgrywki."
+ ],
+ "review_files": [
+  {
+   "source": "reports/U07/data/test-unity.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U07/data/perf_editor.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U07/data/resources_summary.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U07/data/gpu_jobs.jsonl",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U07/data/voice_metrics.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U07/data/voice_select_en.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U07/data/voice_select_pl.json",
+   "group": "tests"
+  },
+  {
+   "source": "art/source/voice/DS_voice_profiles_u07.json",
+   "group": "tests"
+  },
+  {
+   "source": "art/source/dialogue/DS_orthan_pack_v2.json",
+   "group": "tests"
+  },
+  {
+   "source": "art/source/music/ost_catalog.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/costs/token_costs.json",
+   "group": "tests"
+  }
+ ],
+ "tests": [
+  {
+   "name": "Unity: kompilacja, EditMode, PlayMode, konsola (tools/test-unity.ps1)",
+   "status": "PASS",
+   "evidence": "editor PASS; csharp-compile PASS; EditMode 97 passed, 0 failed; PlayMode 5/5; console 0 errors",
+   "file": "data/test-unity.json",
+   "link_label": "test-unity.json"
+  },
+  {
+   "name": "Sala tronowa: kontrakt kitu, siatka, wysokości poziomów, trasy NavMesh do 3 faz i tronu",
+   "status": "PASS",
+   "evidence": "U07ThroneTests 9/9"
+  },
+  {
+   "name": "Domena: siatka, trasa z dziedzińca do mostu, sanktuarium i krypty, brak wejścia w otchłań",
+   "status": "PASS",
+   "evidence": "U07DomainTests 5/5"
+  },
+  {
+   "name": "Regresja krypty U04 po zmianie buildera",
+   "status": "PASS",
+   "evidence": "U04CryptTests 10/10"
+  },
+  {
+   "name": "Wyposażenie: prefaby bez koliderów, sockety, statystyki, zestawy",
+   "status": "PASS",
+   "evidence": "U07ArmsTests 3/3, U07EquipmentTests 5/5"
+  },
+  {
+   "name": "Music Director: shuffle bag, priorytety, crossfade, ducking",
+   "status": "PASS",
+   "evidence": "U07MusicTests 7/7"
+  },
+  {
+   "name": "Wydajność renderu w edytorze (1920×1080, 120 klatek)",
+   "status": "PASS",
+   "evidence": "tron 2,78 ms (p95 4,21), domena 1,89 ms (p95 3,21), krypta U04 3,99 ms; build gracza NOT RUN",
+   "file": "data/perf_editor.json",
+   "link_label": "perf_editor.json"
+  },
+  {
+   "name": "GPU: jedno ciężkie zadanie naraz",
+   "status": "PASS",
+   "evidence": "9 zadań w gpu_jobs.jsonl, 0 równoległych, szczyt VRAM 15,1 GB, maks. 72 °C, 123 Wh",
+   "file": "data/resources_summary.json",
+   "link_label": "resources_summary.json"
+  },
+  {
+   "name": "Głosy A/B/C: pomiar (LUFS, szczyt, spójność, F0)",
+   "status": "PASS",
+   "evidence": "GAMEPLAY ≈ -16 LUFS, CINEMATIC -18, POWER -15, szczyt ≤ -1,5 dBFS; DRY PL do -17 LUFS (odchyłka ≤ 1 dB)",
+   "file": "data/voice_metrics.json",
+   "link_label": "voice_metrics.json"
+  },
+  {
+   "name": "Odsłuch głosów",
+   "status": "NOT RUN",
+   "evidence": "Wymaga człowieka."
+  },
+  {
+   "name": "Referencja DS3",
+   "status": "ART REVIEW REQUIRED",
+   "evidence": "MASTER i hełm spójne z DS2-C; widoki front/bok/tył niespójne."
+  },
+  {
+   "name": "Sala tronowa, domena, wyposażenie (ocena artystyczna)",
+   "status": "ART REVIEW REQUIRED",
+   "evidence": "Zrzuty z Unity w galerii."
+  },
+  {
+   "name": "Model 3D Death Sovereigna (U07B)",
+   "status": "NOT RUN",
+   "evidence": "Czeka na decyzję DS3-REF."
+  },
+  {
+   "name": "Rig i 15 animacji (U07C)",
+   "status": "BLOCKED",
+   "evidence": "Brak biblioteki animacji (pobiera właściciel)."
+  },
+  {
+   "name": "Build gracza i film z rozgrywki",
+   "status": "NOT RUN",
+   "evidence": "Poza zakresem tej sesji."
+  }
+ ],
+ "costs": {
+  "rows": [
+   {
+    "label": "Hipotetyczna wartość tokenów U07 (cennik API)",
+    "value": "111.65 PLN",
+    "note": "Claude Opus 5.5, logi lokalne Claude Code; wejście, zapis cache 5m/1h, odczyt cache, wyjście; kurs NBP 4.0913 (2026-12-08, tabela 238/A/NBP/2026). To NIE są pieniądze zapłacone."
+   },
+   {
+    "label": "Faktyczny dodatkowy koszt API",
+    "value": "0.0 PLN",
+    "note": "Brak płatnych API; generatory lokalne (FLUX, Qwen3-TTS, Chatterbox, Blender)."
+   },
+   {
+    "label": "Wartość kumulatywna projektu (hipotetyczna)",
+    "value": "981.47 PLN",
+    "note": "Wszystkie sprinty od S00, Claude Code i Codex."
+   },
+   {
+    "label": "Subskrypcje",
+    "value": "NOT PROVIDED",
+    "note": "Kwoty subskrypcji nie zostały podane, nie są szacowane."
+   },
+   {
+    "label": "Energia zadań GPU U07",
+    "value": "123 Wh",
+    "note": "Suma z gpu_jobs.jsonl (pomiar mocy nvidia-smi co 2 s)."
+   }
+  ],
+  "note": "Źródło: reports/costs/token_costs.json (tools/cost_tracking/cost_report.py). Wartość U07 obejmuje stan na chwilę generowania raportu."
+ }
+}

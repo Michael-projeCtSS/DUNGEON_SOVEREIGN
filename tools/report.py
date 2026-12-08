@@ -75,6 +75,14 @@ def references():
                      f'<p>{e(row["note"])}</p></article>')
     return '<h2>Referencje stylistyczne</h2><div class="gallery">'+''.join(cards)+'</div>' if cards else ''
 
+def costs():
+    c = d.get('costs')
+    if not c:
+        return ''
+    rows = ''.join(f'<tr><th scope="row">{e(r["label"])}</th><td><b>{e(r["value"])}</b></td><td>{e(r.get("note", ""))}</td></tr>' for r in c.get('rows', []))
+    return ('<h2 id="koszty">Koszty</h2><table><thead><tr><th>Pozycja</th><th>Wartość</th><th>Uwagi</th></tr></thead><tbody>' + rows
+            + '</tbody></table>' + (f'<p>{e(c["note"])}</p>' if c.get('note') else ''))
+
 metrics = ''.join(f'<div class="metric"><small>{e(x["label"])}</small><strong>{e(x["value"])}</strong></div>' for x in d.get('metrics', []))
 tests = ''.join(f'<tr><th scope="row">{e(x["name"])}</th><td><b>{e(x["status"])}</b></td><td>{e(x["evidence"])}{evidence_link(x)}</td></tr>' for x in d.get('tests', []))
 sections = {
@@ -82,7 +90,7 @@ sections = {
     'summary': e(d['summary']), 'metrics': metrics, 'choices': choices(),
     'tests': tests, 'shots': images('captures'), 'changes': items('changes'),
     'blockers': items('blockers'), 'next': items('next'),
-    'lead': images('lead'), 'references': references(),
+    'lead': images('lead'), 'references': references() + costs(),
     'review_zip': ('<p><strong>Paczka dla Game Directora</strong><br><code>'+e(d['review_archive'])+'</code></p>') if d.get('review_archive') else '',
 }
 template = Path(__file__).with_name('report-template.html').read_text(encoding='utf-8')

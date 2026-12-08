@@ -73,6 +73,14 @@ VIEWS = {
     'darkscene': ('i2i', None, 2, 'Readability test: the same king stands in a very dark throne hall at night, his silhouette outlined '
                   'by cold blue rim light and silver edge highlights, glowing ice-blue eyes, black cloak. ' + CORE + '.',
                   'ds2/DS2-C-DREAD_s0_C.png', 0.55),
+    # correction pass: the 0.52-0.58 passes kept C's red tabard and gold cord; push the approved deviations harder
+    'final': ('i2i', None, 3, 'The same king, three-quarter view, full body, holding ' + SWORD + ' point-down. His long tabard and '
+              'tattered cloak are midnight-navy and black cloth with a column of small ice-blue runes, absolutely no red cloth. The '
+              'sword grip is wrapped in dark leather and thin silver wire, no gold, no rope. Near-black blued steel with polished silver '
+              'edges. ' + CORE + '. Dark stone floor, black mist low around the feet, cold blue-grey haze.', 'ds2/DS2-C-DREAD_s0_C.png', 0.64),
+    'halo': ('i2i', None, 2, 'The same king unleashing his power: a large thin glowing ring halo of ice-blue runes floats behind his '
+             'crown-helm like a circle of cold light, black mist pouring around him, frost cracks glowing on the floor, midnight-navy '
+             'tabard, no red cloth, no gold. ' + CORE + '.', 'ds2/DS2-C-DREAD_s0_C.png', 0.68),
 }
 
 DEVIATIONS = [

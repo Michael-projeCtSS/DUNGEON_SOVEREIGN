@@ -103,3 +103,8 @@ Modele U02 odrzucone jakościowo. U01 jest minimalnym punktem odniesienia, nie m
 - Ryzyko IP: archetyp świadomie bliski Lich Kinga (polecenie właściciela). Odrębność opiera się na hełmie (A ma metalową, czaszkopodobną zasłonę i koronę z kolców), mieczu (lodowy jelec, kula w głowicy, bez czaszki i skrzydeł Frostmourne) i symbolice Popielnego Dzwonu. Wymaga oceny człowieka.
 - Środowiska (`ENV_BOARD`): ENV-GATE_s0, ENV-THRONE_s1, ENV-BRIDGE_s1_C, ENV-BELL_s0, ENV-CRYPT-ISO_s1. Status: ART REVIEW REQUIRED.
 - Pseudo-podpisy (FLUX odtwarza znaki wodne z danych treningowych): wykluczam takie ujęcia albo je przycinam; inpainting wpisuje nowy tekst.
+
+## U07 · produkcja: DS3, sala tronowa, wyposażenie · 09.12.2026
+- DS3 (referencja produkcyjna Death Sovereigna): `reports/U07/media/DS3_BOARD.webp`. MASTER = `DS3-FINAL_s2_RC` (img2img z DS2-C + korekta kolorów `tools/art/u07_ds_recolor.py`). Paleta: stal #14171d / #232a35, srebro #a9b3bf, granat #101a33, czerń #0b0c0f, lód #5fc8ff, oczy #9fe6ff. Widoki txt2img (front/bok/tył) mają inny hełm: tylko proporcje. ART REVIEW REQUIRED.
+- Środowiska U07: kit `tools/blender/u07_throne_kit.py` (szczegóły w docs/ENVIRONMENT.md). Zimne światło przy tronie, ciepły ogień tylko przy wejściu.
+- Wyposażenie U07F: `tools/blender/u07_arms_kit.py`, konwencje w docs/EQUIPMENT.md. Bez motywów czaszek i bez cudzego IP.
