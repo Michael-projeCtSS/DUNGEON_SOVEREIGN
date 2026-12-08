@@ -386,10 +386,6 @@
    "group": "tests"
   },
   {
-   "source": "reports/U07/data/gpu_jobs.jsonl",
-   "group": "tests"
-  },
-  {
    "source": "reports/U07/data/voice_metrics.json",
    "group": "tests"
   },
