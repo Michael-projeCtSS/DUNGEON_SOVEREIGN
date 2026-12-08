@@ -1,0 +1,49 @@
+{
+ "samples": 265,
+ "first": "2026-12-08T18:15:25+00:00",
+ "last": "2026-12-08T19:44:17+00:00",
+ "gpu": "NVIDIA GeForce RTX 5080",
+ "vram_total_gb": 15.92,
+ "ram_total_gb": 31.14,
+ "ram_free_gb": [
+  3.38,
+  6.19
+ ],
+ "commit_free_gb": [
+  3.68,
+  17.06
+ ],
+ "vram_used_gb": [
+  2.25,
+  12.87
+ ],
+ "gpu_temp_c": [
+  39.11,
+  53.66
+ ],
+ "gpu_util": [
+  1.0,
+  35.0
+ ],
+ "tts": {
+  "design": {
+   "n": 3,
+   "audio_s": 27.4,
+   "gen_s": 67.2,
+   "vram_peak_gb": 4.21
+  },
+  "clone_en": {
+   "n": 22,
+   "audio_s": 106.3,
+   "gen_s": 173.1,
+   "vram_peak_gb": 4.38
+  },
+  "chatterbox_pl": {
+   "n": 22,
+   "audio_s": 137.4,
+   "gen_s": 87.8,
+   "vram_peak_gb": 3.44
+  }
+ },
+ "note": "Próbki gpu_guard przed każdym zadaniem FLUX (ComfyUI). VRAM TTS = szczyt torch.cuda.max_memory_allocated procesu TTS. TTS uruchamiany wyłącznie po /free ComfyUI, nigdy równolegle z grafiką."
+}

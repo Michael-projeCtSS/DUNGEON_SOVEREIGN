@@ -1,5 +1,16 @@
 # Historia zmian
 
+## U06 · VISUAL FIRST: Death Sovereign, środowiska, głos władcy · 08.12.2026
+
+- Death Sovereign, runda 1: 3 kierunki (dzwon, aureola, kostnica), popiersia, key arty, MIX B + dzwon A. Właściciel: REVISE.
+- Death Sovereign, runda 2: A Frozen Death King, B Eternal Undead Emperor, C Dread Sovereign. Zamknięty hełm-korona, oczy, oryginalny miecz runiczny, szersze barki. Do tego zbliżenia hełmów, key arty, efekt mocy (aureola) i test kamery strategicznej. Rekomendacja A. Model 3D wstrzymany do decyzji.
+- Środowiska: brama nekropolii, sala tronowa, most żałobników, sanktuarium Popielnego Dzwonu, krypta z kamery strategicznej.
+- Pakiet dialogów Orthana Bezgłośnego (22 kwestie × EN/PL, `art/source/dialogue/DS_orthan_pack_v1.json`).
+- Głos: Qwen3-TTS VoiceDesign → Base (EN, 22 kwestie) i Chatterbox Multilingual (PL, 22 kwestie) z jednej referencji. Obróbka FFmpeg, pomiar LUFS, F0 i podobieństwa mówcy (EN 0,93, PL 0,90). Odsłuch NOT RUN.
+- Chatterbox Multilingual 0.1.7 zainstalowany lokalnie (MIT) za zgodą właściciela.
+- `gpu_guard.py`: pomiar RAM, commit i VRAM przed każdym zadaniem; raport zasobów.
+- Raport `reports/U06/index.html`, paczka `exports/review/U06_REVIEW.zip`.
+
 ## U05 · Dungeon Architect, synergie, starcia i legendarni władcy · 08.12.2026
 
 - Dungeon Architect w Unity: gracz buduje loch z segmentów złożonych z modułów U04 (HYBRID). Ma 16 typów sal, korytarze w dwóch kliknięciach, przejścia otwierane i zamurowywane na krawędzi, rotację, przesuwanie, burzenie, cofanie i ponawianie.

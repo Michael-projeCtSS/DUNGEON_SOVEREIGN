@@ -1,0 +1,370 @@
+{
+ "title": "U06 · VISUAL FIRST: Death Sovereign, monumentalne środowiska i pierwszy głos władcy",
+ "version": "DUNGEON SOVEREIGN · U06",
+ "status": "Do odbioru. Death Sovereign po REVISE: 3 nowe warianty + rekomendacja A (ART REVIEW REQUIRED, model 3D wstrzymany). Środowiska: 5 koncepcji (ART REVIEW REQUIRED). Dialogi EN/PL i 44 próbki głosu: PASS technicznie, odsłuch NOT RUN. Poprawki postaci NOT RUN.",
+ "workspace_card": true,
+ "review_archive": "exports/review/U06_REVIEW.zip",
+ "summary": "U06 skupia się na oprawie wizualnej. Death Sovereign przeszedł dwie rundy. W pierwszej powstały trzy kierunki (dzwon, aureola, kostnica) i MIX B + dzwon A. Właściciel ocenił MIX jako „bardziej szkieletowego arcymaga niż legendarnego Króla Lisza” i zlecił REVISE: zamknięty hełm zintegrowany z koroną, świecące oczy, oryginalny dwuręczny miecz runiczny, szersze barki, aureola tylko jako efekt mocy. Druga runda daje trzy spójne koncepty: A Frozen Death King, B Eternal Undead Emperor i C Dread Sovereign. Każdy ma całą postać, zbliżenie hełmu i key art. Rekomenduję A: najczystsza militarna sylwetka (pionowa korona, poziome naramienniki, pionowy miecz wbity w lód), dominująca postawa władcy, czytelna z kamery strategicznej (test DS2-A-TOPDOWN), a aureola lodu działa jako efekt aktywacji (DS2-A-POWER). Model 3D wstrzymany do decyzji. Środowiska: brama nekropolii ze schodami i posągami, sala tronowa z sarkofagami, most żałobników nad przepaścią, sanktuarium Popielnego Dzwonu i krypta z kamery strategicznej. Dialogi: 22 oryginalne kwestie Orthana Bezgłośnego, Króla Popielnego Dzwonu (intro, prowokacje, fazy walki, zwycięstwo, porażka, władca), EN i PL. Głos zaprojektował Qwen3-TTS VoiceDesign, kwestie EN wygenerował Base 1.7B jako klon. Polski powstał w Chatterbox Multilingual (zainstalowany lokalnie, MIT, za zgodą właściciela) z tej samej referencji głosu. Obróbka FFmpeg: rezonans hełmu, pogłos sali, -16 LUFS. Nikt jeszcze nie odsłuchał próbek: pomiary nie zastępują ucha. GPU_RESOURCE_MANAGER nie istnieje w repo, więc zastępuje go `gpu_guard.py`, który mierzy przed każdym zadaniem. TTS nigdy nie działał równolegle z grafiką. Koszt API: 0 zł.",
+ "lead": [
+  {
+   "media": "media/DS2_BOARD.webp",
+   "title": "Death Sovereign po REVISE: A Frozen Death King · B Eternal Undead Emperor · C Dread Sovereign (postać, hełm, key art) oraz efekt mocy i test kamery strategicznej dla A."
+  },
+  {
+   "media": "media/ENV_BOARD.webp",
+   "title": "Środowiska: brama, sala tronowa, most żałobników, sanktuarium Dzwonu, krypta z kamery strategicznej."
+  },
+  {
+   "media": "audio/ORTHAN_REEL_EN.mp3",
+   "title": "Próbka EN (8 kwestii): Qwen3-TTS, klon głosu Base 1.7B, obróbka FFmpeg. ODSŁUCH WYMAGANY."
+  },
+  {
+   "media": "audio/ORTHAN_REEL_PL.mp3",
+   "title": "Próbka PL (8 kwestii): Chatterbox Multilingual, ta sama referencja głosu. ODSŁUCH WYMAGANY."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Warianty Death Sovereign (runda 2)",
+   "value": "3 + rekomendacja A"
+  },
+  {
+   "label": "Rendery FLUX w U06",
+   "value": "121"
+  },
+  {
+   "label": "Koncepcje środowisk",
+   "value": "5 / 15"
+  },
+  {
+   "label": "Kwestie dialogowe",
+   "value": "22 × EN/PL"
+  },
+  {
+   "label": "Próbki głosu",
+   "value": "44 + 2 próbki zbiorcze"
+  },
+  {
+   "label": "Podobieństwo mówcy EN / PL",
+   "value": "0.93 / 0.89"
+  },
+  {
+   "label": "VRAM szczyt FLUX / TTS",
+   "value": "12.87 / 4.38 GB"
+  },
+  {
+   "label": "Koszt API",
+   "value": "0 zł"
+  }
+ ],
+ "captures": [
+  {
+   "media": "media/H0_U05_V2.webp",
+   "title": "PRZED · U05 V2: król w całunie (U05, odrzucony kierunek)."
+  },
+  {
+   "media": "media/H1_U06_round1.webp",
+   "title": "U06 runda 1: A dzwon, B aureola (rekomendacja), C kostnica."
+  },
+  {
+   "media": "media/H2_MIX.webp",
+   "title": "MIX B + dzwon A. Decyzja właściciela: REVISE („bardziej arcymag niż Król Lisz”)."
+  },
+  {
+   "media": "media/DS2-A.webp",
+   "title": "PO · runda 2, A Frozen Death King: zamknięty hełm-korona, oczy, miecz runiczny, szerokie naramienniki."
+  },
+  {
+   "media": "media/DS2-A-HELM.webp",
+   "title": "A: zbliżenie hełmu-korony (crop + img2img 0,42 z wybranej postaci)."
+  },
+  {
+   "media": "media/DS2-A-POWER.webp",
+   "title": "A: aktywacja mocy, aureola lodu jako efekt (nie stały element)."
+  },
+  {
+   "media": "media/DS2-A-TOPDOWN.webp",
+   "title": "A: czytelność z kamery strategicznej, skala względem drużyny."
+  },
+  {
+   "media": "media/DS2-A-KEYART.webp",
+   "title": "A: key art, dais na szczycie schodów nekropolii."
+  },
+  {
+   "media": "media/DS2-A-ALT.webp",
+   "title": "A: alternatywne ujęcie (s5), szersze naramienniki i miecz wbity ostrzem w dół."
+  },
+  {
+   "media": "media/DS2-B.webp",
+   "title": "B Eternal Undead Emperor: imperialny hełm, szerokie ostrze z grawerunkiem."
+  },
+  {
+   "media": "media/DS2-C.webp",
+   "title": "C Dread Sovereign: brutalny hełm, korona z ostrzy, tasakowy miecz."
+  },
+  {
+   "media": "media/ENV-GATE.webp",
+   "title": "Brama nekropolii: posągi rycerzy, setki stopni."
+  },
+  {
+   "media": "media/ENV-THRONE.webp",
+   "title": "Sala tronowa: dais, sarkofagi, sklepienia, światło księżyca."
+  },
+  {
+   "media": "media/ENV-BRIDGE.webp",
+   "title": "Most żałobników: posągi z latarniami dusz, forteca iglic."
+  },
+  {
+   "media": "media/ENV-BELL.webp",
+   "title": "Sanktuarium Popielnego Dzwonu: pęknięty dzwon nad ołtarzem (lore domeny)."
+  },
+  {
+   "media": "media/ENV-CRYPT-ISO.webp",
+   "title": "Krypta królewska z kamery strategicznej: filary, ołtarz, sarkofagi, krąg run."
+  },
+  {
+   "media": "audio/DS_INTRO_02_EN.mp3",
+   "title": "DS_INTRO_02 EN: „I was a king before your gods had names…”"
+  },
+  {
+   "media": "audio/DS_INTRO_02_PL.mp3",
+   "title": "DS_INTRO_02 PL: „Byłem królem, zanim wasi bogowie mieli imiona…”"
+  },
+  {
+   "media": "audio/DS_PHASE_04_EN.mp3",
+   "title": "DS_PHASE_04 EN (enrage)."
+  },
+  {
+   "media": "audio/DS_PHASE_04_PL.mp3",
+   "title": "DS_PHASE_04 PL (enrage)."
+  },
+  {
+   "media": "audio/DS_DEFEAT_01_EN.mp3",
+   "title": "DS_DEFEAT_01 EN."
+  },
+  {
+   "media": "audio/DS_DEFEAT_01_PL.mp3",
+   "title": "DS_DEFEAT_01 PL."
+  }
+ ],
+ "choices": [
+  {
+   "id": "DS2-VARIANT",
+   "title": "Death Sovereign po REVISE: wariant do referencji produkcyjnej (bramka ART-004: koncepcja)",
+   "options": [
+    {
+     "id": "A",
+     "title": "A Frozen Death King (rekomendacja)",
+     "description": "Najczystsza sylwetka i dominująca postawa, miecz wbity w lód, aureola tylko jako efekt mocy. Hełm ma metalową, czaszkopodobną zasłonę twarzy: oceń, czy nie jest za blisko „odsłoniętej czaszki”.",
+     "media": "media/DS2-A.webp"
+    },
+    {
+     "id": "B",
+     "title": "B Eternal Undead Emperor",
+     "description": "Imperialny, z mieczem opartym o ziemię. Szerokie, zdobione ostrze jest bardziej ceremonialne niż bojowe.",
+     "media": "media/DS2-B.webp"
+    },
+    {
+     "id": "C",
+     "title": "C Dread Sovereign",
+     "description": "Najbardziej brutalny, wygląda jak boss raidu. Pochylona postawa jest mniej królewska. Stopy mają pazurzaste sabatony.",
+     "media": "media/DS2-C.webp"
+    },
+    {
+     "id": "MIX",
+     "title": "MIX",
+     "description": "Podaj identyfikatory składników, np. DS2-A-FROZEN_s0 sylwetka + miecz z DS2-C-DREAD_s3."
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Kolejna runda z uwagami."
+    }
+   ]
+  },
+  {
+   "id": "ENV-U06",
+   "title": "Środowiska: które koncepcje przenieść do sceny Unity",
+   "options": [
+    {
+     "id": "GATE",
+     "title": "Brama nekropolii",
+     "description": "Wejście do domeny i pierwsze wrażenie.",
+     "media": "media/ENV-GATE.webp"
+    },
+    {
+     "id": "THRONE",
+     "title": "Sala tronowa",
+     "description": "Arena bossa Death Sovereign.",
+     "media": "media/ENV-THRONE.webp"
+    },
+    {
+     "id": "BRIDGE",
+     "title": "Most żałobników",
+     "description": "Przejście nad przepaścią, już obecne w kicie U05.",
+     "media": "media/ENV-BRIDGE.webp"
+    },
+    {
+     "id": "BELL",
+     "title": "Sanktuarium Dzwonu",
+     "description": "Unikatowa sala domeny. Ciepłe światło kontrastuje z resztą.",
+     "media": "media/ENV-BELL.webp"
+    },
+    {
+     "id": "CRYPT_ISO",
+     "title": "Krypta (kamera strategiczna)",
+     "description": "Wzorzec czytelności dla Architekta.",
+     "media": "media/ENV-CRYPT-ISO.webp"
+    }
+   ]
+  },
+  {
+   "id": "VOICE-ORTHAN",
+   "title": "Głos Orthana: tożsamość (po odsłuchu)",
+   "options": [
+    {
+     "id": "ACCEPT",
+     "title": "Przyjmij głos",
+     "description": "Referencja orthan_voice_cand0 (najniższy ton, mediana F0 66 Hz) jako stała tożsamość EN/PL.",
+     "media": "audio/ORTHAN_REEL_EN.mp3"
+    },
+    {
+     "id": "OTHER_CANDIDATE",
+     "title": "Inny kandydat VoiceDesign",
+     "description": "cand1 lub cand2 (pliki w audio/raw, lokalnie)."
+    },
+    {
+     "id": "REVISE_PL",
+     "title": "Popraw PL",
+     "description": "Np. obniżyć ton w kwestiach z F0 > 110 Hz albo zmienić cfg/exaggeration.",
+     "media": "audio/ORTHAN_REEL_PL.mp3"
+    }
+   ]
+  },
+  {
+   "id": "CHARACTER-FIX",
+   "title": "Postacie: następny krok",
+   "options": [
+    {
+     "id": "OGRE_ORC_FIRST",
+     "title": "Najpierw dłoń ogra i głowa orka",
+     "description": "Z audytu U05, bez remeshu, porównanie BEFORE/AFTER."
+    },
+    {
+     "id": "DS_FIRST",
+     "title": "Najpierw referencja produkcyjna Death Sovereign",
+     "description": "Po wyborze wariantu: przód, bok, tył, potem model 3D (TRELLIS.2 lokalnie)."
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "Death Sovereign runda 1: 3 kierunki × 9 ujęć, popiersia, key arty, MIX B + dzwon A (paint-over z blockoutem, piksele poza maską bez zmian).",
+  "Death Sovereign runda 2 (REVISE): 24 ujęcia, 3 zbliżenia hełmów, 3 key arty, efekt mocy, test kamery strategicznej; plansza DS2_BOARD.",
+  "Środowiska: 5 tematów × 3 rendery, plansza ENV_BOARD.",
+  "Dialogi: `art/source/dialogue/DS_orthan_pack_v1.json` (schemat ds.dialogue.v1: id, kategoria, wyzwalacz, EN, PL, reżyseria głosu, post-FX).",
+  "Głos: `u06_tts_qwen.py` (VoiceDesign → Base), `u06_tts_chatterbox.py` (PL, offline z lokalnego cache), `u06_audio_post.py` (FFmpeg, LUFS, F0, podobieństwo mówcy).",
+  "Chatterbox Multilingual 0.1.7 zainstalowany w osobnym venv `Documents/AI_TOOLS/Chatterbox` (torch 2.8 cu128, wagi 3,0 GB, licencja MIT kodu i modelu; dodaje niesłyszalny znak wodny Perth).",
+  "Narzędzia grafiki: `gpu_guard.py` (zastępuje brakujący GPU_RESOURCE_MANAGER), `u06_factory.py`, `u06_clean.py`, `u06_mix_bells.py`, `u06_ds2.py`, `u06_report.py`."
+ ],
+ "blockers": [
+  "Model 3D Death Sovereign wstrzymany przez właściciela do zatwierdzenia planszy DS2.",
+  "Odsłuch głosu: wymagany człowiek (NOT RUN).",
+  "Poprawki modeli postaci: NOT RUN w U06.",
+  "Inpainting FLUX Schnell wpisuje tekst zamiast go usuwać, więc pseudo-podpisy przycinam (DS2-C, A-POWER, ENV-BRIDGE).",
+  "Pliki krasnoluda U02 i materiały trolla w drzewie roboczym nadal czekają na decyzję właściciela (nie dotykane)."
+ ],
+ "next": [
+  "Wybór wariantu Death Sovereign (A/B/C/MIX), potem referencja produkcyjna przód/bok/tył, a po akceptacji model 3D.",
+  "Odsłuch i decyzja o głosie; potem import kwestii do Unity (AudioClip + dane dialogów, wyzwalacze z pakietu).",
+  "Wybrane środowisko do sceny Unity z nowym oświetleniem; poprawka dłoni ogra i głowy orka."
+ ],
+ "review_files": [
+  {
+   "source": "reports/U06/data/test-unity.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U06/data/resources_summary.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U06/data/voice_metrics.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U06/data/DS_orthan_pack_v1.json",
+   "group": "tests"
+  }
+ ],
+ "tests": [
+  {
+   "name": "Unity: kompilacja, EditMode, PlayMode, konsola (tools/test-unity.ps1)",
+   "status": "PASS",
+   "evidence": "editor: PASS (playMode: stopped; unityVersion: 6000.6.12f1); csharp-compile: PASS (recompile_status completed, failed=false); tests-editmode: PASS (68 passed, 0 failed); tests-playmode: PASS (summary: {\"total\":5,\"passed\":5,\"failed\":0,\"skipped\":0,\"inconclusive\":0); console: PASS (consoleErrors=0, compilationFailed=false)",
+   "file": "data/test-unity.json",
+   "link_label": "test-unity.json"
+  },
+  {
+   "name": "Death Sovereign: 3 nowe warianty po ART-004 REVISE + rekomendacja",
+   "status": "ART REVIEW REQUIRED",
+   "evidence": "24 ujęcia całej postaci (8 na wariant), 3 zbliżenia hełmu, 3 key arty, efekt mocy, test kamery strategicznej. Wybór na planszy DS2_BOARD."
+  },
+  {
+   "name": "Death Sovereign: produkcja modelu 3D",
+   "status": "BLOCKED",
+   "evidence": "Wstrzymana poleceniem właściciela do zatwierdzenia nowej planszy (ART-004)."
+  },
+  {
+   "name": "Środowisko: koncepcje monumentalności",
+   "status": "ART REVIEW REQUIRED",
+   "evidence": "15 renderów (5 tematów × 3), 5 wybranych na ENV_BOARD."
+  },
+  {
+   "name": "Dialogi: pakiet EN/PL (22 kwestie, 6 kategorii)",
+   "status": "PASS",
+   "evidence": "art/source/dialogue/DS_orthan_pack_v1.json; tekst oryginalny, bez cytatów cudzego IP.",
+   "file": "data/DS_orthan_pack_v1.json",
+   "link_label": "pakiet JSON"
+  },
+  {
+   "name": "Głos EN: Qwen3-TTS VoiceDesign → Base (klon)",
+   "status": "PASS",
+   "evidence": "22/22 plików. Podobieństwo mówcy do referencji: śr. 0.931, min 0.899.",
+   "file": "data/voice_metrics.json",
+   "link_label": "voice_metrics.json"
+  },
+  {
+   "name": "Głos PL: Chatterbox Multilingual (ta sama referencja głosu)",
+   "status": "PASS",
+   "evidence": "22/22 plików. Podobieństwo mówcy: śr. 0.895, min 0.845. Wyższa wysokość tonu (F0 > 110 Hz) w: DS_AMBIENT_01_PL, DS_PHASE_02_PL, DS_TAUNT_01_PL, DS_TAUNT_03_PL, DS_VICTORY_03_PL."
+  },
+  {
+   "name": "Odsłuch próbek przez człowieka",
+   "status": "NOT RUN",
+   "evidence": "Wymagany. Pomiar (LUFS, F0, podobieństwo mówcy) nie zastępuje odsłuchu."
+  },
+  {
+   "name": "Rozpoznawanie mowy (zrozumiałość)",
+   "status": "NOT RUN",
+   "evidence": "Brak lokalnego ASR (Whisper niezainstalowany)."
+  },
+  {
+   "name": "Postacie: poprawki modeli (dłonie, głowy, nogi)",
+   "status": "NOT RUN",
+   "evidence": "Sprint zużyty na dwie rundy Death Sovereign po REVISE właściciela, środowiska i głos."
+  },
+  {
+   "name": "Unity: scena środowiska z nowym oświetleniem",
+   "status": "NOT RUN",
+   "evidence": "Czeka na wybór koncepcji środowiska."
+  },
+  {
+   "name": "Monitoring GPU/RAM/VRAM (gpu_guard)",
+   "status": "PASS",
+   "evidence": "Pomiar przed każdym zadaniem; data/resources_summary.json.",
+   "file": "data/resources_summary.json",
+   "link_label": "resources_summary.json"
+  }
+ ]
+}

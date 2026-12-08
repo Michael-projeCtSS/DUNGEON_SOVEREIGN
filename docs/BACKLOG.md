@@ -120,3 +120,20 @@ Otwarte:
 5. Walka w wyprawie zamiast pauzy, docelowy HUD (UI Toolkit) po wyborze kierunku, balans synergii i kosztów.
 6. Raid Designer: walidator ról i skrzydeł, symulacja grupy 10/20/25, edytor skrzydeł.
 7. Pomiar wydajności widoku Architekta i nagranie wideo z Play Mode (NOT RUN w U05).
+
+## U06 · VISUAL FIRST · DO ODBIORU (08.12.2026)
+Zrobione:
+- Death Sovereign: 2 rundy, MIX, REVISE i 3 nowe warianty z rekomendacją A;
+- 5 koncepcji środowisk;
+- pakiet dialogów EN/PL;
+- 44 próbki głosu (Qwen3-TTS EN, Chatterbox PL);
+- raport zasobów GPU/RAM.
+Testy Unity: EditMode 68 i PlayMode 5, PASS. Raport `reports/U06/`.
+
+Otwarte:
+1. Wybór wariantu Death Sovereign (DS2), potem referencja produkcyjna przód/bok/tył, a po akceptacji model 3D (TRELLIS.2 lokalnie, Blender).
+2. Odsłuch głosu i decyzja VOICE-ORTHAN; import do Unity (AudioClip, dane dialogów, wyzwalacze, mikser „Voice”).
+3. Wybrane środowisko do sceny Unity: nowe moduły (posągi, sarkofagi, sklepienia) i oświetlenie.
+4. Poprawki postaci z audytu U05 (ogr, ork, krasnoludka, nieumarła): NOT RUN w U06. Scena lineup na koniec prac nad postaciami.
+5. Brakujące koncepcje U05: 4 archetypy, Król Wojownik, HUD.
+6. Lokalny ASR (np. Whisper) do automatycznej kontroli zrozumiałości próbek: opcjonalnie, wymaga zgody na instalację.

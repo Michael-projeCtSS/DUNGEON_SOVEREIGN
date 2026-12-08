@@ -1,0 +1,47 @@
+{"stage": "design", "file": "orthan_voice_cand0.wav", "seed": 6060, "audio_s": 8.08, "gen_s": 35.72, "instruct": "A very deep, slow, cold bass-baritone male voice of an ancient undead king. Quiet, absolute authority, never shouting. Measured pauses between phrases, crisp consonants, a dark and weary tone, majestic and ominous, slightly hollow as if speaking from inside a great iron helm.", "vram_peak_gb": 4.13}
+{"stage": "design", "file": "orthan_voice_cand1.wav", "seed": 6061, "audio_s": 8.48, "gen_s": 14.08, "instruct": "A very deep, slow, cold bass-baritone male voice of an ancient undead king. Quiet, absolute authority, never shouting. Measured pauses between phrases, crisp consonants, a dark and weary tone, majestic and ominous, slightly hollow as if speaking from inside a great iron helm.", "vram_peak_gb": 4.14}
+{"stage": "design", "file": "orthan_voice_cand2.wav", "seed": 6062, "audio_s": 10.8, "gen_s": 17.39, "instruct": "A very deep, slow, cold bass-baritone male voice of an ancient undead king. Quiet, absolute authority, never shouting. Measured pauses between phrases, crisp consonants, a dark and weary tone, majestic and ominous, slightly hollow as if speaking from inside a great iron helm.", "vram_peak_gb": 4.21}
+{"stage": "clone_en", "file": "DS_INTRO_01_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 6.24, "gen_s": 15.79, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_INTRO_02_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 5.44, "gen_s": 8.83, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_INTRO_03_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 6.16, "gen_s": 9.47, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_TAUNT_01_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.88, "gen_s": 7.65, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_TAUNT_02_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 3.44, "gen_s": 5.33, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_TAUNT_03_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.96, "gen_s": 7.83, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_TAUNT_04_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 2.72, "gen_s": 4.34, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_PHASE_01_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 3.76, "gen_s": 6.03, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_PHASE_02_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.4, "gen_s": 7.02, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_PHASE_03_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 5.2, "gen_s": 8.22, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_PHASE_04_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.88, "gen_s": 7.6, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_VICTORY_01_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.16, "gen_s": 6.44, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_VICTORY_02_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.72, "gen_s": 7.49, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_VICTORY_03_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.72, "gen_s": 7.53, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_DEFEAT_01_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 3.92, "gen_s": 6.49, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_DEFEAT_02_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 3.92, "gen_s": 6.1, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_DEFEAT_03_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.56, "gen_s": 7.02, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_AMBIENT_01_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.24, "gen_s": 6.67, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_AMBIENT_02_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 6.24, "gen_s": 9.73, "vram_peak_gb": 4.36}
+{"stage": "clone_en", "file": "DS_AMBIENT_03_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 6.48, "gen_s": 10.05, "vram_peak_gb": 4.37}
+{"stage": "clone_en", "file": "DS_AMBIENT_04_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 6.88, "gen_s": 10.66, "vram_peak_gb": 4.38}
+{"stage": "clone_en", "file": "DS_AMBIENT_05_EN.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.4, "gen_s": 6.83, "vram_peak_gb": 4.38}
+{"stage": "chatterbox_pl", "file": "DS_INTRO_01_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 7.48, "gen_s": 9.12, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.41}
+{"stage": "chatterbox_pl", "file": "DS_INTRO_02_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 8.2, "gen_s": 4.7, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_INTRO_03_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 5.6, "gen_s": 3.58, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_TAUNT_01_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.88, "gen_s": 2.77, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_TAUNT_02_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 5.12, "gen_s": 3.3, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_TAUNT_03_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 6.56, "gen_s": 3.91, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_TAUNT_04_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 3.12, "gen_s": 1.93, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_PHASE_01_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 6.8, "gen_s": 3.98, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_PHASE_02_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 6.48, "gen_s": 3.65, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_PHASE_03_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 7.72, "gen_s": 4.86, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_PHASE_04_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 7.36, "gen_s": 4.31, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_VICTORY_01_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 7.04, "gen_s": 4.26, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_VICTORY_02_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.92, "gen_s": 3.04, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_VICTORY_03_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 7.48, "gen_s": 4.57, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_DEFEAT_01_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 3.32, "gen_s": 2.2, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_DEFEAT_02_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.6, "gen_s": 2.85, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_DEFEAT_03_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 5.36, "gen_s": 3.19, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_AMBIENT_01_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 6.88, "gen_s": 4.34, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.42}
+{"stage": "chatterbox_pl", "file": "DS_AMBIENT_02_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 9.24, "gen_s": 5.46, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.44}
+{"stage": "chatterbox_pl", "file": "DS_AMBIENT_03_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 7.44, "gen_s": 4.28, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.44}
+{"stage": "chatterbox_pl", "file": "DS_AMBIENT_04_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 7.04, "gen_s": 4.34, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.44}
+{"stage": "chatterbox_pl", "file": "DS_AMBIENT_05_PL.wav", "ref": "orthan_voice_cand0.wav", "audio_s": 4.72, "gen_s": 3.19, "params": {"exaggeration": 0.4, "cfg_weight": 0.3, "temperature": 0.7}, "vram_peak_gb": 3.44}

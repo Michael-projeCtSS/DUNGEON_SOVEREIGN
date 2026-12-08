@@ -2201,6 +2201,46 @@
    "output": "reports/U05/concepts/** (PNG lokalnie), reports/U05/media/concepts/** (webp); dziennik reports/U05/data/concepts.json",
    "license": "Lokalne generacje FLUX.1 schnell (Apache 2.0); 0 zł.",
    "note": "36 z 49 plansz, ART REVIEW REQUIRED."
+  },
+  {
+   "id": "U06-DS-CONCEPTS",
+   "version": 2,
+   "status": "concept",
+   "approved": false,
+   "source": "tools/local_ai/u06_factory.py, u06_mix_bells.py, u06_ds2.py (FLUX Schnell lokalnie, ComfyUI)",
+   "output": "reports/U06/concepts/ds*/** (PNG lokalnie), reports/U06/media/DS2_BOARD.webp; dziennik reports/U06/data/concepts.json",
+   "license": "Lokalne generacje FLUX.1 schnell (Apache 2.0); 0 zł.",
+   "note": "Death Sovereign: runda 1 + MIX (REVISE właściciela), runda 2 A/B/C. ART REVIEW REQUIRED, ryzyko IP do oceny."
+  },
+  {
+   "id": "U06-ENV-CONCEPTS",
+   "version": 1,
+   "status": "concept",
+   "approved": false,
+   "source": "tools/local_ai/u06_factory.py --group env",
+   "output": "reports/U06/concepts/env/** (PNG lokalnie), reports/U06/media/ENV_BOARD.webp",
+   "license": "Lokalne generacje FLUX.1 schnell (Apache 2.0); 0 zł.",
+   "note": "5 tematów × 3. ART REVIEW REQUIRED."
+  },
+  {
+   "id": "U06-DLG-DS-ORTHAN",
+   "version": 1,
+   "status": "text",
+   "approved": false,
+   "source": "art/source/dialogue/DS_orthan_pack_v1.json (tekst napisany przez Claude Code dla projektu)",
+   "output": "ten sam plik",
+   "license": "Własny, oryginalny tekst projektu.",
+   "note": "22 kwestie EN/PL, 6 kategorii."
+  },
+  {
+   "id": "U06-VO-DS-ORTHAN",
+   "version": 1,
+   "status": "prototype",
+   "approved": false,
+   "source": "Qwen3-TTS 1.7B VoiceDesign/Base (EN, lokalnie, Documents/AI_TOOLS/Qwen3-TTS) + Chatterbox Multilingual 0.1.7 (PL, lokalnie, MIT); tools/local_ai/u06_tts_qwen.py, u06_tts_chatterbox.py, u06_audio_post.py",
+   "output": "reports/U06/audio/*.mp3 (WAV lokalnie w audio/raw)",
+   "license": "Qwen3-TTS: Apache 2.0 (karty modeli Base i VoiceDesign w lokalnej instalacji); Chatterbox: MIT (kod i wagi), znak wodny Perth. 0 zł.",
+   "note": "Głos syntetyczny zaprojektowany od zera (bez klonowania realnej osoby). Odsłuch NOT RUN."
   }
  ]
 }

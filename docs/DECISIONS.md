@@ -100,3 +100,33 @@ Wykonawca przyjął rutynowe decyzje techniczne bez pytania (brief: „nie pytaj
 - promień agenta Humanoid 0,25 m;
 - ruiny ścian tylko w salach ≥ 4×4;
 - surowe koncepcje i zrzuty PNG zostają lokalnie, a w Git są tylko skompresowane media raportu.
+
+## U06 · VISUAL FIRST · 08.12.2026
+Brief GD/właściciela: Death Sovereign jako najwyższy priorytet, potem środowiska, koncepcje, pakiet dialogów i głos. Nie robimy teraz pętli rozgrywki, AI bohaterów, walki ani backendu. Zasady: jakość ponad ilość i żadnych kopii 1:1 assetów Blizzarda.
+
+Decyzje właściciela (rzeczywiste odpowiedzi w sesji):
+- **DS-VARIANT (runda 1): MIX.** Składniki: `DS-B-HALO_s2` (baza) + dzwon z `DS-A-BELL` (przy glewii i jako klamra pasa). Wersja złożona: `reports/U06/concepts/ds_mix/DS-MIX_FINAL.png`.
+- **DS-MIX: ART-004 REVISE.** Model 3D nie jest zatwierdzony do produkcji. Uwagi właściciela:
+  - usunąć dzwony, brodę i odsłoniętą czaszkę;
+  - zamknięty monumentalny hełm zintegrowany z koroną, świecące lodowoniebieskie oczy;
+  - oryginalny dwuręczny miecz runiczny zamiast glewii;
+  - szersze barki, więcej masy;
+  - aureola tylko jako opcjonalny efekt mocy;
+  - naturalna, dominująca postawa;
+  - czytelność z kamery strategicznej.
+  Inspiracja: monumentalność i militarna sylwetka Arthasa jako Lich Kinga (WotLK), przy własnym projekcie hełmu, miecza, ornamentów i symboliki. Warianty: A Frozen Death King, B Eternal Undead Emperor, C Dread Sovereign. **Produkcja modelu 3D wstrzymana do zatwierdzenia nowej planszy.**
+  - Uwaga: to polecenie zastępuje dla Króla Śmierci listę „unikamy” z docs/LEGENDS.md (mroźny motyw, kolczasty hełm, runiczny miecz). Nadal unikamy nazwy „Mroźny/Zimowy Tron”, Frostmourne, Helm of Domination i cytatów.
+- **Chatterbox Multilingual: zatwierdzona lokalna instalacja i konfiguracja** po weryfikacji licencji i kompatybilności. Wynik: kod MIT, wagi modelu MIT (karta modelu ResembleAI/chatterbox). Osobny venv, torch 2.8 cu128 zamiast przypiętego 2.6, bez gradio (UI zbędne).
+- **Głos:** Qwen3-TTS (VoiceDesign 1.7B → Base 1.7B) dla EN, Chatterbox dla PL. Teksty pisze wykonawca, zgodnie z charakterem postaci. Ciężki TTS nigdy nie działa równolegle z grafiką ani 3D.
+
+### U06 · propozycje wyborów do importu (z raportu, NIE zatwierdzone)
+- DS2-VARIANT (A rekomendowany, B, C, MIX, REVISE);
+- ENV-U06 (GATE, THRONE, BRIDGE, BELL, CRYPT_ISO);
+- VOICE-ORTHAN (ACCEPT, OTHER_CANDIDATE, REVISE_PL);
+- CHARACTER-FIX (OGRE_ORC_FIRST, DS_FIRST).
+
+Rutynowe decyzje wykonawcy:
+- referencja głosu `orthan_voice_cand0` wybrana pomiarem (najniższa i najstabilniejsza mediana F0, 66 Hz), nie odsłuchem;
+- znak wodny Perth w wyjściu Chatterboxa zostaje (oznacza audio jako wygenerowane przez AI);
+- pseudo-podpisy FLUX przycinam, bo inpainting Schnella wpisuje w maskę nowy tekst;
+- `gpu_guard.py` zastępuje brakujący w repo GPU_RESOURCE_MANAGER.

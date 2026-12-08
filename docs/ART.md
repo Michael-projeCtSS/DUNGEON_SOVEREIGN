@@ -90,3 +90,16 @@ Modele U02 odrzucone jakościowo. U01 jest minimalnym punktem odniesienia, nie m
 - VFX: 7 efektów cząsteczkowych (ogień, dym, kurz, mgła, iskry, runy, nekromancja), proceduralnych i bez cudzych assetów. Ocena: ART REVIEW REQUIRED.
 - Audyt dłoni i twarzy 37 baz: `docs/CHARACTER_AUDIT_U05.md`. Poprawki (ogr, ork) NOT RUN.
 - Bramki ART-004: żadnej koncepcji U05 nie wybrał właściciel. Modele 3D postaci legendarnych nie powstały (zgodnie z briefem).
+
+## U06 · Death Sovereign po REVISE, środowiska · 08.12.2026
+- FLUX Schnell lokalnie (0 zł). Hi-res: Lanczos ×1,5 w pikselach + VAE encode + 4 kroki przy denoise 0,4, bez schodkowych krawędzi latentnego upscalingu. Dziennik: `reports/U06/data/concepts.json`.
+- Runda 1: DS-A-BELL, DS-B-HALO, DS-C-KEY (9 ujęć każdy) i MIX `DS-MIX_FINAL` (B + dzwon A, paint-over). Decyzja właściciela: REVISE.
+- Runda 2 (`DS2_BOARD`):
+  - A Frozen Death King `DS2-A-FROZEN_s0` (rekomendacja);
+  - B Eternal Undead Emperor `DS2-B-EMPEROR_s0`;
+  - C Dread Sovereign `DS2-C-DREAD_s0_C`;
+  - zbliżenia hełmów (crop + img2img 0,42), key arty, `DS2-A-POWER_s0_C` (aureola jako efekt), `DS2-A-TOPDOWN_s1`.
+  - Status: ART REVIEW REQUIRED.
+- Ryzyko IP: archetyp świadomie bliski Lich Kinga (polecenie właściciela). Odrębność opiera się na hełmie (A ma metalową, czaszkopodobną zasłonę i koronę z kolców), mieczu (lodowy jelec, kula w głowicy, bez czaszki i skrzydeł Frostmourne) i symbolice Popielnego Dzwonu. Wymaga oceny człowieka.
+- Środowiska (`ENV_BOARD`): ENV-GATE_s0, ENV-THRONE_s1, ENV-BRIDGE_s1_C, ENV-BELL_s0, ENV-CRYPT-ISO_s1. Status: ART REVIEW REQUIRED.
+- Pseudo-podpisy (FLUX odtwarza znaki wodne z danych treningowych): wykluczam takie ujęcia albo je przycinam; inpainting wpisuje nowy tekst.

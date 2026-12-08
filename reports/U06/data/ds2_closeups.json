@@ -1,0 +1,38 @@
+[
+ {
+  "id": "DS2-A-FROZEN-HELMCU",
+  "source": "ds2/DS2-A-FROZEN_s0.png",
+  "crop": [
+   368,
+   40,
+   880,
+   552
+  ],
+  "denoise": 0.42,
+  "prompt": "Close-up concept painting of the closed royal war helm of an undead death king, fused with a crown, the face fully hidden, two intensely glowing ice-blue eyes inside the dark visor, engraved silver filigree on dark steel, heavy layered pauldron, cold rim light, stylized hand-painted heroic dark fantasy MMORPG concept art, crisp painterly detail."
+ },
+ {
+  "id": "DS2-B-EMPEROR-HELMCU",
+  "source": "ds2/DS2-B-EMPEROR_s0.png",
+  "crop": [
+   470,
+   30,
+   982,
+   542
+  ],
+  "denoise": 0.42,
+  "prompt": "Close-up concept painting of the closed royal war helm of an undead death king, fused with a crown, the face fully hidden, two intensely glowing ice-blue eyes inside the dark visor, engraved silver filigree on dark steel, heavy layered pauldron, cold rim light, stylized hand-painted heroic dark fantasy MMORPG concept art, crisp painterly detail."
+ },
+ {
+  "id": "DS2-C-DREAD-HELMCU",
+  "source": "ds2/DS2-C-DREAD_s0.png",
+  "crop": [
+   380,
+   60,
+   892,
+   572
+  ],
+  "denoise": 0.42,
+  "prompt": "Close-up concept painting of the closed royal war helm of an undead death king, fused with a crown, the face fully hidden, two intensely glowing ice-blue eyes inside the dark visor, engraved silver filigree on dark steel, heavy layered pauldron, cold rim light, stylized hand-painted heroic dark fantasy MMORPG concept art, crisp painterly detail."
+ }
+]
