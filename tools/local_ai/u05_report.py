@@ -121,6 +121,7 @@ def main():
     build_media()
     unity = load(REP / 'data/test-unity.json', {})
     concepts = load(REP / 'data/concepts.json', [])
+    shutil.copy2(ROOT / 'docs/CHARACTER_AUDIT_U05.md', REP / 'data/CHARACTER_AUDIT_U05.md')
     stage_reports(unity)
     tests = tests_rows(unity)
     d = dict(
@@ -211,7 +212,7 @@ def main():
               'Walka w wyprawie (zamiast pauzy) i docelowy HUD po wyborze kierunku.'],
         review_files=[dict(source='reports/U05/data/test-unity.json', group='tests'),
                       dict(source='reports/U05/data/concepts.json', group='tests'),
-                      dict(source='docs/CHARACTER_AUDIT_U05.md', group='tests')],
+                      dict(source='reports/U05/data/CHARACTER_AUDIT_U05.md', group='tests')],
         tests=tests,
     )
     (REP / 'report.json').write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
