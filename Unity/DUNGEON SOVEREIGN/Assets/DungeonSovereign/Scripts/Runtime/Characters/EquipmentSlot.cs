@@ -17,6 +17,7 @@ namespace DungeonSovereign.Characters
         Back = 8,
         MainHand = 9,
         OffHand = 10,
+        Ammunition = 11,    // U07F: quiver or bolt case, worn with a bow or crossbow next to the cloak
     }
 
     /// <summary>

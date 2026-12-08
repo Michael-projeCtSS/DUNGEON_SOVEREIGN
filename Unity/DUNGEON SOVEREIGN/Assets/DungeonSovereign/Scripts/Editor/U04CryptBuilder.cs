@@ -25,7 +25,7 @@ namespace DungeonSovereign.EditorTools
         public const string Scene = "Assets/DungeonSovereign/Scenes/Dungeon/U04_CryptDemo.unity";
         public const string VolumePath = "Assets/DungeonSovereign/Scenes/Dungeon/U04_CryptVolume.asset";
         public const int FloorLayer = 8, WallLayer = 9;
-        static readonly Color Warm = new Color(1f, 0.58f, 0.27f), Arcane = new Color(0.32f, 0.95f, 0.86f);
+        static readonly Color Warm = new Color(1f, 0.58f, 0.27f), Arcane = new Color(0.32f, 0.95f, 0.86f), Ice = new Color(0.45f, 0.72f, 1f);
 
         [Serializable] class Socket { public string kind; public float[] pos; public float range; public float intensity; }
         [Serializable] class Kit { public string category; public int[] footprint; public string asset; public string id; public int tris; public Socket[] sockets; public string[] materials; }
@@ -45,7 +45,7 @@ namespace DungeonSovereign.EditorTools
             return $"kit: {n} prefabs -> {PrefabRoot}";
         }
 
-        static void EnsureLayers()
+        internal static void EnsureLayers()
         {
             var tm = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
             var layers = tm.FindProperty("layers");
@@ -77,7 +77,7 @@ namespace DungeonSovereign.EditorTools
             };
         }
 
-        static Material LoadOrCreate(string path, string shader)
+        internal static Material LoadOrCreate(string path, string shader)
         {
             var m = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (m == null) { m = new Material(Shader.Find(shader)); AssetDatabase.CreateAsset(m, path); }
@@ -86,11 +86,12 @@ namespace DungeonSovereign.EditorTools
             return m;
         }
 
-        static void BuildPiece(string id, Dictionary<string, Material> shared)
+        /// <summary>Prefab for one kit piece. U07 kits reuse this with their own art folder, prefab folder and prefix.</summary>
+        internal static void BuildPiece(string id, Dictionary<string, Material> shared, string artRoot = ArtRoot, string prefabRoot = PrefabRoot, string prefix = "U04")
         {
-            string dir = ArtRoot + id + "/";
+            string dir = artRoot + id + "/";
             var kit = JsonUtility.FromJson<Kit>(File.ReadAllText(dir + "kit.json"));
-            var mat = LoadOrCreate(dir + $"M_U04_{id}.mat", "Universal Render Pipeline/Lit");
+            var mat = LoadOrCreate(dir + $"M_{prefix}_{id}.mat", "Universal Render Pipeline/Lit");
             mat.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(dir + $"T_{id}_BaseColor.png"));
             mat.SetColor("_BaseColor", Color.white);
             mat.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(dir + $"T_{id}_Normal.png"));
@@ -112,7 +113,7 @@ namespace DungeonSovereign.EditorTools
 
             var category = Category(kit.category);
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
-            var root = new GameObject($"PF_U04_{id}");
+            var root = new GameObject($"PF_{prefix}_{id}");
             var module = root.AddComponent<DungeonModule>();
             module.assetId = kit.id; module.category = category;
             module.footprint = new Vector2Int(kit.footprint[0], kit.footprint[1]);
@@ -152,14 +153,14 @@ namespace DungeonSovereign.EditorTools
                 var light = t.gameObject.AddComponent<Light>();
                 light.type = LightType.Point;
                 bool warm = parts[1] == "LightWarm";
-                light.color = warm ? Warm : Arcane;
+                light.color = warm ? Warm : parts[1] == "LightIce" ? Ice : Arcane;
                 light.range = sk?.range ?? 6f;
                 light.intensity = sk?.intensity ?? 2f;
                 light.shadows = warm && category == ModuleCategory.Prop ? LightShadows.Soft : LightShadows.None;   // braziers are the key lights; torches fill
                 light.shadowStrength = 0.85f;
                 if (warm) t.gameObject.AddComponent<TorchFlicker>();
             }
-            PrefabUtility.SaveAsPrefabAsset(root, PrefabRoot + $"PF_U04_{id}.prefab");
+            PrefabUtility.SaveAsPrefabAsset(root, prefabRoot + $"PF_{prefix}_{id}.prefab");
             Object.DestroyImmediate(root);
         }
 
@@ -394,7 +395,7 @@ namespace DungeonSovereign.EditorTools
             }
         }
 
-        static void Character(string gen, string key, Vector3 pos, float yaw, Transform parent)
+        internal static void Character(string gen, string key, Vector3 pos, float yaw, Transform parent)
         {
             var path = $"Assets/DungeonSovereign/Prefabs/Characters/{gen}/PF_{gen}_{key}.prefab";
             var pf = AssetDatabase.LoadAssetAtPath<GameObject>(path);

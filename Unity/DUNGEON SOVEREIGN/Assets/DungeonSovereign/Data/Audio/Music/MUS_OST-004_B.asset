@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4e148f945cc7074395af5cbc451199a, type: 3}
+  m_Name: MUS_OST-004_B
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Audio.MusicTrackDefinition
+  takeId: OST-004_B
+  trackId: OST-004
+  title: Whispers Beneath
+  clip: {fileID: 8300000, guid: a26b237dc5c68a5408b962b2aba6ec9c, type: 3}
+  tags: 28
+  gainDb: -3.2
+  measuredLufs: -14.8
+  durationSeconds: 199.56
+  rightsStatus: RIGHTS UNVERIFIED

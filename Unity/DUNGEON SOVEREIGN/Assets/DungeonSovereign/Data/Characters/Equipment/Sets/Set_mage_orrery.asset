@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68180c8543773e4db8f2600671549a6, type: 3}
+  m_Name: Set_mage_orrery
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.EquipmentSetDefinition
+  setId: set.mage_orrery
+  displayNamePl: Szaty Orrery
+  archetype: 2
+  roles: 04000000i
+  armorWeight: 1
+  visualBrief: "Warstwowe szaty, mosi\u0119\u017Cne pier\u015Bcienie orbit, wysoki ko\u0142nierz, kryszta\u0142 w pasie."
+  planned:
+  - itemId: item.mage_orrery.head
+    slot: 0
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.mage_orrery.shoulders
+    slot: 1
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.mage_orrery.chest
+    slot: 2
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.mage_orrery.hands
+    slot: 3
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.mage_orrery.wrists
+    slot: 4
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.mage_orrery.waist
+    slot: 5
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.mage_orrery.legs
+    slot: 6
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.mage_orrery.feet
+    slot: 7
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.mage_orrery.back
+    slot: 8
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 'cloak: skinned, separate mesh'
+  - itemId: item.mage_orrery.staff
+    slot: 9
+    weaponKind: 7
+    handedness: 2
+    equipPoint: 1
+    stowPoint: 5
+    designNote: "kostur z obracaj\u0105cymi si\u0119 pier\u015Bcieniami"
+  - itemId: item.mage_orrery.focus
+    slot: 10
+    weaponKind: 12
+    handedness: 4
+    equipPoint: 2
+    stowPoint: 6
+    designNote: "alternatywa: ksi\u0119ga na \u0142a\u0144cuchu"
+  pieces:
+  - {fileID: 11400000, guid: 163c6665b11fea74591a723c371f1df7, type: 2}
+  bonuses:
+  - piecesRequired: 2
+    stats:
+    - stat: 0
+      value: 10
+    descriptionPl: Robocza premia za 2 elementy (balans OPEN).
+  - piecesRequired: 4
+    stats: []
+    descriptionPl: 'Robocza premia za 4 elementy: efekt wizualny zestawu (OPEN).'
+  status: ART REVIEW REQUIRED

@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68180c8543773e4db8f2600671549a6, type: 3}
+  m_Name: Set_paladin_dawnward
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.EquipmentSetDefinition
+  setId: set.paladin_dawnward
+  displayNamePl: "Stra\u017C \u015Awitu"
+  archetype: 1
+  roles: 0000000001000000i
+  armorWeight: 4
+  visualBrief: "Jasna p\u0142yta, z\u0142ocone kraw\u0119dzie, tabard, motyw wschodz\u0105cego s\u0142o\u0144ca bez symboli istniej\u0105cych marek."
+  planned:
+  - itemId: item.paladin_dawnward.head
+    slot: 0
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.paladin_dawnward.shoulders
+    slot: 1
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.paladin_dawnward.chest
+    slot: 2
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.paladin_dawnward.hands
+    slot: 3
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.paladin_dawnward.wrists
+    slot: 4
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.paladin_dawnward.waist
+    slot: 5
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.paladin_dawnward.legs
+    slot: 6
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.paladin_dawnward.feet
+    slot: 7
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.paladin_dawnward.back
+    slot: 8
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 'cloak: skinned, separate mesh'
+  - itemId: item.paladin_dawnward.mace
+    slot: 9
+    weaponKind: 3
+    handedness: 1
+    equipPoint: 1
+    stowPoint: 7
+    designNote: "buzdygan z koron\u0105 ko\u0142nierzy"
+  - itemId: item.paladin_dawnward.shield
+    slot: 10
+    weaponKind: 11
+    handedness: 4
+    equipPoint: 3
+    stowPoint: 4
+    designNote: "okr\u0105g\u0142a tarcza ze s\u0142o\u0144cem"
+  - itemId: item.paladin_dawnward.warhammer
+    slot: 9
+    weaponKind: 3
+    handedness: 2
+    equipPoint: 1
+    stowPoint: 4
+    designNote: "alternatywa: m\u0142ot dwur\u0119czny"
+  pieces:
+  - {fileID: 11400000, guid: 646219abb9e4fa94e81af79d7fc518fa, type: 2}
+  - {fileID: 11400000, guid: d2aa91190dc3c274dbecdcaf9a93c1ac, type: 2}
+  - {fileID: 11400000, guid: 11738fdc7fbaf044eb34305b896d4bca, type: 2}
+  - {fileID: 11400000, guid: 6e44ae3829e8966408a8f07b0a6db74e, type: 2}
+  bonuses:
+  - piecesRequired: 2
+    stats:
+    - stat: 0
+      value: 10
+    descriptionPl: Robocza premia za 2 elementy (balans OPEN).
+  - piecesRequired: 4
+    stats: []
+    descriptionPl: 'Robocza premia za 4 elementy: efekt wizualny zestawu (OPEN).'
+  status: ART REVIEW REQUIRED

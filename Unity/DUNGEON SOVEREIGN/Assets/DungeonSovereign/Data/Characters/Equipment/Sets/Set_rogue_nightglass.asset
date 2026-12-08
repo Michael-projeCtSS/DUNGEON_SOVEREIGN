@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68180c8543773e4db8f2600671549a6, type: 3}
+  m_Name: Set_rogue_nightglass
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.EquipmentSetDefinition
+  setId: set.rogue_nightglass
+  displayNamePl: "Nocne Szk\u0142o"
+  archetype: 5
+  roles: 02000000i
+  armorWeight: 2
+  visualBrief: "Ciemna, dopasowana sk\xF3ra, kaptur, maska na doln\u0105 cz\u0119\u015B\u0107 twarzy, wiele ma\u0142ych sakiewek."
+  planned:
+  - itemId: item.rogue_nightglass.head
+    slot: 0
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.rogue_nightglass.shoulders
+    slot: 1
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.rogue_nightglass.chest
+    slot: 2
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.rogue_nightglass.hands
+    slot: 3
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.rogue_nightglass.wrists
+    slot: 4
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.rogue_nightglass.waist
+    slot: 5
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.rogue_nightglass.legs
+    slot: 6
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.rogue_nightglass.feet
+    slot: 7
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.rogue_nightglass.back
+    slot: 8
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 'cloak: skinned, separate mesh'
+  - itemId: item.rogue_nightglass.dagger_main
+    slot: 9
+    weaponKind: 4
+    handedness: 1
+    equipPoint: 1
+    stowPoint: 7
+    designNote: sztylet
+  - itemId: item.rogue_nightglass.dagger_off
+    slot: 10
+    weaponKind: 4
+    handedness: 1
+    equipPoint: 2
+    stowPoint: 6
+    designNote: drugi sztylet
+  - itemId: item.rogue_nightglass.hand_crossbow
+    slot: 11
+    weaponKind: 10
+    handedness: 1
+    equipPoint: 1
+    stowPoint: 7
+    designNote: "alternatywa: r\u0119czna kusza"
+  pieces:
+  - {fileID: 11400000, guid: 72376a3dd1f92ca4f81be7ed05336ccd, type: 2}
+  bonuses:
+  - piecesRequired: 2
+    stats:
+    - stat: 0
+      value: 10
+    descriptionPl: Robocza premia za 2 elementy (balans OPEN).
+  - piecesRequired: 4
+    stats: []
+    descriptionPl: 'Robocza premia za 4 elementy: efekt wizualny zestawu (OPEN).'
+  status: ART REVIEW REQUIRED

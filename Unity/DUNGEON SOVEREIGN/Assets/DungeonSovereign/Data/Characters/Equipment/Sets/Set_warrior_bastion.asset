@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68180c8543773e4db8f2600671549a6, type: 3}
+  m_Name: Set_warrior_bastion
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.EquipmentSetDefinition
+  setId: set.warrior_bastion
+  displayNamePl: Bastion Wojownika
+  archetype: 0
+  roles: 0000000002000000i
+  armorWeight: 4
+  visualBrief: "Ci\u0119\u017Cka p\u0142yta z grubymi kraw\u0119dziami, nity, wgniecenia, czerwone p\u0142\xF3tno pod p\u0142yt\u0105. Czytelna sylwetka z szerokimi naramiennikami."
+  planned:
+  - itemId: item.warrior_bastion.head
+    slot: 0
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.warrior_bastion.shoulders
+    slot: 1
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.warrior_bastion.chest
+    slot: 2
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.warrior_bastion.hands
+    slot: 3
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.warrior_bastion.wrists
+    slot: 4
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.warrior_bastion.waist
+    slot: 5
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.warrior_bastion.legs
+    slot: 6
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.warrior_bastion.feet
+    slot: 7
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.warrior_bastion.back
+    slot: 8
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 'cloak: skinned, separate mesh'
+  - itemId: item.warrior_bastion.sword
+    slot: 9
+    weaponKind: 1
+    handedness: 1
+    equipPoint: 1
+    stowPoint: 6
+    designNote: "szeroki miecz jednor\u0119czny"
+  - itemId: item.warrior_bastion.shield
+    slot: 10
+    weaponKind: 11
+    handedness: 4
+    equipPoint: 3
+    stowPoint: 4
+    designNote: tarcza heater z umbo
+  - itemId: item.warrior_bastion.greataxe
+    slot: 9
+    weaponKind: 2
+    handedness: 2
+    equipPoint: 1
+    stowPoint: 4
+    designNote: "alternatywa DPS: top\xF3r dwur\u0119czny"
+  pieces:
+  - {fileID: 11400000, guid: f9df1a29f1e621c428be90025aa11833, type: 2}
+  - {fileID: 11400000, guid: ffa73d8ac0b85944b9cd3d822cde2cec, type: 2}
+  - {fileID: 11400000, guid: 3828036ed61582d4eb6c2ed1d58c3149, type: 2}
+  - {fileID: 11400000, guid: 7d5d420e689e4824eb3b22a2b38c4b02, type: 2}
+  - {fileID: 11400000, guid: 09a5382dfe288ca4c9276026bbf8123d, type: 2}
+  bonuses:
+  - piecesRequired: 2
+    stats:
+    - stat: 0
+      value: 10
+    descriptionPl: Robocza premia za 2 elementy (balans OPEN).
+  - piecesRequired: 4
+    stats: []
+    descriptionPl: 'Robocza premia za 4 elementy: efekt wizualny zestawu (OPEN).'
+  status: ART REVIEW REQUIRED

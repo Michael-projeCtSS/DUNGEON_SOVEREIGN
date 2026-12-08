@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10bb9d8ada4e56047979f9136cb338fd, type: 3}
+  m_Name: Item_U07_HELM_DAWN
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.EquipmentDefinition
+  itemId: item.paladin_dawnward.helm_dawn
+  displayNamePl: "He\u0142m \u015Awitu"
+  slot: 0
+  tier: 1
+  attachment: 0
+  bone: 8
+  prefab: {fileID: 4234375196375696529, guid: d40853f8318407a4b8d37593e0912a07, type: 3}
+  mirroredPrefab: {fileID: 0}
+  mirroredBone: 14
+  compatibleBodies: []
+  covers: 1
+  assetId: U07-ARM-HELM_DAWN
+  armorWeight: 4
+  weaponKind: 0
+  handedness: 0
+  rarity: 1
+  itemLevel: 15
+  stats:
+  - stat: 5
+    value: 40
+  - stat: 0
+    value: 8
+  setId: set.paladin_dawnward
+  equipPoint: 9
+  stowPoint: 0
+  archetypes: 

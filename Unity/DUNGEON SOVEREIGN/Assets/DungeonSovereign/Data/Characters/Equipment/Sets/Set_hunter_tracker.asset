@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68180c8543773e4db8f2600671549a6, type: 3}
+  m_Name: Set_hunter_tracker
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.EquipmentSetDefinition
+  setId: set.hunter_tracker
+  displayNamePl: Tropiciel
+  archetype: 4
+  roles: 03000000i
+  armorWeight: 3
+  visualBrief: "Kolczuga pod sk\xF3rzanym kaftanem, futro na naramiennikach, pi\xF3ra, praktyczne pasy."
+  planned:
+  - itemId: item.hunter_tracker.head
+    slot: 0
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.hunter_tracker.shoulders
+    slot: 1
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.hunter_tracker.chest
+    slot: 2
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.hunter_tracker.hands
+    slot: 3
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.hunter_tracker.wrists
+    slot: 4
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.hunter_tracker.waist
+    slot: 5
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.hunter_tracker.legs
+    slot: 6
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.hunter_tracker.feet
+    slot: 7
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.hunter_tracker.back
+    slot: 8
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 'cloak: skinned, separate mesh'
+  - itemId: item.hunter_tracker.bow
+    slot: 9
+    weaponKind: 9
+    handedness: 2
+    equipPoint: 2
+    stowPoint: 5
+    designNote: "\u0142uk refleksyjny"
+  - itemId: item.hunter_tracker.crossbow
+    slot: 9
+    weaponKind: 10
+    handedness: 2
+    equipPoint: 1
+    stowPoint: 5
+    designNote: 'alternatywa: kusza'
+  - itemId: item.hunter_tracker.quiver
+    slot: 11
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 8
+    stowPoint: 8
+    designNote: "ko\u0142czan, osobny obiekt"
+  pieces:
+  - {fileID: 11400000, guid: 67c447e9c0b72a0468c1fd27b1e56bbd, type: 2}
+  - {fileID: 11400000, guid: f222d4af2cae98448a50139cc0d53f56, type: 2}
+  bonuses:
+  - piecesRequired: 2
+    stats:
+    - stat: 0
+      value: 10
+    descriptionPl: Robocza premia za 2 elementy (balans OPEN).
+  - piecesRequired: 4
+    stats: []
+    descriptionPl: 'Robocza premia za 4 elementy: efekt wizualny zestawu (OPEN).'
+  status: ART REVIEW REQUIRED

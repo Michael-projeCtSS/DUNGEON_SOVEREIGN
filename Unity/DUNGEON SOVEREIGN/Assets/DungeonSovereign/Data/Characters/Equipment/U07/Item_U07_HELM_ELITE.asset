@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10bb9d8ada4e56047979f9136cb338fd, type: 3}
+  m_Name: Item_U07_HELM_ELITE
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.EquipmentDefinition
+  itemId: item.sovereign_elite_guard.helm_elite
+  displayNamePl: "He\u0142m Gwardii W\u0142adcy"
+  slot: 0
+  tier: 3
+  attachment: 0
+  bone: 8
+  prefab: {fileID: 3259211481724230837, guid: 4ea5683d4d47ac940874af63346ffda5, type: 3}
+  mirroredPrefab: {fileID: 0}
+  mirroredBone: 14
+  compatibleBodies: []
+  covers: 1
+  assetId: U07-ARM-HELM_ELITE
+  armorWeight: 4
+  weaponKind: 0
+  handedness: 0
+  rarity: 3
+  itemLevel: 30
+  stats:
+  - stat: 5
+    value: 80
+  - stat: 0
+    value: 16
+  setId: set.sovereign_elite_guard
+  equipPoint: 9
+  stowPoint: 0
+  archetypes: 

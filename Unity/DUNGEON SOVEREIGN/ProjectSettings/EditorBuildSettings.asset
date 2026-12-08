@@ -35,5 +35,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/DungeonSovereign/Scenes/Dungeon/U05_DungeonArchitect.unity
     guid: b9fff0f95ef5bb64daecb5cb350deceb
+  - enabled: 1
+    path: Assets/DungeonSovereign/Scenes/Dungeon/U07_ThroneHall.unity
+    guid: 9ea2aeb675e7e764a806b3699a8062d2
+  - enabled: 1
+    path: Assets/DungeonSovereign/Scenes/Dungeon/U07_DomainApproach.unity
+    guid: d4ec163cee9ebf940999ac3de12020bb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -87,3 +87,12 @@ exports/
 /reports/U06/concepts/
 /reports/U06/audio/raw/
 /reports/U06/private/
+
+# U07 · muzyka Suno o niepotwierdzonych prawach: tylko lokalnie (art/source/music/ost_catalog.json opisuje pliki)
+/Unity/*/Assets/DungeonSovereign/Audio/Music/Local/
+/Unity/*/Assets/DungeonSovereign/Audio/Music/Local.meta
+/reports/U07/private/
+/reports/U07/audio/raw/
+/reports/U07/concepts/
+/reports/U07/unity/
+/reports/U07/audio/post/

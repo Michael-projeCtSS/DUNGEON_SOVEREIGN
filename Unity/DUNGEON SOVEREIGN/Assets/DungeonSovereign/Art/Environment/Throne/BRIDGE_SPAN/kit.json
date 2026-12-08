@@ -1,0 +1,34 @@
+{
+ "category": "floor",
+ "footprint": [
+  3,
+  2
+ ],
+ "pivot": "deck centre, top at 0; parapets on the long edges (x = +-2.8 m)",
+ "id": "U07-THRONE-BRIDGE_SPAN",
+ "asset": "BRIDGE_SPAN",
+ "ref": "ENV-BRIDGE_s1_C",
+ "texture": 2048,
+ "tris": 8200,
+ "sockets": [
+  {
+   "kind": "LightIce",
+   "pos": [
+    2.4,
+    0,
+    1.6
+   ],
+   "range": 5,
+   "intensity": 0.9
+  }
+ ],
+ "materials": [
+  "M_BRIDGE_SPAN",
+  "U07_IceRune"
+ ],
+ "parts": {},
+ "seconds": 3.4,
+ "device": "OPTIX",
+ "approved": false,
+ "source": "tools/blender/u07_throne_kit.py on the U04 kit library (procedural, local, 0 PLN)"
+}

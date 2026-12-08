@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6720b3dc278102b4b972a64b76adc484, type: 3}
+  m_Name: MusicLibrary
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Audio.MusicLibrary
+  targetLufs: -18
+  crossfadeSeconds: 3
+  urgentCrossfadeSeconds: 1.2
+  tracks:
+  - {fileID: 11400000, guid: 12a223df0f8f6a547800c169818da6d3, type: 2}
+  - {fileID: 11400000, guid: 152e4cc145867a6499e38f82bf20f813, type: 2}
+  - {fileID: 11400000, guid: 8fbea32eb725ffb418e272b80181571c, type: 2}
+  - {fileID: 11400000, guid: cac0992e0f27091488cfeb74727c75fe, type: 2}
+  - {fileID: 11400000, guid: e24eff6eac63bef44bb131632633cdbd, type: 2}
+  - {fileID: 11400000, guid: 116e714af60caf34390f02e6080e1f60, type: 2}
+  - {fileID: 11400000, guid: f7f61e98e413dd7478189fb47ade6209, type: 2}
+  - {fileID: 11400000, guid: 4780b873f9ac1a74293d1a73e2a14011, type: 2}
+  - {fileID: 11400000, guid: 04875c51d9f46564f8cd7b9495dfc2e2, type: 2}
+  - {fileID: 11400000, guid: 00a3b0c817746c14398ce149a0ee22a7, type: 2}

@@ -8,3 +8,6 @@ Przy zamknięciu każdego sprintu lub korekty stosuj procedurę paczki Game Dire
 
 ## Bramka artystyczna
 Stosuj dziesięć kroków ART-004 z AGENTS.md. Zapisuj decyzje dla poszczególnych plansz i elementów. Właściciel zatwierdza koncepcję przed referencją produkcyjną oraz gotowy model przed włączeniem do sceny.
+
+## COST_TRACKING · GPU_RESOURCE_MANAGER
+Przy zamknięciu każdej sesji i sprintu uruchom `python tools/cost_tracking/cost_report.py --current <Uxx>`. W raporcie i handoffie podaj w PLN: hipotetyczną wartość tokenów według cennika API, faktyczny dodatkowy koszt API i wartość kumulatywną (zasady w AGENTS.md). Ciężkie zadania GPU uruchamiaj tylko przez `gpu_guard.heavy_job`.

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10bb9d8ada4e56047979f9136cb338fd, type: 3}
+  m_Name: Item_U07_DAGGER_NIGHTGLASS
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.EquipmentDefinition
+  itemId: item.rogue_nightglass.dagger_nightglass
+  displayNamePl: "Sztylet Nocnego Szk\u0142a"
+  slot: 9
+  tier: 1
+  attachment: 0
+  bone: 8
+  prefab: {fileID: 6191069560172097786, guid: 8d5222448dfced047b8dcfc0893adc54, type: 3}
+  mirroredPrefab: {fileID: 0}
+  mirroredBone: 14
+  compatibleBodies: []
+  covers: 0
+  assetId: U07-ARM-DAGGER_NIGHTGLASS
+  armorWeight: 0
+  weaponKind: 4
+  handedness: 1
+  rarity: 1
+  itemLevel: 15
+  stats:
+  - stat: 2
+    value: 12
+  - stat: 0
+    value: 6
+  setId: set.rogue_nightglass
+  equipPoint: 1
+  stowPoint: 7
+  archetypes: 

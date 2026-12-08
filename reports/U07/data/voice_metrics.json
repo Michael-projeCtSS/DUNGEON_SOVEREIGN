@@ -1,0 +1,938 @@
+{
+ "A": {
+  "calm_EN": {
+   "duration_s": 8.72,
+   "f0_median_hz": 76.1,
+   "pitch_spread_st": 12.66,
+   "dynamics_db": 15.8,
+   "voiced_ratio": 0.64,
+   "lufs": -26.4,
+   "peak_dbfs": -5.89,
+   "sim_to_en_anchor": 1.0,
+   "master": "reports/U07/audio/raw/A/A_calm_EN_s1.wav",
+   "DRY": {
+    "lufs": -16.8,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 83.5
+   },
+   "GAMEPLAY": {
+    "lufs": -16.3,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 90.0
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 89.5
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 126.5
+   }
+  },
+  "calm_PL": {
+   "duration_s": 9.2,
+   "f0_median_hz": 93.2,
+   "pitch_spread_st": 7.7,
+   "dynamics_db": 16.7,
+   "voiced_ratio": 0.51,
+   "lufs": -26.4,
+   "peak_dbfs": -5.84,
+   "sim_to_en_anchor": 0.902,
+   "master": "reports/U07/audio/raw/A/A_calm_PL_s0.wav",
+   "DRY": {
+    "lufs": -16.4,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 93.2
+   },
+   "GAMEPLAY": {
+    "lufs": -16.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 97.6
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.05,
+    "f0_median_hz": 103.4
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 99.9
+   }
+  },
+  "threat_EN": {
+   "duration_s": 9.6,
+   "f0_median_hz": 83.0,
+   "pitch_spread_st": 6.3,
+   "dynamics_db": 8.1,
+   "voiced_ratio": 0.59,
+   "lufs": -28.4,
+   "peak_dbfs": -9.23,
+   "sim_to_en_anchor": 0.879,
+   "master": "reports/U07/audio/raw/A/A_threat_EN_s0.wav",
+   "DRY": {
+    "lufs": -16.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 84.0
+   },
+   "GAMEPLAY": {
+    "lufs": -16.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 83.5
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 87.9
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": null
+   }
+  },
+  "threat_PL": {
+   "duration_s": 7.92,
+   "f0_median_hz": 89.0,
+   "pitch_spread_st": 3.78,
+   "dynamics_db": 10.8,
+   "voiced_ratio": 0.45,
+   "lufs": -28.7,
+   "peak_dbfs": -9.74,
+   "sim_to_en_anchor": 0.824,
+   "master": "reports/U07/audio/raw/A/A_threat_PL_s1.wav",
+   "DRY": {
+    "lufs": -16.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 87.9
+   },
+   "GAMEPLAY": {
+    "lufs": -16.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 88.5
+   },
+   "CINEMATIC": {
+    "lufs": -18.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 87.4
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 78.3
+   }
+  },
+  "combat_EN": {
+   "duration_s": 5.2,
+   "f0_median_hz": 135.6,
+   "pitch_spread_st": 6.3,
+   "dynamics_db": 15.4,
+   "voiced_ratio": 0.5,
+   "lufs": -20.7,
+   "peak_dbfs": -2.06,
+   "sim_to_en_anchor": 0.807,
+   "master": "reports/U07/audio/raw/A/A_combat_EN_s1.wav",
+   "DRY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 134.5
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 135.6
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -4.03,
+    "f0_median_hz": 148.8
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -2.42,
+    "f0_median_hz": 153.1
+   }
+  },
+  "combat_PL": {
+   "duration_s": 6.68,
+   "f0_median_hz": 134.8,
+   "pitch_spread_st": 10.06,
+   "dynamics_db": 25.0,
+   "voiced_ratio": 0.5,
+   "lufs": -21.0,
+   "peak_dbfs": -0.25,
+   "sim_to_en_anchor": 0.707,
+   "master": "reports/U07/audio/raw/A/A_combat_PL_s0.wav",
+   "DRY": {
+    "lufs": -16.8,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 136.8
+   },
+   "GAMEPLAY": {
+    "lufs": -16.3,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 136.4
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -4.07,
+    "f0_median_hz": 125.1
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -2.88,
+    "f0_median_hz": 92.1
+   }
+  },
+  "anger_EN": {
+   "duration_s": 7.2,
+   "f0_median_hz": 82.8,
+   "pitch_spread_st": 19.78,
+   "dynamics_db": 16.1,
+   "voiced_ratio": 0.23,
+   "lufs": -24.3,
+   "peak_dbfs": -5.43,
+   "sim_to_en_anchor": 0.796,
+   "master": "reports/U07/audio/raw/A/A_anger_EN_s0.wav",
+   "DRY": {
+    "lufs": -16.3,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 77.7
+   },
+   "GAMEPLAY": {
+    "lufs": -16.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 237.5
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.42,
+    "f0_median_hz": 240.3
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 238.9
+   }
+  },
+  "anger_PL": {
+   "duration_s": 4.96,
+   "f0_median_hz": null,
+   "pitch_spread_st": null,
+   "dynamics_db": 18.0,
+   "voiced_ratio": 0.0,
+   "lufs": -28.3,
+   "peak_dbfs": -7.41,
+   "sim_to_en_anchor": 0.731,
+   "master": "reports/U07/audio/raw/A/A_anger_PL_s0.wav",
+   "DRY": {
+    "lufs": -17.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": null
+   },
+   "GAMEPLAY": {
+    "lufs": -16.8,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": null
+   },
+   "CINEMATIC": {
+    "lufs": -18.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": null
+   },
+   "POWER": {
+    "lufs": -15.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": null
+   }
+  },
+  "power_EN": {
+   "duration_s": 6.88,
+   "f0_median_hz": 188.5,
+   "pitch_spread_st": 12.3,
+   "dynamics_db": 16.5,
+   "voiced_ratio": 0.78,
+   "lufs": -23.0,
+   "peak_dbfs": -4.19,
+   "sim_to_en_anchor": 0.689,
+   "master": "reports/U07/audio/raw/A/A_power_EN_s1.wav",
+   "DRY": {
+    "lufs": -16.3,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 187.4
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 195.2
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.93,
+    "f0_median_hz": 226.8
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -2.79,
+    "f0_median_hz": 228.1
+   }
+  },
+  "power_PL": {
+   "duration_s": 6.28,
+   "f0_median_hz": 206.8,
+   "pitch_spread_st": 4.68,
+   "dynamics_db": 17.0,
+   "voiced_ratio": 0.61,
+   "lufs": -21.5,
+   "peak_dbfs": -1.66,
+   "sim_to_en_anchor": 0.636,
+   "master": "reports/U07/audio/raw/A/A_power_PL_s0.wav",
+   "DRY": {
+    "lufs": -16.5,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 206.8
+   },
+   "GAMEPLAY": {
+    "lufs": -16.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 208.0
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -3.77,
+    "f0_median_hz": 211.6
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -2.26,
+    "f0_median_hz": 211.6
+   }
+  }
+ },
+ "B": {
+  "calm_EN": {
+   "duration_s": 8.16,
+   "f0_median_hz": 107.0,
+   "pitch_spread_st": 7.9,
+   "dynamics_db": 15.3,
+   "voiced_ratio": 0.73,
+   "lufs": -21.3,
+   "peak_dbfs": -3.82,
+   "sim_to_en_anchor": 1.0,
+   "master": "reports/U07/audio/raw/B/B_calm_EN_s1.wav",
+   "DRY": {
+    "lufs": -16.3,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 110.8
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 113.4
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -3.99,
+    "f0_median_hz": 107.0
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -2.78,
+    "f0_median_hz": 110.5
+   }
+  },
+  "calm_PL": {
+   "duration_s": 7.88,
+   "f0_median_hz": 104.6,
+   "pitch_spread_st": 7.53,
+   "dynamics_db": 16.0,
+   "voiced_ratio": 0.42,
+   "lufs": -23.9,
+   "peak_dbfs": -1.99,
+   "sim_to_en_anchor": 0.901,
+   "master": "reports/U07/audio/raw/B/B_calm_PL_s0.wav",
+   "DRY": {
+    "lufs": -17.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 102.8
+   },
+   "GAMEPLAY": {
+    "lufs": -16.4,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 100.4
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.65,
+    "f0_median_hz": 105.8
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.81,
+    "f0_median_hz": 105.8
+   }
+  },
+  "threat_EN": {
+   "duration_s": 9.68,
+   "f0_median_hz": 86.4,
+   "pitch_spread_st": 8.97,
+   "dynamics_db": 17.1,
+   "voiced_ratio": 0.66,
+   "lufs": -21.5,
+   "peak_dbfs": -2.82,
+   "sim_to_en_anchor": 0.862,
+   "master": "reports/U07/audio/raw/B/B_threat_EN_s1.wav",
+   "DRY": {
+    "lufs": -16.4,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 85.4
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 86.4
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.41,
+    "f0_median_hz": 87.4
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.96,
+    "f0_median_hz": 85.9
+   }
+  },
+  "threat_PL": {
+   "duration_s": 8.2,
+   "f0_median_hz": 84.7,
+   "pitch_spread_st": 13.76,
+   "dynamics_db": 18.1,
+   "voiced_ratio": 0.54,
+   "lufs": -22.5,
+   "peak_dbfs": -2.09,
+   "sim_to_en_anchor": 0.812,
+   "master": "reports/U07/audio/raw/B/B_threat_PL_s0.wav",
+   "DRY": {
+    "lufs": -16.7,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 81.6
+   },
+   "GAMEPLAY": {
+    "lufs": -16.4,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 86.7
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.15,
+    "f0_median_hz": 77.4
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 76.1
+   }
+  },
+  "combat_EN": {
+   "duration_s": 6.88,
+   "f0_median_hz": 111.4,
+   "pitch_spread_st": 10.32,
+   "dynamics_db": 16.6,
+   "voiced_ratio": 0.5,
+   "lufs": -25.2,
+   "peak_dbfs": -6.12,
+   "sim_to_en_anchor": 0.816,
+   "master": "reports/U07/audio/raw/B/B_combat_EN_s0.wav",
+   "DRY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 111.4
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 108.3
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -3.84,
+    "f0_median_hz": 106.4
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.67,
+    "f0_median_hz": null
+   }
+  },
+  "combat_PL": {
+   "duration_s": 7.24,
+   "f0_median_hz": 105.2,
+   "pitch_spread_st": 13.7,
+   "dynamics_db": 24.7,
+   "voiced_ratio": 0.52,
+   "lufs": -25.4,
+   "peak_dbfs": -4.47,
+   "sim_to_en_anchor": 0.741,
+   "master": "reports/U07/audio/raw/B/B_combat_PL_s0.wav",
+   "DRY": {
+    "lufs": -16.3,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 117.7
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 103.4
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.86,
+    "f0_median_hz": 116.7
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 124.4
+   }
+  },
+  "anger_EN": {
+   "duration_s": 5.76,
+   "f0_median_hz": 262.0,
+   "pitch_spread_st": 7.07,
+   "dynamics_db": 16.2,
+   "voiced_ratio": 0.46,
+   "lufs": -20.0,
+   "peak_dbfs": -4.59,
+   "sim_to_en_anchor": 0.794,
+   "master": "reports/U07/audio/raw/B/B_anger_EN_s0.wav",
+   "DRY": {
+    "lufs": -16.0,
+    "peak_dbfs": -1.64,
+    "f0_median_hz": 268.1
+   },
+   "GAMEPLAY": {
+    "lufs": -16.0,
+    "peak_dbfs": -1.92,
+    "f0_median_hz": 277.6
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -5.23,
+    "f0_median_hz": 288.2
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -3.3,
+    "f0_median_hz": 277.6
+   }
+  },
+  "anger_PL": {
+   "duration_s": 4.84,
+   "f0_median_hz": 284.1,
+   "pitch_spread_st": 10.5,
+   "dynamics_db": 20.1,
+   "voiced_ratio": 0.44,
+   "lufs": -19.8,
+   "peak_dbfs": -1.74,
+   "sim_to_en_anchor": 0.774,
+   "master": "reports/U07/audio/raw/B/B_anger_PL_s1.wav",
+   "DRY": {
+    "lufs": -16.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 285.7
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 301.0
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -4.16,
+    "f0_median_hz": 302.7
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -3.1,
+    "f0_median_hz": 304.5
+   }
+  },
+  "power_EN": {
+   "duration_s": 7.52,
+   "f0_median_hz": 109.5,
+   "pitch_spread_st": 19.16,
+   "dynamics_db": 21.6,
+   "voiced_ratio": 0.65,
+   "lufs": -21.7,
+   "peak_dbfs": -3.76,
+   "sim_to_en_anchor": 0.917,
+   "master": "reports/U07/audio/raw/B/B_power_EN_s1.wav",
+   "DRY": {
+    "lufs": -16.3,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 109.5
+   },
+   "GAMEPLAY": {
+    "lufs": -16.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 172.9
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.7,
+    "f0_median_hz": 272.8
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -2.13,
+    "f0_median_hz": null
+   }
+  },
+  "power_PL": {
+   "duration_s": 7.68,
+   "f0_median_hz": 120.8,
+   "pitch_spread_st": 9.52,
+   "dynamics_db": 20.7,
+   "voiced_ratio": 0.36,
+   "lufs": -22.0,
+   "peak_dbfs": -0.5,
+   "sim_to_en_anchor": 0.881,
+   "master": "reports/U07/audio/raw/B/B_power_PL_s0.wav",
+   "DRY": {
+    "lufs": -16.9,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 135.2
+   },
+   "GAMEPLAY": {
+    "lufs": -16.3,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 142.5
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.78,
+    "f0_median_hz": 161.3
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 177.9
+   }
+  }
+ },
+ "C": {
+  "calm_EN": {
+   "duration_s": 6.24,
+   "f0_median_hz": 152.2,
+   "pitch_spread_st": 7.7,
+   "dynamics_db": 15.3,
+   "voiced_ratio": 0.6,
+   "lufs": -18.7,
+   "peak_dbfs": -2.32,
+   "sim_to_en_anchor": 1.0,
+   "master": "reports/U07/audio/raw/C/C_calm_EN_s1.wav",
+   "DRY": {
+    "lufs": -16.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 150.5
+   },
+   "GAMEPLAY": {
+    "lufs": -16.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 153.1
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -4.31,
+    "f0_median_hz": 150.5
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -3.36,
+    "f0_median_hz": 216.5
+   }
+  },
+  "calm_PL": {
+   "duration_s": 7.6,
+   "f0_median_hz": 167.0,
+   "pitch_spread_st": 6.62,
+   "dynamics_db": 13.7,
+   "voiced_ratio": 0.57,
+   "lufs": -18.5,
+   "peak_dbfs": -0.53,
+   "sim_to_en_anchor": 0.911,
+   "master": "reports/U07/audio/raw/C/C_calm_PL_s0.wav",
+   "DRY": {
+    "lufs": -16.3,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 169.9
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 163.2
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -4.96,
+    "f0_median_hz": 168.9
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -3.42,
+    "f0_median_hz": 168.9
+   }
+  },
+  "threat_EN": {
+   "duration_s": 7.84,
+   "f0_median_hz": 166.5,
+   "pitch_spread_st": 7.19,
+   "dynamics_db": 16.4,
+   "voiced_ratio": 0.57,
+   "lufs": -19.4,
+   "peak_dbfs": -3.01,
+   "sim_to_en_anchor": 0.875,
+   "master": "reports/U07/audio/raw/C/C_threat_EN_s0.wav",
+   "DRY": {
+    "lufs": -16.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 167.0
+   },
+   "GAMEPLAY": {
+    "lufs": -16.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 167.9
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -5.66,
+    "f0_median_hz": 167.9
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -4.27,
+    "f0_median_hz": 170.9
+   }
+  },
+  "threat_PL": {
+   "duration_s": 7.4,
+   "f0_median_hz": 159.4,
+   "pitch_spread_st": 4.1,
+   "dynamics_db": 15.9,
+   "voiced_ratio": 0.62,
+   "lufs": -19.5,
+   "peak_dbfs": -0.88,
+   "sim_to_en_anchor": 0.837,
+   "master": "reports/U07/audio/raw/C/C_threat_PL_s1.wav",
+   "DRY": {
+    "lufs": -16.2,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 158.5
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 161.3
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -4.16,
+    "f0_median_hz": 162.2
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -3.49,
+    "f0_median_hz": 162.2
+   }
+  },
+  "combat_EN": {
+   "duration_s": 4.88,
+   "f0_median_hz": 210.4,
+   "pitch_spread_st": 6.25,
+   "dynamics_db": 13.4,
+   "voiced_ratio": 0.55,
+   "lufs": -18.4,
+   "peak_dbfs": -1.6,
+   "sim_to_en_anchor": 0.84,
+   "master": "reports/U07/audio/raw/C/C_combat_EN_s0.wav",
+   "DRY": {
+    "lufs": -16.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 210.4
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.89,
+    "f0_median_hz": 210.4
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -5.93,
+    "f0_median_hz": 210.4
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -4.53,
+    "f0_median_hz": 212.2
+   }
+  },
+  "combat_PL": {
+   "duration_s": 5.56,
+   "f0_median_hz": 203.2,
+   "pitch_spread_st": 4.48,
+   "dynamics_db": 17.9,
+   "voiced_ratio": 0.4,
+   "lufs": -20.5,
+   "peak_dbfs": -2.55,
+   "sim_to_en_anchor": 0.821,
+   "master": "reports/U07/audio/raw/C/C_combat_PL_s0.wav",
+   "DRY": {
+    "lufs": -16.3,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 203.2
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 202.0
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -4.33,
+    "f0_median_hz": 183.1
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -3.54,
+    "f0_median_hz": 182.1
+   }
+  },
+  "anger_EN": {
+   "duration_s": 9.2,
+   "f0_median_hz": 107.6,
+   "pitch_spread_st": 21.68,
+   "dynamics_db": 20.6,
+   "voiced_ratio": 0.52,
+   "lufs": -21.8,
+   "peak_dbfs": -4.7,
+   "sim_to_en_anchor": 0.81,
+   "master": "reports/U07/audio/raw/C/C_anger_EN_s0.wav",
+   "DRY": {
+    "lufs": -16.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 108.3
+   },
+   "GAMEPLAY": {
+    "lufs": -16.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 114.0
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.52,
+    "f0_median_hz": 289.1
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.59,
+    "f0_median_hz": 290.7
+   }
+  },
+  "anger_PL": {
+   "duration_s": 6.8,
+   "f0_median_hz": 131.8,
+   "pitch_spread_st": 9.2,
+   "dynamics_db": 21.5,
+   "voiced_ratio": 0.55,
+   "lufs": -22.4,
+   "peak_dbfs": -1.97,
+   "sim_to_en_anchor": 0.791,
+   "master": "reports/U07/audio/raw/C/C_anger_PL_s1.wav",
+   "DRY": {
+    "lufs": -17.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 129.5
+   },
+   "GAMEPLAY": {
+    "lufs": -16.4,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 141.6
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.9,
+    "f0_median_hz": 142.0
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.92,
+    "f0_median_hz": 118.8
+   }
+  },
+  "power_EN": {
+   "duration_s": 5.84,
+   "f0_median_hz": 187.4,
+   "pitch_spread_st": 11.3,
+   "dynamics_db": 20.9,
+   "voiced_ratio": 0.6,
+   "lufs": -21.5,
+   "peak_dbfs": -5.0,
+   "sim_to_en_anchor": 0.814,
+   "master": "reports/U07/audio/raw/C/C_power_EN_s0.wav",
+   "DRY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 184.2
+   },
+   "GAMEPLAY": {
+    "lufs": -16.1,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 175.9
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -2.51,
+    "f0_median_hz": 192.4
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -2.93,
+    "f0_median_hz": 181.0
+   }
+  },
+  "power_PL": {
+   "duration_s": 7.44,
+   "f0_median_hz": 209.8,
+   "pitch_spread_st": 10.38,
+   "dynamics_db": 16.6,
+   "voiced_ratio": 0.46,
+   "lufs": -23.5,
+   "peak_dbfs": -1.8,
+   "sim_to_en_anchor": 0.774,
+   "master": "reports/U07/audio/raw/C/C_power_PL_s0.wav",
+   "DRY": {
+    "lufs": -16.9,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 208.0
+   },
+   "GAMEPLAY": {
+    "lufs": -16.4,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 205.0
+   },
+   "CINEMATIC": {
+    "lufs": -18.0,
+    "peak_dbfs": -1.5,
+    "f0_median_hz": 241.7
+   },
+   "POWER": {
+    "lufs": -15.0,
+    "peak_dbfs": -1.51,
+    "f0_median_hz": 244.5
+   }
+  }
+ }
+}

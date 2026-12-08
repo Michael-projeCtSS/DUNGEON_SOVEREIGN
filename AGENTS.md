@@ -40,3 +40,17 @@ Po każdym sprincie i każdej iteracji korekcyjnej przygotuj handoff, changelog,
 
 ## ART-004 · kolejność produkcji grafiki
 Analiza referencji → koncepcje 2D → jawny wybór właściciela dla danej grafiki lub elementu → indywidualna referencja produkcyjna dla wybranego obiektu (w razie potrzeby przód, bok, tył) → siatka 3D → obróbka w Blenderze → import do Unity → porównanie w silniku z wybranym konceptem → jawna akceptacja modelu → budowa właściwej sceny. Obie akceptacje są osobnymi bramkami. Uwagi MIX wymagają zapisania identyfikatorów składników oraz uzgodnienia wersji złożonej. Dotyczy Codexa i Claude Code.
+
+## COST_TRACKING i GPU_RESOURCE_MANAGER (U07, obowiązkowe dla Claude Code i Codexa)
+- Na koniec każdej sesji i sprintu uruchom `python tools/cost_tracking/cost_report.py --current <Uxx>`. Skrypt czyta wyłącznie lokalne logi Claude Code (`~/.claude/projects/<repo>`) i Codexa (`~/.codex/sessions`), niczego nie wysyła i zapisuje `reports/costs/token_costs.{json,csv}`.
+- Raportuj właścicielowi w PLN, osobno:
+  - hipotetyczną wartość tokenów według publicznego cennika API (wejście, zapis cache 5m/1h, odczyt cache, wyjście; kurs NBP z dnia żądania);
+  - faktyczny dodatkowy koszt API;
+  - wartość kumulatywną projektu.
+- Raport sprintu ma sekcję kosztów.
+- Nowy model w logach: dopisz jego cennik ze źródłem i datą do `tools/cost_tracking/pricing.json`. Nie zgaduj stawek. Brak danych oznaczaj NOT AVAILABLE.
+- Każde ciężkie zadanie GPU (FLUX, TRELLIS, Pixal3D, Qwen3-TTS, Chatterbox, render Cycles) uruchamiaj przez `gpu_guard.heavy_job(kind, tag)`. Zasady:
+  - jedno zadanie naraz (blokada `.local/gpu_heavy.lock`);
+  - pomiar RAM, commit, VRAM, temperatury, mocy i dysku;
+  - dziennik `reports/<sprint>/data/gpu_jobs.jsonl`.
+- Nie zabijaj cudzych procesów. Przy braku zasobów czekaj lub zmień kolejność zadań; nie obniżaj jakości assetu.

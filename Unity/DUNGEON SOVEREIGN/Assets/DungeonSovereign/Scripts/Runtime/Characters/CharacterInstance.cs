@@ -136,9 +136,34 @@ namespace DungeonSovereign.Characters
         void AttachItem(EquipmentDefinition item)
         {
             if (item == null || item.prefab == null) return;
-            if (item.attachment == AttachmentMode.Skinned) AttachSkinned(item.prefab);
+            if (item.equipPoint != AttachmentPoint.None) AttachToSocket(item.prefab, item.equipPoint);
+            else if (item.attachment == AttachmentMode.Skinned) AttachSkinned(item.prefab);
             else AttachRigid(item.prefab, item.bone);
-            if (item.mirroredPrefab != null) AttachRigid(item.mirroredPrefab, item.mirroredBone);
+            if (item.mirroredPrefab != null)
+            {
+                if (item.equipPoint != AttachmentPoint.None) AttachToSocket(item.mirroredPrefab, AttachmentSockets.Mirror(item.equipPoint));
+                else AttachRigid(item.mirroredPrefab, item.mirroredBone);
+            }
+        }
+
+        /// <summary>U07F: weapons, shields and quivers modelled at their own grip origin attach to a named socket.</summary>
+        GameObject AttachToSocket(GameObject prefab, AttachmentPoint point)
+        {
+            if (Body == null) return null;
+            var sockets = Body.GetComponent<AttachmentSockets>();
+            if (sockets == null) sockets = Body.AddComponent<AttachmentSockets>();
+            var socket = sockets.Get(point, BoneOf);
+            if (socket == null) return null;
+            var go = Instantiate(prefab, socket, false);
+            attachments.Add(go);
+            return go;
+        }
+
+        public Transform BoneOf(HumanBodyBones humanBone)
+        {
+            var bone = Animator != null && Animator.isHuman ? Animator.GetBoneTransform(humanBone) : null;
+            if (bone == null) bones.TryGetValue(HumanBoneName(humanBone), out bone);
+            return bone;
         }
 
         /// <summary>Parent a bind-space mesh to a bone: rendererWorld = bone * bindpose (exact at bind pose).</summary>

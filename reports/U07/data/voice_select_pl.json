@@ -1,0 +1,302 @@
+{
+ "reports/U07/audio/raw/A/A_calm_PL_s0.wav": {
+  "duration_s": 9.2,
+  "f0_median_hz": 93.2,
+  "pitch_spread_st": 7.7,
+  "dynamics_db": 16.7,
+  "voiced_ratio": 0.51,
+  "lufs": -26.4,
+  "peak_dbfs": -5.84,
+  "sim_to_en_anchor": 0.902
+ },
+ "reports/U07/audio/raw/A/A_calm_PL_s1.wav": {
+  "duration_s": 8.68,
+  "f0_median_hz": 92.1,
+  "pitch_spread_st": 6.3,
+  "dynamics_db": 14.7,
+  "voiced_ratio": 0.54,
+  "lufs": -28.0,
+  "peak_dbfs": -7.71,
+  "sim_to_en_anchor": 0.883
+ },
+ "reports/U07/audio/raw/A/A_threat_PL_s0.wav": {
+  "duration_s": 7.2,
+  "f0_median_hz": 92.1,
+  "pitch_spread_st": 5.76,
+  "dynamics_db": 11.9,
+  "voiced_ratio": 0.51,
+  "lufs": -28.1,
+  "peak_dbfs": -9.96,
+  "sim_to_en_anchor": 0.808
+ },
+ "reports/U07/audio/raw/A/A_threat_PL_s1.wav": {
+  "duration_s": 7.92,
+  "f0_median_hz": 89.0,
+  "pitch_spread_st": 3.78,
+  "dynamics_db": 10.8,
+  "voiced_ratio": 0.45,
+  "lufs": -28.7,
+  "peak_dbfs": -9.74,
+  "sim_to_en_anchor": 0.824
+ },
+ "reports/U07/audio/raw/A/A_combat_PL_s0.wav": {
+  "duration_s": 6.68,
+  "f0_median_hz": 134.8,
+  "pitch_spread_st": 10.06,
+  "dynamics_db": 25.0,
+  "voiced_ratio": 0.5,
+  "lufs": -21.0,
+  "peak_dbfs": -0.25,
+  "sim_to_en_anchor": 0.707
+ },
+ "reports/U07/audio/raw/A/A_combat_PL_s1.wav": {
+  "duration_s": 7.4,
+  "f0_median_hz": 148.8,
+  "pitch_spread_st": 11.36,
+  "dynamics_db": 31.6,
+  "voiced_ratio": 0.44,
+  "lufs": -21.2,
+  "peak_dbfs": -1.97,
+  "sim_to_en_anchor": 0.702
+ },
+ "reports/U07/audio/raw/A/A_anger_PL_s0.wav": {
+  "duration_s": 4.96,
+  "f0_median_hz": null,
+  "pitch_spread_st": null,
+  "dynamics_db": 18.0,
+  "voiced_ratio": 0.0,
+  "lufs": -28.3,
+  "peak_dbfs": -7.41,
+  "sim_to_en_anchor": 0.731
+ },
+ "reports/U07/audio/raw/A/A_anger_PL_s1.wav": {
+  "duration_s": 5.68,
+  "f0_median_hz": 108.3,
+  "pitch_spread_st": 20.1,
+  "dynamics_db": 18.8,
+  "voiced_ratio": 0.13,
+  "lufs": -27.0,
+  "peak_dbfs": -6.13,
+  "sim_to_en_anchor": 0.691
+ },
+ "reports/U07/audio/raw/A/A_power_PL_s0.wav": {
+  "duration_s": 6.28,
+  "f0_median_hz": 206.8,
+  "pitch_spread_st": 4.68,
+  "dynamics_db": 17.0,
+  "voiced_ratio": 0.61,
+  "lufs": -21.5,
+  "peak_dbfs": -1.66,
+  "sim_to_en_anchor": 0.636
+ },
+ "reports/U07/audio/raw/A/A_power_PL_s1.wav": {
+  "duration_s": 7.8,
+  "f0_median_hz": 208.0,
+  "pitch_spread_st": 11.52,
+  "dynamics_db": 17.9,
+  "voiced_ratio": 0.5,
+  "lufs": -23.3,
+  "peak_dbfs": -2.04,
+  "sim_to_en_anchor": 0.623
+ },
+ "reports/U07/audio/raw/B/B_calm_PL_s0.wav": {
+  "duration_s": 7.88,
+  "f0_median_hz": 104.6,
+  "pitch_spread_st": 7.53,
+  "dynamics_db": 16.0,
+  "voiced_ratio": 0.42,
+  "lufs": -23.9,
+  "peak_dbfs": -1.99,
+  "sim_to_en_anchor": 0.901
+ },
+ "reports/U07/audio/raw/B/B_calm_PL_s1.wav": {
+  "duration_s": 9.08,
+  "f0_median_hz": 104.6,
+  "pitch_spread_st": 7.64,
+  "dynamics_db": 20.2,
+  "voiced_ratio": 0.53,
+  "lufs": -22.8,
+  "peak_dbfs": -0.52,
+  "sim_to_en_anchor": 0.895
+ },
+ "reports/U07/audio/raw/B/B_threat_PL_s0.wav": {
+  "duration_s": 8.2,
+  "f0_median_hz": 84.7,
+  "pitch_spread_st": 13.76,
+  "dynamics_db": 18.1,
+  "voiced_ratio": 0.54,
+  "lufs": -22.5,
+  "peak_dbfs": -2.09,
+  "sim_to_en_anchor": 0.812
+ },
+ "reports/U07/audio/raw/B/B_threat_PL_s1.wav": {
+  "duration_s": 7.8,
+  "f0_median_hz": 79.0,
+  "pitch_spread_st": 5.59,
+  "dynamics_db": 15.4,
+  "voiced_ratio": 0.54,
+  "lufs": -25.4,
+  "peak_dbfs": -4.08,
+  "sim_to_en_anchor": 0.773
+ },
+ "reports/U07/audio/raw/B/B_combat_PL_s0.wav": {
+  "duration_s": 7.24,
+  "f0_median_hz": 105.2,
+  "pitch_spread_st": 13.7,
+  "dynamics_db": 24.7,
+  "voiced_ratio": 0.52,
+  "lufs": -25.4,
+  "peak_dbfs": -4.47,
+  "sim_to_en_anchor": 0.741
+ },
+ "reports/U07/audio/raw/B/B_combat_PL_s1.wav": {
+  "duration_s": 7.32,
+  "f0_median_hz": 107.0,
+  "pitch_spread_st": 5.38,
+  "dynamics_db": 18.0,
+  "voiced_ratio": 0.55,
+  "lufs": -25.8,
+  "peak_dbfs": -5.94,
+  "sim_to_en_anchor": 0.728
+ },
+ "reports/U07/audio/raw/B/B_anger_PL_s0.wav": {
+  "duration_s": 5.2,
+  "f0_median_hz": 284.1,
+  "pitch_spread_st": 5.45,
+  "dynamics_db": 18.5,
+  "voiced_ratio": 0.54,
+  "lufs": -19.7,
+  "peak_dbfs": -1.53,
+  "sim_to_en_anchor": 0.728
+ },
+ "reports/U07/audio/raw/B/B_anger_PL_s1.wav": {
+  "duration_s": 4.84,
+  "f0_median_hz": 284.1,
+  "pitch_spread_st": 10.5,
+  "dynamics_db": 20.1,
+  "voiced_ratio": 0.44,
+  "lufs": -19.8,
+  "peak_dbfs": -1.74,
+  "sim_to_en_anchor": 0.774
+ },
+ "reports/U07/audio/raw/B/B_power_PL_s0.wav": {
+  "duration_s": 7.68,
+  "f0_median_hz": 120.8,
+  "pitch_spread_st": 9.52,
+  "dynamics_db": 20.7,
+  "voiced_ratio": 0.36,
+  "lufs": -22.0,
+  "peak_dbfs": -0.5,
+  "sim_to_en_anchor": 0.881
+ },
+ "reports/U07/audio/raw/B/B_power_PL_s1.wav": {
+  "duration_s": 6.68,
+  "f0_median_hz": 152.7,
+  "pitch_spread_st": 10.18,
+  "dynamics_db": 18.9,
+  "voiced_ratio": 0.1,
+  "lufs": -25.8,
+  "peak_dbfs": -2.0,
+  "sim_to_en_anchor": 0.83
+ },
+ "reports/U07/audio/raw/C/C_calm_PL_s0.wav": {
+  "duration_s": 7.6,
+  "f0_median_hz": 167.0,
+  "pitch_spread_st": 6.62,
+  "dynamics_db": 13.7,
+  "voiced_ratio": 0.57,
+  "lufs": -18.5,
+  "peak_dbfs": -0.53,
+  "sim_to_en_anchor": 0.911
+ },
+ "reports/U07/audio/raw/C/C_calm_PL_s1.wav": {
+  "duration_s": 7.24,
+  "f0_median_hz": 185.3,
+  "pitch_spread_st": 5.89,
+  "dynamics_db": 16.2,
+  "voiced_ratio": 0.54,
+  "lufs": -17.7,
+  "peak_dbfs": -0.0,
+  "sim_to_en_anchor": 0.905
+ },
+ "reports/U07/audio/raw/C/C_threat_PL_s0.wav": {
+  "duration_s": 6.92,
+  "f0_median_hz": 172.4,
+  "pitch_spread_st": 8.89,
+  "dynamics_db": 15.0,
+  "voiced_ratio": 0.6,
+  "lufs": -19.3,
+  "peak_dbfs": -0.71,
+  "sim_to_en_anchor": 0.836
+ },
+ "reports/U07/audio/raw/C/C_threat_PL_s1.wav": {
+  "duration_s": 7.4,
+  "f0_median_hz": 159.4,
+  "pitch_spread_st": 4.1,
+  "dynamics_db": 15.9,
+  "voiced_ratio": 0.62,
+  "lufs": -19.5,
+  "peak_dbfs": -0.88,
+  "sim_to_en_anchor": 0.837
+ },
+ "reports/U07/audio/raw/C/C_combat_PL_s0.wav": {
+  "duration_s": 5.56,
+  "f0_median_hz": 203.2,
+  "pitch_spread_st": 4.48,
+  "dynamics_db": 17.9,
+  "voiced_ratio": 0.4,
+  "lufs": -20.5,
+  "peak_dbfs": -2.55,
+  "sim_to_en_anchor": 0.821
+ },
+ "reports/U07/audio/raw/C/C_combat_PL_s1.wav": {
+  "duration_s": 5.24,
+  "f0_median_hz": 204.4,
+  "pitch_spread_st": 7.72,
+  "dynamics_db": 15.6,
+  "voiced_ratio": 0.43,
+  "lufs": -19.8,
+  "peak_dbfs": -1.09,
+  "sim_to_en_anchor": 0.808
+ },
+ "reports/U07/audio/raw/C/C_anger_PL_s0.wav": {
+  "duration_s": 6.72,
+  "f0_median_hz": 126.2,
+  "pitch_spread_st": 9.67,
+  "dynamics_db": 21.4,
+  "voiced_ratio": 0.31,
+  "lufs": -22.8,
+  "peak_dbfs": -3.3,
+  "sim_to_en_anchor": 0.789
+ },
+ "reports/U07/audio/raw/C/C_anger_PL_s1.wav": {
+  "duration_s": 6.8,
+  "f0_median_hz": 131.8,
+  "pitch_spread_st": 9.2,
+  "dynamics_db": 21.5,
+  "voiced_ratio": 0.55,
+  "lufs": -22.4,
+  "peak_dbfs": -1.97,
+  "sim_to_en_anchor": 0.791
+ },
+ "reports/U07/audio/raw/C/C_power_PL_s0.wav": {
+  "duration_s": 7.44,
+  "f0_median_hz": 209.8,
+  "pitch_spread_st": 10.38,
+  "dynamics_db": 16.6,
+  "voiced_ratio": 0.46,
+  "lufs": -23.5,
+  "peak_dbfs": -1.8,
+  "sim_to_en_anchor": 0.774
+ },
+ "reports/U07/audio/raw/C/C_power_PL_s1.wav": {
+  "duration_s": 6.8,
+  "f0_median_hz": 224.8,
+  "pitch_spread_st": 4.18,
+  "dynamics_db": 17.5,
+  "voiced_ratio": 0.42,
+  "lufs": -23.8,
+  "peak_dbfs": -3.31,
+  "sim_to_en_anchor": 0.75
+ }
+}

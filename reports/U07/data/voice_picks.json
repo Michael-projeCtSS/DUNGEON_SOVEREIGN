@@ -1,0 +1,68 @@
+{
+ "A": {
+  "calm": {
+   "en": "reports/U07/audio/raw/A/A_calm_EN_s1.wav",
+   "pl": "reports/U07/audio/raw/A/A_calm_PL_s0.wav"
+  },
+  "threat": {
+   "en": "reports/U07/audio/raw/A/A_threat_EN_s0.wav",
+   "pl": "reports/U07/audio/raw/A/A_threat_PL_s1.wav"
+  },
+  "combat": {
+   "en": "reports/U07/audio/raw/A/A_combat_EN_s1.wav",
+   "pl": "reports/U07/audio/raw/A/A_combat_PL_s0.wav"
+  },
+  "anger": {
+   "en": "reports/U07/audio/raw/A/A_anger_EN_s0.wav",
+   "pl": "reports/U07/audio/raw/A/A_anger_PL_s0.wav"
+  },
+  "power": {
+   "en": "reports/U07/audio/raw/A/A_power_EN_s1.wav",
+   "pl": "reports/U07/audio/raw/A/A_power_PL_s0.wav"
+  }
+ },
+ "B": {
+  "calm": {
+   "en": "reports/U07/audio/raw/B/B_calm_EN_s1.wav",
+   "pl": "reports/U07/audio/raw/B/B_calm_PL_s0.wav"
+  },
+  "threat": {
+   "en": "reports/U07/audio/raw/B/B_threat_EN_s1.wav",
+   "pl": "reports/U07/audio/raw/B/B_threat_PL_s0.wav"
+  },
+  "combat": {
+   "en": "reports/U07/audio/raw/B/B_combat_EN_s0.wav",
+   "pl": "reports/U07/audio/raw/B/B_combat_PL_s0.wav"
+  },
+  "anger": {
+   "en": "reports/U07/audio/raw/B/B_anger_EN_s0.wav",
+   "pl": "reports/U07/audio/raw/B/B_anger_PL_s1.wav"
+  },
+  "power": {
+   "en": "reports/U07/audio/raw/B/B_power_EN_s1.wav",
+   "pl": "reports/U07/audio/raw/B/B_power_PL_s0.wav"
+  }
+ },
+ "C": {
+  "calm": {
+   "en": "reports/U07/audio/raw/C/C_calm_EN_s1.wav",
+   "pl": "reports/U07/audio/raw/C/C_calm_PL_s0.wav"
+  },
+  "threat": {
+   "en": "reports/U07/audio/raw/C/C_threat_EN_s0.wav",
+   "pl": "reports/U07/audio/raw/C/C_threat_PL_s1.wav"
+  },
+  "combat": {
+   "en": "reports/U07/audio/raw/C/C_combat_EN_s0.wav",
+   "pl": "reports/U07/audio/raw/C/C_combat_PL_s0.wav"
+  },
+  "anger": {
+   "en": "reports/U07/audio/raw/C/C_anger_EN_s0.wav",
+   "pl": "reports/U07/audio/raw/C/C_anger_PL_s1.wav"
+  },
+  "power": {
+   "en": "reports/U07/audio/raw/C/C_power_EN_s0.wav",
+   "pl": "reports/U07/audio/raw/C/C_power_PL_s0.wav"
+  }
+ }
+}

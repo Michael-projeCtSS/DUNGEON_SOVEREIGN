@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a68180c8543773e4db8f2600671549a6, type: 3}
+  m_Name: Set_sovereign_elite_guard
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.EquipmentSetDefinition
+  setId: set.sovereign_elite_guard
+  displayNamePl: Gwardia Popielnego Dzwonu
+  archetype: 8
+  roles: 0000000002000000i
+  armorWeight: 4
+  visualBrief: "Ta sama mowa wizualna co W\u0142adca: niemal czarna stal, srebrne kraw\u0119dzie, lodowob\u0142\u0119kitne runy o niskiej jasno\u015Bci, zamkni\u0119te he\u0142my. Skromniejsze od W\u0142adcy, bez korony."
+  planned:
+  - itemId: item.sovereign_elite_guard.head
+    slot: 0
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.sovereign_elite_guard.shoulders
+    slot: 1
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.sovereign_elite_guard.chest
+    slot: 2
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.sovereign_elite_guard.hands
+    slot: 3
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.sovereign_elite_guard.wrists
+    slot: 4
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.sovereign_elite_guard.waist
+    slot: 5
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.sovereign_elite_guard.legs
+    slot: 6
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.sovereign_elite_guard.feet
+    slot: 7
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 
+  - itemId: item.sovereign_elite_guard.back
+    slot: 8
+    weaponKind: 0
+    handedness: 0
+    equipPoint: 0
+    stowPoint: 0
+    designNote: 'cloak: skinned, separate mesh'
+  - itemId: item.sovereign_elite_guard.longsword
+    slot: 9
+    weaponKind: 1
+    handedness: 1
+    equipPoint: 1
+    stowPoint: 6
+    designNote: "d\u0142ugi miecz z run\u0105"
+  - itemId: item.sovereign_elite_guard.tower_shield
+    slot: 10
+    weaponKind: 11
+    handedness: 4
+    equipPoint: 3
+    stowPoint: 4
+    designNote: "tarcza wie\u017Cowa z herbem p\u0119kni\u0119tego dzwonu"
+  pieces:
+  - {fileID: 11400000, guid: e1e776c8d8665cf4e9f6690d799e5884, type: 2}
+  - {fileID: 11400000, guid: fd7cdd0ca57100a4f8d3680699a29322, type: 2}
+  - {fileID: 11400000, guid: fc08055f4b101584fa3761fe1bfa614d, type: 2}
+  bonuses:
+  - piecesRequired: 2
+    stats:
+    - stat: 0
+      value: 10
+    descriptionPl: Robocza premia za 2 elementy (balans OPEN).
+  - piecesRequired: 4
+    stats: []
+    descriptionPl: 'Robocza premia za 4 elementy: efekt wizualny zestawu (OPEN).'
+  status: ART REVIEW REQUIRED
