@@ -213,6 +213,94 @@
   {
    "media": "media/EQ_18_hero.webp",
    "title": "Elitarna gwardia władcy (ogr): hełm i naramienniki odstają, znany problem"
+  },
+  {
+   "media": "audio/REEL_A_EN.mp3",
+   "title": "Reel A · Zamarznięty Monarcha EN: calm, threat, combat, anger, power (CINEMATIC)."
+  },
+  {
+   "media": "audio/REEL_A_PL.mp3",
+   "title": "Reel A · Zamarznięty Monarcha PL: calm, threat, combat, anger, power (CINEMATIC)."
+  },
+  {
+   "media": "audio/REEL_B_EN.mp3",
+   "title": "Reel B · Pradawny Cesarz Śmierci EN: calm, threat, combat, anger, power (CINEMATIC)."
+  },
+  {
+   "media": "audio/REEL_B_PL.mp3",
+   "title": "Reel B · Pradawny Cesarz Śmierci PL: calm, threat, combat, anger, power (CINEMATIC)."
+  },
+  {
+   "media": "audio/REEL_C_EN.mp3",
+   "title": "Reel C · Władca Grozy EN: calm, threat, combat, anger, power (CINEMATIC)."
+  },
+  {
+   "media": "audio/REEL_C_PL.mp3",
+   "title": "Reel C · Władca Grozy PL: calm, threat, combat, anger, power (CINEMATIC)."
+  },
+  {
+   "media": "audio/B_calm_EN_DRY.mp3",
+   "title": "Porównanie wersji, głos B, kwestia spokojna EN: DRY."
+  },
+  {
+   "media": "audio/B_calm_EN_GAMEPLAY.mp3",
+   "title": "Porównanie wersji, głos B, kwestia spokojna EN: GAMEPLAY."
+  },
+  {
+   "media": "audio/B_calm_EN_CINEMATIC.mp3",
+   "title": "Porównanie wersji, głos B, kwestia spokojna EN: CINEMATIC."
+  },
+  {
+   "media": "audio/B_calm_EN_POWER.mp3",
+   "title": "Porównanie wersji, głos B, kwestia spokojna EN: POWER."
+  },
+  {
+   "media": "audio/B_calm_PL_DRY.mp3",
+   "title": "Porównanie wersji, głos B, kwestia spokojna PL: DRY."
+  },
+  {
+   "media": "audio/B_calm_PL_GAMEPLAY.mp3",
+   "title": "Porównanie wersji, głos B, kwestia spokojna PL: GAMEPLAY."
+  },
+  {
+   "media": "audio/B_calm_PL_CINEMATIC.mp3",
+   "title": "Porównanie wersji, głos B, kwestia spokojna PL: CINEMATIC."
+  },
+  {
+   "media": "audio/B_calm_PL_POWER.mp3",
+   "title": "Porównanie wersji, głos B, kwestia spokojna PL: POWER."
+  },
+  {
+   "media": "audio/B_power_EN_DRY.mp3",
+   "title": "Porównanie wersji, głos B, kwestia moc EN: DRY."
+  },
+  {
+   "media": "audio/B_power_EN_GAMEPLAY.mp3",
+   "title": "Porównanie wersji, głos B, kwestia moc EN: GAMEPLAY."
+  },
+  {
+   "media": "audio/B_power_EN_CINEMATIC.mp3",
+   "title": "Porównanie wersji, głos B, kwestia moc EN: CINEMATIC."
+  },
+  {
+   "media": "audio/B_power_EN_POWER.mp3",
+   "title": "Porównanie wersji, głos B, kwestia moc EN: POWER."
+  },
+  {
+   "media": "audio/B_power_PL_DRY.mp3",
+   "title": "Porównanie wersji, głos B, kwestia moc PL: DRY."
+  },
+  {
+   "media": "audio/B_power_PL_GAMEPLAY.mp3",
+   "title": "Porównanie wersji, głos B, kwestia moc PL: GAMEPLAY."
+  },
+  {
+   "media": "audio/B_power_PL_CINEMATIC.mp3",
+   "title": "Porównanie wersji, głos B, kwestia moc PL: CINEMATIC."
+  },
+  {
+   "media": "audio/B_power_PL_POWER.mp3",
+   "title": "Porównanie wersji, głos B, kwestia moc PL: POWER."
   }
  ],
  "choices": [
@@ -398,19 +486,19 @@
    "group": "tests"
   },
   {
-   "source": "art/source/voice/DS_voice_profiles_u07.json",
+   "source": "reports/U07/data/DS_voice_profiles_u07.json",
    "group": "tests"
   },
   {
-   "source": "art/source/dialogue/DS_orthan_pack_v2.json",
+   "source": "reports/U07/data/DS_orthan_pack_v2.json",
    "group": "tests"
   },
   {
-   "source": "art/source/music/ost_catalog.json",
+   "source": "reports/U07/data/ost_catalog.json",
    "group": "tests"
   },
   {
-   "source": "reports/costs/token_costs.json",
+   "source": "reports/U07/data/token_costs.json",
    "group": "tests"
   }
  ],
