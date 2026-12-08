@@ -63,3 +63,26 @@ GD przeanalizował `CHARACTER_ATLAS_REVIEW.zip` i `DUNGEON_SOVEREIGN_U03-ATLAS_R
 
 ## U04 · zlecenie „Modular Dungeon Environment & Animation Integration” · 08.12.2026
 Właściciel przekazał zlecenie GD. **Animacje:** zatwierdzone pobranie darmowych wersji Standard Quaternius Universal Animation Library 1 i 2 (CC0) z weryfikacją licencji i zapisem pochodzenia; system retargetingu i katalog animacji niezależny od ras; próba na człowieku, orku, trollu, krasnoludzie, taurenie i wilkołaku; bez ręcznego ustawiania przypadkowych kątów kości; bez publikacji assetów o niezgodnej licencji. **Środowisko:** produkcja modularnego środowiska 3D, pierwszy biom — kamienna krypta fantasy inspirowana DI-2 (U01); stylizowane heroic fantasy, malarskie tekstury, monumentalna architektura, mroczny, ale czytelny klimat; nie odtwarzać generycznej planszy low poly z Godota. Modularny zestaw architektoniczny (posadzki, ściany, narożniki, zakończenia, kolumna, łuk, portal, drzwi, brama, schody, podest bossa, ruiny, przejścia) ze standardem wymiarów, pivotów, orientacji, snapowania i kolizji; bez komnat jako jednego modelu. Obiekty otoczenia (pochodnie, paleniska, skrzynie, beczki, sztandary, kryształy, sarkofagi, ołtarze, kraty, dekoracje ścienne, pułapka mechaniczna i magiczna), każdy z referencją, modelem źródłowym, prefabem i materiałem. Materiały URP bez plastikowego połysku, ciepłe światła lokalne i chłodne cienie. Scena prezentacyjna: wejście, korytarz, mniejsza komnata, komnata bossa, miejsce dla 5-osobowej drużyny z istniejącymi postaciami; bez systemu walki i ekonomii. Kamera 2.5D: obrót 360°, płynny zoom, przesuwanie, nachylenie, ukrywanie zasłaniających ścian, bez ograniczania zoomu. Raport U04 i `U04_REVIEW.zip`; 0 zł. Grafika z wiadomości właściciela (zrzuty z Warcraft) to inspiracja wizualna, nie assety projektu. Zlecenie nie oznacza akceptacji powstałych assetów (approved=false, bramki ART-004).
+
+## U05 · decyzje GD po odbiorze U04 i zlecenie „Dungeon Architect, Room Synergies, Encounter Design & Legendary Sovereigns” · 08.12.2026
+Właściciel przekazał decyzje GD po raporcie U04:
+- **CRYPT-STYLE: REVISE**: krypta U04 jest technicznie poprawna, ale zbyt generyczna. Brakuje monumentalności, tożsamości kulturowej i warstw historii.
+- **CRYPT-KIT: ACCEPT_TECH**: 31 modułów zostaje jako fundament techniczny.
+- **CRYPT-CAMERA: ACCEPT_TECH**.
+
+Decyzje projektowe:
+- **BUILD-SYSTEM: HYBRID**: gracz buduje z segmentów (szablonów pomieszczeń) złożonych wewnętrznie z modułów. Segmenty rozbudowuje i modyfikuje.
+- **ROOM-SYNERGIES: ENABLED**, **ROOM-SPECIALIZATIONS: ENABLED**.
+- Struktura wyprawy należy do gracza:
+  - **DUNGEON-PROGRESSION: USER_DEFINED**;
+  - **BOSS-COUNT: USER_DEFINED**, bez zaszytej liczby bossów;
+  - **DUNGEON-LAYOUT: USER_DEFINED**.
+- **RAID-DESIGN: PLANNED**: fundament danych i dokumentacja, bez pełnej implementacji.
+- **LEGENDARY-CHARACTERS: ENABLED**, **LEGENDARY-DUNGEON-LORDS: ENABLED**, **LEGENDARY-BOSSES: ENABLED**. Tożsamość postaci jest oddzielona od jej bieżącej roli.
+- **CHARACTER-HANDS: REVISE**, **CHARACTER-FACES: REVISE**.
+- **ANIM-METHOD: LIBRARY_AND_RETARGETING**.
+- **PRODUCTION-PHILOSOPHY: QUALITY_FIRST**: jakość ponad tempo, dowody ponad deklaracje, prototypy wyraźnie oznaczone.
+
+D-010 HYBRID (poziomy trudności) i wcześniejsze decyzje obowiązują nadal.
+
+Gra to odwrócony MMORPG: gracz jest władcą, projektantem dungeonów i raidów, dowódcą potworów i uczestnikiem polityki świata. Uniwersum jest oryginalne, bez kopiowania modeli, postaci, nazw, historii i symboliki Blizzard. Archetypy legendarnych postaci (Król Śmierci, Wygnany Łowca, Król Wojownik, Wódz Żywiołów, Pradawny Arcydruid, Wielki Wódz Plemion, Królowa Wyklętych, Wielka Arcymagini) to robocze opisy funkcji fabularnej, nie nazwy finalne. Zlecenie nie oznacza akceptacji powstałych assetów: approved=false, obowiązują bramki ART-004.
