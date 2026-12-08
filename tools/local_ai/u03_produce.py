@@ -53,13 +53,15 @@ def main():
     ap.add_argument('--tag', default='sel')
     ap.add_argument('--status', default='REVISE: ocena właściciela')
     ap.add_argument('--no-export', action='store_true')
+    ap.add_argument('--art', default=UNITY_ART, help='Unity art root (U03 FINAL: .../Characters/U03F, old U03 kept)')
+    ap.add_argument('--ref', help='reference for the skin mask (default: .local/u03/selected.json entry)')
     a = ap.parse_args()
     race, sex = split(a.base)
     prefix, name_pl, tones, hm, hf = RACES[race]
     key = prefix + ('Male' if sex == 'm' else 'Female')
     height = hm if sex == 'm' else hf
     work = f'.local/u03/bases/{a.base}/{a.tag}'
-    dest = f'{UNITY_ART}/{key}'
+    dest = f'{a.art}/{key}'
     cmd = [BLENDER, '-b', '--factory-startup', '--python', str(ROOT / 'tools/blender/u02_character.py'), '--',
            'keep', a.base, key, str(height), '--nosym', '--wsmooth', '12', '--face-variants', '--hang-swing', '--work', work]
     if not a.no_export:
@@ -68,8 +70,11 @@ def main():
     run(cmd)
     if a.no_export:
         return
-    sel = json.loads((ROOT / '.local/u03/selected.json').read_text(encoding='utf-8'))[a.base]
-    run([PY, str(ROOT / 'tools/local_ai/u03_skin.py'), str(ROOT / dest), key, race, str(ROOT / f'.local/u03/refs/{a.base}/{sel}'),
+    if a.ref:
+        ref = ROOT / a.ref
+    else:
+        ref = ROOT / f".local/u03/refs/{a.base}/{json.loads((ROOT / '.local/u03/selected.json').read_text(encoding='utf-8'))[a.base]}"
+    run([PY, str(ROOT / 'tools/local_ai/u03_skin.py'), str(ROOT / dest), key, race, str(ref),
          '--preview', str(ROOT / f'.local/u03/qa/{a.base}/skin_tones.png')])
     card = dict(key=key, displayPl=f"{name_pl} · {'mężczyzna' if sex == 'm' else 'kobieta'}", race=race, sex=sex,
                 status=a.status, height=height, toneNames=tones)

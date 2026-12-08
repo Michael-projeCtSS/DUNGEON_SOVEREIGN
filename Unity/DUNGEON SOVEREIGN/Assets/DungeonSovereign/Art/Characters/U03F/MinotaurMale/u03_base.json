@@ -1,0 +1,16 @@
+{
+ "key": "MinotaurMale",
+ "displayPl": "Minotaur · mężczyzna",
+ "race": "minotaur",
+ "sex": "m",
+ "status": "REVISE: ocena właściciela (U03F F2R2) · ogon do animacji: brak w referencji (backlog)",
+ "height": 2.5,
+ "toneNames": [
+  "płowe",
+  "brązowe",
+  "kasztanowe",
+  "ciemne",
+  "szare",
+  "kremowe"
+ ]
+}

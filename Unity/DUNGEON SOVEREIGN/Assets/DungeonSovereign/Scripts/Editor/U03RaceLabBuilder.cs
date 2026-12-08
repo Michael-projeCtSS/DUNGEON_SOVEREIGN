@@ -23,6 +23,21 @@ namespace DungeonSovereign.EditorTools
         public const string PrefabRoot = "Assets/DungeonSovereign/Prefabs/Characters/U03/";
         public const string AnimRoot = "Assets/DungeonSovereign/Animation/U03/";
         public const string LabScene = "Assets/DungeonSovereign/Scenes/Lab/U03_RaceLab.unity";
+
+        /// <summary>One generation of bases: art folder, prefab/controller prefix, lab scene, optional older generation
+        /// whose prefab of the same key is placed beside the new one (old vs new in the same light and camera).</summary>
+        public sealed class Generation
+        {
+            public string tag, art, prefabRoot, animRoot, scene, compareTag, comparePrefabRoot;
+        }
+
+        public static readonly Generation U03 = new Generation { tag = "U03", art = Art, prefabRoot = PrefabRoot, animRoot = AnimRoot, scene = LabScene };
+        public static readonly Generation U03F = new Generation
+        {
+            tag = "U03F", art = CharacterArtPostprocessor.U03FBodies, prefabRoot = "Assets/DungeonSovereign/Prefabs/Characters/U03F/",
+            animRoot = "Assets/DungeonSovereign/Animation/U03F/", scene = "Assets/DungeonSovereign/Scenes/Lab/U03F_RaceLab.unity",
+            compareTag = "U03", comparePrefabRoot = PrefabRoot,
+        };
         static readonly string[] OneShots = { "Attack", "Cast", "Hit", "Death" };
 
         [Serializable]
@@ -33,11 +48,13 @@ namespace DungeonSovereign.EditorTools
             public string[] toneNames = new string[0];
         }
 
-        public static List<(string folder, BaseInfo info)> Discover()
+        public static List<(string folder, BaseInfo info)> Discover() => Discover(U03);
+
+        public static List<(string folder, BaseInfo info)> Discover(Generation g)
         {
             var list = new List<(string, BaseInfo)>();
-            if (!AssetDatabase.IsValidFolder(Art.TrimEnd('/'))) return list;
-            foreach (var dir in AssetDatabase.GetSubFolders(Art.TrimEnd('/')))
+            if (!AssetDatabase.IsValidFolder(g.art.TrimEnd('/'))) return list;
+            foreach (var dir in AssetDatabase.GetSubFolders(g.art.TrimEnd('/')))
             {
                 var json = Path.Combine(dir, "u03_base.json");
                 if (!File.Exists(json)) continue;
@@ -51,11 +68,18 @@ namespace DungeonSovereign.EditorTools
         [MenuItem("Dungeon Sovereign/U03/Build Race Lab")]
         public static void BuildMenu() => Debug.Log(Build());
 
-        public static string Build()
+        [MenuItem("Dungeon Sovereign/U03/Build Race Lab U03 FINAL")]
+        public static void BuildFinalMenu() => Debug.Log(Build(U03F));
+
+        public static string Build() => Build(U03);
+
+        public static string BuildFinal() => Build(U03F);
+
+        public static string Build(Generation g)
         {
-            foreach (var f in new[] { PrefabRoot.TrimEnd('/'), AnimRoot.TrimEnd('/'), "Assets/DungeonSovereign/Scenes/Lab" }) RaceStagingBuilder.EnsureFolder(f);
+            foreach (var f in new[] { g.prefabRoot.TrimEnd('/'), g.animRoot.TrimEnd('/'), "Assets/DungeonSovereign/Scenes/Lab" }) RaceStagingBuilder.EnsureFolder(f);
             AssetDatabase.Refresh();                       // pick up bases re-exported by the Blender keep stage
-            var bases = Discover();
+            var bases = Discover(g);
             var built = new List<(BaseInfo info, GameObject prefab, Material[] tones)>();
             foreach (var (folder, info) in bases)
             {
@@ -76,18 +100,18 @@ namespace DungeonSovereign.EditorTools
                 if (AssetImporter.GetAtPath(fbx) is ModelImporter mi && mi.animationType != ModelImporterAnimationType.Human)
                     AssetDatabase.ImportAsset(fbx, ImportAssetOptions.ForceUpdate);   // imported before the U03 rule existed
                 var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
-                built.Add((info, Prefab(info, model, tones[0], Controller(folder, info)), tones.ToArray()));
+                built.Add((info, Prefab(g, info, model, tones[0], Controller(g, folder, info)), tones.ToArray()));
             }
             AssetDatabase.SaveAssets();
-            return Scene(built);
+            return Scene(g, built);
         }
 
         /// <summary>Each base plays the clips authored on its own rig (rest poses differ between races).</summary>
-        static RuntimeAnimatorController Controller(string folder, BaseInfo info)
+        static RuntimeAnimatorController Controller(Generation g, string folder, BaseInfo info)
         {
             var clips = AssetDatabase.LoadAllAssetsAtPath(folder + $"SK_{info.key}.fbx").OfType<AnimationClip>()
                                      .Where(c => !c.name.StartsWith("__preview")).ToDictionary(c => c.name);
-            var path = AnimRoot + $"AC_U03_{info.key}.controller";
+            var path = g.animRoot + $"AC_{g.tag}_{info.key}.controller";
             AssetDatabase.DeleteAsset(path);
             var ac = AnimatorController.CreateAnimatorControllerAtPath(path);
             ac.AddParameter("Speed", AnimatorControllerParameterType.Float);
@@ -108,21 +132,21 @@ namespace DungeonSovereign.EditorTools
             return ac;
         }
 
-        static GameObject Prefab(BaseInfo info, GameObject model, Material material, RuntimeAnimatorController controller)
+        static GameObject Prefab(Generation g, BaseInfo info, GameObject model, Material material, RuntimeAnimatorController controller)
         {
-            var root = new GameObject($"PF_U03_{info.key}");
+            var root = new GameObject($"PF_{g.tag}_{info.key}");
             var inst = (GameObject)PrefabUtility.InstantiatePrefab(model, root.transform);
             var animator = inst.GetComponent<Animator>();
             if (animator == null) animator = inst.AddComponent<Animator>();
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
             foreach (var r in inst.GetComponentsInChildren<SkinnedMeshRenderer>()) r.sharedMaterial = material;
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabRoot + $"PF_U03_{info.key}.prefab");
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, g.prefabRoot + $"PF_{g.tag}_{info.key}.prefab");
             UnityEngine.Object.DestroyImmediate(root);
             return prefab;
         }
 
-        static string Scene(List<(BaseInfo info, GameObject prefab, Material[] tones)> built)
+        static string Scene(Generation g, List<(BaseInfo info, GameObject prefab, Material[] tones)> built)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             RenderSettings.skybox = null;
@@ -144,6 +168,23 @@ namespace DungeonSovereign.EditorTools
             RenderSettings.ambientEquatorColor = new Color(0.46f, 0.44f, 0.42f);
             RenderSettings.ambientGroundColor = new Color(0.24f, 0.22f, 0.20f);
 
+            if (g.compareTag != null)
+            {
+                var paired = new List<(BaseInfo info, GameObject prefab, Material[] tones)>();
+                foreach (var b in built)
+                {
+                    var old = AssetDatabase.LoadAssetAtPath<GameObject>(g.comparePrefabRoot + $"PF_{g.compareTag}_{b.info.key}.prefab");
+                    if (old != null)
+                    {
+                        var smr = old.GetComponentInChildren<SkinnedMeshRenderer>();
+                        var oi = new BaseInfo { key = b.info.key + "_" + g.compareTag, displayPl = b.info.displayPl + $" · {g.compareTag} (stary, porównanie)",
+                                                race = b.info.race, sex = b.info.sex, status = "odrzucony przez właściciela", height = b.info.height };
+                        paired.Add((oi, old, smr != null ? new[] { smr.sharedMaterial } : new Material[0]));
+                    }
+                    paired.Add(b);
+                }
+                built = paired;
+            }
             var entries = new List<RaceLabEntry>();
             float x = 0f;
             var widths = built.Select(b => Mathf.Max(1.6f, b.info.height * 1.1f)).ToList();
@@ -171,10 +212,10 @@ namespace DungeonSovereign.EditorTools
             ctrl.minDistance = 0.8f;
             var lab = new GameObject("RaceLab").AddComponent<RaceLab>();
             lab.entries = entries.ToArray(); lab.cameraController = ctrl;
-            EditorSceneManager.SaveScene(scene, LabScene);
+            EditorSceneManager.SaveScene(scene, g.scene);
             var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
-            if (!scenes.Exists(s => s.path == LabScene)) { scenes.Add(new EditorBuildSettingsScene(LabScene, true)); EditorBuildSettings.scenes = scenes.ToArray(); }
-            return $"race lab: {LabScene} bases={entries.Count} [{string.Join(", ", entries.Select(e => e.key))}]";
+            if (!scenes.Exists(s => s.path == g.scene)) { scenes.Add(new EditorBuildSettingsScene(g.scene, true)); EditorBuildSettings.scenes = scenes.ToArray(); }
+            return $"race lab: {g.scene} bases={entries.Count} [{string.Join(", ", entries.Select(e => e.key))}]";
         }
 
         static void Label(Transform parent, string text, Vector3 localPos)

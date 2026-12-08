@@ -47,3 +47,12 @@ Decyzje otwarte: U02R-POC-U01, U02R-AUTORIG.
 ## U03 · bazy ras V2 · do odbioru
 Zrobione: 21 z 24 baz w Unity (Pixal3D z osobnych referencji pojedynczej postaci, etap keep, 7 klipów, 6 tonów skóry przez maskę, 5 proceduralnych blend shapes twarzy), Race Lab `Scenes/Lab/U03_RaceLab.unity`, testy U03. BLOCKED_REFERENCE: werewolf_f, ogre_f (2 próby referencji każda); minotaur_f — referencja do oceny. NOT RUN: fryzury i zarost jako osobne siatki, oddzielenie ubioru (przepaska zlana z ciałem → maskowanie ciała), LOD, szkielety digitigrade/kopyt (nogi traktowane jak humanoid).
 Następne po decyzji właściciela: (1) poprawki baz REVISE wg macierzy raportu (nowe ujęcia referencji bez włosów/pięści, łuk przedramienia w Attack u cienkich ramion, barki orka); (2) referencje dla baz BLOCKED; (3) pierwsza fryzura i zarost jako osobne siatki dopasowane do czaszki jednej bazy; (4) LOD po akceptacji LOD0.
+
+## U03F · bazy F2 · do odbioru
+Zrobione: troll M F2R2, trollica F2R2, tauren M F2R2, taurenka F2R3 w `Art/Characters/U03F/` (approved=false); wilkołak M E_proj jako dowód metody. Raport `reports/U03F/index.html`.
+Osobny backlog (poza bieżącą iteracją):
+- **Taurenka — włosy w bazie:** włosy i warkocze zlane z siatką (2 próby neutralizacji w 2D nieudane); pasma na barkach rozciągają się w Cast/Attack. Potrzebna referencja bez włosów i fryzura jako moduł.
+- **Ogon taurenów do animacji:** brak kości ogona; tauren M bez ogona w referencji. Propozycja: modułowa siatka ogona z 3–4 kośćmi przypięta do Hips (decyzja U03F-TAIL).
+- **Trollica:** resztki tekstury grzebienia na górze pleców; **troll M:** ciemna plama przepaski na pośladkach.
+- **Szkielety digitigrade/kopyt:** nogi taurenów na szkielecie humanoidalnym.
+Następne: logowanie Unity Hub → Race Lab U03F, ujęcia, lineup, testy (LODGroup U02 w PlayMode); potem wilkołaczka, wilkołak, ogrzyca, ogr tym samym pipeline.

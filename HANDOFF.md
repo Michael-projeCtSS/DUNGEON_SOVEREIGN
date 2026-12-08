@@ -1,4 +1,34 @@
-# Handoff · U03 / neutralne bazy ras V2 · 08.12.2026
+# Handoff · U03F / bazy F2: trolle i taureni · 08.12.2026
+
+**Agent:** Claude Code (Opus 5.5). **Baza Git:** `bfd7ede` (main = origin/main na starcie). Dokładny hash commita U03F i stan zdalny: GIT_INFO.md w paczce ZIP. **Status:** do odbioru właściciela. 4 z 4 baz F2 w Unity, approved=false. Statusy to ocena wykonawcy; nic nie jest zatwierdzone przez właściciela ani GD.
+
+## Odbiór
+Raport `reports/U03F/index.html` (karta „U03F” w Mr. Mak). Paczka GD: `exports/review/DUNGEON_SOVEREIGN_U03_FINAL_REVIEW.zip` (kopia pliku `DUNGEON_SOVEREIGN_U03F_REVIEW.zip` wygenerowanego przez eksporter; zawiera prywatne referencje i edycje anatomii). Unity: scena `Assets/DungeonSovereign/Scenes/Lab/U03F_RaceLab.unity` (nowe bazy obok starych U03).
+
+## Wynik
+- Troll M F2R2, trollica F2R2, tauren M F2R2, taurenka F2R3 w `Art/Characters/U03F/<Key>` (+ wilkołak M E_proj jako dowód metody). Poprzednie wersje: `.local/u03f/archive/<Key>/`.
+- Pipeline: plansza właściciela → `u03f_refs.py pose` (ramiona odsunięte w 2D z oryginalnych pikseli) → `u03f_anatomy.py` (2 palce u stóp trolli, łuki pach) → `u03f_run.py build` (Pixal3D 30k, rzutowanie + bake 2048, clean, topo, keep, qa, anim; checkpoint `f2_state.json`) → `promote`.
+- Detal całej postaci 2,04–2,41 (U03 0,97–1,24, U01 ork 2,63). Topologia 4/4 PASS.
+- Osobny backlog: włosy taurenki w bazie, ogon taurenów bez kości, resztki tekstury grzebienia trollicy, plama przepaski trolla M, brak szkieletu digitigrade.
+
+## Zmienione pliki
+`tools/blender/u02_character.py` (separate_hanging_hands), `tools/blender/u03f_*` (project, clean, anim), `tools/local_ai/u03f_*` (run, refs, anatomy, topo, profile, detail, fit, gif, report_media, videos, specs), `u03_produce.py`, `u03_qa.sh`, `u03_qasheet.sh`; Unity: `CharacterArtPostprocessor.cs` (U03FBodies), `U03RaceLabBuilder.cs` (generacja U03F), `U02CharacterBuilder.cs` (jeden LODGroup), prefaby U02 Bodies (usunięty importowany LODGroup), `AC_DS_Humanoid_Test.controller` (przebudowa), `Art/Characters/U03F`, `Prefabs/Characters/U03F`, `Animation/U03F`, `Scenes/Lab/U03F_RaceLab.unity`, `EditorBuildSettings.asset`; `reports/U03F/*`; docs: DECISIONS, BACKLOG, ART, TDD, CHANGELOG; `art/manifest.json`; `.gitignore`.
+
+## Testy (rzeczywiste, 08.12.2026)
+`tools/test-unity.ps1`: edytor PASS, kompilacja PASS, EditMode 26/26 PASS, **PlayMode 2/2 PASS** (błąd LODGroup U02 naprawiony w builderze, test bez zmian), konsola 0 błędów. Topologia 4/4 PASS, rig/klipy/QA 4/4, nagrania 4 × mp4, ujęcia natywne Unity i lineup — przejrzane ręcznie. NOT RUN: ocena człowieka, niezależny review, LOD, fryzury i ubiór jako moduły, digitigrade, build.
+
+## Lokalne (poza Git)
+`.local/u03f/` (refs, stage, qa, qa_f1, video, unity, archive), `.local/u03/bases/<base>/<tag>/` (raw.glb, input.png, rig .blend, f2_state.json, topo.json). `reports/U03F/private/` (ignorowane). Niezacommitowane i nietknięte: `Art/Characters/Bodies/Troll/M_Troll.mat` (zmiana sprzed U03), `M_Troll_RawAlbedo.mat` (przypisanie tekstury przez przebudowę U02 — poza zakresem), folder `Art/Characters/Bodies/Dwarf`. **Uwaga:** `U02CharacterBuilder.BuildBodies()` utworzył z folderu Dwarf nowe pliki `Prefabs/Characters/Bodies/PF_Body_Dwarf.prefab`, `Data/Races/Race_Dwarf.asset`, `Data/Characters/Bodies/Body_Dwarf.asset` (+ .meta). Nie są w Git; usunięcie czeka na decyzję właściciela.
+
+## Otwarte decyzje i następne kroki
+Grupy w raporcie: U03F-F2, U03F-TAIL, U03F-NEXT.
+1. Zapis decyzji właściciela do docs/DECISIONS.md.
+2. Pozostałe bazy P0: wilkołaczka, wilkołak, ogrzyca, ogr tym samym pipeline (jedna postać naraz).
+3. Po akceptacji modelu: fryzura, zarost, przepaska i ogon jako moduły.
+
+## Wcześniejszy stan (U03)
+
+### U03 / neutralne bazy ras V2 · 08.12.2026
 
 **Agent:** Claude Code (Opus 5.5). **Baza Git:** `0f0248b` (main = origin/main na starcie). Dokładny hash commita U03 i stan zdalny: GIT_INFO.md w paczce ZIP. **Status:** do odbioru właściciela. 22 z 24 baz w Unity, 2 BLOCKED_REFERENCE. Wszystkie statusy to ocena wykonawcy; nic nie jest zatwierdzone przez właściciela ani GD.
 

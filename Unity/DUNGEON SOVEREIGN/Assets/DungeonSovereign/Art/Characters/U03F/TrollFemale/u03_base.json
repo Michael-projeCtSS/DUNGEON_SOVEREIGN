@@ -1,0 +1,16 @@
+{
+ "key": "TrollFemale",
+ "displayPl": "Troll · kobieta",
+ "race": "troll",
+ "sex": "f",
+ "status": "REVISE: ocena właściciela (U03F F2R2) · 2 palce u stóp, artefakt pasma i grzebienia usunięty",
+ "height": 2.2,
+ "toneNames": [
+  "turkusowa",
+  "morska",
+  "niebieska",
+  "granatowa",
+  "łupkowa",
+  "fioletowa"
+ ]
+}

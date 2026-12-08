@@ -1,0 +1,16 @@
+{
+ "key": "TrollMale",
+ "displayPl": "Troll · mężczyzna",
+ "race": "troll",
+ "sex": "m",
+ "status": "REVISE: ocena właściciela (U03F F2R2) · 2 palce u stóp, artefakt ogona usunięty",
+ "height": 2.35,
+ "toneNames": [
+  "turkusowa",
+  "morska",
+  "niebieska",
+  "granatowa",
+  "łupkowa",
+  "fioletowa"
+ ]
+}

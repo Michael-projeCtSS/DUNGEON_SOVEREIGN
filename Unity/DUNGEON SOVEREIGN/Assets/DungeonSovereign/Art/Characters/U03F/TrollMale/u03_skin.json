@@ -1,0 +1,78 @@
+{
+ "key": "TrollMale",
+ "race": "troll",
+ "reference_skin_srgb": [
+  0.271,
+  0.388,
+  0.392
+ ],
+ "atlas_skin_srgb": [
+  0.235,
+  0.38,
+  0.384
+ ],
+ "mask_coverage": 0.558,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#65A9AE",
+   "ratio_linear": [
+    2.88,
+    3.319,
+    3.465
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#4C8D92",
+   "ratio_linear": [
+    1.599,
+    2.228,
+    2.353
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#497FA5",
+   "ratio_linear": [
+    1.474,
+    1.775,
+    3.081
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#466A86",
+   "ratio_linear": [
+    1.355,
+    1.206,
+    1.952
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#62798B",
+   "ratio_linear": [
+    2.703,
+    1.599,
+    2.114
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#6B587F",
+   "ratio_linear": [
+    3.254,
+    0.816,
+    1.738
+   ],
+   "clipped": false
+  }
+ ]
+}

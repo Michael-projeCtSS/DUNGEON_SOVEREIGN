@@ -1,0 +1,5 @@
+{"src_note": "applied to minotaur_f pose_t3.png (24 deg, cap line along the arm/torso crease, so the whole upper arm rotates): arched armpit ceilings, cut-step slivers removed; hair NOT removed (failed neutralisation attempts, separate backlog item)",
+ "trim": [[[463, 338], [472, 330], [481, 326], [490, 329], [499, 338]],
+          [[495, 336], [501, 336], [501, 358], [495, 358]],
+          [[670, 338], [679, 330], [688, 326], [697, 329], [706, 338]],
+          [[669, 336], [675, 336], [675, 360], [669, 360]]]}

@@ -1,0 +1,16 @@
+{
+ "key": "MinotaurFemale",
+ "displayPl": "Minotaur · kobieta",
+ "race": "minotaur",
+ "sex": "f",
+ "status": "REVISE: włosy i warkocze w bazie (do wydzielenia jako moduł), pasma na barkach rozciągają się w Cast/Attack; ogon bez kości",
+ "height": 2.3,
+ "toneNames": [
+  "płowe",
+  "brązowe",
+  "kasztanowe",
+  "ciemne",
+  "szare",
+  "kremowe"
+ ]
+}

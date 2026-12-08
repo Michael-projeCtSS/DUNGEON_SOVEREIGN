@@ -229,6 +229,10 @@ namespace DungeonSovereign.EditorTools
             animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
             var renderers = inst.GetComponentsInChildren<SkinnedMeshRenderer>().OrderBy(r => r.name).ToArray();
             foreach (var r in renderers) { r.sharedMaterial = material; r.updateWhenOffscreen = false; }
+            // U03F fix: the FBX importer already creates a LODGroup on the model root for *_LOD0.._LOD2 meshes; a second
+            // group on the prefab root registered every renderer twice ("registered with more than one LODGroup",
+            // U02 PlayMode failure). Keep one group, on the prefab root (U02CharacterSystemTests expects it there).
+            foreach (var imported in inst.GetComponentsInChildren<LODGroup>(true)) UnityEngine.Object.DestroyImmediate(imported);
             var group = root.AddComponent<LODGroup>();
             var levels = new[] { 0.32f, 0.10f, 0.012f };
             group.SetLODs(renderers.Select((r, i) => new LOD(levels[Mathf.Min(i, 2)], new Renderer[] { r })).ToArray());

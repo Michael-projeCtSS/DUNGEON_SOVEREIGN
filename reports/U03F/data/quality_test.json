@@ -1,0 +1,38 @@
+{
+ "metric": "hf = średnia |I - gauss(I,1.5)| luminancji wewnątrz sylwetki po normalizacji wysokości postaci do 1024 px (tools/local_ai/u03f_detail.py); wyższa = więcej drobnego detalu przy tej samej wielkości na ekranie",
+ "render_conditions": "tools/blender/u02_audit_render.py --matte: te same kamery ortho z wysokości modelu, 3 słońca, szary świat, EEVEE, materiał jak w Unity (metallic 0)",
+ "references": [
+  {"stage": "wejście U01 (ork, GD)", "hf": 6.15, "figure_px": 557},
+  {"stage": "kafel U03 (ork) — miniatura paczki V2 372x229, skalowana 4x", "hf": 1.47, "figure_px": 912},
+  {"stage": "kafel U03 po FLUX denoise 0.80 (ork t6s2)", "hf": 1.18},
+  {"stage": "wejście U01 (wilkołak, GD)", "hf": 4.39},
+  {"stage": "kafel U03 (wilkołak)", "hf": 1.40},
+  {"stage": "kafel U03 po FLUX 0.85 (wilkołak)", "hf": 1.24},
+  {"stage": "plansza właściciela — troll M, przód", "hf": 3.99, "figure_px": 943},
+  {"stage": "plansza troll M po FLUX 0.50", "hf": 2.87},
+  {"stage": "plansza troll M po FLUX 0.62", "hf": 2.67},
+  {"stage": "wejście U01 orka po lokalnym inpaincie (głowa/nadgarstki/kostki), piksele spoza maski oryginalne", "hf": 5.85}
+ ],
+ "models_face_closeup": {
+  "orc":   {"A_U01": 0.89, "B_direct_p30_1k": 0.89, "B_p60_2k": 0.98, "C_flux030": 0.72, "D_U03": 0.49, "E_projection": 0.85},
+  "werewolf": {"A_U01": 0.58, "B_direct_p30_1k": 0.59, "B_p60_2k": 0.59, "C_flux030": 0.60, "D_U03": 0.51, "E_projection": 0.59},
+  "troll_m": {"D_U03": 0.61, "board_p30_1k": 0.70, "board_p60_2k": 0.73, "board_trellis_60_2k": 0.65}
+ },
+ "models_full_front": {
+  "orc": {"A_U01": 2.63, "E_projection": 2.96},
+  "werewolf": {"A_U01": 1.65, "E_projection": 1.87},
+  "troll_m": {"D_U03": 1.24, "board_p30_1k": 2.10, "board_p60_2k": 2.11, "board_trellis_60_2k": 1.70, "E_projection": 2.00}
+ },
+ "projection_fit": {"orc": {"iou_bbox": 0.928, "iou_fitted": 0.958, "D_m": 3.02}, "werewolf": {"iou_bbox": 0.828, "iou_fitted": 0.936, "D_m": 3.33}, "troll_m": {"iou_bbox": 0.214, "iou_fitted": 0.939, "D_m": 2.42}},
+ "findings": [
+  "Główna strata: referencje U03 powstały z miniatur paczki V2 (cały panel pary 372x229 px, jedna postać ok. 200 px) — ok. 4x mniej detalu niż wejścia U01.",
+  "FLUX Schnell img2img 0.80–0.86 dodatkowo wygładza (−15–20%) i przerysowuje twarz/tożsamość; nawet 0.30 obniża detal twarzy orka o 19%.",
+  "Pixal3D z wejścia U01 odtwarza jakość U01 1:1 (B_direct = A_U01) — generator nie jest przyczyną regresu.",
+  "60k ścian / tekstura 2048 dają ≤ +10%: tekstura pochodzi z pola kolorów wokseli generatora (1024), więc większa mapa tylko gęściej próbkuje te same kolory.",
+  "TRELLIS.2 (60k/2048) na tej samej referencji wypada gorzej od Pixal3D (1.70 vs 2.10).",
+  "Etap Unity (import 2048, URP Lit, kompresja) jest identyczny w U01 i U03 — nie jest źródłem regresu.",
+  "Nowy etap: rzutowanie referencji na przód siatki z kamerą perspektywiczną dopasowaną po IoU sylwetki + bake 2048 na UV generatora: detal całej postaci +12–13% ponad U01, oczy/usta/łuski ostrzejsze; boki i tył zostają z generatora."
+ ],
+ "chosen_pipeline": "referencja najwyższej dostępnej rozdzielczości (plansza właściciela / wejście GD), bez globalnego przerysowania FLUX; neutralizacja tylko lokalnie (maska + oryginalne piksele poza maską) → Pixal3D 30k → rzutowanie referencji + bake 2048 → keep-stage U03 (rig 22 kości, 7 klipów, 5 wariantów twarzy, tony) → Unity URP (Art/Characters/U03F, stare U03 zachowane do porównania)",
+ "paid_pln": 0
+}

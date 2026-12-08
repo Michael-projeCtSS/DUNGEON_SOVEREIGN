@@ -1,5 +1,13 @@
 # Historia zmian
 
+## U03F · bazy F2: trolle i taureni · 08.12.2026
+
+- Troll M, trollica, tauren M i taurenka F2 w Unity (`Art/Characters/U03F`), approved=false; poprzednie wersje zarchiwizowane lokalnie.
+- Referencje z plansz właściciela bez przerysowania: ramiona odsunięte w 2D z oryginalnych pikseli, dwa palce u stóp trolli, łuki pach.
+- Pipeline `u03f_run.py` z checkpointem po etapie, pomiarem RAM/VRAM, kontrolą topologii przed riggingiem i jawnym `promote`.
+- Detal całej postaci 2,04–2,41 (U03 0,97–1,24). Nagrania 7 klipów, arkusze QA, porównanie U03/F1/F2.
+- Raport `reports/U03F/index.html`, paczka `exports/review/DUNGEON_SOVEREIGN_U03_FINAL_REVIEW.zip`.
+
 ## U03 · Neutralne bazy ras V2 · 08.12.2026
 
 - 22 z 24 neutralnych baz (12 ras × M/F) w Unity: osobne referencje pojedynczej postaci z koncepcji GD → Pixal3D 30k/1024 bez remeshu i re-bake → rig keep, 7 klipów, matowy materiał, 6 tonów skóry przez maskę, 5 proceduralnych blend shapes twarzy.

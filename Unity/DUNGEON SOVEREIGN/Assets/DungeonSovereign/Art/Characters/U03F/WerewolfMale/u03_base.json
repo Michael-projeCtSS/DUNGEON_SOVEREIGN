@@ -1,0 +1,16 @@
+{
+ "key": "WerewolfMale",
+ "displayPl": "Wilkołak · mężczyzna",
+ "race": "werewolf",
+ "sex": "m",
+ "status": "REVISE: dowód pipeline U03F",
+ "height": 2.2,
+ "toneNames": [
+  "srebrne",
+  "szare",
+  "stalowe",
+  "czarne",
+  "brązowe",
+  "płowe"
+ ]
+}

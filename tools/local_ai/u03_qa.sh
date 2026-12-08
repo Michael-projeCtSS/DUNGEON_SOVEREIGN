@@ -5,7 +5,7 @@
 # bash tools/local_ai/u03_qa.sh <base> [tag=sel]   -> .local/u03/qa/<base>/
 set -euo pipefail
 B="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"
-base=$1; tag=${2:-sel}; O="$(pwd)/.local/u03/qa/$base"; W="$(pwd)/.local/u03/bases/$base/$tag"
+base=$1; tag=${2:-sel}; O="$(pwd)/${QA_ROOT:-.local/u03/qa}/$base"; W="$(pwd)/.local/u03/bases/$base/$tag"
 key=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['fbx'].split('/')[-1][3:-4])" ".local/u03/bases/$base/$tag/keep.json")
 for c in --matte --clay; do
   label="U03_${base}"; [ "$c" = --clay ] && label="${label}_clay"

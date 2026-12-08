@@ -113,6 +113,16 @@ def load_source():
         islands.append(isl)
     islands.sort(key=len, reverse=True)
     small = [i for i in islands[1:] if len(i) < max(50, int(0.005 * len(bm.faces)))]
+    # U03F: also drop stray generator fragments (< 2 % of faces) lying outside the main body's bounding box
+    main = np.array([v.co[:] for f in islands[0] for v in f.verts])
+    mlo, mhi = main.min(0), main.max(0)
+    pad = 0.01 * (mhi - mlo).max()
+    for i in islands[1:]:
+        if i in small or len(i) >= 0.02 * len(bm.faces):
+            continue
+        c = np.array([v.co[:] for f in i for v in f.verts]).mean(0)
+        if np.any(c < mlo - pad) or np.any(c > mhi + pad):
+            small.append(i)
     bmesh.ops.delete(bm, geom=[f for i in small for f in i], context='FACES')
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
     bm.to_mesh(obj.data); bm.free()
@@ -476,6 +486,89 @@ def torso_half_width_robust(co, chest_z, crotch):
     return w
 
 
+SEG = {}   # U03F: hanging-arm segmentation (crotch, hand_x bins) shared by landmarks() and skin_by_proxy()
+
+
+def hanging_arm(co, crotch, H):
+    """U03F: arms hanging beside the legs (troll/bull-folk boards). Start from the hand: lateral points beside the leg
+    on the slices below the crotch (walking down until the hand ends); trigger only when the fingertips reach clearly
+    below the crotch (A/T-poses keep the generic detector). Shoulder = widest upper-torso slice (deltoid) below the
+    head. Returns (shoulder, tip, radius, hand_x bins) or None. Left side (+X); the right side mirrors it."""
+    hand, bins = [], {}
+    for z in np.arange(crotch + 0.04 * H, 0.08 * H, -0.01 * H):
+        sl = co[(np.abs(co[:, 2] - z) < 0.006 * H) & (co[:, 0] > 0.02 * H)]
+        if len(sl) < 4:
+            if hand:
+                break
+            continue
+        xs = np.sort(sl[:, 0])
+        g = np.where(np.diff(xs) > 0.02 * H)[0]
+        if not len(g) or (xs > xs[g[-1]]).sum() < 3:
+            if hand:
+                break
+            continue
+        thr = float(xs[g[-1]]) + 1e-6           # outermost gap: everything beyond it is the hanging hand/forearm
+        hand.append(sl[sl[:, 0] > thr]); bins[int(round(z / (0.01 * H)))] = thr
+    # hands touching the thigh (bull-folk): no gap. Fall back to the outer silhouette profile: the hand bulges past
+    # the leg's outer edge; its lowest bulging slice is the fingertip level.
+    prof = []
+    for z in np.arange(crotch + 0.1 * H, 0.1 * H, -0.01 * H):
+        sl = co[(np.abs(co[:, 2] - z) < 0.006 * H) & (co[:, 0] > 0)]
+        if len(sl) > 3:
+            prof.append((z, float(sl[:, 0].max()), sl[np.argmax(sl[:, 0])]))
+    if hand:
+        hand = np.concatenate(hand)
+        tip = hand[np.argmin(hand[:, 2])].copy()
+    else:
+        tip = None
+    if (tip is None or tip[2] > crotch - 0.06 * H) and prof:
+        knee = [p for p in prof if p[0] < 0.32 * H]
+        ref = float(np.median([p[1] for p in knee])) if knee else 0.0
+        bulge, started = [], False
+        for p_ in prof:                       # contiguous bulging run from the top (shin fur lower down is not a hand)
+            if p_[1] > ref + 0.03 * H:
+                started = True
+                if p_[0] < crotch:
+                    bulge.append(p_)
+            elif started:
+                break
+        if bulge:
+            zt = min(p[0] for p in bulge)
+            tip = next(p[2] for p in bulge if p[0] == zt).copy()
+            thr_x = ref + 0.015 * H
+            hand = co[(co[:, 2] < crotch) & (co[:, 2] > zt - 0.01 * H) & (co[:, 0] > thr_x)]
+            bins = {int(round(z / (0.01 * H))): thr_x for z in np.arange(zt, crotch, 0.01 * H)}
+    REPORT['arm_hanging_probe'] = dict(tip_z=None if tip is None else round(float(tip[2]), 3), crotch=round(float(crotch), 3),
+                                       slices=len(bins))
+    if tip is None or tip[2] > crotch - 0.06 * H or len(hand) < 10:
+        return None
+    # shoulder: widest slice of the upper torso between the neck (narrowest slice) and 0.2 H below it, so long arms
+    # bowing outward lower down are not mistaken for the deltoid
+    neck = None
+    for z in np.arange(0.66 * H, 0.93 * H, 0.005 * H):
+        sl = co[(np.abs(co[:, 2] - z) < 0.004 * H) & (np.abs(co[:, 0]) < 0.2 * H)]
+        if len(sl) >= 12:
+            w = float(np.percentile(np.abs(sl[:, 0]), 95))
+            if neck is None or w < neck[1]:
+                neck = (z, w)
+    neck_z = neck[0] if neck else 0.88 * H
+    hx = hand[hand[:, 2] > np.percentile(hand[:, 2], 70)]          # upper part of the hand cluster (forearm/wrist)
+    rad = max(0.03 * H, 0.5 * float(np.ptp(hx[:, 0]))) if len(hx) > 3 else 0.04 * H
+    rad = min(rad, 0.06 * H)
+    # upper-arm axis at chest height: the outermost segment of the slice (beyond the last gap, or the outer 2 radii)
+    z_c = crotch + 0.55 * (neck_z - crotch)
+    sl = co[(np.abs(co[:, 2] - z_c) < 0.006 * H) & (co[:, 0] > 0)]
+    xs = np.sort(sl[:, 0])
+    g = np.where(np.diff(xs) > 0.015 * H)[0]
+    band = sl[sl[:, 0] > xs[g[-1]]] if len(g) else sl[sl[:, 0] > xs[-1] - 2 * rad]
+    xa, ya = float(band[:, 0].mean()), float(np.median(band[:, 1]))
+    # shoulder top outline above that axis, below the neck; the joint sits one radius under it
+    top = co[(np.abs(co[:, 0] - xa) < 0.6 * rad) & (co[:, 2] < neck_z) & (co[:, 2] > z_c)]
+    z_top = float(top[:, 2].max()) if len(top) else neck_z - 0.05 * H
+    shoulder = np.array([xa - 0.3 * rad, ya, z_top - rad])
+    return shoulder, tip, rad, bins
+
+
 def landmarks(lo):
     co = coords(lo)
     H = HEIGHT
@@ -489,10 +582,19 @@ def landmarks(lo):
     ky = float(np.median(knees[:, 1])) if len(knees) else float(ymid)
     hit = tree.ray_cast(Vector((0, ky, 0.02 * H)), Vector((0, 0, 1)), H)
     crotch = hit[0].z if hit[0] is not None else 0.45 * H
+    if crotch > 0.62 * H:   # U03F: ray slipped through an open crotch (thin generator mesh): first slice joined at x=0
+        for z in np.arange(0.25 * H, 0.62 * H, 0.005 * H):
+            if (np.abs(co[(np.abs(co[:, 2] - z) < 0.004 * H), 0]) < 0.012 * H).sum() > 2:
+                REPORT['crotch_fallback'] = dict(ray=round(float(crotch), 3), joined_slice=round(float(z), 3))
+                crotch = float(z)
+                break
     # torso width at the chest, then the left arm line (beyond the torso side); right arm mirrors it
     chest_z = crotch + 0.62 * (0.82 * H - crotch)
     torso_w = torso_half_width_robust(co, chest_z, crotch)
+    hang = hanging_arm(co, crotch, H)
     a = co[(co[:, 0] > torso_w + 0.05 * H) & (co[:, 2] > crotch + 0.05 * H)]
+    if len(a) < 20:   # arms pressed to the torso: generic axis gets the upper side band; hanging_arm() decides below
+        a = co[(co[:, 2] > crotch) & (co[:, 0] > 0.05 * H)]
     c = a.mean(0)
     d = np.linalg.svd(a - c)[2][0]
     if d[0] < 0:
@@ -516,7 +618,19 @@ def landmarks(lo):
     sx = torso_w + 0.25 * thickness
     shoulder = c + d * ((sx - c[0]) / d[0])
     arm_drop = math.degrees(math.asin(max(-1.0, min(1.0, -float(d[2])))))
-    if 'torso_width_fallback' in REPORT and arm_drop > 20.0:   # only real A-poses (T-pose arms broke troll t5, U01 PoC)
+    hand_x = {}      # slice bin -> |x| beyond which a slice below the crotch belongs to the hanging hand
+    SEG.clear(); SEG.update(crotch=float(crotch), H=float(H))
+    hanging = hang is not None
+    if hanging:
+        shoulder, tip, rad, hand_x = hang
+        SEG['hand_x'] = dict(hand_x)
+        thickness = 2 * rad
+        d = (tip - shoulder) / np.linalg.norm(tip - shoulder)
+        arm_drop = math.degrees(math.asin(max(-1.0, min(1.0, -float(d[2])))))
+        REPORT['arm_hanging'] = dict(method='hand-first (hand beside the leg below the crotch, deltoid slice)',
+                                     radius=round(rad, 3), drop_deg=round(arm_drop, 1),
+                                     shoulder=[round(float(v), 3) for v in shoulder], tip=[round(float(v), 3) for v in tip])
+    if not hanging and 'torso_width_fallback' in REPORT and arm_drop > 20.0:   # only real A-poses (T-pose arms broke troll t5, U01 PoC)
         # arms touch the torso (A-pose): walk inward along the rising arm axis until it reaches the shoulder's top
         # outline (within one arm radius); further out the arm's own top surface stays a radius above the axis
         tmax = float(proj.max())
@@ -592,6 +706,10 @@ def landmarks(lo):
     J['HeadEnd'] = np.array([0, J['Head'][1], H])
     for side, nm in ((1, 'Left'), (-1, 'Right')):
         legs = co[(co[:, 2] < crotch) & (co[:, 0] * side > 0)]
+        if hand_x:   # hanging arms: hands beside the thighs are not leg
+            bins = np.round(legs[:, 2] / (0.01 * H)).astype(int)
+            thr = np.array([hand_x.get(b, hand_x.get(b - 1, hand_x.get(b + 1, 1e9))) for b in bins])
+            legs = legs[np.abs(legs[:, 0]) < thr]
         def leg_c(z):
             s = legs[np.abs(legs[:, 2] - z) < 0.008 * H]
             return s.mean(0) if len(s) else np.array([0.08 * H * side, ymid, z])
@@ -800,7 +918,14 @@ def face_variants(lo, J):
     w = float(np.percentile(np.abs(top[:, 0]), 70)) if len(top) > 10 else 0.35 * hh   # skull half width (ears ignored)
     head = head[np.abs(head[:, 0]) < 1.6 * w]
     band = head[(head[:, 2] > neck_z + 0.3 * hh) & (head[:, 2] < neck_z + 0.65 * hh) & (np.abs(head[:, 0]) < 0.35 * w)]
+    if len(band) < 5:   # U03F: huge ears / low hunched heads (troll) -> wider band, then any central head vertex
+        band = head[(head[:, 2] > neck_z + 0.1 * hh) & (np.abs(head[:, 0]) < 0.06 * HEIGHT)]
+        REPORT['face_nose_fallback'] = int(len(band))
+    if len(band) < 5:
+        band = co[(co[:, 2] > neck_z) & (np.abs(co[:, 0]) < 0.06 * HEIGHT)]
     N = band[np.argmin(band[:, 1])]
+    if len(head) < 10:
+        head = co[co[:, 2] > neck_z - 0.1 * hh]
     cy = float(np.median(head[:, 1]))
     front = (co[:, 1] < cy) & (co[:, 2] > neck_z - 0.15 * hh)
     def g(c, r):
@@ -1092,6 +1217,74 @@ def body():
     log('U02_BODY_OK', json.dumps(REPORT)[:600])
 
 
+def separate_hanging_hands(lo):
+    """U03F: hands hanging beside the thighs pick up leg weights and thighs pick up hand weights through the nearest-
+    surface transfer (ribbons from hand to knee when the arm rises). Every vertex gets the label of its geodesically
+    nearest seed (Dijkstra over mesh edges): upper-arm cores (left/right arm) or thigh/shin/spine cores (body). Below
+    the crotch, arm-labelled vertices keep only arm-chain weights and body-labelled ones only body/leg weights; a
+    vertex left empty falls back to its side's Hand or UpLeg/Leg bone."""
+    import heapq
+    H, crotch = SEG['H'], SEG['crotch']
+    J = {k: np.array(v) for k, v in REPORT['joints'].items()}
+    co = np.array([v.co[:] for v in lo.data.vertices])
+    n = len(co)
+    def near_seg(a, b, r):
+        ab = b - a
+        t = np.clip(((co - a) @ ab) / max(1e-9, ab @ ab), 0, 1)
+        return np.linalg.norm(co - (a + np.outer(t, ab)), axis=1) < r
+    rad = 0.035 * H
+    label = np.full(n, -1)
+    seeds = []
+    for k, side in ((1, 'Left'), (2, 'Right')):
+        arm_core = (near_seg(J[f'{side}Arm'], J[f'{side}ForeArm'], 1.2 * rad) |
+                    near_seg(J[f'{side}ForeArm'], J[f'{side}Hand'], 0.8 * rad) |
+                    near_seg(J[f'{side}Hand'], J[f'{side}HandEnd'], 0.8 * rad))
+        leg_core = near_seg(J[f'{side}UpLeg'], J[f'{side}Leg'], 0.55 * rad) | near_seg(J[f'{side}Leg'], J[f'{side}Foot'], 0.5 * rad)
+        seeds.append((arm_core & ~leg_core, k))
+        seeds.append((leg_core & ~arm_core, 0))
+    seeds.append((near_seg(J['Hips'], J['Neck'], 0.04 * H), 0))
+    dist = np.full(n, np.inf)
+    heap = []
+    for m, k in seeds:
+        for vi in np.nonzero(m & (label < 0))[0]:
+            label[vi] = k; dist[vi] = 0.0; heap.append((0.0, int(vi)))
+    heapq.heapify(heap)
+    e = np.array([ed.vertices[:] for ed in lo.data.edges])
+    w = np.linalg.norm(co[e[:, 0]] - co[e[:, 1]], axis=1)
+    adj = [[] for _ in range(n)]
+    for (a, b), d in zip(e, w):
+        adj[a].append((b, d)); adj[b].append((a, d))
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d > dist[u]:
+            continue
+        for v, dw in adj[u]:
+            nd = d + dw
+            if nd < dist[v]:
+                dist[v] = nd; label[v] = label[u]; heapq.heappush(heap, (nd, v))
+    arm = {f'{s}{b}' for s in ('Left', 'Right') for b in ('Shoulder', 'Arm', 'ForeArm', 'Hand')}
+    names = {g.index: g.name for g in lo.vertex_groups}
+    moved = [0, 0]
+    elbow_z = float(min(J['LeftForeArm'][2], J['RightForeArm'][2]))
+    for v in lo.data.vertices:
+        if v.co.z >= elbow_z or label[v.index] < 0:     # below the elbow forearm/hand and body are distinct parts
+            continue
+        is_hand = label[v.index] > 0
+        drop = [g.group for g in v.groups if (names[g.group] in arm) != is_hand and g.weight > 0]
+        if not drop:
+            continue
+        for gi in drop:
+            lo.vertex_groups[gi].remove([v.index])
+        moved[int(is_hand)] += 1
+        if not any(g.weight > 1e-4 for g in v.groups):
+            side = ('Left' if label[v.index] == 1 else 'Right') if is_hand else ('Left' if v.co.x > 0 else 'Right')
+            fb = f'{side}Hand' if is_hand else (f'{side}UpLeg' if v.co.z > 0.28 * H else f'{side}Leg')
+            lo.vertex_groups[fb].add([v.index], 1.0, 'REPLACE')
+    REPORT['hanging_hand_separation'] = dict(method='geodesic seed labels (Dijkstra over mesh edges)',
+                                             leg_vertices_cleaned=moved[0], hand_vertices_cleaned=moved[1],
+                                             unlabelled=int((label < 0).sum()))
+
+
 def skin_by_proxy(lo, rig):
     """Weights without simplifying the visible mesh: heat diffusion runs on a closed voxel proxy (solves reliably),
     then the groups are transferred to the original generator mesh by interpolated nearest-face lookup."""
@@ -1123,6 +1316,8 @@ def skin_by_proxy(lo, rig):
     select_only(lo)
     bpy.ops.object.modifier_move_to_index(modifier='weights', index=0)
     bpy.ops.object.modifier_apply(modifier='weights')
+    if SEG.get('hand_x'):
+        separate_hanging_hands(lo)
     bpy.ops.object.vertex_group_limit_total(group_select_mode='ALL', limit=4)
     bpy.ops.object.vertex_group_normalize_all(lock_active=False)
     REPORT['weights'] = dict(method='heat diffusion on voxel proxy -> DATA_TRANSFER (POLYINTERP_NEAREST), limit 4',

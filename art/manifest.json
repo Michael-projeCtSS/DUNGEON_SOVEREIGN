@@ -1580,6 +1580,56 @@
       "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/",
       "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
       "note": "Neutralna baza Minotaur · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen PASS, wygląd REVISE, rig PASS."
+    },
+    {
+      "id": "U03F-BASE-TROLLMALE",
+      "version": 2,
+      "status": "review_u03f",
+      "approved": false,
+      "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R2",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/TrollMale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Troll · mężczyzna, wersja F2R2; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-TROLLFEMALE",
+      "version": 2,
+      "status": "review_u03f",
+      "approved": false,
+      "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R2",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/TrollFemale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Troll · kobieta, wersja F2R2; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-MINOTAURMALE",
+      "version": 2,
+      "status": "review_u03f",
+      "approved": false,
+      "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R2",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/MinotaurMale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Tauren (minotaur) · mężczyzna, wersja F2R2; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-MINOTAURFEMALE",
+      "version": 2,
+      "status": "review_u03f",
+      "approved": false,
+      "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R3",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/MinotaurFemale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Tauren (minotaur) · kobieta, wersja F2R3; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-WEREWOLFMALE",
+      "version": 1,
+      "status": "review_u03f",
+      "approved": false,
+      "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja E_proj",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/WerewolfMale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Wilkołak · mężczyzna (dowód metody), wersja E_proj; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
     }
   ]
 }

@@ -15,6 +15,7 @@ namespace DungeonSovereign.EditorTools
         public const string Parts = Root + "Parts/";           // U02 hair / facial hair in body bind space
         public const string Equipment = Root + "Equipment/";   // U02 rigid and skinned equipment
         public const string U03Bodies = Root + "U03/";         // U03 neutral bases: generator mesh, keep-stage rig
+        public const string U03FBodies = Root + "U03F/";       // U03 FINAL: same rig/tech, projection-baked 2048 texture
         static readonly string[] Loops = { "Idle", "Walk", "Run" };
 
         void OnPreprocessModel()
@@ -35,7 +36,7 @@ namespace DungeonSovereign.EditorTools
             importer.meshCompression = ModelImporterMeshCompression.Off;
             importer.isReadable = false;
             importer.weldVertices = true;
-            if (assetPath.StartsWith(Bodies) || assetPath.StartsWith(U03Bodies))
+            if (assetPath.StartsWith(Bodies) || assetPath.StartsWith(U03Bodies) || assetPath.StartsWith(U03FBodies))
             {
                 importer.animationType = ModelImporterAnimationType.Human;
                 importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
@@ -56,7 +57,7 @@ namespace DungeonSovereign.EditorTools
         /// <summary>Clip names without the Blender armature prefix; locomotion clips loop; clips stay in place.</summary>
         void OnPreprocessAnimation()
         {
-            if (!assetPath.StartsWith(Bodies) && !assetPath.StartsWith(U03Bodies)) return;
+            if (!assetPath.StartsWith(Bodies) && !assetPath.StartsWith(U03Bodies) && !assetPath.StartsWith(U03FBodies)) return;
             var importer = (ModelImporter)assetImporter;
             var clips = importer.defaultClipAnimations;
             if (clips == null || clips.Length == 0) return;
@@ -100,7 +101,7 @@ namespace DungeonSovereign.EditorTools
                 importer.sRGBTexture = false;
                 importer.alphaSource = TextureImporterAlphaSource.FromInput;
             }
-            else if (assetPath.Contains("/U03/") && assetPath.Contains("_Tone"))
+            else if ((assetPath.Contains("/U03/") || assetPath.Contains("/U03F/")) && assetPath.Contains("_Tone"))
             {
                 importer.textureType = TextureImporterType.Default;          // 4x4 detail-albedo swatch (sRGB)
                 importer.sRGBTexture = true;

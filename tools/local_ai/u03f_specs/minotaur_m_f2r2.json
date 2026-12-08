@@ -1,0 +1,5 @@
+{"src_note": "applied to minotaur_m pose_t1.png: arched armpit ceilings (the arm rotation left flat horizontal tops) and the dark 1.5 px cut traces removed",
+ "trim": [[[666, 503], [676, 494], [688, 488], [699, 493], [708, 503]],
+          [[705, 538], [711, 538], [711, 568], [705, 568]],
+          [[1040, 503], [1050, 494], [1062, 488], [1073, 493], [1083, 503]],
+          [[1038, 501], [1046, 501], [1046, 568], [1038, 568]]]}

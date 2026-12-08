@@ -1,0 +1,690 @@
+[
+ {
+  "base": "troll_m",
+  "key": "TrollMale",
+  "tag": "F2R2",
+  "ref": ".local/u03f/refs/troll_m/ref_f2r2.png",
+  "cut": "0.15,-0.035,0.5,0.38,0.575;0.15,-0.01,0.5,0.575,0.61",
+  "promoted": "2026-12-08T08:39:27",
+  "stages": {
+   "mesh": {
+    "done": true,
+    "at": "2026-12-08T08:36:07",
+    "seconds": 37.7,
+    "ram_min_free_mb": 4057,
+    "vram_max_mb": 11852,
+    "comfy_freed": true,
+    "ram_free_after_mb": 9940,
+    "vram_after_mb": 2377
+   },
+   "proj": {
+    "done": true,
+    "at": "2026-12-08T08:36:52",
+    "seconds": 44.5,
+    "ram_min_free_mb": 9337,
+    "vram_max_mb": 2859,
+    "comfy_freed": true,
+    "ram_free_after_mb": 9907,
+    "vram_after_mb": 2537,
+    "iou": 0.9101
+   },
+   "topo": {
+    "done": true,
+    "at": "2026-12-08T08:50:33",
+    "seconds": 2.3,
+    "ram_min_free_mb": 11511,
+    "vram_max_mb": 2502,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11523,
+    "vram_after_mb": 2502,
+    "hands_separate": true,
+    "min_gap_m": 0.1607
+   },
+   "clean": {
+    "done": true,
+    "at": "2026-12-08T08:38:35",
+    "seconds": 2.0,
+    "ram_min_free_mb": 9916,
+    "vram_max_mb": 2472,
+    "comfy_freed": null,
+    "ram_free_after_mb": 9888,
+    "vram_after_mb": 2472,
+    "boxes": [
+     "0.15,-0.035,0.5,0.38,0.575",
+     "0.15,-0.01,0.5,0.575,0.61"
+    ],
+    "faces_deleted": 785,
+    "holes_filled": 1
+   },
+   "keep": {
+    "done": true,
+    "at": "2026-12-08T08:38:46",
+    "seconds": 8.1,
+    "ram_min_free_mb": 9029,
+    "vram_max_mb": 2748,
+    "comfy_freed": null,
+    "ram_free_after_mb": 9824,
+    "vram_after_mb": 2474,
+    "clips": {
+     "Attack": 32,
+     "Cast": 38,
+     "Death": 46,
+     "Hit": 16,
+     "Idle": 60,
+     "Run": 20,
+     "Walk": 32
+    },
+    "bones": 22,
+    "separation": {
+     "method": "geodesic seed labels (Dijkstra over mesh edges)",
+     "leg_vertices_cleaned": 0,
+     "hand_vertices_cleaned": 0,
+     "unlabelled": 0
+    }
+   },
+   "qa": {
+    "done": true,
+    "at": "2026-12-08T08:38:55",
+    "seconds": 9.6,
+    "ram_min_free_mb": 9263,
+    "vram_max_mb": 3781,
+    "comfy_freed": null,
+    "ram_free_after_mb": 9836,
+    "vram_after_mb": 2573
+   },
+   "anim": {
+    "done": true,
+    "at": "2026-12-08T08:39:03",
+    "seconds": 7.3,
+    "ram_min_free_mb": 9474,
+    "vram_max_mb": 2796,
+    "comfy_freed": null,
+    "ram_free_after_mb": 10183,
+    "vram_after_mb": 2570,
+    "gifs": [
+     "TrollMale_Attack_front.gif",
+     "TrollMale_Cast_front.gif",
+     "TrollMale_Death_front.gif",
+     "TrollMale_Hit_front.gif",
+     "TrollMale_Idle_front.gif",
+     "TrollMale_Run_front.gif",
+     "TrollMale_Run_side.gif",
+     "TrollMale_Walk_front.gif",
+     "TrollMale_Walk_side.gif"
+    ]
+   }
+  },
+  "topology": {
+   "crotch": 0.57,
+   "legs": 2,
+   "hands_separate": true,
+   "min_gap": 0.1607
+  },
+  "clean": {
+   "input": "raw_proj.glb",
+   "boxes": [
+    [
+     0.15,
+     -0.035,
+     0.5,
+     0.38,
+     0.575
+    ],
+    [
+     0.15,
+     -0.01,
+     0.5,
+     0.575,
+     0.61
+    ]
+   ],
+   "faces_deleted": 785,
+   "holes_filled": 1,
+   "smoothed_vertices": 124,
+   "rings": 3,
+   "vertices_after": 14618,
+   "faces_after": 29244,
+   "note": "artefact removal only; remaining geometry, UVs and textures untouched"
+  },
+  "keep": {
+   "triangles": 29244,
+   "vertices": 14618,
+   "bones": 22,
+   "height_m": 2.35,
+   "hanging_hand_separation": {
+    "method": "geodesic seed labels (Dijkstra over mesh edges)",
+    "leg_vertices_cleaned": 0,
+    "hand_vertices_cleaned": 0,
+    "unlabelled": 0
+   }
+  },
+  "detail_hf": {
+   "front": [
+    {
+     "stage": "U03",
+     "hf": 1.24
+    },
+    {
+     "stage": "F1",
+     "hf": 2.0
+    },
+    {
+     "stage": "F2",
+     "hf": 2.04
+    }
+   ],
+   "face": [
+    {
+     "stage": "U03",
+     "hf": 0.61
+    },
+    {
+     "stage": "F1",
+     "hf": 0.61
+    },
+    {
+     "stage": "F2",
+     "hf": 0.58
+    }
+   ]
+  }
+ },
+ {
+  "base": "troll_f",
+  "key": "TrollFemale",
+  "tag": "F2R2",
+  "ref": ".local/u03f/refs/troll_f/ref_f2r2.png",
+  "cut": "0.15,0.0,0.5,0.40,0.66;0.15,-0.035,0.5,0.66,0.725;r:0.045,0.66,0.995,40",
+  "promoted": "2026-12-08T08:47:42",
+  "stages": {
+   "mesh": {
+    "done": true,
+    "at": "2026-12-08T08:43:27",
+    "seconds": 23.9,
+    "ram_min_free_mb": 4365,
+    "vram_max_mb": 10380,
+    "comfy_freed": true,
+    "ram_free_after_mb": 10363,
+    "vram_after_mb": 2448
+   },
+   "proj": {
+    "done": true,
+    "at": "2026-12-08T08:44:12",
+    "seconds": 44.1,
+    "ram_min_free_mb": 10232,
+    "vram_max_mb": 2928,
+    "comfy_freed": true,
+    "ram_free_after_mb": 11105,
+    "vram_after_mb": 2449,
+    "iou": 0.907
+   },
+   "topo": {
+    "done": true,
+    "at": "2026-12-08T08:50:35",
+    "seconds": 2.4,
+    "ram_min_free_mb": 11501,
+    "vram_max_mb": 2502,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11528,
+    "vram_after_mb": 2502,
+    "hands_separate": true,
+    "min_gap_m": 0.155
+   },
+   "clean": {
+    "done": true,
+    "at": "2026-12-08T08:46:41",
+    "seconds": 2.1,
+    "ram_min_free_mb": 10776,
+    "vram_max_mb": 2589,
+    "comfy_freed": null,
+    "ram_free_after_mb": 10998,
+    "vram_after_mb": 2589,
+    "boxes": [
+     "0.15,0.0,0.5,0.40,0.66",
+     "0.15,-0.035,0.5,0.66,0.725",
+     "r:0.045,0.66,0.995,40"
+    ],
+    "faces_deleted": 1444,
+    "holes_filled": 1
+   },
+   "keep": {
+    "done": true,
+    "at": "2026-12-08T08:46:51",
+    "seconds": 7.4,
+    "ram_min_free_mb": 10292,
+    "vram_max_mb": 2788,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11084,
+    "vram_after_mb": 2461,
+    "clips": {
+     "Attack": 32,
+     "Cast": 38,
+     "Death": 46,
+     "Hit": 16,
+     "Idle": 60,
+     "Run": 20,
+     "Walk": 32
+    },
+    "bones": 22,
+    "separation": {
+     "method": "geodesic seed labels (Dijkstra over mesh edges)",
+     "leg_vertices_cleaned": 0,
+     "hand_vertices_cleaned": 0,
+     "unlabelled": 0
+    }
+   },
+   "qa": {
+    "done": true,
+    "at": "2026-12-08T08:47:00",
+    "seconds": 9.4,
+    "ram_min_free_mb": 10446,
+    "vram_max_mb": 3899,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11061,
+    "vram_after_mb": 2586
+   },
+   "anim": {
+    "done": true,
+    "at": "2026-12-08T08:47:07",
+    "seconds": 6.7,
+    "ram_min_free_mb": 10597,
+    "vram_max_mb": 2675,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11052,
+    "vram_after_mb": 2451,
+    "gifs": [
+     "TrollFemale_Attack_front.gif",
+     "TrollFemale_Cast_front.gif",
+     "TrollFemale_Death_front.gif",
+     "TrollFemale_Hit_front.gif",
+     "TrollFemale_Idle_front.gif",
+     "TrollFemale_Run_front.gif",
+     "TrollFemale_Run_side.gif",
+     "TrollFemale_Walk_front.gif",
+     "TrollFemale_Walk_side.gif"
+    ]
+   }
+  },
+  "topology": {
+   "crotch": 0.56,
+   "legs": 2,
+   "hands_separate": true,
+   "min_gap": 0.155
+  },
+  "clean": {
+   "input": "raw_proj.glb",
+   "boxes": [
+    [
+     0.15,
+     0.0,
+     0.5,
+     0.4,
+     0.66
+    ],
+    [
+     0.15,
+     -0.035,
+     0.5,
+     0.66,
+     0.725
+    ]
+   ],
+   "faces_deleted": 1444,
+   "holes_filled": 1,
+   "smoothed_vertices": 104,
+   "rings": 3,
+   "ridges": [
+    [
+     0.045,
+     0.66,
+     0.995,
+     40.0
+    ]
+   ],
+   "ridge_vertices": 1605,
+   "vertices_after": 14292,
+   "faces_after": 28580,
+   "note": "artefact removal only; remaining geometry, UVs and textures untouched"
+  },
+  "keep": {
+   "triangles": 28580,
+   "vertices": 14292,
+   "bones": 22,
+   "height_m": 2.2,
+   "hanging_hand_separation": {
+    "method": "geodesic seed labels (Dijkstra over mesh edges)",
+    "leg_vertices_cleaned": 0,
+    "hand_vertices_cleaned": 0,
+    "unlabelled": 0
+   }
+  },
+  "detail_hf": {
+   "front": [
+    {
+     "stage": "U03",
+     "hf": 1.16
+    },
+    {
+     "stage": "F1",
+     "hf": 2.13
+    },
+    {
+     "stage": "F2",
+     "hf": 2.12
+    }
+   ],
+   "face": [
+    {
+     "stage": "U03",
+     "hf": 0.56
+    },
+    {
+     "stage": "F1",
+     "hf": 0.68
+    },
+    {
+     "stage": "F2",
+     "hf": 0.66
+    }
+   ]
+  }
+ },
+ {
+  "base": "minotaur_m",
+  "key": "MinotaurMale",
+  "tag": "F2R2",
+  "ref": ".local/u03f/refs/minotaur_m/ref_f2r2.png",
+  "cut": null,
+  "promoted": "2026-12-08T08:51:39",
+  "stages": {
+   "mesh": {
+    "done": true,
+    "at": "2026-12-08T08:49:22",
+    "seconds": 31.9,
+    "ram_min_free_mb": 5339,
+    "vram_max_mb": 11361,
+    "comfy_freed": true,
+    "ram_free_after_mb": 11443,
+    "vram_after_mb": 2503
+   },
+   "proj": {
+    "done": true,
+    "at": "2026-12-08T08:50:07",
+    "seconds": 45.2,
+    "ram_min_free_mb": 10659,
+    "vram_max_mb": 2983,
+    "comfy_freed": true,
+    "ram_free_after_mb": 11446,
+    "vram_after_mb": 2502,
+    "iou": 0.9545
+   },
+   "topo": {
+    "done": true,
+    "at": "2026-12-08T08:50:38",
+    "seconds": 2.4,
+    "ram_min_free_mb": 11530,
+    "vram_max_mb": 2502,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11540,
+    "vram_after_mb": 2502,
+    "hands_separate": true,
+    "min_gap_m": 0.1192
+   },
+   "keep": {
+    "done": true,
+    "at": "2026-12-08T08:51:08",
+    "seconds": 10.3,
+    "ram_min_free_mb": 10342,
+    "vram_max_mb": 2797,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11411,
+    "vram_after_mb": 2512,
+    "clips": {
+     "Attack": 32,
+     "Cast": 38,
+     "Death": 46,
+     "Hit": 16,
+     "Idle": 60,
+     "Run": 20,
+     "Walk": 32
+    },
+    "bones": 22,
+    "separation": {
+     "method": "geodesic seed labels (Dijkstra over mesh edges)",
+     "leg_vertices_cleaned": 317,
+     "hand_vertices_cleaned": 7,
+     "unlabelled": 0
+    }
+   },
+   "qa": {
+    "done": true,
+    "at": "2026-12-08T08:51:18",
+    "seconds": 10.1,
+    "ram_min_free_mb": 10932,
+    "vram_max_mb": 3321,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11561,
+    "vram_after_mb": 2494
+   },
+   "anim": {
+    "done": true,
+    "at": "2026-12-08T08:51:25",
+    "seconds": 7.5,
+    "ram_min_free_mb": 11091,
+    "vram_max_mb": 2716,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11584,
+    "vram_after_mb": 2494,
+    "gifs": [
+     "MinotaurMale_Attack_front.gif",
+     "MinotaurMale_Cast_front.gif",
+     "MinotaurMale_Death_front.gif",
+     "MinotaurMale_Hit_front.gif",
+     "MinotaurMale_Idle_front.gif",
+     "MinotaurMale_Run_front.gif",
+     "MinotaurMale_Run_side.gif",
+     "MinotaurMale_Walk_front.gif",
+     "MinotaurMale_Walk_side.gif"
+    ]
+   }
+  },
+  "topology": {
+   "crotch": 0.4,
+   "legs": 2,
+   "hands_separate": true,
+   "min_gap": 0.1192
+  },
+  "clean": null,
+  "keep": {
+   "triangles": 29998,
+   "vertices": 14974,
+   "bones": 22,
+   "height_m": 2.5,
+   "hanging_hand_separation": {
+    "method": "geodesic seed labels (Dijkstra over mesh edges)",
+    "leg_vertices_cleaned": 317,
+    "hand_vertices_cleaned": 7,
+    "unlabelled": 0
+   }
+  },
+  "detail_hf": {
+   "front": [
+    {
+     "stage": "U03",
+     "hf": 0.97
+    },
+    {
+     "stage": "F1",
+     "hf": 2.09
+    },
+    {
+     "stage": "F2",
+     "hf": 2.05
+    }
+   ],
+   "face": [
+    {
+     "stage": "U03",
+     "hf": 0.49
+    },
+    {
+     "stage": "F1",
+     "hf": 0.66
+    },
+    {
+     "stage": "F2",
+     "hf": 0.6
+    }
+   ]
+  }
+ },
+ {
+  "base": "minotaur_f",
+  "key": "MinotaurFemale",
+  "tag": "F2R3",
+  "ref": ".local/u03f/refs/minotaur_f/ref_f2r3.png",
+  "cut": null,
+  "promoted": "2026-12-08T08:58:08",
+  "stages": {
+   "mesh": {
+    "done": true,
+    "at": "2026-12-08T08:56:26",
+    "seconds": 29.7,
+    "ram_min_free_mb": 5612,
+    "vram_max_mb": 12385,
+    "comfy_freed": true,
+    "ram_free_after_mb": 11775,
+    "vram_after_mb": 2477
+   },
+   "proj": {
+    "done": true,
+    "at": "2026-12-08T08:57:09",
+    "seconds": 42.3,
+    "ram_min_free_mb": 11545,
+    "vram_max_mb": 2957,
+    "comfy_freed": true,
+    "ram_free_after_mb": 11770,
+    "vram_after_mb": 2465,
+    "iou": 0.9254
+   },
+   "topo": {
+    "done": true,
+    "at": "2026-12-08T08:57:11",
+    "seconds": 2.4,
+    "ram_min_free_mb": 11738,
+    "vram_max_mb": 2465,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11745,
+    "vram_after_mb": 2465,
+    "hands_separate": true,
+    "min_gap_m": 0.1339
+   },
+   "keep": {
+    "done": true,
+    "at": "2026-12-08T08:57:27",
+    "seconds": 9.2,
+    "ram_min_free_mb": 10728,
+    "vram_max_mb": 2739,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11719,
+    "vram_after_mb": 2465,
+    "clips": {
+     "Attack": 32,
+     "Cast": 38,
+     "Death": 46,
+     "Hit": 16,
+     "Idle": 60,
+     "Run": 20,
+     "Walk": 32
+    },
+    "bones": 22,
+    "separation": {
+     "method": "geodesic seed labels (Dijkstra over mesh edges)",
+     "leg_vertices_cleaned": 357,
+     "hand_vertices_cleaned": 20,
+     "unlabelled": 0
+    }
+   },
+   "qa": {
+    "done": true,
+    "at": "2026-12-08T08:57:39",
+    "seconds": 11.8,
+    "ram_min_free_mb": 11069,
+    "vram_max_mb": 3675,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11675,
+    "vram_after_mb": 2465
+   },
+   "anim": {
+    "done": true,
+    "at": "2026-12-08T08:57:46",
+    "seconds": 7.0,
+    "ram_min_free_mb": 11196,
+    "vram_max_mb": 2688,
+    "comfy_freed": null,
+    "ram_free_after_mb": 11662,
+    "vram_after_mb": 2474,
+    "gifs": [
+     "MinotaurFemale_Attack_front.gif",
+     "MinotaurFemale_Cast_front.gif",
+     "MinotaurFemale_Death_front.gif",
+     "MinotaurFemale_Hit_front.gif",
+     "MinotaurFemale_Idle_front.gif",
+     "MinotaurFemale_Run_front.gif",
+     "MinotaurFemale_Run_side.gif",
+     "MinotaurFemale_Walk_front.gif",
+     "MinotaurFemale_Walk_side.gif"
+    ]
+   }
+  },
+  "topology": {
+   "crotch": 0.47,
+   "legs": 2,
+   "hands_separate": true,
+   "min_gap": 0.1339
+  },
+  "clean": null,
+  "keep": {
+   "triangles": 29996,
+   "vertices": 14856,
+   "bones": 22,
+   "height_m": 2.3,
+   "hanging_hand_separation": {
+    "method": "geodesic seed labels (Dijkstra over mesh edges)",
+    "leg_vertices_cleaned": 357,
+    "hand_vertices_cleaned": 20,
+    "unlabelled": 0
+   }
+  },
+  "detail_hf": {
+   "front": [
+    {
+     "stage": "U03",
+     "hf": 1.1
+    },
+    {
+     "stage": "F1",
+     "hf": 2.29
+    },
+    {
+     "stage": "F2",
+     "hf": 2.41
+    }
+   ],
+   "face": [
+    {
+     "stage": "U03",
+     "hf": 0.57
+    },
+    {
+     "stage": "F1",
+     "hf": 0.83
+    },
+    {
+     "stage": "F2",
+     "hf": 0.82
+    }
+   ]
+  }
+ }
+]

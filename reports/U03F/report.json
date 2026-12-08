@@ -1,0 +1,244 @@
+{
+  "title": "U03 FINAL · bazy F2: trolle i taureni",
+  "version": "DUNGEON SOVEREIGN · U03F (F2)",
+  "status": "Do odbioru właściciela: 4 z 4 baz F2 w Unity (approved=false), testy Unity PASS. Statusy to ocena wykonawcy.",
+  "workspace_card": true,
+  "review_archive": "exports/review/DUNGEON_SOVEREIGN_U03_FINAL_REVIEW.zip",
+  "summary": "Zgodnie z poleceniem wznowienia F2 wykonałem po kolei, jedną postać naraz, cztery bazy P0: trolla, trollicę, taurena i taurenkę. Za każdym razem zapisywałem checkpoint po etapie i zwalniałem pamięć modeli. Każda baza powstała z planszy właściciela w pełnej rozdzielczości, bez globalnego przerysowania przez FLUX. W 2D odsunąłem ramiona od tułowia: obrót oryginalnych pikseli ramienia wokół barku, z czapą barku na miejscu. Poprawki anatomii są pikselowe: dwa palce u stóp trolli z lustrzanego odbicia oryginalnego palucha oraz łuki pach. Dalej Pixal3D 30k, rzutowanie referencji z bake 2048 dopasowane po IoU, kontrola topologii przed riggingiem (dłonie osobno od ud), etap keep (22 kości, 7 klipów, 5 wariantów twarzy, 6 tonów) i przegląd QA: przód, tył, bok, zbliżenia i wszystkie klipy. Siatki, UV i tekstur generatora nie remeshowałem ani nie prostowałem. Detal całej postaci wzrósł z 0,97–1,24 (U03) do 2,04–2,41, na poziomie wzorca U01 (ork 2,63, wilkołak 1,65). Poprzednie wersje są zarchiwizowane lokalnie. Taurenka ma jeszcze włosy i warkocze w bazie, a ogony taurenów nie mają kości: oba punkty są w osobnym backlogu.",
+  "lead": [
+    {
+      "media": "media/lineup_unity_f2_vs_u03.webp",
+      "title": "Race Lab U03F w Unity (natywny render URP): w parach nowa baza i stara U03 — wilkołak M (E_proj), troll M, trollica, tauren M, taurenka. Nowa wersja zawsze po lewej."
+    },
+    {
+      "media": "media/unity_f2.webp",
+      "title": "Bazy F2 w Unity: przód, bok, tył, twarz, Idle 3/4, kamera gry (pochylenie ok. 55°) i maksymalne zbliżenie."
+    },
+    {
+      "media": "media/compare_u03_f1_f2.webp",
+      "title": "U03 (odrzucony) → U03F F1 → F2 w identycznych warunkach renderu audytu: przód, tył i bok w glinie dla czterech baz."
+    },
+    {
+      "media": "media/closeups_f2.webp",
+      "title": "Zbliżenia F2: twarz, twarz z boku, dłoń, nogi i stopy, bark i pacha w glinie, dłoń w glinie. Trolle: 3 palce dłoni z kciukiem, 2 palce u stóp. Taureni: kopyta rozszczepione."
+    },
+    {
+      "media": "media/deform_f2.webp",
+      "title": "Deformacja w klipach (glina): Idle, Walk i Run z boku, Attack z przodu i z boku, Cast, Hit, Death. Nie widać wstęg między dłonią a udem ani zapadnięcia barków."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Bazy F2 w Unity / cel",
+      "value": "4 / 4 (troll M, trollica, tauren M, taurenka) · approved=false"
+    },
+    {
+      "label": "Topologia przed riggingiem",
+      "value": "4 / 4 PASS · odstęp dłoń–udo 0,14–0,20 wysokości postaci"
+    },
+    {
+      "label": "Detal całej postaci (hf, przód)",
+      "value": "U03 0,97–1,24 → F2 2,04–2,41 (U01: ork 2,63, wilkołak 1,65)"
+    },
+    {
+      "label": "Detal twarzy (hf, zbliżenie)",
+      "value": "U03 0,49–0,61 → F2 0,58–0,82"
+    },
+    {
+      "label": "Siatka LOD0",
+      "value": "28,6–30,0 tys. trójkątów, UV i tekstury generatora, bake 2048, 22 kości"
+    },
+    {
+      "label": "Pixal3D (jedna postać naraz)",
+      "value": "24–38 s · szczyt VRAM 10,4–12,4 GB · min. wolny RAM 4,1–5,6 GB"
+    },
+    {
+      "label": "Próby",
+      "value": "trollica, tauren M: 1 próba F2R2 · troll M: F2 odrzucony (zapis bez QA), F2R2 · taurenka: F2R2 FAIL topologii, F2R3 PASS"
+    },
+    {
+      "label": "Koszt",
+      "value": "0 zł (lokalnie: ComfyUI, Pixal3D, FLUX tylko do wcześniejszych prób, Blender)"
+    }
+  ],
+  "captures": [
+    {
+      "media": "media/unity_tones_f2.webp",
+      "title": "Unity: 6 tonów skóry każdej bazy F2 (maska skóry, URP detail albedo)."
+    },
+    {
+      "media": "videos/clips_troll_m.mp4",
+      "title": "Nagranie: Troll M F2R2, 7 klipów, widok 3/4, materiał matowy"
+    },
+    {
+      "media": "videos/clips_troll_f.mp4",
+      "title": "Nagranie: Trollica F2R2, 7 klipów"
+    },
+    {
+      "media": "videos/clips_minotaur_m.mp4",
+      "title": "Nagranie: Tauren M F2R2, 7 klipów"
+    },
+    {
+      "media": "videos/clips_minotaur_f.mp4",
+      "title": "Nagranie: Taurenka F2R3, 7 klipów (pasma włosów na barkach rozciągają się w Cast i Attack, backlog)"
+    },
+    {
+      "media": "media/quality_u01_u03_u03f.webp",
+      "title": "Test jakości przed F2: wzorzec U01, regres U03 i pipeline U03F z rzutowaniem referencji (ork i wilkołak, identyczne warunki). Ork U03F z wejścia U01 to test metody, nie neutralna baza."
+    }
+  ],
+  "choices": [
+    {
+      "id": "U03F-F2",
+      "title": "Bazy F2: odbiór modeli (bramka ART-004: akceptacja modelu)",
+      "options": [
+        {
+          "id": "ACCEPT_ALL",
+          "title": "Przyjmij 4 bazy F2",
+          "description": "Trolle i taureni F2 stają się bazą dla fryzur, zarostu i ubioru. Taurenka z zastrzeżeniem: włosy do wydzielenia."
+        },
+        {
+          "id": "ACCEPT_TROLLS_TAUREN_M",
+          "title": "Przyjmij trolle i taurena M, taurenkę popraw",
+          "description": "Taurenka dostaje referencję bez włosów (moduł fryzury osobno) przed akceptacją."
+        },
+        {
+          "id": "REJECT",
+          "title": "Odrzuć i wskaż poprawki",
+          "description": "Wpisz uwagi do konkretnych baz (proporcje, twarz, dłonie, stopy, kolor skóry)."
+        }
+      ]
+    },
+    {
+      "id": "U03F-TAIL",
+      "title": "Ogon taurenów do animacji",
+      "options": [
+        {
+          "id": "MODULAR_TAIL",
+          "title": "Osobna siatka ogona z 3–4 kośćmi",
+          "description": "Ogon jako moduł z własnymi kośćmi (Tail1–Tail4), przypinany do Hips. Ogon z siatki taurenki zostaje usunięty z bazy."
+        },
+        {
+          "id": "BAKED_TAIL",
+          "title": "Ogon w bazie z kośćmi",
+          "description": "Kości dodane do ogona istniejącego w siatce (tylko taurenka; tauren M nie ma ogona w referencji)."
+        }
+      ]
+    },
+    {
+      "id": "U03F-NEXT",
+      "title": "Następny krok",
+      "options": [
+        {
+          "id": "WEREWOLF_OGRE",
+          "title": "Wilkołaczka, wilkołak, ogrzyca, ogr tym samym pipeline",
+          "description": "Pozostałe bazy P0 z planszy właściciela, z kontrolą topologii i przeglądem jak dla F2."
+        },
+        {
+          "id": "MODULAR_FIRST",
+          "title": "Najpierw modularność na trollu M",
+          "description": "Pierwsza fryzura, zarost i przepaska jako osobne siatki na zaakceptowanej bazie, z punktami zaczepienia."
+        }
+      ]
+    }
+  ],
+  "changes": [
+    "Cztery bazy F2 w Unity (`Art/Characters/U03F/<Key>`): TrollMale F2R2, TrollFemale F2R2, MinotaurMale F2R2, MinotaurFemale F2R3. Poprzednie wersje przeniesione do `.local/u03f/archive/<Key>/` (zachowane GUID-y .meta).",
+    "Referencje 2D bez globalnego przerysowania: `u03f_refs.py pose` obraca oryginalne piksele ramienia wokół barku (czapa barku na miejscu, kontrola odłączenia), `u03f_anatomy.py` (dwa palce u stóp z lustrzanego palucha, łuki pach, przycięcia); każda edycja zapisana w księdze refs.json ze specyfikacją w `tools/local_ai/u03f_specs/`.",
+    "Orkiestrator `u03f_run.py`: etapy mesh → proj → clean → topo → keep → qa → anim z checkpointem po każdym etapie (`f2_state.json`), pomiarem RAM/VRAM co 2 s i zwolnieniem modeli ComfyUI po etapie; folder pośredni `stage/` i jawny `promote` z archiwizacją, approved=false.",
+    "Kontrola topologii przed riggingiem `u03f_topo.py`: zgrzewanie szwów UV, krocze z dwóch składowych nóg sięgających podłogi, dłonie jako osobne składowe boczne.",
+    "Usuwanie artefaktów generatora `u03f_clean.py` (tylko lokalnie: halucynowane pasmo ogona u trolla, grzebień na plecach trollicy; reszta siatki, UV i tekstur bez zmian).",
+    "Rig: `separate_hanging_hands` w `u02_character.py` rozdziela wagi dłoni i ud geodezyjnie poniżej łokcia (dla F2 0 poprawionych wierzchołków, bo siatki są rozdzielone już w referencji).",
+    "Nagrania 7 klipów (mp4, GIF na klip), arkusze QA 20 paneli, porównanie U03/F1/F2 i pomiar detalu."
+  ],
+  "blockers": [
+    "Taurenka: włosy i warkocze są w siatce bazy (dwie próby neutralizacji w 2D nieudane). Pasma na barkach rozciągają się w Cast i Attack. Backlog: moduł fryzury i referencja bez włosów.",
+    "Ogony taurenów bez kości: taurenka ma ogon w siatce (sztywny, przypięty do Hips), tauren M nie ma ogona w referencji. Backlog: modułowy ogon z kośćmi.",
+    "Trollica: resztki tekstury grzebienia na górze pleców po wygładzeniu. Troll M: mała ciemna plama przepaski na pośladkach.",
+    "Nogi taurenów i kopyta działają na szkielecie humanoidalnym (22 kości). Wariant digitigrade nie powstał w tej iteracji."
+  ],
+  "next": [
+    "Decyzje U03F-F2, U03F-TAIL, U03F-NEXT; zapis do docs/DECISIONS.md.",
+    "Po akceptacji: pierwsza fryzura, zarost i przepaska jako osobne siatki na trollu M; ogon modułowy taurenów.",
+    "Pozostałe bazy P0 (wilkołaczka, wilkołak, ogrzyca, ogr) tym samym pipeline, jedna postać naraz."
+  ],
+  "review_files": [
+    {
+      "source": "reports/U03F/private/references_f2.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/U03F/private/anatomy_edits.webp",
+      "group": "assets_review"
+    },
+    {
+      "source": "reports/U03F/data/f2_bases.json",
+      "group": "tests"
+    },
+    {
+      "source": "reports/U03F/data/quality_test.json",
+      "group": "tests"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Topologia przed riggingiem (`u03f_topo.py`)",
+      "status": "PASS",
+      "evidence": "4/4: dwie nogi do podłogi, dłonie jako osobne składowe po obu stronach. Odstęp dłoń–udo: troll M 0,195 H, trollica 0,184 H, tauren M 0,140 H, taurenka 0,159 H. Taurenka F2R2 (16°): FAIL (dłoń zrośnięta z udem), poprawione w F2R3.",
+      "file": "data/f2_bases.json",
+      "link_label": "Dane etapów"
+    },
+    {
+      "name": "Rzutowanie referencji (dopasowanie IoU sylwetki)",
+      "status": "PASS",
+      "evidence": "IoU 0,907–0,955 po dopasowaniu kamery."
+    },
+    {
+      "name": "Rig keep: 22 kości, 7 klipów, 5 wariantów twarzy, 6 tonów, FBX",
+      "status": "PASS",
+      "evidence": "PRODUCE_OK dla 4 baz; arkusze deformacji Idle/Walk/Run/Attack/Cast/Hit/Death i mapy wag LeftArm/LeftUpLeg przejrzane ręcznie."
+    },
+    {
+      "name": "Przegląd wizualny: przód, tył, bok, zbliżenia",
+      "status": "PASS z uwagami",
+      "evidence": "Ocena wykonawcy na arkuszach QA i zbliżeniach. Uwagi w sekcji blokerów (włosy taurenki, ogony, resztki tekstury)."
+    },
+    {
+      "name": "Nagrania klipów (mp4, 3/4, matowe)",
+      "status": "PASS",
+      "evidence": "4 × 305 klatek, przejrzane na arkuszu stykowym 14 klatek na bazę."
+    },
+    {
+      "name": "Pomiar detalu (`u03f_detail.py`)",
+      "status": "PASS",
+      "evidence": "hf całej postaci F2 2,04–2,41 wobec U03 0,97–1,24; twarz F2 0,58–0,82 wobec U03 0,49–0,61."
+    },
+    {
+      "name": "Unity · tools/test-unity.ps1 (edytor, kompilacja C#, konsola)",
+      "status": "PASS",
+      "evidence": "Edytor ready, kompilacja bez błędów, konsola 0 błędów.",
+      "file": "data/test-unity.json",
+      "link_label": "Log JSON"
+    },
+    {
+      "name": "Unity · EditMode",
+      "status": "PASS",
+      "evidence": "26/26."
+    },
+    {
+      "name": "Unity · PlayMode (w tym U02CharacterLabPlayTests)",
+      "status": "PASS",
+      "evidence": "2/2. Błąd z U03 (renderery zarejestrowane w dwóch LODGroup) naprawiony minimalnie w U02CharacterBuilder: builder usuwa LODGroup tworzony przez importer FBX i zostawia jedną grupę na korzeniu prefabu; test nie był zmieniany."
+    },
+    {
+      "name": "Ujęcia natywne Unity (Race Lab U03F, lineup, tony)",
+      "status": "PASS",
+      "evidence": "U03RaceLabBuilder.BuildFinal: 10 pozycji (5 nowych + 5 starych U03). 20 ujęć na bazę i lineup przejrzane ręcznie."
+    },
+    {
+      "name": "Ocena człowieka i niezależny review",
+      "status": "NOT RUN",
+      "evidence": "Czeka na właściciela i GD."
+    }
+  ]
+}

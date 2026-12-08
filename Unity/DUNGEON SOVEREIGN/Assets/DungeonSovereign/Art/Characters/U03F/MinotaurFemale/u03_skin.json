@@ -1,0 +1,78 @@
+{
+ "key": "MinotaurFemale",
+ "race": "minotaur",
+ "reference_skin_srgb": [
+  0.486,
+  0.365,
+  0.298
+ ],
+ "atlas_skin_srgb": [
+  0.447,
+  0.333,
+  0.275
+ ],
+ "mask_coverage": 0.783,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#CAB098",
+   "ratio_linear": [
+    3.51,
+    4.779,
+    5.127
+   ],
+   "clipped": true
+  },
+  {
+   "index": 1,
+   "srgb": "#A27A56",
+   "ratio_linear": [
+    2.147,
+    2.142,
+    1.519
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#83583E",
+   "ratio_linear": [
+    1.349,
+    1.074,
+    0.787
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#67452E",
+   "ratio_linear": [
+    0.806,
+    0.655,
+    0.446
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#544039",
+   "ratio_linear": [
+    0.527,
+    0.564,
+    0.668
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#393335",
+   "ratio_linear": [
+    0.243,
+    0.364,
+    0.581
+   ],
+   "clipped": false
+  }
+ ]
+}
