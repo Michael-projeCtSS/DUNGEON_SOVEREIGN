@@ -202,8 +202,8 @@
    "group": "tests"
   },
   {
-   "source": "docs/ANIMATION_AUDIT.md",
-   "group": "docs"
+   "source": "reports/U03-ATLAS/data/ANIMATION_AUDIT.md",
+   "group": "tests"
   }
  ],
  "tests": [

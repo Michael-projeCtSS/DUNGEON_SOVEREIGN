@@ -123,7 +123,7 @@ def main():
               'Sprint U04 (modularne lochy) — przygotowany w BACKLOG, start po decyzji.'],
         review_files=[dict(source='reports/U03-ATLAS/private/compare_u01_atlas.webp', group='assets_review'),
                       dict(source='reports/U03-ATLAS/data/matrix.json', group='tests'),
-                      dict(source='docs/ANIMATION_AUDIT.md', group='docs')],
+                      dict(source='reports/U03-ATLAS/data/ANIMATION_AUDIT.md', group='tests')],
         tests=tests,
     )
     (REP / 'report.json').write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
