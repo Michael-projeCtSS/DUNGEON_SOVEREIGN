@@ -245,251 +245,313 @@
   },
   {
    "source": "reports/U04/media/compare/ALTAR.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_ALTAR.webp"
   },
   {
    "source": "reports/U04/media/compare/ARCH.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_ARCH.webp"
   },
   {
    "source": "reports/U04/media/compare/BANNER.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_BANNER.webp"
   },
   {
    "source": "reports/U04/media/compare/BARREL.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_BARREL.webp"
   },
   {
    "source": "reports/U04/media/compare/BRAZIER.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_BRAZIER.webp"
   },
   {
    "source": "reports/U04/media/compare/CHEST.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_CHEST.webp"
   },
   {
    "source": "reports/U04/media/compare/COLUMN.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_COLUMN.webp"
   },
   {
    "source": "reports/U04/media/compare/CORNER.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_CORNER.webp"
   },
   {
    "source": "reports/U04/media/compare/CRYSTAL.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_CRYSTAL.webp"
   },
   {
    "source": "reports/U04/media/compare/DAIS.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_DAIS.webp"
   },
   {
    "source": "reports/U04/media/compare/DOOR.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_DOOR.webp"
   },
   {
    "source": "reports/U04/media/compare/FLOOR_A.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_FLOOR_A.webp"
   },
   {
    "source": "reports/U04/media/compare/FLOOR_B.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_FLOOR_B.webp"
   },
   {
    "source": "reports/U04/media/compare/FLOOR_C.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_FLOOR_C.webp"
   },
   {
    "source": "reports/U04/media/compare/FLOOR_GRATE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_FLOOR_GRATE.webp"
   },
   {
    "source": "reports/U04/media/compare/FLOOR_RAISED.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_FLOOR_RAISED.webp"
   },
   {
    "source": "reports/U04/media/compare/GATE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_GATE.webp"
   },
   {
    "source": "reports/U04/media/compare/PASSAGE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_PASSAGE.webp"
   },
   {
    "source": "reports/U04/media/compare/PILASTER.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_PILASTER.webp"
   },
   {
    "source": "reports/U04/media/compare/PLAQUE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_PLAQUE.webp"
   },
   {
    "source": "reports/U04/media/compare/PORTAL.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_PORTAL.webp"
   },
   {
    "source": "reports/U04/media/compare/RUBBLE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_RUBBLE.webp"
   },
   {
    "source": "reports/U04/media/compare/SARCOPHAGUS.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_SARCOPHAGUS.webp"
   },
   {
    "source": "reports/U04/media/compare/STAIRS.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_STAIRS.webp"
   },
   {
    "source": "reports/U04/media/compare/TORCH.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_TORCH.webp"
   },
   {
    "source": "reports/U04/media/compare/TRAP_RUNE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_TRAP_RUNE.webp"
   },
   {
    "source": "reports/U04/media/compare/TRAP_SPIKE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_TRAP_SPIKE.webp"
   },
   {
    "source": "reports/U04/media/compare/WALL_A.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_WALL_A.webp"
   },
   {
    "source": "reports/U04/media/compare/WALL_B.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_WALL_B.webp"
   },
   {
    "source": "reports/U04/media/compare/WALL_NICHE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_WALL_NICHE.webp"
   },
   {
    "source": "reports/U04/media/compare/WALL_RUIN.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "compare_WALL_RUIN.webp"
   },
   {
    "source": "reports/U04/media/assets/ALTAR.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_ALTAR.webp"
   },
   {
    "source": "reports/U04/media/assets/ARCH.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_ARCH.webp"
   },
   {
    "source": "reports/U04/media/assets/BANNER.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_BANNER.webp"
   },
   {
    "source": "reports/U04/media/assets/BARREL.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_BARREL.webp"
   },
   {
    "source": "reports/U04/media/assets/BRAZIER.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_BRAZIER.webp"
   },
   {
    "source": "reports/U04/media/assets/CHEST.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_CHEST.webp"
   },
   {
    "source": "reports/U04/media/assets/COLUMN.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_COLUMN.webp"
   },
   {
    "source": "reports/U04/media/assets/CORNER.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_CORNER.webp"
   },
   {
    "source": "reports/U04/media/assets/CRYSTAL.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_CRYSTAL.webp"
   },
   {
    "source": "reports/U04/media/assets/DAIS.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_DAIS.webp"
   },
   {
    "source": "reports/U04/media/assets/DOOR.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_DOOR.webp"
   },
   {
    "source": "reports/U04/media/assets/FLOOR_A.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_FLOOR_A.webp"
   },
   {
    "source": "reports/U04/media/assets/FLOOR_B.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_FLOOR_B.webp"
   },
   {
    "source": "reports/U04/media/assets/FLOOR_C.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_FLOOR_C.webp"
   },
   {
    "source": "reports/U04/media/assets/FLOOR_GRATE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_FLOOR_GRATE.webp"
   },
   {
    "source": "reports/U04/media/assets/FLOOR_RAISED.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_FLOOR_RAISED.webp"
   },
   {
    "source": "reports/U04/media/assets/GATE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_GATE.webp"
   },
   {
    "source": "reports/U04/media/assets/PASSAGE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_PASSAGE.webp"
   },
   {
    "source": "reports/U04/media/assets/PILASTER.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_PILASTER.webp"
   },
   {
    "source": "reports/U04/media/assets/PLAQUE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_PLAQUE.webp"
   },
   {
    "source": "reports/U04/media/assets/PORTAL.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_PORTAL.webp"
   },
   {
    "source": "reports/U04/media/assets/RUBBLE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_RUBBLE.webp"
   },
   {
    "source": "reports/U04/media/assets/SARCOPHAGUS.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_SARCOPHAGUS.webp"
   },
   {
    "source": "reports/U04/media/assets/STAIRS.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_STAIRS.webp"
   },
   {
    "source": "reports/U04/media/assets/TORCH.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_TORCH.webp"
   },
   {
    "source": "reports/U04/media/assets/TRAP_RUNE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_TRAP_RUNE.webp"
   },
   {
    "source": "reports/U04/media/assets/TRAP_SPIKE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_TRAP_SPIKE.webp"
   },
   {
    "source": "reports/U04/media/assets/WALL_A.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_WALL_A.webp"
   },
   {
    "source": "reports/U04/media/assets/WALL_B.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_WALL_B.webp"
   },
   {
    "source": "reports/U04/media/assets/WALL_NICHE.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_WALL_NICHE.webp"
   },
   {
    "source": "reports/U04/media/assets/WALL_RUIN.webp",
-   "group": "assets_review"
+   "group": "assets_review",
+   "name": "unity_WALL_RUIN.webp"
   }
  ],
  "tests": [

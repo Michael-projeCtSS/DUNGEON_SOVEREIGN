@@ -149,8 +149,8 @@ def main():
                       dict(source='reports/U04/data/test-unity.json', group='tests'),
                       dict(source='reports/U04/data/refs.json', group='tests'),
                       dict(source='reports/U04/data/compare.json', group='tests')] +
-                     [dict(source=f'reports/U04/media/compare/{a}.webp', group='assets_review') for a in sorted(kit)] +
-                     [dict(source=f'reports/U04/media/assets/{a}.webp', group='assets_review') for a in sorted(kit)],
+                     [dict(source=f'reports/U04/media/compare/{a}.webp', group='assets_review', name=f'compare_{a}.webp') for a in sorted(kit)] +
+                     [dict(source=f'reports/U04/media/assets/{a}.webp', group='assets_review', name=f'unity_{a}.webp') for a in sorted(kit)],
         tests=tests,
     )
     (REP / 'report.json').write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
