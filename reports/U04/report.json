@@ -1,0 +1,573 @@
+{
+ "title": "U04 · Krypta: modularne lochy i kamera 2.5D",
+ "version": "DUNGEON SOVEREIGN · U04",
+ "status": "Do odbioru. 31 modułów i scena demo w Unity; testy PASS. Statusy to ocena wykonawcy (approved=false). Próba biblioteki animacji NOT RUN, czeka na pobranie przez właściciela.",
+ "workspace_card": true,
+ "review_archive": "exports/review/U04_REVIEW.zip",
+ "summary": "Krypta z kierunku U01 DI-2 („Galeria krypty”) powstała jako zestaw 31 modułów na siatce 2 m. Składa się z 5 podłóg, 4 ścian, narożnika, pilastra, kolumny, łuku, przejścia, portalu, drzwi, kraty, schodów, podestu bossa, 12 rekwizytów i 2 pułapek. Każdy moduł ma osobną referencję FLUX, model źródłowy w Blenderze, prefab i materiał. Malarska tekstura jest wypalona z detalu materiałów referencyjnych i ma zmienność kamień po kamieniu, AO, rozjaśnione krawędzie i mech. Materiały nie mają plastikowego połysku. Scena demo składa się wyłącznie z modułów. Tworzą ją: dziedziniec z ruinami i portalem, hala wejściowa, korytarz z niszami, sarkofagiem i pułapką z kolcami, komnata boczna z drzwiami, podwyższeniem, schodami i ołtarzem oraz komnata bossa z podestem runicznym, kolumnami, kryształami i zamkniętą kratą. Jest w niej pięcioosobowa drużyna i ogr-boss z istniejących baz. Światło: ciepłe pochodnie i koksowniki, chłodne wypełnienie i turkusowa magia. Kamera 2.5D obraca się o 360°, płynnie zoomuje bez sztucznego limitu i ukrywa ściany zasłaniające widok. Testy wykryły i pomogły naprawić 4 błędy: kolizje drzwi i kraty zamykały otwory, rekwizyty wchodziły w ściany, krata wystawała ponad mur, a fazowanie kasowało materiał lic kamieni (czarne bloki). System animacji z biblioteki jest gotowy, ale próby nie uruchomiłem, bo pliki Quaternius pobiera właściciel. Koszt API: 0 zł.",
+ "lead": [
+  {
+   "media": "media/scenes/07_boss_tactical.webp",
+   "title": "Unity URP: komnata bossa z widoku taktycznego, z ukrywaniem ścian. Drużyna przy wejściu, ogr na podeście runicznym."
+  },
+  {
+   "media": "videos/kamera_krypta.mp4",
+   "title": "Unity Play Mode, nagranie kamery: obrót 360° nad całością, wejście, korytarz, komnata bossa z ukrywaniem ścian i bez, zbliżenie na drużynę i bossa, powrót do widoku strategicznego."
+  },
+  {
+   "media": "media/scenes/01_strategic_overview.webp",
+   "title": "Widok strategiczny całej krypty: dziedziniec → hala → korytarz → komnata boczna → komnata bossa."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Moduły zestawu",
+   "value": "31"
+  },
+  {
+   "label": "Moduły w scenie demo",
+   "value": "409"
+  },
+  {
+   "label": "Testy krypty (EditMode)",
+   "value": "10 / 10 PASS"
+  },
+  {
+   "label": "Widok taktyczny bossa",
+   "value": "439 FPS · 2409 DC"
+  },
+  {
+   "label": "Trójkąty zestawu (suma)",
+   "value": "117 845"
+  },
+  {
+   "label": "Próba animacji z biblioteki",
+   "value": "NOT RUN"
+  },
+  {
+   "label": "Koszt API",
+   "value": "0 zł"
+  }
+ ],
+ "captures": [
+  {
+   "media": "media/scenes/12_portal_close.webp",
+   "title": "Zbliżenie: portal z dziedzińca. Przez otwór widać halę, korytarz i komnatę bossa (głębia, ciepłe i chłodne światło)."
+  },
+  {
+   "media": "media/scenes/03_entry_tactical.webp",
+   "title": "Wejście: dziedziniec z ruinami murów, koksowniki, beczki, gruz."
+  },
+  {
+   "media": "media/scenes/04_hall_tactical.webp",
+   "title": "Hala wejściowa: kolumny, sarkofagi, tablica, kryształ, przejście do korytarza."
+  },
+  {
+   "media": "media/scenes/05_corridor_tactical.webp",
+   "title": "Korytarz krypty: nisze grobowe, sarkofag wzdłuż ściany, kratka odpływu, pułapka z kolcami. Po lewej komnata boczna z ołtarzem na podwyższeniu."
+  },
+  {
+   "media": "media/scenes/06_side_chamber_tactical.webp",
+   "title": "Komnata boczna: otwarte drzwi, schody na podwyższenie 1,2 m, ołtarz, kryształ, skrzynie, beczki."
+  },
+  {
+   "media": "media/scenes/08_boss_tactical_nocut.webp",
+   "title": "Ten sam widok bossa bez ukrywania ścian (porównanie z pierwszym zdjęciem)."
+  },
+  {
+   "media": "media/scenes/09_party_close.webp",
+   "title": "Kamera bliska: drużyna (ork, człowiek, krasnolud, troll, gnom) przy wejściu do komnaty bossa. Bazy robocze z Atlasu U03, poza spoczynkowa."
+  },
+  {
+   "media": "media/scenes/10_boss_close.webp",
+   "title": "Kamera bliska: ogr-boss na podeście runicznym."
+  },
+  {
+   "media": "media/scenes/11_corridor_close.webp",
+   "title": "Kamera bliska w korytarzu: mur, nisze, sarkofag, posadzka."
+  },
+  {
+   "media": "media/scenes/20_orbit_000.webp",
+   "title": "Obrót kamery wokół komnaty bossa: 0°."
+  },
+  {
+   "media": "media/scenes/20_orbit_090.webp",
+   "title": "Obrót: 90°."
+  },
+  {
+   "media": "media/scenes/20_orbit_180.webp",
+   "title": "Obrót: 180°."
+  },
+  {
+   "media": "media/scenes/20_orbit_270.webp",
+   "title": "Obrót: 270°."
+  },
+  {
+   "media": "media/scenes/30_plan_top.webp",
+   "title": "Rzut ortogonalny z góry: każdy moduł na siatce 2 m (test przyciągania). Zamknięta krata we wschodniej ścianie komnaty bossa prowadzi do niezbadanej części."
+  },
+  {
+   "media": "media/sheet_assets.webp",
+   "title": "31 modułów w Unity (neutralne światło studyjne, ten sam materiał co w grze)."
+  },
+  {
+   "media": "media/compare/_overview.webp",
+   "title": "Referencja FLUX (lewa) ↔ model w Unity (prawa), wszystkie 31 par. Pojedyncze pary: media/compare/<ID>.webp."
+  },
+  {
+   "media": "media/sheet_refs.webp",
+   "title": "Referencje modułów i rekwizytów (FLUX lokalnie, 0 zł)."
+  },
+  {
+   "media": "media/sheet_refs_mat_scene.webp",
+   "title": "Referencje materiałów i plansze nastroju scen. Odrzucone: MAT-STONE (sygnatura), MAT-METAL (wyszedł kamień), MAT-CLOTH (artefakty); użyto powtórek _t2 i tkaniny proceduralnej."
+  },
+  {
+   "media": "media/sheet_detail_textures.webp",
+   "title": "Bezszwowe tekstury detalu z referencji materiałów (kamień, posadzka, drewno, metal, tkanina). Wypalane w teksturach modułów."
+  }
+ ],
+ "choices": [
+  {
+   "id": "CRYPT-STYLE",
+   "title": "Krypta DI-2: kierunek wizualny sceny (bramka ART-004: koncepcja)",
+   "options": [
+    {
+     "id": "ACCEPT_WORKING",
+     "title": "Przyjmij styl jako roboczy dla biomu krypty",
+     "description": "Malarski kamień, ciepłe i chłodne światło, turkusowa magia. Kolejne moduły w tym stylu.",
+     "media": "media/scenes/07_boss_tactical.webp"
+    },
+    {
+     "id": "REVISE",
+     "title": "Popraw kierunek",
+     "description": "Wskaż: jaśniej lub ciemniej, więcej koloru, inne proporcje, mniej drobny podział płyt itd."
+    },
+    {
+     "id": "REJECT",
+     "title": "Odrzuć",
+     "description": "Inny kierunek biomu."
+    }
+   ]
+  },
+  {
+   "id": "CRYPT-KIT",
+   "title": "31 modułów krypty (bramka ART-004: model)",
+   "options": [
+    {
+     "id": "ACCEPT_WORKING",
+     "title": "Przyjmij moduły jako robocze",
+     "description": "Poprawki z porównania (płomienie jako VFX, kryształy, okucia drzwi) trafiają do backlogu.",
+     "media": "media/sheet_assets.webp"
+    },
+    {
+     "id": "ACCEPT_TECH",
+     "title": "Przyjmij tylko technicznie (siatka, pivoty, kolizje)",
+     "description": "Wygląd do ponownego przejścia ART-004 po wyborze referencji przez właściciela."
+    },
+    {
+     "id": "REJECT",
+     "title": "Odrzuć i wskaż moduły",
+     "description": "Wskaż ID modułów do poprawy."
+    }
+   ]
+  },
+  {
+   "id": "CRYPT-CAMERA",
+   "title": "Kamera 2.5D z ukrywaniem ścian",
+   "options": [
+    {
+     "id": "ACCEPT",
+     "title": "Przyjmij",
+     "description": "Obrót 360°, zoom 0,8–90 m, nachylenie 8–85°, ukrywanie zasłaniających ścian.",
+     "media": "videos/kamera_krypta.mp4"
+    },
+    {
+     "id": "REVISE",
+     "title": "Popraw",
+     "description": "Np. przezroczystość zamiast znikania, inne zakresy."
+    }
+   ]
+  },
+  {
+   "id": "ANIM-LIBRARY",
+   "title": "Biblioteka Quaternius UAL 1 + 2",
+   "options": [
+    {
+     "id": "DOWNLOADED",
+     "title": "Pliki pobrane do inbox/anim/quaternius/",
+     "description": "Następna sesja: kontrola licencji, import Humanoid, próba na 6 rasach, nagranie i ocena."
+    },
+    {
+     "id": "LATER",
+     "title": "Później",
+     "description": "Animacje pozostają TECHNICAL PLACEHOLDER."
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "Generator zestawu `tools/blender/u04_kit.py`: 31 modułów, geometria proceduralna, malarski bake BaseColor + Normal, części ruchome z pivotem zawiasu (wieko, skrzydła drzwi, krata, kolce), gniazda świateł, FBX + `kit.json`; źródła HQ w `.local/u04/blend`.",
+  "Referencje `tools/local_ai/u04_factory.py` (37 plików FLUX, dziennik `data/refs.json`), tekstury detalu `u04_detail.py`, porównania `u04_compare.py`, media raportu `u04_media.py`.",
+  "Unity: `EnvironmentArtPostprocessor`, `U04CryptBuilder` (materiały URP, prefaby, kolizje, światła z gniazd, scena demo, post-processing), runtime `DungeonModule` + `DungeonGrid`, `WallCutaway`, `TorchFlicker`, `DungeonDemoHud`.",
+  "Scena `Scenes/Dungeon/U04_CryptDemo.unity` (w Build Settings) z drużyną 5 baz i ogrem-bossem.",
+  "Animacje: `AnimationCatalog` / `RaceAnimationProfile` / `MotionId`, `AnimationLibraryPostprocessor`, `U04AnimLibraryBuilder` (próba retargetingu z pomiarami); biblioteka lokalnie, poza Git, do czasu kontroli licencji.",
+  "Testy `U04CryptTests` (10) i `U04AnimLibraryTests` (Ignored do czasu pobrania).",
+  "Docs: ENVIRONMENT (nowy standard modułów), ART, TDD, BACKLOG, DECISIONS, CHANGELOG, HANDOFF, `art/manifest.json` (+33)."
+ ],
+ "blockers": [
+  "Próba biblioteki animacji: pliki Quaternius czeka na ręczne pobranie przez właściciela.",
+  "Bramki ART-004: referencje i modele krypty nie zostały wybrane przez właściciela przed modelowaniem (zlecenie autonomiczne GD). Obie bramki są otwarte (wybory CRYPT-STYLE i CRYPT-KIT).",
+  "NavMesh: pakiet AI Navigation niezainstalowany.",
+  "Pliki krasnoluda U02 i materiały trolla w drzewie roboczym nadal czekają na decyzję właściciela (nie dotykane)."
+ ],
+ "next": [
+  "Po pobraniu UAL: `U04AnimLibraryBuilder.BuildCatalog()` + `Trial()`, nagranie 6 ras, ocena człowieka; poprawki szkieletu ras według pomiarów.",
+  "Poprawki modułów po decyzji CRYPT-KIT: płomienie jako VFX, gęstsze kryształy, okucia drzwi, szczyt łuku.",
+  "Kolejny biom lub rozbudowa krypty (sufit/sklepienie dla bliskiej kamery, warianty ścian, LOD)."
+ ],
+ "review_files": [
+  {
+   "source": "reports/U04/data/perf.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U04/data/test-unity.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U04/data/refs.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U04/data/compare.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U04/media/compare/ALTAR.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/ARCH.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/BANNER.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/BARREL.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/BRAZIER.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/CHEST.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/COLUMN.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/CORNER.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/CRYSTAL.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/DAIS.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/DOOR.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/FLOOR_A.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/FLOOR_B.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/FLOOR_C.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/FLOOR_GRATE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/FLOOR_RAISED.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/GATE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/PASSAGE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/PILASTER.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/PLAQUE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/PORTAL.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/RUBBLE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/SARCOPHAGUS.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/STAIRS.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/TORCH.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/TRAP_RUNE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/TRAP_SPIKE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/WALL_A.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/WALL_B.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/WALL_NICHE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/compare/WALL_RUIN.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/ALTAR.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/ARCH.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/BANNER.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/BARREL.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/BRAZIER.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/CHEST.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/COLUMN.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/CORNER.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/CRYSTAL.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/DAIS.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/DOOR.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/FLOOR_A.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/FLOOR_B.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/FLOOR_C.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/FLOOR_GRATE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/FLOOR_RAISED.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/GATE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/PASSAGE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/PILASTER.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/PLAQUE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/PORTAL.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/RUBBLE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/SARCOPHAGUS.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/STAIRS.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/TORCH.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/TRAP_RUNE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/TRAP_SPIKE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/WALL_A.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/WALL_B.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/WALL_NICHE.webp",
+   "group": "assets_review"
+  },
+  {
+   "source": "reports/U04/media/assets/WALL_RUIN.webp",
+   "group": "assets_review"
+  }
+ ],
+ "tests": [
+  {
+   "name": "Unity: tools/test-unity.ps1",
+   "status": "PASS",
+   "evidence": "editor: PASS (playMode: stopped; unityVersion: 6000.6.12f1); csharp-compile: PASS (recompile_status completed, failed=false); tests-editmode: PASS (41 passed, 0 failed); tests-playmode: PASS (summary: {\"total\":2,\"passed\":2,\"failed\":0,\"skipped\":0,\"inconclusive\":0); console: PASS (consoleErrors=0, compilationFailed=false)",
+   "file": "data/test-unity.json",
+   "link_label": "Wynik testów"
+  },
+  {
+   "name": "Kontrakt modułów (31 prefabów)",
+   "status": "PASS",
+   "evidence": "Każdy moduł ma prefab z DungeonModule (ID U04-CRYPT-*, kategoria, obrys) i materiał z wypalonym BaseColor + Normal. Test EveryKitPieceHasAPrefabWithModuleDataAndBakedMaterial."
+  },
+  {
+   "name": "Wymiary i pivoty na siatce 2 m",
+   "status": "PASS",
+   "evidence": "Podłogi i pułapki 2 × 2 m, wierzch 0, pivot w środku komórki; ściany 2 m × 5 m, środek grubości na krawędzi; podwyższenie 1,2 m, schody 1,2 m. Test KitPiecesHaveGridDimensions."
+  },
+  {
+   "name": "Przyciąganie do siatki",
+   "status": "PASS",
+   "evidence": "Wszystkie moduły architektury w scenie demo leżą na siatce i są obrócone co 90°. Reguła DungeonGrid.Snap ma testy jednostkowe. Testy DemoModulesSnapToTheGrid i SnapRuleMatchesTheStandard. Rzut z góry: media/scenes/30_plan_top.webp."
+  },
+  {
+   "name": "Kolizje: przejścia i ściany",
+   "status": "PASS",
+   "evidence": "Promień na wysokości 1,5 m przechodzi przez każde otwarte przejście i portal, a zamknięta krata blokuje. Każda nienaruszona ściana blokuje. Test wykrył błąd: zawiasy drzwi i prowadnice kraty dostawały BoxCollider z obrysu obu ościeży, który zamykał otwór. Naprawione (MeshCollider)."
+  },
+  {
+   "name": "Skala: ogr przez przejścia",
+   "status": "PASS",
+   "evidence": "Kapsuła 2,6 m × 1,2 m (ogr, najwyższa baza) mieści się w każdym otwartym przejściu i portalu. Test OgreCapsuleFitsThroughEveryPassage."
+  },
+  {
+   "name": "Trasa drużyny: wejście → komnata bossa",
+   "status": "PASS",
+   "evidence": "Podłoga pod każdym punktem trasy na wysokości 0 ± 6 cm; kapsuła postaci przechodzi bez kolizji ze ścianami i rekwizytami. Test PartyCanWalkFromTheEntranceToTheBossChamber."
+  },
+  {
+   "name": "Rekwizyty nie wchodzą w architekturę",
+   "status": "PASS",
+   "evidence": "Test dodany po przeglądzie planu z góry: sarkofagi w korytarzu stały w ścianie, a beczki na schodach. Poprawiłem ustawienie; gruz celowo opiera się o ruiny. Test PropsDoNotIntersectWallsOrStairs."
+  },
+  {
+   "name": "Kamera 2.5D: 360°, zoom, ukrywanie ścian",
+   "status": "PASS",
+   "evidence": "Obrót przez 360°, zoom 0,8–90 m bez limitu ukrywającego wady, nachylenie 8–85°. Ukrywanie ścian chowa tylko moduły między kamerą a celem (widok taktyczny bossa: 45 ukrytych, reszta widoczna). Testy CutawayHidesOnlyWallsBetweenCameraAndFocus i CameraHasNoArtificialZoomLimitAndFullYaw. Nagranie: videos/kamera_krypta.mp4."
+  },
+  {
+   "name": "Wydajność (Editor Play Mode, nie build)",
+   "status": "PASS",
+   "evidence": "NVIDIA GeForce RTX 5080, ekran [1469, 719], 409 modułów, 51 świateł. strategiczny_calosc: 568 FPS, 1.76 ms (p95 2.10), 856 draw calls, 1.8 M tri; taktyczny_boss: 439 FPS, 2.28 ms (p95 2.62), 2409 draw calls, 6.3 M tri; taktyczny_korytarz: 486 FPS, 2.06 ms (p95 2.45), 1452 draw calls, 3.7 M tri; bliski_druzyna: 382 FPS, 2.62 ms (p95 3.14), 1827 draw calls, 5.5 M tri; taktyczny_boss_bez_ukrywania: 422 FPS, 2.37 ms (p95 2.76), 2508 draw calls, 6.5 M tri. Pamięć: {'allocated': 1272, 'reserved': 2891, 'graphics_driver': 824, 'mono_heap': 220}. Zmiana po pierwszym pomiarze: cienie tylko z koksowników, bo cienie 52 świateł punktowych dawały 6,19 ms i 16,6 M tri w widoku bossa.",
+   "file": "data/perf.json",
+   "link_label": "Pomiar"
+  },
+  {
+   "name": "Porównanie referencja ↔ model w silniku",
+   "status": "REVISE",
+   "evidence": "31 par obok siebie (media/compare). Materiały i paleta zgodne z referencjami. Różnice kształtu: ARCH: Łuk bez szczytowego trójkąta z referencji. BRAZIER: Płomień jako stylizowana bryła emisyjna, bez języków ognia (VFX w backlogu); misa płytsza niż kocioł z referencji. TORCH: Płomień jako bryła emisyjna; uchwyt prostszy od referencji. CRYSTAL: Mniej kryształów niż gęsta grupa z referencji. DOOR: Okucia skromniejsze: brak ramy i kołatek z referencji. GATE: Sama krata: ramę daje moduł PASSAGE (tak zaprojektowane). PORTAL: Czaszka w kluczu mniejsza niż w referencji; bez koksowników na pilastrach (stoją obok jako osobne rekwizyty). CORNER: Referencja pokazuje narożnik ścian; moduł to filar narożny (ściany są osobnymi modułami). PILASTER: Referencja ARC-END pokazała niszę zamiast zakończenia ściany; moduł zbudowany wg opisu (filar). WALL_A: Referencja ARC-WALL pokazała filar ze ścianą; moduł zbudowany wg opisu (prosty odcinek muru). RUBBLE: Sam zwał gruzu; ściana-ruina to osobny moduł WALL_RUIN. ALTAR: Bez wnęki z gobelinem; świece i misa obecne. BANNER: Prostokątny sztandar zamiast trójkątnego proporca.",
+   "file": "data/compare.json",
+   "link_label": "Pary"
+  },
+  {
+   "name": "Biblioteka animacji Quaternius UAL 1 + 2: retarget na 6 ras",
+   "status": "NOT RUN",
+   "evidence": "Pobranie wymaga kliknięcia właściciela na itch.io (instrukcja w podsumowaniu). Przygotowane: katalog animacji niezależny od ras (AnimationCatalog, MotionId), reguła importu Humanoid (AnimationLibraryPostprocessor), builder U04AnimLibraryBuilder (mapowanie nazw, AC_Library, próba na człowieku, orku, trollu, krasnoludzie, bykoludzie=taurenie i wilkołaku z pomiarem stóp, bioder i zasięgu ręki) oraz test, który do czasu pobrania kończy się jako Ignored. Obecne klipy pozostają TECHNICAL PLACEHOLDER."
+  },
+  {
+   "name": "Ocena człowieka / niezależny review",
+   "status": "NOT RUN",
+   "evidence": "Ocena artystyczna sceny i modułów czeka na właściciela i GD. Brak drugiego agenta (zakaz uruchamiania)."
+  },
+  {
+   "name": "NavMesh",
+   "status": "NOT RUN",
+   "evidence": "Pakiet AI Navigation nie jest zainstalowany (instalacja wymaga zgody). Przechodniość sprawdzana kapsułami w testach."
+  }
+ ]
+}

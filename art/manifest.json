@@ -1,1765 +1,2126 @@
 {
-  "assets": [
-    {
-      "id": "test_tile",
-      "status": "tested_in_isolated_godot_scene",
-      "source": "tools/blender/generate_tile.py",
-      "output": "assets/generated/test_tile.glb",
-      "license": "original procedural project asset",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "version": "s00.1",
-      "editable": "art/source/test_tile.blend",
-      "sha256": "d129d3d801819321173dca297657cdad094878e66abad459661e22d4b7e944c9"
-    },
-    {
-      "id": "ART-001-A",
-      "version": 1,
-      "source": "art/source/ART-001/A.json",
-      "output": "reports/SPRINT-00/ART-001/A.png",
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; źródła i warunki komponentów w docs/SOURCES.md.",
-      "status": "approved_style_reference",
-      "approved": true,
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "ART-001-B",
-      "version": 1,
-      "source": "art/source/ART-001/B.json",
-      "output": "reports/SPRINT-00/ART-001/B.png",
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; źródła i warunki komponentów w docs/SOURCES.md.",
-      "status": "future_biome_reference",
-      "approved": false,
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "ART-001-C",
-      "version": 1,
-      "source": "art/source/ART-001/C.json",
-      "output": "reports/SPRINT-00/ART-001/C.png",
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; źródła i warunki komponentów w docs/SOURCES.md.",
-      "status": "approved_style_reference",
-      "approved": true,
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "S01-BOSS",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/boss.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 568,
-      "bytes": 52244,
-      "sha256": "7a0d69f93d435261f221f95be4cccea3c1a0f69ae004f5169d7e9fa02742ae5b"
-    },
-    {
-      "id": "S01-CHEST",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/chest.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 328,
-      "bytes": 29232,
-      "sha256": "c28c3b6e49e0b8a20439a14614d6c524ca0b4fdf01f8ba6e354d8d51e0016d28"
-    },
-    {
-      "id": "S01-DAIS",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/dais.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 272,
-      "bytes": 27368,
-      "sha256": "70f357c0b39fe6bfe5494d4f9bb88122a97d0e2d17eb5c9af5608b780e4a0dcb"
-    },
-    {
-      "id": "S01-DUELIST",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/duelist.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 356,
-      "bytes": 34040,
-      "sha256": "f2f526e3dba24537e6afec6b715750c20f15c1a09023e109cea14db6ad4d2674"
-    },
-    {
-      "id": "S01-ENTRANCE",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/entrance.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 436,
-      "bytes": 37660,
-      "sha256": "f8430910b53f47f4ab9701ad334c1378686efd3df3fc08a8b5f9db69a05e000e"
-    },
-    {
-      "id": "S01-FLOOR",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/floor.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 124,
-      "bytes": 12748,
-      "sha256": "4c41f78533ffe511119633b3e9a5d79079a776ef405317aa0cc9fadadae173d5"
-    },
-    {
-      "id": "S01-HEALER",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/healer.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 436,
-      "bytes": 41620,
-      "sha256": "cc975e3fcc905f64a60ba41ca7c51dc5dc7e46bb52e83dff0c9b83d4e842dd3c"
-    },
-    {
-      "id": "S01-MAGE",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/mage.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 386,
-      "bytes": 35692,
-      "sha256": "2e23c882ca10f61b87bacfccd74406867811e534bdcf4bd13fa776db57746739"
-    },
-    {
-      "id": "S01-PILLAR",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/pillar.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 308,
-      "bytes": 27000,
-      "sha256": "bcf97c34f47b7b002d97ca4a97114f14ac7f0538d176245c54502ba49fc862a8"
-    },
-    {
-      "id": "S01-RANGER",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/ranger.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 436,
-      "bytes": 38652,
-      "sha256": "849c8a6a954f4e1f514476ae8c370c641eec871bf0c481ef9501cca2b5c4220c"
-    },
-    {
-      "id": "S01-STANDARD",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/standard.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 512,
-      "bytes": 42296,
-      "sha256": "d3cb6b897cb8d203333326e8dc06be6332486e579c62a0f7788352e358e1812b"
-    },
-    {
-      "id": "S01-TANK",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/tank.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 460,
-      "bytes": 40740,
-      "sha256": "6a6d21bf2d2ffc901960401316d7b67fec4ca5b280c8defefce28937c7e8b358"
-    },
-    {
-      "id": "S01-TORCH",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/torch.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 144,
-      "bytes": 15900,
-      "sha256": "7ee13777888a9cd83675734d2d3978ea0ebfc0a5ca1260f249e48d4e18d6dd14"
-    },
-    {
-      "id": "S01-TRAP",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/trap.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 156,
-      "bytes": 13604,
-      "sha256": "92f62cd3c3666219830973238b4de389128b692dcd85340ef5a64ffcd35ed4c1"
-    },
-    {
-      "id": "S01-WALL",
-      "version": 1,
-      "source": "tools/blender/generate_room_kit.py",
-      "output": "assets/generated/s01/wall.glb",
-      "license": "Oryginalny model proceduralny projektu",
-      "approved": false,
-      "triangles": 396,
-      "bytes": 34728,
-      "sha256": "b6ae87ef8b57b715440fa75d41c22ce457bdcfdc8fef94568b931037f1fbb534"
-    },
-    {
-      "id": "ART-002",
-      "version": 1,
-      "source": "reports/SPRINT-01/art/ART-002.json",
-      "output": "reports/SPRINT-01/art/ART-002.png",
-      "license": "Projektowe referencje C i A; lokalny FLUX.1 Schnell FP8, docs/SOURCES.md",
-      "approved": false
-    },
-    {
-      "id": "S01A-arch",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/arch.glb",
-      "sha256": "6918740cf027035d1fb8929cc3a9d8f104000181d0e752b11a3abfc2fb003cc9",
-      "bytes": 4849884,
-      "triangles": 20382,
-      "materials": 1,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/SPRINT-01A/art/arch.png",
-      "processing": "tools/blender/finish_observatory.py",
-      "evidence": "reports/SPRINT-01A/art/arch-finish.json",
-      "raw_triangles": 29975,
-      "height_m": 3.45,
-      "map_sizes": [
-        [
-          "Image_0",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_1",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_2",
-          [
-            1024,
-            1024
-          ]
-        ]
-      ],
-      "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
-    },
-    {
-      "id": "S01A-boss",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/boss.glb",
-      "sha256": "49e734b24146ac7776c5f31cfd82778bda000b446ef53e797183a096c7b1c2b8",
-      "bytes": 4360356,
-      "triangles": 25190,
-      "materials": 1,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/SPRINT-01A/art/boss.png",
-      "processing": "tools/blender/finish_observatory.py",
-      "evidence": "reports/SPRINT-01A/art/boss-finish.json",
-      "raw_triangles": 29990,
-      "height_m": 3.12,
-      "map_sizes": [
-        [
-          "Image_0",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_1",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_2",
-          [
-            1024,
-            1024
-          ]
-        ]
-      ],
-      "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
-    },
-    {
-      "id": "S01A-chest",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/chest.glb",
-      "sha256": "b513028897931c55c141377a42d5e4c9855caf3d7be5abbe76b00e2764828ad5",
-      "bytes": 4371392,
-      "triangles": 25193,
-      "materials": 1,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/SPRINT-01A/art/chest.png",
-      "processing": "tools/blender/finish_observatory.py",
-      "evidence": "reports/SPRINT-01A/art/chest-finish.json",
-      "raw_triangles": 29992,
-      "height_m": 0.92,
-      "map_sizes": [
-        [
-          "Image_0",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_1",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_2",
-          [
-            1024,
-            1024
-          ]
-        ]
-      ],
-      "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
-    },
-    {
-      "id": "S01A-dais",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/dais.glb",
-      "sha256": "c9fac9cbf46568db24a4db421ad69d5f73f51398199d8d3e044e09dc9e9262c3",
-      "bytes": 94408,
-      "triangles": 2588,
-      "materials": 2,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "tools/blender/observatory_masonry.py",
-      "license": "Oryginalny model proceduralny projektu"
-    },
-    {
-      "id": "S01A-duelist",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/duelist.glb",
-      "sha256": "943acc4b1956f0f3038c747c3756ed16fd1b37e33012920658a2b292486bcd4d",
-      "bytes": 4641208,
-      "triangles": 25189,
-      "materials": 1,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/SPRINT-01A/art/duelist.png",
-      "processing": "tools/blender/finish_observatory.py",
-      "evidence": "reports/SPRINT-01A/art/duelist-finish.json",
-      "raw_triangles": 29988,
-      "height_m": 1.66,
-      "map_sizes": [
-        [
-          "Image_0",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_1",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_2",
-          [
-            1024,
-            1024
-          ]
-        ]
-      ],
-      "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
-    },
-    {
-      "id": "S01A-entrance",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/entrance.glb",
-      "sha256": "f9229517028877ccebd21c78bc4e9790bea6239d0ff0e085c0341ba5d2e3ae7b",
-      "bytes": 99048,
-      "triangles": 3360,
-      "materials": 5,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "tools/blender/observatory_masonry.py",
-      "license": "Oryginalny model proceduralny projektu"
-    },
-    {
-      "id": "S01A-floor",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/floor.glb",
-      "sha256": "5bb58df885cdfbefba6a736f8049b083d34a67f779dc0570e36d0652bf265d1a",
-      "bytes": 4572,
-      "triangles": 44,
-      "materials": 1,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "tools/blender/observatory_masonry.py",
-      "license": "Oryginalny model proceduralny projektu"
-    },
-    {
-      "id": "S01A-healer",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/healer.glb",
-      "sha256": "ce44ce6b14e68b7f23bd5f7c1bab7be7c8f70bda759ca8466679282f34635728",
-      "bytes": 4277644,
-      "triangles": 25188,
-      "materials": 1,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/SPRINT-01A/art/healer.png",
-      "processing": "tools/blender/finish_observatory.py",
-      "evidence": "reports/SPRINT-01A/art/healer-finish.json",
-      "raw_triangles": 29988,
-      "height_m": 1.79,
-      "map_sizes": [
-        [
-          "Image_0",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_1",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_2",
-          [
-            1024,
-            1024
-          ]
-        ]
-      ],
-      "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
-    },
-    {
-      "id": "S01A-mage",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/mage.glb",
-      "sha256": "54eb8fc26f9f30ce35929d6fe04b2cb85c8875be6c2c45249018f3dccc010518",
-      "bytes": 4293752,
-      "triangles": 25197,
-      "materials": 1,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/SPRINT-01A/art/mage.png",
-      "processing": "tools/blender/finish_observatory.py",
-      "evidence": "reports/SPRINT-01A/art/mage-finish.json",
-      "raw_triangles": 29998,
-      "height_m": 1.86,
-      "map_sizes": [
-        [
-          "Image_0",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_1",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_2",
-          [
-            1024,
-            1024
-          ]
-        ]
-      ],
-      "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
-    },
-    {
-      "id": "S01A-pillar",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/pillar.glb",
-      "sha256": "f5af1eabfdfbfb90ad8eb1a58ee46d4032fa3724e246c2d3c700f22697018d0b",
-      "bytes": 84416,
-      "triangles": 2864,
-      "materials": 5,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "tools/blender/observatory_masonry.py",
-      "license": "Oryginalny model proceduralny projektu"
-    },
-    {
-      "id": "S01A-ranger",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/ranger.glb",
-      "sha256": "3f499955a6a25f700e0d4f81867ac025e44b7b8b2f67ef68cfba27a9827d80e6",
-      "bytes": 3987308,
-      "triangles": 25198,
-      "materials": 1,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/SPRINT-01A/art/ranger.png",
-      "processing": "tools/blender/finish_observatory.py",
-      "evidence": "reports/SPRINT-01A/art/ranger-finish.json",
-      "raw_triangles": 29998,
-      "height_m": 1.67,
-      "map_sizes": [
-        [
-          "Image_0",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_1",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_2",
-          [
-            1024,
-            1024
-          ]
-        ]
-      ],
-      "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
-    },
-    {
-      "id": "S01A-standard",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/standard.glb",
-      "sha256": "5e5bf319e3b88e2b6b663b2024a7369c865df88ba7cd6e55f95d71e4f2d20f99",
-      "bytes": 29300,
-      "triangles": 816,
-      "materials": 4,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "tools/blender/observatory_masonry.py",
-      "license": "Oryginalny model proceduralny projektu"
-    },
-    {
-      "id": "S01A-tank",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/tank.glb",
-      "sha256": "61b077e7fc32c40ee9b7deb018b02f467fa660281040b6488433e92417b4399a",
-      "bytes": 5051192,
-      "triangles": 25174,
-      "materials": 1,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/SPRINT-01A/art/tank.png",
-      "processing": "tools/blender/finish_observatory.py",
-      "evidence": "reports/SPRINT-01A/art/tank-finish.json",
-      "raw_triangles": 29971,
-      "height_m": 1.72,
-      "map_sizes": [
-        [
-          "Image_0",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_1",
-          [
-            1024,
-            1024
-          ]
-        ],
-        [
-          "Image_2",
-          [
-            1024,
-            1024
-          ]
-        ]
-      ],
-      "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
-    },
-    {
-      "id": "S01A-torch",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/torch.glb",
-      "sha256": "d477e5e00953fc5b7940ae05d3780dceb2112a0d15cf4d32cc7bf60e0a8c2b14",
-      "bytes": 77616,
-      "triangles": 2832,
-      "materials": 4,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "tools/blender/observatory_masonry.py",
-      "license": "Oryginalny model proceduralny projektu"
-    },
-    {
-      "id": "S01A-trap",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/trap.glb",
-      "sha256": "0ab5e6e0332e1d6b671a431e6e04e79eeab32566b3bee76f31bd044aa103af8b",
-      "bytes": 72428,
-      "triangles": 2000,
-      "materials": 3,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "tools/blender/observatory_masonry.py",
-      "license": "Oryginalny model proceduralny projektu"
-    },
-    {
-      "id": "S01A-wall",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/wall.glb",
-      "sha256": "71d750147ec788725c73cfda72973c8db762c437ecdca5eee277ab92f0077bef",
-      "bytes": 68228,
-      "triangles": 864,
-      "materials": 7,
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "tools/blender/observatory_masonry.py",
-      "license": "Oryginalny model proceduralny projektu"
-    },
-    {
-      "id": "ART-003",
-      "version": "S01A.1",
-      "output": "reports/SPRINT-01A/art/ART-003.png",
-      "source": "reports/SPRINT-01A/art/ART-003-image.json",
-      "sha256": "9dde707732c337c7e4576ff2301ac9ebdf2df00dddf5cdf1dcf7ba84eb122f54",
-      "bytes": 1860768,
-      "approved": false,
-      "license": "Grafika projektu z FLUX.1 Schnell, docs/SOURCES.md",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "S01A-basalt",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/basalt.webp",
-      "source": "reports/SPRINT-01A/art/basalt-image.json",
-      "sha256": "6c39d09f5246bda38598fe4ef83b08238b2185865138bf8f4ca792ef5425aa1b",
-      "bytes": 956032,
-      "approved": false,
-      "license": "Grafika projektu z FLUX.1 Schnell, docs/SOURCES.md",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "S01A-slate",
-      "version": "S01A.1",
-      "output": "assets/generated/s01a/slate.webp",
-      "source": "reports/SPRINT-01A/art/floor-paint-image.json",
-      "sha256": "332046755a3d6c783b6f5fa9da2b51aade1c3c1c58f08e98c560f7bd74a37c0d",
-      "bytes": 190000,
-      "approved": false,
-      "license": "Grafika projektu z FLUX.1 Schnell, docs/SOURCES.md",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "ART-004-ROOM-A",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-ROOM-A.webp",
-      "sha256": "b4cd4c4d838ed6d22554c9c8e03ee6f80589e8808763404fedf96591aebe44be",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-OBJECTS-A",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-OBJECTS-A.webp",
-      "sha256": "cd59e58526a0a30a7cf0746d180d242531010f5b9f9b47855c04acc4975ffab7",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-CHARACTERS-A",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-CHARACTERS-A.webp",
-      "sha256": "ab46e12bce6f5d50651b0418513959ed2c2b0711d53dc5f27f3781459dc96c15",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-ARMOR-A",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-ARMOR-A.webp",
-      "sha256": "3339bb7019dc9f93cb161194ee34607c0da1e146e43d712701dcafec1dfaf443",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-WEAPONS-A",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-WEAPONS-A.webp",
-      "sha256": "51527eb602fd7a9406433d1db382fa3c213e7ec3f7cbe661ab1223fa7ebafd71",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-ROOM-B",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-ROOM-B.webp",
-      "sha256": "534c0e8e007abf2aa69a5b6e63bd3d6635e8d233e07f9336885bec88291c39e2",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-OBJECTS-B",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-OBJECTS-B.webp",
-      "sha256": "67b982cbca4ca4f4f5fb9e38b323e99ef6c2422fbe32d7091be0b4e442778e4b",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-CHARACTERS-B",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-CHARACTERS-B.webp",
-      "sha256": "e42338b096c5175066cb5dfdc349de1bbaabb78a3d17e7fd6462ca50fbaa2017",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-ARMOR-B",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-ARMOR-B.webp",
-      "sha256": "b1c9ee4bf2b2fc66e14523e933e84c616d9fdab0b476205eccf95fd37fc79e9b",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-WEAPONS-B",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-WEAPONS-B.webp",
-      "sha256": "766e61b5a51a2d1ec340ec044dd65d51dfc76cd2d8e9d2bba80444518ab57d23",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-ROOM-C",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-ROOM-C.webp",
-      "sha256": "56664def68ee723af6933ce3cdcb848b3ccf7c81dc040e0c2d87b7f6fa6c4496",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-OBJECTS-C",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-OBJECTS-C.webp",
-      "sha256": "09d7d11ad03d231d52189a0a421098cd4fa3353cb221a85afe0350490bd357a6",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-CHARACTERS-C",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-CHARACTERS-C.webp",
-      "sha256": "de5725dad8b545bdb3f05da05e6e31114ee719ae2592d3b41405e0d46656c2ec",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-ARMOR-C",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-ARMOR-C.webp",
-      "sha256": "1f65b544b034afc2ea8d536b981a18884f7bba3633e2417d9120f018abd8b7d4",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-WEAPONS-C",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-WEAPONS-C.webp",
-      "sha256": "b45f0b49335b4c1794d1d1df6991a25e5378622a6f986c87ad2434becdb235cd",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-RACES",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-RACES.webp",
-      "sha256": "6b911461bac362afd305c68855811851ad9380d33c0a5719a43616569c821992",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-004-PROGRESSION",
-      "version": "ART-004.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-004/generacje.json",
-      "output": "reports/ART-004/concepts/ART-004-PROGRESSION.webp",
-      "sha256": "9ae437f7fa5bb40e8a4783730f111c0693208e52fa47f1271e1624a29387149a",
-      "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
-    },
-    {
-      "id": "ART-005-ORC",
-      "version": "ART-005.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-005/generacje.json",
-      "output": "reports/ART-005/concepts/ART-005-ORC.webp",
-      "sha256": "3bd18df86e0cee4cc990c5d3fa7996aabba0c18504e87b12c5ee5883e281b899",
-      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
-    },
-    {
-      "id": "ART-005-UNDEAD",
-      "version": "ART-005.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-005/generacje.json",
-      "output": "reports/ART-005/concepts/ART-005-UNDEAD.webp",
-      "sha256": "b5c675983f814fe5b62d8b600f59d7d9fe993cf3fd338b6aa6dd0964ac97f323",
-      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
-    },
-    {
-      "id": "ART-005-WARRIOR",
-      "version": "ART-005.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-005/generacje.json",
-      "output": "reports/ART-005/concepts/ART-005-WARRIOR.webp",
-      "sha256": "caa271bb316787f3d9a9fb95355d66fe36135c65057049e7bafe7b869da57a17",
-      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
-    },
-    {
-      "id": "ART-005-BOSS",
-      "version": "ART-005.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-005/generacje.json",
-      "output": "reports/ART-005/concepts/ART-005-BOSS.webp",
-      "sha256": "142ba023c5ebdc56118a3058a3bfc18bc7f79a4eba9960bef3a3dd8b1a45fcbc",
-      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
-    },
-    {
-      "id": "ART-005-GEAR",
-      "version": "ART-005.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-005/generacje.json",
-      "output": "reports/ART-005/concepts/ART-005-GEAR.webp",
-      "sha256": "f87cfb96366d33aa99d1c64db8357520ede283bf8827d8c53fa53459ec989c9b",
-      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
-    },
-    {
-      "id": "ART-005-DUNGEON",
-      "version": "ART-005.1",
-      "status": "owner_review_pending",
-      "approved": false,
-      "cost_extra_pln": 0,
-      "source": "reports/ART-005/generacje.json",
-      "output": "reports/ART-005/concepts/ART-005-DUNGEON.webp",
-      "sha256": "e09739cca4e68c6a8e7d63f875e46bcee3d766d2832ad70144eb17f248504a86",
-      "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
-    },
-    {
-      "id": "U01-RACE-HUMAN",
-      "version": 1,
-      "status": "base_body_staged_in_unity",
-      "approved": false,
-      "source": "DS_RACE_REFERENCE_PACK/02_front_inputs/human.png (prywatna referencja właściciela) -> Pixal3D lokalnie -> tools/blender/u01_race_bases.py",
-      "output": "Unity\\DUNGEON SOVEREIGN\\Assets\\DungeonSovereign\\Art\\Characters\\Races\\Human\\SM_Race_Human_Base.fbx",
-      "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Races/PF_Race_Human_Base.prefab",
-      "editable": ".local/u01/races/human/human.blend (lokalnie)",
-      "triangles": 30000,
-      "height_m": 1.85,
-      "license": "Model wygenerowany lokalnie (Pixal3D/TRELLIS.2 workflow ComfyUI) z referencji AI właściciela; warunki wag modeli w docs/SOURCES.md; prawa publicznej dystrybucji referencji do potwierdzenia.",
-      "rig_ready": false,
-      "cost_extra_pln": 0,
-      "sha256": "63d39e2033ca3fc32f48bcbf689a0812ccd9bcb18b034b2b7a3fe37fe29a3a83"
-    },
-    {
-      "id": "U01-RACE-ORC",
-      "version": 1,
-      "status": "base_body_staged_in_unity",
-      "approved": false,
-      "source": "DS_RACE_REFERENCE_PACK/02_front_inputs/orc.png (prywatna referencja właściciela) -> Pixal3D lokalnie -> tools/blender/u01_race_bases.py",
-      "output": "Unity\\DUNGEON SOVEREIGN\\Assets\\DungeonSovereign\\Art\\Characters\\Races\\Orc\\SM_Race_Orc_Base.fbx",
-      "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Races/PF_Race_Orc_Base.prefab",
-      "editable": ".local/u01/races/orc/orc.blend (lokalnie)",
-      "triangles": 30000,
-      "height_m": 2.2,
-      "license": "Model wygenerowany lokalnie (Pixal3D/TRELLIS.2 workflow ComfyUI) z referencji AI właściciela; warunki wag modeli w docs/SOURCES.md; prawa publicznej dystrybucji referencji do potwierdzenia.",
-      "rig_ready": false,
-      "cost_extra_pln": 0,
-      "sha256": "d37871dadb1a0d1e085873762bce485eb72169be4f2b146c4c3d6bc5671d8063"
-    },
-    {
-      "id": "U01-RACE-UNDEAD",
-      "version": 1,
-      "status": "base_body_staged_in_unity",
-      "approved": false,
-      "source": "DS_RACE_REFERENCE_PACK/02_front_inputs/undead_dark.png (prywatna referencja właściciela) -> Pixal3D lokalnie -> tools/blender/u01_race_bases.py",
-      "output": "Unity\\DUNGEON SOVEREIGN\\Assets\\DungeonSovereign\\Art\\Characters\\Races\\Undead\\SM_Race_Undead_Base.fbx",
-      "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Races/PF_Race_Undead_Base.prefab",
-      "editable": ".local/u01/races/undead/undead.blend (lokalnie)",
-      "triangles": 29998,
-      "height_m": 1.8,
-      "license": "Model wygenerowany lokalnie (Pixal3D/TRELLIS.2 workflow ComfyUI) z referencji AI właściciela; warunki wag modeli w docs/SOURCES.md; prawa publicznej dystrybucji referencji do potwierdzenia.",
-      "rig_ready": false,
-      "cost_extra_pln": 0,
-      "sha256": "f378f1d572829c58184ba13e174aaf81f2a595fe0512bdc1e89ba4ec88aaf265"
-    },
-    {
-      "id": "U01-RACE-WEREWOLF",
-      "version": 1,
-      "status": "base_body_staged_in_unity",
-      "approved": false,
-      "source": "DS_RACE_REFERENCE_PACK/02_front_inputs/werewolf.png (prywatna referencja właściciela) -> Pixal3D lokalnie -> tools/blender/u01_race_bases.py",
-      "output": "Unity\\DUNGEON SOVEREIGN\\Assets\\DungeonSovereign\\Art\\Characters\\Races\\Werewolf\\SM_Race_Werewolf_Base.fbx",
-      "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Races/PF_Race_Werewolf_Base.prefab",
-      "editable": ".local/u01/races/werewolf/werewolf.blend (lokalnie)",
-      "triangles": 29998,
-      "height_m": 2.35,
-      "license": "Model wygenerowany lokalnie (Pixal3D/TRELLIS.2 workflow ComfyUI) z referencji AI właściciela; warunki wag modeli w docs/SOURCES.md; prawa publicznej dystrybucji referencji do potwierdzenia.",
-      "rig_ready": false,
-      "cost_extra_pln": 0,
-      "sha256": "b1274dfcdd4af0c3d319cd145bf3f8f58f828f0060cd7857c31bc6ba36ce5d05"
-    },
-    {
-      "id": "U01-WB-1",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/WB-1.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710100,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-WB-2",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/WB-2.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710117,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-DA-1",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/DA-1.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710151,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-DA-2",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/DA-2.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710168,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-DA-3",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/DA-3.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710185,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-DI-1",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/DI-1.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710202,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-DI-2",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/DI-2.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710219,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-DI-3",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/DI-3.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710236,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-L1",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-L1.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710270,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-L2",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-L2.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710287,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-M1",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-M1.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710321,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-M3",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-M3.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710355,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-H1",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-H1.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710372,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-H2",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-H2.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710389,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-H3",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-H3.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710406,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-W1",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-W1.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710423,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-W2",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-W2.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710440,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-W3",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-W3.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 710457,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-WB-3",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/WB-3.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 711134,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-WM-0",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/WM-0.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 711253,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-L3",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-L3.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 711304,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-M2",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-M2.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 711338,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-P1",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-P1.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 720000,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-P2",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-P2.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 720000,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-P3",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-P3.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 720000,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-P4",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-P4.webp",
-      "source": "tools/local_ai/u01_factory.py",
-      "seed": 720000,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-WD-0",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/WD-0.webp",
-      "source": "tools/local_ai/u01_boards.py",
-      "seed": null,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U01-EQ-P0",
-      "version": 1,
-      "status": "concept_proposal",
-      "approved": false,
-      "output": "reports/U01/concepts/EQ-P0.webp",
-      "source": "tools/local_ai/u01_boards.py",
-      "seed": null,
-      "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
-      "cost_extra_pln": 0
-    },
-    {
-      "id": "U02-BODY-ORCMALE",
-      "version": 1,
-      "status": "rejected_quality_u02_recovery",
-      "approved": false,
-      "source": ".local/u02/races (neutralna referencja FLUX img2img z DS_RACE_REFERENCE_PACK lub referencja rasy) -> Pixal3D 120k -> tools/blender/u02_character.py body (wycofany pipeline)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/OrcMale/SK_OrcMale.fbx",
-      "height_m": 2.2,
-      "license": "Model wygenerowany lokalnie (Pixal3D, ComfyUI) z pochodnej prywatnej referencji właściciela; obróbka Blender 5.3; 0 zł; warunki wag modeli jak w U01.",
-      "note": "Odrzucone w U02-RECOVERY (remesh+QuadriFlow, prostowanie ramion, re-bake). Zachowane jako materiał roboczy; nie używać jako bazy (D-013)."
-    },
-    {
-      "id": "U02-BODY-ORCFEMALE",
-      "version": 1,
-      "status": "rejected_quality_u02_recovery",
-      "approved": false,
-      "source": ".local/u02/races (neutralna referencja FLUX img2img z DS_RACE_REFERENCE_PACK lub referencja rasy) -> Pixal3D 120k -> tools/blender/u02_character.py body (wycofany pipeline)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/OrcFemale/SK_OrcFemale.fbx",
-      "height_m": 2.05,
-      "license": "Model wygenerowany lokalnie (Pixal3D, ComfyUI) z pochodnej prywatnej referencji właściciela; obróbka Blender 5.3; 0 zł; warunki wag modeli jak w U01.",
-      "note": "Odrzucone w U02-RECOVERY (remesh+QuadriFlow, prostowanie ramion, re-bake). Zachowane jako materiał roboczy; nie używać jako bazy (D-013)."
-    },
-    {
-      "id": "U02-BODY-TROLL",
-      "version": 1,
-      "status": "rejected_quality_u02_recovery",
-      "approved": false,
-      "source": ".local/u02/races (neutralna referencja FLUX img2img z DS_RACE_REFERENCE_PACK lub referencja rasy) -> Pixal3D 120k -> tools/blender/u02_character.py body (wycofany pipeline)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/Troll/SK_Troll.fbx",
-      "height_m": 2.4,
-      "license": "Model wygenerowany lokalnie (Pixal3D, ComfyUI) z pochodnej prywatnej referencji właściciela; obróbka Blender 5.3; 0 zł; warunki wag modeli jak w U01.",
-      "note": "Odrzucone w U02-RECOVERY (remesh+QuadriFlow, prostowanie ramion, re-bake). Zachowane jako materiał roboczy; nie używać jako bazy (D-013)."
-    },
-    {
-      "id": "U02-BODY-HIGHELF",
-      "version": 1,
-      "status": "rejected_quality_u02_recovery",
-      "approved": false,
-      "source": ".local/u02/races (neutralna referencja FLUX img2img z DS_RACE_REFERENCE_PACK lub referencja rasy) -> Pixal3D 120k -> tools/blender/u02_character.py body (wycofany pipeline)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/HighElf/SK_HighElf.fbx",
-      "height_m": 1.95,
-      "license": "Model wygenerowany lokalnie (Pixal3D, ComfyUI) z pochodnej prywatnej referencji właściciela; obróbka Blender 5.3; 0 zł; warunki wag modeli jak w U01.",
-      "note": "Odrzucone w U02-RECOVERY (remesh+QuadriFlow, prostowanie ramion, re-bake). Zachowane jako materiał roboczy; nie używać jako bazy (D-013)."
-    },
-    {
-      "id": "U02-PARTS-ORC",
-      "version": 1,
-      "status": "rejected_quality_u02_recovery",
-      "approved": false,
-      "source": "tools/blender/u02_parts.py (proceduralne fryzury i zarost)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/",
-      "license": "Proceduralne, wygenerowane skryptem projektu; 0 zł.",
-      "note": "Do ponownego dopasowania po nowej bazie (GATE 5)."
-    },
-    {
-      "id": "U02-ITEMS-ORC",
-      "version": 1,
-      "status": "rejected_quality_u02_recovery",
-      "approved": false,
-      "source": "tools/local_ai/u02_factory.py items/itemmesh (FLUX.1 Schnell + Pixal3D, prompty tekstowe) -> tools/blender/u02_items.py",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Equipment/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; warunki wag modeli jak w U01.",
-      "note": "EQ-H2-CHEST-T1, EQ-H2-CHEST, EQ-H2-HELM, EQ-H2-SHOULDER, EQ-W1-AXE (take 2), EQ-W1-SHIELD. Do ponownego dopasowania (GATE 5)."
-    },
-    {
-      "id": "U03-BASE-ORCMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Ork · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig REVISE."
-    },
-    {
-      "id": "U03-BASE-ORCFEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Ork · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen REVISE, wygląd REVISE, rig REVISE."
-    },
-    {
-      "id": "U03-BASE-TROLLMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Troll · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen REVISE, wygląd REVISE, rig REVISE."
-    },
-    {
-      "id": "U03-BASE-TROLLFEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Troll · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen REVISE, wygląd REVISE, rig REVISE."
-    },
-    {
-      "id": "U03-BASE-DWARFMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Krasnolud · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
-    },
-    {
-      "id": "U03-BASE-DWARFFEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Krasnolud · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen REVISE, wygląd REVISE, rig PASS."
-    },
-    {
-      "id": "U03-BASE-HIGHELFMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Wysoki elf · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
-    },
-    {
-      "id": "U03-BASE-HIGHELFFEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfFemale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Wysoki elf · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen REVISE, wygląd REVISE, rig PASS."
-    },
-    {
-      "id": "U03-BASE-DARKELFMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DarkElfMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Mroczny elf · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
-    },
-    {
-      "id": "U03-BASE-DARKELFFEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DarkElfFemale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Mroczny elf · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
-    },
-    {
-      "id": "U03-BASE-UNDEADMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/UndeadMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Nieumarły · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
-    },
-    {
-      "id": "U03-BASE-UNDEADFEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/UndeadFemale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Nieumarły · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen REVISE, wygląd REVISE, rig PASS."
-    },
-    {
-      "id": "U03-BASE-WEREWOLFMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Wilkołak · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen PASS, wygląd REVISE, rig REVISE."
-    },
-    {
-      "id": "U03-BASE-HUMANMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Człowiek · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
-    },
-    {
-      "id": "U03-BASE-HUMANFEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Człowiek · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
-    },
-    {
-      "id": "U03-BASE-GOBLINMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GoblinMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Goblin · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig REVISE."
-    },
-    {
-      "id": "U03-BASE-GOBLINFEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GoblinFemale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Goblin · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
-    },
-    {
-      "id": "U03-BASE-GNOMEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Gnom · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
-    },
-    {
-      "id": "U03-BASE-GNOMEFEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Gnom · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
-    },
-    {
-      "id": "U03-BASE-OGREMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Ogr · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
-    },
-    {
-      "id": "U03-BASE-MINOTAURMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Minotaur · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
-    },
-    {
-      "id": "U03-BASE-MINOTAURFEMALE",
-      "version": 1,
-      "status": "review_u03",
-      "approved": false,
-      "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/",
-      "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
-      "note": "Neutralna baza Minotaur · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen PASS, wygląd REVISE, rig PASS."
-    },
-    {
-      "id": "U03F-BASE-TROLLMALE",
-      "version": 2,
-      "status": "review_u03f",
-      "approved": false,
-      "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R2",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/TrollMale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Troll · mężczyzna, wersja F2R2; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-TROLLFEMALE",
-      "version": 2,
-      "status": "review_u03f",
-      "approved": false,
-      "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R2",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/TrollFemale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Troll · kobieta, wersja F2R2; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-MINOTAURMALE",
-      "version": 2,
-      "status": "review_u03f",
-      "approved": false,
-      "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R2",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/MinotaurMale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Tauren (minotaur) · mężczyzna, wersja F2R2; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-MINOTAURFEMALE",
-      "version": 2,
-      "status": "review_u03f",
-      "approved": false,
-      "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R3",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/MinotaurFemale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Tauren (minotaur) · kobieta, wersja F2R3; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-WEREWOLFMALE",
-      "version": 1,
-      "status": "review_u03f",
-      "approved": false,
-      "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja E_proj",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/WerewolfMale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Wilkołak · mężczyzna (dowód metody), wersja E_proj; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-OGREMALE",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OgreMale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Ogr · mężczyzna, F2 (nowa baza P0); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-OGREFEMALE",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OgreFemale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Ogr · kobieta, F2 (nowa baza P0 (wcześniej BLOCKED_REFERENCE)); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-HUMANMALE",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/HumanMale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Człowiek · mężczyzna, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-HUMANFEMALE",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/HumanFemale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Człowiek · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-ORCFEMALE",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OrcFemale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Ork · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-UNDEADMALE",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/UndeadMale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Nieumarły · mężczyzna, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-UNDEADFEMALE",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/UndeadFemale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Nieumarły · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-DWARFFEMALE",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/DwarfFemale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Krasnolud · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-GNOMEMALE",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/GnomeMale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Gnom · mężczyzna, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-BASE-GNOMEFEMALE",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/GnomeFemale/",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Neutralna baza Gnom · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
-    },
-    {
-      "id": "U03F-MOD-TAILBULLFOLK",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "tools/blender/u03f_tail.py: składowa ogona wycięta z siatki taurenki F2R3 (UV i tekstura generatora), przeniesiona na rig taurena M, pochylenie 45°, kości Tail1–4 na Hips, wagi wzdłuż osi",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/U03F/TailBullfolk/SK_TailBullfolk.fbx",
-      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
-      "note": "Test modułu ogona: przenikanie przez ciało ≤ 2,7 % wierzchołków (Run). W Unity sprężyna TailSway. approved=false."
-    },
-    {
-      "id": "U03F-MOD-TROLLHAIR",
-      "version": 1,
-      "status": "review_u03_atlas",
-      "approved": false,
-      "source": "tools/blender/u03f_hair.py: proceduralny irokez (9 korzeni × 5 pasm) i pleciona broda, proceduralna tekstura pasm; przypięcie do kości Head",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/U03F/TrollHair/",
-      "license": "Wygenerowane proceduralnie w Blenderze; 0 zł.",
-      "note": "Test potoku modułów włosów i zarostu (0 % przenikania), nie finalna fryzura. approved=false."
-    },
-    {
-      "id": "U03F-ANIM-ORCMALE-TEST",
-      "version": 1,
-      "status": "technical_placeholder",
-      "approved": false,
-      "source": "tools/blender/u03f_orc_anim.py: rig orka U03 + 30 kości palców z segmentacji siatki, IK nóg i lewej ręki na broni, 9 klipów kluczowanych lokalnie, bake; broń testowa jako proste bryły",
-      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OrcMaleAnim/SK_OrcMaleAnim.fbx",
-      "license": "Wygenerowane lokalnie (Blender); 0 zł; bez bibliotek animacji i usług zewnętrznych.",
-      "note": "Test metody animacji (Idle, Walk, Run, Attack1H, Attack2H, CastOffense, CastHeal, Hit, Death). TECHNICAL PLACEHOLDER, nie PRODUCTION READY. approved=false."
-    }
-  ]
+ "assets": [
+  {
+   "id": "test_tile",
+   "status": "tested_in_isolated_godot_scene",
+   "source": "tools/blender/generate_tile.py",
+   "output": "assets/generated/test_tile.glb",
+   "license": "original procedural project asset",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "version": "s00.1",
+   "editable": "art/source/test_tile.blend",
+   "sha256": "d129d3d801819321173dca297657cdad094878e66abad459661e22d4b7e944c9"
+  },
+  {
+   "id": "ART-001-A",
+   "version": 1,
+   "source": "art/source/ART-001/A.json",
+   "output": "reports/SPRINT-00/ART-001/A.png",
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; źródła i warunki komponentów w docs/SOURCES.md.",
+   "status": "approved_style_reference",
+   "approved": true,
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "ART-001-B",
+   "version": 1,
+   "source": "art/source/ART-001/B.json",
+   "output": "reports/SPRINT-00/ART-001/B.png",
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; źródła i warunki komponentów w docs/SOURCES.md.",
+   "status": "future_biome_reference",
+   "approved": false,
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "ART-001-C",
+   "version": 1,
+   "source": "art/source/ART-001/C.json",
+   "output": "reports/SPRINT-00/ART-001/C.png",
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; źródła i warunki komponentów w docs/SOURCES.md.",
+   "status": "approved_style_reference",
+   "approved": true,
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "S01-BOSS",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/boss.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 568,
+   "bytes": 52244,
+   "sha256": "7a0d69f93d435261f221f95be4cccea3c1a0f69ae004f5169d7e9fa02742ae5b"
+  },
+  {
+   "id": "S01-CHEST",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/chest.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 328,
+   "bytes": 29232,
+   "sha256": "c28c3b6e49e0b8a20439a14614d6c524ca0b4fdf01f8ba6e354d8d51e0016d28"
+  },
+  {
+   "id": "S01-DAIS",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/dais.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 272,
+   "bytes": 27368,
+   "sha256": "70f357c0b39fe6bfe5494d4f9bb88122a97d0e2d17eb5c9af5608b780e4a0dcb"
+  },
+  {
+   "id": "S01-DUELIST",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/duelist.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 356,
+   "bytes": 34040,
+   "sha256": "f2f526e3dba24537e6afec6b715750c20f15c1a09023e109cea14db6ad4d2674"
+  },
+  {
+   "id": "S01-ENTRANCE",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/entrance.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 436,
+   "bytes": 37660,
+   "sha256": "f8430910b53f47f4ab9701ad334c1378686efd3df3fc08a8b5f9db69a05e000e"
+  },
+  {
+   "id": "S01-FLOOR",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/floor.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 124,
+   "bytes": 12748,
+   "sha256": "4c41f78533ffe511119633b3e9a5d79079a776ef405317aa0cc9fadadae173d5"
+  },
+  {
+   "id": "S01-HEALER",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/healer.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 436,
+   "bytes": 41620,
+   "sha256": "cc975e3fcc905f64a60ba41ca7c51dc5dc7e46bb52e83dff0c9b83d4e842dd3c"
+  },
+  {
+   "id": "S01-MAGE",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/mage.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 386,
+   "bytes": 35692,
+   "sha256": "2e23c882ca10f61b87bacfccd74406867811e534bdcf4bd13fa776db57746739"
+  },
+  {
+   "id": "S01-PILLAR",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/pillar.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 308,
+   "bytes": 27000,
+   "sha256": "bcf97c34f47b7b002d97ca4a97114f14ac7f0538d176245c54502ba49fc862a8"
+  },
+  {
+   "id": "S01-RANGER",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/ranger.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 436,
+   "bytes": 38652,
+   "sha256": "849c8a6a954f4e1f514476ae8c370c641eec871bf0c481ef9501cca2b5c4220c"
+  },
+  {
+   "id": "S01-STANDARD",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/standard.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 512,
+   "bytes": 42296,
+   "sha256": "d3cb6b897cb8d203333326e8dc06be6332486e579c62a0f7788352e358e1812b"
+  },
+  {
+   "id": "S01-TANK",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/tank.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 460,
+   "bytes": 40740,
+   "sha256": "6a6d21bf2d2ffc901960401316d7b67fec4ca5b280c8defefce28937c7e8b358"
+  },
+  {
+   "id": "S01-TORCH",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/torch.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 144,
+   "bytes": 15900,
+   "sha256": "7ee13777888a9cd83675734d2d3978ea0ebfc0a5ca1260f249e48d4e18d6dd14"
+  },
+  {
+   "id": "S01-TRAP",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/trap.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 156,
+   "bytes": 13604,
+   "sha256": "92f62cd3c3666219830973238b4de389128b692dcd85340ef5a64ffcd35ed4c1"
+  },
+  {
+   "id": "S01-WALL",
+   "version": 1,
+   "source": "tools/blender/generate_room_kit.py",
+   "output": "assets/generated/s01/wall.glb",
+   "license": "Oryginalny model proceduralny projektu",
+   "approved": false,
+   "triangles": 396,
+   "bytes": 34728,
+   "sha256": "b6ae87ef8b57b715440fa75d41c22ce457bdcfdc8fef94568b931037f1fbb534"
+  },
+  {
+   "id": "ART-002",
+   "version": 1,
+   "source": "reports/SPRINT-01/art/ART-002.json",
+   "output": "reports/SPRINT-01/art/ART-002.png",
+   "license": "Projektowe referencje C i A; lokalny FLUX.1 Schnell FP8, docs/SOURCES.md",
+   "approved": false
+  },
+  {
+   "id": "S01A-arch",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/arch.glb",
+   "sha256": "6918740cf027035d1fb8929cc3a9d8f104000181d0e752b11a3abfc2fb003cc9",
+   "bytes": 4849884,
+   "triangles": 20382,
+   "materials": 1,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/SPRINT-01A/art/arch.png",
+   "processing": "tools/blender/finish_observatory.py",
+   "evidence": "reports/SPRINT-01A/art/arch-finish.json",
+   "raw_triangles": 29975,
+   "height_m": 3.45,
+   "map_sizes": [
+    [
+     "Image_0",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_1",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_2",
+     [
+      1024,
+      1024
+     ]
+    ]
+   ],
+   "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+   "id": "S01A-boss",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/boss.glb",
+   "sha256": "49e734b24146ac7776c5f31cfd82778bda000b446ef53e797183a096c7b1c2b8",
+   "bytes": 4360356,
+   "triangles": 25190,
+   "materials": 1,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/SPRINT-01A/art/boss.png",
+   "processing": "tools/blender/finish_observatory.py",
+   "evidence": "reports/SPRINT-01A/art/boss-finish.json",
+   "raw_triangles": 29990,
+   "height_m": 3.12,
+   "map_sizes": [
+    [
+     "Image_0",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_1",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_2",
+     [
+      1024,
+      1024
+     ]
+    ]
+   ],
+   "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+   "id": "S01A-chest",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/chest.glb",
+   "sha256": "b513028897931c55c141377a42d5e4c9855caf3d7be5abbe76b00e2764828ad5",
+   "bytes": 4371392,
+   "triangles": 25193,
+   "materials": 1,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/SPRINT-01A/art/chest.png",
+   "processing": "tools/blender/finish_observatory.py",
+   "evidence": "reports/SPRINT-01A/art/chest-finish.json",
+   "raw_triangles": 29992,
+   "height_m": 0.92,
+   "map_sizes": [
+    [
+     "Image_0",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_1",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_2",
+     [
+      1024,
+      1024
+     ]
+    ]
+   ],
+   "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+   "id": "S01A-dais",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/dais.glb",
+   "sha256": "c9fac9cbf46568db24a4db421ad69d5f73f51398199d8d3e044e09dc9e9262c3",
+   "bytes": 94408,
+   "triangles": 2588,
+   "materials": 2,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "tools/blender/observatory_masonry.py",
+   "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+   "id": "S01A-duelist",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/duelist.glb",
+   "sha256": "943acc4b1956f0f3038c747c3756ed16fd1b37e33012920658a2b292486bcd4d",
+   "bytes": 4641208,
+   "triangles": 25189,
+   "materials": 1,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/SPRINT-01A/art/duelist.png",
+   "processing": "tools/blender/finish_observatory.py",
+   "evidence": "reports/SPRINT-01A/art/duelist-finish.json",
+   "raw_triangles": 29988,
+   "height_m": 1.66,
+   "map_sizes": [
+    [
+     "Image_0",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_1",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_2",
+     [
+      1024,
+      1024
+     ]
+    ]
+   ],
+   "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+   "id": "S01A-entrance",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/entrance.glb",
+   "sha256": "f9229517028877ccebd21c78bc4e9790bea6239d0ff0e085c0341ba5d2e3ae7b",
+   "bytes": 99048,
+   "triangles": 3360,
+   "materials": 5,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "tools/blender/observatory_masonry.py",
+   "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+   "id": "S01A-floor",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/floor.glb",
+   "sha256": "5bb58df885cdfbefba6a736f8049b083d34a67f779dc0570e36d0652bf265d1a",
+   "bytes": 4572,
+   "triangles": 44,
+   "materials": 1,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "tools/blender/observatory_masonry.py",
+   "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+   "id": "S01A-healer",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/healer.glb",
+   "sha256": "ce44ce6b14e68b7f23bd5f7c1bab7be7c8f70bda759ca8466679282f34635728",
+   "bytes": 4277644,
+   "triangles": 25188,
+   "materials": 1,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/SPRINT-01A/art/healer.png",
+   "processing": "tools/blender/finish_observatory.py",
+   "evidence": "reports/SPRINT-01A/art/healer-finish.json",
+   "raw_triangles": 29988,
+   "height_m": 1.79,
+   "map_sizes": [
+    [
+     "Image_0",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_1",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_2",
+     [
+      1024,
+      1024
+     ]
+    ]
+   ],
+   "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+   "id": "S01A-mage",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/mage.glb",
+   "sha256": "54eb8fc26f9f30ce35929d6fe04b2cb85c8875be6c2c45249018f3dccc010518",
+   "bytes": 4293752,
+   "triangles": 25197,
+   "materials": 1,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/SPRINT-01A/art/mage.png",
+   "processing": "tools/blender/finish_observatory.py",
+   "evidence": "reports/SPRINT-01A/art/mage-finish.json",
+   "raw_triangles": 29998,
+   "height_m": 1.86,
+   "map_sizes": [
+    [
+     "Image_0",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_1",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_2",
+     [
+      1024,
+      1024
+     ]
+    ]
+   ],
+   "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+   "id": "S01A-pillar",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/pillar.glb",
+   "sha256": "f5af1eabfdfbfb90ad8eb1a58ee46d4032fa3724e246c2d3c700f22697018d0b",
+   "bytes": 84416,
+   "triangles": 2864,
+   "materials": 5,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "tools/blender/observatory_masonry.py",
+   "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+   "id": "S01A-ranger",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/ranger.glb",
+   "sha256": "3f499955a6a25f700e0d4f81867ac025e44b7b8b2f67ef68cfba27a9827d80e6",
+   "bytes": 3987308,
+   "triangles": 25198,
+   "materials": 1,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/SPRINT-01A/art/ranger.png",
+   "processing": "tools/blender/finish_observatory.py",
+   "evidence": "reports/SPRINT-01A/art/ranger-finish.json",
+   "raw_triangles": 29998,
+   "height_m": 1.67,
+   "map_sizes": [
+    [
+     "Image_0",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_1",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_2",
+     [
+      1024,
+      1024
+     ]
+    ]
+   ],
+   "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+   "id": "S01A-standard",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/standard.glb",
+   "sha256": "5e5bf319e3b88e2b6b663b2024a7369c865df88ba7cd6e55f95d71e4f2d20f99",
+   "bytes": 29300,
+   "triangles": 816,
+   "materials": 4,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "tools/blender/observatory_masonry.py",
+   "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+   "id": "S01A-tank",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/tank.glb",
+   "sha256": "61b077e7fc32c40ee9b7deb018b02f467fa660281040b6488433e92417b4399a",
+   "bytes": 5051192,
+   "triangles": 25174,
+   "materials": 1,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/SPRINT-01A/art/tank.png",
+   "processing": "tools/blender/finish_observatory.py",
+   "evidence": "reports/SPRINT-01A/art/tank-finish.json",
+   "raw_triangles": 29971,
+   "height_m": 1.72,
+   "map_sizes": [
+    [
+     "Image_0",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_1",
+     [
+      1024,
+      1024
+     ]
+    ],
+    [
+     "Image_2",
+     [
+      1024,
+      1024
+     ]
+    ]
+   ],
+   "license": "Projektowy eksport z lokalnego Pixal3D, pochodzenie w docs/SOURCES.md"
+  },
+  {
+   "id": "S01A-torch",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/torch.glb",
+   "sha256": "d477e5e00953fc5b7940ae05d3780dceb2112a0d15cf4d32cc7bf60e0a8c2b14",
+   "bytes": 77616,
+   "triangles": 2832,
+   "materials": 4,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "tools/blender/observatory_masonry.py",
+   "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+   "id": "S01A-trap",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/trap.glb",
+   "sha256": "0ab5e6e0332e1d6b671a431e6e04e79eeab32566b3bee76f31bd044aa103af8b",
+   "bytes": 72428,
+   "triangles": 2000,
+   "materials": 3,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "tools/blender/observatory_masonry.py",
+   "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+   "id": "S01A-wall",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/wall.glb",
+   "sha256": "71d750147ec788725c73cfda72973c8db762c437ecdca5eee277ab92f0077bef",
+   "bytes": 68228,
+   "triangles": 864,
+   "materials": 7,
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "tools/blender/observatory_masonry.py",
+   "license": "Oryginalny model proceduralny projektu"
+  },
+  {
+   "id": "ART-003",
+   "version": "S01A.1",
+   "output": "reports/SPRINT-01A/art/ART-003.png",
+   "source": "reports/SPRINT-01A/art/ART-003-image.json",
+   "sha256": "9dde707732c337c7e4576ff2301ac9ebdf2df00dddf5cdf1dcf7ba84eb122f54",
+   "bytes": 1860768,
+   "approved": false,
+   "license": "Grafika projektu z FLUX.1 Schnell, docs/SOURCES.md",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "S01A-basalt",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/basalt.webp",
+   "source": "reports/SPRINT-01A/art/basalt-image.json",
+   "sha256": "6c39d09f5246bda38598fe4ef83b08238b2185865138bf8f4ca792ef5425aa1b",
+   "bytes": 956032,
+   "approved": false,
+   "license": "Grafika projektu z FLUX.1 Schnell, docs/SOURCES.md",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "S01A-slate",
+   "version": "S01A.1",
+   "output": "assets/generated/s01a/slate.webp",
+   "source": "reports/SPRINT-01A/art/floor-paint-image.json",
+   "sha256": "332046755a3d6c783b6f5fa9da2b51aade1c3c1c58f08e98c560f7bd74a37c0d",
+   "bytes": 190000,
+   "approved": false,
+   "license": "Grafika projektu z FLUX.1 Schnell, docs/SOURCES.md",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "ART-004-ROOM-A",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-ROOM-A.webp",
+   "sha256": "b4cd4c4d838ed6d22554c9c8e03ee6f80589e8808763404fedf96591aebe44be",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-OBJECTS-A",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-OBJECTS-A.webp",
+   "sha256": "cd59e58526a0a30a7cf0746d180d242531010f5b9f9b47855c04acc4975ffab7",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-CHARACTERS-A",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-CHARACTERS-A.webp",
+   "sha256": "ab46e12bce6f5d50651b0418513959ed2c2b0711d53dc5f27f3781459dc96c15",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-ARMOR-A",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-ARMOR-A.webp",
+   "sha256": "3339bb7019dc9f93cb161194ee34607c0da1e146e43d712701dcafec1dfaf443",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-WEAPONS-A",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-WEAPONS-A.webp",
+   "sha256": "51527eb602fd7a9406433d1db382fa3c213e7ec3f7cbe661ab1223fa7ebafd71",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-ROOM-B",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-ROOM-B.webp",
+   "sha256": "534c0e8e007abf2aa69a5b6e63bd3d6635e8d233e07f9336885bec88291c39e2",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-OBJECTS-B",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-OBJECTS-B.webp",
+   "sha256": "67b982cbca4ca4f4f5fb9e38b323e99ef6c2422fbe32d7091be0b4e442778e4b",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-CHARACTERS-B",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-CHARACTERS-B.webp",
+   "sha256": "e42338b096c5175066cb5dfdc349de1bbaabb78a3d17e7fd6462ca50fbaa2017",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-ARMOR-B",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-ARMOR-B.webp",
+   "sha256": "b1c9ee4bf2b2fc66e14523e933e84c616d9fdab0b476205eccf95fd37fc79e9b",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-WEAPONS-B",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-WEAPONS-B.webp",
+   "sha256": "766e61b5a51a2d1ec340ec044dd65d51dfc76cd2d8e9d2bba80444518ab57d23",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-ROOM-C",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-ROOM-C.webp",
+   "sha256": "56664def68ee723af6933ce3cdcb848b3ccf7c81dc040e0c2d87b7f6fa6c4496",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-OBJECTS-C",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-OBJECTS-C.webp",
+   "sha256": "09d7d11ad03d231d52189a0a421098cd4fa3353cb221a85afe0350490bd357a6",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-CHARACTERS-C",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-CHARACTERS-C.webp",
+   "sha256": "de5725dad8b545bdb3f05da05e6e31114ee719ae2592d3b41405e0d46656c2ec",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-ARMOR-C",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-ARMOR-C.webp",
+   "sha256": "1f65b544b034afc2ea8d536b981a18884f7bba3633e2417d9120f018abd8b7d4",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-WEAPONS-C",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-WEAPONS-C.webp",
+   "sha256": "b45f0b49335b4c1794d1d1df6991a25e5378622a6f986c87ad2434becdb235cd",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-RACES",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-RACES.webp",
+   "sha256": "6b911461bac362afd305c68855811851ad9380d33c0a5719a43616569c821992",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-004-PROGRESSION",
+   "version": "ART-004.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-004/generacje.json",
+   "output": "reports/ART-004/concepts/ART-004-PROGRESSION.webp",
+   "sha256": "9ae437f7fa5bb40e8a4783730f111c0693208e52fa47f1271e1624a29387149a",
+   "license": "Projektowa kompozycja 2D, lokalny FLUX.1 Schnell i skład planszy. Pochodzenie w docs/SOURCES.md."
+  },
+  {
+   "id": "ART-005-ORC",
+   "version": "ART-005.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-005/generacje.json",
+   "output": "reports/ART-005/concepts/ART-005-ORC.webp",
+   "sha256": "3bd18df86e0cee4cc990c5d3fa7996aabba0c18504e87b12c5ee5883e281b899",
+   "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+  },
+  {
+   "id": "ART-005-UNDEAD",
+   "version": "ART-005.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-005/generacje.json",
+   "output": "reports/ART-005/concepts/ART-005-UNDEAD.webp",
+   "sha256": "b5c675983f814fe5b62d8b600f59d7d9fe993cf3fd338b6aa6dd0964ac97f323",
+   "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+  },
+  {
+   "id": "ART-005-WARRIOR",
+   "version": "ART-005.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-005/generacje.json",
+   "output": "reports/ART-005/concepts/ART-005-WARRIOR.webp",
+   "sha256": "caa271bb316787f3d9a9fb95355d66fe36135c65057049e7bafe7b869da57a17",
+   "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+  },
+  {
+   "id": "ART-005-BOSS",
+   "version": "ART-005.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-005/generacje.json",
+   "output": "reports/ART-005/concepts/ART-005-BOSS.webp",
+   "sha256": "142ba023c5ebdc56118a3058a3bfc18bc7f79a4eba9960bef3a3dd8b1a45fcbc",
+   "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+  },
+  {
+   "id": "ART-005-GEAR",
+   "version": "ART-005.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-005/generacje.json",
+   "output": "reports/ART-005/concepts/ART-005-GEAR.webp",
+   "sha256": "f87cfb96366d33aa99d1c64db8357520ede283bf8827d8c53fa53459ec989c9b",
+   "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+  },
+  {
+   "id": "ART-005-DUNGEON",
+   "version": "ART-005.1",
+   "status": "owner_review_pending",
+   "approved": false,
+   "cost_extra_pln": 0,
+   "source": "reports/ART-005/generacje.json",
+   "output": "reports/ART-005/concepts/ART-005-DUNGEON.webp",
+   "sha256": "e09739cca4e68c6a8e7d63f875e46bcee3d766d2832ad70144eb17f248504a86",
+   "license": "Projektowy koncept 2D. Pochodzenie opisuje docs/SOURCES.md."
+  },
+  {
+   "id": "U01-RACE-HUMAN",
+   "version": 1,
+   "status": "base_body_staged_in_unity",
+   "approved": false,
+   "source": "DS_RACE_REFERENCE_PACK/02_front_inputs/human.png (prywatna referencja właściciela) -> Pixal3D lokalnie -> tools/blender/u01_race_bases.py",
+   "output": "Unity\\DUNGEON SOVEREIGN\\Assets\\DungeonSovereign\\Art\\Characters\\Races\\Human\\SM_Race_Human_Base.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Races/PF_Race_Human_Base.prefab",
+   "editable": ".local/u01/races/human/human.blend (lokalnie)",
+   "triangles": 30000,
+   "height_m": 1.85,
+   "license": "Model wygenerowany lokalnie (Pixal3D/TRELLIS.2 workflow ComfyUI) z referencji AI właściciela; warunki wag modeli w docs/SOURCES.md; prawa publicznej dystrybucji referencji do potwierdzenia.",
+   "rig_ready": false,
+   "cost_extra_pln": 0,
+   "sha256": "63d39e2033ca3fc32f48bcbf689a0812ccd9bcb18b034b2b7a3fe37fe29a3a83"
+  },
+  {
+   "id": "U01-RACE-ORC",
+   "version": 1,
+   "status": "base_body_staged_in_unity",
+   "approved": false,
+   "source": "DS_RACE_REFERENCE_PACK/02_front_inputs/orc.png (prywatna referencja właściciela) -> Pixal3D lokalnie -> tools/blender/u01_race_bases.py",
+   "output": "Unity\\DUNGEON SOVEREIGN\\Assets\\DungeonSovereign\\Art\\Characters\\Races\\Orc\\SM_Race_Orc_Base.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Races/PF_Race_Orc_Base.prefab",
+   "editable": ".local/u01/races/orc/orc.blend (lokalnie)",
+   "triangles": 30000,
+   "height_m": 2.2,
+   "license": "Model wygenerowany lokalnie (Pixal3D/TRELLIS.2 workflow ComfyUI) z referencji AI właściciela; warunki wag modeli w docs/SOURCES.md; prawa publicznej dystrybucji referencji do potwierdzenia.",
+   "rig_ready": false,
+   "cost_extra_pln": 0,
+   "sha256": "d37871dadb1a0d1e085873762bce485eb72169be4f2b146c4c3d6bc5671d8063"
+  },
+  {
+   "id": "U01-RACE-UNDEAD",
+   "version": 1,
+   "status": "base_body_staged_in_unity",
+   "approved": false,
+   "source": "DS_RACE_REFERENCE_PACK/02_front_inputs/undead_dark.png (prywatna referencja właściciela) -> Pixal3D lokalnie -> tools/blender/u01_race_bases.py",
+   "output": "Unity\\DUNGEON SOVEREIGN\\Assets\\DungeonSovereign\\Art\\Characters\\Races\\Undead\\SM_Race_Undead_Base.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Races/PF_Race_Undead_Base.prefab",
+   "editable": ".local/u01/races/undead/undead.blend (lokalnie)",
+   "triangles": 29998,
+   "height_m": 1.8,
+   "license": "Model wygenerowany lokalnie (Pixal3D/TRELLIS.2 workflow ComfyUI) z referencji AI właściciela; warunki wag modeli w docs/SOURCES.md; prawa publicznej dystrybucji referencji do potwierdzenia.",
+   "rig_ready": false,
+   "cost_extra_pln": 0,
+   "sha256": "f378f1d572829c58184ba13e174aaf81f2a595fe0512bdc1e89ba4ec88aaf265"
+  },
+  {
+   "id": "U01-RACE-WEREWOLF",
+   "version": 1,
+   "status": "base_body_staged_in_unity",
+   "approved": false,
+   "source": "DS_RACE_REFERENCE_PACK/02_front_inputs/werewolf.png (prywatna referencja właściciela) -> Pixal3D lokalnie -> tools/blender/u01_race_bases.py",
+   "output": "Unity\\DUNGEON SOVEREIGN\\Assets\\DungeonSovereign\\Art\\Characters\\Races\\Werewolf\\SM_Race_Werewolf_Base.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Races/PF_Race_Werewolf_Base.prefab",
+   "editable": ".local/u01/races/werewolf/werewolf.blend (lokalnie)",
+   "triangles": 29998,
+   "height_m": 2.35,
+   "license": "Model wygenerowany lokalnie (Pixal3D/TRELLIS.2 workflow ComfyUI) z referencji AI właściciela; warunki wag modeli w docs/SOURCES.md; prawa publicznej dystrybucji referencji do potwierdzenia.",
+   "rig_ready": false,
+   "cost_extra_pln": 0,
+   "sha256": "b1274dfcdd4af0c3d319cd145bf3f8f58f828f0060cd7857c31bc6ba36ce5d05"
+  },
+  {
+   "id": "U01-WB-1",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/WB-1.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710100,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-WB-2",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/WB-2.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710117,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-DA-1",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/DA-1.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710151,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-DA-2",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/DA-2.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710168,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-DA-3",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/DA-3.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710185,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-DI-1",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/DI-1.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710202,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-DI-2",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/DI-2.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710219,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-DI-3",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/DI-3.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710236,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-L1",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-L1.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710270,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-L2",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-L2.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710287,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-M1",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-M1.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710321,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-M3",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-M3.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710355,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-H1",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-H1.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710372,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-H2",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-H2.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710389,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-H3",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-H3.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710406,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-W1",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-W1.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710423,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-W2",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-W2.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710440,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-W3",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-W3.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 710457,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-WB-3",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/WB-3.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 711134,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-WM-0",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/WM-0.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 711253,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-L3",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-L3.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 711304,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-M2",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-M2.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 711338,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-P1",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-P1.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 720000,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-P2",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-P2.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 720000,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-P3",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-P3.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 720000,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-P4",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-P4.webp",
+   "source": "tools/local_ai/u01_factory.py",
+   "seed": 720000,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-WD-0",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/WD-0.webp",
+   "source": "tools/local_ai/u01_boards.py",
+   "seed": null,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U01-EQ-P0",
+   "version": 1,
+   "status": "concept_proposal",
+   "approved": false,
+   "output": "reports/U01/concepts/EQ-P0.webp",
+   "source": "tools/local_ai/u01_boards.py",
+   "seed": null,
+   "license": "Koncepcja własnego projektu, lokalny FLUX.1 Schnell FP8; warunki komponentów w docs/SOURCES.md.",
+   "cost_extra_pln": 0
+  },
+  {
+   "id": "U02-BODY-ORCMALE",
+   "version": 1,
+   "status": "rejected_quality_u02_recovery",
+   "approved": false,
+   "source": ".local/u02/races (neutralna referencja FLUX img2img z DS_RACE_REFERENCE_PACK lub referencja rasy) -> Pixal3D 120k -> tools/blender/u02_character.py body (wycofany pipeline)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/OrcMale/SK_OrcMale.fbx",
+   "height_m": 2.2,
+   "license": "Model wygenerowany lokalnie (Pixal3D, ComfyUI) z pochodnej prywatnej referencji właściciela; obróbka Blender 5.3; 0 zł; warunki wag modeli jak w U01.",
+   "note": "Odrzucone w U02-RECOVERY (remesh+QuadriFlow, prostowanie ramion, re-bake). Zachowane jako materiał roboczy; nie używać jako bazy (D-013)."
+  },
+  {
+   "id": "U02-BODY-ORCFEMALE",
+   "version": 1,
+   "status": "rejected_quality_u02_recovery",
+   "approved": false,
+   "source": ".local/u02/races (neutralna referencja FLUX img2img z DS_RACE_REFERENCE_PACK lub referencja rasy) -> Pixal3D 120k -> tools/blender/u02_character.py body (wycofany pipeline)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/OrcFemale/SK_OrcFemale.fbx",
+   "height_m": 2.05,
+   "license": "Model wygenerowany lokalnie (Pixal3D, ComfyUI) z pochodnej prywatnej referencji właściciela; obróbka Blender 5.3; 0 zł; warunki wag modeli jak w U01.",
+   "note": "Odrzucone w U02-RECOVERY (remesh+QuadriFlow, prostowanie ramion, re-bake). Zachowane jako materiał roboczy; nie używać jako bazy (D-013)."
+  },
+  {
+   "id": "U02-BODY-TROLL",
+   "version": 1,
+   "status": "rejected_quality_u02_recovery",
+   "approved": false,
+   "source": ".local/u02/races (neutralna referencja FLUX img2img z DS_RACE_REFERENCE_PACK lub referencja rasy) -> Pixal3D 120k -> tools/blender/u02_character.py body (wycofany pipeline)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/Troll/SK_Troll.fbx",
+   "height_m": 2.4,
+   "license": "Model wygenerowany lokalnie (Pixal3D, ComfyUI) z pochodnej prywatnej referencji właściciela; obróbka Blender 5.3; 0 zł; warunki wag modeli jak w U01.",
+   "note": "Odrzucone w U02-RECOVERY (remesh+QuadriFlow, prostowanie ramion, re-bake). Zachowane jako materiał roboczy; nie używać jako bazy (D-013)."
+  },
+  {
+   "id": "U02-BODY-HIGHELF",
+   "version": 1,
+   "status": "rejected_quality_u02_recovery",
+   "approved": false,
+   "source": ".local/u02/races (neutralna referencja FLUX img2img z DS_RACE_REFERENCE_PACK lub referencja rasy) -> Pixal3D 120k -> tools/blender/u02_character.py body (wycofany pipeline)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/HighElf/SK_HighElf.fbx",
+   "height_m": 1.95,
+   "license": "Model wygenerowany lokalnie (Pixal3D, ComfyUI) z pochodnej prywatnej referencji właściciela; obróbka Blender 5.3; 0 zł; warunki wag modeli jak w U01.",
+   "note": "Odrzucone w U02-RECOVERY (remesh+QuadriFlow, prostowanie ramion, re-bake). Zachowane jako materiał roboczy; nie używać jako bazy (D-013)."
+  },
+  {
+   "id": "U02-PARTS-ORC",
+   "version": 1,
+   "status": "rejected_quality_u02_recovery",
+   "approved": false,
+   "source": "tools/blender/u02_parts.py (proceduralne fryzury i zarost)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/",
+   "license": "Proceduralne, wygenerowane skryptem projektu; 0 zł.",
+   "note": "Do ponownego dopasowania po nowej bazie (GATE 5)."
+  },
+  {
+   "id": "U02-ITEMS-ORC",
+   "version": 1,
+   "status": "rejected_quality_u02_recovery",
+   "approved": false,
+   "source": "tools/local_ai/u02_factory.py items/itemmesh (FLUX.1 Schnell + Pixal3D, prompty tekstowe) -> tools/blender/u02_items.py",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Equipment/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; warunki wag modeli jak w U01.",
+   "note": "EQ-H2-CHEST-T1, EQ-H2-CHEST, EQ-H2-HELM, EQ-H2-SHOULDER, EQ-W1-AXE (take 2), EQ-W1-SHIELD. Do ponownego dopasowania (GATE 5)."
+  },
+  {
+   "id": "U03-BASE-ORCMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Ork · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig REVISE."
+  },
+  {
+   "id": "U03-BASE-ORCFEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Ork · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen REVISE, wygląd REVISE, rig REVISE."
+  },
+  {
+   "id": "U03-BASE-TROLLMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Troll · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen REVISE, wygląd REVISE, rig REVISE."
+  },
+  {
+   "id": "U03-BASE-TROLLFEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Troll · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen REVISE, wygląd REVISE, rig REVISE."
+  },
+  {
+   "id": "U03-BASE-DWARFMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Krasnolud · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+  },
+  {
+   "id": "U03-BASE-DWARFFEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Krasnolud · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen REVISE, wygląd REVISE, rig PASS."
+  },
+  {
+   "id": "U03-BASE-HIGHELFMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Wysoki elf · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
+  },
+  {
+   "id": "U03-BASE-HIGHELFFEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfFemale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Wysoki elf · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen REVISE, wygląd REVISE, rig PASS."
+  },
+  {
+   "id": "U03-BASE-DARKELFMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DarkElfMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Mroczny elf · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+  },
+  {
+   "id": "U03-BASE-DARKELFFEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DarkElfFemale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Mroczny elf · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
+  },
+  {
+   "id": "U03-BASE-UNDEADMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/UndeadMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Nieumarły · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+  },
+  {
+   "id": "U03-BASE-UNDEADFEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/UndeadFemale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Nieumarły · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen REVISE, wygląd REVISE, rig PASS."
+  },
+  {
+   "id": "U03-BASE-WEREWOLFMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Wilkołak · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen PASS, wygląd REVISE, rig REVISE."
+  },
+  {
+   "id": "U03-BASE-HUMANMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Człowiek · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+  },
+  {
+   "id": "U03-BASE-HUMANFEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Człowiek · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+  },
+  {
+   "id": "U03-BASE-GOBLINMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GoblinMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Goblin · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig REVISE."
+  },
+  {
+   "id": "U03-BASE-GOBLINFEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GoblinFemale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Goblin · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+  },
+  {
+   "id": "U03-BASE-GNOMEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Gnom · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+  },
+  {
+   "id": "U03-BASE-GNOMEFEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Gnom · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
+  },
+  {
+   "id": "U03-BASE-OGREMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Ogr · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd PASS, rig PASS."
+  },
+  {
+   "id": "U03-BASE-MINOTAURMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Minotaur · mężczyzna; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref PASS, gen PASS, wygląd REVISE, rig PASS."
+  },
+  {
+   "id": "U03-BASE-MINOTAURFEMALE",
+   "version": 1,
+   "status": "review_u03",
+   "approved": false,
+   "source": "tools/local_ai/u03_factory.py tile/ref/mesh (wycinek koncepcji GD z DS_RACE_REFERENCE_PACK_V2 -> FLUX.1 Schnell img2img -> Pixal3D 30k/1024) -> tools/local_ai/u03_produce.py (tools/blender/u02_character.py keep)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/",
+   "license": "Wygenerowane lokalnie (FLUX.1 Schnell FP8, Pixal3D); 0 zł; referencje źródłowe prywatne (paczka właściciela/GD, poza Git); warunki wag modeli jak w U01.",
+   "note": "Neutralna baza Minotaur · kobieta; siatka, UV i tekstury generatora bez zmian, rig keep, 7 klipów, 6 tonów (maska), 5 proceduralnych blend shapes twarzy. Status wykonawcy: ref REVISE, gen PASS, wygląd REVISE, rig PASS."
+  },
+  {
+   "id": "U03F-BASE-TROLLMALE",
+   "version": 2,
+   "status": "review_u03f",
+   "approved": false,
+   "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R2",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/TrollMale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Troll · mężczyzna, wersja F2R2; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-TROLLFEMALE",
+   "version": 2,
+   "status": "review_u03f",
+   "approved": false,
+   "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R2",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/TrollFemale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Troll · kobieta, wersja F2R2; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-MINOTAURMALE",
+   "version": 2,
+   "status": "review_u03f",
+   "approved": false,
+   "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R2",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/MinotaurMale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Tauren (minotaur) · mężczyzna, wersja F2R2; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-MINOTAURFEMALE",
+   "version": 2,
+   "status": "review_u03f",
+   "approved": false,
+   "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja F2R3",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/MinotaurFemale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Tauren (minotaur) · kobieta, wersja F2R3; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-WEREWOLFMALE",
+   "version": 1,
+   "status": "review_u03f",
+   "approved": false,
+   "source": "Plansza właściciela (pełna rozdzielczość, prywatna) -> tools/local_ai/u03f_refs.py pose + u03f_anatomy.py (piksele oryginału, bez przerysowania) -> Pixal3D 30k -> tools/blender/u03f_project.py (rzutowanie referencji, bake 2048) -> u03f_clean.py / u03f_topo.py -> tools/local_ai/u03_produce.py keep; orkiestracja tools/local_ai/u03f_run.py, wersja E_proj",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/WerewolfMale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Wilkołak · mężczyzna (dowód metody), wersja E_proj; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-OGREMALE",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OgreMale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Ogr · mężczyzna, F2 (nowa baza P0); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-OGREFEMALE",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OgreFemale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Ogr · kobieta, F2 (nowa baza P0 (wcześniej BLOCKED_REFERENCE)); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-HUMANMALE",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/HumanMale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Człowiek · mężczyzna, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-HUMANFEMALE",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/HumanFemale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Człowiek · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-ORCFEMALE",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OrcFemale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Ork · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-UNDEADMALE",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/UndeadMale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Nieumarły · mężczyzna, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-UNDEADFEMALE",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/UndeadFemale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Nieumarły · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-DWARFFEMALE",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/DwarfFemale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Krasnolud · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-GNOMEMALE",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/GnomeMale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Gnom · mężczyzna, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-BASE-GNOMEFEMALE",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/GnomeFemale/",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Neutralna baza Gnom · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+  },
+  {
+   "id": "U03F-MOD-TAILBULLFOLK",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "tools/blender/u03f_tail.py: składowa ogona wycięta z siatki taurenki F2R3 (UV i tekstura generatora), przeniesiona na rig taurena M, pochylenie 45°, kości Tail1–4 na Hips, wagi wzdłuż osi",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/U03F/TailBullfolk/SK_TailBullfolk.fbx",
+   "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+   "note": "Test modułu ogona: przenikanie przez ciało ≤ 2,7 % wierzchołków (Run). W Unity sprężyna TailSway. approved=false."
+  },
+  {
+   "id": "U03F-MOD-TROLLHAIR",
+   "version": 1,
+   "status": "review_u03_atlas",
+   "approved": false,
+   "source": "tools/blender/u03f_hair.py: proceduralny irokez (9 korzeni × 5 pasm) i pleciona broda, proceduralna tekstura pasm; przypięcie do kości Head",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/U03F/TrollHair/",
+   "license": "Wygenerowane proceduralnie w Blenderze; 0 zł.",
+   "note": "Test potoku modułów włosów i zarostu (0 % przenikania), nie finalna fryzura. approved=false."
+  },
+  {
+   "id": "U03F-ANIM-ORCMALE-TEST",
+   "version": 1,
+   "status": "technical_placeholder",
+   "approved": false,
+   "source": "tools/blender/u03f_orc_anim.py: rig orka U03 + 30 kości palców z segmentacji siatki, IK nóg i lewej ręki na broni, 9 klipów kluczowanych lokalnie, bake; broń testowa jako proste bryły",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OrcMaleAnim/SK_OrcMaleAnim.fbx",
+   "license": "Wygenerowane lokalnie (Blender); 0 zł; bez bibliotek animacji i usług zewnętrznych.",
+   "note": "Test metody animacji (Idle, Walk, Run, Attack1H, Attack2H, CastOffense, CastHeal, Hit, Death). TECHNICAL PLACEHOLDER, nie PRODUCTION READY. approved=false."
+  },
+  {
+   "id": "U04-CRYPT-ALTAR",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (ALTAR): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-ALTAR.png (FLUX lokalnie); źródło HQ .local/u04/blend/ALTAR.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/ALTAR/SM_ALTAR.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_ALTAR.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria prop, obrys [1, 1], 3698 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-ARCH",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (ARCH): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 2048 px; referencja reports/U04/refs/ARC-ARCH.png (FLUX lokalnie); źródło HQ .local/u04/blend/ARCH.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/ARCH/SM_ARCH.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_ARCH.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria arch, obrys [2, 0], 4016 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-BANNER",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (BANNER): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-BANNER.png (FLUX lokalnie); źródło HQ .local/u04/blend/BANNER.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/BANNER/SM_BANNER.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_BANNER.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria wallprop, obrys [0, 0], 4478 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-BARREL",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (BARREL): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-BARREL.png (FLUX lokalnie); źródło HQ .local/u04/blend/BARREL.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/BARREL/SM_BARREL.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_BARREL.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria prop, obrys [0, 0], 1984 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-BRAZIER",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (BRAZIER): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-BRAZIER.png (FLUX lokalnie); źródło HQ .local/u04/blend/BRAZIER.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/BRAZIER/SM_BRAZIER.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_BRAZIER.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria prop, obrys [0, 0], 2730 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-CHEST",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (CHEST): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-CHEST.png (FLUX lokalnie); źródło HQ .local/u04/blend/CHEST.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/CHEST/SM_CHEST.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_CHEST.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria prop, obrys [0, 0], 5446 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-COLUMN",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (COLUMN): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/ARC-COLUMN.png (FLUX lokalnie); źródło HQ .local/u04/blend/COLUMN.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/COLUMN/SM_COLUMN.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_COLUMN.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria column, obrys [1, 1], 1074 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-CORNER",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (CORNER): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/ARC-CORNER.png (FLUX lokalnie); źródło HQ .local/u04/blend/CORNER.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/CORNER/SM_CORNER.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_CORNER.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria corner, obrys [0, 0], 1840 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-CRYSTAL",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (CRYSTAL): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-CRYSTAL.png (FLUX lokalnie); źródło HQ .local/u04/blend/CRYSTAL.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/CRYSTAL/SM_CRYSTAL.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_CRYSTAL.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria prop, obrys [0, 0], 277 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-DAIS",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (DAIS): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 2048 px; referencja reports/U04/refs/ARC-DAIS.png (FLUX lokalnie); źródło HQ .local/u04/blend/DAIS.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/DAIS/SM_DAIS.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_DAIS.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria dais, obrys [4, 4], 15574 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-DOOR",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (DOOR): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/ARC-DOOR.png (FLUX lokalnie); źródło HQ .local/u04/blend/DOOR.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/DOOR/SM_DOOR.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_DOOR.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria door, obrys [2, 0], 6388 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-FLOOR_A",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (FLOOR_A): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/ARC-FLOOR.png (FLUX lokalnie); źródło HQ .local/u04/blend/FLOOR_A.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/FLOOR_A/SM_FLOOR_A.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_FLOOR_A.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria floor, obrys [1, 1], 1176 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-FLOOR_B",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (FLOOR_B): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/ARC-FLOOR.png (FLUX lokalnie); źródło HQ .local/u04/blend/FLOOR_B.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/FLOOR_B/SM_FLOOR_B.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_FLOOR_B.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria floor, obrys [1, 1], 1494 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-FLOOR_C",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (FLOOR_C): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/ARC-FLOOR.png (FLUX lokalnie); źródło HQ .local/u04/blend/FLOOR_C.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/FLOOR_C/SM_FLOOR_C.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_FLOOR_C.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria floor, obrys [1, 1], 1822 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-FLOOR_GRATE",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (FLOOR_GRATE): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-GRATE.png (FLUX lokalnie); źródło HQ .local/u04/blend/FLOOR_GRATE.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/FLOOR_GRATE/SM_FLOOR_GRATE.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_FLOOR_GRATE.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria floor, obrys [1, 1], 2922 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-FLOOR_RAISED",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (FLOOR_RAISED): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/ARC-FLOOR.png (FLUX lokalnie); źródło HQ .local/u04/blend/FLOOR_RAISED.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/FLOOR_RAISED/SM_FLOOR_RAISED.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_FLOOR_RAISED.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria floor, obrys [1, 1], 4204 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-GATE",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (GATE): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/ARC-GATE.png (FLUX lokalnie); źródło HQ .local/u04/blend/GATE.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/GATE/SM_GATE.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_GATE.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria gate, obrys [2, 0], 1876 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-PASSAGE",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (PASSAGE): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 2048 px; referencja reports/U04/refs/ARC-PASSAGE.png (FLUX lokalnie); źródło HQ .local/u04/blend/PASSAGE.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/PASSAGE/SM_PASSAGE.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_PASSAGE.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria passage, obrys [2, 0], 6636 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-PILASTER",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (PILASTER): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/ARC-END.png (FLUX lokalnie); źródło HQ .local/u04/blend/PILASTER.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/PILASTER/SM_PILASTER.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_PILASTER.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria pilaster, obrys [0, 0], 1732 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-PLAQUE",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (PLAQUE): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-PLAQUE.png (FLUX lokalnie); źródło HQ .local/u04/blend/PLAQUE.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/PLAQUE/SM_PLAQUE.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_PLAQUE.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria wallprop, obrys [0, 0], 1238 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-PORTAL",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (PORTAL): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 2048 px; referencja reports/U04/refs/ARC-PORTAL.png (FLUX lokalnie); źródło HQ .local/u04/blend/PORTAL.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/PORTAL/SM_PORTAL.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_PORTAL.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria portal, obrys [3, 0], 16548 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-RUBBLE",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (RUBBLE): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/ARC-RUIN.png (FLUX lokalnie); źródło HQ .local/u04/blend/RUBBLE.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/RUBBLE/SM_RUBBLE.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_RUBBLE.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria prop, obrys [1, 1], 1794 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-SARCOPHAGUS",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (SARCOPHAGUS): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-SARCOPHAGUS.png (FLUX lokalnie); źródło HQ .local/u04/blend/SARCOPHAGUS.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/SARCOPHAGUS/SM_SARCOPHAGUS.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_SARCOPHAGUS.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria prop, obrys [1, 1], 2698 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-STAIRS",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (STAIRS): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 2048 px; referencja reports/U04/refs/ARC-STAIRS.png (FLUX lokalnie); źródło HQ .local/u04/blend/STAIRS.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/STAIRS/SM_STAIRS.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_STAIRS.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria stairs, obrys [2, 2], 4748 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-TORCH",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (TORCH): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 512 px; referencja reports/U04/refs/PRP-TORCH.png (FLUX lokalnie); źródło HQ .local/u04/blend/TORCH.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/TORCH/SM_TORCH.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_TORCH.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria wallprop, obrys [0, 0], 772 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-TRAP_RUNE",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (TRAP_RUNE): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-TRAP-RUNE.png (FLUX lokalnie); źródło HQ .local/u04/blend/TRAP_RUNE.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/TRAP_RUNE/SM_TRAP_RUNE.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_TRAP_RUNE.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria trap, obrys [1, 1], 1286 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-TRAP_SPIKE",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (TRAP_SPIKE): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 1024 px; referencja reports/U04/refs/PRP-TRAP-SPIKE.png (FLUX lokalnie); źródło HQ .local/u04/blend/TRAP_SPIKE.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/TRAP_SPIKE/SM_TRAP_SPIKE.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_TRAP_SPIKE.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria trap, obrys [1, 1], 1836 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-WALL_A",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (WALL_A): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 2048 px; referencja reports/U04/refs/ARC-WALL.png (FLUX lokalnie); źródło HQ .local/u04/blend/WALL_A.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/WALL_A/SM_WALL_A.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_WALL_A.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria wall, obrys [1, 0], 2706 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-WALL_B",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (WALL_B): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 2048 px; referencja reports/U04/refs/ARC-WALL.png (FLUX lokalnie); źródło HQ .local/u04/blend/WALL_B.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/WALL_B/SM_WALL_B.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_WALL_B.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria wall, obrys [1, 0], 2814 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-WALL_NICHE",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (WALL_NICHE): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 2048 px; referencja reports/U04/refs/PRP-NICHE.png (FLUX lokalnie); źródło HQ .local/u04/blend/WALL_NICHE.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/WALL_NICHE/SM_WALL_NICHE.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_WALL_NICHE.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria wall, obrys [1, 0], 8370 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-WALL_RUIN",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/blender/u04_kit.py (WALL_RUIN): proceduralna geometria Blender 5.3, wypalony malarski BaseColor + Normal 2048 px; referencja reports/U04/refs/ARC-RUIN.png (FLUX lokalnie); źródło HQ .local/u04/blend/WALL_RUIN.blend",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/WALL_RUIN/SM_WALL_RUIN.fbx",
+   "prefab": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt/PF_U04_WALL_RUIN.prefab",
+   "license": "Wygenerowane lokalnie (Blender + FLUX Schnell lokalnie); 0 zł; bez assetów stron trzecich.",
+   "note": "Biom krypty U04 (DI-2). Kategoria wall, obrys [1, 0], 3668 tri. Robocze, approved=false: czeka na bramki ART-004 (koncepcja i model)."
+  },
+  {
+   "id": "U04-CRYPT-REFS",
+   "version": 1,
+   "status": "concept",
+   "approved": false,
+   "source": "tools/local_ai/u04_factory.py: FLUX Schnell fp8 lokalnie (ComfyUI), 4 kroki; dziennik promptów i seedów reports/U04/data/refs.json",
+   "output": "reports/U04/refs/ (lokalnie, pełna rozdzielczość); reports/U04/media/refs/*.webp (w repo)",
+   "license": "Wygenerowane lokalnie; 0 zł; inspiracja stylem, bez cudzych assetów, nazw i emblematów.",
+   "note": "37 plików: 13 ARC, 13 PRP (w tym PRP-PLAQUE dorobiona po przeglądzie), 5 MAT + 3 powtórki, 3 SCN. Odrzucone: MAT-STONE (sygnatura), MAT-METAL (kamień), MAT-CLOTH (artefakty). Koncepty robocze do wyboru właściciela."
+  },
+  {
+   "id": "U04-CRYPT-DETAIL",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "tools/local_ai/u04_detail.py: bezszwowe tekstury luminancji z MAT-STONE_t2, MAT-FLAG, MAT-WOOD, MAT-METAL_t2; tkanina proceduralna",
+   "output": ".local/u04/tex/detail_*.png (wejście bake, poza repo)",
+   "license": "Pochodne lokalnych referencji FLUX; 0 zł.",
+   "note": "Detal malarski wypiekany w BaseColor i Normal modułów krypty."
+  }
+ ]
 }

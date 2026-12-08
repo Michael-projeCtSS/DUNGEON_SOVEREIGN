@@ -1,0 +1,126 @@
+[
+ {
+  "asset": "ALTAR",
+  "ref": "PRP-ALTAR"
+ },
+ {
+  "asset": "ARCH",
+  "ref": "ARC-ARCH"
+ },
+ {
+  "asset": "BANNER",
+  "ref": "PRP-BANNER"
+ },
+ {
+  "asset": "BARREL",
+  "ref": "PRP-BARREL"
+ },
+ {
+  "asset": "BRAZIER",
+  "ref": "PRP-BRAZIER"
+ },
+ {
+  "asset": "CHEST",
+  "ref": "PRP-CHEST"
+ },
+ {
+  "asset": "COLUMN",
+  "ref": "ARC-COLUMN"
+ },
+ {
+  "asset": "CORNER",
+  "ref": "ARC-CORNER"
+ },
+ {
+  "asset": "CRYSTAL",
+  "ref": "PRP-CRYSTAL"
+ },
+ {
+  "asset": "DAIS",
+  "ref": "ARC-DAIS"
+ },
+ {
+  "asset": "DOOR",
+  "ref": "ARC-DOOR"
+ },
+ {
+  "asset": "FLOOR_A",
+  "ref": "ARC-FLOOR"
+ },
+ {
+  "asset": "FLOOR_B",
+  "ref": "ARC-FLOOR"
+ },
+ {
+  "asset": "FLOOR_C",
+  "ref": "ARC-FLOOR"
+ },
+ {
+  "asset": "FLOOR_GRATE",
+  "ref": "PRP-GRATE"
+ },
+ {
+  "asset": "FLOOR_RAISED",
+  "ref": "ARC-FLOOR"
+ },
+ {
+  "asset": "GATE",
+  "ref": "ARC-GATE"
+ },
+ {
+  "asset": "PASSAGE",
+  "ref": "ARC-PASSAGE"
+ },
+ {
+  "asset": "PILASTER",
+  "ref": "ARC-END"
+ },
+ {
+  "asset": "PLAQUE",
+  "ref": "PRP-PLAQUE"
+ },
+ {
+  "asset": "PORTAL",
+  "ref": "ARC-PORTAL"
+ },
+ {
+  "asset": "RUBBLE",
+  "ref": "ARC-RUIN"
+ },
+ {
+  "asset": "SARCOPHAGUS",
+  "ref": "PRP-SARCOPHAGUS"
+ },
+ {
+  "asset": "STAIRS",
+  "ref": "ARC-STAIRS"
+ },
+ {
+  "asset": "TORCH",
+  "ref": "PRP-TORCH"
+ },
+ {
+  "asset": "TRAP_RUNE",
+  "ref": "PRP-TRAP-RUNE"
+ },
+ {
+  "asset": "TRAP_SPIKE",
+  "ref": "PRP-TRAP-SPIKE"
+ },
+ {
+  "asset": "WALL_A",
+  "ref": "ARC-WALL"
+ },
+ {
+  "asset": "WALL_B",
+  "ref": "ARC-WALL"
+ },
+ {
+  "asset": "WALL_NICHE",
+  "ref": "PRP-NICHE"
+ },
+ {
+  "asset": "WALL_RUIN",
+  "ref": "ARC-RUIN"
+ }
+]

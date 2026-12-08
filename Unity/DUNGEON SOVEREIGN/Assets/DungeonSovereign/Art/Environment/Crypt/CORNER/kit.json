@@ -1,0 +1,22 @@
+{
+ "category": "corner",
+ "footprint": [
+  0,
+  0
+ ],
+ "pivot": "grid vertex, floor level",
+ "id": "U04-CRYPT-CORNER",
+ "asset": "CORNER",
+ "ref": "ARC-CORNER",
+ "texture": 1024,
+ "tris": 1840,
+ "sockets": [],
+ "materials": [
+  "M_CORNER"
+ ],
+ "parts": {},
+ "seconds": 3.8,
+ "device": "OPTIX",
+ "approved": false,
+ "source": "tools/blender/u04_kit.py (procedural, local, 0 PLN)"
+}

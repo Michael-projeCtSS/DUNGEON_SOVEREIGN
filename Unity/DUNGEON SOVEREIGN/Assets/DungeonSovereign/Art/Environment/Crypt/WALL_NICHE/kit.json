@@ -1,0 +1,22 @@
+{
+ "category": "wall",
+ "footprint": [
+  1,
+  0
+ ],
+ "pivot": "edge midpoint, floor level; room side +Z",
+ "id": "U04-CRYPT-WALL_NICHE",
+ "asset": "WALL_NICHE",
+ "ref": "PRP-NICHE",
+ "texture": 2048,
+ "tris": 8370,
+ "sockets": [],
+ "materials": [
+  "M_WALL_NICHE"
+ ],
+ "parts": {},
+ "seconds": 10.7,
+ "device": "OPTIX",
+ "approved": false,
+ "source": "tools/blender/u04_kit.py (procedural, local, 0 PLN)"
+}

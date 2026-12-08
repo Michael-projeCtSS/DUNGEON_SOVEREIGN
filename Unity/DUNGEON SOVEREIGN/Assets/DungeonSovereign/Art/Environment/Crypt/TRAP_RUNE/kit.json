@@ -1,0 +1,34 @@
+{
+ "category": "trap",
+ "footprint": [
+  1,
+  1
+ ],
+ "pivot": "cell centre, top at 0",
+ "id": "U04-CRYPT-TRAP_RUNE",
+ "asset": "TRAP_RUNE",
+ "ref": "PRP-TRAP-RUNE",
+ "texture": 1024,
+ "tris": 1286,
+ "sockets": [
+  {
+   "kind": "LightArcane",
+   "pos": [
+    0,
+    0,
+    0.6
+   ],
+   "range": 4,
+   "intensity": 1.5
+  }
+ ],
+ "materials": [
+  "M_TRAP_RUNE",
+  "U04_Rune"
+ ],
+ "parts": {},
+ "seconds": 2.7,
+ "device": "OPTIX",
+ "approved": false,
+ "source": "tools/blender/u04_kit.py (procedural, local, 0 PLN)"
+}

@@ -1,0 +1,22 @@
+{
+ "category": "floor",
+ "footprint": [
+  1,
+  1
+ ],
+ "pivot": "cell centre, top at 0",
+ "id": "U04-CRYPT-FLOOR_C",
+ "asset": "FLOOR_C",
+ "ref": "ARC-FLOOR",
+ "texture": 1024,
+ "tris": 1822,
+ "sockets": [],
+ "materials": [
+  "M_FLOOR_C"
+ ],
+ "parts": {},
+ "seconds": 3.6,
+ "device": "OPTIX",
+ "approved": false,
+ "source": "tools/blender/u04_kit.py (procedural, local, 0 PLN)"
+}

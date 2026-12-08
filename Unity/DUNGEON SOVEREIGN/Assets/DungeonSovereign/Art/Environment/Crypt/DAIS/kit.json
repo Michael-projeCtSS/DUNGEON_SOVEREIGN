@@ -1,0 +1,34 @@
+{
+ "category": "dais",
+ "footprint": [
+  4,
+  4
+ ],
+ "pivot": "centre, floor level; top at 0.62 m, 8.66 m across",
+ "id": "U04-CRYPT-DAIS",
+ "asset": "DAIS",
+ "ref": "ARC-DAIS",
+ "texture": 2048,
+ "tris": 15574,
+ "sockets": [
+  {
+   "kind": "LightArcane",
+   "pos": [
+    0,
+    0,
+    1.3
+   ],
+   "range": 9,
+   "intensity": 2.5
+  }
+ ],
+ "materials": [
+  "M_DAIS",
+  "U04_Rune"
+ ],
+ "parts": {},
+ "seconds": 8.2,
+ "device": "OPTIX",
+ "approved": false,
+ "source": "tools/blender/u04_kit.py (procedural, local, 0 PLN)"
+}

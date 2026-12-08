@@ -1,0 +1,668 @@
+[
+  {
+    "id": "ARC-FLOOR",
+    "kind": "prop",
+    "file": "refs/ARC-FLOOR.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840000,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Modular square dungeon floor tile, 2 by 2 metre slab of irregular chunky granite flagstones with thick bevelled edges, dark mortar gaps, a few cracked stones, slight height variation. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "964949a46b60eabc92b6b960b9b1d51020c4a41e519a707839867438581f8c5e",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-WALL",
+    "kind": "prop",
+    "file": "refs/ARC-WALL.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840031,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Modular straight crypt wall segment, tall monumental wall of large irregular chunky granite blocks with heavy bevelled edges, thick base plinth course and a projecting cornice cap on top, shown as a standalone wall piece. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "5eba003926f5c520158620987d4050db8f8762869f9aa11141ad72f8e67228a5",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-CORNER",
+    "kind": "prop",
+    "file": "refs/ARC-CORNER.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840062,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Modular crypt wall corner piece, an L-shaped outer corner of massive granite blocks with a thick square buttress quoin of larger stones at the corner, base plinth and cornice cap. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "2b63247da050207306bb867fb27e376dea5cb026aeed1f7581ea64804fa92e30",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-END",
+    "kind": "prop",
+    "file": "refs/ARC-END.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840093,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Modular crypt wall end cap, a wall segment that ends in a stepped broken-free finished pier of big granite blocks with bevelled quoins, base plinth and cornice. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "b323ba43c3a30e6e8fcd3752c6ccfa0d2198c0d9cdaf293957e1ca81233bf5c8",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-COLUMN",
+    "kind": "prop",
+    "file": "refs/ARC-COLUMN.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840124,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Massive stylized crypt column: square stepped plinth, thick octagonal shaft of stacked stone drums, heavy flared capital with a carved band, chunky and monumental. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "fb1bb9f701ddd1b7a889bbc33bd3b0184c1247f51c0cd9028d59c3cbdcd57fa1",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-ARCH",
+    "kind": "prop",
+    "file": "refs/ARC-ARCH.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840155,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Freestanding pointed gothic stone arch of chunky wedge voussoirs with a big keystone, resting on two thick square piers, monumental crypt architecture piece. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "c1c76e2fda359e59d82ddd2eaa89f289cbe0c67c74a2d4a4f6c83231b405ee82",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-PORTAL",
+    "kind": "prop",
+    "file": "refs/ARC-PORTAL.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840186,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Grand crypt portal: a monumental pointed archway set in a thick wall, deep layered archivolts of granite blocks, carved skull keystone, flanking stone pilasters with iron braziers. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "1b8440e9e2ab0e1c53956894ba795aa6ddab0b3506a3e9084b289fdd5fe1b728",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-DOOR",
+    "kind": "prop",
+    "file": "refs/ARC-DOOR.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840217,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Heavy double crypt door of thick aged oak planks with massive black iron straps, round rivets, big ring handles, pointed arched top, closed. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "8a0fb99d153532e8b28621086d3eb6a6d56496a393ba158d10e79f80bb400283",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-GATE",
+    "kind": "prop",
+    "file": "refs/ARC-GATE.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840248,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Iron portcullis gate: heavy grid of thick black iron bars with spiked bottom tips and riveted crossbars, inside a pointed stone arch frame. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "1c635ef49cd23d9614bcdfcdd5bf2a6f165bfd794e1213fe6313e21184bf8eb8",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-STAIRS",
+    "kind": "prop",
+    "file": "refs/ARC-STAIRS.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840279,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Wide stone staircase of five chunky granite steps with worn rounded edges and thick side walls topped by blocky balustrade caps. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "ffb4acc4226e151e9d369c110b1351a0d081e07cbb44142bd79680f7b34637de",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-DAIS",
+    "kind": "prop",
+    "file": "refs/ARC-DAIS.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840310,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Boss arena dais: a large octagonal raised stone platform with three chunky steps around it, cracked flagstone top, a carved circular rune ring inlaid with faint glowing teal lines. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "5b52c283364b1c183d3e4a4fc06c386e0eae9103d8390e44420b9ee33650b71b",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-RUIN",
+    "kind": "prop",
+    "file": "refs/ARC-RUIN.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840341,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Ruined crypt wall segment: a collapsed broken stone wall with jagged top, missing blocks, fallen granite blocks and rubble heaped at its base, a toppled broken column drum. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "981e3e719e04432120f30fa9f3cc4560c5389bcffa8da398d909da456f2555b0",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "ARC-PASSAGE",
+    "kind": "prop",
+    "file": "refs/ARC-PASSAGE.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840372,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Crypt passage wall: a thick granite wall segment with a wide pointed arched opening through it, deep reveal stones, keystone, used as a doorway between chambers. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "924fe70ef9f52530a017b3cfa831fac31b8ccc16948c66d5cf1d7f7388fe6177",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-TORCH",
+    "kind": "prop",
+    "file": "refs/PRP-TORCH.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840403,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Wall torch: chunky black iron wall bracket with a curled arm holding a thick wooden torch wrapped in cloth, big stylized warm orange flame. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "18fa69389d86df05c113dc2d761a5c86d59aade37b0503516834f9a7bf382721",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-BRAZIER",
+    "kind": "prop",
+    "file": "refs/PRP-BRAZIER.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840434,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Standing iron brazier: wide shallow dark iron bowl with riveted rim on three clawed legs, heaped glowing coals and a big stylized warm flame. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "a2e7c715d8ce6df54cb3fa6a711da753146162a9ab70e44bab14e770ea35d8a5",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-CHEST",
+    "kind": "prop",
+    "file": "refs/PRP-CHEST.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840465,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Treasure chest: chunky rounded-lid chest of thick aged oak planks with heavy dark iron banding, big rivets, reinforced corners and a large lock plate, closed. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "5317a07a601803d1b672727a4d108ed3abbc4d7fa60958c93ae8a3d2c87e7a03",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-BARREL",
+    "kind": "prop",
+    "file": "refs/PRP-BARREL.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840496,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Wooden barrel: fat bulging oak barrel with thick staves and three heavy dark iron hoops, chunky stylized proportions. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "43e356779f20d84c16f0fffe95e6d87687ee0112aa66079891e9e276ee21fbb4",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-BANNER",
+    "kind": "prop",
+    "file": "refs/PRP-BANNER.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840527,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Hanging cloth banner: long deep crimson cloth banner on a black iron rod, swallow-tailed bottom, gold trim border and a simple original stylized bell sigil in the middle. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "95c951e5decaf662808877d763bdbe83498b8528ff9c066047c227fe3770d927",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-CRYSTAL",
+    "kind": "prop",
+    "file": "refs/PRP-CRYSTAL.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840558,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Magic crystal cluster: a cluster of large chunky hexagonal teal-cyan crystals growing from a rocky base, glowing softly from within, faceted stylized shapes. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "bfc4d97ea1f5ccde87733f74556d3e140287fcd3c5539418ed708c2f3a917106",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-SARCOPHAGUS",
+    "kind": "prop",
+    "file": "refs/PRP-SARCOPHAGUS.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840589,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Stone sarcophagus: a massive rectangular granite tomb on a stepped plinth, heavy bevelled lid, carved recessed side panels with simple geometric ornament. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "f9fe980a05e38e6f91213ded15787ac96e07bc11fb6b418e1784d6938f5fb5f6",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-ALTAR",
+    "kind": "prop",
+    "file": "refs/PRP-ALTAR.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840620,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Crypt altar: a heavy stone altar block with a thick overhanging slab top, carved front panel, a shallow stone offering bowl and melted candles. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "4880e79130a5d0d1c78a53066d8b43e35845980adddc8d4bac560472fd524aab",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-GRATE",
+    "kind": "prop",
+    "file": "refs/PRP-GRATE.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840651,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Iron floor grate: a square stone frame holding a heavy black iron grid grate over a dark drain, riveted bars. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "9bc183418928086e76cf8f05f9342136fdfac2f6a541b9d7dc734da999f9f852",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-NICHE",
+    "kind": "prop",
+    "file": "refs/PRP-NICHE.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840682,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Burial wall niche: a deep pointed arched niche cut into granite blocks, with stacked old bones and two skulls resting inside on a stone shelf. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "e33d7c9251bf1629f643fce3ea611049b6c3ba367feb0948bf980681671d0609",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-TRAP-SPIKE",
+    "kind": "prop",
+    "file": "refs/PRP-TRAP-SPIKE.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840713,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Mechanical spike trap: a square stone floor plate with a grid of holes and sharp black iron spikes thrusting up out of it, a pressure plate trap. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "60c443c99a2f9f7e336a61436ef173f01d29ded4b18807a14cec67304e1bb602",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-TRAP-RUNE",
+    "kind": "prop",
+    "file": "refs/PRP-TRAP-RUNE.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840744,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Magic rune trap: a circular stone floor plate engraved with a ring of glowing teal arcane runes and a glowing glyph circle, faint magical light rising. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "77836bb8baa385781756b21b781e662f7d16e426070277a74663539db2242ed3",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "MAT-STONE",
+    "kind": "swatch",
+    "file": "refs/MAT-STONE.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840775,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Hand-painted stylized granite stone surface texture, cool blue-grey with subtle green moss tint, chiselled facets, painted chips and small cracks, broad brush strokes. Seamless flat orthographic top-down texture swatch filling the whole square frame edge to edge, even diffuse lighting, no perspective, no shadows from objects, no vignette. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "3ef90ea8f222dc439cb1b8a3672b4795bca3cc284822c5afb72a99e89417992a",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "MAT-FLAG",
+    "kind": "swatch",
+    "file": "refs/MAT-FLAG.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840806,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Hand-painted stylized flagstone surface texture, worn cool grey stone with lighter painted edges, small cracks and faint dirt, broad brush strokes. Seamless flat orthographic top-down texture swatch filling the whole square frame edge to edge, even diffuse lighting, no perspective, no shadows from objects, no vignette. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "be443ccb079dded928171ce14a88d5b3f6e7101aa43ad0a06ff2b390daf43456",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "MAT-WOOD",
+    "kind": "swatch",
+    "file": "refs/MAT-WOOD.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840837,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Hand-painted stylized aged oak wood plank texture, warm brown with dark grain lines and painted highlights, broad brush strokes. Seamless flat orthographic top-down texture swatch filling the whole square frame edge to edge, even diffuse lighting, no perspective, no shadows from objects, no vignette. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "4075b4cedf0314cf5a4f4ee891cc7346ee1f3c35818548d02a03e858fb7f29f6",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "MAT-METAL",
+    "kind": "swatch",
+    "file": "refs/MAT-METAL.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840868,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Hand-painted stylized dark wrought iron texture, blue-black with painted scratches and soft rust spots, broad brush strokes. Seamless flat orthographic top-down texture swatch filling the whole square frame edge to edge, even diffuse lighting, no perspective, no shadows from objects, no vignette. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "3fa4a7fc0e6a2eb6bae3dea8b56ac63c3d6d31a90211eb993af7afdedc7db26d",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "MAT-CLOTH",
+    "kind": "swatch",
+    "file": "refs/MAT-CLOTH.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840899,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Hand-painted stylized heavy woven crimson cloth texture with subtle weave and soft folds, broad brush strokes. Seamless flat orthographic top-down texture swatch filling the whole square frame edge to edge, even diffuse lighting, no perspective, no shadows from objects, no vignette. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "f561a55e299ec02b802d93873f615bbdea05824beb0ebdc9b8463b2dab3d80cf",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "SCN-ENTRY",
+    "kind": "world",
+    "file": "refs/SCN-ENTRY.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840930,
+    "steps": 4,
+    "size": [
+      1344,
+      768
+    ],
+    "prompt": "Dungeon entrance hall of a sunken crypt seen from a high three-quarter strategy camera: stone stairs descending to a monumental pointed portal, flanking braziers, banners, warm firelight pools against cool blue shadows. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "e26a73b374b39a25cd2ee0b189c104a27e82dd3f58f1a3134d1e73d9c2f5a928",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "SCN-CORRIDOR",
+    "kind": "world",
+    "file": "refs/SCN-CORRIDOR.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840961,
+    "steps": 4,
+    "size": [
+      1344,
+      768
+    ],
+    "prompt": "Crypt gallery corridor seen from a high three-quarter strategy camera: flagstone floor, walls lined with burial niches and sarcophagi, wall torches every few metres, a spike trap, readable floor space, warm torch pools and cool shadows. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "ff9406f6483c83892108fde869d5523b367c0ff685efa96bd225f540c05d576a",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "SCN-BOSS",
+    "kind": "world",
+    "file": "refs/SCN-BOSS.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840992,
+    "steps": 4,
+    "size": [
+      1344,
+      768
+    ],
+    "prompt": "Crypt boss chamber seen from a high three-quarter strategy camera: large hall with massive columns, an octagonal rune dais in the centre glowing teal, magic crystal clusters, braziers, treasure chests, a party of five adventurers entering, readable silhouettes, dramatic but clear light. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "5edd643ccdc1ff470ac2278ce0dce3774a1feb0e3c79caf6177efb303b660894",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "MAT-STONE",
+    "kind": "swatch",
+    "file": "refs/MAT-STONE_t2.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 841775,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Hand-painted stylized granite stone surface texture, cool blue-grey with subtle green moss tint, chiselled facets, painted chips and small cracks, broad brush strokes. Seamless flat orthographic top-down texture swatch filling the whole square frame edge to edge, even diffuse lighting, no perspective, no shadows from objects, no vignette. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "d70e5eb34cd1d6580640b4dd05e1167737b4e7e25b7d2bee074da79355877b1a",
+    "paid_pln": 0,
+    "take": 2,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "MAT-METAL",
+    "kind": "swatch",
+    "file": "refs/MAT-METAL_t2.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 841868,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Hand-painted stylized dark wrought iron metal plate texture, smooth blue-black forged metal surface with soft brushed highlights, small scratches and faint rust, no stones, no bricks, no cracks, broad brush strokes. Seamless flat orthographic top-down texture swatch filling the whole square frame edge to edge, even diffuse lighting, no perspective, no shadows from objects, no vignette. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "69a3dd135bbe1a222db2a3734f6f5312b9a358b4d113161548564e695bdbd02c",
+    "paid_pln": 0,
+    "take": 2,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "MAT-CLOTH",
+    "kind": "swatch",
+    "file": "refs/MAT-CLOTH_t2.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 841899,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Hand-painted stylized heavy crimson wool cloth texture, uniform fine weave, soft fabric, no folds, no tears, no objects, broad brush strokes. Seamless flat orthographic top-down texture swatch filling the whole square frame edge to edge, even diffuse lighting, no perspective, no shadows from objects, no vignette. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "cfe763da4146ff73dd4925ae013a75a052eafc378b440281552a13ad993b6736",
+    "paid_pln": 0,
+    "take": 2,
+    "direction": "U01 DI-2 Galeria krypty"
+  },
+  {
+    "id": "PRP-PLAQUE",
+    "kind": "prop",
+    "file": "refs/PRP-PLAQUE.png",
+    "model": "flux1-schnell-fp8.safetensors",
+    "workflow": "flux_concept_api.json",
+    "seed": 840713,
+    "steps": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "prompt": "Carved stone memorial wall plaque: a thick rectangular granite slab with a bevelled raised border, a deep relief of a simple original bell emblem in the middle, a carved bar above it, four black iron corner clamps with round bolts. Single isolated game asset, centred, whole object visible with margin, three-quarter view from slightly above, plain flat neutral mid-grey studio backdrop, soft even light with a warm key and cool fill. Palette: cold blue-grey granite, mossy green-grey tint, dark iron, aged oak, warm amber firelight accents. Stylized hand-painted heroic high fantasy game art, chunky exaggerated proportions, thick bevelled shapes, bold readable silhouette, broad painterly gouache brushwork with hand-painted highlights on edges and dark occlusion in cracks, matte surfaces, no plastic shine. Original design, no text, no letters, no logo, no watermark, no border, no UI, no characters.",
+    "sha256": "9597e2a8a4e1c0bec222fab6f5e3c46127fae7d3c3749ef64628c88bf2dde317",
+    "paid_pln": 0,
+    "take": 1,
+    "direction": "U01 DI-2 Galeria krypty"
+  }
+]

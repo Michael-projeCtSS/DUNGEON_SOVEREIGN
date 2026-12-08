@@ -1,0 +1,22 @@
+{
+ "category": "stairs",
+ "footprint": [
+  2,
+  2
+ ],
+ "pivot": "footprint centre, floor level; rises 1.2 m toward +Z",
+ "id": "U04-CRYPT-STAIRS",
+ "asset": "STAIRS",
+ "ref": "ARC-STAIRS",
+ "texture": 2048,
+ "tris": 4748,
+ "sockets": [],
+ "materials": [
+  "M_STAIRS"
+ ],
+ "parts": {},
+ "seconds": 14.1,
+ "device": "OPTIX",
+ "approved": false,
+ "source": "tools/blender/u04_kit.py (procedural, local, 0 PLN)"
+}

@@ -57,7 +57,7 @@ Osobny backlog (poza bieżącą iteracją):
 - **Szkielety digitigrade/kopyt:** nogi taurenów na szkielecie humanoidalnym.
 Następne: logowanie Unity Hub → Race Lab U03F, ujęcia, lineup, testy (LODGroup U02 w PlayMode); potem wilkołaczka, wilkołak, ogrzyca, ogr tym samym pipeline.
 
-## U03-ATLAS · 24 bazy, moduły, test animacji · do odbioru
+## U03-ATLAS · 24 bazy, moduły, test animacji · zamknięty (GD: ACCEPT_WORKING, 08.12.2026)
 Zrobione:
 - Character Atlas `Scenes/Lab/U03_CharacterAtlas.unity`: 24 sloty, najlepsza wersja każdej bazy, jawny znacznik brakującej wilkołaczki, linijka wysokości, widoki przód/bok/tył, zoom strategiczny/taktyczny/bliski/twarz bez limitu, klipy, tony, warianty twarzy.
 - Bazy F2 w Unity:
@@ -81,11 +81,19 @@ Otwarte (osobny backlog):
 - **Ogry:** dłonie, twarz kreskówkowa, plama na plecach ogrzycy; nowa referencja malowana jak plansze właściciela.
 - **Wysokie elfy M/K:** nowa referencja (miękka twarz, wtopione białe włosy elfki).
 - **Krasnolud M, mroczne elfy, gobliny:** tekstura 1024; odświeżenie F2 po akceptacji kierunku.
+- **Orczyca:** sylwetka zbyt ludzka, kucyk w siatce.
+- **Zdeformowane dłonie** (ogry, nieumarła, krasnoludka) i **tekstury** (miękkie twarze, smugi).
+- **Materiały skóry i futra:** dopracowanie shadera (subsurface, futro).
+- **Produkcyjne fryzury i zarost** jako moduły (z referencji, nie proceduralne pasma).
+- **Kości anatomii ras:** digitigrade wilkołaka, palce wszystkich baz, ogon i uszy.
+Wszystkie obecne klipy: TECHNICAL PLACEHOLDER. Atlasu nie regenerujemy (decyzja GD).
 
-## U04 · modularne środowisko lochów · przygotowane, NIE rozpoczęte
-Zakres do potwierdzenia przez GD i właściciela przed startem:
-1. Wybór biomu i lochu z koncepcji U01 (3 biomy, 3 wejścia, 3 wnętrza).
-2. ART-004 dla modułów: referencje produkcyjne kafli (podłoga 2×2 m, ściana, narożnik, drzwi, schody, filar, łuk), siatka w metrach, wspólna paleta.
-3. Unity: prefaby modułów na siatce 2 m, kolizje, NavMesh, oświetlenie komnaty i kamera 2.5D z U02. Test skali z bazami Atlasu (ogr 2,6 m i gnom 1,1 m przechodzą przez drzwi).
-4. Wymagania: zero płatnych API, jedna instancja renderu, raport `reports/U04/`.
-Punkt startu: `Scenes/Lab/U03_CharacterAtlas.unity` (skala postaci), `StrategyCameraController` (kamera), koncepcje U01 (`reports/U01`).
+## U04 · modularne środowisko lochów · DO ODBIORU (08.12.2026)
+Zrobione: 31 modułów krypty DI-2 (siatka 2 m, prefaby, kolizje, gniazda świateł), scena `Scenes/Dungeon/U04_CryptDemo.unity` (wejście, korytarz, komnata boczna, komnata bossa, drużyna 5 + boss), kamera 2.5D z ukrywaniem ścian, testy U04CryptTests 10/10, raport `reports/U04/`.
+Otwarte:
+1. Próba biblioteki Quaternius UAL 1 + 2 na 6 rasach (NOT RUN: pobranie przez właściciela → `U04AnimLibraryBuilder.BuildCatalog()` + `Trial()`; nagranie; ocena człowieka; korekty szkieletów ras).
+2. Bramki ART-004 krypty (CRYPT-STYLE, CRYPT-KIT) – decyzja właściciela.
+3. Poprawki z porównania ref ↔ model: płomienie pochodni i koksowników jako VFX (cząsteczki), gęstsza grupa kryształów, okucia i rama drzwi, szczyt łuku, proporzec zamiast prostokątnego sztandaru.
+4. Sklepienie/sufit i LOD dla bliskiej kamery; warianty ścian (spękane, z korzeniami), dodatkowe pułapki.
+5. NavMesh (pakiet AI Navigation – instalacja po zgodzie).
+6. Narzędzie budowy lochów przez gracza na `DungeonGrid` (później, po vertical slice).

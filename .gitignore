@@ -71,3 +71,12 @@ exports/
 /reports/U03/private/
 /reports/U03F/private/
 /reports/U03-ATLAS/private/
+
+# U04: third-party animation library files stay local until licence review; U04 private material
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Animation/Library/
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Animation/Library.meta
+/reports/U04/private/
+/inbox/anim/
+/reports/U04/refs/
+/reports/U04/unity/
+/reports/U04/compare/

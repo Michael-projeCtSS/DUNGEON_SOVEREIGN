@@ -1,0 +1,35 @@
+{
+ "category": "prop",
+ "footprint": [
+  0,
+  0
+ ],
+ "pivot": "base centre, floor level",
+ "id": "U04-CRYPT-BRAZIER",
+ "asset": "BRAZIER",
+ "ref": "PRP-BRAZIER",
+ "texture": 1024,
+ "tris": 2730,
+ "sockets": [
+  {
+   "kind": "LightWarm",
+   "pos": [
+    0,
+    0,
+    1.4
+   ],
+   "range": 9,
+   "intensity": 4.0
+  }
+ ],
+ "materials": [
+  "M_BRAZIER",
+  "U04_Ember",
+  "U04_Flame"
+ ],
+ "parts": {},
+ "seconds": 3.3,
+ "device": "OPTIX",
+ "approved": false,
+ "source": "tools/blender/u04_kit.py (procedural, local, 0 PLN)"
+}

@@ -92,3 +92,10 @@ Po zatwierdzeniu 2D pierwsza próba techniczna powinna łączyć jedno ciało, d
 - `U03RaceLabBuilder.ZeroBlendShapes`: FBX z Blendera trafia do Unity z wagą 100 dla każdego shape key. Prefaby bazowe mają teraz wszystkie Face_* = 0 (twarz Standard). Test: `BasePrefabsShowTheStandardFace`.
 - `U03RaceLabBuilder.FitSkinnedBounds`: `localBounds` każdego SkinnedMeshRenderer jest dopasowywane do siatki w pozie bind (w przestrzeni rootBone, zapas 25 % przekątnej). Test: `SkinnedBoundsContainTheBindPoseMesh`.
 - Odświeżenie F2 baz U03: `u03f_run.py build <base> <ta sama referencja> --tag F2`, ocena przed/po, `promote` tylko przy realnej poprawie (`reports/U03-ATLAS/data/f2_refresh.json`).
+
+## U04 · moduły lochów, kamera, katalog animacji
+- Standard modułów (siatka 2 m, pivoty, kolizje, gniazda): docs/ENVIRONMENT.md. Runtime: `DungeonModule` + `DungeonGrid` (przyciąganie dla przyszłego budowania przez gracza), `WallCutaway` (moduły zasłaniające renderują tylko cień), `TorchFlicker`, `DungeonDemoHud`.
+- Editor: `EnvironmentArtPostprocessor` (FBX krypty), `U04CryptBuilder.BuildKit()` (materiały, prefaby, kolizje, światła z gniazd) i `BuildDemo()` (scena z modułów, światło, post-processing, kamera). Warstwy 8 `DungeonFloor`, 9 `DungeonWall`.
+- Cienie rzucają tylko koksowniki. Pomiar w U04: cienie wszystkich 52 świateł punktowych → 6,19 ms / 16,6 M tri w widoku bossa, po zmianie ok. 2,3 ms / 6,3 M tri (Editor Play Mode, RTX 5080).
+- Animacje: `AnimationCatalog` (logiczny ruch → klip Humanoid, niezależny od rasy), `RaceAnimationProfile` (poprawki per rasa poza katalogiem), `AnimationLibraryPostprocessor` (biblioteki w `Art/Animation/Library/`, lokalnie poza Git do kontroli licencji), `U04AnimLibraryBuilder` (mapowanie nazw, `AC_Library`, próba na 6 rasach z pomiarem stóp, bioder i zasięgu ręki).
+- Testy: `U04CryptTests` (kontrakt, wymiary, siatka, kolizje, ogr w przejściach, trasa drużyny, rekwizyty vs ściany, kamera), `U04AnimLibraryTests` (Ignored bez biblioteki).

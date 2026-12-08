@@ -1,0 +1,28 @@
+{
+ "category": "prop",
+ "footprint": [
+  1,
+  1
+ ],
+ "pivot": "base centre, floor level",
+ "parts": {
+  "Lid": [
+   0,
+   0,
+   1.18
+  ]
+ },
+ "id": "U04-CRYPT-SARCOPHAGUS",
+ "asset": "SARCOPHAGUS",
+ "ref": "PRP-SARCOPHAGUS",
+ "texture": 1024,
+ "tris": 2698,
+ "sockets": [],
+ "materials": [
+  "M_SARCOPHAGUS"
+ ],
+ "seconds": 3.2,
+ "device": "OPTIX",
+ "approved": false,
+ "source": "tools/blender/u04_kit.py (procedural, local, 0 PLN)"
+}

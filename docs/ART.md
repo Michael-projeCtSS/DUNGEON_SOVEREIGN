@@ -70,3 +70,10 @@ Modele U02 odrzucone jakościowo. U01 jest minimalnym punktem odniesienia, nie m
   - Test metody na orku pokazuje czytelne fazy ataku i czaru, pięść na broni i otwarte dłonie przy czarach. Nadal nie jest to jakość produkcyjna.
   - Rekomendacja i audyt licencji: `docs/ANIMATION_AUDIT.md`.
 - Wilkołaczka BLOCKED: brak referencji. Zakaz generowania „kobiet z wilczą głową”.
+
+## U04 · krypta DI-2, modularne lochy · 08.12.2026
+- Kierunek: U01 DI-2 „Galeria krypty”, stylizowane heroiczne fantasy z malarskimi teksturami, inspiracja stylem bez cudzych assetów i emblematów. Paleta: chłodny niebieskoszary granit z mchem, ciemne żelazo, stary dąb, ciepłe płomienie, turkusowa magia.
+- 37 referencji FLUX (lokalnie, 0 zł): moduły, rekwizyty, materiały, plansze nastroju. Odrzucone: MAT-STONE (sygnatura), MAT-METAL (kamień), MAT-CLOTH (artefakty).
+- Malarski wygląd bez ręcznego malowania: detal z referencji materiałów × zmienność kamień po kamieniu × AO × rozjaśnione krawędzie × mech → bake BaseColor + Normal. Smoothness 0,14 (bez plastiku).
+- Bramki ART-004: referencje i modele krypty powstały w trybie autonomicznym zlecenia GD i NIE zostały wybrane przez właściciela przed modelowaniem. Obie bramki są otwarte (wybory CRYPT-STYLE i CRYPT-KIT w raporcie U04).
+- Różnice referencja ↔ model zapisane w raporcie: płomienie (bryły emisyjne zamiast VFX), mniej kryształów, prostsze okucia drzwi, łuk bez szczytu. Standard modułów: docs/ENVIRONMENT.md.

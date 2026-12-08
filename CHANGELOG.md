@@ -1,5 +1,15 @@
 # Historia zmian
 
+## U04 · Krypta: modularne lochy i kamera 2.5D · 08.12.2026
+
+- 31 modułów krypty DI-2 z generatora `tools/blender/u04_kit.py`: podłogi, ściany, narożnik, pilaster, kolumna, łuk, przejście, portal, drzwi, krata, schody, podest bossa, 12 rekwizytów, 2 pułapki. Każdy z osobną referencją FLUX, źródłem HQ, prefabem i materiałem (malarski bake BaseColor + Normal), approved=false.
+- Standard modułów `docs/ENVIRONMENT.md`: siatka 2 m, pivoty, przyciąganie (`DungeonGrid`), części ruchome z zawiasami, gniazda świateł, kolizje.
+- Scena demo `Scenes/Dungeon/U04_CryptDemo.unity`: dziedziniec z portalem, hala, korytarz z niszami i pułapką, komnata boczna z drzwiami i podwyższeniem, komnata bossa z podestem runicznym; drużyna 5 baz + ogr-boss; ciepłe i chłodne światło, bloom, ACES.
+- Kamera 2.5D: obrót 360°, zoom 0,8–90 m bez limitu, ukrywanie zasłaniających ścian (`WallCutaway`). Nagranie mp4 z Play Mode, pomiar wydajności.
+- Naprawy wykryte testami i przeglądem: fazowanie gubiło materiał lic kamieni (czarne bloki), kolizje drzwi i kraty zamykały otwory, rekwizyty w ścianach, krata ponad murem, rdzeń schodów zasłaniał stopnie, podkład portalu zamykał otwór, cienie wszystkich świateł punktowych (koszt ×3).
+- Katalog animacji niezależny od ras i próba retargetingu biblioteki Quaternius UAL przygotowane; próba NOT RUN do czasu pobrania plików przez właściciela.
+- Raport `reports/U04/index.html`, paczka `exports/review/U04_REVIEW.zip`.
+
 ## U03-ATLAS · 24 bazy, moduły i test animacji · 08.12.2026
 
 - Character Atlas `Scenes/Lab/U03_CharacterAtlas.unity`: 24 sloty (23 bazy + czerwony znacznik wilkołaczki), linijki 0–3 m, wspólne światło, widoki przód/bok/tył, zoom strategiczny/taktyczny/bliski/twarz bez sztucznego limitu, klipy, tony, warianty twarzy.

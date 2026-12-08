@@ -1,0 +1,22 @@
+{
+ "category": "portal",
+ "footprint": [
+  3,
+  0
+ ],
+ "pivot": "edge triple centre, floor level; opening 3.4 x 5.0 m",
+ "id": "U04-CRYPT-PORTAL",
+ "asset": "PORTAL",
+ "ref": "ARC-PORTAL",
+ "texture": 2048,
+ "tris": 16548,
+ "sockets": [],
+ "materials": [
+  "M_PORTAL"
+ ],
+ "parts": {},
+ "seconds": 12.0,
+ "device": "OPTIX",
+ "approved": false,
+ "source": "tools/blender/u04_kit.py (procedural, local, 0 PLN)"
+}
