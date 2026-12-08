@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1175567d8950d5648a28997b7aaae905, type: 3}
+  m_Name: legend_elemental_chief
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.World.LegendaryCharacterDefinition
+  id: legend_elemental_chief
+  archetype: "W\xF3dz \u017Bywio\u0142\xF3w"
+  workingName: Grombrak Skalna Burza
+  raceId: stone_giant
+  cultureId: volcanic_forge
+  factionId: elemental_clans
+  summary: "W\xF3dz o sk\xF3rze z kamienia i magmy, kt\xF3ry rozmawia z burz\u0105 i ziemi\u0105. Prowadzi klany \u017Cywio\u0142\xF3w przeciw tym, kt\xF3rzy dr\u0105\u017C\u0105 g\xF3ry."
+  personality:
+  - "gwa\u0142towny"
+  - dumny
+  goals:
+  - "zatrzyma\u0107 kopanie loch\xF3w pod \u015Bwi\u0119tymi g\xF3rami"
+  beliefs:
+  - "g\xF3ra pami\u0119ta"
+  signatureEquipment:
+  - "kostur z kr\u0105\u017C\u0105cymi g\u0142azami"
+  - "p\u0142aszcz z chmur burzowych"
+  signatureAbilities:
+  - "wstrz\u0105s ziemi"
+  - "piorunowy p\u0142aszcz"
+  politicalWeight: 6
+  militaryWeight: 8
+  visualIdentity: "Masywna sylwetka z p\u0119kni\u0119ciami magmy i burzow\u0105 peleryn\u0105. Nie ork, bez m\u0142ota i wilka."
+  bossDefinitionId: 
+  domainId: 
+  conceptApproved: 0

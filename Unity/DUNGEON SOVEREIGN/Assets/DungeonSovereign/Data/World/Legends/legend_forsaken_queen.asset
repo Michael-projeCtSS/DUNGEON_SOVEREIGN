@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1175567d8950d5648a28997b7aaae905, type: 3}
+  m_Name: legend_forsaken_queen
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.World.LegendaryCharacterDefinition
+  id: legend_forsaken_queen
+  archetype: "Kr\xF3lowa Opuszczonych"
+  workingName: Mirela z Porcelanowej Maski
+  raceId: undead_human
+  cultureId: abandoned_city
+  factionId: the_forsaken
+  summary: "Nieumar\u0142a kr\xF3lowa miasta umar\u0142ych, kt\xF3re odrzuci\u0142o zar\xF3wno \u017Cywych, jak i Kr\xF3la \u015Amierci. Gra o w\u0142asn\u0105 niezale\u017Cno\u015B\u0107."
+  personality:
+  - wyrafinowana
+  - nieufna
+  - "pami\u0119tliwa"
+  goals:
+  - "wolno\u015B\u0107 swojego ludu od ka\u017Cdego w\u0142adcy"
+  beliefs:
+  - "zdrada jest walut\u0105"
+  signatureEquipment:
+  - "ber\u0142o-kandelabr"
+  - porcelanowa maska
+  - "korona z czarnych cierni i pere\u0142"
+  signatureAbilities:
+  - "dworska kl\u0105twa"
+  - "\u015Bwiece \u017Ca\u0142obne"
+  politicalWeight: 9
+  militaryWeight: 6
+  visualIdentity: "Smuk\u0142a kr\xF3lowa w podartej dworskiej sukni z wysokim koronkowym ko\u0142nierzem i p\xF3\u0142mask\u0105 z porcelany. Bez kaptura, bez \u0142uku, nie elfka."
+  bossDefinitionId: 
+  domainId: 
+  conceptApproved: 0

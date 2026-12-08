@@ -107,3 +107,17 @@ MonoBehaviour:
     prefab: {fileID: 8872950379325869794, guid: 390484a2b9574464a92e89061522702d, type: 3}
   - key: Environment/Crypt/PF_U04_WALL_RUIN
     prefab: {fileID: 2876972787972430338, guid: ad340329cda2e7e4c867b00a2db48471, type: 3}
+  - key: VFX/PF_VFX_DUST
+    prefab: {fileID: 6944989791484247447, guid: 0958219293c56df439423642faa680e5, type: 3}
+  - key: VFX/PF_VFX_FIRE
+    prefab: {fileID: 5319584159863061015, guid: 8e1627053e59b5248a35fd31e39cfad3, type: 3}
+  - key: VFX/PF_VFX_MIST
+    prefab: {fileID: 1289367780551039682, guid: f3305c3932f8e7f49b5a3841ae7fb8bc, type: 3}
+  - key: VFX/PF_VFX_NECROMANCY
+    prefab: {fileID: 3833177680998619262, guid: c6bea9424fce13b40acd702e558fc41d, type: 3}
+  - key: VFX/PF_VFX_RUNES
+    prefab: {fileID: 2759500973702271782, guid: 4aec6b9bb3188a5478b282f593df25d2, type: 3}
+  - key: VFX/PF_VFX_SMOKE
+    prefab: {fileID: 1828687714252204448, guid: d4c7f9f05d9058748baeef35dfce59ec, type: 3}
+  - key: VFX/PF_VFX_SPARKS
+    prefab: {fileID: 5916959816997761752, guid: b70aec6856856e24580b6bf75f215e8c, type: 3}

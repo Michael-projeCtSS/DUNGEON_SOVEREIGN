@@ -17,6 +17,8 @@ namespace DungeonSovereign.Architect.View
         public ArchitectPrefabs prefabs;
         public bool showLinks = true;
         public bool showUnits = true;
+        public bool showEffects = true;
+        public readonly Dictionary<string, List<Transform>> roomEffects = new();   // room id -> VFX instances
 
         public Transform Root { get; private set; }
         public LayoutGeometry Geometry { get; private set; }
@@ -44,7 +46,7 @@ namespace DungeonSovereign.Architect.View
         public void Clear()
         {
             if (Root != null) { if (Application.isPlaying) Destroy(Root.gameObject); else DestroyImmediate(Root.gameObject); }
-            Root = null; rooms.Clear(); lockVisuals.Clear(); groupObjects.Clear(); bossObjects.Clear(); walls.Clear(); ModuleCount = 0;
+            Root = null; rooms.Clear(); roomEffects.Clear(); lockVisuals.Clear(); groupObjects.Clear(); bossObjects.Clear(); walls.Clear(); ModuleCount = 0;
         }
 
         public void Build(DungeonLayout layout, ExpeditionState expedition = null)
@@ -65,6 +67,41 @@ namespace DungeonSovereign.Architect.View
             BuildContent(layout);
             if (showUnits) BuildUnits(layout);
             if (showLinks) BuildLinks(layout);
+            if (showEffects) BuildEffects(layout);
+        }
+
+        // ------------------------------------------------------------------ VFX: ambience and visible synergy effects
+        void Fx(string id, Vector3 pos, string roomId, Transform parent, float scale = 1f)
+        {
+            var t = Spawn(prefabs.Effect(id), pos, 0, parent, $"VFX {id}");
+            if (t == null) return;
+            t.localScale = Vector3.one * scale;
+            if (!roomEffects.TryGetValue(roomId, out var l)) roomEffects[roomId] = l = new();
+            l.Add(t);
+        }
+
+        void BuildEffects(DungeonLayout layout)
+        {
+            var fx = Group("Effects");
+            fx.gameObject.AddComponent<Unity.AI.Navigation.NavMeshModifier>().ignoreFromBuild = true;
+            var fed = new HashSet<string>(Synergies.results.Where(x => x.IsActive && x.def.effects.Any(e => e.kind is EffectKind.Reinforcements or EffectKind.UnlockUnit
+                                   or EffectKind.UnlockElite or EffectKind.BossAbility)).SelectMany(x => x.matches.SelectMany(m => m)));
+            foreach (var r in Geometry.rooms.Values)
+            {
+                var c = Centre(r);
+                if (!r.IsCorridor && r.cells.Count >= 4) Fx("DUST", c, r.Id, fx, Mathf.Clamp(Mathf.Sqrt(r.cells.Count) / 3.5f, 0.6f, 1.6f));
+                foreach (var kv in r.cells.Where(k => k.Value == CellKind.Chasm)) Fx("MIST", GridMath.CellCenter(kv.Key) + Vector3.down * 2.5f, r.Id, fx, 0.4f);
+                if (r.RoomType is "crypt" or "sanctuary" or "ritual_chamber") Fx("MIST", c, r.Id, fx, 0.7f);
+                if (r.RoomType == "forge") { Fx("FIRE", c + new Vector3(0.6f, 0, 0.6f), r.Id, fx); Fx("SMOKE", c + new Vector3(0.6f, 1.2f, 0.6f), r.Id, fx); Fx("SPARKS", c + new Vector3(-0.6f, 0.9f, 0), r.Id, fx); }
+                bool necro = r.inst.specializationId is "necromancy" or "soul_magic" || (fed.Contains(r.Id) && r.RoomType is "crypt" or "boss_arena" or "sanctuary" or "ritual_chamber");
+                if (necro) Fx("NECROMANCY", c + Vector3.up * 0.05f, r.Id, fx);
+            }
+            foreach (var inst in layout.rooms)
+            {
+                if (!Geometry.rooms.TryGetValue(inst.id, out var r)) continue;
+                foreach (var p in inst.placements.Where(p => p.defId is "ritual_circle" or "rune_trap"))
+                    Fx("RUNES", r.LocalToWorld(p.local) + Vector3.up * 0.06f, r.Id, fx, p.defId == "rune_trap" ? 0.6f : 1f);
+            }
         }
 
         Transform Group(string name) { var t = new GameObject(name).transform; t.SetParent(Root, false); return t; }

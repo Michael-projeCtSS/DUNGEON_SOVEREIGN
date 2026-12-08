@@ -28,6 +28,7 @@ namespace DungeonSovereign.EditorTools
             foreach (var b in cat.bosses) if (!string.IsNullOrEmpty(b.prefabPath)) keys.Add(b.prefabPath);
             foreach (var p in cat.placeables) if (!string.IsNullOrEmpty(p.prefabPath)) keys.Add(p.prefabPath);
             foreach (var h in PartyRunner.DefaultHeroes) keys.Add(h);
+            foreach (var v in U05VfxBuilder.Ids) keys.Add(ArchitectPrefabs.Vfx + v);
             var reg = AssetDatabase.LoadAssetAtPath<ArchitectPrefabs>(RegistryPath);
             if (reg == null) { reg = ScriptableObject.CreateInstance<ArchitectPrefabs>(); AssetDatabase.CreateAsset(reg, RegistryPath); }
             reg.entries.Clear();

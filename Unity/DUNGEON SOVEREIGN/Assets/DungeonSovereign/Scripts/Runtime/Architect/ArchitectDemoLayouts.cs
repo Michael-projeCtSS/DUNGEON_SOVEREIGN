@@ -59,7 +59,7 @@ namespace DungeonSovereign.Architect
         /// </summary>
         public static DungeonLayout Necropolis(ArchitectCatalog cat)
         {
-            var l = new DungeonLayout { id = "demo_necropolis", displayName = "Nekropolia Zimowego Tronu", threatBudget = 140, synergyLimit = 8 };
+            var l = new DungeonLayout { id = "demo_necropolis", displayName = "Nekropolia Popielnego Dzwonu", threatBudget = 140, synergyLimit = 8 };
             var e = Must(ArchitectOps.PlaceRoom(l, cat, "entrance", new Vector2Int(0, 0), 0, "Brama nekropolii"), "entrance");
             var c1 = Must(ArchitectOps.PlaceRoom(l, cat, "corridor", Vector2Int.zero, 0, "Aleja posągów", Cells(0, 3, 0, 4)), "c1");
             var g = Must(ArchitectOps.PlaceRoom(l, cat, "guard_hall", new Vector2Int(0, 5), 0, "Hala strażników"), "guard");
@@ -83,7 +83,7 @@ namespace DungeonSovereign.Architect
             var c6 = Must(ArchitectOps.PlaceRoom(l, cat, "corridor", Vector2Int.zero, 0, "Korytarz kości", Cells(-5, 12, -5, 13, -5, 14, -4, 14, -4, 15)), "c6");
             var a = Must(ArchitectOps.PlaceRoom(l, cat, "boss_arena", new Vector2Int(1, 19), 0, "Arena Pana Kości"), "arena");
             var c7 = Must(ArchitectOps.PlaceRoom(l, cat, "corridor", Vector2Int.zero, 0, "Galeria posiłków", Cells(-4, 19, -4, 20, -4, 21, -3, 21, -2, 21)), "c7");
-            var t = Must(ArchitectOps.PlaceRoom(l, cat, "throne_room", new Vector2Int(1, 24), 0, "Sala Zimowego Tronu"), "throne");
+            var t = Must(ArchitectOps.PlaceRoom(l, cat, "throne_room", new Vector2Int(1, 24), 0, "Sala Popielnego Tronu"), "throne");
             var forge = Must(ArchitectOps.PlaceRoom(l, cat, "forge", new Vector2Int(6, 20), 0, "Kuźnia kości"), "forge");
             var barracks = Must(ArchitectOps.PlaceRoom(l, cat, "barracks", new Vector2Int(6, 22), 0, "Koszary nieumarłych"), "barracks");
 
@@ -137,7 +137,7 @@ namespace DungeonSovereign.Architect
             var nRite = ArchitectOps.AddNode(l, NodeKind.Event, s, "Przebudzenie sanktuarium", unlock: new Condition(ConditionKind.NodeDone, nK3.id));
             var nBone = ArchitectOps.AddNode(l, NodeKind.Boss, a, "Pan Kości"); nBone.bossIds.Add(bBone);
             var nKing = ArchitectOps.AddNode(l, NodeKind.Boss, t, "Król Śmierci"); nKing.bossIds.Add(bKing);
-            ArchitectOps.AddNode(l, NodeKind.End, t, "Upadek Zimowego Tronu", unlock: new Condition(ConditionKind.NodeDone, nKing.id));
+            ArchitectOps.AddNode(l, NodeKind.End, t, "Upadek Popielnego Dzwonu", unlock: new Condition(ConditionKind.NodeDone, nKing.id));
 
             ArchitectOps.Lock(l, c2, v, new Condition(ConditionKind.MechanismActive, "secret_west"), DoorwayKind.Secret);
             ArchitectOps.Lock(l, b, c5, new Condition(ConditionKind.NodeDone, nK2.id));

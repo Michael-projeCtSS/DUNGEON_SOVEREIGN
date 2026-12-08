@@ -407,5 +407,22 @@ namespace DungeonSovereign.Tests.EditMode
             var st = new LordStanding { notoriety = 100, expeditions = 40, failedExpeditions = 35 };
             Assert.AreEqual(ThreatStage.Noticed, st.NextStage(), "escalation never skips stages");
         }
+    
+        [Test]
+        public void LegendaryLordOwnsARealDungeonBuiltWithArchitectData()
+        {
+            var d = UnityEditor.AssetDatabase.LoadAssetAtPath<DomainDefinition>(U05LegendContent.Root + "Domains/domain_ash_bell.asset");
+            Assert.IsNotNull(d, "run U05LegendContent.Build()");
+            var lord = UnityEditor.AssetDatabase.LoadAssetAtPath<LegendaryCharacterDefinition>(U05LegendContent.Root + $"Legends/{d.lordCharacterId}.asset");
+            Assert.IsNotNull(lord);
+            Assert.AreEqual(d.id, lord.domainId);
+            Assert.IsNotNull(cat.Boss(lord.bossDefinitionId), "the same identity can fight as a boss");
+            Assert.IsFalse(lord.conceptApproved, "concepts wait for the owner");
+            var l = DungeonSave.FromJson(d.layouts[0].text);
+            Assert.AreEqual(lord.id, l.ownerLordId);
+            Assert.IsTrue(ProgressionValidator.Validate(l, cat).CanOpen, "the lord's necropolis is a valid dungeon");
+            var all = UnityEditor.AssetDatabase.FindAssets("t:LegendaryCharacterDefinition", new[] { U05LegendContent.Root + "Legends" });
+            Assert.AreEqual(8, all.Length, "eight archetypes");
+        }
     }
 }

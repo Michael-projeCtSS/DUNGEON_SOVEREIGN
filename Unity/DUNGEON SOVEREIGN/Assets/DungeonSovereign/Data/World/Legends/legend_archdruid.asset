@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1175567d8950d5648a28997b7aaae905, type: 3}
+  m_Name: legend_archdruid
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.World.LegendaryCharacterDefinition
+  id: legend_archdruid
+  archetype: Pradawny Arcydruid
+  workingName: "Ylvar Korze\u0144 \u015Awiata"
+  raceId: treant_human
+  cultureId: forest_temple
+  factionId: green_circle
+  summary: "Starzec na wp\xF3\u0142 drzewo, kt\xF3ry pami\u0119ta czasy przed kr\xF3lestwami. Ro\u015Bnie przez korzenie pod lochami i wie, co dzieje si\u0119 w ka\u017Cdej sali."
+  personality:
+  - spokojny
+  - nieprzenikniony
+  goals:
+  - "zachowa\u0107 r\xF3wnowag\u0119 mi\u0119dzy lochami a lasem"
+  beliefs:
+  - wszystko wraca do korzeni
+  signatureEquipment:
+  - "kostur z \u017Cywego korzenia z ziarnem \u015Bwiat\u0142a"
+  - "korona z grzyb\xF3w"
+  signatureAbilities:
+  - "korzenie oplataj\u0105ce"
+  - wiosna (leczenie)
+  politicalWeight: 7
+  militaryWeight: 5
+  visualIdentity: "Sylwetka przechodz\u0105ca w korzenie, broda z mchu, korona grzyb\xF3w i ptak\xF3w. Bez poro\u017Ca i bez sowy."
+  bossDefinitionId: 
+  domainId: 
+  conceptApproved: 0

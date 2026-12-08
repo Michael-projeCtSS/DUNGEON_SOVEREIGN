@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1175567d8950d5648a28997b7aaae905, type: 3}
+  m_Name: legend_tribal_chief
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.World.LegendaryCharacterDefinition
+  id: legend_tribal_chief
+  archetype: "Wielki W\xF3dz Plemion"
+  workingName: Ulgar Siwy Szczyt
+  raceId: highland_giant
+  cultureId: orc_fortress
+  factionId: highland_tribes
+  summary: "Stary olbrzym z wy\u017Cyn, kt\xF3ry \u0142\u0105czy plemiona przysi\u0119g\u0105 przy totemie i rozstrzyga ich spory."
+  personality:
+  - "m\u0105dry"
+  - powolny w gniewie
+  goals:
+  - "utrzyma\u0107 pok\xF3j plemion"
+  - "ukara\u0107 w\u0142adc\xF3w loch\xF3w porywaj\u0105cych ludzi z wiosek"
+  beliefs:
+  - "przysi\u0119ga przy totemie jest \u015Bwi\u0119ta"
+  signatureEquipment:
+  - kostur-totem
+  - "p\u0142aszcz z wielu sk\xF3r"
+  - "naszyjnik z rze\u017Abionych kamieni"
+  signatureAbilities:
+  - zew plemion
+  - uderzenie totemem
+  politicalWeight: 8
+  militaryWeight: 6
+  visualIdentity: "Siwy olbrzym z niebieskimi malowid\u0142ami na twarzy i bia\u0142\u0105 brod\u0105 w warkoczach. Bez rog\xF3w i bez cech byka."
+  bossDefinitionId: 
+  domainId: 
+  conceptApproved: 0

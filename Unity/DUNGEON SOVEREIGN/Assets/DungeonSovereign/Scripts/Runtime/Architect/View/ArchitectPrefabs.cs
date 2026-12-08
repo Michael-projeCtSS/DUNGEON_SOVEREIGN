@@ -22,5 +22,7 @@ namespace DungeonSovereign.Architect.View
 
         public const string Kit = "Environment/Crypt/PF_U04_";
         public GameObject Module(string id) => Get(Kit + id);
+        public const string Vfx = "VFX/PF_VFX_";
+        public GameObject Effect(string id) => Get(Vfx + id);
     }
 }

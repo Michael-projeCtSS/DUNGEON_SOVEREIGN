@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1175567d8950d5648a28997b7aaae905, type: 3}
+  m_Name: legend_warrior_king
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.World.LegendaryCharacterDefinition
+  id: legend_warrior_king
+  archetype: "Kr\xF3l Wojownik"
+  workingName: Haldor z Vessmarku
+  raceId: human
+  cultureId: abandoned_city
+  factionId: vessmark
+  summary: "Stary kr\xF3l ludzi, kt\xF3ry prze\u017Cy\u0142 upadek w\u0142asnej stolicy i prowadzi wyprawy, aby odzyska\u0107 ziemie zabrane przez w\u0142adc\xF3w loch\xF3w."
+  personality:
+  - honorowy
+  - uparty
+  - "zm\u0119czony wojn\u0105"
+  goals:
+  - "odbi\u0107 stolic\u0119"
+  - "zjednoczy\u0107 rozbite rody"
+  beliefs:
+  - "kr\xF3l walczy w pierwszym szeregu"
+  signatureEquipment:
+  - "szeroki dwur\u0119czny miecz"
+  - "\u017Celazna korona wspawana w he\u0142m"
+  - niebieski tabard ze znakiem dzwonu
+  signatureAbilities:
+  - "okrzyk kr\xF3la"
+  - "prze\u0142amanie szyku"
+  politicalWeight: 8
+  militaryWeight: 8
+  visualIdentity: "Szeroki, przygarbiony wojownik w poobijanej p\u0142ycie i futrze, korona zespolona z he\u0142mem. Bez lwich naramiennik\xF3w i bez bli\u017Aniaczych mieczy."
+  bossDefinitionId: 
+  domainId: 
+  conceptApproved: 0

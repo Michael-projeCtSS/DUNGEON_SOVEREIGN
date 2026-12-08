@@ -1,0 +1,1273 @@
+{
+    "formatVersion": 2,
+    "savedUtc": "2026-12-08T15:30:36.7829730Z",
+    "game": "DungeonSovereign",
+    "layout": {
+        "id": "demo_necropolis",
+        "displayName": "Nekropolia Popielnego Dzwonu",
+        "cultureId": "crypt",
+        "ownerLordId": "legend_death_king",
+        "instanceType": 0,
+        "partySize": 5,
+        "threatBudget": 140,
+        "synergyLimit": 8,
+        "technologies": [],
+        "resources": [],
+        "rooms": [
+            {
+                "id": "room_001",
+                "templateId": "entrance",
+                "origin": {
+                    "x": 0,
+                    "y": 0
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Brama nekropolii",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_002",
+                "templateId": "corridor",
+                "origin": {
+                    "x": 0,
+                    "y": 0
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Aleja posągów",
+                "customCells": [
+                    {
+                        "x": 0,
+                        "y": 3
+                    },
+                    {
+                        "x": 0,
+                        "y": 4
+                    }
+                ],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": [
+                    {
+                        "id": "trap_001",
+                        "defId": "spike_trap",
+                        "local": {
+                            "x": 0.0,
+                            "y": 6.0
+                        },
+                        "yaw": 0.0
+                    }
+                ]
+            },
+            {
+                "id": "room_003",
+                "templateId": "guard_hall",
+                "origin": {
+                    "x": 0,
+                    "y": 5
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Hala strażników",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": [
+                    {
+                        "id": "secret_west",
+                        "defId": "plaque",
+                        "local": {
+                            "x": -1.899999976158142,
+                            "y": 2.4000000953674316
+                        },
+                        "yaw": 90.0
+                    },
+                    {
+                        "id": "decoration_001",
+                        "defId": "brazier",
+                        "local": {
+                            "x": 3.5999999046325684,
+                            "y": 0.6000000238418579
+                        },
+                        "yaw": 0.0
+                    }
+                ]
+            },
+            {
+                "id": "room_004",
+                "templateId": "corridor",
+                "origin": {
+                    "x": 0,
+                    "y": 0
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Ukryte przejście",
+                "customCells": [
+                    {
+                        "x": -2,
+                        "y": 6
+                    },
+                    {
+                        "x": -3,
+                        "y": 6
+                    }
+                ],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_005",
+                "templateId": "vault",
+                "origin": {
+                    "x": -5,
+                    "y": 5
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Ukryty skarbiec",
+                "customCells": [],
+                "extraDoorways": [
+                    {
+                        "cell": {
+                            "x": 1,
+                            "y": 0
+                        },
+                        "side": 2,
+                        "kind": 0
+                    }
+                ],
+                "disabledDoorways": [],
+                "placements": [
+                    {
+                        "id": "treasure_001",
+                        "defId": "treasure_chest",
+                        "local": {
+                            "x": 0.4000000059604645,
+                            "y": 1.2000000476837158
+                        },
+                        "yaw": 180.0
+                    }
+                ]
+            },
+            {
+                "id": "room_006",
+                "templateId": "mimic_chamber",
+                "origin": {
+                    "x": -4,
+                    "y": 4
+                },
+                "rotation": 2,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Komnata mimików",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_007",
+                "templateId": "corridor",
+                "origin": {
+                    "x": 0,
+                    "y": 0
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Korytarz laboratorium",
+                "customCells": [
+                    {
+                        "x": 3,
+                        "y": 6
+                    },
+                    {
+                        "x": 4,
+                        "y": 6
+                    }
+                ],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_008",
+                "templateId": "laboratory",
+                "origin": {
+                    "x": 6,
+                    "y": 6
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Laboratorium zarazy",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": [
+                    {
+                        "id": "decoration_002",
+                        "defId": "barrel",
+                        "local": {
+                            "x": 2.5999999046325684,
+                            "y": 1.2000000476837158
+                        },
+                        "yaw": 0.0
+                    }
+                ]
+            },
+            {
+                "id": "room_009",
+                "templateId": "prison",
+                "origin": {
+                    "x": 6,
+                    "y": 8
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Lochy więzienne",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_010",
+                "templateId": "corridor",
+                "origin": {
+                    "x": 0,
+                    "y": 0
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Schody w głąb",
+                "customCells": [
+                    {
+                        "x": 1,
+                        "y": 8
+                    },
+                    {
+                        "x": 1,
+                        "y": 9
+                    }
+                ],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_011",
+                "templateId": "bridge_hall",
+                "origin": {
+                    "x": 1,
+                    "y": 10
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Most nad otchłanią",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_012",
+                "templateId": "crypt",
+                "origin": {
+                    "x": 5,
+                    "y": 12
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Krypta wschodnia",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": [
+                    {
+                        "id": "decoration_003",
+                        "defId": "sarcophagus",
+                        "local": {
+                            "x": -2.0,
+                            "y": 3.5999999046325684
+                        },
+                        "yaw": 90.0
+                    },
+                    {
+                        "id": "decoration_004",
+                        "defId": "sarcophagus",
+                        "local": {
+                            "x": 2.0,
+                            "y": 3.5999999046325684
+                        },
+                        "yaw": 90.0
+                    }
+                ]
+            },
+            {
+                "id": "room_013",
+                "templateId": "crypt",
+                "origin": {
+                    "x": -5,
+                    "y": 9
+                },
+                "rotation": 0,
+                "level": 2,
+                "specializationId": "necromancy",
+                "variantId": "standard",
+                "displayName": "Krypta zachodnia",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": [
+                    {
+                        "id": "decoration_005",
+                        "defId": "sarcophagus",
+                        "local": {
+                            "x": -2.0,
+                            "y": 3.5999999046325684
+                        },
+                        "yaw": 90.0
+                    },
+                    {
+                        "id": "decoration_006",
+                        "defId": "sarcophagus",
+                        "local": {
+                            "x": 2.0,
+                            "y": 3.5999999046325684
+                        },
+                        "yaw": 90.0
+                    },
+                    {
+                        "id": "ritualcircle_001",
+                        "defId": "ritual_circle",
+                        "local": {
+                            "x": 0.0,
+                            "y": 0.800000011920929
+                        },
+                        "yaw": 0.0
+                    }
+                ]
+            },
+            {
+                "id": "room_014",
+                "templateId": "corridor",
+                "origin": {
+                    "x": 0,
+                    "y": 0
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Przedsionek sanktuarium",
+                "customCells": [
+                    {
+                        "x": 1,
+                        "y": 14
+                    },
+                    {
+                        "x": 1,
+                        "y": 15
+                    }
+                ],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_015",
+                "templateId": "sanctuary",
+                "origin": {
+                    "x": 1,
+                    "y": 16
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Sanktuarium dusz",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": [
+                    {
+                        "id": "ritualcircle_002",
+                        "defId": "ritual_circle",
+                        "local": {
+                            "x": 0.0,
+                            "y": 2.0
+                        },
+                        "yaw": 0.0
+                    }
+                ]
+            },
+            {
+                "id": "room_016",
+                "templateId": "crypt",
+                "origin": {
+                    "x": -4,
+                    "y": 16
+                },
+                "rotation": 0,
+                "level": 2,
+                "specializationId": "soul_magic",
+                "variantId": "standard",
+                "displayName": "Krypta królów",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": [
+                    {
+                        "id": "decoration_007",
+                        "defId": "sarcophagus",
+                        "local": {
+                            "x": -2.0,
+                            "y": 3.5999999046325684
+                        },
+                        "yaw": 90.0
+                    },
+                    {
+                        "id": "decoration_008",
+                        "defId": "sarcophagus",
+                        "local": {
+                            "x": 2.0,
+                            "y": 3.5999999046325684
+                        },
+                        "yaw": 90.0
+                    },
+                    {
+                        "id": "soul_crystal_k3",
+                        "defId": "soul_crystal",
+                        "local": {
+                            "x": 5.199999809265137,
+                            "y": 3.200000047683716
+                        },
+                        "yaw": 0.0
+                    }
+                ]
+            },
+            {
+                "id": "room_017",
+                "templateId": "corridor",
+                "origin": {
+                    "x": 0,
+                    "y": 0
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Korytarz kości",
+                "customCells": [
+                    {
+                        "x": -5,
+                        "y": 12
+                    },
+                    {
+                        "x": -5,
+                        "y": 13
+                    },
+                    {
+                        "x": -5,
+                        "y": 14
+                    },
+                    {
+                        "x": -4,
+                        "y": 14
+                    },
+                    {
+                        "x": -4,
+                        "y": 15
+                    }
+                ],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_018",
+                "templateId": "boss_arena",
+                "origin": {
+                    "x": 1,
+                    "y": 19
+                },
+                "rotation": 0,
+                "level": 2,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Arena Pana Kości",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": [
+                    {
+                        "id": "trap_002",
+                        "defId": "rune_trap",
+                        "local": {
+                            "x": -2.4000000953674316,
+                            "y": 2.4000000953674316
+                        },
+                        "yaw": 0.0
+                    },
+                    {
+                        "id": "decoration_009",
+                        "defId": "brazier",
+                        "local": {
+                            "x": -3.4000000953674316,
+                            "y": 7.400000095367432
+                        },
+                        "yaw": 0.0
+                    },
+                    {
+                        "id": "decoration_010",
+                        "defId": "brazier",
+                        "local": {
+                            "x": 3.4000000953674316,
+                            "y": 7.400000095367432
+                        },
+                        "yaw": 0.0
+                    }
+                ]
+            },
+            {
+                "id": "room_019",
+                "templateId": "corridor",
+                "origin": {
+                    "x": 0,
+                    "y": 0
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Galeria posiłków",
+                "customCells": [
+                    {
+                        "x": -4,
+                        "y": 19
+                    },
+                    {
+                        "x": -4,
+                        "y": 20
+                    },
+                    {
+                        "x": -4,
+                        "y": 21
+                    },
+                    {
+                        "x": -3,
+                        "y": 21
+                    },
+                    {
+                        "x": -2,
+                        "y": 21
+                    }
+                ],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_020",
+                "templateId": "throne_room",
+                "origin": {
+                    "x": 1,
+                    "y": 24
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Sala Popielnego Tronu",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": [
+                    {
+                        "id": "decoration_011",
+                        "defId": "brazier",
+                        "local": {
+                            "x": -3.4000000953674316,
+                            "y": 4.199999809265137
+                        },
+                        "yaw": 0.0
+                    },
+                    {
+                        "id": "decoration_012",
+                        "defId": "brazier",
+                        "local": {
+                            "x": 3.4000000953674316,
+                            "y": 4.199999809265137
+                        },
+                        "yaw": 0.0
+                    },
+                    {
+                        "id": "decoration_013",
+                        "defId": "banner",
+                        "local": {
+                            "x": -1.600000023841858,
+                            "y": 6.400000095367432
+                        },
+                        "yaw": 0.0
+                    },
+                    {
+                        "id": "decoration_014",
+                        "defId": "banner",
+                        "local": {
+                            "x": 1.600000023841858,
+                            "y": 6.400000095367432
+                        },
+                        "yaw": 0.0
+                    }
+                ]
+            },
+            {
+                "id": "room_021",
+                "templateId": "forge",
+                "origin": {
+                    "x": 6,
+                    "y": 20
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Kuźnia kości",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            },
+            {
+                "id": "room_022",
+                "templateId": "barracks",
+                "origin": {
+                    "x": 6,
+                    "y": 22
+                },
+                "rotation": 0,
+                "level": 1,
+                "specializationId": "",
+                "variantId": "standard",
+                "displayName": "Koszary nieumarłych",
+                "customCells": [],
+                "extraDoorways": [],
+                "disabledDoorways": [],
+                "placements": []
+            }
+        ],
+        "channels": [
+            {
+                "roomA": "room_015",
+                "roomB": "room_016",
+                "kind": "soul_channel"
+            }
+        ],
+        "groups": [
+            {
+                "id": "group_001",
+                "roomId": "room_003",
+                "label": "Straż bramy",
+                "local": {
+                    "x": 1.0,
+                    "y": 2.200000047683716
+                },
+                "formation": 1,
+                "members": [
+                    {
+                        "unitId": "skeleton_warrior",
+                        "level": 1,
+                        "offset": {
+                            "x": -1.8000000715255737,
+                            "y": 0.0
+                        }
+                    },
+                    {
+                        "unitId": "skeleton_warrior",
+                        "level": 1,
+                        "offset": {
+                            "x": -0.6000000238418579,
+                            "y": 0.0
+                        }
+                    },
+                    {
+                        "unitId": "skeleton_warrior",
+                        "level": 1,
+                        "offset": {
+                            "x": 0.6000000238418579,
+                            "y": 0.0
+                        }
+                    },
+                    {
+                        "unitId": "shade_assassin",
+                        "level": 1,
+                        "offset": {
+                            "x": 1.8000000715255737,
+                            "y": 0.0
+                        }
+                    }
+                ],
+                "aggroRadius": 6.0,
+                "patrol": [],
+                "linkedGroups": [],
+                "reinforcementTrigger": {
+                    "kind": 0,
+                    "ids": []
+                }
+            },
+            {
+                "id": "group_002",
+                "roomId": "room_006",
+                "label": "Mimiki",
+                "local": {
+                    "x": 1.0,
+                    "y": 1.0
+                },
+                "formation": 0,
+                "members": [
+                    {
+                        "unitId": "orc_brute",
+                        "level": 1,
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0
+                        }
+                    },
+                    {
+                        "unitId": "orc_brute",
+                        "level": 1,
+                        "offset": {
+                            "x": -0.5898934006690979,
+                            "y": 0.540394127368927
+                        }
+                    }
+                ],
+                "aggroRadius": 6.0,
+                "patrol": [],
+                "linkedGroups": [],
+                "reinforcementTrigger": {
+                    "kind": 0,
+                    "ids": []
+                }
+            },
+            {
+                "id": "group_003",
+                "roomId": "room_013",
+                "label": "Krąg nekromanty",
+                "local": {
+                    "x": 0.0,
+                    "y": 2.0
+                },
+                "formation": 2,
+                "members": [
+                    {
+                        "unitId": "necromancer",
+                        "level": 1,
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0
+                        }
+                    },
+                    {
+                        "unitId": "skeleton_warrior",
+                        "level": 1,
+                        "offset": {
+                            "x": -0.6499999761581421,
+                            "y": -1.2000000476837158
+                        }
+                    },
+                    {
+                        "unitId": "skeleton_warrior",
+                        "level": 1,
+                        "offset": {
+                            "x": 0.6499999761581421,
+                            "y": -1.2000000476837158
+                        }
+                    }
+                ],
+                "aggroRadius": 6.0,
+                "patrol": [],
+                "linkedGroups": [],
+                "reinforcementTrigger": {
+                    "kind": 0,
+                    "ids": []
+                }
+            },
+            {
+                "id": "group_004",
+                "roomId": "room_012",
+                "label": "Śpiący strażnicy",
+                "local": {
+                    "x": 2.0,
+                    "y": 2.4000000953674316
+                },
+                "formation": 0,
+                "members": [
+                    {
+                        "unitId": "skeleton_warrior",
+                        "level": 1,
+                        "offset": {
+                            "x": 0.0,
+                            "y": 0.0
+                        }
+                    },
+                    {
+                        "unitId": "skeleton_warrior",
+                        "level": 1,
+                        "offset": {
+                            "x": -0.5898934006690979,
+                            "y": 0.540394127368927
+                        }
+                    },
+                    {
+                        "unitId": "skeleton_warrior",
+                        "level": 1,
+                        "offset": {
+                            "x": 0.09890373051166534,
+                            "y": -1.1270395517349243
+                        }
+                    }
+                ],
+                "aggroRadius": 6.0,
+                "patrol": [],
+                "linkedGroups": [],
+                "reinforcementTrigger": {
+                    "kind": 0,
+                    "ids": []
+                }
+            },
+            {
+                "id": "group_005",
+                "roomId": "room_016",
+                "label": "Gwardia królów",
+                "local": {
+                    "x": 1.0,
+                    "y": 2.4000000953674316
+                },
+                "formation": 4,
+                "members": [
+                    {
+                        "unitId": "skeleton_guard",
+                        "level": 1,
+                        "offset": {
+                            "x": -1.2000000476837158,
+                            "y": 0.0
+                        }
+                    },
+                    {
+                        "unitId": "skeleton_guard",
+                        "level": 1,
+                        "offset": {
+                            "x": 1.2000000476837158,
+                            "y": 0.0
+                        }
+                    }
+                ],
+                "aggroRadius": 6.0,
+                "patrol": [],
+                "linkedGroups": [],
+                "reinforcementTrigger": {
+                    "kind": 0,
+                    "ids": []
+                }
+            }
+        ],
+        "bosses": [
+            {
+                "id": "boss_001",
+                "bossId": "plague_mother",
+                "roomId": "room_008",
+                "local": {
+                    "x": 0.4000000059604645,
+                    "y": 1.2000000476837158
+                },
+                "yaw": 0.0,
+                "abilities": [
+                    "curse_frailty",
+                    "grasp",
+                    "shadow_volley"
+                ],
+                "lootTableId": "crypt_t1"
+            },
+            {
+                "id": "boss_002",
+                "bossId": "bone_lord",
+                "roomId": "room_018",
+                "local": {
+                    "x": 0.0,
+                    "y": 5.0
+                },
+                "yaw": 0.0,
+                "abilities": [
+                    "bone_cone",
+                    "summon_dead",
+                    "necromantic_ritual"
+                ],
+                "lootTableId": "crypt_t1"
+            },
+            {
+                "id": "boss_003",
+                "bossId": "death_king",
+                "roomId": "room_020",
+                "local": {
+                    "x": 0.0,
+                    "y": 6.199999809265137
+                },
+                "yaw": 0.0,
+                "abilities": [
+                    "cleave",
+                    "death_nova",
+                    "grasp",
+                    "lich_form",
+                    "enrage"
+                ],
+                "lootTableId": ""
+            }
+        ],
+        "progression": {
+            "nodes": [
+                {
+                    "id": "node_001",
+                    "kind": 0,
+                    "roomId": "room_001",
+                    "label": "Brama",
+                    "required": false,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 0,
+                        "ids": []
+                    },
+                    "groupIds": [],
+                    "bossIds": [],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_002",
+                    "kind": 1,
+                    "roomId": "room_003",
+                    "label": "Straż bramy",
+                    "required": true,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 0,
+                        "ids": []
+                    },
+                    "groupIds": [
+                        "group_001"
+                    ],
+                    "bossIds": [],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_003",
+                    "kind": 5,
+                    "roomId": "room_003",
+                    "label": "Zagadka tablicy",
+                    "required": false,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 1,
+                        "ids": [
+                            "node_002"
+                        ]
+                    },
+                    "groupIds": [],
+                    "bossIds": [],
+                    "activates": [
+                        "secret_west"
+                    ],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_004",
+                    "kind": 11,
+                    "roomId": "room_005",
+                    "label": "Ukryty skarbiec",
+                    "required": false,
+                    "hidden": true,
+                    "unlock": {
+                        "kind": 0,
+                        "ids": []
+                    },
+                    "groupIds": [],
+                    "bossIds": [],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_005",
+                    "kind": 1,
+                    "roomId": "room_006",
+                    "label": "Zasadzka mimików",
+                    "required": false,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 0,
+                        "ids": []
+                    },
+                    "groupIds": [
+                        "group_002"
+                    ],
+                    "bossIds": [],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_006",
+                    "kind": 3,
+                    "roomId": "room_008",
+                    "label": "Matka zarazy",
+                    "required": false,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 0,
+                        "ids": []
+                    },
+                    "groupIds": [],
+                    "bossIds": [
+                        "boss_001"
+                    ],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_007",
+                    "kind": 2,
+                    "roomId": "room_013",
+                    "label": "Krąg nekromanty",
+                    "required": true,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 0,
+                        "ids": []
+                    },
+                    "groupIds": [
+                        "group_003"
+                    ],
+                    "bossIds": [],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_008",
+                    "kind": 1,
+                    "roomId": "room_012",
+                    "label": "Śpiący strażnicy",
+                    "required": false,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 0,
+                        "ids": []
+                    },
+                    "groupIds": [
+                        "group_004"
+                    ],
+                    "bossIds": [],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_009",
+                    "kind": 2,
+                    "roomId": "room_016",
+                    "label": "Gwardia królów",
+                    "required": true,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 0,
+                        "ids": []
+                    },
+                    "groupIds": [
+                        "group_005"
+                    ],
+                    "bossIds": [],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_010",
+                    "kind": 7,
+                    "roomId": "room_015",
+                    "label": "Przebudzenie sanktuarium",
+                    "required": true,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 1,
+                        "ids": [
+                            "node_009"
+                        ]
+                    },
+                    "groupIds": [],
+                    "bossIds": [],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_011",
+                    "kind": 4,
+                    "roomId": "room_018",
+                    "label": "Pan Kości",
+                    "required": true,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 0,
+                        "ids": []
+                    },
+                    "groupIds": [],
+                    "bossIds": [
+                        "boss_002"
+                    ],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_012",
+                    "kind": 4,
+                    "roomId": "room_020",
+                    "label": "Król Śmierci",
+                    "required": true,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 0,
+                        "ids": []
+                    },
+                    "groupIds": [],
+                    "bossIds": [
+                        "boss_003"
+                    ],
+                    "activates": [],
+                    "isFinal": false
+                },
+                {
+                    "id": "node_013",
+                    "kind": 12,
+                    "roomId": "room_020",
+                    "label": "Upadek Popielnego Dzwonu",
+                    "required": true,
+                    "hidden": false,
+                    "unlock": {
+                        "kind": 1,
+                        "ids": [
+                            "node_012"
+                        ]
+                    },
+                    "groupIds": [],
+                    "bossIds": [],
+                    "activates": [],
+                    "isFinal": true
+                }
+            ],
+            "locks": [
+                {
+                    "id": "lock_001",
+                    "roomA": "room_004",
+                    "roomB": "room_005",
+                    "condition": {
+                        "kind": 4,
+                        "ids": [
+                            "secret_west"
+                        ]
+                    },
+                    "visual": 3
+                },
+                {
+                    "id": "lock_002",
+                    "roomA": "room_011",
+                    "roomB": "room_014",
+                    "condition": {
+                        "kind": 1,
+                        "ids": [
+                            "node_007"
+                        ]
+                    },
+                    "visual": 2
+                },
+                {
+                    "id": "lock_003",
+                    "roomA": "room_015",
+                    "roomB": "room_018",
+                    "condition": {
+                        "kind": 1,
+                        "ids": [
+                            "node_010"
+                        ]
+                    },
+                    "visual": 1
+                },
+                {
+                    "id": "lock_004",
+                    "roomA": "room_018",
+                    "roomB": "room_020",
+                    "condition": {
+                        "kind": 1,
+                        "ids": [
+                            "node_011"
+                        ]
+                    },
+                    "visual": 2
+                },
+                {
+                    "id": "lock_005",
+                    "roomA": "room_016",
+                    "roomB": "room_019",
+                    "condition": {
+                        "kind": 1,
+                        "ids": [
+                            "node_011"
+                        ]
+                    },
+                    "visual": 1
+                }
+            ]
+        },
+        "wings": [
+            {
+                "id": "wing_west",
+                "label": "Skrzydło zachodnie",
+                "roomIds": [
+                    "room_013",
+                    "room_017",
+                    "room_016"
+                ]
+            }
+        ],
+        "difficulties": [
+            {
+                "profile": 0,
+                "unlocked": true,
+                "offered": true
+            }
+        ],
+        "loot": []
+    }
+}

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1175567d8950d5648a28997b7aaae905, type: 3}
+  m_Name: legend_death_king
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.World.LegendaryCharacterDefinition
+  id: legend_death_king
+  archetype: "Kr\xF3l \u015Amierci"
+  workingName: "Orthan Bezg\u0142o\u015Bny, Kr\xF3l Popielnego Dzwonu"
+  raceId: undead_human
+  cultureId: crypt
+  factionId: ash_bell
+  summary: "Dawny w\u0142adca kr\xF3lestwa pogrzebowego, kt\xF3ry wybi\u0142 w\u0142asny dzwon \u017Ca\u0142obny i zamkn\u0105\u0142 w nim dusze poddanych. Rz\u0105dzi nekropoliami pod ziemi\u0105 i wysy\u0142a do \u015Bwiata \u017Cywych procesje umar\u0142ych."
+  personality:
+  - cierpliwy
+  - ceremonialny
+  - "bezlitosny wobec zdrajc\xF3w"
+  goals:
+  - "przywr\xF3ci\u0107 kr\xF3lestwo pod znakiem dzwonu"
+  - "zebra\u0107 dusze wszystkich, kt\xF3rzy zgin\u0119li w jego lochach"
+  beliefs:
+  - "\u015Bmier\u0107 to porz\u0105dek"
+  - "ka\u017Cda dusza ma swoje miejsce w orszaku"
+  signatureEquipment:
+  - "korona-dzwon z p\u0119kni\u0119tego br\u0105zu"
+  - "buzdygan-dzwon na \u0142a\u0144cuchu"
+  - "ca\u0142un pogrzebowy"
+  signatureAbilities:
+  - "dzwon \u017Ca\u0142obny (og\u0142uszenie)"
+  - "orszak umar\u0142ych"
+  - "przywo\u0142anie dusz"
+  politicalWeight: 9
+  militaryWeight: 9
+  visualIdentity: "Wysoka sylwetka szkieletowego kr\xF3la w zielonkawym br\u0105zie, korona w kszta\u0142cie p\u0119kni\u0119tego dzwonu, morski blask dusz, szeroki ca\u0142un widoczny z g\xF3ry. Bez mrozu, bez kolczastego he\u0142mu, bez runicznego miecza."
+  bossDefinitionId: death_king
+  domainId: domain_ash_bell
+  conceptApproved: 0

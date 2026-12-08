@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1175567d8950d5648a28997b7aaae905, type: 3}
+  m_Name: legend_exiled_hunter
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.World.LegendaryCharacterDefinition
+  id: legend_exiled_hunter
+  archetype: "Wygnany \u0141owca"
+  workingName: "Kaela Krucze Pi\xF3ro"
+  raceId: human
+  cultureId: forest_temple
+  factionId: outcasts
+  summary: "\u0141owczyni wygnana przez w\u0142asny lud po polowaniu na \u015Bwi\u0119t\u0105 besti\u0119. Tropi potwory loch\xF3w na zlecenie gildii i w\u0142asnej zemsty."
+  personality:
+  - samotna
+  - uparta
+  - lojalna wobec nielicznych
+  goals:
+  - "odzyska\u0107 imi\u0119"
+  - "upolowa\u0107 besti\u0119, kt\xF3ra zabi\u0142a jej sfor\u0119"
+  beliefs:
+  - "ka\u017Cda bestia ma s\u0142aby punkt"
+  signatureEquipment:
+  - "\u0142uk z \u017Cuchwy olbrzymiej bestii"
+  - "p\u0142aszcz z kruczych pi\xF3r"
+  signatureAbilities:
+  - "strza\u0142 w s\u0142aby punkt"
+  - znaczenie zwierzyny
+  - "ucieczka w pi\xF3ra"
+  politicalWeight: 4
+  militaryWeight: 7
+  visualIdentity: "Smuk\u0142a, zm\u0119czona sylwetka w warstwach sk\xF3r i kruczym p\u0142aszczu, du\u017Cy \u0142uk z ko\u015Bci. Bez bli\u017Aniaczych ostrzy, bez opaski na oczach, bez skrzyde\u0142 i rog\xF3w."
+  bossDefinitionId: 
+  domainId: 
+  conceptApproved: 0
