@@ -2121,6 +2121,86 @@
    "output": ".local/u04/tex/detail_*.png (wejście bake, poza repo)",
    "license": "Pochodne lokalnych referencji FLUX; 0 zł.",
    "note": "Detal malarski wypiekany w BaseColor i Normal modułów krypty."
+  },
+  {
+   "id": "U05-VFX-FIRE",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/U05VfxBuilder.cs: Shuriken, tekstura proceduralna, URP Particles/Unlit",
+   "output": "Assets/DungeonSovereign/Prefabs/VFX/PF_VFX_FIRE.prefab",
+   "license": "Własne, proceduralne; 0 zł.",
+   "note": "Efekt: ogień. ART REVIEW REQUIRED."
+  },
+  {
+   "id": "U05-VFX-SMOKE",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/U05VfxBuilder.cs: Shuriken, tekstura proceduralna, URP Particles/Unlit",
+   "output": "Assets/DungeonSovereign/Prefabs/VFX/PF_VFX_SMOKE.prefab",
+   "license": "Własne, proceduralne; 0 zł.",
+   "note": "Efekt: dym. ART REVIEW REQUIRED."
+  },
+  {
+   "id": "U05-VFX-DUST",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/U05VfxBuilder.cs: Shuriken, tekstura proceduralna, URP Particles/Unlit",
+   "output": "Assets/DungeonSovereign/Prefabs/VFX/PF_VFX_DUST.prefab",
+   "license": "Własne, proceduralne; 0 zł.",
+   "note": "Efekt: kurz. ART REVIEW REQUIRED."
+  },
+  {
+   "id": "U05-VFX-MIST",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/U05VfxBuilder.cs: Shuriken, tekstura proceduralna, URP Particles/Unlit",
+   "output": "Assets/DungeonSovereign/Prefabs/VFX/PF_VFX_MIST.prefab",
+   "license": "Własne, proceduralne; 0 zł.",
+   "note": "Efekt: mgła. ART REVIEW REQUIRED."
+  },
+  {
+   "id": "U05-VFX-SPARKS",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/U05VfxBuilder.cs: Shuriken, tekstura proceduralna, URP Particles/Unlit",
+   "output": "Assets/DungeonSovereign/Prefabs/VFX/PF_VFX_SPARKS.prefab",
+   "license": "Własne, proceduralne; 0 zł.",
+   "note": "Efekt: iskry. ART REVIEW REQUIRED."
+  },
+  {
+   "id": "U05-VFX-RUNES",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/U05VfxBuilder.cs: Shuriken, tekstura proceduralna, URP Particles/Unlit",
+   "output": "Assets/DungeonSovereign/Prefabs/VFX/PF_VFX_RUNES.prefab",
+   "license": "Własne, proceduralne; 0 zł.",
+   "note": "Efekt: runy. ART REVIEW REQUIRED."
+  },
+  {
+   "id": "U05-VFX-NECROMANCY",
+   "version": 1,
+   "status": "working",
+   "approved": false,
+   "source": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/U05VfxBuilder.cs: Shuriken, tekstura proceduralna, URP Particles/Unlit",
+   "output": "Assets/DungeonSovereign/Prefabs/VFX/PF_VFX_NECROMANCY.prefab",
+   "license": "Własne, proceduralne; 0 zł.",
+   "note": "Efekt: nekromancja. ART REVIEW REQUIRED."
+  },
+  {
+   "id": "U05-CONCEPTS",
+   "version": 1,
+   "status": "concept",
+   "approved": false,
+   "source": "tools/local_ai/u05_factory.py (FLUX Schnell lokalnie, ComfyUI)",
+   "output": "reports/U05/concepts/** (PNG lokalnie), reports/U05/media/concepts/** (webp); dziennik reports/U05/data/concepts.json",
+   "license": "Lokalne generacje FLUX.1 schnell (Apache 2.0); 0 zł.",
+   "note": "36 z 49 plansz, ART REVIEW REQUIRED."
   }
  ]
 }

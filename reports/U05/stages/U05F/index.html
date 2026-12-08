@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U05F · Audyt dłoni i twarzy, animacje</title><style>
+:root{color-scheme:dark;--bg:#141c20;--panel:#202c31;--line:#45545b;--text:#eef1e8;--accent:#f3be75;--muted:#c0cccb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:28px clamp(14px,3vw,40px) 72px}header{border-bottom:1px solid var(--line);padding-bottom:14px}
+main{overflow-wrap:anywhere}figure,article{min-width:0}
+h1,h2,legend{line-height:1.16}h1{font-size:clamp(2rem,4vw,3rem);margin:.35em 0}h2{font-size:1.45rem;margin:1.5em 0 .6em}
+p,li{max-width:88ch}p{margin:.65em 0}small,figcaption,.muted{color:var(--muted)}
+nav a,button{display:inline-block;margin:4px 8px 4px 0}a{color:var(--accent)}
+.metrics,.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.gallery:has(img){grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.gallery:has(img)>article:not(:has(img)){grid-column:1/-1}
+@media(min-width:1000px){.gallery:has(img){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.metric,article,figure{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.metric strong{display:block;font-size:1.3em}
+fieldset{border:0;padding:0;margin:18px 0 24px;min-width:0}legend{font-size:1.17rem;font-weight:650;margin-bottom:10px}
+article:has(input:checked){outline:2px solid var(--accent)}article label{display:block;font-weight:700;cursor:pointer}article:has(img) label{margin-top:8px}
+figure{margin:0}img,video{display:block;width:100%;height:auto;border-radius:4px}audio{max-width:100%}figcaption{padding-top:8px}
+textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;background:#111a1d;color:inherit;font:inherit}
+#payload{font:14px/1.4 monospace}button{background:var(--accent);border:0;border-radius:5px;padding:10px 14px;color:#221c16;font-weight:650;cursor:pointer}
+.clear,#save{background:transparent;color:var(--accent);border:1px solid var(--line)}.clear{margin-top:9px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}
+@media(max-width:600px){table{font-size:.87rem}th,td{padding:7px 3px}}
+</style></head><body><main>
+<header><small>DUNGEON SOVEREIGN · U05F · ART REVIEW REQUIRED · poprawki NOT RUN · animacje BLOCKED</small><h1>U05F · Audyt dłoni i twarzy, animacje</h1><p>Zbliżenia 37 baz ras w neutralnym studiu Unity. PILNE: dłonie ogra (U03, U03F), krasnoludki (prawie czarne), nieumarłej („drzazgi”) i głowa orka (wciśnięta w barki). Plan poprawki bez remeshu jest gotowy, ale poprawki nie wykonałem. Animacje czekają na pliki Quaternius.</p>
+<nav><a href="#galeria">Galeria i wybór</a><a href="#dowody">Dowody</a><a href="#przekaz">Przekaż uwagi</a></nav></header>
+<div><figure><a href="media/audit_matrix.webp" target="_blank" rel="noopener"><img src="media/audit_matrix.webp" alt="Twarz (góra) i prawa dłoń (dół) każdej bazy. F: = Atlas U03F." loading="lazy"></a><figcaption>Twarz (góra) i prawa dłoń (dół) każdej bazy. F: = Atlas U03F.</figcaption></figure></div><h2>Wyniki</h2><div class="metrics"><div class="metric"><small>Koszt API</small><strong>0 zł</strong></div></div>
+<h2 id="galeria">Galeria i decyzje</h2>
+<section id="przekaz"><h2>Przekaż wybór do rozmowy</h2>
+<label for="notes">Uwagi lub proponowana modyfikacja</label><textarea id="notes" rows="2"></textarea>
+<label for="payload">Treść do przekazania</label><textarea id="payload" readonly rows="6"></textarea>
+<button id="copy">Kopiuj do rozmowy</button><button id="save">Pobierz decyzje JSON</button>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="muted">Wklej treść do rozmowy z agentem. Możesz też podać identyfikator wariantu i uwagi własnymi słowami. Plik JSON można pobrać po otwarciu raportu w przeglądarce. Wybory pozostają robocze do chwili przekazania.</p></section>
+<h2 id="dowody">Dowody z iteracji</h2><div class="gallery"></div>
+<h2>Testy</h2><table><thead><tr><th>Test</th><th>Status</th><th>Wynik</th></tr></thead><tbody></tbody></table>
+<h2>Zmiany</h2><ul></ul><h2>Ograniczenia i otwarte sprawy</h2><ul></ul><h2>Następne kroki</h2><ul><li>Pełny raport sprintu: ../../index.html</li></ul></main>
+<script>
+const payload = document.getElementById('payload');
+const notes = document.getElementById('notes');
+const statusLine = document.getElementById('status');
+function refresh() {
+  const decisions = Array.from(document.querySelectorAll('input[type=radio]:checked'), x => ({group:x.name,choice:x.value}));
+  payload.value = JSON.stringify({report:document.title, decisions, notes:notes.value, created_at:new Date().toISOString()}, null, 2);
+  statusLine.textContent = '';
+}
+document.addEventListener('change', e => { if (e.target.matches('input[type=radio]')) refresh(); });
+notes.addEventListener('input', refresh);
+document.querySelectorAll('.clear').forEach(button => button.addEventListener('click', () => {
+  button.closest('fieldset').querySelectorAll('input').forEach(input => {input.checked=false;});
+  refresh();
+}));
+document.getElementById('copy').addEventListener('click', async () => {
+  payload.focus();
+  payload.select();
+  try {
+    await navigator.clipboard.writeText(payload.value);
+    statusLine.textContent = 'Skopiowano. Wklej treść do rozmowy.';
+  } catch {
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    statusLine.textContent = copied ? 'Skopiowano. Wklej treść do rozmowy.' : 'Treść zaznaczona. Naciśnij Ctrl+C, a następnie wklej ją do rozmowy.';
+  }
+});
+document.getElementById('save').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([payload.value], {type:'application/json'}));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'director-decisions.json';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  statusLine.textContent = 'Zlecono pobranie. Jeśli plik jest niewidoczny, użyj „Kopiuj do rozmowy”.';
+});
+refresh();
+</script></body></html>

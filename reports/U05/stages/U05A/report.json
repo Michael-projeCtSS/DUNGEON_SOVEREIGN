@@ -1,0 +1,38 @@
+{
+ "title": "U05A · Koncepcje środowiska, kultur, monumentów i VFX",
+ "version": "DUNGEON SOVEREIGN · U05A",
+ "status": "ART REVIEW REQUIRED",
+ "summary": "Trzy kierunki krypty po CRYPT-STYLE: REVISE (A monumentalna nekropolia, B lodowy grobowiec, C złoty pałac pogrzebowy), po dwie plansze na kierunek. 14 kultur lochów, 6 monumentów i 7 efektów VFX w silniku. Kierunek B i kultura lodu niosą ryzyko zbliżenia do cudzego „lodowego króla”, dlatego nie proponuję ich dla domeny Króla Śmierci.",
+ "lead": [
+  {
+   "media": "media/sheet_env.webp",
+   "title": "Krypta: kierunki A1/A2, B1/B2, C1/C2 (FLUX lokalnie, 0 zł)."
+  }
+ ],
+ "captures": [
+  {
+   "media": "media/sheet_cultures.webp",
+   "title": "14 kultur lochów."
+  },
+  {
+   "media": "media/sheet_monuments.webp",
+   "title": "6 monumentów."
+  },
+  {
+   "media": "media/vfx_board.webp",
+   "title": "Unity: 7 efektów VFX (od prawej: ogień, dym, kurz, mgła, iskry, runy, nekromancja)."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Koszt API",
+   "value": "0 zł"
+  }
+ ],
+ "changes": [],
+ "blockers": [],
+ "next": [
+  "Pełny raport sprintu: ../../index.html"
+ ],
+ "tests": []
+}

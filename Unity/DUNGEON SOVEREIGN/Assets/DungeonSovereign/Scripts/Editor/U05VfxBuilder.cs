@@ -110,15 +110,15 @@ namespace DungeonSovereign.EditorTools
             main.startLifetime = new ParticleSystem.MinMaxCurve(3f, 5f); main.startSpeed = new ParticleSystem.MinMaxCurve(0.3f, 0.6f); main.startSize = new ParticleSystem.MinMaxCurve(0.8f, 1.6f);
             main.startRotation = new ParticleSystem.MinMaxCurve(0, Mathf.PI * 2);
             em = ps.emission; em.rateOverTime = 6; sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Cone; sh.angle = 12; sh.radius = 0.3f; sh.rotation = new Vector3(-90, 0, 0);
-            col = ps.colorOverLifetime; col.enabled = true; col.color = Grad((new Color(0.2f, 0.2f, 0.22f, 0), 0), (new Color(0.18f, 0.18f, 0.2f, 0.45f), 0.2f), (new Color(0.25f, 0.25f, 0.28f, 0), 1));
+            col = ps.colorOverLifetime; col.enabled = true; col.color = Grad((new Color(0.2f, 0.2f, 0.22f, 0), 0), (new Color(0.22f, 0.21f, 0.23f, 0.75f), 0.2f), (new Color(0.25f, 0.25f, 0.28f, 0), 1));
             sol = ps.sizeOverLifetime; sol.enabled = true; sol.size = new ParticleSystem.MinMaxCurve(1, AnimationCurve.Linear(0, 0.6f, 1, 2.2f));
             var rot = ps.rotationOverLifetime; rot.enabled = true; rot.z = new ParticleSystem.MinMaxCurve(-0.3f, 0.3f);
             go.GetComponent<ParticleSystemRenderer>().sharedMaterial = mSmoke; Save(go);
 
             // DUST: motes drifting in a room volume
             ps = System("DUST", out go); main = ps.main;
-            main.startLifetime = new ParticleSystem.MinMaxCurve(6f, 10f); main.startSpeed = 0.05f; main.startSize = new ParticleSystem.MinMaxCurve(0.03f, 0.07f); main.maxParticles = 300;
-            em = ps.emission; em.rateOverTime = 22; sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(8, 3.5f, 8); sh.position = new Vector3(0, 2, 0);
+            main.startLifetime = new ParticleSystem.MinMaxCurve(6f, 10f); main.startSpeed = 0.05f; main.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.11f); main.maxParticles = 400;
+            em = ps.emission; em.rateOverTime = 34; sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(8, 3.5f, 8); sh.position = new Vector3(0, 2, 0);
             col = ps.colorOverLifetime; col.enabled = true; col.color = Grad((new Color(1f, 0.92f, 0.75f, 0), 0), (new Color(1f, 0.92f, 0.75f, 0.55f), 0.3f), (new Color(1f, 0.92f, 0.75f, 0), 1));
             var noise = ps.noise; noise.enabled = true; noise.strength = 0.15f; noise.frequency = 0.3f;
             go.GetComponent<ParticleSystemRenderer>().sharedMaterial = mDust; Save(go);
@@ -128,7 +128,7 @@ namespace DungeonSovereign.EditorTools
             main.startLifetime = new ParticleSystem.MinMaxCurve(6f, 9f); main.startSpeed = 0.08f; main.startSize = new ParticleSystem.MinMaxCurve(2.5f, 4f);
             main.startRotation = new ParticleSystem.MinMaxCurve(0, Mathf.PI * 2);
             em = ps.emission; em.rateOverTime = 5; sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(6, 0.2f, 6); sh.position = new Vector3(0, 0.3f, 0);
-            col = ps.colorOverLifetime; col.enabled = true; col.color = Grad((new Color(0.55f, 0.75f, 0.8f, 0), 0), (new Color(0.55f, 0.75f, 0.8f, 0.22f), 0.4f), (new Color(0.55f, 0.75f, 0.8f, 0), 1));
+            col = ps.colorOverLifetime; col.enabled = true; col.color = Grad((new Color(0.55f, 0.75f, 0.8f, 0), 0), (new Color(0.6f, 0.8f, 0.85f, 0.32f), 0.4f), (new Color(0.55f, 0.75f, 0.8f, 0), 1));
             rot = ps.rotationOverLifetime; rot.enabled = true; rot.z = new ParticleSystem.MinMaxCurve(-0.1f, 0.1f);
             var r1 = go.GetComponent<ParticleSystemRenderer>(); r1.sharedMaterial = mMist; r1.renderMode = ParticleSystemRenderMode.HorizontalBillboard; Save(go);
 

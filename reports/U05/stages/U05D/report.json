@@ -1,0 +1,30 @@
+{
+ "title": "U05D · Progresja, walidator, bossowie i fundament raidu",
+ "version": "DUNGEON SOVEREIGN · U05D",
+ "status": "PASS (dane i walidator) · Raid Designer: PLANNED",
+ "summary": "Graf progresji należy do gracza: węzły (wejście, grupy, elity, zdarzenia, zagadki, bossowie, rady bossów, skarby, koniec), wymagane lub opcjonalne, z kolejnością i blokadami przejść na warunkach. Walidator wskazuje sale nieosiągalne, cykle, brak końca i odwołania do nieistniejących węzłów. Bez zaszytej liczby bossów. Raid: dane (skrzydła, rozmiar grupy, poziomy trudności, łupy) i docs/RAID_DESIGNER.md, bez edytora.",
+ "lead": [
+  {
+   "media": "media/01_necropolis_strategic.webp",
+   "title": "Nekropolia: 2 bossów, rada, zagadka i tajne przejście."
+  }
+ ],
+ "captures": [
+  {
+   "media": "media/02_necropolis_arena.webp",
+   "title": "Arena bossa."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Koszt API",
+   "value": "0 zł"
+  }
+ ],
+ "changes": [],
+ "blockers": [],
+ "next": [
+  "Pełny raport sprintu: ../../index.html"
+ ],
+ "tests": []
+}

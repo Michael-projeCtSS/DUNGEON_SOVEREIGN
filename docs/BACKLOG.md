@@ -97,3 +97,26 @@ Otwarte:
 4. Sklepienie/sufit i LOD dla bliskiej kamery; warianty ścian (spękane, z korzeniami), dodatkowe pułapki.
 5. NavMesh (pakiet AI Navigation – instalacja po zgodzie).
 6. Narzędzie budowy lochów przez gracza na `DungeonGrid` (później, po vertical slice).
+
+## U05 · Dungeon Architect · DO ODBIORU (08.12.2026)
+Zrobione:
+- budowa HYBRID (16 sal, korytarze, przejścia, rotacja, cofanie);
+- 13 synergii i specjalizacje;
+- progresja definiowana przez gracza z walidatorem;
+- tryby przygotowania i wyprawy;
+- drużyna 5 baz na NavMesh przechodzi oba lochy demonstracyjne;
+- 7 VFX;
+- 8 postaci legendarnych jako dane i domena Króla Śmierci;
+- fundament raidu (docs/RAID_DESIGNER.md);
+- 36 koncepcji;
+- audyt 37 baz.
+Testy: 68 EditMode i 5 PlayMode PASS. Raport `reports/U05/`.
+
+Otwarte:
+1. Wybory właściciela: kierunek krypty (A, B, C lub MIX), warianty Króla Śmierci, Łowcy i Króla Wojownika, ARCHITECT-CORE.
+2. Dokończenie 13 koncepcji (4 archetypy, 6 plansz Króla Śmierci, 3 kierunki HUD). Generacja przerwana przez brak RAM, wznowienie po decyzji.
+3. Reprezentatywna poprawka dłoni ogra i głowy orka bez remeshu (NOT RUN), potem pozostałe PILNE z audytu.
+4. Animacje: biblioteka Quaternius UAL (BLOCKED, pobiera właściciel), retargeting według `AnatomyFamily`.
+5. Walka w wyprawie zamiast pauzy, docelowy HUD (UI Toolkit) po wyborze kierunku, balans synergii i kosztów.
+6. Raid Designer: walidator ról i skrzydeł, symulacja grupy 10/20/25, edytor skrzydeł.
+7. Pomiar wydajności widoku Architekta i nagranie wideo z Play Mode (NOT RUN w U05).

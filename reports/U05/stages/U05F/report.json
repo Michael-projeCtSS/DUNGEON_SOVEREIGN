@@ -1,0 +1,25 @@
+{
+ "title": "U05F · Audyt dłoni i twarzy, animacje",
+ "version": "DUNGEON SOVEREIGN · U05F",
+ "status": "ART REVIEW REQUIRED · poprawki NOT RUN · animacje BLOCKED",
+ "summary": "Zbliżenia 37 baz ras w neutralnym studiu Unity. PILNE: dłonie ogra (U03, U03F), krasnoludki (prawie czarne), nieumarłej („drzazgi”) i głowa orka (wciśnięta w barki). Plan poprawki bez remeshu jest gotowy, ale poprawki nie wykonałem. Animacje czekają na pliki Quaternius.",
+ "lead": [
+  {
+   "media": "media/audit_matrix.webp",
+   "title": "Twarz (góra) i prawa dłoń (dół) każdej bazy. F: = Atlas U03F."
+  }
+ ],
+ "captures": [],
+ "metrics": [
+  {
+   "label": "Koszt API",
+   "value": "0 zł"
+  }
+ ],
+ "changes": [],
+ "blockers": [],
+ "next": [
+  "Pełny raport sprintu: ../../index.html"
+ ],
+ "tests": []
+}

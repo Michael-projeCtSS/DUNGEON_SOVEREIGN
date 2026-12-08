@@ -1,0 +1,372 @@
+{
+ "title": "U05 · Dungeon Architect, synergie sal, projektowanie starć i legendarni władcy",
+ "version": "DUNGEON SOVEREIGN · U05",
+ "status": "Do odbioru. Architekt lochów działa w Unity: budowa narzędziami, synergie, progresja, zapis i wyprawa drużyny po NavMesh. Testy PASS. Koncepcje i audyt: ART REVIEW REQUIRED. Poprawki postaci NOT RUN, animacje BLOCKED, generacja koncepcji przerwana na 36 z 49.",
+ "workspace_card": true,
+ "review_archive": "exports/review/U05_REVIEW.zip",
+ "summary": "U05 rozbudowuje fundament U04 bez zaczynania od nowa. Moduły krypty (ACCEPT_TECH) są teraz klockami systemu budowania HYBRID. Gracz stawia 16 typów sal, rysuje korytarze, otwiera lub zamurowuje przejścia, obraca, przesuwa i burzy sale, ma cofanie i ponawianie. Sale ulepsza i specjalizuje, a 13 synergii działa w zasięgu z limitem 8 aktywnych i podglądem przed postawieniem. Strukturę lochu definiuje gracz: graf progresji z węzłami wymaganymi i opcjonalnymi, bossami i radami bossów, zagadkami, skarbami oraz blokadami przejść na warunkach (mechanizm, pokonany boss). Walidator wskazuje błędy przed otwarciem lochu. W trybie wyprawy pięcioosobowa drużyna z istniejących baz ras przechodzi loch po NavMesh i otwiera kolejne części zgodnie z progresją. W nekropolii zagadka otwiera tajne przejście do mimików i ukrytego skarbca (Cleared w 59,8 s). Walka jest pauzą (TECHNICAL PLACEHOLDER). Siedem efektów VFX ożywia sale i pokazuje działanie synergii. 8 postaci legendarnych istnieje jako dane z tożsamością oddzieloną od roli, a Król Śmierci ma domenę z prawdziwym lochem z Architekta. Raid ma fundament danych i dokumentację (PLANNED). Lokalny FLUX (0 zł) dał 36 z 49 plansz: 3 kierunki krypty, 14 kultur, 6 monumentów i 10 koncepcji postaci legendarnych. Generację przerwał system z powodu braku RAM i nie wznawiałem jej bez polecenia. Audyt 37 baz wskazał pilne wady dłoni (ogr, krasnoludka, nieumarła) i głowy orka. Poprawek nie wykonałem (NOT RUN). Animacje czekają na pliki Quaternius (BLOCKED). Koszt API: 0 zł.",
+ "lead": [
+  {
+   "media": "media/scenes/22_expedition_necropolis.webp",
+   "title": "Unity Play Mode: wyprawa drużyny przez Nekropolię Popielnego Dzwonu, z dziennikiem węzłów progresji i panelem synergii."
+  },
+  {
+   "media": "media/scenes/10_prep_ui_necropolis.webp",
+   "title": "Tryb przygotowania: narzędzia budowy, warstwa połączeń synergii, limit 8 aktywnych, walidacja „loch można otworzyć”. UI: TECHNICAL PLACEHOLDER."
+  },
+  {
+   "media": "media/scenes/01_necropolis_strategic.webp",
+   "title": "Widok strategiczny nekropolii: 22 sale, 686 modułów, 8 łączy synergii, 5 blokad."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Typy sal",
+   "value": "16"
+  },
+  {
+   "label": "Synergie",
+   "value": "13 (limit 8)"
+  },
+  {
+   "label": "Testy EditMode / PlayMode",
+   "value": "68 / 5 PASS"
+  },
+  {
+   "label": "Nekropolia: wyprawa",
+   "value": "Cleared · 59,8 s · 162 m"
+  },
+  {
+   "label": "Koncepcje 2D",
+   "value": "36 / 49"
+  },
+  {
+   "label": "Bazy w audycie",
+   "value": "37"
+  },
+  {
+   "label": "Animacje",
+   "value": "BLOCKED"
+  },
+  {
+   "label": "Koszt API",
+   "value": "0 zł"
+  }
+ ],
+ "captures": [
+  {
+   "media": "media/scenes/23_expedition_necropolis.webp",
+   "title": "Koniec wyprawy: drużyna w ukrytym skarbcu za tajną ścianą. Dziennik: zagadka → mechanizm secret_west → mimiki → skarbiec."
+  },
+  {
+   "media": "media/scenes/11_prep_tool_room.webp",
+   "title": "Narzędzie sali w Play Mode (biblioteka, obrót 0°)."
+  },
+  {
+   "media": "media/scenes/02_necropolis_arena.webp",
+   "title": "Arena bossa: sztandary, pochodnie, efekty."
+  },
+  {
+   "media": "media/scenes/03_necropolis_crypt_west.webp",
+   "title": "Krypta zasilana synergią: poświata nekromancji, pierścień i łuk połączenia."
+  },
+  {
+   "media": "media/scenes/04_necropolis_bridge_lab.webp",
+   "title": "Most nad przepaścią (mgła) i laboratorium."
+  },
+  {
+   "media": "media/scenes/05_necropolis_forge.webp",
+   "title": "Kuźnia: ogień, dym, iskry."
+  },
+  {
+   "media": "media/scenes/06_linear_overview.webp",
+   "title": "Mały liniowy loch „Grobowiec strażnika”: 5 sal, brama na mechanizmie."
+  },
+  {
+   "media": "media/scenes/07_linear_arena.webp",
+   "title": "Arena małego lochu."
+  },
+  {
+   "media": "media/scenes/08_necropolis_plan.webp",
+   "title": "Rzut z góry nekropolii."
+  },
+  {
+   "media": "media/scenes/vfx_board.webp",
+   "title": "7 efektów VFX w Unity, od prawej: ogień, dym, kurz, mgła, iskry, runy, nekromancja."
+  },
+  {
+   "media": "media/audit_matrix.webp",
+   "title": "Audyt dłoni i twarzy 37 baz (docs/CHARACTER_AUDIT_U05.md)."
+  },
+  {
+   "media": "media/sheet_env.webp",
+   "title": "Krypta po REVISE: kierunki A (monumentalna nekropolia), B (lodowy grobowiec), C (złoty pałac pogrzebowy)."
+  },
+  {
+   "media": "media/sheet_cultures.webp",
+   "title": "14 kultur lochów (ART REVIEW REQUIRED)."
+  },
+  {
+   "media": "media/sheet_monuments.webp",
+   "title": "Monumenty: posąg króla, schody, most, brama z dzwonem, tron, filar dusz."
+  },
+  {
+   "media": "media/sheet_legends.webp",
+   "title": "Postacie legendarne (imiona robocze; uwagi i ryzyka IP w data/concepts.json)."
+  }
+ ],
+ "choices": [
+  {
+   "id": "CRYPT-DIRECTION",
+   "title": "Krypta po REVISE: kierunek (bramka ART-004: koncepcja)",
+   "options": [
+    {
+     "id": "A",
+     "title": "Monumentalna nekropolia",
+     "description": "Hale katedralne, posągi królów, kanał dusz. Najbliżej briefu „monumentalność”.",
+     "media": "media/concepts/env/CRYPT-A1.webp"
+    },
+    {
+     "id": "B",
+     "title": "Lodowy grobowiec",
+     "description": "Ryzyko zbliżenia do cudzego „lodowego króla”; nie dla domeny Króla Śmierci.",
+     "media": "media/concepts/env/CRYPT-B1.webp"
+    },
+    {
+     "id": "C",
+     "title": "Złoty pałac pogrzebowy",
+     "description": "Ciepły piaskowiec i brąz, dzwony procesyjne. Mocna tożsamość Popielnego Dzwonu.",
+     "media": "media/concepts/env/CRYPT-C2.webp"
+    },
+    {
+     "id": "MIX",
+     "title": "MIX",
+     "description": "Podaj identyfikatory składników, np. A1 struktura + C2 dzwony i paleta."
+    }
+   ]
+  },
+  {
+   "id": "LEG-DEATHKING",
+   "title": "Król Śmierci: wariant do referencji produkcyjnej",
+   "options": [
+    {
+     "id": "V1",
+     "title": "V1 szkieletowy król",
+     "description": "Nie spełnia briefu (kolce, topór, pseudo-tekst).",
+     "media": "media/concepts/legends/LEG-DEATHKING-V1.webp"
+    },
+    {
+     "id": "V2",
+     "title": "V2 król w całunie",
+     "description": "Ceremonialny, bez dzwonu.",
+     "media": "media/concepts/legends/LEG-DEATHKING-V2.webp"
+    },
+    {
+     "id": "V3",
+     "title": "V3 opancerzony rewenant",
+     "description": "Rogi i ciemna płyta: ryzyko IP.",
+     "media": "media/concepts/legends/LEG-DEATHKING-V3.webp"
+    },
+    {
+     "id": "REGENERATE",
+     "title": "Powtórz z naciskiem na koronę-dzwon i buzdygan-dzwon",
+     "description": "Wymaga wznowienia generacji (lokalnie, 0 zł)."
+    }
+   ]
+  },
+  {
+   "id": "LEG-HUNTER",
+   "title": "Wygnany Łowca: wariant",
+   "options": [
+    {
+     "id": "V1",
+     "title": "V1 łuczniczka w kruczym płaszczu",
+     "description": "Zgodna z briefem.",
+     "media": "media/concepts/legends/LEG-HUNTER-V1.webp"
+    },
+    {
+     "id": "V2",
+     "title": "V2 poskramiacz z duchowym jeleniem",
+     "description": "Rogi na hełmie (do usunięcia).",
+     "media": "media/concepts/legends/LEG-HUNTER-V2.webp"
+    },
+    {
+     "id": "V3",
+     "title": "V3 zamaskowany tropiciel z psem",
+     "description": "Oryginalny, czytelny.",
+     "media": "media/concepts/legends/LEG-HUNTER-V3.webp"
+    }
+   ]
+  },
+  {
+   "id": "LEG-WARKING",
+   "title": "Król Wojownik: wariant",
+   "options": [
+    {
+     "id": "V1",
+     "title": "V1 siwobrody król z mieczem",
+     "description": "Najbliżej opisu Haldora.",
+     "media": "media/concepts/legends/LEG-WARKING-V1.webp"
+    },
+    {
+     "id": "V2",
+     "title": "V2 wojownik z toporem",
+     "description": "Bardziej wiking niż król.",
+     "media": "media/concepts/legends/LEG-WARKING-V2.webp"
+    },
+    {
+     "id": "V3",
+     "title": "V3 młody król z brązu",
+     "description": "Odmienny, oryginalny kierunek.",
+     "media": "media/concepts/legends/LEG-WARKING-V3.webp"
+    }
+   ]
+  },
+  {
+   "id": "ARCHITECT-CORE",
+   "title": "Dungeon Architect: rdzeń budowy, synergii, progresji i wyprawy",
+   "options": [
+    {
+     "id": "ACCEPT_TECH",
+     "title": "Przyjmij technicznie",
+     "description": "Dalej: walka, HUD docelowy, balans.",
+     "media": "media/scenes/10_prep_ui_necropolis.webp"
+    },
+    {
+     "id": "REVISE",
+     "title": "Popraw",
+     "description": "Wskaż zasady budowy, synergii lub progresji do zmiany."
+    }
+   ]
+  },
+  {
+   "id": "CONCEPTS-RESUME",
+   "title": "Dokończyć generację koncepcji (13 plansz, lokalnie, 0 zł)?",
+   "options": [
+    {
+     "id": "RESUME",
+     "title": "Wznów",
+     "description": "4 archetypy, 6 plansz Króla Śmierci, 3 kierunki HUD. Proces wznawia od brakujących plików; wymaga wolnej pamięci RAM."
+    },
+    {
+     "id": "LATER",
+     "title": "Później",
+     "description": "Najpierw wybór wariantów z obecnych plansz."
+    }
+   ]
+  },
+  {
+   "id": "CHARACTER-FIX",
+   "title": "Poprawki postaci po audycie",
+   "options": [
+    {
+     "id": "OGRE_ORC_FIRST",
+     "title": "Najpierw dłoń ogra i głowa orka",
+     "description": "Reprezentatywne poprawki bez remeshu, porównanie BEFORE/AFTER.",
+     "media": "media/audit_matrix.webp"
+    },
+    {
+     "id": "ALL_URGENT",
+     "title": "Wszystkie PILNE",
+     "description": "Ogr, krasnoludka, nieumarła, ork."
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "Rdzeń Architekta (Runtime/Architect): siatka 2 m i krawędzie, układ i geometria sal, operacje z cofaniem, synergie, walidator progresji, reguły wyprawy (`ExpeditionRules`), zapis JSON.",
+  "Widok (`ArchitectView`): podłogi, ściany, przejścia, bramy, drzwi, tajne ściany, filary, pochodnie, jednostki, łącza synergii i efekty VFX z danych; rejestr prefabów `ArchitectPrefabs` (54).",
+  "`ArchitectController` (IMGUI, TECHNICAL PLACEHOLDER): tryby przygotowania i wyprawy, narzędzia, panele, zapis i odczyt, cofanie. `PartyRunner`: drużyna 5 baz na NavMesh (AI Navigation 2.0.17, agent 0,25 m).",
+  "Scena `Scenes/Dungeon/U05_DungeonArchitect.unity`, dwa lochy demonstracyjne, katalog (16 sal, 13 synergii, 14 jednostek, 4 bossów, 14 obiektów, 14 kultur).",
+  "VFX: `U05VfxBuilder`: 7 prefabów, tekstury proceduralne, materiały URP Particles.",
+  "Świat: 8 `LegendaryCharacterDefinition`, `DomainDefinition` Domeny Popielnego Dzwonu z układem nekropolii (JSON).",
+  "Testy: `U05ArchitectTests` (27) i `U05ArchitectPlayTests` (3).",
+  "Narzędzia: `u05_factory.py` (koncepcje FLUX), `u05_review_notes.py`, `u05_report.py`. Docs: RAID_DESIGNER, LEGENDS, CHARACTER_AUDIT_U05."
+ ],
+ "blockers": [
+  "Generacja koncepcji przerwana przez system (brak RAM): 13 plansz brakuje, w tym 3 kierunki HUD. Wznowienie po decyzji właściciela.",
+  "Animacje: pliki Quaternius UAL nie zostały dostarczone.",
+  "Poprawki dłoni ogra i głowy orka: NOT RUN.",
+  "Pliki krasnoluda U02 i materiały trolla w drzewie roboczym nadal czekają na decyzję właściciela (nie dotykane)."
+ ],
+ "next": [
+  "Wybory: kierunek krypty, warianty trzech postaci legendarnych, wznowienie generacji.",
+  "Reprezentatywna poprawka dłoni ogra i głowy orka bez remeshu, porównanie BEFORE/AFTER.",
+  "Walka w wyprawie (zamiast pauzy) i docelowy HUD po wyborze kierunku."
+ ],
+ "review_files": [
+  {
+   "source": "reports/U05/data/test-unity.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U05/data/concepts.json",
+   "group": "tests"
+  },
+  {
+   "source": "docs/CHARACTER_AUDIT_U05.md",
+   "group": "tests"
+  }
+ ],
+ "tests": [
+  {
+   "name": "Unity: tools/test-unity.ps1",
+   "status": "PASS",
+   "evidence": "editor: PASS (playMode: stopped; unityVersion: 6000.6.12f1); csharp-compile: PASS (recompile_status completed, failed=false); tests-editmode: PASS (68 passed, 0 failed); tests-playmode: PASS (summary: {\"total\":5,\"passed\":5,\"failed\":0,\"skipped\":0,\"inconclusive\":0); console: PASS (consoleErrors=0, compilationFailed=false)",
+   "file": "data/test-unity.json",
+   "link_label": "Wynik testów"
+  },
+  {
+   "name": "Rdzeń Architekta (EditMode, 27 testów U05)",
+   "status": "PASS",
+   "evidence": "Siatka i krawędzie, kolizje i nakładanie sal, przejścia, rotacja, cofanie i ponawianie, ulepszenia i specjalizacje, synergie (zasięg, limit 8, podgląd), walidator (osiągalność, cykle, wymagane węzły, nieistniejące odwołania), zapis i odczyt JSON, domena Króla Śmierci z prawdziwym układem."
+  },
+  {
+   "name": "Gracz buduje loch narzędziami (PlayMode)",
+   "status": "PASS",
+   "evidence": "PlayerBuildsAPlayableDungeonWithTheTools: sale, korytarz, arena, krypta (synergia arena_crypt z łączem i przywołaniem), pułapka, mechanizm, grupa, dwóch bossów, węzły progresji z blokadą na mechanizmie, zapis i odczyt, a na końcu wyprawa ukończona w poprawnej kolejności."
+  },
+  {
+   "name": "Drużyna 5 bohaterów przechodzi oba lochy (PlayMode, AI Navigation)",
+   "status": "PASS",
+   "evidence": "Mały liniowy: Cleared, 18,4 s, 4 węzły, 49 m. Nekropolia: Cleared, 59,8 s, 13 węzłów, 162 m. Kolejność: zagadka otwiera tajne przejście, a za nim mimiki i ukryty skarbiec. Walka to TECHNICAL PLACEHOLDER (pauza)."
+  },
+  {
+   "name": "VFX: 7 efektów w silniku",
+   "status": "PASS",
+   "evidence": "Ogień, dym, kurz, mgła, iskry, runy, nekromancja. Prefaby z teksturami proceduralnymi i materiałami URP Particles; w lochu wynikają z typu sali, specjalizacji i aktywnych synergii. Plansza: media/scenes/vfx_board.webp. Ocena artystyczna: ART REVIEW REQUIRED."
+  },
+  {
+   "name": "Koncepcje 2D (FLUX lokalnie)",
+   "status": "ART REVIEW REQUIRED",
+   "evidence": "36 z 49 plansz. Generację przerwał system z powodu braku pamięci RAM. Nie wznawiałem jej bez polecenia. Brakuje: LEG-ARCHDRUID, LEG-TRIBAL-CHIEF, LEG-FORSAKEN-QUEEN, LEG-ARCHMAGE, 6 plansz Króla Śmierci (sprzęt, broń, korona, widok z góry, architektura, arena) oraz 3 kierunki HUD. Uwagi do każdej plansze: data/concepts.json.",
+   "file": "data/concepts.json",
+   "link_label": "Dziennik"
+  },
+  {
+   "name": "Audyt dłoni i twarzy (37 baz)",
+   "status": "ART REVIEW REQUIRED",
+   "evidence": "Macierz zbliżeń w Unity (media/audit_matrix.webp). Moja ocena: PILNE dłonie ogra, krasnoludki i nieumarłej oraz głowa orka; reszta OK lub POPRAW (docs/CHARACTER_AUDIT_U05.md)."
+  },
+  {
+   "name": "Reprezentatywna poprawka dłoni ogra i głowy orka",
+   "status": "NOT RUN",
+   "evidence": "Plan bez remeshu w docs/CHARACTER_AUDIT_U05.md. Nie wykonałem go w tej sesji."
+  },
+  {
+   "name": "Animacje: biblioteka i retargeting",
+   "status": "BLOCKED",
+   "evidence": "Brak plików Quaternius UAL (pobiera właściciel). Postacie w lochu: poza Idle i ślizg po NavMesh (TECHNICAL PLACEHOLDER)."
+  },
+  {
+   "name": "Wydajność i nagranie wideo",
+   "status": "NOT RUN",
+   "evidence": "Nie mierzyłem FPS w U05 i nie nagrałem wideo. Są tylko zrzuty z Play Mode."
+  },
+  {
+   "name": "Niezależny review",
+   "status": "NOT RUN",
+   "evidence": "Brak drugiego agenta (zakaz uruchamiania). Ocena właściciela i GD."
+  }
+ ]
+}

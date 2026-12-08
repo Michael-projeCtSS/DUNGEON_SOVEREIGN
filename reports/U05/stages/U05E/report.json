@@ -1,0 +1,25 @@
+{
+ "title": "U05E · Postacie legendarne: dane i koncepcje",
+ "version": "DUNGEON SOVEREIGN · U05E",
+ "status": "ART REVIEW REQUIRED",
+ "summary": "8 archetypów jako dane (tożsamość oddzielona od roli w świecie) oraz domena Króla Śmierci z prawdziwym lochem z Architekta. Koncepcje: po 3 warianty Króla Śmierci, Wygnanego Łowcy i Króla Wojownika oraz Wódz Żywiołów. Król Śmierci V1 nie spełnia briefu (korona kolczasta, topór, pseudo-tekst), a V3 i Łowca V2 mają rogi. Plansze dodatkowe Króla Śmierci i 4 archetypy NOT RUN (przerwana generacja).",
+ "lead": [
+  {
+   "media": "media/sheet_legends.webp",
+   "title": "Koncepcje postaci legendarnych (ART REVIEW REQUIRED, imiona robocze)."
+  }
+ ],
+ "captures": [],
+ "metrics": [
+  {
+   "label": "Koszt API",
+   "value": "0 zł"
+  }
+ ],
+ "changes": [],
+ "blockers": [],
+ "next": [
+  "Pełny raport sprintu: ../../index.html"
+ ],
+ "tests": []
+}

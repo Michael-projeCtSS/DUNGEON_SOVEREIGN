@@ -86,3 +86,17 @@ Decyzje projektowe:
 D-010 HYBRID (poziomy trudności) i wcześniejsze decyzje obowiązują nadal.
 
 Gra to odwrócony MMORPG: gracz jest władcą, projektantem dungeonów i raidów, dowódcą potworów i uczestnikiem polityki świata. Uniwersum jest oryginalne, bez kopiowania modeli, postaci, nazw, historii i symboliki Blizzard. Archetypy legendarnych postaci (Król Śmierci, Wygnany Łowca, Król Wojownik, Wódz Żywiołów, Pradawny Arcydruid, Wielki Wódz Plemion, Królowa Wyklętych, Wielka Arcymagini) to robocze opisy funkcji fabularnej, nie nazwy finalne. Zlecenie nie oznacza akceptacji powstałych assetów: approved=false, obowiązują bramki ART-004.
+
+### U05 · propozycje wyborów do importu (z raportu, NIE zatwierdzone)
+Raport `reports/U05/index.html` zawiera otwarte wybory. Żaden nie jest jeszcze decyzją:
+- CRYPT-DIRECTION (A, B, C lub MIX);
+- LEG-DEATHKING, LEG-HUNTER, LEG-WARKING (V1–V3 albo REGENERATE);
+- ARCHITECT-CORE (ACCEPT_TECH lub REVISE);
+- CONCEPTS-RESUME (RESUME lub LATER);
+- CHARACTER-FIX (OGRE_ORC_FIRST lub ALL_URGENT).
+
+Wykonawca przyjął rutynowe decyzje techniczne bez pytania (brief: „nie pytaj o każdą rutynową decyzję techniczną”):
+- pakiet AI Navigation 2.0.17 (Unity, darmowy);
+- promień agenta Humanoid 0,25 m;
+- ruiny ścian tylko w salach ≥ 4×4;
+- surowe koncepcje i zrzuty PNG zostają lokalnie, a w Git są tylko skompresowane media raportu.

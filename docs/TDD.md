@@ -99,3 +99,24 @@ Po zatwierdzeniu 2D pierwsza próba techniczna powinna łączyć jedno ciało, d
 - Cienie rzucają tylko koksowniki. Pomiar w U04: cienie wszystkich 52 świateł punktowych → 6,19 ms / 16,6 M tri w widoku bossa, po zmianie ok. 2,3 ms / 6,3 M tri (Editor Play Mode, RTX 5080).
 - Animacje: `AnimationCatalog` (logiczny ruch → klip Humanoid, niezależny od rasy), `RaceAnimationProfile` (poprawki per rasa poza katalogiem), `AnimationLibraryPostprocessor` (biblioteki w `Art/Animation/Library/`, lokalnie poza Git do kontroli licencji), `U04AnimLibraryBuilder` (mapowanie nazw, `AC_Library`, próba na 6 rasach z pomiarem stóp, bioder i zasięgu ręki).
 - Testy: `U04CryptTests` (kontrakt, wymiary, siatka, kolizje, ogr w przejściach, trasa drużyny, rekwizyty vs ściany, kamera), `U04AnimLibraryTests` (Ignored bez biblioteki).
+
+## U05 · Dungeon Architect (budowa, synergie, progresja, wyprawa)
+- Dane i logika bez UI: `Scripts/Runtime/Architect/` (namespace `DungeonSovereign.Architect`).
+  - `ArchitectCore`: siatka 2 m, krawędzie, `GridMath` (EdgeCenter, EdgeYawFacingInto, Tangent).
+  - `LayoutGeometry` (zajętość, `CanPlace`, przejścia), `ArchitectOps` (operacje zwracające `OpResult`, cofanie i ponawianie).
+  - `SynergyEvaluator` (zasięg, limit 8, `Preview`), `ProgressionValidator` (osiągalność, cykle, wymagane węzły, nieistniejące odwołania), `ExpeditionRules` (Available, Complete, Cleared, blokady na warunkach).
+  - `DungeonSave` (wersjonowany JSON).
+- Katalog jako ScriptableObject: `Data/Architect/ArchitectCatalog.asset` (16 sal, 5 specjalizacji, 13 synergii, 14 jednostek, 4 bossów, 14 obiektów, 14 kultur). Budowany przez `U05ArchitectContent`.
+- Widok: `ArchitectView.Build(layout, state)` składa loch z modułów U04 przez rejestr `ArchitectPrefabs` (klucze `Environment/Crypt/PF_U04_<ID>`, `VFX/PF_VFX_<ID>`).
+  - Ściany na krawędziach bez połączenia; ruiny tylko w salach ≥ 4×4, bo gruz zapychał małe sale i blokował NavMesh.
+  - Blokady: GATE, DOOR i tajna ściana. Każda ma NavMeshModifier (ignore) i przecinający NavMeshObstacle; `RefreshLocks` przełącza je w trakcie wyprawy.
+- Nawigacja: pakiet `com.unity.ai.navigation` 2.0.17. Agent Humanoid: promień 0,25 m, wysokość 1,8, wspinanie 0,35. Zmiana zapisana w `ProjectSettings/NavMeshAreas.asset`, bo `NavMesh.CreateSettings` zmienia tylko kopię.
+  - NavMeshSurface: PhysicsColliders, warstwy 8 | 9 | 1.
+  - `PartyRunner`: wybiera najpierw węzły wymagane, potem najbliższe. Węzły wejścia zalicza od razu. Po otwarciu blokady ponawia ścieżkę do 3 s (opóźnienie carvingu).
+- UI: `ArchitectController` (IMGUI, TECHNICAL PLACEHOLDER), tryby Preparation i Expedition. Scena `Scenes/Dungeon/U05_DungeonArchitect.unity` budowana przez `U05ArchitectScene.BuildScene()`.
+- VFX: `U05VfxBuilder.Build()` tworzy 7 prefabów Shuriken z teksturami proceduralnymi i materiałami URP `Particles/Unlit`.
+- Świat: `LegendaryCharacterDefinition`, `DomainDefinition`, `WorldState.roles`, `Relation`, `LordStanding` (`Scripts/Runtime/World/`). Dane: `U05LegendContent.Build()`.
+- Testy:
+  - `U05ArchitectTests`: 27 testów EditMode;
+  - `U05ArchitectPlayTests`: 3 testy PlayMode (budowa narzędziami i wyprawa; drużyna w obu lochach).
+- Narzędzia poza Git: `AgentScripts/U05Capture.cs` (ujęcia, plan, plansza VFX), `U05Shots.cs` (Play Mode), `U05Audit.cs` (zbliżenia twarzy i dłoni).

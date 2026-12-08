@@ -1,0 +1,30 @@
+{
+ "title": "U05G · Tryby przygotowania i wyprawy, test drużyny",
+ "version": "DUNGEON SOVEREIGN · U05G",
+ "status": "PASS",
+ "summary": "Tryb przygotowania (budowa, potwory, bossowie, progresja, zapis i odczyt w 3 slotach, cofanie) i tryb wyprawy. Pięcioosobowa drużyna z istniejących baz przechodzi loch po NavMesh (AI Navigation 2.0.17) zgodnie z grafem progresji: blokady otwierają się po mechanizmach, a tajna ściana po zagadce. Dwa lochy demonstracyjne. Walka i HUD docelowy to TECHNICAL PLACEHOLDER. Koncepcje HUD NOT RUN.",
+ "lead": [
+  {
+   "media": "media/22_expedition_necropolis.webp",
+   "title": "Play Mode: wyprawa w toku z dziennikiem węzłów."
+  }
+ ],
+ "captures": [
+  {
+   "media": "media/23_expedition_necropolis.webp",
+   "title": "Drużyna w ukrytym skarbcu: Cleared, 59,8 s, 162 m."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Koszt API",
+   "value": "0 zł"
+  }
+ ],
+ "changes": [],
+ "blockers": [],
+ "next": [
+  "Pełny raport sprintu: ../../index.html"
+ ],
+ "tests": []
+}

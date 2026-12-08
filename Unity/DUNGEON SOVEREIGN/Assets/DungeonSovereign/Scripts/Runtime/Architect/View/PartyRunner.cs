@@ -35,7 +35,9 @@ namespace DungeonSovereign.Architect.View
         public readonly List<string> visitedNodes = new();
         public readonly List<NavMeshAgent> heroes = new();
         public ExpeditionState State { get; private set; }
-        public float Elapsed { get; private set; }
+        float startTime, endTime = -1;
+        /// <summary>Expedition time in game seconds: live while running, frozen once it ends.</summary>
+        public float Elapsed => outcome == Outcome.NotRun ? 0 : (endTime >= 0 ? endTime : Time.time) - startTime;
         public string CurrentNode { get; private set; }
         public float PathLength { get; private set; }
 
@@ -127,9 +129,9 @@ namespace DungeonSovereign.Architect.View
 
         IEnumerator Expedition()
         {
-            outcome = Outcome.Running; log.Clear(); visitedNodes.Clear(); Elapsed = 0; PathLength = 0;
+            outcome = Outcome.Running; log.Clear(); visitedNodes.Clear(); PathLength = 0;
             State = new ExpeditionState();
-            float t0 = Time.time;
+            float t0 = startTime = Time.time; endTime = -1;
             view.Build(layout, State);
             yield return null;
             Bake();
@@ -154,7 +156,7 @@ namespace DungeonSovereign.Architect.View
                 while (!NavMesh.CalculatePath(Sample(here), target, filter, path) || path.status != NavMeshPathStatus.PathComplete)
                 {
                     wait += Time.unscaledDeltaTime;
-                    if (wait > 3f) { log.Add($"STUCK: brak ścieżki NavMesh do {next.label ?? next.id} ({next.roomId})"); outcome = Outcome.Stuck; yield break; }
+                    if (wait > 3f) { log.Add($"STUCK: brak ścieżki NavMesh do {next.label ?? next.id} ({next.roomId})"); outcome = Outcome.Stuck; endTime = Time.time; yield break; }
                     yield return null;
                 }
                 for (int i = 1; i < path.corners.Length; i++) PathLength += Vector3.Distance(path.corners[i - 1], path.corners[i]);
@@ -163,7 +165,7 @@ namespace DungeonSovereign.Architect.View
                 while (heroes.Any(a => a.pathPending || a.remainingDistance > 1.6f))
                 {
                     leg += Time.deltaTime;
-                    if (leg > legTimeout) { log.Add($"TIMEOUT w drodze do {next.label ?? next.id}"); outcome = Outcome.Timeout; yield break; }
+                    if (leg > legTimeout) { log.Add($"TIMEOUT w drodze do {next.label ?? next.id}"); outcome = Outcome.Timeout; endTime = Time.time; yield break; }
                     yield return null;
                 }
                 // resolve the encounter (no combat simulation yet)
@@ -176,7 +178,7 @@ namespace DungeonSovereign.Architect.View
                 log.Add($"{Time.time - t0:0.0}s · {next.kind} „{next.label ?? next.id}” w {next.roomId}" + (next.activates.Count > 0 ? $" → mechanizm {string.Join(", ", next.activates)}" : ""));
                 yield return null;
             }
-            Elapsed = Time.time - t0;
+            endTime = Time.time;
             CurrentNode = null;
             outcome = ExpeditionRules.Cleared(layout, State) ? Outcome.Cleared : Outcome.Stuck;
             log.Add(outcome == Outcome.Cleared ? $"UKOŃCZONO w {Elapsed:0.0}s, droga {PathLength:0} m" : "Drużyna utknęła: brak dostępnych węzłów, loch nieukończony");

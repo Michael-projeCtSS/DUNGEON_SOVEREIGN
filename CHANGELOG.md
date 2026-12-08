@@ -1,5 +1,17 @@
 # Historia zmian
 
+## U05 · Dungeon Architect, synergie, starcia i legendarni władcy · 08.12.2026
+
+- Dungeon Architect w Unity: gracz buduje loch z segmentów złożonych z modułów U04 (HYBRID). Ma 16 typów sal, korytarze w dwóch kliknięciach, przejścia otwierane i zamurowywane na krawędzi, rotację, przesuwanie, burzenie, cofanie i ponawianie.
+- Ulepszenia, 5 specjalizacji i 13 synergii (zasięg, limit 8, podgląd przed postawieniem, łącza i efekty w świecie).
+- Progresja definiowana przez gracza (węzły wymagane i opcjonalne, bossowie i rady, zagadki, skarby, blokady na warunkach) z walidatorem. Bez zaszytej liczby bossów.
+- Tryb wyprawy: drużyna 5 baz na NavMesh (AI Navigation 2.0.17) przechodzi loch zgodnie z progresją. Nekropolia ukończona w 59,8 s (zagadka → tajne przejście → mimiki → skarbiec). Walka: TECHNICAL PLACEHOLDER.
+- Zapis i odczyt JSON w 3 slotach, dwa lochy demonstracyjne, 7 efektów VFX.
+- 8 postaci legendarnych jako dane (tożsamość ≠ rola), domena Króla Śmierci z prawdziwym lochem, fundament raidu (docs/RAID_DESIGNER.md, docs/LEGENDS.md).
+- 36 koncepcji FLUX (krypta A/B/C, 14 kultur, 6 monumentów, 10 postaci) z uwagami i ryzykami IP. Generację przerwał system z powodu braku RAM.
+- Audyt dłoni i twarzy 37 baz (docs/CHARACTER_AUDIT_U05.md). Poprawki NOT RUN, animacje BLOCKED.
+- Raport `reports/U05/index.html` z raportami etapów `reports/U05/stages/U05A–U05G`, paczka `exports/review/U05_REVIEW.zip`.
+
 ## U04 · Krypta: modularne lochy i kamera 2.5D · 08.12.2026
 
 - 31 modułów krypty DI-2 z generatora `tools/blender/u04_kit.py`: podłogi, ściany, narożnik, pilaster, kolumna, łuk, przejście, portal, drzwi, krata, schody, podest bossa, 12 rekwizytów, 2 pułapki. Każdy z osobną referencją FLUX, źródłem HQ, prefabem i materiałem (malarski bake BaseColor + Normal), approved=false.

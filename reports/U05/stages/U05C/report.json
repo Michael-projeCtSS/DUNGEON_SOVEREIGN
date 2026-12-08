@@ -1,0 +1,30 @@
+{
+ "title": "U05C · Ulepszenia, specjalizacje i synergie",
+ "version": "DUNGEON SOVEREIGN · U05C",
+ "status": "PASS (technicznie) · balans roboczy",
+ "summary": "13 synergii między salami (zasięg w polach, limit 8 aktywnych, siła zależna od poziomu), 5 specjalizacji i ulepszenia sal. Podgląd synergii przed postawieniem sali. Aktywne synergie widać w świecie jako łuki, pierścienie i efekty (nekromancja w salach zasilanych przywołaniem).",
+ "lead": [
+  {
+   "media": "media/10_prep_ui_necropolis.webp",
+   "title": "Panel synergii (limit 8, kolejna zablokowana) i warstwa połączeń w nekropolii."
+  }
+ ],
+ "captures": [
+  {
+   "media": "media/03_necropolis_crypt_west.webp",
+   "title": "Krypta zasilana synergią: zielona poświata nekromancji, pierścień i łuk połączenia."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Koszt API",
+   "value": "0 zł"
+  }
+ ],
+ "changes": [],
+ "blockers": [],
+ "next": [
+  "Pełny raport sprintu: ../../index.html"
+ ],
+ "tests": []
+}

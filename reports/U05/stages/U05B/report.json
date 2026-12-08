@@ -1,0 +1,34 @@
+{
+ "title": "U05B · Budowanie hybrydowe (segmenty z modułów)",
+ "version": "DUNGEON SOVEREIGN · U05B",
+ "status": "PASS (technicznie) · UI TECHNICAL PLACEHOLDER",
+ "summary": "Gracz stawia szablony sal (16 typów) złożone automatycznie z modułów krypty U04. Korytarze rysuje w dwóch kliknięciach jako ścieżkę L. Przejścia otwiera lub zamurowuje na krawędzi, a sale obraca, przesuwa, burzy i cofa. Ściany, filary, przejścia, bramy i tajne ściany wynikają z danych, a nie z ręcznie ustawionej sceny. Test PlayMode buduje loch samymi narzędziami.",
+ "lead": [
+  {
+   "media": "media/11_prep_tool_room.webp",
+   "title": "Play Mode: narzędzie sali z podglądem (duch)."
+  }
+ ],
+ "captures": [
+  {
+   "media": "media/08_necropolis_plan.webp",
+   "title": "Rzut z góry nekropolii: 22 sale, 686 modułów."
+  },
+  {
+   "media": "media/06_linear_overview.webp",
+   "title": "Mały liniowy loch zbudowany z tych samych danych."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Koszt API",
+   "value": "0 zł"
+  }
+ ],
+ "changes": [],
+ "blockers": [],
+ "next": [
+  "Pełny raport sprintu: ../../index.html"
+ ],
+ "tests": []
+}

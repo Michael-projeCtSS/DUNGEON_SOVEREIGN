@@ -77,3 +77,16 @@ Modele U02 odrzucone jakościowo. U01 jest minimalnym punktem odniesienia, nie m
 - Malarski wygląd bez ręcznego malowania: detal z referencji materiałów × zmienność kamień po kamieniu × AO × rozjaśnione krawędzie × mech → bake BaseColor + Normal. Smoothness 0,14 (bez plastiku).
 - Bramki ART-004: referencje i modele krypty powstały w trybie autonomicznym zlecenia GD i NIE zostały wybrane przez właściciela przed modelowaniem. Obie bramki są otwarte (wybory CRYPT-STYLE i CRYPT-KIT w raporcie U04).
 - Różnice referencja ↔ model zapisane w raporcie: płomienie (bryły emisyjne zamiast VFX), mniej kryształów, prostsze okucia drzwi, łuk bez szczytu. Standard modułów: docs/ENVIRONMENT.md.
+
+## U05 · koncepcje po CRYPT-STYLE: REVISE, VFX, audyt postaci · 08.12.2026
+- 36 z 49 plansz FLUX (lokalnie, 0 zł, `tools/local_ai/u05_factory.py`, dziennik z uwagami `reports/U05/data/concepts.json`):
+  - krypta w kierunkach A (monumentalna nekropolia), B (lodowy grobowiec) i C (złoty pałac pogrzebowy);
+  - 14 kultur, 6 monumentów i 10 koncepcji postaci legendarnych.
+  - Status: ART REVIEW REQUIRED. Generację przerwał system (brak RAM).
+- Ryzyka IP:
+  - Kierunek B i kultura lodu zbliżają się do motywu „lodowego króla”, więc nie proponuję ich dla domeny Króla Śmierci.
+  - Król Śmierci V1 ma kolczastą koronę i topór; V3 ma rogi. Oba nie spełniają briefu korony-dzwonu.
+  - Kilka plansz ma pseudo-podpisy do wycięcia.
+- VFX: 7 efektów cząsteczkowych (ogień, dym, kurz, mgła, iskry, runy, nekromancja), proceduralnych i bez cudzych assetów. Ocena: ART REVIEW REQUIRED.
+- Audyt dłoni i twarzy 37 baz: `docs/CHARACTER_AUDIT_U05.md`. Poprawki (ogr, ork) NOT RUN.
+- Bramki ART-004: żadnej koncepcji U05 nie wybrał właściciel. Modele 3D postaci legendarnych nie powstały (zgodnie z briefem).
