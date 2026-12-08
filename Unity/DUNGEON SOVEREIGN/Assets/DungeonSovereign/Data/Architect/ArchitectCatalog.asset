@@ -1,1218 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-8879484441318733737
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4aa44186b61e74d4eb1af7ec77c6fce6, type: 3}
-  m_Name: Specialization_death_guard
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SpecializationDefinition
-  id: death_guard
-  displayName: "Gwardia \u015Bmierci"
-  description: "Elitarni wojownicy w ci\u0119\u017Ckim uzbrojeniu, zwarte formacje."
-  roomType: crypt
-  minLevel: 2
-  unlocks:
-  - kind: 1
-    id: death_guard
-    amount: 1
-    scope: 0
-    label: "Gwardzi\u015Bci \u015Bmierci"
-  - kind: 12
-    id: formation_armor
-    amount: 0.15
-    scope: 0
-    label: Pancerz formacji
-  upkeep: []
-  conflictsWith: []
---- !u!114 &-8640772231988212826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_crypt
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: crypt
-  displayName: Krypty i nekropolie
-  direction: "Granit, ko\u015Bci, br\u0105z grobowy; \u0142uki ostre, sarkofagi, pos\u0105gi dawnych kr\xF3l\xF3w; zimne \u015Bwiat\u0142o dusz i ciep\u0142e znicze."
-  materials: []
-  ornaments: []
-  primary: {r: 0.24, g: 0.27, b: 0.29, a: 1}
-  accent: {r: 0.25, g: 0.85, b: 0.75, a: 1}
-  light: {r: 1, g: 0.66, b: 0.35, a: 1}
-  unitFamilies:
-  - undead
-  - cult
-  trapFamilies:
-  - spikes
-  - runes
-  - soul_wards
-  environmentMechanics:
-  - raise_dead
-  - soul_crystals
-  - curses
-  kitFolder: Environment/Crypt
-  inProduction: 1
---- !u!114 &-8256033105161034177
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_heavy_infantry
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: heavy_infantry
-  displayName: "Ci\u0119\u017Cka piechota"
-  familyId: mercenary
-  role: 1
-  anatomy: 1
-  threat: 3
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03/PF_U03_DwarfMale
-  requiresUnlock: UnlockUnit:heavy_infantry
-  abilities: []
---- !u!114 &-8254320519967563185
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_bone_cone
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: bone_cone
-  displayName: "Sto\u017Cek ko\u015Bci"
-  description: 
-  family: 2
-  budget: 2
-  telegraph: "sto\u017Cek na ziemi, 1,5 s"
-  requiresUnlock: 
---- !u!114 &-8136836299973822284
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
-  m_Name: Synergy_soul_channel
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
-  id: soul_channel
-  displayName: "Kana\u0142 dusz"
-  description: "Dowolne dwa pomieszczenia rytualne po\u0142\u0105czone kana\u0142em energii."
-  rooms:
-  - roomType: sanctuary
-    count: 1
-    minLevel: 1
-    specializationId: 
-  - roomType: ritual_chamber
-    count: 1
-    minLevel: 1
-    specializationId: 
-  relation: 2
-  maxDistance: 6
-  maxCorridorHops: 2
-  requireSameCulture: 0
-  requiredLordId: 
-  requiredTechId: soul_channels
-  requiredResources:
-  - resource: souls
-    amount: 20
-  effects:
-  - kind: 12
-    id: ritual_speed
-    amount: 0.25
-    scope: 0
-    label: "Szybsze rytua\u0142y"
-  maxStacks: 1
-  diminishing: 0.5
-  exclusiveGroup: 
-  priority: 0
-  threatCost: 1
-  upkeep: []
-  counters: []
-  isComplex: 0
---- !u!114 &-8012514397753711323
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_skeleton_champion
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: skeleton_champion
-  displayName: Czempion nekropolii
-  familyId: undead
-  role: 7
-  anatomy: 0
-  threat: 5
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03F/PF_U03F_HumanMale
-  requiresUnlock: UnlockElite:skeleton_champion
-  abilities: []
---- !u!114 &-7975886316334108981
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_rubble
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: rubble
-  displayName: Gruz
-  kind: 2
-  blocksCell: 1
-  threat: 0
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_RUBBLE
-  requiresUnlock: 
---- !u!114 &-7893976277870248253
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_rune_trap
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: rune_trap
-  displayName: Runa wybuchowa
-  kind: 0
-  blocksCell: 0
-  threat: 2
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_TRAP_RUNE
-  requiresUnlock: 
---- !u!114 &-7705546827090296393
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_treasure_chest
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: treasure_chest
-  displayName: Skrzynia skarbu
-  kind: 6
-  blocksCell: 1
-  threat: 0
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_CHEST
-  requiresUnlock: 
---- !u!114 &-7694099795162444625
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_lich_form
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: lich_form
-  displayName: "Posta\u0107 lisza"
-  description: 
-  family: 15
-  budget: 3
-  telegraph: przemiana w fazie
-  requiresUnlock: 
---- !u!114 &-7654061606669006465
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_ground_slam
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: ground_slam
-  displayName: "Uderzenie w ziemi\u0119"
-  description: 
-  family: 9
-  budget: 2
-  telegraph: "p\u0119kni\u0119cia w linii, 2 s na unik"
-  requiresUnlock: 
---- !u!114 &-7020696452510081521
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_necromantic_ritual
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: necromantic_ritual
-  displayName: "Rytua\u0142 nekromantyczny"
-  description: 
-  family: 13
-  budget: 4
-  telegraph: "boss staje na pode\u015Bcie, przewodniki dusz pulsuj\u0105; przerwij"
-  requiresUnlock: BossAbility:necromantic_ritual
---- !u!114 &-7010666695366834671
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_death_nova
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: death_nova
-  displayName: "Nowa \u015Bmierci"
-  description: 
-  family: 3
-  budget: 2
-  telegraph: "pier\u015Bcie\u0144 runiczny ro\u015Bnie wok\xF3\u0142 bossa"
-  requiresUnlock: 
---- !u!114 &-6940282732244236547
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_enrage
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: enrage
-  displayName: "Sza\u0142"
-  description: 
-  family: 16
-  budget: 1
-  telegraph: czerwona aura po czasie
-  requiresUnlock: 
---- !u!114 &-6319915086022152619
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_raise_fallen
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: raise_fallen
-  displayName: "Wskrzeszenie poleg\u0142ych"
-  description: 
-  family: 14
-  budget: 3
-  telegraph: "zielone p\u0142omienie nad zw\u0142okami"
-  requiresUnlock: BossAbility:raise_fallen
---- !u!114 &-6241228745367282464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_ancient_arcane
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: ancient_arcane
-  displayName: Pradawne kompleksy magiczne
-  direction: "Monolity, wisz\u0105ce platformy, geometryczne runy; ch\u0142odny b\u0142\u0119kit arkan\xF3w."
-  materials: []
-  ornaments: []
-  primary: {r: 0.25, g: 0.27, b: 0.35, a: 1}
-  accent: {r: 0.3, g: 0.6, b: 1, a: 1}
-  light: {r: 0.6, g: 0.75, b: 1, a: 1}
-  unitFamilies:
-  - construct
-  - elemental
-  trapFamilies:
-  - arcane_mines
-  - gravity_wells
-  environmentMechanics:
-  - floating_platforms
-  - time_rifts
-  kitFolder: 
-  inProduction: 0
---- !u!114 &-6065332731997567918
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_library
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: library
-  displayName: Biblioteka zakazanej wiedzy
-  family: 1
-  roomType: library
-  cultureId: crypt
-  heroAccessible: 1
-  isEntrance: 0
-  freeform: 0
-  cells:
-  - cell: {x: -1, y: 0}
-    kind: 0
-  - cell: {x: -1, y: 1}
-    kind: 0
-  - cell: {x: -1, y: 2}
-    kind: 0
-  - cell: {x: 0, y: 0}
-    kind: 0
-  - cell: {x: 0, y: 1}
-    kind: 0
-  - cell: {x: 0, y: 2}
-    kind: 0
-  - cell: {x: 1, y: 0}
-    kind: 0
-  - cell: {x: 1, y: 1}
-    kind: 0
-  - cell: {x: 1, y: 2}
-    kind: 0
-  doorways:
-  - cell: {x: 0, y: 0}
-    side: 2
-    kind: 0
-  - cell: {x: -1, y: 2}
-    side: 3
-    kind: 0
-  - cell: {x: 1, y: 2}
-    side: 1
-    kind: 0
-  tiers: []
-  unitSlots: 2
-  trapSlots: 2
-  decorSlots: 8
-  threat: 1
-  cost:
-  - resource: gold
-    amount: 160
-  upkeep: []
-  variants:
-  - standard
-  specializations: []
-  specializationMinLevel: 2
-  unlocks:
-  - kind: 0
-    id: bone_mage
-    amount: 1
-    scope: 0
-    label: "Ko\u015Bciani magowie"
---- !u!114 &-6044353299174926499
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_guard_hall
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: guard_hall
-  displayName: "Hala stra\u017Cnik\xF3w"
-  family: 0
-  roomType: guard_hall
-  cultureId: crypt
-  heroAccessible: 1
-  isEntrance: 0
-  freeform: 0
-  cells:
-  - cell: {x: -1, y: 0}
-    kind: 0
-  - cell: {x: -1, y: 1}
-    kind: 0
-  - cell: {x: -1, y: 2}
-    kind: 0
-  - cell: {x: 0, y: 0}
-    kind: 0
-  - cell: {x: 0, y: 1}
-    kind: 0
-  - cell: {x: 0, y: 2}
-    kind: 0
-  - cell: {x: 1, y: 0}
-    kind: 0
-  - cell: {x: 1, y: 1}
-    kind: 0
-  - cell: {x: 1, y: 2}
-    kind: 0
-  - cell: {x: 2, y: 0}
-    kind: 0
-  - cell: {x: 2, y: 1}
-    kind: 0
-  - cell: {x: 2, y: 2}
-    kind: 0
-  doorways:
-  - cell: {x: 0, y: 0}
-    side: 2
-    kind: 0
-  - cell: {x: 1, y: 2}
-    side: 0
-    kind: 0
-  - cell: {x: 2, y: 1}
-    side: 1
-    kind: 0
-  - cell: {x: -1, y: 1}
-    side: 3
-    kind: 0
-  tiers:
-  - level: 2
-    label: Posterunki
-    extraCells:
-    - cell: {x: -2, y: 1}
-      kind: 0
-    - cell: {x: 3, y: 1}
-      kind: 0
-    extraDoorways:
-    - cell: {x: -2, y: 1}
-      side: 3
-      kind: 0
-    - cell: {x: 3, y: 1}
-      side: 1
-      kind: 0
-    unitSlots: 3
-    trapSlots: 0
-    decorSlots: 0
-    unlocks:
-    - kind: 0
-      id: skeleton_archer
-      amount: 1
-      scope: 0
-      label: "\u0141ucznicy na posterunkach"
-    cost:
-    - resource: gold
-      amount: 60
-  unitSlots: 6
-  trapSlots: 2
-  decorSlots: 8
-  threat: 2
-  cost:
-  - resource: gold
-    amount: 80
-  upkeep:
-  - resource: gold
-    amount: 4
-  variants:
-  - standard
-  specializations: []
-  specializationMinLevel: 2
-  unlocks: []
---- !u!114 &-5976942056116650972
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_bone_mage
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: bone_mage
-  displayName: "Ko\u015Bciany mag"
-  familyId: undead
-  role: 2
-  anatomy: 3
-  threat: 2
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03/PF_U03_DarkElfMale
-  requiresUnlock: UnlockUnit:bone_mage
-  abilities: []
---- !u!114 &-5583413064947069961
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
-  m_Name: Synergy_arena_crypt
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
-  id: arena_crypt
-  displayName: Zew krypty
-  description: "Arena po\u0142\u0105czona z krypt\u0105: przywo\u0142ywanie posi\u0142k\xF3w i wskrzeszanie wybranych przeciwnik\xF3w."
-  rooms:
-  - roomType: boss_arena
-    count: 1
-    minLevel: 1
-    specializationId: 
-  - roomType: crypt
-    count: 1
-    minLevel: 1
-    specializationId: 
-  relation: 1
-  maxDistance: 6
-  maxCorridorHops: 2
-  requireSameCulture: 0
-  requiredLordId: 
-  requiredTechId: 
-  requiredResources: []
-  effects:
-  - kind: 2
-    id: summon_dead
-    amount: 1
-    scope: 0
-    label: "Boss: przywo\u0142anie umar\u0142ych"
-  - kind: 2
-    id: raise_fallen
-    amount: 1
-    scope: 0
-    label: "Boss: wskrzeszenie poleg\u0142ych"
-  maxStacks: 1
-  diminishing: 0.5
-  exclusiveGroup: 
-  priority: 0
-  threatCost: 1
-  upkeep: []
-  counters:
-  - kind: 3
-    targetId: necromancer
-    label: "Zabicie nekromanty podtrzymuj\u0105cego wi\u0119\u017A"
-  isComplex: 0
---- !u!114 &-5531558882027925552
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_volcanic_forge
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: volcanic_forge
-  displayName: "Wulkaniczne ku\u017Anie"
-  direction: "Bazalt, magma, kowad\u0142a, kot\u0142y; pomara\u0144czowe \u015Bwiat\u0142o lawy."
-  materials: []
-  ornaments: []
-  primary: {r: 0.18, g: 0.15, b: 0.14, a: 1}
-  accent: {r: 1, g: 0.45, b: 0.1, a: 1}
-  light: {r: 1, g: 0.5, b: 0.2, a: 1}
-  unitFamilies:
-  - fire_elemental
-  - dwarf_dark
-  trapFamilies:
-  - lava_vents
-  - falling_slag
-  environmentMechanics:
-  - heat
-  - eruptions
-  kitFolder: 
-  inProduction: 0
---- !u!114 &-5447319612815972208
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: acbea0338e80b8b4b975582a93af56e9, type: 3}
-  m_Name: Boss_ogre_warlord
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.BossDefinition
-  id: ogre_warlord
-  displayName: "Ogr w\xF3dz"
-  characterId: 
-  raceId: ogre
-  familyId: ogre
-  classId: warrior
-  level: 12
-  health: 10000
-  power: 100
-  armor: 50
-  equipment: []
-  abilities:
-  - cleave
-  - ground_slam
-  - enrage
-  - summon_dead
-  - raise_fallen
-  - runeblade_strike
-  talents: []
-  targetPreference: 0
-  phases:
-  - name: Otwarcie
-    trigger: 0
-    value: 0
-    targetId: 
-    abilities:
-    - cleave
-  - name: "W\u015Bciek\u0142o\u015B\u0107"
-    trigger: 1
-    value: 0.3
-    targetId: 
-    abilities:
-    - enrage
-    - ground_slam
-  mechanicBudget: 6
-  threat: 8
-  lootTableId: crypt_t1
-  radius: 1.1
-  height: 3.4
-  prefabPath: Characters/U03F/PF_U03F_OgreMale
---- !u!114 &-5232362693373258507
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_soul_crystal
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: soul_crystal
-  displayName: "Kryszta\u0142 dusz"
-  kind: 4
-  blocksCell: 1
-  threat: 1
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_CRYSTAL
-  requiresUnlock: Mechanic:soul_crystal
---- !u!114 &-5205599516489194706
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_forest_temple
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: forest_temple
-  displayName: "Le\u015Bne \u015Bwi\u0105tynie"
-  direction: "\u017Bywe drewno, korzenie, mech, kamienne kr\u0119gi; zielone i z\u0142ote \u015Bwiat\u0142o."
-  materials: []
-  ornaments: []
-  primary: {r: 0.3, g: 0.36, b: 0.2, a: 1}
-  accent: {r: 0.5, g: 0.9, b: 0.4, a: 1}
-  light: {r: 0.9, g: 0.95, b: 0.6, a: 1}
-  unitFamilies:
-  - treant
-  - beast
-  - druid
-  trapFamilies:
-  - thorns
-  - spores
-  environmentMechanics:
-  - growing_walls
-  - moonwells
-  kitFolder: 
-  inProduction: 0
---- !u!114 &-4805991088503170633
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_shadow_volley
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: shadow_volley
-  displayName: Salwa cienia
-  description: 
-  family: 10
-  budget: 2
-  telegraph: "pasek rzucania; da si\u0119 przerwa\u0107"
-  requiresUnlock: 
---- !u!114 &-4669755613861903240
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_crypt
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: crypt
-  displayName: Krypta
-  family: 1
-  roomType: crypt
-  cultureId: crypt
-  heroAccessible: 1
-  isEntrance: 0
-  freeform: 0
-  cells:
-  - cell: {x: -1, y: 0}
-    kind: 0
-  - cell: {x: -1, y: 1}
-    kind: 0
-  - cell: {x: -1, y: 2}
-    kind: 0
-  - cell: {x: 0, y: 0}
-    kind: 0
-  - cell: {x: 0, y: 1}
-    kind: 0
-  - cell: {x: 0, y: 2}
-    kind: 0
-  - cell: {x: 1, y: 0}
-    kind: 0
-  - cell: {x: 1, y: 1}
-    kind: 0
-  - cell: {x: 1, y: 2}
-    kind: 0
-  - cell: {x: 2, y: 1}
-    kind: 0
-  - cell: {x: 2, y: 2}
-    kind: 0
-  - cell: {x: 3, y: 1}
-    kind: 0
-  - cell: {x: 3, y: 2}
-    kind: 0
-  doorways:
-  - cell: {x: 0, y: 0}
-    side: 2
-    kind: 0
-  - cell: {x: 0, y: 2}
-    side: 0
-    kind: 0
-  - cell: {x: -1, y: 1}
-    side: 3
-    kind: 0
-  - cell: {x: 3, y: 1}
-    side: 1
-    kind: 0
-  tiers:
-  - level: 2
-    label: 'Rozbudowana krypta: boczne nisze'
-    extraCells:
-    - cell: {x: -2, y: 0}
-      kind: 0
-    - cell: {x: -2, y: 2}
-      kind: 0
-    extraDoorways: []
-    unitSlots: 3
-    trapSlots: 0
-    decorSlots: 0
-    unlocks:
-    - kind: 1
-      id: skeleton_guard
-      amount: 1
-      scope: 0
-      label: "Elitarni stra\u017Cnicy"
-    - kind: 4
-      id: crypt_summon_points
-      amount: 2
-      scope: 0
-      label: "Miejsca przywo\u0142ywania posi\u0142k\xF3w"
-    cost:
-    - resource: gold
-      amount: 120
-  - level: 3
-    label: "Apsyda z podwy\u017Cszeniem"
-    extraCells:
-    - cell: {x: -1, y: 3}
-      kind: 1
-    - cell: {x: 0, y: 3}
-      kind: 1
-    - cell: {x: 1, y: 3}
-      kind: 1
-    extraDoorways:
-    - cell: {x: 0, y: 3}
-      side: 0
-      kind: 0
-    unitSlots: 2
-    trapSlots: 1
-    decorSlots: 0
-    unlocks:
-    - kind: 5
-      id: crypt_ritual_dais
-      amount: 1
-      scope: 0
-      label: Podest rytualny
-    cost:
-    - resource: gold
-      amount: 200
-  unitSlots: 4
-  trapSlots: 1
-  decorSlots: 8
-  threat: 2
-  cost:
-  - resource: gold
-    amount: 100
-  - resource: bone
-    amount: 20
-  upkeep:
-  - resource: souls
-    amount: 1
-  variants:
-  - standard
-  specializations:
-  - necromancy
-  - plague
-  - death_guard
-  - soul_magic
-  - fortress
-  specializationMinLevel: 2
-  unlocks:
-  - kind: 0
-    id: skeleton_warrior
-    amount: 1
-    scope: 0
-    label: Szkielety
-  - kind: 5
-    id: sarcophagus_rise
-    amount: 1
-    scope: 0
-    label: "Prosta mechanika przywo\u0142ania z sarkofag\xF3w"
---- !u!114 &-4389788615277315080
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_skeleton_guard
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: skeleton_guard
-  displayName: "Stra\u017Cnik krypty"
-  familyId: undead
-  role: 1
-  anatomy: 0
-  threat: 2
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03F/PF_U03F_UndeadMale
-  requiresUnlock: UnlockElite:skeleton_guard
-  abilities: []
---- !u!114 &-4109526653800443274
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_shade_assassin
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: shade_assassin
-  displayName: "Zab\xF3jca cieni"
-  familyId: undead
-  role: 5
-  anatomy: 3
-  threat: 2
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03/PF_U03_HighElfFemale
-  requiresUnlock: 
-  abilities: []
---- !u!114 &-3881299965184278082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_elf_palace
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: elf_palace
-  displayName: "Elfickie pa\u0142ace magii"
-  direction: "Bia\u0142y marmur, z\u0142oto, kryszta\u0142y, smuk\u0142e \u0142uki; fioletowo-z\u0142ota magia."
-  materials: []
-  ornaments: []
-  primary: {r: 0.85, g: 0.82, b: 0.75, a: 1}
-  accent: {r: 0.7, g: 0.4, b: 1, a: 1}
-  light: {r: 1, g: 0.9, b: 0.7, a: 1}
-  unitFamilies:
-  - elf
-  - arcane_construct
-  trapFamilies:
-  - arcane_wards
-  - mirrors
-  environmentMechanics:
-  - ley_lines
-  - teleports
-  kitFolder: 
-  inProduction: 0
---- !u!114 &-3538899940227946422
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_ghoul
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: ghoul
-  displayName: Ghul
-  familyId: undead
-  role: 8
-  anatomy: 4
-  threat: 1
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03/PF_U03_GoblinFemale
-  requiresUnlock: UnlockUnit:ghoul
-  abilities: []
---- !u!114 &-3228372980123242669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_skeleton_archer
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: skeleton_archer
-  displayName: "Szkielet \u0142ucznik"
-  familyId: undead
-  role: 4
-  anatomy: 3
-  threat: 1
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03F/PF_U03F_UndeadFemale
-  requiresUnlock: UnlockUnit:skeleton_archer
-  abilities: []
---- !u!114 &-2958896577001003696
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_sunken_ruins
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: sunken_ruins
-  displayName: Zalane ruiny
-  direction: "Koral, glony, zalane sale, kopu\u0142y powietrza; zielono-niebieskie \u015Bwiat\u0142o wody."
-  materials: []
-  ornaments: []
-  primary: {r: 0.2, g: 0.35, b: 0.38, a: 1}
-  accent: {r: 0.3, g: 0.9, b: 0.8, a: 1}
-  light: {r: 0.5, g: 0.9, b: 0.9, a: 1}
-  unitFamilies:
-  - naga
-  - murloc_like
-  - sea_beast
-  trapFamilies:
-  - currents
-  - whirlpools
-  environmentMechanics:
-  - water_levels
-  - air_bubbles
-  kitFolder: 
-  inProduction: 0
---- !u!114 &-2780625109163480954
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_orc_brute
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: orc_brute
-  displayName: "Orkowy osi\u0142ek"
-  familyId: orc
-  role: 0
-  anatomy: 1
-  threat: 2
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03/PF_U03_OrcMale
-  requiresUnlock: 
-  abilities: []
---- !u!114 &-2758909004861572024
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_necromancer
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: necromancer
-  displayName: Nekromanta
-  familyId: undead
-  role: 6
-  anatomy: 0
-  threat: 3
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03/PF_U03_UndeadFemale
-  requiresUnlock: UnlockUnit:necromancer
-  abilities: []
---- !u!114 &-2683539579339553882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_skeleton_warrior
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: skeleton_warrior
-  displayName: Szkielet wojownik
-  familyId: undead
-  role: 0
-  anatomy: 3
-  threat: 1
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03/PF_U03_UndeadMale
-  requiresUnlock: 
-  abilities: []
---- !u!114 &-2569762288786403795
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_laboratory
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: laboratory
-  displayName: Laboratorium
-  family: 1
-  roomType: laboratory
-  cultureId: crypt
-  heroAccessible: 1
-  isEntrance: 0
-  freeform: 0
-  cells:
-  - cell: {x: -1, y: 0}
-    kind: 0
-  - cell: {x: -1, y: 1}
-    kind: 0
-  - cell: {x: 0, y: 0}
-    kind: 0
-  - cell: {x: 0, y: 1}
-    kind: 0
-  - cell: {x: 1, y: 0}
-    kind: 0
-  - cell: {x: 1, y: 1}
-    kind: 0
-  - cell: {x: 2, y: 1}
-    kind: 0
-  doorways:
-  - cell: {x: 0, y: 0}
-    side: 2
-    kind: 0
-  - cell: {x: 0, y: 1}
-    side: 0
-    kind: 0
-  - cell: {x: -1, y: 0}
-    side: 3
-    kind: 0
-  - cell: {x: 2, y: 1}
-    side: 1
-    kind: 0
-  tiers: []
-  unitSlots: 2
-  trapSlots: 2
-  decorSlots: 8
-  threat: 1
-  cost:
-  - resource: gold
-    amount: 140
-  upkeep: []
-  variants:
-  - standard
-  specializations: []
-  specializationMinLevel: 2
-  unlocks:
-  - kind: 0
-    id: ghoul
-    amount: 1
-    scope: 0
-    label: Ghule
---- !u!114 &-2477016062748370790
+--- !u!114 &-9208005361456121697
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1257,7 +45,7 @@ MonoBehaviour:
   upkeep: []
   counters: []
   isComplex: 0
---- !u!114 &-2401513113447509581
+--- !u!114 &-9192451033279109672
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1266,117 +54,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_curse_frailty
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: curse_frailty
-  displayName: "Kl\u0105twa s\u0142abo\u015Bci"
-  description: 
-  family: 5
-  budget: 1
-  telegraph: fioletowa aura nad celem
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_lever_altar
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: lever_altar
+  displayName: "O\u0142tarz-mechanizm"
+  kind: 3
+  blocksCell: 1
+  threat: 0
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_ALTAR
   requiresUnlock: 
---- !u!114 &-2263665047990031095
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: acbea0338e80b8b4b975582a93af56e9, type: 3}
-  m_Name: Boss_death_king
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.BossDefinition
-  id: death_king
-  displayName: "Kr\xF3l \u015Amierci (archetyp roboczy)"
-  characterId: legend_death_king
-  raceId: undead
-  familyId: undead
-  classId: death_sovereign
-  level: 30
-  health: 120000
-  power: 100
-  armor: 50
-  equipment: []
-  abilities:
-  - cleave
-  - death_nova
-  - grasp
-  - lich_form
-  - summon_dead
-  - raise_fallen
-  - soul_empower
-  - necromantic_ritual
-  - enrage
-  talents: []
-  targetPreference: 0
-  phases:
-  - name: "W\u0142adca"
-    trigger: 0
-    value: 0
-    targetId: 
-    abilities:
-    - cleave
-    - grasp
-  - name: Zima dusz
-    trigger: 1
-    value: 0.7
-    targetId: 
-    abilities:
-    - death_nova
-    - summon_dead
-  - name: Tron
-    trigger: 6
-    value: 0
-    targetId: throne_phase
-    abilities:
-    - necromantic_ritual
-  - name: Przemiana
-    trigger: 1
-    value: 0.2
-    targetId: 
-    abilities:
-    - lich_form
-    - raise_fallen
-  mechanicBudget: 16
-  threat: 30
-  lootTableId: 
-  radius: 0.9
-  height: 3.2
-  prefabPath: Characters/U03F/PF_U03F_HumanMale
---- !u!114 &-2235069599278010528
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4aa44186b61e74d4eb1af7ec77c6fce6, type: 3}
-  m_Name: Specialization_fortress
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SpecializationDefinition
-  id: fortress
-  displayName: Forteca
-  description: "Bariery, wi\u0119cej pu\u0142apek, pozycje obronne."
-  roomType: crypt
-  minLevel: 2
-  unlocks:
-  - kind: 11
-    id: crypt
-    amount: 2
-    scope: 0
-    label: "+2 miejsca na pu\u0142apki"
-  - kind: 5
-    id: bone_barrier
-    amount: 1
-    scope: 0
-    label: "Bariery z ko\u015Bci"
-  upkeep: []
-  conflictsWith:
-  - plague
---- !u!114 &-2100195507774089422
+--- !u!114 &-9107794682993416952
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1396,164 +85,7 @@ MonoBehaviour:
   cost: []
   prefabPath: Environment/Crypt/PF_U04_PLAQUE
   requiresUnlock: 
---- !u!114 &-1898132652649162990
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_sanctuary
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: sanctuary
-  displayName: Sanktuarium dusz
-  family: 1
-  roomType: sanctuary
-  cultureId: crypt
-  heroAccessible: 1
-  isEntrance: 0
-  freeform: 0
-  cells:
-  - cell: {x: -1, y: 0}
-    kind: 0
-  - cell: {x: -1, y: 1}
-    kind: 0
-  - cell: {x: -1, y: 2}
-    kind: 0
-  - cell: {x: 0, y: 0}
-    kind: 0
-  - cell: {x: 0, y: 1}
-    kind: 1
-  - cell: {x: 0, y: 2}
-    kind: 0
-  - cell: {x: 1, y: 0}
-    kind: 0
-  - cell: {x: 1, y: 1}
-    kind: 0
-  - cell: {x: 1, y: 2}
-    kind: 0
-  doorways:
-  - cell: {x: 0, y: 0}
-    side: 2
-    kind: 0
-  - cell: {x: 0, y: 2}
-    side: 0
-    kind: 0
-  - cell: {x: -1, y: 1}
-    side: 3
-    kind: 0
-  - cell: {x: 1, y: 1}
-    side: 1
-    kind: 0
-  tiers: []
-  unitSlots: 3
-  trapSlots: 2
-  decorSlots: 8
-  threat: 2
-  cost:
-  - resource: gold
-    amount: 150
-  - resource: souls
-    amount: 10
-  upkeep:
-  - resource: souls
-    amount: 2
-  variants:
-  - standard
-  specializations: []
-  specializationMinLevel: 2
-  unlocks:
-  - kind: 0
-    id: cult_healer
-    amount: 1
-    scope: 0
-    label: "Kap\u0142ani kultu"
---- !u!114 &-1784973389680120843
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_troll_temple
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: troll_temple
-  displayName: "Trollowe \u015Bwi\u0105tynie"
-  direction: "Piaskowiec, maski, ko\u015Bci, zigguraty; turkus i z\u0142oto, ognie rytualne."
-  materials: []
-  ornaments: []
-  primary: {r: 0.6, g: 0.5, b: 0.35, a: 1}
-  accent: {r: 0.2, g: 0.75, b: 0.7, a: 1}
-  light: {r: 1, g: 0.7, b: 0.35, a: 1}
-  unitFamilies:
-  - troll
-  - raptor
-  - spirit
-  trapFamilies:
-  - darts
-  - snake_pits
-  environmentMechanics:
-  - voodoo
-  - blood_altars
-  kitFolder: 
-  inProduction: 0
---- !u!114 &-1561671962440701897
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
-  m_Name: Synergy_crypt_lab
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
-  id: crypt_lab
-  displayName: "Eksperymenty nieumar\u0142ych"
-  description: 'Krypta obok laboratorium: zmutowani nieumarli, zaraza, jednostki eksperymentalne.'
-  rooms:
-  - roomType: crypt
-    count: 1
-    minLevel: 1
-    specializationId: 
-  - roomType: laboratory
-    count: 1
-    minLevel: 1
-    specializationId: 
-  relation: 0
-  maxDistance: 6
-  maxCorridorHops: 2
-  requireSameCulture: 0
-  requiredLordId: 
-  requiredTechId: 
-  requiredResources: []
-  effects:
-  - kind: 0
-    id: mutated_ghoul
-    amount: 1
-    scope: 0
-    label: Zmutowani nieumarli
-  - kind: 9
-    id: plague_vats
-    amount: 1
-    scope: 0
-    label: Kadzie zarazy
-  maxStacks: 1
-  diminishing: 0.5
-  exclusiveGroup: 
-  priority: 0
-  threatCost: 1
-  upkeep: []
-  counters: []
-  isComplex: 0
---- !u!114 &-1241779898137305171
+--- !u!114 &-9008951381259484513
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1563,16 +95,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_summon_dead
+  m_Name: Ability_arcane_barrage
   m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: summon_dead
-  displayName: "Przywo\u0142anie umar\u0142ych"
+  id: arcane_barrage
+  displayName: "Zapora arkan\xF3w"
   description: 
-  family: 4
+  family: 3
   budget: 2
-  telegraph: "kr\u0119gi przywo\u0142a\u0144 w kryptach"
-  requiresUnlock: BossAbility:summon_dead
---- !u!114 &11400000
+  telegraph: znaczniki na ziemi pod bohaterami
+  requiresUnlock: BossAbility:arcane_barrage
+--- !u!114 &-8945452214054510610
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1581,147 +113,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd310514ddf5a0946b3d77b86f861005, type: 3}
-  m_Name: ArchitectCatalog
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.ArchitectCatalog
-  rooms:
-  - {fileID: 2963572796159423269}
-  - {fileID: 1196738934866162026}
-  - {fileID: -6044353299174926499}
-  - {fileID: -4669755613861903240}
-  - {fileID: -1898132652649162990}
-  - {fileID: -2569762288786403795}
-  - {fileID: -6065332731997567918}
-  - {fileID: 741462877192945878}
-  - {fileID: 8526404575259446760}
-  - {fileID: 2013276823827901323}
-  - {fileID: 8870195183245227731}
-  - {fileID: 9077959311295827754}
-  - {fileID: 6815642986596613052}
-  - {fileID: 5552922096623803301}
-  - {fileID: 7944521025258370285}
-  - {fileID: 4387356789591230443}
-  specializations:
-  - {fileID: 4909679650679270374}
-  - {fileID: 4417849235162076854}
-  - {fileID: -8879484441318733737}
-  - {fileID: 6295121815305314274}
-  - {fileID: -2235069599278010528}
-  synergies:
-  - {fileID: 1993269863302970894}
-  - {fileID: 7701503437423940667}
-  - {fileID: 3561669718545042304}
-  - {fileID: -1561671962440701897}
-  - {fileID: 1360053039368213412}
-  - {fileID: 2921916971676086045}
-  - {fileID: 862338981378227419}
-  - {fileID: -5583413064947069961}
-  - {fileID: 3943086897892976471}
-  - {fileID: 4105123374688325199}
-  - {fileID: 2933528371983348239}
-  - {fileID: -8136836299973822284}
-  - {fileID: -2477016062748370790}
-  units:
-  - {fileID: -2683539579339553882}
-  - {fileID: -3228372980123242669}
-  - {fileID: -4389788615277315080}
-  - {fileID: -2758909004861572024}
-  - {fileID: 3455460157843262218}
-  - {fileID: -3538899940227946422}
-  - {fileID: 4206405735430437224}
-  - {fileID: 5651415440751404772}
-  - {fileID: -8012514397753711323}
-  - {fileID: 5986273658743729110}
-  - {fileID: -5976942056116650972}
-  - {fileID: -8256033105161034177}
-  - {fileID: -4109526653800443274}
-  - {fileID: -2780625109163480954}
-  abilities:
-  - {fileID: 7638519946140218347}
-  - {fileID: -8254320519967563185}
-  - {fileID: -7010666695366834671}
-  - {fileID: -2401513113447509581}
-  - {fileID: 4554395775106222317}
-  - {fileID: -4805991088503170633}
-  - {fileID: -7654061606669006465}
-  - {fileID: 3280980792094432167}
-  - {fileID: -6940282732244236547}
-  - {fileID: -7694099795162444625}
-  - {fileID: -1241779898137305171}
-  - {fileID: -6319915086022152619}
-  - {fileID: 4742224943259943927}
-  - {fileID: 6959443961280682973}
-  - {fileID: 9170437907489567219}
-  - {fileID: -7020696452510081521}
-  bosses:
-  - {fileID: -5447319612815972208}
-  - {fileID: 8409016835282265622}
-  - {fileID: 4037729438193682941}
-  - {fileID: -2263665047990031095}
-  placeables:
-  - {fileID: 9055909648976131041}
-  - {fileID: -7893976277870248253}
-  - {fileID: 2638287506658306927}
-  - {fileID: 3333252837989519848}
-  - {fileID: 6719451005494677894}
-  - {fileID: 7928840958449020923}
-  - {fileID: 7064710937093597485}
-  - {fileID: -7975886316334108981}
-  - {fileID: 4090528269599450020}
-  - {fileID: -5232362693373258507}
-  - {fileID: 8605121514042343722}
-  - {fileID: 6141195955215529844}
-  - {fileID: -7705546827090296393}
-  - {fileID: -2100195507774089422}
-  cultures:
-  - {fileID: -8640772231988212826}
-  - {fileID: 6080318783101018046}
-  - {fileID: 4199112991746597302}
-  - {fileID: 419108366272756799}
-  - {fileID: -5205599516489194706}
-  - {fileID: -3881299965184278082}
-  - {fileID: 912033377551964866}
-  - {fileID: -5531558882027925552}
-  - {fileID: -1784973389680120843}
-  - {fileID: 3933768774444457340}
-  - {fileID: 507549500998902499}
-  - {fileID: -6241228745367282464}
-  - {fileID: -2958896577001003696}
-  - {fileID: 2396495822239575720}
-  lootTables:
-  - {fileID: 1302752311161648091}
---- !u!114 &419108366272756799
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_dwarf_hold
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: dwarf_hold
-  displayName: Krasnoludzkie twierdze
-  direction: "Ciosany bazalt, mosi\u0105dz, maszynerie, runy przodk\xF3w; ciep\u0142e \u015Bwiat\u0142o ku\u017Ani."
-  materials: []
-  ornaments: []
-  primary: {r: 0.3, g: 0.28, b: 0.26, a: 1}
-  accent: {r: 0.85, g: 0.6, b: 0.25, a: 1}
-  light: {r: 1, g: 0.7, b: 0.4, a: 1}
-  unitFamilies:
-  - dwarf
-  - golem
-  trapFamilies:
-  - steam_vents
-  - crushers
-  environmentMechanics:
-  - rails
-  - lava_channels
-  kitFolder: 
-  inProduction: 0
---- !u!114 &507549500998902499
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_skeleton_warrior
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: skeleton_warrior
+  displayName: Szkielet wojownik
+  familyId: undead
+  role: 0
+  anatomy: 3
+  threat: 1
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03/PF_U03_UndeadMale
+  requiresUnlock: 
+  abilities: []
+--- !u!114 &-8419516928640940197
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1753,322 +159,7 @@ MonoBehaviour:
   - sewers
   kitFolder: 
   inProduction: 0
---- !u!114 &741462877192945878
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_ritual_chamber
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: ritual_chamber
-  displayName: Komnata rytualna
-  family: 1
-  roomType: ritual_chamber
-  cultureId: crypt
-  heroAccessible: 1
-  isEntrance: 0
-  freeform: 0
-  cells:
-  - cell: {x: -1, y: 0}
-    kind: 0
-  - cell: {x: -1, y: 1}
-    kind: 0
-  - cell: {x: -1, y: 2}
-    kind: 0
-  - cell: {x: 0, y: 0}
-    kind: 0
-  - cell: {x: 0, y: 1}
-    kind: 0
-  - cell: {x: 0, y: 2}
-    kind: 0
-  - cell: {x: 1, y: 0}
-    kind: 0
-  - cell: {x: 1, y: 1}
-    kind: 0
-  - cell: {x: 1, y: 2}
-    kind: 0
-  doorways:
-  - cell: {x: 0, y: 0}
-    side: 2
-    kind: 0
-  - cell: {x: 0, y: 2}
-    side: 0
-    kind: 0
-  - cell: {x: -1, y: 1}
-    side: 3
-    kind: 0
-  - cell: {x: 1, y: 1}
-    side: 1
-    kind: 0
-  tiers: []
-  unitSlots: 4
-  trapSlots: 2
-  decorSlots: 8
-  threat: 2
-  cost:
-  - resource: gold
-    amount: 180
-  upkeep: []
-  variants:
-  - standard
-  specializations: []
-  specializationMinLevel: 2
-  unlocks:
-  - kind: 5
-    id: ritual_circle
-    amount: 1
-    scope: 0
-    label: "Kr\u0105g rytualny"
---- !u!114 &862338981378227419
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
-  m_Name: Synergy_prison_lab
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
-  id: prison_lab
-  displayName: Badanie pojmanych
-  description: "Wi\u0119zienie obok laboratorium: eksperymenty na pojmanych bohaterach (fundament spaczenia)."
-  rooms:
-  - roomType: prison
-    count: 1
-    minLevel: 1
-    specializationId: 
-  - roomType: laboratory
-    count: 1
-    minLevel: 1
-    specializationId: 
-  relation: 0
-  maxDistance: 6
-  maxCorridorHops: 2
-  requireSameCulture: 0
-  requiredLordId: 
-  requiredTechId: 
-  requiredResources: []
-  effects:
-  - kind: 5
-    id: captive_experiments
-    amount: 1
-    scope: 1
-    label: "Eksperymenty (przysz\u0142e spaczenie)"
-  maxStacks: 1
-  diminishing: 0.5
-  exclusiveGroup: 
-  priority: 0
-  threatCost: 1
-  upkeep: []
-  counters: []
-  isComplex: 0
---- !u!114 &912033377551964866
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_demon_fortress
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: demon_fortress
-  displayName: Demoniczne twierdze
-  direction: "Obsydian, krwawy metal, rogi i \u0142a\u0144cuchy; fel-zielone i czerwone p\u0142omienie."
-  materials: []
-  ornaments: []
-  primary: {r: 0.15, g: 0.1, b: 0.12, a: 1}
-  accent: {r: 0.4, g: 1, b: 0.2, a: 1}
-  light: {r: 1, g: 0.3, b: 0.15, a: 1}
-  unitFamilies:
-  - demon
-  - cultist
-  trapFamilies:
-  - fel_fire
-  - chains
-  environmentMechanics:
-  - portals
-  - corruption
-  kitFolder: 
-  inProduction: 0
---- !u!114 &1196738934866162026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_corridor
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: corridor
-  displayName: Korytarz
-  family: 4
-  roomType: corridor
-  cultureId: crypt
-  heroAccessible: 1
-  isEntrance: 0
-  freeform: 1
-  cells: []
-  doorways: []
-  tiers: []
-  unitSlots: 2
-  trapSlots: 2
-  decorSlots: 4
-  threat: 0
-  cost:
-  - resource: gold
-    amount: 10
-  upkeep: []
-  variants:
-  - standard
-  specializations: []
-  specializationMinLevel: 2
-  unlocks: []
---- !u!114 &1302752311161648091
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a10987f12d2632b42af1f383b99ef976, type: 3}
-  m_Name: LootTable_crypt_t1
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.LootTableDefinition
-  id: crypt_t1
-  displayName: "Krypta \xB7 poziom 1"
-  entries:
-  - itemId: bone_crown
-    rarity: 3
-    dropChance: 0.08
-    classTags:
-    - caster
-    bestInSlotCandidate: 1
-  - itemId: grave_plate
-    rarity: 2
-    dropChance: 0.2
-    classTags:
-    - tank
-    bestInSlotCandidate: 0
-  - itemId: soul_dagger
-    rarity: 2
-    dropChance: 0.2
-    classTags:
-    - melee
-    bestInSlotCandidate: 0
---- !u!114 &1360053039368213412
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
-  m_Name: Synergy_barracks_forge
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
-  id: barracks_forge
-  displayName: "Ku\u017Ania wojenna"
-  description: "Koszary obok ku\u017Ani: lepsze wyposa\u017Cenie stra\u017Cnik\xF3w i ci\u0119\u017Cka piechota."
-  rooms:
-  - roomType: barracks
-    count: 1
-    minLevel: 1
-    specializationId: 
-  - roomType: forge
-    count: 1
-    minLevel: 1
-    specializationId: 
-  relation: 0
-  maxDistance: 6
-  maxCorridorHops: 2
-  requireSameCulture: 0
-  requiredLordId: 
-  requiredTechId: 
-  requiredResources: []
-  effects:
-  - kind: 0
-    id: heavy_infantry
-    amount: 1
-    scope: 1
-    label: "Ci\u0119\u017Cka piechota"
-  - kind: 12
-    id: guard_gear
-    amount: 0.1
-    scope: 1
-    label: "Lepszy sprz\u0119t stra\u017Cnik\xF3w"
-  maxStacks: 1
-  diminishing: 0.5
-  exclusiveGroup: 
-  priority: 0
-  threatCost: 1
-  upkeep: []
-  counters: []
-  isComplex: 0
---- !u!114 &1993269863302970894
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
-  m_Name: Synergy_crypt_pair
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
-  id: crypt_pair
-  displayName: "Wsp\xF3lna pula nieumar\u0142ych"
-  description: "Po\u0142\u0105czone krypty dziel\u0105 pul\u0119 nieumar\u0142ych i wspieraj\u0105 si\u0119 nawzajem."
-  rooms:
-  - roomType: crypt
-    count: 2
-    minLevel: 1
-    specializationId: 
-  relation: 1
-  maxDistance: 6
-  maxCorridorHops: 2
-  requireSameCulture: 0
-  requiredLordId: 
-  requiredTechId: 
-  requiredResources: []
-  effects:
-  - kind: 10
-    id: crypt
-    amount: 2
-    scope: 0
-    label: +2 miejsca jednostek w kryptach
-  - kind: 4
-    id: shared_undead_pool
-    amount: 1
-    scope: 0
-    label: "Krypty wysy\u0142aj\u0105 sobie posi\u0142ki"
-  maxStacks: 3
-  diminishing: 0.5
-  exclusiveGroup: 
-  priority: 0
-  threatCost: 1
-  upkeep: []
-  counters:
-  - kind: 4
-    targetId: crypt_link
-    label: "Zniszczenie ko\u015Bci-\u0142\u0105cznika w korytarzu"
-  isComplex: 0
---- !u!114 &2013276823827901323
+--- !u!114 &-8357894180666138402
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2214,7 +305,7 @@ MonoBehaviour:
   specializations: []
   specializationMinLevel: 2
   unlocks: []
---- !u!114 &2396495822239575720
+--- !u!114 &-8280027470290201805
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2223,29 +314,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_dark_laboratory
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: dark_laboratory
-  displayName: Mroczne laboratoria
-  direction: "Szk\u0142o, mosi\u0105dz, kadzie, zszyte twory; chorobliwa ziele\u0144 i b\u0142yskawice."
-  materials: []
-  ornaments: []
-  primary: {r: 0.22, g: 0.24, b: 0.2, a: 1}
-  accent: {r: 0.55, g: 1, b: 0.3, a: 1}
-  light: {r: 0.8, g: 1, b: 0.6, a: 1}
-  unitFamilies:
-  - abomination
-  - alchemist
-  trapFamilies:
-  - acid
-  - gas_clouds
-  environmentMechanics:
-  - mutations
-  - tesla_coils
-  kitFolder: 
-  inProduction: 0
---- !u!114 &2638287506658306927
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_runeblade_strike
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: runeblade_strike
+  displayName: Cios runicznego ostrza
+  description: 
+  family: 17
+  budget: 2
+  telegraph: "ostrze rozb\u0142yska runami"
+  requiresUnlock: BossAbility:runeblade_strike
+--- !u!114 &-8017993726503204532
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2254,18 +333,69 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_sarcophagus
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: sarcophagus
-  displayName: Sarkofag
-  kind: 1
-  blocksCell: 1
-  threat: 0
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_SARCOPHAGUS
-  requiresUnlock: 
---- !u!114 &2921916971676086045
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_ritual_chamber
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: ritual_chamber
+  displayName: Komnata rytualna
+  family: 1
+  roomType: ritual_chamber
+  cultureId: crypt
+  heroAccessible: 1
+  isEntrance: 0
+  freeform: 0
+  cells:
+  - cell: {x: -1, y: 0}
+    kind: 0
+  - cell: {x: -1, y: 1}
+    kind: 0
+  - cell: {x: -1, y: 2}
+    kind: 0
+  - cell: {x: 0, y: 0}
+    kind: 0
+  - cell: {x: 0, y: 1}
+    kind: 0
+  - cell: {x: 0, y: 2}
+    kind: 0
+  - cell: {x: 1, y: 0}
+    kind: 0
+  - cell: {x: 1, y: 1}
+    kind: 0
+  - cell: {x: 1, y: 2}
+    kind: 0
+  doorways:
+  - cell: {x: 0, y: 0}
+    side: 2
+    kind: 0
+  - cell: {x: 0, y: 2}
+    side: 0
+    kind: 0
+  - cell: {x: -1, y: 1}
+    side: 3
+    kind: 0
+  - cell: {x: 1, y: 1}
+    side: 1
+    kind: 0
+  tiers: []
+  unitSlots: 4
+  trapSlots: 2
+  decorSlots: 8
+  threat: 2
+  cost:
+  - resource: gold
+    amount: 180
+  upkeep: []
+  variants:
+  - standard
+  specializations: []
+  specializationMinLevel: 2
+  unlocks:
+  - kind: 5
+    id: ritual_circle
+    amount: 1
+    scope: 0
+    label: "Kr\u0105g rytualny"
+--- !u!114 &-7542891737122037412
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2275,17 +405,175 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
-  m_Name: Synergy_library_sanctuary
+  m_Name: Synergy_barracks_forge
   m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
-  id: library_sanctuary
-  displayName: "Badania zakl\u0119\u0107"
-  description: "Biblioteka i sanktuarium: badania zakl\u0119\u0107 i dodatkowe zdolno\u015Bci boss\xF3w."
+  id: barracks_forge
+  displayName: "Ku\u017Ania wojenna"
+  description: "Koszary obok ku\u017Ani: lepsze wyposa\u017Cenie stra\u017Cnik\xF3w i ci\u0119\u017Cka piechota."
   rooms:
-  - roomType: library
+  - roomType: barracks
     count: 1
     minLevel: 1
     specializationId: 
-  - roomType: sanctuary
+  - roomType: forge
+    count: 1
+    minLevel: 1
+    specializationId: 
+  relation: 0
+  maxDistance: 6
+  maxCorridorHops: 2
+  requireSameCulture: 0
+  requiredLordId: 
+  requiredTechId: 
+  requiredResources: []
+  effects:
+  - kind: 0
+    id: heavy_infantry
+    amount: 1
+    scope: 1
+    label: "Ci\u0119\u017Cka piechota"
+  - kind: 12
+    id: guard_gear
+    amount: 0.1
+    scope: 1
+    label: "Lepszy sprz\u0119t stra\u017Cnik\xF3w"
+  maxStacks: 1
+  diminishing: 0.5
+  exclusiveGroup: 
+  priority: 0
+  threatCost: 1
+  upkeep: []
+  counters: []
+  isComplex: 0
+--- !u!114 &-7508415718417854172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_mutated_ghoul
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: mutated_ghoul
+  displayName: Zmutowany ghul
+  familyId: undead
+  role: 7
+  anatomy: 1
+  threat: 4
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03F/PF_U03F_TrollMale
+  requiresUnlock: UnlockUnit:mutated_ghoul
+  abilities: []
+--- !u!114 &-7365125670440206805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_banner
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: banner
+  displayName: Sztandar
+  kind: 1
+  blocksCell: 0
+  threat: 0
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_BANNER
+  requiresUnlock: 
+--- !u!114 &-7324272450221266431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_skeleton_archer
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: skeleton_archer
+  displayName: "Szkielet \u0142ucznik"
+  familyId: undead
+  role: 4
+  anatomy: 3
+  threat: 1
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03F/PF_U03F_UndeadFemale
+  requiresUnlock: UnlockUnit:skeleton_archer
+  abilities: []
+--- !u!114 &-6865828236848949912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_heavy_infantry
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: heavy_infantry
+  displayName: "Ci\u0119\u017Cka piechota"
+  familyId: mercenary
+  role: 1
+  anatomy: 1
+  threat: 3
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03/PF_U03_DwarfMale
+  requiresUnlock: UnlockUnit:heavy_infantry
+  abilities: []
+--- !u!114 &-6279436750179851322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_lich_form
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: lich_form
+  displayName: "Posta\u0107 lisza"
+  description: 
+  family: 15
+  budget: 3
+  telegraph: przemiana w fazie
+  requiresUnlock: 
+--- !u!114 &-6126883884454684429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
+  m_Name: Synergy_arena_crypt
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
+  id: arena_crypt
+  displayName: Zew krypty
+  description: "Arena po\u0142\u0105czona z krypt\u0105: przywo\u0142ywanie posi\u0142k\xF3w i wskrzeszanie wybranych przeciwnik\xF3w."
+  rooms:
+  - roomType: boss_arena
+    count: 1
+    minLevel: 1
+    specializationId: 
+  - roomType: crypt
     count: 1
     minLevel: 1
     specializationId: 
@@ -2298,24 +586,199 @@ MonoBehaviour:
   requiredResources: []
   effects:
   - kind: 2
-    id: arcane_barrage
+    id: summon_dead
     amount: 1
-    scope: 1
-    label: "Boss: zapora arkan\xF3w"
-  - kind: 6
-    id: spell_research
+    scope: 0
+    label: "Boss: przywo\u0142anie umar\u0142ych"
+  - kind: 2
+    id: raise_fallen
     amount: 1
-    scope: 1
-    label: "Badania zakl\u0119\u0107"
+    scope: 0
+    label: "Boss: wskrzeszenie poleg\u0142ych"
   maxStacks: 1
   diminishing: 0.5
   exclusiveGroup: 
   priority: 0
   threatCost: 1
   upkeep: []
-  counters: []
+  counters:
+  - kind: 3
+    targetId: necromancer
+    label: "Zabicie nekromanty podtrzymuj\u0105cego wi\u0119\u017A"
   isComplex: 0
---- !u!114 &2933528371983348239
+--- !u!114 &-6067821773925477832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_mimic_chamber
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: mimic_chamber
+  displayName: "Komnata mimik\xF3w"
+  family: 3
+  roomType: mimic_chamber
+  cultureId: crypt
+  heroAccessible: 1
+  isEntrance: 0
+  freeform: 0
+  cells:
+  - cell: {x: 0, y: 0}
+    kind: 0
+  - cell: {x: 0, y: 1}
+    kind: 0
+  - cell: {x: 1, y: 0}
+    kind: 0
+  - cell: {x: 1, y: 1}
+    kind: 0
+  doorways:
+  - cell: {x: 0, y: 0}
+    side: 2
+    kind: 0
+  - cell: {x: 1, y: 0}
+    side: 1
+    kind: 0
+  - cell: {x: 0, y: 1}
+    side: 3
+    kind: 0
+  tiers: []
+  unitSlots: 2
+  trapSlots: 2
+  decorSlots: 8
+  threat: 1
+  cost:
+  - resource: gold
+    amount: 90
+  upkeep: []
+  variants:
+  - standard
+  specializations: []
+  specializationMinLevel: 2
+  unlocks: []
+--- !u!114 &-6034872456764568633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_laboratory
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: laboratory
+  displayName: Laboratorium
+  family: 1
+  roomType: laboratory
+  cultureId: crypt
+  heroAccessible: 1
+  isEntrance: 0
+  freeform: 0
+  cells:
+  - cell: {x: -1, y: 0}
+    kind: 0
+  - cell: {x: -1, y: 1}
+    kind: 0
+  - cell: {x: 0, y: 0}
+    kind: 0
+  - cell: {x: 0, y: 1}
+    kind: 0
+  - cell: {x: 1, y: 0}
+    kind: 0
+  - cell: {x: 1, y: 1}
+    kind: 0
+  - cell: {x: 2, y: 1}
+    kind: 0
+  doorways:
+  - cell: {x: 0, y: 0}
+    side: 2
+    kind: 0
+  - cell: {x: 0, y: 1}
+    side: 0
+    kind: 0
+  - cell: {x: -1, y: 0}
+    side: 3
+    kind: 0
+  - cell: {x: 2, y: 1}
+    side: 1
+    kind: 0
+  tiers: []
+  unitSlots: 2
+  trapSlots: 2
+  decorSlots: 8
+  threat: 1
+  cost:
+  - resource: gold
+    amount: 140
+  upkeep: []
+  variants:
+  - standard
+  specializations: []
+  specializationMinLevel: 2
+  unlocks:
+  - kind: 0
+    id: ghoul
+    amount: 1
+    scope: 0
+    label: Ghule
+--- !u!114 &-5913455120096369469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_curse_frailty
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: curse_frailty
+  displayName: "Kl\u0105twa s\u0142abo\u015Bci"
+  description: 
+  family: 5
+  budget: 1
+  telegraph: fioletowa aura nad celem
+  requiresUnlock: 
+--- !u!114 &-5669931841215190243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_crypt
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: crypt
+  displayName: Krypty i nekropolie
+  direction: "Granit, ko\u015Bci, br\u0105z grobowy; \u0142uki ostre, sarkofagi, pos\u0105gi dawnych kr\xF3l\xF3w; zimne \u015Bwiat\u0142o dusz i ciep\u0142e znicze."
+  materials: []
+  ornaments: []
+  primary: {r: 0.24, g: 0.27, b: 0.29, a: 1}
+  accent: {r: 0.25, g: 0.85, b: 0.75, a: 1}
+  light: {r: 1, g: 0.66, b: 0.35, a: 1}
+  unitFamilies:
+  - undead
+  - cult
+  trapFamilies:
+  - spikes
+  - runes
+  - soul_wards
+  environmentMechanics:
+  - raise_dead
+  - soul_crystals
+  - curses
+  kitFolder: Environment/Crypt
+  inProduction: 1
+--- !u!114 &-5638515030433812215
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2325,62 +788,717 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
-  m_Name: Synergy_necromantic_complex
+  m_Name: Synergy_prison_lab
   m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
-  id: necromantic_complex
-  displayName: Kompleks nekromantyczny
-  description: "Dwie krypty, sanktuarium i arena bossa: rytua\u0142 fina\u0142owy i wyj\u0105tkowa faza bossa."
+  id: prison_lab
+  displayName: Badanie pojmanych
+  description: "Wi\u0119zienie obok laboratorium: eksperymenty na pojmanych bohaterach (fundament spaczenia)."
   rooms:
-  - roomType: crypt
-    count: 2
-    minLevel: 1
-    specializationId: 
-  - roomType: sanctuary
+  - roomType: prison
     count: 1
     minLevel: 1
     specializationId: 
-  - roomType: boss_arena
+  - roomType: laboratory
     count: 1
     minLevel: 1
     specializationId: 
-  relation: 1
+  relation: 0
   maxDistance: 6
-  maxCorridorHops: 3
+  maxCorridorHops: 2
   requireSameCulture: 0
   requiredLordId: 
   requiredTechId: 
   requiredResources: []
   effects:
-  - kind: 3
-    id: necromantic_ritual
-    amount: 1
-    scope: 1
-    label: "Faza: rytua\u0142 nekromantyczny"
-  - kind: 2
-    id: necromantic_ritual
-    amount: 1
-    scope: 1
-    label: "Boss: rytua\u0142 nekromantyczny"
   - kind: 5
-    id: soul_conduits
+    id: captive_experiments
     amount: 1
     scope: 1
-    label: Przewodniki dusz
+    label: "Eksperymenty (przysz\u0142e spaczenie)"
   maxStacks: 1
   diminishing: 0.5
   exclusiveGroup: 
-  priority: 20
-  threatCost: 4
+  priority: 0
+  threatCost: 1
   upkeep: []
-  counters:
-  - kind: 1
-    targetId: necromantic_ritual
-    label: "Przerwanie rytua\u0142u"
+  counters: []
+  isComplex: 0
+--- !u!114 &-5582037816825771783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_vault
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: vault
+  displayName: Skarbiec
+  family: 2
+  roomType: vault
+  cultureId: crypt
+  heroAccessible: 1
+  isEntrance: 0
+  freeform: 0
+  cells:
+  - cell: {x: 0, y: 0}
+    kind: 0
+  - cell: {x: 0, y: 1}
+    kind: 0
+  - cell: {x: 1, y: 0}
+    kind: 0
+  - cell: {x: 1, y: 1}
+    kind: 0
+  doorways:
+  - cell: {x: 0, y: 0}
+    side: 2
+    kind: 0
+  - cell: {x: 1, y: 1}
+    side: 1
+    kind: 0
+  - cell: {x: 0, y: 1}
+    side: 3
+    kind: 0
+  tiers: []
+  unitSlots: 1
+  trapSlots: 2
+  decorSlots: 8
+  threat: 0
+  cost:
+  - resource: gold
+    amount: 120
+  upkeep: []
+  variants:
+  - standard
+  specializations: []
+  specializationMinLevel: 2
+  unlocks: []
+--- !u!114 &-5485875259925156317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa44186b61e74d4eb1af7ec77c6fce6, type: 3}
+  m_Name: Specialization_necromancy
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SpecializationDefinition
+  id: necromancy
+  displayName: Nekromancja
+  description: "Wskrzeszanie poleg\u0142ych, przywo\u0142ania, silniejsi nekromanci."
+  roomType: crypt
+  minLevel: 2
+  unlocks:
   - kind: 0
-    targetId: soul_conduit
-    label: "Zniszczenie przewodnik\xF3w"
-  isComplex: 1
---- !u!114 &2963572796159423269
+    id: necromancer
+    amount: 1
+    scope: 0
+    label: Nekromanci
+  - kind: 5
+    id: raise_fallen
+    amount: 1
+    scope: 0
+    label: "Wskrzeszanie poleg\u0142ych jednostek"
+  upkeep:
+  - resource: souls
+    amount: 2
+  conflictsWith: []
+--- !u!114 &-5061508447867654517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_ritual_circle
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: ritual_circle
+  displayName: "Kr\u0105g przywo\u0142a\u0144"
+  kind: 5
+  blocksCell: 0
+  threat: 1
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_TRAP_RUNE
+  requiresUnlock: 
+--- !u!114 &-4990593550445528679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_raise_fallen
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: raise_fallen
+  displayName: "Wskrzeszenie poleg\u0142ych"
+  description: 
+  family: 14
+  budget: 3
+  telegraph: "zielone p\u0142omienie nad zw\u0142okami"
+  requiresUnlock: BossAbility:raise_fallen
+--- !u!114 &-4987702138443732444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_rune_trap
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: rune_trap
+  displayName: Runa wybuchowa
+  kind: 0
+  blocksCell: 0
+  threat: 2
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_TRAP_RUNE
+  requiresUnlock: 
+--- !u!114 &-4962675638753558710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
+  m_Name: Synergy_crypt_lab
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
+  id: crypt_lab
+  displayName: "Eksperymenty nieumar\u0142ych"
+  description: 'Krypta obok laboratorium: zmutowani nieumarli, zaraza, jednostki eksperymentalne.'
+  rooms:
+  - roomType: crypt
+    count: 1
+    minLevel: 1
+    specializationId: 
+  - roomType: laboratory
+    count: 1
+    minLevel: 1
+    specializationId: 
+  relation: 0
+  maxDistance: 6
+  maxCorridorHops: 2
+  requireSameCulture: 0
+  requiredLordId: 
+  requiredTechId: 
+  requiredResources: []
+  effects:
+  - kind: 0
+    id: mutated_ghoul
+    amount: 1
+    scope: 0
+    label: Zmutowani nieumarli
+  - kind: 9
+    id: plague_vats
+    amount: 1
+    scope: 0
+    label: Kadzie zarazy
+  maxStacks: 1
+  diminishing: 0.5
+  exclusiveGroup: 
+  priority: 0
+  threatCost: 1
+  upkeep: []
+  counters: []
+  isComplex: 0
+--- !u!114 &-4895565680065161227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_necromantic_ritual
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: necromantic_ritual
+  displayName: "Rytua\u0142 nekromantyczny"
+  description: 
+  family: 13
+  budget: 4
+  telegraph: "boss staje na pode\u015Bcie, przewodniki dusz pulsuj\u0105; przerwij"
+  requiresUnlock: BossAbility:necromantic_ritual
+--- !u!114 &-4713862366974978224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acbea0338e80b8b4b975582a93af56e9, type: 3}
+  m_Name: Boss_ogre_warlord
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.BossDefinition
+  id: ogre_warlord
+  displayName: "Ogr w\xF3dz"
+  characterId: 
+  raceId: ogre
+  familyId: ogre
+  classId: warrior
+  level: 12
+  health: 10000
+  power: 100
+  armor: 50
+  equipment: []
+  abilities:
+  - cleave
+  - ground_slam
+  - enrage
+  - summon_dead
+  - raise_fallen
+  - runeblade_strike
+  talents: []
+  targetPreference: 0
+  phases:
+  - name: Otwarcie
+    trigger: 0
+    value: 0
+    targetId: 
+    abilities:
+    - cleave
+  - name: "W\u015Bciek\u0142o\u015B\u0107"
+    trigger: 1
+    value: 0.3
+    targetId: 
+    abilities:
+    - enrage
+    - ground_slam
+  mechanicBudget: 6
+  threat: 8
+  lootTableId: crypt_t1
+  radius: 1.1
+  height: 3.4
+  prefabPath: Characters/U03F/PF_U03F_OgreMale
+--- !u!114 &-4250068709845240285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_shade_assassin
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: shade_assassin
+  displayName: "Zab\xF3jca cieni"
+  familyId: undead
+  role: 5
+  anatomy: 3
+  threat: 2
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03/PF_U03_HighElfFemale
+  requiresUnlock: 
+  abilities: []
+--- !u!114 &-4045256300686530412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_enrage
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: enrage
+  displayName: "Sza\u0142"
+  description: 
+  family: 16
+  budget: 1
+  telegraph: czerwona aura po czasie
+  requiresUnlock: 
+--- !u!114 &-3999188665247395426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_power_crystal
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: power_crystal
+  displayName: "Kryszta\u0142 zasilaj\u0105cy"
+  kind: 4
+  blocksCell: 1
+  threat: 0
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_CRYSTAL
+  requiresUnlock: 
+--- !u!114 &-3861479685802613884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_guard_hall
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: guard_hall
+  displayName: "Hala stra\u017Cnik\xF3w"
+  family: 0
+  roomType: guard_hall
+  cultureId: crypt
+  heroAccessible: 1
+  isEntrance: 0
+  freeform: 0
+  cells:
+  - cell: {x: -1, y: 0}
+    kind: 0
+  - cell: {x: -1, y: 1}
+    kind: 0
+  - cell: {x: -1, y: 2}
+    kind: 0
+  - cell: {x: 0, y: 0}
+    kind: 0
+  - cell: {x: 0, y: 1}
+    kind: 0
+  - cell: {x: 0, y: 2}
+    kind: 0
+  - cell: {x: 1, y: 0}
+    kind: 0
+  - cell: {x: 1, y: 1}
+    kind: 0
+  - cell: {x: 1, y: 2}
+    kind: 0
+  - cell: {x: 2, y: 0}
+    kind: 0
+  - cell: {x: 2, y: 1}
+    kind: 0
+  - cell: {x: 2, y: 2}
+    kind: 0
+  doorways:
+  - cell: {x: 0, y: 0}
+    side: 2
+    kind: 0
+  - cell: {x: 1, y: 2}
+    side: 0
+    kind: 0
+  - cell: {x: 2, y: 1}
+    side: 1
+    kind: 0
+  - cell: {x: -1, y: 1}
+    side: 3
+    kind: 0
+  tiers:
+  - level: 2
+    label: Posterunki
+    extraCells:
+    - cell: {x: -2, y: 1}
+      kind: 0
+    - cell: {x: 3, y: 1}
+      kind: 0
+    extraDoorways:
+    - cell: {x: -2, y: 1}
+      side: 3
+      kind: 0
+    - cell: {x: 3, y: 1}
+      side: 1
+      kind: 0
+    unitSlots: 3
+    trapSlots: 0
+    decorSlots: 0
+    unlocks:
+    - kind: 0
+      id: skeleton_archer
+      amount: 1
+      scope: 0
+      label: "\u0141ucznicy na posterunkach"
+    cost:
+    - resource: gold
+      amount: 60
+  unitSlots: 6
+  trapSlots: 2
+  decorSlots: 8
+  threat: 2
+  cost:
+  - resource: gold
+    amount: 80
+  upkeep:
+  - resource: gold
+    amount: 4
+  variants:
+  - standard
+  specializations: []
+  specializationMinLevel: 2
+  unlocks: []
+--- !u!114 &-3497215391484705728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_sunken_ruins
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: sunken_ruins
+  displayName: Zalane ruiny
+  direction: "Koral, glony, zalane sale, kopu\u0142y powietrza; zielono-niebieskie \u015Bwiat\u0142o wody."
+  materials: []
+  ornaments: []
+  primary: {r: 0.2, g: 0.35, b: 0.38, a: 1}
+  accent: {r: 0.3, g: 0.9, b: 0.8, a: 1}
+  light: {r: 0.5, g: 0.9, b: 0.9, a: 1}
+  unitFamilies:
+  - naga
+  - murloc_like
+  - sea_beast
+  trapFamilies:
+  - currents
+  - whirlpools
+  environmentMechanics:
+  - water_levels
+  - air_bubbles
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &-3218807772572063103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa44186b61e74d4eb1af7ec77c6fce6, type: 3}
+  m_Name: Specialization_fortress
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SpecializationDefinition
+  id: fortress
+  displayName: Forteca
+  description: "Bariery, wi\u0119cej pu\u0142apek, pozycje obronne."
+  roomType: crypt
+  minLevel: 2
+  unlocks:
+  - kind: 11
+    id: crypt
+    amount: 2
+    scope: 0
+    label: "+2 miejsca na pu\u0142apki"
+  - kind: 5
+    id: bone_barrier
+    amount: 1
+    scope: 0
+    label: "Bariery z ko\u015Bci"
+  upkeep: []
+  conflictsWith:
+  - plague
+--- !u!114 &-3192333110689120051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_skeleton_champion
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: skeleton_champion
+  displayName: Czempion nekropolii
+  familyId: undead
+  role: 7
+  anatomy: 0
+  threat: 5
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03F/PF_U03F_HumanMale
+  requiresUnlock: UnlockElite:skeleton_champion
+  abilities: []
+--- !u!114 &-3116774239293357903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acbea0338e80b8b4b975582a93af56e9, type: 3}
+  m_Name: Boss_bone_lord
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.BossDefinition
+  id: bone_lord
+  displayName: "Pan ko\u015Bci"
+  characterId: 
+  raceId: undead
+  familyId: undead
+  classId: necromancer
+  level: 14
+  health: 10000
+  power: 100
+  armor: 50
+  equipment: []
+  abilities:
+  - bone_cone
+  - death_nova
+  - curse_frailty
+  - shadow_volley
+  - blink
+  - summon_dead
+  - raise_fallen
+  - soul_empower
+  - necromantic_ritual
+  talents: []
+  targetPreference: 0
+  phases:
+  - name: "Ko\u015Bci"
+    trigger: 0
+    value: 0
+    targetId: 
+    abilities:
+    - bone_cone
+    - curse_frailty
+  - name: "Rytua\u0142"
+    trigger: 8
+    value: 0
+    targetId: necromantic_complex
+    abilities:
+    - necromantic_ritual
+  - name: Ostatni oddech
+    trigger: 1
+    value: 0.25
+    targetId: 
+    abilities:
+    - death_nova
+    - raise_fallen
+  mechanicBudget: 8
+  threat: 10
+  lootTableId: crypt_t1
+  radius: 0.9
+  height: 3
+  prefabPath: Characters/U03F/PF_U03F_UndeadMale
+--- !u!114 &-2318715520002383489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_death_nova
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: death_nova
+  displayName: "Nowa \u015Bmierci"
+  description: 
+  family: 3
+  budget: 2
+  telegraph: "pier\u015Bcie\u0144 runiczny ro\u015Bnie wok\xF3\u0142 bossa"
+  requiresUnlock: 
+--- !u!114 &-1751530355106351001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_spike_trap
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: spike_trap
+  displayName: "Pu\u0142apka z kolcami"
+  kind: 0
+  blocksCell: 0
+  threat: 1
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_TRAP_SPIKE
+  requiresUnlock: 
+--- !u!114 &-1728956738622782106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_cleave
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: cleave
+  displayName: "Rozp\u0142atanie"
+  description: 
+  family: 1
+  budget: 1
+  telegraph: zamach przed bossem
+  requiresUnlock: 
+--- !u!114 &-1674359492439393446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_bone_mage
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: bone_mage
+  displayName: "Ko\u015Bciany mag"
+  familyId: undead
+  role: 2
+  anatomy: 3
+  threat: 2
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03/PF_U03_DarkElfMale
+  requiresUnlock: UnlockUnit:bone_mage
+  abilities: []
+--- !u!114 &-1095794514951802244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_blink
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: blink
+  displayName: Przeskok
+  description: 
+  family: 12
+  budget: 1
+  telegraph: smuga cienia
+  requiresUnlock: 
+--- !u!114 &-987396408013307910
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2446,7 +1564,7 @@ MonoBehaviour:
   specializations: []
   specializationMinLevel: 2
   unlocks: []
---- !u!114 &3280980792094432167
+--- !u!114 &-978685956505833554
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2456,149 +1574,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_blink
+  m_Name: Ability_grasp
   m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: blink
-  displayName: Przeskok
+  id: grasp
+  displayName: Uchwyt grobu
   description: 
-  family: 12
-  budget: 1
-  telegraph: smuga cienia
+  family: 8
+  budget: 2
+  telegraph: "d\u0142onie wy\u0142aniaj\u0105 si\u0119 z posadzki"
   requiresUnlock: 
---- !u!114 &3333252837989519848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_brazier
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: brazier
-  displayName: Koksownik
-  kind: 1
-  blocksCell: 1
-  threat: 0
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_BRAZIER
-  requiresUnlock: 
---- !u!114 &3455460157843262218
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_plague_ghoul
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: plague_ghoul
-  displayName: "Zara\u017Cony ghul"
-  familyId: undead
-  role: 8
-  anatomy: 4
-  threat: 2
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03/PF_U03_GoblinMale
-  requiresUnlock: UnlockUnit:plague_ghoul
-  abilities: []
---- !u!114 &3561669718545042304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
-  m_Name: Synergy_crypt_sanctuary
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
-  id: crypt_sanctuary
-  displayName: "Rytua\u0142 wskrzeszenia"
-  description: "Krypta po\u0142\u0105czona z sanktuarium wskrzesza poleg\u0142ych i zasila nekromant\xF3w energi\u0105 dusz."
-  rooms:
-  - roomType: crypt
-    count: 1
-    minLevel: 1
-    specializationId: 
-  - roomType: sanctuary
-    count: 1
-    minLevel: 1
-    specializationId: 
-  relation: 1
-  maxDistance: 6
-  maxCorridorHops: 2
-  requireSameCulture: 0
-  requiredLordId: 
-  requiredTechId: 
-  requiredResources: []
-  effects:
-  - kind: 5
-    id: raise_dead_ritual
-    amount: 1
-    scope: 0
-    label: "Rytua\u0142 wskrzeszania poleg\u0142ych"
-  - kind: 12
-    id: necromancer_soul_power
-    amount: 0.2
-    scope: 0
-    label: Nekromanci zasilani duszami
-  maxStacks: 1
-  diminishing: 0.5
-  exclusiveGroup: undead_rites
-  priority: 0
-  threatCost: 1
-  upkeep:
-  - resource: souls
-    amount: 2
-  counters:
-  - kind: 0
-    targetId: soul_crystal
-    label: "Zniszczenie kryszta\u0142u zasilaj\u0105cego"
-  - kind: 1
-    targetId: raise_dead_ritual
-    label: "Przerwanie rytua\u0142u"
-  isComplex: 0
---- !u!114 &3933768774444457340
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_beast_cave
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: beast_cave
-  displayName: Jaskinie bestii
-  direction: "Naturalna ska\u0142a, ko\u015Bci ofiar, gniazda; mroczne z bioluminescencj\u0105."
-  materials: []
-  ornaments: []
-  primary: {r: 0.3, g: 0.27, b: 0.24, a: 1}
-  accent: {r: 0.3, g: 0.9, b: 0.6, a: 1}
-  light: {r: 0.7, g: 0.9, b: 0.7, a: 1}
-  unitFamilies:
-  - beast
-  - spider
-  - worg
-  trapFamilies:
-  - webs
-  - rockfalls
-  environmentMechanics:
-  - nests
-  - tunnels
-  kitFolder: 
-  inProduction: 0
---- !u!114 &3943086897892976471
+--- !u!114 &-436857612942957584
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2648,7 +1633,181 @@ MonoBehaviour:
   upkeep: []
   counters: []
   isComplex: 0
---- !u!114 &4037729438193682941
+--- !u!114 &-361670649914536982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_crypt
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: crypt
+  displayName: Krypta
+  family: 1
+  roomType: crypt
+  cultureId: crypt
+  heroAccessible: 1
+  isEntrance: 0
+  freeform: 0
+  cells:
+  - cell: {x: -1, y: 0}
+    kind: 0
+  - cell: {x: -1, y: 1}
+    kind: 0
+  - cell: {x: -1, y: 2}
+    kind: 0
+  - cell: {x: 0, y: 0}
+    kind: 0
+  - cell: {x: 0, y: 1}
+    kind: 0
+  - cell: {x: 0, y: 2}
+    kind: 0
+  - cell: {x: 1, y: 0}
+    kind: 0
+  - cell: {x: 1, y: 1}
+    kind: 0
+  - cell: {x: 1, y: 2}
+    kind: 0
+  - cell: {x: 2, y: 1}
+    kind: 0
+  - cell: {x: 2, y: 2}
+    kind: 0
+  - cell: {x: 3, y: 1}
+    kind: 0
+  - cell: {x: 3, y: 2}
+    kind: 0
+  doorways:
+  - cell: {x: 0, y: 0}
+    side: 2
+    kind: 0
+  - cell: {x: 0, y: 2}
+    side: 0
+    kind: 0
+  - cell: {x: -1, y: 1}
+    side: 3
+    kind: 0
+  - cell: {x: 3, y: 1}
+    side: 1
+    kind: 0
+  tiers:
+  - level: 2
+    label: 'Rozbudowana krypta: boczne nisze'
+    extraCells:
+    - cell: {x: -2, y: 0}
+      kind: 0
+    - cell: {x: -2, y: 2}
+      kind: 0
+    extraDoorways: []
+    unitSlots: 3
+    trapSlots: 0
+    decorSlots: 0
+    unlocks:
+    - kind: 1
+      id: skeleton_guard
+      amount: 1
+      scope: 0
+      label: "Elitarni stra\u017Cnicy"
+    - kind: 4
+      id: crypt_summon_points
+      amount: 2
+      scope: 0
+      label: "Miejsca przywo\u0142ywania posi\u0142k\xF3w"
+    cost:
+    - resource: gold
+      amount: 120
+  - level: 3
+    label: "Apsyda z podwy\u017Cszeniem"
+    extraCells:
+    - cell: {x: -1, y: 3}
+      kind: 1
+    - cell: {x: 0, y: 3}
+      kind: 1
+    - cell: {x: 1, y: 3}
+      kind: 1
+    extraDoorways:
+    - cell: {x: 0, y: 3}
+      side: 0
+      kind: 0
+    unitSlots: 2
+    trapSlots: 1
+    decorSlots: 0
+    unlocks:
+    - kind: 5
+      id: crypt_ritual_dais
+      amount: 1
+      scope: 0
+      label: Podest rytualny
+    cost:
+    - resource: gold
+      amount: 200
+  unitSlots: 4
+  trapSlots: 1
+  decorSlots: 8
+  threat: 2
+  cost:
+  - resource: gold
+    amount: 100
+  - resource: bone
+    amount: 20
+  upkeep:
+  - resource: souls
+    amount: 1
+  variants:
+  - standard
+  specializations:
+  - necromancy
+  - plague
+  - death_guard
+  - soul_magic
+  - fortress
+  specializationMinLevel: 2
+  unlocks:
+  - kind: 0
+    id: skeleton_warrior
+    amount: 1
+    scope: 0
+    label: Szkielety
+  - kind: 5
+    id: sarcophagus_rise
+    amount: 1
+    scope: 0
+    label: "Prosta mechanika przywo\u0142ania z sarkofag\xF3w"
+--- !u!114 &-276589584704010768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_dwarf_hold
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: dwarf_hold
+  displayName: Krasnoludzkie twierdze
+  direction: "Ciosany bazalt, mosi\u0105dz, maszynerie, runy przodk\xF3w; ciep\u0142e \u015Bwiat\u0142o ku\u017Ani."
+  materials: []
+  ornaments: []
+  primary: {r: 0.3, g: 0.28, b: 0.26, a: 1}
+  accent: {r: 0.85, g: 0.6, b: 0.25, a: 1}
+  light: {r: 1, g: 0.7, b: 0.4, a: 1}
+  unitFamilies:
+  - dwarf
+  - golem
+  trapFamilies:
+  - steam_vents
+  - crushers
+  environmentMechanics:
+  - rails
+  - lava_channels
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &-112618263587952254
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2685,7 +1844,155 @@ MonoBehaviour:
   radius: 0.9
   height: 3
   prefabPath: Characters/U03F/PF_U03F_UndeadFemale
---- !u!114 &4090528269599450020
+--- !u!114 &-96217790955746870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa44186b61e74d4eb1af7ec77c6fce6, type: 3}
+  m_Name: Specialization_death_guard
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SpecializationDefinition
+  id: death_guard
+  displayName: "Gwardia \u015Bmierci"
+  description: "Elitarni wojownicy w ci\u0119\u017Ckim uzbrojeniu, zwarte formacje."
+  roomType: crypt
+  minLevel: 2
+  unlocks:
+  - kind: 1
+    id: death_guard
+    amount: 1
+    scope: 0
+    label: "Gwardzi\u015Bci \u015Bmierci"
+  - kind: 12
+    id: formation_armor
+    amount: 0.15
+    scope: 0
+    label: Pancerz formacji
+  upkeep: []
+  conflictsWith: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd310514ddf5a0946b3d77b86f861005, type: 3}
+  m_Name: ArchitectCatalog
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.ArchitectCatalog
+  rooms:
+  - {fileID: -987396408013307910}
+  - {fileID: 7182493231723083673}
+  - {fileID: -3861479685802613884}
+  - {fileID: -361670649914536982}
+  - {fileID: 2836534643421791595}
+  - {fileID: -6034872456764568633}
+  - {fileID: 8878233543028480370}
+  - {fileID: -8017993726503204532}
+  - {fileID: 2796244990757727374}
+  - {fileID: -8357894180666138402}
+  - {fileID: 5836724887963828664}
+  - {fileID: -5582037816825771783}
+  - {fileID: -6067821773925477832}
+  - {fileID: 3782720998670737666}
+  - {fileID: 6104242696774729748}
+  - {fileID: 8843688752836160532}
+  specializations:
+  - {fileID: -5485875259925156317}
+  - {fileID: 4743688166423626665}
+  - {fileID: -96217790955746870}
+  - {fileID: 8290101697641073710}
+  - {fileID: -3218807772572063103}
+  synergies:
+  - {fileID: 158620305512912698}
+  - {fileID: 4333370918760118402}
+  - {fileID: 8531028513558759884}
+  - {fileID: -4962675638753558710}
+  - {fileID: -7542891737122037412}
+  - {fileID: 2292228007504084925}
+  - {fileID: -5638515030433812215}
+  - {fileID: -6126883884454684429}
+  - {fileID: -436857612942957584}
+  - {fileID: 1775208621742113629}
+  - {fileID: 4678739481078194557}
+  - {fileID: 3054800903163606054}
+  - {fileID: -9208005361456121697}
+  units:
+  - {fileID: -8945452214054510610}
+  - {fileID: -7324272450221266431}
+  - {fileID: 4621645491005429555}
+  - {fileID: 6456136215644143044}
+  - {fileID: 4555424596043249635}
+  - {fileID: 801470570566592663}
+  - {fileID: -7508415718417854172}
+  - {fileID: 421705594064337050}
+  - {fileID: -3192333110689120051}
+  - {fileID: 1225168916511646032}
+  - {fileID: -1674359492439393446}
+  - {fileID: -6865828236848949912}
+  - {fileID: -4250068709845240285}
+  - {fileID: 3816355580989927468}
+  abilities:
+  - {fileID: -1728956738622782106}
+  - {fileID: 6401621897240033920}
+  - {fileID: -2318715520002383489}
+  - {fileID: -5913455120096369469}
+  - {fileID: -978685956505833554}
+  - {fileID: 173577690058960230}
+  - {fileID: 4005634897237725772}
+  - {fileID: -1095794514951802244}
+  - {fileID: -4045256300686530412}
+  - {fileID: -6279436750179851322}
+  - {fileID: 3598286709324671810}
+  - {fileID: -4990593550445528679}
+  - {fileID: 6347177616955890961}
+  - {fileID: -9008951381259484513}
+  - {fileID: -8280027470290201805}
+  - {fileID: -4895565680065161227}
+  bosses:
+  - {fileID: -4713862366974978224}
+  - {fileID: -3116774239293357903}
+  - {fileID: -112618263587952254}
+  - {fileID: 4842719019431702660}
+  placeables:
+  - {fileID: -1751530355106351001}
+  - {fileID: -4987702138443732444}
+  - {fileID: 7873194391895806653}
+  - {fileID: 8313359198033822590}
+  - {fileID: -7365125670440206805}
+  - {fileID: 117876076361516246}
+  - {fileID: 7905757498688250857}
+  - {fileID: 5395107767231327807}
+  - {fileID: -9192451033279109672}
+  - {fileID: 5436652039485532104}
+  - {fileID: -3999188665247395426}
+  - {fileID: -5061508447867654517}
+  - {fileID: 8085026846029913676}
+  - {fileID: -9107794682993416952}
+  cultures:
+  - {fileID: -5669931841215190243}
+  - {fileID: 8168075820311352210}
+  - {fileID: 8881589935665223803}
+  - {fileID: -276589584704010768}
+  - {fileID: 6644000186883243662}
+  - {fileID: 6332268561577659052}
+  - {fileID: 7033037108086316517}
+  - {fileID: 6262215078857235532}
+  - {fileID: 8639241277475670168}
+  - {fileID: 187257981398367310}
+  - {fileID: -8419516928640940197}
+  - {fileID: 6147523598616387030}
+  - {fileID: -3497215391484705728}
+  - {fileID: 1189891871030686442}
+  lootTables:
+  - {fileID: 3155280643467355864}
+--- !u!114 &117876076361516246
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2695,17 +2002,217 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_lever_altar
+  m_Name: Placeable_barrel
   m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: lever_altar
-  displayName: "O\u0142tarz-mechanizm"
-  kind: 3
-  blocksCell: 1
+  id: barrel
+  displayName: Beczka
+  kind: 1
+  blocksCell: 0
   threat: 0
   cost: []
-  prefabPath: Environment/Crypt/PF_U04_ALTAR
+  prefabPath: Environment/Crypt/PF_U04_BARREL
   requiresUnlock: 
---- !u!114 &4105123374688325199
+--- !u!114 &158620305512912698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
+  m_Name: Synergy_crypt_pair
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
+  id: crypt_pair
+  displayName: "Wsp\xF3lna pula nieumar\u0142ych"
+  description: "Po\u0142\u0105czone krypty dziel\u0105 pul\u0119 nieumar\u0142ych i wspieraj\u0105 si\u0119 nawzajem."
+  rooms:
+  - roomType: crypt
+    count: 2
+    minLevel: 1
+    specializationId: 
+  relation: 1
+  maxDistance: 6
+  maxCorridorHops: 2
+  requireSameCulture: 0
+  requiredLordId: 
+  requiredTechId: 
+  requiredResources: []
+  effects:
+  - kind: 10
+    id: crypt
+    amount: 2
+    scope: 0
+    label: +2 miejsca jednostek w kryptach
+  - kind: 4
+    id: shared_undead_pool
+    amount: 1
+    scope: 0
+    label: "Krypty wysy\u0142aj\u0105 sobie posi\u0142ki"
+  maxStacks: 3
+  diminishing: 0.5
+  exclusiveGroup: 
+  priority: 0
+  threatCost: 1
+  upkeep: []
+  counters:
+  - kind: 4
+    targetId: crypt_link
+    label: "Zniszczenie ko\u015Bci-\u0142\u0105cznika w korytarzu"
+  isComplex: 0
+--- !u!114 &173577690058960230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_shadow_volley
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: shadow_volley
+  displayName: Salwa cienia
+  description: 
+  family: 10
+  budget: 2
+  telegraph: "pasek rzucania; da si\u0119 przerwa\u0107"
+  requiresUnlock: 
+--- !u!114 &187257981398367310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_beast_cave
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: beast_cave
+  displayName: Jaskinie bestii
+  direction: "Naturalna ska\u0142a, ko\u015Bci ofiar, gniazda; mroczne z bioluminescencj\u0105."
+  materials: []
+  ornaments: []
+  primary: {r: 0.3, g: 0.27, b: 0.24, a: 1}
+  accent: {r: 0.3, g: 0.9, b: 0.6, a: 1}
+  light: {r: 0.7, g: 0.9, b: 0.7, a: 1}
+  unitFamilies:
+  - beast
+  - spider
+  - worg
+  trapFamilies:
+  - webs
+  - rockfalls
+  environmentMechanics:
+  - nests
+  - tunnels
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &421705594064337050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_death_guard
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: death_guard
+  displayName: "Gwardzista \u015Bmierci"
+  familyId: undead
+  role: 7
+  anatomy: 1
+  threat: 4
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03/PF_U03_OrcMale
+  requiresUnlock: UnlockElite:death_guard
+  abilities: []
+--- !u!114 &801470570566592663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_ghoul
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: ghoul
+  displayName: Ghul
+  familyId: undead
+  role: 8
+  anatomy: 4
+  threat: 1
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03/PF_U03_GoblinFemale
+  requiresUnlock: UnlockUnit:ghoul
+  abilities: []
+--- !u!114 &1189891871030686442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_dark_laboratory
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: dark_laboratory
+  displayName: Mroczne laboratoria
+  direction: "Szk\u0142o, mosi\u0105dz, kadzie, zszyte twory; chorobliwa ziele\u0144 i b\u0142yskawice."
+  materials: []
+  ornaments: []
+  primary: {r: 0.22, g: 0.24, b: 0.2, a: 1}
+  accent: {r: 0.55, g: 1, b: 0.3, a: 1}
+  light: {r: 0.8, g: 1, b: 0.6, a: 1}
+  unitFamilies:
+  - abomination
+  - alchemist
+  trapFamilies:
+  - acid
+  - gas_clouds
+  environmentMechanics:
+  - mutations
+  - tesla_coils
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &1225168916511646032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_cult_healer
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: cult_healer
+  displayName: "Kap\u0142an kultu"
+  familyId: undead
+  role: 3
+  anatomy: 3
+  threat: 2
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03/PF_U03_DarkElfFemale
+  requiresUnlock: UnlockUnit:cult_healer
+  abilities: []
+--- !u!114 &1775208621742113629
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2755,555 +2262,7 @@ MonoBehaviour:
   upkeep: []
   counters: []
   isComplex: 0
---- !u!114 &4199112991746597302
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_orc_fortress
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: orc_fortress
-  displayName: Orkowe fortece wojenne
-  direction: "Czerwona glina, belki, sk\xF3ry, \u017Celazne kolce; ognie obozowe i b\u0119bny."
-  materials: []
-  ornaments: []
-  primary: {r: 0.45, g: 0.25, b: 0.15, a: 1}
-  accent: {r: 0.8, g: 0.2, b: 0.1, a: 1}
-  light: {r: 1, g: 0.55, b: 0.25, a: 1}
-  unitFamilies:
-  - orc
-  - goblin
-  - wolf
-  trapFamilies:
-  - pits
-  - log_traps
-  environmentMechanics:
-  - war_drums
-  - fire_pits
-  kitFolder: 
-  inProduction: 0
---- !u!114 &4206405735430437224
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_mutated_ghoul
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: mutated_ghoul
-  displayName: Zmutowany ghul
-  familyId: undead
-  role: 7
-  anatomy: 1
-  threat: 4
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03F/PF_U03F_TrollMale
-  requiresUnlock: UnlockUnit:mutated_ghoul
-  abilities: []
---- !u!114 &4387356789591230443
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_prison
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: prison
-  displayName: "Wi\u0119zienie"
-  family: 3
-  roomType: prison
-  cultureId: crypt
-  heroAccessible: 0
-  isEntrance: 0
-  freeform: 0
-  cells:
-  - cell: {x: -1, y: 0}
-    kind: 0
-  - cell: {x: -1, y: 1}
-    kind: 0
-  - cell: {x: 0, y: 0}
-    kind: 0
-  - cell: {x: 0, y: 1}
-    kind: 0
-  - cell: {x: 1, y: 0}
-    kind: 0
-  - cell: {x: 1, y: 1}
-    kind: 0
-  doorways:
-  - cell: {x: 0, y: 0}
-    side: 2
-    kind: 0
-  - cell: {x: -1, y: 1}
-    side: 3
-    kind: 0
-  - cell: {x: 1, y: 1}
-    side: 1
-    kind: 0
-  - cell: {x: 0, y: 1}
-    side: 0
-    kind: 0
-  tiers: []
-  unitSlots: 0
-  trapSlots: 0
-  decorSlots: 8
-  threat: 0
-  cost:
-  - resource: gold
-    amount: 120
-  upkeep:
-  - resource: gold
-    amount: 3
-  variants:
-  - standard
-  specializations: []
-  specializationMinLevel: 2
-  unlocks:
-  - kind: 7
-    id: captives
-    amount: 1
-    scope: 1
-    label: 
---- !u!114 &4417849235162076854
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4aa44186b61e74d4eb1af7ec77c6fce6, type: 3}
-  m_Name: Specialization_plague
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SpecializationDefinition
-  id: plague
-  displayName: Zaraza
-  description: "Trucizny, choroby, ska\u017Cone pod\u0142ogi, os\u0142abianie bohater\xF3w."
-  roomType: crypt
-  minLevel: 2
-  unlocks:
-  - kind: 0
-    id: plague_ghoul
-    amount: 1
-    scope: 0
-    label: "Zara\u017Cone ghule"
-  - kind: 9
-    id: plague_floor
-    amount: 1
-    scope: 0
-    label: "Ska\u017Cona posadzka"
-  upkeep: []
-  conflictsWith:
-  - fortress
---- !u!114 &4554395775106222317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_grasp
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: grasp
-  displayName: Uchwyt grobu
-  description: 
-  family: 8
-  budget: 2
-  telegraph: "d\u0142onie wy\u0142aniaj\u0105 si\u0119 z posadzki"
-  requiresUnlock: 
---- !u!114 &4742224943259943927
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_soul_empower
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: soul_empower
-  displayName: Wzmocnienie duszami
-  description: 
-  family: 7
-  budget: 2
-  telegraph: "kryszta\u0142y dusz \u015Bwiec\u0105; zniszcz je"
-  requiresUnlock: BossAbility:soul_empower
---- !u!114 &4909679650679270374
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4aa44186b61e74d4eb1af7ec77c6fce6, type: 3}
-  m_Name: Specialization_necromancy
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SpecializationDefinition
-  id: necromancy
-  displayName: Nekromancja
-  description: "Wskrzeszanie poleg\u0142ych, przywo\u0142ania, silniejsi nekromanci."
-  roomType: crypt
-  minLevel: 2
-  unlocks:
-  - kind: 0
-    id: necromancer
-    amount: 1
-    scope: 0
-    label: Nekromanci
-  - kind: 5
-    id: raise_fallen
-    amount: 1
-    scope: 0
-    label: "Wskrzeszanie poleg\u0142ych jednostek"
-  upkeep:
-  - resource: souls
-    amount: 2
-  conflictsWith: []
---- !u!114 &5552922096623803301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_barracks
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: barracks
-  displayName: Koszary
-  family: 2
-  roomType: barracks
-  cultureId: crypt
-  heroAccessible: 0
-  isEntrance: 0
-  freeform: 0
-  cells:
-  - cell: {x: -1, y: 0}
-    kind: 0
-  - cell: {x: -1, y: 1}
-    kind: 0
-  - cell: {x: 0, y: 0}
-    kind: 0
-  - cell: {x: 0, y: 1}
-    kind: 0
-  - cell: {x: 1, y: 0}
-    kind: 0
-  - cell: {x: 1, y: 1}
-    kind: 0
-  doorways:
-  - cell: {x: 0, y: 0}
-    side: 2
-    kind: 0
-  - cell: {x: -1, y: 1}
-    side: 3
-    kind: 0
-  - cell: {x: 1, y: 1}
-    side: 1
-    kind: 0
-  - cell: {x: 0, y: 1}
-    side: 0
-    kind: 0
-  tiers: []
-  unitSlots: 0
-  trapSlots: 0
-  decorSlots: 8
-  threat: 0
-  cost:
-  - resource: gold
-    amount: 120
-  upkeep:
-  - resource: gold
-    amount: 3
-  variants:
-  - standard
-  specializations: []
-  specializationMinLevel: 2
-  unlocks:
-  - kind: 7
-    id: skeleton_guard_recruit
-    amount: 1
-    scope: 1
-    label: 
---- !u!114 &5651415440751404772
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_death_guard
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: death_guard
-  displayName: "Gwardzista \u015Bmierci"
-  familyId: undead
-  role: 7
-  anatomy: 1
-  threat: 4
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03F/PF_U03F_OrcMale
-  requiresUnlock: UnlockElite:death_guard
-  abilities: []
---- !u!114 &5986273658743729110
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
-  m_Name: Unit_cult_healer
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
-  id: cult_healer
-  displayName: "Kap\u0142an kultu"
-  familyId: undead
-  role: 3
-  anatomy: 3
-  threat: 2
-  radius: 0.4
-  height: 1.8
-  prefabPath: Characters/U03/PF_U03_DarkElfFemale
-  requiresUnlock: UnlockUnit:cult_healer
-  abilities: []
---- !u!114 &6080318783101018046
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
-  m_Name: Culture_ice_citadel
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
-  id: ice_citadel
-  displayName: Lodowe cytadele
-  direction: "L\xF3d i ciemna stal, kolce i iglice, runy mrozu; niebieskobia\u0142e \u015Bwiat\u0142o, zorze."
-  materials: []
-  ornaments: []
-  primary: {r: 0.55, g: 0.68, b: 0.78, a: 1}
-  accent: {r: 0.4, g: 0.8, b: 1, a: 1}
-  light: {r: 0.6, g: 0.8, b: 1, a: 1}
-  unitFamilies:
-  - undead
-  - frost_giants
-  trapFamilies:
-  - ice_spikes
-  - frost_runes
-  environmentMechanics:
-  - slippery_floors
-  - blizzards
-  kitFolder: 
-  inProduction: 0
---- !u!114 &6141195955215529844
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_ritual_circle
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: ritual_circle
-  displayName: "Kr\u0105g przywo\u0142a\u0144"
-  kind: 5
-  blocksCell: 0
-  threat: 1
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_TRAP_RUNE
-  requiresUnlock: 
---- !u!114 &6295121815305314274
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4aa44186b61e74d4eb1af7ec77c6fce6, type: 3}
-  m_Name: Specialization_soul_magic
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SpecializationDefinition
-  id: soul_magic
-  displayName: Magia dusz
-  description: "Kryszta\u0142y dusz, wzmacnianie boss\xF3w, mechaniki rytualne."
-  roomType: crypt
-  minLevel: 2
-  unlocks:
-  - kind: 5
-    id: soul_crystal
-    amount: 1
-    scope: 0
-    label: "Kryszta\u0142y dusz"
-  - kind: 2
-    id: soul_empower
-    amount: 1
-    scope: 1
-    label: 'Boss: wzmocnienie duszami'
-  upkeep: []
-  conflictsWith: []
---- !u!114 &6719451005494677894
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_banner
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: banner
-  displayName: Sztandar
-  kind: 1
-  blocksCell: 0
-  threat: 0
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_BANNER
-  requiresUnlock: 
---- !u!114 &6815642986596613052
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_mimic_chamber
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: mimic_chamber
-  displayName: "Komnata mimik\xF3w"
-  family: 3
-  roomType: mimic_chamber
-  cultureId: crypt
-  heroAccessible: 1
-  isEntrance: 0
-  freeform: 0
-  cells:
-  - cell: {x: 0, y: 0}
-    kind: 0
-  - cell: {x: 0, y: 1}
-    kind: 0
-  - cell: {x: 1, y: 0}
-    kind: 0
-  - cell: {x: 1, y: 1}
-    kind: 0
-  doorways:
-  - cell: {x: 0, y: 0}
-    side: 2
-    kind: 0
-  - cell: {x: 1, y: 0}
-    side: 1
-    kind: 0
-  - cell: {x: 0, y: 1}
-    side: 3
-    kind: 0
-  tiers: []
-  unitSlots: 2
-  trapSlots: 2
-  decorSlots: 8
-  threat: 1
-  cost:
-  - resource: gold
-    amount: 90
-  upkeep: []
-  variants:
-  - standard
-  specializations: []
-  specializationMinLevel: 2
-  unlocks: []
---- !u!114 &6959443961280682973
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_arcane_barrage
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: arcane_barrage
-  displayName: "Zapora arkan\xF3w"
-  description: 
-  family: 3
-  budget: 2
-  telegraph: znaczniki na ziemi pod bohaterami
-  requiresUnlock: BossAbility:arcane_barrage
---- !u!114 &7064710937093597485
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_column
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: column
-  displayName: Kolumna
-  kind: 2
-  blocksCell: 1
-  threat: 0
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_COLUMN
-  requiresUnlock: 
---- !u!114 &7638519946140218347
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_cleave
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: cleave
-  displayName: "Rozp\u0142atanie"
-  description: 
-  family: 1
-  budget: 1
-  telegraph: zamach przed bossem
-  requiresUnlock: 
---- !u!114 &7701503437423940667
+--- !u!114 &2292228007504084925
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3313,14 +2272,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
-  m_Name: Synergy_necropolis
+  m_Name: Synergy_library_sanctuary
   m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
-  id: necropolis
-  displayName: Kompleks nekropolii
-  description: "Trzy po\u0142\u0105czone krypty tworz\u0105 nekropoli\u0119."
+  id: library_sanctuary
+  displayName: "Badania zakl\u0119\u0107"
+  description: "Biblioteka i sanktuarium: badania zakl\u0119\u0107 i dodatkowe zdolno\u015Bci boss\xF3w."
   rooms:
-  - roomType: crypt
-    count: 3
+  - roomType: library
+    count: 1
+    minLevel: 1
+    specializationId: 
+  - roomType: sanctuary
+    count: 1
     minLevel: 1
     specializationId: 
   relation: 1
@@ -3331,174 +2294,25 @@ MonoBehaviour:
   requiredTechId: 
   requiredResources: []
   effects:
-  - kind: 1
-    id: skeleton_champion
+  - kind: 2
+    id: arcane_barrage
     amount: 1
     scope: 1
-    label: 'Elitarni nieumarli: czempioni'
+    label: "Boss: zapora arkan\xF3w"
   - kind: 6
-    id: necromancy_mastery
+    id: spell_research
     amount: 1
     scope: 1
-    label: Ulepszenia nekromancji
+    label: "Badania zakl\u0119\u0107"
   maxStacks: 1
   diminishing: 0.5
   exclusiveGroup: 
-  priority: 10
-  threatCost: 3
+  priority: 0
+  threatCost: 1
   upkeep: []
   counters: []
-  isComplex: 1
---- !u!114 &7928840958449020923
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_barrel
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: barrel
-  displayName: Beczka
-  kind: 1
-  blocksCell: 0
-  threat: 0
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_BARREL
-  requiresUnlock: 
---- !u!114 &7944521025258370285
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_forge
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: forge
-  displayName: "Ku\u017Ania"
-  family: 2
-  roomType: forge
-  cultureId: crypt
-  heroAccessible: 0
-  isEntrance: 0
-  freeform: 0
-  cells:
-  - cell: {x: -1, y: 0}
-    kind: 0
-  - cell: {x: -1, y: 1}
-    kind: 0
-  - cell: {x: 0, y: 0}
-    kind: 0
-  - cell: {x: 0, y: 1}
-    kind: 0
-  - cell: {x: 1, y: 0}
-    kind: 0
-  - cell: {x: 1, y: 1}
-    kind: 0
-  doorways:
-  - cell: {x: 0, y: 0}
-    side: 2
-    kind: 0
-  - cell: {x: -1, y: 1}
-    side: 3
-    kind: 0
-  - cell: {x: 1, y: 1}
-    side: 1
-    kind: 0
-  - cell: {x: 0, y: 1}
-    side: 0
-    kind: 0
-  tiers: []
-  unitSlots: 0
-  trapSlots: 0
-  decorSlots: 8
-  threat: 0
-  cost:
-  - resource: gold
-    amount: 120
-  upkeep:
-  - resource: gold
-    amount: 3
-  variants:
-  - standard
-  specializations: []
-  specializationMinLevel: 2
-  unlocks:
-  - kind: 7
-    id: forged_gear
-    amount: 1
-    scope: 1
-    label: 
---- !u!114 &8409016835282265622
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: acbea0338e80b8b4b975582a93af56e9, type: 3}
-  m_Name: Boss_bone_lord
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.BossDefinition
-  id: bone_lord
-  displayName: "Pan ko\u015Bci"
-  characterId: 
-  raceId: undead
-  familyId: undead
-  classId: necromancer
-  level: 14
-  health: 10000
-  power: 100
-  armor: 50
-  equipment: []
-  abilities:
-  - bone_cone
-  - death_nova
-  - curse_frailty
-  - shadow_volley
-  - blink
-  - summon_dead
-  - raise_fallen
-  - soul_empower
-  - necromantic_ritual
-  talents: []
-  targetPreference: 0
-  phases:
-  - name: "Ko\u015Bci"
-    trigger: 0
-    value: 0
-    targetId: 
-    abilities:
-    - bone_cone
-    - curse_frailty
-  - name: "Rytua\u0142"
-    trigger: 8
-    value: 0
-    targetId: necromantic_complex
-    abilities:
-    - necromantic_ritual
-  - name: Ostatni oddech
-    trigger: 1
-    value: 0.25
-    targetId: 
-    abilities:
-    - death_nova
-    - raise_fallen
-  mechanicBudget: 8
-  threat: 10
-  lootTableId: crypt_t1
-  radius: 0.9
-  height: 3
-  prefabPath: Characters/U03F/PF_U03F_UndeadMale
---- !u!114 &8526404575259446760
+  isComplex: 0
+--- !u!114 &2796244990757727374
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3586,7 +2400,547 @@ MonoBehaviour:
   specializations: []
   specializationMinLevel: 2
   unlocks: []
---- !u!114 &8605121514042343722
+--- !u!114 &2836534643421791595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_sanctuary
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: sanctuary
+  displayName: Sanktuarium dusz
+  family: 1
+  roomType: sanctuary
+  cultureId: crypt
+  heroAccessible: 1
+  isEntrance: 0
+  freeform: 0
+  cells:
+  - cell: {x: -1, y: 0}
+    kind: 0
+  - cell: {x: -1, y: 1}
+    kind: 0
+  - cell: {x: -1, y: 2}
+    kind: 0
+  - cell: {x: 0, y: 0}
+    kind: 0
+  - cell: {x: 0, y: 1}
+    kind: 1
+  - cell: {x: 0, y: 2}
+    kind: 0
+  - cell: {x: 1, y: 0}
+    kind: 0
+  - cell: {x: 1, y: 1}
+    kind: 0
+  - cell: {x: 1, y: 2}
+    kind: 0
+  doorways:
+  - cell: {x: 0, y: 0}
+    side: 2
+    kind: 0
+  - cell: {x: 0, y: 2}
+    side: 0
+    kind: 0
+  - cell: {x: -1, y: 1}
+    side: 3
+    kind: 0
+  - cell: {x: 1, y: 1}
+    side: 1
+    kind: 0
+  tiers: []
+  unitSlots: 3
+  trapSlots: 2
+  decorSlots: 8
+  threat: 2
+  cost:
+  - resource: gold
+    amount: 150
+  - resource: souls
+    amount: 10
+  upkeep:
+  - resource: souls
+    amount: 2
+  variants:
+  - standard
+  specializations: []
+  specializationMinLevel: 2
+  unlocks:
+  - kind: 0
+    id: cult_healer
+    amount: 1
+    scope: 0
+    label: "Kap\u0142ani kultu"
+--- !u!114 &3054800903163606054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
+  m_Name: Synergy_soul_channel
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
+  id: soul_channel
+  displayName: "Kana\u0142 dusz"
+  description: "Dowolne dwa pomieszczenia rytualne po\u0142\u0105czone kana\u0142em energii."
+  rooms:
+  - roomType: sanctuary
+    count: 1
+    minLevel: 1
+    specializationId: 
+  - roomType: ritual_chamber
+    count: 1
+    minLevel: 1
+    specializationId: 
+  relation: 2
+  maxDistance: 6
+  maxCorridorHops: 2
+  requireSameCulture: 0
+  requiredLordId: 
+  requiredTechId: soul_channels
+  requiredResources:
+  - resource: souls
+    amount: 20
+  effects:
+  - kind: 12
+    id: ritual_speed
+    amount: 0.25
+    scope: 0
+    label: "Szybsze rytua\u0142y"
+  maxStacks: 1
+  diminishing: 0.5
+  exclusiveGroup: 
+  priority: 0
+  threatCost: 1
+  upkeep: []
+  counters: []
+  isComplex: 0
+--- !u!114 &3155280643467355864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a10987f12d2632b42af1f383b99ef976, type: 3}
+  m_Name: LootTable_crypt_t1
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.LootTableDefinition
+  id: crypt_t1
+  displayName: "Krypta \xB7 poziom 1"
+  entries:
+  - itemId: bone_crown
+    rarity: 3
+    dropChance: 0.08
+    classTags:
+    - caster
+    bestInSlotCandidate: 1
+  - itemId: grave_plate
+    rarity: 2
+    dropChance: 0.2
+    classTags:
+    - tank
+    bestInSlotCandidate: 0
+  - itemId: soul_dagger
+    rarity: 2
+    dropChance: 0.2
+    classTags:
+    - melee
+    bestInSlotCandidate: 0
+--- !u!114 &3598286709324671810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_summon_dead
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: summon_dead
+  displayName: "Przywo\u0142anie umar\u0142ych"
+  description: 
+  family: 4
+  budget: 2
+  telegraph: "kr\u0119gi przywo\u0142a\u0144 w kryptach"
+  requiresUnlock: BossAbility:summon_dead
+--- !u!114 &3782720998670737666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_barracks
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: barracks
+  displayName: Koszary
+  family: 2
+  roomType: barracks
+  cultureId: crypt
+  heroAccessible: 0
+  isEntrance: 0
+  freeform: 0
+  cells:
+  - cell: {x: -1, y: 0}
+    kind: 0
+  - cell: {x: -1, y: 1}
+    kind: 0
+  - cell: {x: 0, y: 0}
+    kind: 0
+  - cell: {x: 0, y: 1}
+    kind: 0
+  - cell: {x: 1, y: 0}
+    kind: 0
+  - cell: {x: 1, y: 1}
+    kind: 0
+  doorways:
+  - cell: {x: 0, y: 0}
+    side: 2
+    kind: 0
+  - cell: {x: -1, y: 1}
+    side: 3
+    kind: 0
+  - cell: {x: 1, y: 1}
+    side: 1
+    kind: 0
+  - cell: {x: 0, y: 1}
+    side: 0
+    kind: 0
+  tiers: []
+  unitSlots: 0
+  trapSlots: 0
+  decorSlots: 8
+  threat: 0
+  cost:
+  - resource: gold
+    amount: 120
+  upkeep:
+  - resource: gold
+    amount: 3
+  variants:
+  - standard
+  specializations: []
+  specializationMinLevel: 2
+  unlocks:
+  - kind: 7
+    id: skeleton_guard_recruit
+    amount: 1
+    scope: 1
+    label: 
+--- !u!114 &3816355580989927468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_orc_brute
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: orc_brute
+  displayName: "Orkowy osi\u0142ek"
+  familyId: orc
+  role: 0
+  anatomy: 1
+  threat: 2
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03/PF_U03_OrcMale
+  requiresUnlock: 
+  abilities: []
+--- !u!114 &4005634897237725772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_ground_slam
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: ground_slam
+  displayName: "Uderzenie w ziemi\u0119"
+  description: 
+  family: 9
+  budget: 2
+  telegraph: "p\u0119kni\u0119cia w linii, 2 s na unik"
+  requiresUnlock: 
+--- !u!114 &4333370918760118402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
+  m_Name: Synergy_necropolis
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
+  id: necropolis
+  displayName: Kompleks nekropolii
+  description: "Trzy po\u0142\u0105czone krypty tworz\u0105 nekropoli\u0119."
+  rooms:
+  - roomType: crypt
+    count: 3
+    minLevel: 1
+    specializationId: 
+  relation: 1
+  maxDistance: 6
+  maxCorridorHops: 2
+  requireSameCulture: 0
+  requiredLordId: 
+  requiredTechId: 
+  requiredResources: []
+  effects:
+  - kind: 1
+    id: skeleton_champion
+    amount: 1
+    scope: 1
+    label: 'Elitarni nieumarli: czempioni'
+  - kind: 6
+    id: necromancy_mastery
+    amount: 1
+    scope: 1
+    label: Ulepszenia nekromancji
+  maxStacks: 1
+  diminishing: 0.5
+  exclusiveGroup: 
+  priority: 10
+  threatCost: 3
+  upkeep: []
+  counters: []
+  isComplex: 1
+--- !u!114 &4555424596043249635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_plague_ghoul
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: plague_ghoul
+  displayName: "Zara\u017Cony ghul"
+  familyId: undead
+  role: 8
+  anatomy: 4
+  threat: 2
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03/PF_U03_GoblinMale
+  requiresUnlock: UnlockUnit:plague_ghoul
+  abilities: []
+--- !u!114 &4621645491005429555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_skeleton_guard
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: skeleton_guard
+  displayName: "Stra\u017Cnik krypty"
+  familyId: undead
+  role: 1
+  anatomy: 0
+  threat: 2
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03F/PF_U03F_UndeadMale
+  requiresUnlock: UnlockElite:skeleton_guard
+  abilities: []
+--- !u!114 &4678739481078194557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
+  m_Name: Synergy_necromantic_complex
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
+  id: necromantic_complex
+  displayName: Kompleks nekromantyczny
+  description: "Dwie krypty, sanktuarium i arena bossa: rytua\u0142 fina\u0142owy i wyj\u0105tkowa faza bossa."
+  rooms:
+  - roomType: crypt
+    count: 2
+    minLevel: 1
+    specializationId: 
+  - roomType: sanctuary
+    count: 1
+    minLevel: 1
+    specializationId: 
+  - roomType: boss_arena
+    count: 1
+    minLevel: 1
+    specializationId: 
+  relation: 1
+  maxDistance: 6
+  maxCorridorHops: 3
+  requireSameCulture: 0
+  requiredLordId: 
+  requiredTechId: 
+  requiredResources: []
+  effects:
+  - kind: 3
+    id: necromantic_ritual
+    amount: 1
+    scope: 1
+    label: "Faza: rytua\u0142 nekromantyczny"
+  - kind: 2
+    id: necromantic_ritual
+    amount: 1
+    scope: 1
+    label: "Boss: rytua\u0142 nekromantyczny"
+  - kind: 5
+    id: soul_conduits
+    amount: 1
+    scope: 1
+    label: Przewodniki dusz
+  maxStacks: 1
+  diminishing: 0.5
+  exclusiveGroup: 
+  priority: 20
+  threatCost: 4
+  upkeep: []
+  counters:
+  - kind: 1
+    targetId: necromantic_ritual
+    label: "Przerwanie rytua\u0142u"
+  - kind: 0
+    targetId: soul_conduit
+    label: "Zniszczenie przewodnik\xF3w"
+  isComplex: 1
+--- !u!114 &4743688166423626665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa44186b61e74d4eb1af7ec77c6fce6, type: 3}
+  m_Name: Specialization_plague
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SpecializationDefinition
+  id: plague
+  displayName: Zaraza
+  description: "Trucizny, choroby, ska\u017Cone pod\u0142ogi, os\u0142abianie bohater\xF3w."
+  roomType: crypt
+  minLevel: 2
+  unlocks:
+  - kind: 0
+    id: plague_ghoul
+    amount: 1
+    scope: 0
+    label: "Zara\u017Cone ghule"
+  - kind: 9
+    id: plague_floor
+    amount: 1
+    scope: 0
+    label: "Ska\u017Cona posadzka"
+  upkeep: []
+  conflictsWith:
+  - fortress
+--- !u!114 &4842719019431702660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acbea0338e80b8b4b975582a93af56e9, type: 3}
+  m_Name: Boss_death_king
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.BossDefinition
+  id: death_king
+  displayName: "Kr\xF3l \u015Amierci (archetyp roboczy)"
+  characterId: legend_death_king
+  raceId: undead
+  familyId: undead
+  classId: death_sovereign
+  level: 30
+  health: 120000
+  power: 100
+  armor: 50
+  equipment: []
+  abilities:
+  - cleave
+  - death_nova
+  - grasp
+  - lich_form
+  - summon_dead
+  - raise_fallen
+  - soul_empower
+  - necromantic_ritual
+  - enrage
+  talents: []
+  targetPreference: 0
+  phases:
+  - name: "W\u0142adca"
+    trigger: 0
+    value: 0
+    targetId: 
+    abilities:
+    - cleave
+    - grasp
+  - name: Zima dusz
+    trigger: 1
+    value: 0.7
+    targetId: 
+    abilities:
+    - death_nova
+    - summon_dead
+  - name: Tron
+    trigger: 6
+    value: 0
+    targetId: throne_phase
+    abilities:
+    - necromantic_ritual
+  - name: Przemiana
+    trigger: 1
+    value: 0.2
+    targetId: 
+    abilities:
+    - lich_form
+    - raise_fallen
+  mechanicBudget: 16
+  threat: 30
+  lootTableId: 
+  radius: 0.9
+  height: 3.2
+  prefabPath: Characters/U03F/PF_U03F_HumanMale
+--- !u!114 &5395107767231327807
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3596,17 +2950,37 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_power_crystal
+  m_Name: Placeable_rubble
   m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: power_crystal
-  displayName: "Kryszta\u0142 zasilaj\u0105cy"
-  kind: 4
+  id: rubble
+  displayName: Gruz
+  kind: 2
   blocksCell: 1
   threat: 0
   cost: []
-  prefabPath: Environment/Crypt/PF_U04_CRYSTAL
+  prefabPath: Environment/Crypt/PF_U04_RUBBLE
   requiresUnlock: 
---- !u!114 &8870195183245227731
+--- !u!114 &5436652039485532104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_soul_crystal
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: soul_crystal
+  displayName: "Kryszta\u0142 dusz"
+  kind: 4
+  blocksCell: 1
+  threat: 1
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_CRYSTAL
+  requiresUnlock: Mechanic:soul_crystal
+--- !u!114 &5836724887963828664
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3681,27 +3055,7 @@ MonoBehaviour:
   specializations: []
   specializationMinLevel: 2
   unlocks: []
---- !u!114 &9055909648976131041
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
-  m_Name: Placeable_spike_trap
-  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
-  id: spike_trap
-  displayName: "Pu\u0142apka z kolcami"
-  kind: 0
-  blocksCell: 0
-  threat: 1
-  cost: []
-  prefabPath: Environment/Crypt/PF_U04_TRAP_SPIKE
-  requiresUnlock: 
---- !u!114 &9077959311295827754
+--- !u!114 &6104242696774729748
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3711,17 +3065,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
-  m_Name: RoomTemplate_vault
+  m_Name: RoomTemplate_forge
   m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
-  id: vault
-  displayName: Skarbiec
+  id: forge
+  displayName: "Ku\u017Ania"
   family: 2
-  roomType: vault
+  roomType: forge
   cultureId: crypt
-  heroAccessible: 1
+  heroAccessible: 0
   isEntrance: 0
   freeform: 0
   cells:
+  - cell: {x: -1, y: 0}
+    kind: 0
+  - cell: {x: -1, y: 1}
+    kind: 0
   - cell: {x: 0, y: 0}
     kind: 0
   - cell: {x: 0, y: 1}
@@ -3734,27 +3092,130 @@ MonoBehaviour:
   - cell: {x: 0, y: 0}
     side: 2
     kind: 0
+  - cell: {x: -1, y: 1}
+    side: 3
+    kind: 0
   - cell: {x: 1, y: 1}
     side: 1
     kind: 0
   - cell: {x: 0, y: 1}
-    side: 3
+    side: 0
     kind: 0
   tiers: []
-  unitSlots: 1
-  trapSlots: 2
+  unitSlots: 0
+  trapSlots: 0
   decorSlots: 8
   threat: 0
   cost:
   - resource: gold
     amount: 120
-  upkeep: []
+  upkeep:
+  - resource: gold
+    amount: 3
   variants:
   - standard
   specializations: []
   specializationMinLevel: 2
-  unlocks: []
---- !u!114 &9170437907489567219
+  unlocks:
+  - kind: 7
+    id: forged_gear
+    amount: 1
+    scope: 1
+    label: 
+--- !u!114 &6147523598616387030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_ancient_arcane
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: ancient_arcane
+  displayName: Pradawne kompleksy magiczne
+  direction: "Monolity, wisz\u0105ce platformy, geometryczne runy; ch\u0142odny b\u0142\u0119kit arkan\xF3w."
+  materials: []
+  ornaments: []
+  primary: {r: 0.25, g: 0.27, b: 0.35, a: 1}
+  accent: {r: 0.3, g: 0.6, b: 1, a: 1}
+  light: {r: 0.6, g: 0.75, b: 1, a: 1}
+  unitFamilies:
+  - construct
+  - elemental
+  trapFamilies:
+  - arcane_mines
+  - gravity_wells
+  environmentMechanics:
+  - floating_platforms
+  - time_rifts
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &6262215078857235532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_volcanic_forge
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: volcanic_forge
+  displayName: "Wulkaniczne ku\u017Anie"
+  direction: "Bazalt, magma, kowad\u0142a, kot\u0142y; pomara\u0144czowe \u015Bwiat\u0142o lawy."
+  materials: []
+  ornaments: []
+  primary: {r: 0.18, g: 0.15, b: 0.14, a: 1}
+  accent: {r: 1, g: 0.45, b: 0.1, a: 1}
+  light: {r: 1, g: 0.5, b: 0.2, a: 1}
+  unitFamilies:
+  - fire_elemental
+  - dwarf_dark
+  trapFamilies:
+  - lava_vents
+  - falling_slag
+  environmentMechanics:
+  - heat
+  - eruptions
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &6332268561577659052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_elf_palace
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: elf_palace
+  displayName: "Elfickie pa\u0142ace magii"
+  direction: "Bia\u0142y marmur, z\u0142oto, kryszta\u0142y, smuk\u0142e \u0142uki; fioletowo-z\u0142ota magia."
+  materials: []
+  ornaments: []
+  primary: {r: 0.85, g: 0.82, b: 0.75, a: 1}
+  accent: {r: 0.7, g: 0.4, b: 1, a: 1}
+  light: {r: 1, g: 0.9, b: 0.7, a: 1}
+  unitFamilies:
+  - elf
+  - arcane_construct
+  trapFamilies:
+  - arcane_wards
+  - mirrors
+  environmentMechanics:
+  - ley_lines
+  - teleports
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &6347177616955890961
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3764,12 +3225,551 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
-  m_Name: Ability_runeblade_strike
+  m_Name: Ability_soul_empower
   m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
-  id: runeblade_strike
-  displayName: Cios runicznego ostrza
+  id: soul_empower
+  displayName: Wzmocnienie duszami
   description: 
-  family: 17
+  family: 7
   budget: 2
-  telegraph: "ostrze rozb\u0142yska runami"
-  requiresUnlock: BossAbility:runeblade_strike
+  telegraph: "kryszta\u0142y dusz \u015Bwiec\u0105; zniszcz je"
+  requiresUnlock: BossAbility:soul_empower
+--- !u!114 &6401621897240033920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bd5886bf5cd594298dcd908f3eab41, type: 3}
+  m_Name: Ability_bone_cone
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.AbilityDefinition
+  id: bone_cone
+  displayName: "Sto\u017Cek ko\u015Bci"
+  description: 
+  family: 2
+  budget: 2
+  telegraph: "sto\u017Cek na ziemi, 1,5 s"
+  requiresUnlock: 
+--- !u!114 &6456136215644143044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5bda952f67230244bdc34deef5310a4, type: 3}
+  m_Name: Unit_necromancer
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.UnitDefinition
+  id: necromancer
+  displayName: Nekromanta
+  familyId: undead
+  role: 6
+  anatomy: 0
+  threat: 3
+  radius: 0.4
+  height: 1.8
+  prefabPath: Characters/U03/PF_U03_UndeadFemale
+  requiresUnlock: UnlockUnit:necromancer
+  abilities: []
+--- !u!114 &6644000186883243662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_forest_temple
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: forest_temple
+  displayName: "Le\u015Bne \u015Bwi\u0105tynie"
+  direction: "\u017Bywe drewno, korzenie, mech, kamienne kr\u0119gi; zielone i z\u0142ote \u015Bwiat\u0142o."
+  materials: []
+  ornaments: []
+  primary: {r: 0.3, g: 0.36, b: 0.2, a: 1}
+  accent: {r: 0.5, g: 0.9, b: 0.4, a: 1}
+  light: {r: 0.9, g: 0.95, b: 0.6, a: 1}
+  unitFamilies:
+  - treant
+  - beast
+  - druid
+  trapFamilies:
+  - thorns
+  - spores
+  environmentMechanics:
+  - growing_walls
+  - moonwells
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &7033037108086316517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_demon_fortress
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: demon_fortress
+  displayName: Demoniczne twierdze
+  direction: "Obsydian, krwawy metal, rogi i \u0142a\u0144cuchy; fel-zielone i czerwone p\u0142omienie."
+  materials: []
+  ornaments: []
+  primary: {r: 0.15, g: 0.1, b: 0.12, a: 1}
+  accent: {r: 0.4, g: 1, b: 0.2, a: 1}
+  light: {r: 1, g: 0.3, b: 0.15, a: 1}
+  unitFamilies:
+  - demon
+  - cultist
+  trapFamilies:
+  - fel_fire
+  - chains
+  environmentMechanics:
+  - portals
+  - corruption
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &7182493231723083673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_corridor
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: corridor
+  displayName: Korytarz
+  family: 4
+  roomType: corridor
+  cultureId: crypt
+  heroAccessible: 1
+  isEntrance: 0
+  freeform: 1
+  cells: []
+  doorways: []
+  tiers: []
+  unitSlots: 2
+  trapSlots: 2
+  decorSlots: 4
+  threat: 0
+  cost:
+  - resource: gold
+    amount: 10
+  upkeep: []
+  variants:
+  - standard
+  specializations: []
+  specializationMinLevel: 2
+  unlocks: []
+--- !u!114 &7873194391895806653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_sarcophagus
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: sarcophagus
+  displayName: Sarkofag
+  kind: 1
+  blocksCell: 1
+  threat: 0
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_SARCOPHAGUS
+  requiresUnlock: 
+--- !u!114 &7905757498688250857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_column
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: column
+  displayName: Kolumna
+  kind: 2
+  blocksCell: 1
+  threat: 0
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_COLUMN
+  requiresUnlock: 
+--- !u!114 &8085026846029913676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_treasure_chest
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: treasure_chest
+  displayName: Skrzynia skarbu
+  kind: 6
+  blocksCell: 1
+  threat: 0
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_CHEST
+  requiresUnlock: 
+--- !u!114 &8168075820311352210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_ice_citadel
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: ice_citadel
+  displayName: Lodowe cytadele
+  direction: "L\xF3d i ciemna stal, kolce i iglice, runy mrozu; niebieskobia\u0142e \u015Bwiat\u0142o, zorze."
+  materials: []
+  ornaments: []
+  primary: {r: 0.55, g: 0.68, b: 0.78, a: 1}
+  accent: {r: 0.4, g: 0.8, b: 1, a: 1}
+  light: {r: 0.6, g: 0.8, b: 1, a: 1}
+  unitFamilies:
+  - undead
+  - frost_giants
+  trapFamilies:
+  - ice_spikes
+  - frost_runes
+  environmentMechanics:
+  - slippery_floors
+  - blizzards
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &8290101697641073710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4aa44186b61e74d4eb1af7ec77c6fce6, type: 3}
+  m_Name: Specialization_soul_magic
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SpecializationDefinition
+  id: soul_magic
+  displayName: Magia dusz
+  description: "Kryszta\u0142y dusz, wzmacnianie boss\xF3w, mechaniki rytualne."
+  roomType: crypt
+  minLevel: 2
+  unlocks:
+  - kind: 5
+    id: soul_crystal
+    amount: 1
+    scope: 0
+    label: "Kryszta\u0142y dusz"
+  - kind: 2
+    id: soul_empower
+    amount: 1
+    scope: 1
+    label: 'Boss: wzmocnienie duszami'
+  upkeep: []
+  conflictsWith: []
+--- !u!114 &8313359198033822590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cc809a5013816a4793393ab45cceb12, type: 3}
+  m_Name: Placeable_brazier
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.PlaceableDefinition
+  id: brazier
+  displayName: Koksownik
+  kind: 1
+  blocksCell: 1
+  threat: 0
+  cost: []
+  prefabPath: Environment/Crypt/PF_U04_BRAZIER
+  requiresUnlock: 
+--- !u!114 &8531028513558759884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dfe967b7b11c54ebab9248175031a0, type: 3}
+  m_Name: Synergy_crypt_sanctuary
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.SynergyDefinition
+  id: crypt_sanctuary
+  displayName: "Rytua\u0142 wskrzeszenia"
+  description: "Krypta po\u0142\u0105czona z sanktuarium wskrzesza poleg\u0142ych i zasila nekromant\xF3w energi\u0105 dusz."
+  rooms:
+  - roomType: crypt
+    count: 1
+    minLevel: 1
+    specializationId: 
+  - roomType: sanctuary
+    count: 1
+    minLevel: 1
+    specializationId: 
+  relation: 1
+  maxDistance: 6
+  maxCorridorHops: 2
+  requireSameCulture: 0
+  requiredLordId: 
+  requiredTechId: 
+  requiredResources: []
+  effects:
+  - kind: 5
+    id: raise_dead_ritual
+    amount: 1
+    scope: 0
+    label: "Rytua\u0142 wskrzeszania poleg\u0142ych"
+  - kind: 12
+    id: necromancer_soul_power
+    amount: 0.2
+    scope: 0
+    label: Nekromanci zasilani duszami
+  maxStacks: 1
+  diminishing: 0.5
+  exclusiveGroup: undead_rites
+  priority: 0
+  threatCost: 1
+  upkeep:
+  - resource: souls
+    amount: 2
+  counters:
+  - kind: 0
+    targetId: soul_crystal
+    label: "Zniszczenie kryszta\u0142u zasilaj\u0105cego"
+  - kind: 1
+    targetId: raise_dead_ritual
+    label: "Przerwanie rytua\u0142u"
+  isComplex: 0
+--- !u!114 &8639241277475670168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_troll_temple
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: troll_temple
+  displayName: "Trollowe \u015Bwi\u0105tynie"
+  direction: "Piaskowiec, maski, ko\u015Bci, zigguraty; turkus i z\u0142oto, ognie rytualne."
+  materials: []
+  ornaments: []
+  primary: {r: 0.6, g: 0.5, b: 0.35, a: 1}
+  accent: {r: 0.2, g: 0.75, b: 0.7, a: 1}
+  light: {r: 1, g: 0.7, b: 0.35, a: 1}
+  unitFamilies:
+  - troll
+  - raptor
+  - spirit
+  trapFamilies:
+  - darts
+  - snake_pits
+  environmentMechanics:
+  - voodoo
+  - blood_altars
+  kitFolder: 
+  inProduction: 0
+--- !u!114 &8843688752836160532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_prison
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: prison
+  displayName: "Wi\u0119zienie"
+  family: 3
+  roomType: prison
+  cultureId: crypt
+  heroAccessible: 0
+  isEntrance: 0
+  freeform: 0
+  cells:
+  - cell: {x: -1, y: 0}
+    kind: 0
+  - cell: {x: -1, y: 1}
+    kind: 0
+  - cell: {x: 0, y: 0}
+    kind: 0
+  - cell: {x: 0, y: 1}
+    kind: 0
+  - cell: {x: 1, y: 0}
+    kind: 0
+  - cell: {x: 1, y: 1}
+    kind: 0
+  doorways:
+  - cell: {x: 0, y: 0}
+    side: 2
+    kind: 0
+  - cell: {x: -1, y: 1}
+    side: 3
+    kind: 0
+  - cell: {x: 1, y: 1}
+    side: 1
+    kind: 0
+  - cell: {x: 0, y: 1}
+    side: 0
+    kind: 0
+  tiers: []
+  unitSlots: 0
+  trapSlots: 0
+  decorSlots: 8
+  threat: 0
+  cost:
+  - resource: gold
+    amount: 120
+  upkeep:
+  - resource: gold
+    amount: 3
+  variants:
+  - standard
+  specializations: []
+  specializationMinLevel: 2
+  unlocks:
+  - kind: 7
+    id: captives
+    amount: 1
+    scope: 1
+    label: 
+--- !u!114 &8878233543028480370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56178b4ad5b53384d897a964ac059f49, type: 3}
+  m_Name: RoomTemplate_library
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.RoomTemplateDefinition
+  id: library
+  displayName: Biblioteka zakazanej wiedzy
+  family: 1
+  roomType: library
+  cultureId: crypt
+  heroAccessible: 1
+  isEntrance: 0
+  freeform: 0
+  cells:
+  - cell: {x: -1, y: 0}
+    kind: 0
+  - cell: {x: -1, y: 1}
+    kind: 0
+  - cell: {x: -1, y: 2}
+    kind: 0
+  - cell: {x: 0, y: 0}
+    kind: 0
+  - cell: {x: 0, y: 1}
+    kind: 0
+  - cell: {x: 0, y: 2}
+    kind: 0
+  - cell: {x: 1, y: 0}
+    kind: 0
+  - cell: {x: 1, y: 1}
+    kind: 0
+  - cell: {x: 1, y: 2}
+    kind: 0
+  doorways:
+  - cell: {x: 0, y: 0}
+    side: 2
+    kind: 0
+  - cell: {x: -1, y: 2}
+    side: 3
+    kind: 0
+  - cell: {x: 1, y: 2}
+    side: 1
+    kind: 0
+  tiers: []
+  unitSlots: 2
+  trapSlots: 2
+  decorSlots: 8
+  threat: 1
+  cost:
+  - resource: gold
+    amount: 160
+  upkeep: []
+  variants:
+  - standard
+  specializations: []
+  specializationMinLevel: 2
+  unlocks:
+  - kind: 0
+    id: bone_mage
+    amount: 1
+    scope: 0
+    label: "Ko\u015Bciani magowie"
+--- !u!114 &8881589935665223803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5eeab15517ba734889e8deb959ce577, type: 3}
+  m_Name: Culture_orc_fortress
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.CultureDefinition
+  id: orc_fortress
+  displayName: Orkowe fortece wojenne
+  direction: "Czerwona glina, belki, sk\xF3ry, \u017Celazne kolce; ognie obozowe i b\u0119bny."
+  materials: []
+  ornaments: []
+  primary: {r: 0.45, g: 0.25, b: 0.15, a: 1}
+  accent: {r: 0.8, g: 0.2, b: 0.1, a: 1}
+  light: {r: 1, g: 0.55, b: 0.25, a: 1}
+  unitFamilies:
+  - orc
+  - goblin
+  - wolf
+  trapFamilies:
+  - pits
+  - log_traps
+  environmentMechanics:
+  - war_drums
+  - fire_pits
+  kitFolder: 
+  inProduction: 0

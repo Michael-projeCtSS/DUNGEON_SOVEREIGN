@@ -410,7 +410,7 @@ namespace DungeonSovereign.EditorTools
             return opts[0].id;
         }
 
-        static void Lighting()
+        public static void Lighting()
         {
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = new Color(0.24f, 0.26f, 0.30f);

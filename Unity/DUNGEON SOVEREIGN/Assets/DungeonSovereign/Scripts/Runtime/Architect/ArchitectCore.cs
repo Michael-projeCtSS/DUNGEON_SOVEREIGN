@@ -56,6 +56,8 @@ namespace DungeonSovereign.Architect
         public bool Walkable => kind != CellKind.Chasm;
     }
 
+    /// <summary>A connection point on one boundary edge of a cell. The view merges two neighbouring open edges into
+    /// one U04 PASSAGE (3.0 m opening); a lone open edge becomes an arch.</summary>
     [Serializable]
     public class DoorwaySpec
     {
@@ -74,6 +76,8 @@ namespace DungeonSovereign.Architect
         static readonly Vector2Int[] Steps = { new(0, 1), new(1, 0), new(0, -1), new(-1, 0) };
 
         public static Vector2Int Step(Dir d) => Steps[(int)d];
+        /// <summary>Direction along a wall facing d (clockwise tangent): N → +X, E → −Z, S → −X, W → +Z.</summary>
+        public static Vector2Int Tangent(Dir d) => Steps[((int)d + 1) & 3];
         public static Dir Opposite(Dir d) => (Dir)(((int)d + 2) & 3);
         public static Dir Rotate(Dir d, int quarterTurns) => (Dir)((((int)d + quarterTurns) % 4 + 4) % 4);
 

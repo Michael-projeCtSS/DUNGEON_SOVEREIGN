@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a78ae0cb9e0ba4a4e8c9b95892048cf8, type: 3}
+  m_Name: ArchitectPrefabs
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Architect.View.ArchitectPrefabs
+  entries:
+  - key: Characters/U03/PF_U03_DarkElfFemale
+    prefab: {fileID: 1089998937768041165, guid: 1118e10c4a0817342845d8d44c58f258, type: 3}
+  - key: Characters/U03/PF_U03_DarkElfMale
+    prefab: {fileID: 18678188873209560, guid: 9e33b8137ad4626489596d74e3df434f, type: 3}
+  - key: Characters/U03/PF_U03_DwarfMale
+    prefab: {fileID: 2571735081572798478, guid: 2b734e9e694e49745a8947066369e5cf, type: 3}
+  - key: Characters/U03/PF_U03_GoblinFemale
+    prefab: {fileID: 5472051419707725118, guid: e8b9e3f533480b547b705252f5ae7701, type: 3}
+  - key: Characters/U03/PF_U03_GoblinMale
+    prefab: {fileID: 2396180154503435829, guid: e6d9cc092cc47bb4ab4551f206e9c1f2, type: 3}
+  - key: Characters/U03/PF_U03_HighElfFemale
+    prefab: {fileID: 8750132283026198175, guid: 0a2a80d51cfe8da44958763b18ce8495, type: 3}
+  - key: Characters/U03/PF_U03_OrcMale
+    prefab: {fileID: 1312297524103126567, guid: aaf6a7fd7e293ee45975c120f0f59016, type: 3}
+  - key: Characters/U03/PF_U03_UndeadFemale
+    prefab: {fileID: 6814950226039484803, guid: 7df912399dabc2a44ae70f3fff74dca7, type: 3}
+  - key: Characters/U03/PF_U03_UndeadMale
+    prefab: {fileID: 7210427873232346176, guid: 43521f003fee1944a9a49f6c87bc3e7f, type: 3}
+  - key: Characters/U03F/PF_U03F_DwarfFemale
+    prefab: {fileID: 8243521811023809712, guid: 59494b31cc3c06f4a975b2d73fe9c190, type: 3}
+  - key: Characters/U03F/PF_U03F_GnomeMale
+    prefab: {fileID: 8713807745255563162, guid: 195362eec9ec5194d994f5da04112750, type: 3}
+  - key: Characters/U03F/PF_U03F_HumanMale
+    prefab: {fileID: 6531345541893366252, guid: 93c68dafcca17dd4cbd22575c60548f1, type: 3}
+  - key: Characters/U03F/PF_U03F_OgreMale
+    prefab: {fileID: 8429009669590825678, guid: 912e864f58d02b241af1afba2dbeb648, type: 3}
+  - key: Characters/U03F/PF_U03F_TrollMale
+    prefab: {fileID: 2387525634517179358, guid: cd10a89945cfe6d4d9b14df1d8f00d7f, type: 3}
+  - key: Characters/U03F/PF_U03F_UndeadFemale
+    prefab: {fileID: 8879858048626263360, guid: c3650d2f35fa3bb48ac7eea99b23957e, type: 3}
+  - key: Characters/U03F/PF_U03F_UndeadMale
+    prefab: {fileID: 1363833780673499099, guid: 9acaa3d10a022524bba098486d90fbce, type: 3}
+  - key: Environment/Crypt/PF_U04_ALTAR
+    prefab: {fileID: 8136333685441340332, guid: 5d54a58ca2b1c0144b4c31b576da5d04, type: 3}
+  - key: Environment/Crypt/PF_U04_ARCH
+    prefab: {fileID: 5684725373621248649, guid: 3b7e87244b16e3443b8e6f4e8312a379, type: 3}
+  - key: Environment/Crypt/PF_U04_BANNER
+    prefab: {fileID: 1636622541676296085, guid: 2555bf84587ddab4a94cf5e88ecd1566, type: 3}
+  - key: Environment/Crypt/PF_U04_BARREL
+    prefab: {fileID: 3086654617227239996, guid: a9b21f8ce94490840a30620ef89b4785, type: 3}
+  - key: Environment/Crypt/PF_U04_BRAZIER
+    prefab: {fileID: 3858150404577147203, guid: 0e509a07138fffd4197225931c7db194, type: 3}
+  - key: Environment/Crypt/PF_U04_CHEST
+    prefab: {fileID: 8707855255956043805, guid: 83ba209b108775a41ac3982682837b0f, type: 3}
+  - key: Environment/Crypt/PF_U04_COLUMN
+    prefab: {fileID: 1675516279125534771, guid: 924751f63e8dab240bc1012c3d45b7e7, type: 3}
+  - key: Environment/Crypt/PF_U04_CORNER
+    prefab: {fileID: 2940844741365801161, guid: e2f56026df0cd7d43a8667083971ec29, type: 3}
+  - key: Environment/Crypt/PF_U04_CRYSTAL
+    prefab: {fileID: 4020975539962576579, guid: 5c752907c4abcda42ade895726e46bbc, type: 3}
+  - key: Environment/Crypt/PF_U04_DAIS
+    prefab: {fileID: 5009806591685581987, guid: 1a9372929ee995647b1c27c9fd6b9149, type: 3}
+  - key: Environment/Crypt/PF_U04_DOOR
+    prefab: {fileID: 740041688915688901, guid: 6d7d15905d3f8ab45ad751ec33ab77e3, type: 3}
+  - key: Environment/Crypt/PF_U04_FLOOR_A
+    prefab: {fileID: 1922976525833797614, guid: d7d1337a99052cf4d85a5884ebbb50e9, type: 3}
+  - key: Environment/Crypt/PF_U04_FLOOR_B
+    prefab: {fileID: 4340259781063387251, guid: 200c6f5a4a089324b9a442fef8755d18, type: 3}
+  - key: Environment/Crypt/PF_U04_FLOOR_C
+    prefab: {fileID: 2332569365110944376, guid: 2e4ed1aa1cf94b94cb89fa84e2914063, type: 3}
+  - key: Environment/Crypt/PF_U04_FLOOR_GRATE
+    prefab: {fileID: 7823887616651044285, guid: c266a3fdefaee6d4bb2444c7483d35ed, type: 3}
+  - key: Environment/Crypt/PF_U04_FLOOR_RAISED
+    prefab: {fileID: 6940681773304927365, guid: 91f96c81f2e45ea49b9c0852a8ba5fcd, type: 3}
+  - key: Environment/Crypt/PF_U04_GATE
+    prefab: {fileID: 5141860016244085794, guid: 0e170f49ac8e3a740824d494b98a2c95, type: 3}
+  - key: Environment/Crypt/PF_U04_PASSAGE
+    prefab: {fileID: 6463781142570624852, guid: 8e2a2ab77295c03448c21ca6319d7cb9, type: 3}
+  - key: Environment/Crypt/PF_U04_PILASTER
+    prefab: {fileID: 2927651962505768800, guid: 6a460d035bde9924da427200ec94129d, type: 3}
+  - key: Environment/Crypt/PF_U04_PLAQUE
+    prefab: {fileID: 1679380262999299556, guid: 38cbf537bebf6484a8b7f6c3ff71c00a, type: 3}
+  - key: Environment/Crypt/PF_U04_PORTAL
+    prefab: {fileID: 2090885541783608368, guid: c906ca096fc3641448eafea475290540, type: 3}
+  - key: Environment/Crypt/PF_U04_RUBBLE
+    prefab: {fileID: 7902304194076928527, guid: 4bb059545fc77114aaa2dfc949bcacd2, type: 3}
+  - key: Environment/Crypt/PF_U04_SARCOPHAGUS
+    prefab: {fileID: 8701707368597274802, guid: c4bda853abbb0c44385a8c2a08b03575, type: 3}
+  - key: Environment/Crypt/PF_U04_STAIRS
+    prefab: {fileID: 185464593843323989, guid: 0f38aefd19f43e04aaa0bf94c13f34df, type: 3}
+  - key: Environment/Crypt/PF_U04_TORCH
+    prefab: {fileID: 2710978722685664794, guid: f22b4ee826cde4f4aa882170e94ce613, type: 3}
+  - key: Environment/Crypt/PF_U04_TRAP_RUNE
+    prefab: {fileID: 1394583888541274311, guid: a68c6a1e83f308544b744f4ce42e96ae, type: 3}
+  - key: Environment/Crypt/PF_U04_TRAP_SPIKE
+    prefab: {fileID: 7989071225526817779, guid: d15a15497fcbd5c4aa85f42d813879b0, type: 3}
+  - key: Environment/Crypt/PF_U04_WALL_A
+    prefab: {fileID: 3077335058139798597, guid: 5432ef5ac8cd3124fb74d7ab46c051c5, type: 3}
+  - key: Environment/Crypt/PF_U04_WALL_B
+    prefab: {fileID: 3189674260007961554, guid: c6ad857d10a1ded42b5e078b2fd923eb, type: 3}
+  - key: Environment/Crypt/PF_U04_WALL_NICHE
+    prefab: {fileID: 8872950379325869794, guid: 390484a2b9574464a92e89061522702d, type: 3}
+  - key: Environment/Crypt/PF_U04_WALL_RUIN
+    prefab: {fileID: 2876972787972430338, guid: ad340329cda2e7e4c867b00a2db48471, type: 3}

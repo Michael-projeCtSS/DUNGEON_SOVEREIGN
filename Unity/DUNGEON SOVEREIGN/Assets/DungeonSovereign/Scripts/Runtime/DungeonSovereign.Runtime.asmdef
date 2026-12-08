@@ -2,7 +2,8 @@
     "name": "DungeonSovereign.Runtime",
     "rootNamespace": "DungeonSovereign",
     "references": [
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.AI.Navigation"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

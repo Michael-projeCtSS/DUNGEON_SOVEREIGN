@@ -32,5 +32,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/DungeonSovereign/Scenes/Dungeon/U04_CryptDemo.unity
     guid: 01d7c0be5986dd9419404d86e996495b
+  - enabled: 1
+    path: Assets/DungeonSovereign/Scenes/Dungeon/U05_DungeonArchitect.unity
+    guid: b9fff0f95ef5bb64daecb5cb350deceb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

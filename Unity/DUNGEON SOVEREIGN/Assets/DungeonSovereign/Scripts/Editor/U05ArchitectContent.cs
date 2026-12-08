@@ -213,7 +213,7 @@ namespace DungeonSovereign.EditorTools
             U("plague_ghoul", "Zarażony ghul", UnitRole.Beast, AnatomyFamily.HunchedHumanoid, 2, "Characters/U03/PF_U03_GoblinMale", "UnlockUnit:plague_ghoul");
             U("ghoul", "Ghul", UnitRole.Beast, AnatomyFamily.HunchedHumanoid, 1, "Characters/U03/PF_U03_GoblinFemale", "UnlockUnit:ghoul");
             U("mutated_ghoul", "Zmutowany ghul", UnitRole.Elite, AnatomyFamily.HeavyHumanoid, 4, "Characters/U03F/PF_U03F_TrollMale", "UnlockUnit:mutated_ghoul");
-            U("death_guard", "Gwardzista śmierci", UnitRole.Elite, AnatomyFamily.HeavyHumanoid, 4, "Characters/U03F/PF_U03F_OrcMale", "UnlockElite:death_guard");
+            U("death_guard", "Gwardzista śmierci", UnitRole.Elite, AnatomyFamily.HeavyHumanoid, 4, "Characters/U03/PF_U03_OrcMale", "UnlockElite:death_guard");
             U("skeleton_champion", "Czempion nekropolii", UnitRole.Elite, AnatomyFamily.StandardHumanoid, 5, "Characters/U03F/PF_U03F_HumanMale", "UnlockElite:skeleton_champion");
             U("cult_healer", "Kapłan kultu", UnitRole.Healer, AnatomyFamily.SlenderHumanoid, 2, "Characters/U03/PF_U03_DarkElfFemale", "UnlockUnit:cult_healer");
             U("bone_mage", "Kościany mag", UnitRole.Mage, AnatomyFamily.SlenderHumanoid, 2, "Characters/U03/PF_U03_DarkElfMale", "UnlockUnit:bone_mage");
