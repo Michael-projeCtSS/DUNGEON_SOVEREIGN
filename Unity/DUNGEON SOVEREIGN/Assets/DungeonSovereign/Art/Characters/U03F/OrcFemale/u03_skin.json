@@ -1,0 +1,78 @@
+{
+ "key": "OrcFemale",
+ "race": "orc",
+ "reference_skin_srgb": [
+  0.576,
+  0.502,
+  0.259
+ ],
+ "atlas_skin_srgb": [
+  0.478,
+  0.447,
+  0.263
+ ],
+ "mask_coverage": 0.286,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#7C9B55",
+   "ratio_linear": [
+    1.036,
+    1.948,
+    1.618
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#5E834B",
+   "ratio_linear": [
+    0.575,
+    1.349,
+    1.254
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#426C42",
+   "ratio_linear": [
+    0.28,
+    0.891,
+    0.971
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#6B8065",
+   "ratio_linear": [
+    0.755,
+    1.283,
+    2.319
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#99704D",
+   "ratio_linear": [
+    1.637,
+    0.963,
+    1.322
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#A65B49",
+   "ratio_linear": [
+    1.959,
+    0.622,
+    1.187
+   ],
+   "clipped": false
+  }
+ ]
+}

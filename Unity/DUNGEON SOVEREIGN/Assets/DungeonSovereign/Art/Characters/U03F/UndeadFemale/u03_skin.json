@@ -1,0 +1,78 @@
+{
+ "key": "UndeadFemale",
+ "race": "undead",
+ "reference_skin_srgb": [
+  0.604,
+  0.494,
+  0.439
+ ],
+ "atlas_skin_srgb": [
+  0.553,
+  0.482,
+  0.463
+ ],
+ "mask_coverage": 0.494,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#B1ADB1",
+   "ratio_linear": [
+    1.651,
+    2.11,
+    2.427
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#8B9094",
+   "ratio_linear": [
+    0.969,
+    1.408,
+    1.635
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#777F74",
+   "ratio_linear": [
+    0.693,
+    1.071,
+    0.964
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#746779",
+   "ratio_linear": [
+    0.656,
+    0.685,
+    1.055
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#625C56",
+   "ratio_linear": [
+    0.459,
+    0.54,
+    0.514
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#514B53",
+   "ratio_linear": [
+    0.309,
+    0.355,
+    0.477
+   ],
+   "clipped": false
+  }
+ ]
+}

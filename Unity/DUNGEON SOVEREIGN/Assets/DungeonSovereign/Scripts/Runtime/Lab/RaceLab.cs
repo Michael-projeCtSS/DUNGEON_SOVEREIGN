@@ -46,6 +46,7 @@ namespace DungeonSovereign.Lab
         public bool turntable;
         public float turntableSpeed = 30f;
         public bool showPanel = true;
+        public string title = "RACE LAB · U03 (narzędzie oceny)";
 
         public int Selected { get; private set; } = -1;
         public string LastState { get; private set; } = "Idle";
@@ -73,6 +74,26 @@ namespace DungeonSovereign.Lab
             cameraController.distance = Mathf.Max(cameraController.minDistance, e.height * 1.7f);
             cameraController.pitch = 14f;
             cameraController.yaw = 180f;
+        }
+
+        /// <summary>Camera view relative to the model front (+Z): Front, Side (left profile), Back.</summary>
+        public void View(string view)
+        {
+            if (cameraController == null) return;
+            cameraController.yaw = view == "Back" ? 0f : view == "Side" ? 270f : 180f;
+        }
+
+        /// <summary>Zoom presets: Strategic (whole lineup from above), Tactical (2.5D), Close (selected base), Face.</summary>
+        public void Zoom(string preset)
+        {
+            var c = cameraController;
+            if (c == null) return;
+            bool sel = Selected >= 0 && entries[Selected].instance != null;
+            var e = sel ? entries[Selected] : null;
+            if (preset == "Strategic") { c.pivot = sel ? e.instance.transform.position : Vector3.zero; c.pivotHeight = 0.5f; c.pitch = 60f; c.distance = sel ? 22f : 45f; }
+            else if (preset == "Tactical") { if (sel) c.pivot = e.instance.transform.position; c.pivotHeight = 0.9f; c.pitch = 50f; c.distance = 12f; }
+            else if (preset == "Close" && sel) { c.pivot = e.instance.transform.position; c.pivotHeight = e.height * 0.55f; c.pitch = 10f; c.distance = e.height * 1.6f; }
+            else if (preset == "Face" && sel) { c.pivot = e.instance.transform.position; c.pivotHeight = e.height * 0.9f; c.pitch = 4f; c.distance = Mathf.Max(0.35f, e.height * 0.28f); }
         }
 
         public void Play(string state)
@@ -148,7 +169,7 @@ namespace DungeonSovereign.Lab
             if (!showPanel) return;
             GUILayout.BeginArea(new Rect(8, 36, 340, Screen.height - 44), box);
             scroll = GUILayout.BeginScrollView(scroll);
-            GUILayout.Label("RACE LAB · U03 (narzędzie oceny)", header);
+            GUILayout.Label(title, header);
             GUILayout.Label("Kamera: PPM obrót, kółko zoom, WASD przesuw.");
             GUILayout.Label("Baza", header);
             for (int i = 0; i < entries.Length; i++)
@@ -166,6 +187,13 @@ namespace DungeonSovereign.Lab
             }
             GUILayout.EndHorizontal();
             turntable = GUILayout.Toggle(turntable, "Obrót wybranej bazy");
+            GUILayout.Label("Widok / zoom (bez limitu zbliżenia)", header);
+            GUILayout.BeginHorizontal();
+            foreach (var (v, pl) in new[] { ("Front", "Przód"), ("Side", "Bok"), ("Back", "Tył") }) if (GUILayout.Button(pl)) View(v);
+            GUILayout.EndHorizontal();
+            GUILayout.BeginHorizontal();
+            foreach (var (z, pl) in new[] { ("Strategic", "Strateg."), ("Tactical", "Taktycz."), ("Close", "Blisko"), ("Face", "Twarz") }) if (GUILayout.Button(pl)) Zoom(z);
+            GUILayout.EndHorizontal();
             if (Selected >= 0)
             {
                 var e = entries[Selected];

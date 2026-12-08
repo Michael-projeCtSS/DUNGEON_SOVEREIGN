@@ -1,0 +1,113 @@
+{
+ "base": "orc_m",
+ "source": "U03 t6s2 rig (the base in Unity)",
+ "method": "Blender: finger bones + IK control rig + eased keys, baked to FK",
+ "height_m": 2.1,
+ "fingers": {
+  "Left": {
+   "chains": [
+    "Index",
+    "Little",
+    "Middle",
+    "Ring",
+    "Thumb"
+   ],
+   "cut_m": 0.052
+  },
+  "Right": {
+   "chains": [
+    "Index",
+    "Little",
+    "Middle",
+    "Ring",
+    "Thumb"
+   ],
+   "cut_m": 0.053
+  }
+ },
+ "grip": {
+  "point": [
+   -1.056,
+   -0.045,
+   1.562
+  ],
+  "axis": [
+   -0.314,
+   0.888,
+   -0.337
+  ]
+ },
+ "weapons": {
+  "sword_len_m": 0.94,
+  "axe_len_m": 1.5,
+  "left_grip_on_haft_m": 0.34
+ },
+ "ik": {
+  "leg_Left": [
+   0.0013,
+   90
+  ],
+  "leg_Right": [
+   0.0002,
+   90
+  ]
+ },
+ "clips": {
+  "Idle": [
+   0,
+   90
+  ],
+  "Walk": [
+   0,
+   36
+  ],
+  "Run": [
+   0,
+   22
+  ],
+  "Attack1H": [
+   0,
+   36
+  ],
+  "Attack2H": [
+   0,
+   50
+  ],
+  "CastOffense": [
+   0,
+   52
+  ],
+  "CastHeal": [
+   0,
+   68
+  ],
+  "Hit": [
+   0,
+   22
+  ],
+  "Death": [
+   0,
+   60
+  ]
+ },
+ "foot_travel_m": {
+  "Idle_Left": 0.0,
+  "Idle_Right": 0.0,
+  "Attack1H_Left": 0.42,
+  "Attack1H_Right": 0.22,
+  "Attack2H_Left": 0.42,
+  "Attack2H_Right": 0.22,
+  "CastOffense_Left": 0.42,
+  "CastOffense_Right": 0.22,
+  "CastHeal_Left": 0.0,
+  "CastHeal_Right": 0.0163
+ },
+ "finger_bend_deg": {
+  "rest": 32.3,
+  "fist_Attack1H_17": 151.6,
+  "open_CastOffense_28": 16.9,
+  "relaxed_Idle_0": 49.7
+ },
+ "bones": 52,
+ "status": "METHOD TEST (not production): authored keys on a local IK control rig, baked to FK"
+}

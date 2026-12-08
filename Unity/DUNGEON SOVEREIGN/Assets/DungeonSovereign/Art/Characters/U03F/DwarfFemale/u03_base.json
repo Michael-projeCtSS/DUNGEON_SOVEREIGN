@@ -1,0 +1,16 @@
+{
+ "key": "DwarfFemale",
+ "displayPl": "Krasnolud · kobieta",
+ "race": "dwarf",
+ "sex": "f",
+ "status": "REVISE: ocena właściciela (U03F F2)",
+ "height": 1.38,
+ "toneNames": [
+  "jasna",
+  "rumiana",
+  "opalona",
+  "miedziana",
+  "brązowa",
+  "ciemna"
+ ]
+}

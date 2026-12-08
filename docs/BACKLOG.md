@@ -56,3 +56,36 @@ Osobny backlog (poza bieżącą iteracją):
 - **Trollica:** resztki tekstury grzebienia na górze pleców; **troll M:** ciemna plama przepaski na pośladkach.
 - **Szkielety digitigrade/kopyt:** nogi taurenów na szkielecie humanoidalnym.
 Następne: logowanie Unity Hub → Race Lab U03F, ujęcia, lineup, testy (LODGroup U02 w PlayMode); potem wilkołaczka, wilkołak, ogrzyca, ogr tym samym pipeline.
+
+## U03-ATLAS · 24 bazy, moduły, test animacji · do odbioru
+Zrobione:
+- Character Atlas `Scenes/Lab/U03_CharacterAtlas.unity`: 24 sloty, najlepsza wersja każdej bazy, jawny znacznik brakującej wilkołaczki, linijka wysokości, widoki przód/bok/tył, zoom strategiczny/taktyczny/bliski/twarz bez limitu, klipy, tony, warianty twarzy.
+- Bazy F2 w Unity:
+  - z poprzedniego etapu: wilkołak M, ogr M, ogrzyca;
+  - nowe: odświeżone F2 na tych samych referencjach (człowiek M/K, orczyca, nieumarły M/K, krasnoludka, gnom M/K); wysokie elfy zostają w U03, bo F2 nie było lepsze.
+- Naprawy importu: wagi blend shapes twarzy = 0 (wcześniej 100, stąd „pudełkowe” usta) i granice SkinnedMeshRenderer dopasowane do pozy bind (wcześniej odcinanie przy kadrze z bliska).
+- Test modułów:
+  - ogon bykoluda na własnych kościach Tail1–4 przypiętych do Hips, przenikanie ≤ 2,7%;
+  - irokez i broda trolla na kości Head, 0% przenikania.
+- Pomiar wariantów twarzy: lokalne, ale prawie niewidoczne (3–23 mm, BrowHeavy i NoseBroad trafiają obok pyska). Ocena: REVISE.
+- Test metody animacji na orku: 30 kości palców w Humanoid, IK nóg i ręki, 9 klipów, nagrania Unity PRZED/PO. Audyt: `docs/ANIMATION_AUDIT.md`.
+- Macierz 24 × 8: `reports/U03-ATLAS/data/matrix.json`.
+
+Otwarte (osobny backlog):
+- **Wilkołaczka:** BLOCKED. Potrzebna tablica referencyjna od właściciela lub GD; 3 metody FLUX nieudane.
+- **Taurenka:** włosy w siatce. Potrzebna referencja bez włosów, a fryzura jako moduł.
+- **Animacje produkcyjne:** wybór metody (biblioteka CC0 lub Mixamo pobrana ręcznie przez właściciela, plus poprawki w Blenderze), potem rodziny broni.
+- **Palce dla pozostałych baz:** metoda z testu orka, po akceptacji metody.
+- **Wilkołak:** szkielet digitigradowy (segment śródstopia), test.
+- **Warianty twarzy:** zastąpić landmarkami per rodzina albo modułami (żuchwa, kły, uszy, rogi).
+- **Ogry:** dłonie, twarz kreskówkowa, plama na plecach ogrzycy; nowa referencja malowana jak plansze właściciela.
+- **Wysokie elfy M/K:** nowa referencja (miękka twarz, wtopione białe włosy elfki).
+- **Krasnolud M, mroczne elfy, gobliny:** tekstura 1024; odświeżenie F2 po akceptacji kierunku.
+
+## U04 · modularne środowisko lochów · przygotowane, NIE rozpoczęte
+Zakres do potwierdzenia przez GD i właściciela przed startem:
+1. Wybór biomu i lochu z koncepcji U01 (3 biomy, 3 wejścia, 3 wnętrza).
+2. ART-004 dla modułów: referencje produkcyjne kafli (podłoga 2×2 m, ściana, narożnik, drzwi, schody, filar, łuk), siatka w metrach, wspólna paleta.
+3. Unity: prefaby modułów na siatce 2 m, kolizje, NavMesh, oświetlenie komnaty i kamera 2.5D z U02. Test skali z bazami Atlasu (ogr 2,6 m i gnom 1,1 m przechodzą przez drzwi).
+4. Wymagania: zero płatnych API, jedna instancja renderu, raport `reports/U04/`.
+Punkt startu: `Scenes/Lab/U03_CharacterAtlas.unity` (skala postaci), `StrategyCameraController` (kamera), koncepcje U01 (`reports/U01`).

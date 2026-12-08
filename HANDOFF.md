@@ -1,4 +1,75 @@
-# Handoff · U03F / bazy F2: trolle i taureni · 08.12.2026
+# Handoff · U03-ATLAS / 24 bazy, moduły, test animacji · 08.12.2026
+
+**Agent:** Claude Code (Opus 5.5). **Baza Git:** `6254812` (main = origin/main na starcie). Dokładny hash commita U03-ATLAS i stan zdalny: GIT_INFO.md w paczce ZIP. **Status:** do odbioru właściciela i GD. 23 z 24 baz w Unity, wilkołaczka BLOCKED. Wszystkie statusy to ocena wykonawcy (approved=false). Klipy mają status TECHNICAL PLACEHOLDER. Właściciel ani GD niczego jeszcze nie zatwierdzili.
+
+## Odbiór
+- Raport: `reports/U03-ATLAS/index.html` (karta „U03 ATLAS” w Mr. Mak).
+- Paczka GD: `exports/review/CHARACTER_ATLAS_REVIEW.zip`, kopia ZIP wygenerowanego przez eksporter. Zawiera prywatne porównanie z U01.
+- Unity:
+  - `Scenes/Lab/U03_CharacterAtlas.unity`: Play → panel z widokami Przód/Bok/Tył, zoomem Strateg./Taktycz./Blisko/Twarz, klipami, tonami i twarzami;
+  - `Scenes/Lab/U03F_AnimLab.unity`: ork PRZED/PO, 9 klipów.
+
+## Wynik
+- Bazy F2 (U03F):
+  - nowe w tym etapie: wilkołak M, ogr, ogrzyca;
+  - odświeżone na tych samych referencjach U03: człowiek M/K, orczyca, nieumarły M/K, krasnoludka, gnom M/K;
+  - wysokie elfy zostają w wersji U03, bo próba F2 nie była lepsza.
+- Macierz 24 × 8: `reports/U03-ATLAS/data/matrix.json`. Gotowość: 6 PASS / 17 REVISE / 1 BLOCKED.
+- Naprawy importu (dotyczą wszystkich baz U03/U03F):
+  - Unity importował 5 wariantów twarzy z wagą 100, stąd „pudełkowe” usta na zrzutach U03 i U03F. Builder zeruje teraz wagi.
+  - Granice SkinnedMeshRenderer były za małe, co powodowało odcinanie z bliska. Builder dopasowuje je do pozy bind.
+  - Oba testy są w `U03AtlasTests`.
+- Moduły:
+  - ogon bykoluda: Tail1–4 na Hips, przenikanie ≤ 2,7 %;
+  - irokez i broda trolla: kość Head, 0 %.
+- Warianty twarzy: kształty lokalne, ale za słabe (REVISE).
+- Test animacji orka:
+  - 30 kości palców w Humanoid, IK, 9 klipów;
+  - nagrania PRZED/PO z kamery bliskiej i 2.5D;
+  - audyt metod i licencji: `docs/ANIMATION_AUDIT.md`.
+
+## Zmienione pliki
+- Narzędzia:
+  - `tools/blender/u03f_tail.py`, `u03f_hair.py`, `u03f_faces.py`, `u03f_orc_anim.py`, `fbx_scrub.py`;
+  - `tools/local_ai/u03_atlas_matrix.py`, `u03_atlas_report.py`, `u03_atlas_report_json.py`;
+  - wcześniejsze poprawki w `u03f_run.py`, `u03f_refs.py` i `u02_character.py`.
+- Unity, kod:
+  - `U03AtlasBuilder.cs`, `U03FAnimLabBuilder.cs`;
+  - `U03RaceLabBuilder.cs` (ZeroBlendShapes, FitSkinnedBounds, moduły);
+  - `RaceLab.cs` (widoki, zoom), `AnimCompareLab.cs`, `TailSway.cs`, `U03AtlasTests.cs`, `Data/u03_atlas_status.json`.
+- Unity, zasoby:
+  - `Art/Characters/U03F/<10 nowych baz>`, `Art/Characters/U03F/OrcMaleAnim`;
+  - `Art/Characters/Parts/U03F/{TailBullfolk,TrollHair}`;
+  - prefaby i kontrolery U03, U03F i U03F_OrcMaleAnim (przebudowane);
+  - sceny `U03_CharacterAtlas`, `U03F_AnimLab`, `U03_RaceLab`, `U03F_RaceLab`, `EditorBuildSettings.asset`.
+- Raport: `reports/U03-ATLAS/*`.
+- Dokumentacja: ANIMATION_AUDIT (nowy), BACKLOG, ART, TDD, DECISIONS (decyzje GD U03F), CHANGELOG, `art/manifest.json` (+13), `.gitignore`.
+
+## Testy (rzeczywiste, 08.12.2026)
+- `tools/test-unity.ps1` (12:51 UTC):
+  - edytor PASS, kompilacja PASS, konsola 0 błędów;
+  - **EditMode 31/31 PASS**, w tym 5 testów U03AtlasTests: 24 sloty, twarz Standard, granice siatek, ogon na 4 kościach, 9 klipów i 30 kości palców;
+  - **PlayMode 2/2 PASS**.
+- Pomiary w Blenderze: przenikanie ogona i włosów, przemieszczenie wariantów twarzy, zgięcie palców, przesunięcie stóp.
+- Zrzuty natywne Unity: 23 bazy × 7 widoków, tony, lineup. Nagrania mp4: 2.
+- NOT RUN: ocena człowieka, niezależny review, LOD, build, palce dla baz innych niż ork, digitigrade.
+
+## Lokalne (poza Git)
+- `.local/u03f/`: qa, modules (tail, hair, faces), anim/orc_m, unity (klatki nagrań), archive.
+- `.local/u03atlas/`: unity = zrzuty po naprawie, unity_before = zrzuty z błędem wag.
+- `.local/u03/bases/<base>/F2/`.
+- `reports/U03-ATLAS/private/` (ignorowane).
+- Nietknięte i niezacommitowane: `M_Troll.mat`, `M_Troll_RawAlbedo.mat`, folder `Art/Characters/Bodies/Dwarf`, `PF_Body_Dwarf.prefab`, `Race_Dwarf.asset`, `Body_Dwarf.asset`. Ich usunięcie czeka na decyzję właściciela.
+
+## Otwarte decyzje i następne kroki
+Grupy decyzji w raporcie: ATLAS-BASES, ANIM-METHOD, WEREWOLF-F, MODULES.
+1. Zapisać decyzje właściciela i GD w docs/DECISIONS.md.
+2. Poprawić bazy REVISE według macierzy (ogry, wysokie elfy, krasnolud M, gobliny, mroczne elfy). Dodać palce wszystkim bazom po akceptacji metody animacji.
+3. U04 (modularne lochy): zakres przygotowany w BACKLOG. Start wyłącznie po decyzji, sprint NIE został rozpoczęty.
+
+## Wcześniejszy stan (U03F)
+
+### U03F / bazy F2: trolle i taureni · 08.12.2026
 
 **Agent:** Claude Code (Opus 5.5). **Baza Git:** `bfd7ede` (main = origin/main na starcie). Dokładny hash commita U03F i stan zdalny: GIT_INFO.md w paczce ZIP. **Status:** do odbioru właściciela. 4 z 4 baz F2 w Unity, approved=false. Statusy to ocena wykonawcy; nic nie jest zatwierdzone przez właściciela ani GD.
 

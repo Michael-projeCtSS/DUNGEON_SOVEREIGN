@@ -1630,6 +1630,136 @@
       "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/WerewolfMale/",
       "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (plansze właściciela, poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
       "note": "Neutralna baza Wilkołak · mężczyzna (dowód metody), wersja E_proj; siatka, UV i tekstury generatora bez remeshu, rig keep 22 kości, 7 klipów, 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-OGREMALE",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OgreMale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Ogr · mężczyzna, F2 (nowa baza P0); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-OGREFEMALE",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OgreFemale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Ogr · kobieta, F2 (nowa baza P0 (wcześniej BLOCKED_REFERENCE)); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-HUMANMALE",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/HumanMale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Człowiek · mężczyzna, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-HUMANFEMALE",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/HumanFemale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Człowiek · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-ORCFEMALE",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OrcFemale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Ork · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-UNDEADMALE",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/UndeadMale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Nieumarły · mężczyzna, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-UNDEADFEMALE",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/UndeadFemale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Nieumarły · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-DWARFFEMALE",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/DwarfFemale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Krasnolud · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-GNOMEMALE",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/GnomeMale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Gnom · mężczyzna, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-BASE-GNOMEFEMALE",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "Referencja GD/U03 (prywatna) -> tools/local_ai/u03f_run.py build --tag F2 (Pixal3D 30k, oryginalna geometria, tools/blender/u03f_project.py bake 2048, u03f_clean.py / u03f_topo.py, keep, qa, anim) -> promote",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/GnomeFemale/",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Neutralna baza Gnom · kobieta, F2 (odświeżenie F2 na tej samej referencji U03); rig keep 22 kości, 7 klipów (TECHNICAL PLACEHOLDER), 6 tonów, 5 wariantów twarzy. approved=false: czeka na akceptację modelu (ART-004)."
+    },
+    {
+      "id": "U03F-MOD-TAILBULLFOLK",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "tools/blender/u03f_tail.py: składowa ogona wycięta z siatki taurenki F2R3 (UV i tekstura generatora), przeniesiona na rig taurena M, pochylenie 45°, kości Tail1–4 na Hips, wagi wzdłuż osi",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/U03F/TailBullfolk/SK_TailBullfolk.fbx",
+      "license": "Wygenerowane lokalnie (Pixal3D, Blender); 0 zł; referencje źródłowe prywatne (poza Git); oryginalna interpretacja inspirowana gatunkiem, bez assetów, symboli i ekwipunku Blizzard.",
+      "note": "Test modułu ogona: przenikanie przez ciało ≤ 2,7 % wierzchołków (Run). W Unity sprężyna TailSway. approved=false."
+    },
+    {
+      "id": "U03F-MOD-TROLLHAIR",
+      "version": 1,
+      "status": "review_u03_atlas",
+      "approved": false,
+      "source": "tools/blender/u03f_hair.py: proceduralny irokez (9 korzeni × 5 pasm) i pleciona broda, proceduralna tekstura pasm; przypięcie do kości Head",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/U03F/TrollHair/",
+      "license": "Wygenerowane proceduralnie w Blenderze; 0 zł.",
+      "note": "Test potoku modułów włosów i zarostu (0 % przenikania), nie finalna fryzura. approved=false."
+    },
+    {
+      "id": "U03F-ANIM-ORCMALE-TEST",
+      "version": 1,
+      "status": "technical_placeholder",
+      "approved": false,
+      "source": "tools/blender/u03f_orc_anim.py: rig orka U03 + 30 kości palców z segmentacji siatki, IK nóg i lewej ręki na broni, 9 klipów kluczowanych lokalnie, bake; broń testowa jako proste bryły",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OrcMaleAnim/SK_OrcMaleAnim.fbx",
+      "license": "Wygenerowane lokalnie (Blender); 0 zł; bez bibliotek animacji i usług zewnętrznych.",
+      "note": "Test metody animacji (Idle, Walk, Run, Attack1H, Attack2H, CastOffense, CastHeal, Hit, Death). TECHNICAL PLACEHOLDER, nie PRODUCTION READY. approved=false."
     }
   ]
 }

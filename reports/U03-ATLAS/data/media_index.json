@@ -1,0 +1,14 @@
+{
+ "lineup": "media/atlas_lineup_unity.webp",
+ "sheet0": "media/atlas_views_1.webp",
+ "sheet1": "media/atlas_views_2.webp",
+ "sheet2": "media/atlas_views_3.webp",
+ "sheet3": "media/atlas_views_4.webp",
+ "tones": "media/atlas_tones.webp",
+ "modules": "media/modules_tail_hair.webp",
+ "faces": "media/face_variants.webp",
+ "anim_unity": "media/orc_anim_unity_before_after.webp",
+ "anim_keys": "media/orc_anim_keyposes.webp",
+ "hands": "media/orc_hands.webp",
+ "refresh": "media/f2_refresh_faces.webp"
+}

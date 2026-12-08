@@ -242,7 +242,8 @@ def build(base, ref, tag, only=None, cut=None):
         return dict(clips=len(k.get('clips', [])) if isinstance(k.get('clips'), list) else k.get('clips'),
                     bones=k.get('bones'), separation=k.get('hanging_hand_separation'))
     fbx = stage_dir / f'SK_{key}.fbx'
-    stage('keep', newer(fbx, work / 'raw.glb') and newer(work / 'keep.json', work / 'raw.glb'), keep)
+    rig_src = ROOT / 'tools/blender/u02_character.py'   # rig code change -> keep reruns
+    stage('keep', newer(fbx, work / 'raw.glb', rig_src) and newer(work / 'keep.json', work / 'raw.glb', rig_src), keep)
 
     # ---- QA renders and sheet
     def qa_fn():

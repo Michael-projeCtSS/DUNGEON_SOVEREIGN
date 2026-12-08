@@ -81,9 +81,53 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: -0.00020334125
+      objectReference: {fileID: 0}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.010823607
+      objectReference: {fileID: 0}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.036802024
+      objectReference: {fileID: 0}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.58851767
+      objectReference: {fileID: 0}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.8027707
+      objectReference: {fileID: 0}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.69256943
+      objectReference: {fileID: 0}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 266baaa299f3c4243ad9a414479b6d6f, type: 2}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[2]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[3]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5392458640302576796, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[4]'
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -3013317397218381484, guid: 83238a46e5908b24198898b222e6f97b, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.79433495

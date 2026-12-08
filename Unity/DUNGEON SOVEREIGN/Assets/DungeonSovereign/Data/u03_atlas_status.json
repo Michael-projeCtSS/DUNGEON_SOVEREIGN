@@ -1,0 +1,124 @@
+{
+ "rows": [
+  {
+   "key": "HumanMale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "HumanFemale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "OrcMale",
+   "readiness": "PASS",
+   "note": "baza robocza (animacje nadal placeholder)"
+  },
+  {
+   "key": "OrcFemale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "UndeadMale",
+   "readiness": "PASS",
+   "note": "baza robocza (animacje nadal placeholder)"
+  },
+  {
+   "key": "UndeadFemale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "TrollMale",
+   "readiness": "PASS",
+   "note": "baza robocza (animacje nadal placeholder)"
+  },
+  {
+   "key": "TrollFemale",
+   "readiness": "PASS",
+   "note": "baza robocza (animacje nadal placeholder)"
+  },
+  {
+   "key": "DwarfMale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "DwarfFemale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "HighElfMale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "HighElfFemale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "DarkElfMale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "DarkElfFemale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "GoblinMale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "GoblinFemale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "GnomeMale",
+   "readiness": "PASS",
+   "note": "baza robocza (animacje nadal placeholder)"
+  },
+  {
+   "key": "GnomeFemale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "MinotaurMale",
+   "readiness": "PASS",
+   "note": "baza robocza (animacje nadal placeholder)"
+  },
+  {
+   "key": "MinotaurFemale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "WerewolfMale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "WerewolfFemale",
+   "readiness": "BLOCKED",
+   "note": "wymaga tablicy referencyjnej od właściciela/GD"
+  },
+  {
+   "key": "OgreMale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  },
+  {
+   "key": "OgreFemale",
+   "readiness": "REVISE",
+   "note": "baza robocza do poprawy, nie gotowa do wydania"
+  }
+ ]
+}

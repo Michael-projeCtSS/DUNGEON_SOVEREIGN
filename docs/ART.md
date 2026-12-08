@@ -55,3 +55,18 @@ Modele U02 odrzucone jakościowo. U01 jest minimalnym punktem odniesienia, nie m
 **Referencja.** Plansza właściciela w pełnej rozdzielczości, bez globalnego przerysowania FLUX. Ramiona odsunięte od tułowia w 2D: warstwa ramienia (składowa poniżej linii pachy z punktem dłoni) obrócona wokół barku o 22–24°, czapa barku zostaje na miejscu; kontrola: ramię nie może objąć > 25 % figury. Anatomia pikselowa (`u03f_anatomy.py`): dwa palce u stóp trolli z lustrzanego odbicia oryginalnego palucha i cień rozwidlenia; łuki stropu pach i usunięcie progów po obrocie. FLUX nie trzyma liczby palców (próby dawały 3–5), więc palce nie są inpaintowane.
 **Siatka.** Pixal3D 30k, rzutowanie referencji z bake 2048 po dopasowaniu IoU (0,91–0,95). Artefakty generatora (halucynowany ogon trolla, grzebień na plecach trollicy) usuwane lokalnie: kasowanie ścian w pudełku, zamknięcie otworu, wygładzenie pierścieni; reszta siatki, UV i tekstur bez zmian. Kontrola topologii przed riggingiem: dłonie muszą być osobnymi składowymi od ud.
 **Wynik.** Detal całej postaci 2,04–2,41 (U03 0,97–1,24; U01 ork 2,63). Trolle: 3 palce dłoni z kciukiem, 2 palce u stóp, kły z dolnej szczęki, długie uszy i nos. Taureni: kopyta rozszczepione, futro; taurenka z włosami w bazie (backlog), ogon bez kości (backlog).
+
+## U03-ATLAS · 24 bazy, moduły, animacje · 08.12.2026
+- Odświeżenie F2 (bez nowych obrazów): człowiek M/K, orczyca, nieumarły M/K, krasnoludka, gnom M/K. Wysokie elfy zostają w U03, bo F2 nie było lepsze; potrzebują nowej referencji (twarz, wtopione włosy elfki).
+- „Pudełkowe” usta z raportów U03 i U03F to nie wada modeli, tylko import: Unity ustawiał wszystkie 5 wariantów twarzy na 100. Naprawione; zrzuty U03-ATLAS pokazują twarz Standard.
+- **Atlas** to jedna scena Unity z 24 slotami w identycznym świetle. Każda baza ma status z macierzy wykonawcy (PASS/REVISE/BLOCKED/NOT RUN). Nic nie jest zatwierdzone przez właściciela ani GD.
+- **Moduły wyglądu:**
+  - Ogon bykoluda to osobna geometria z własnymi kośćmi, przypięta do Hips.
+  - Irokez i broda trolla to osobne siatki na kości Head.
+  - Ciała pozostają neutralne. Nie powstają pełne ciała dla kombinacji wyglądu. Kolory wyglądu realizują parametry materiału: maska skóry i 6 tonów.
+- **Warianty twarzy (blend shapes)** są lokalne, ale zbyt słabe, żeby różnicować anatomię. Do zastąpienia landmarkami per rodzina lub modułami twarzy.
+- **Animacje:**
+  - 7 klipów U03/U03F to TECHNICAL PLACEHOLDER.
+  - Test metody na orku pokazuje czytelne fazy ataku i czaru, pięść na broni i otwarte dłonie przy czarach. Nadal nie jest to jakość produkcyjna.
+  - Rekomendacja i audyt licencji: `docs/ANIMATION_AUDIT.md`.
+- Wilkołaczka BLOCKED: brak referencji. Zakaz generowania „kobiet z wilczą głową”.

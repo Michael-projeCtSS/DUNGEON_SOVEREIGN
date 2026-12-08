@@ -141,6 +141,9 @@ namespace DungeonSovereign.EditorTools
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
             foreach (var r in inst.GetComponentsInChildren<SkinnedMeshRenderer>()) r.sharedMaterial = material;
+            ZeroBlendShapes(inst);                                            // FBX imports Face_* at 100: Standard face = all 0
+            FitSkinnedBounds(inst);                                           // imported bounds miss the T-pose hands
+            if (g.tag == "U03F") U03FAnimLabBuilder.AttachModules(info.key, inst);   // U03F-TAIL / hair modules by bone
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, g.prefabRoot + $"PF_{g.tag}_{info.key}.prefab");
             UnityEngine.Object.DestroyImmediate(root);
             return prefab;
@@ -216,6 +219,33 @@ namespace DungeonSovereign.EditorTools
             var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
             if (!scenes.Exists(s => s.path == g.scene)) { scenes.Add(new EditorBuildSettingsScene(g.scene, true)); EditorBuildSettings.scenes = scenes.ToArray(); }
             return $"race lab: {g.scene} bases={entries.Count} [{string.Join(", ", entries.Select(e => e.key))}]";
+        }
+
+        /// <summary>The Blender FBX export makes Unity import every shape key with a default weight of 100, which showed
+        /// all five face variants at once (the "box mouth" seen since U03). The neutral Standard face has all weights 0.</summary>
+        public static void ZeroBlendShapes(GameObject go)
+        {
+            foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>())
+                for (int i = 0; r.sharedMesh != null && i < r.sharedMesh.blendShapeCount; i++) r.SetBlendShapeWeight(i, 0f);
+        }
+
+        /// <summary>The imported SkinnedMeshRenderer bounds were narrower than the bind pose (arms out), so close cameras culled
+        /// the whole body when only a hand was in view, and in game a character could vanish at the screen edge. Bounds are refit
+        /// from the baked bind-pose mesh in root-bone space, with a margin for animation reach.</summary>
+        public static void FitSkinnedBounds(GameObject go, float margin = 0.25f)
+        {
+            foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                if (r.sharedMesh == null) continue;
+                var root = r.rootBone != null ? r.rootBone : r.transform;
+                var baked = new Mesh();
+                r.BakeMesh(baked, true);
+                var b = new Bounds(root.InverseTransformPoint(r.transform.TransformPoint(baked.vertices[0])), Vector3.zero);
+                foreach (var v in baked.vertices) b.Encapsulate(root.InverseTransformPoint(r.transform.TransformPoint(v)));
+                UnityEngine.Object.DestroyImmediate(baked);
+                b.Expand(b.size.magnitude * margin);
+                r.localBounds = b;
+            }
         }
 
         static void Label(Transform parent, string text, Vector3 localPos)

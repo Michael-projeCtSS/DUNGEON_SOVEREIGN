@@ -630,6 +630,32 @@ def landmarks(lo):
         REPORT['arm_hanging'] = dict(method='hand-first (hand beside the leg below the crotch, deltoid slice)',
                                      radius=round(rad, 3), drop_deg=round(arm_drop, 1),
                                      shoulder=[round(float(v), 3) for v in shoulder], tip=[round(float(v), 3) for v in tip])
+    if not hanging and not (max(crotch + 0.1 * H, 0.55 * H) < float(shoulder[2]) < 0.93 * H):
+        # U03F: obese torso wider than the 0.165 H cap (ogre): the belly or hip-level hands entered the arm band and the axis flew off.
+        # Arm = points beyond the outermost gap of each slice (hands hang clear of the belly); shoulder above the armpit.
+        pts, pit = [], None
+        for z in np.arange(crotch + 0.05 * H, 0.9 * H, 0.01 * H):
+            sl = co[(np.abs(co[:, 2] - z) < 0.006 * H) & (co[:, 0] > 0.02 * H)]
+            if len(sl) < 6:
+                continue
+            xs = np.sort(sl[:, 0]); g = np.where(np.diff(xs) > 0.015 * H)[0]
+            if len(g) and (xs > xs[g[-1]]).sum() >= 3:
+                thr = float(xs[g[-1]]); pts.append(sl[sl[:, 0] > thr]); pit = (float(z), thr)
+            elif pit is not None and z > pit[0] + 0.03 * H:
+                break
+        if pts and pit is not None:
+            a = np.concatenate(pts); c = a.mean(0); d = np.linalg.svd(a - c)[2][0]
+            if d[2] > 0:
+                d = -d
+            proj = (a - c) @ d; tip = c + d * proj.max()
+            top = a[a[:, 2] > pit[0] - 0.03 * H]
+            rad = 0.5 * float(np.ptp(top[:, 0])) if len(top) > 3 else 0.04 * H
+            shoulder = np.array([pit[1] + 0.3 * rad, float(np.median(top[:, 1])) if len(top) else c[1], pit[0] + rad])
+            thickness = 2 * rad
+            d = (tip - shoulder) / np.linalg.norm(tip - shoulder)
+            arm_drop = math.degrees(math.asin(max(-1.0, min(1.0, -float(d[2])))))
+            REPORT['arm_gap_fallback'] = dict(armpit_z=round(pit[0], 3), armpit_x=round(pit[1], 3), radius=round(rad, 3),
+                                              shoulder=[round(float(v), 3) for v in shoulder], drop_deg=round(arm_drop, 1))
     if not hanging and 'torso_width_fallback' in REPORT and arm_drop > 20.0:   # only real A-poses (T-pose arms broke troll t5, U01 PoC)
         # arms touch the torso (A-pose): walk inward along the rising arm axis until it reaches the shoulder's top
         # outline (within one arm radius); further out the arm's own top surface stays a radius above the axis
@@ -697,9 +723,12 @@ def landmarks(lo):
         w = float(np.percentile(np.abs(sl[:, 0]), 95))
         if best is None or w < best[1]:
             best = (z, w)
-    if best is not None:
+    if best is not None and best[0] < 0.93 * H - 0.03 * H:
         neck_z = best[0] - 0.015 * H
         REPORT['neck'] = dict(narrowest_z=round(float(best[0]), 3), half_width=round(best[1], 3))
+    elif best is not None:   # U03F: no visible neck (ogre): the narrowest slice is the skull top -> shoulder rule
+        REPORT['neck'] = dict(narrowest_z=round(float(best[0]), 3), half_width=round(best[1], 3),
+                              fallback='no neck between shoulders and head: shoulder rule')
     J['Neck'] = np.array([0, cy(neck_z, 0.06 * H), neck_z])
     head_z = neck_z + 0.045 * H
     J['Head'] = np.array([0, cy(head_z, 0.06 * H), head_z])
@@ -923,6 +952,9 @@ def face_variants(lo, J):
         REPORT['face_nose_fallback'] = int(len(band))
     if len(band) < 5:
         band = co[(co[:, 2] > neck_z) & (np.abs(co[:, 0]) < 0.06 * HEIGHT)]
+    if len(band) < 5:
+        raise RuntimeError('FACE_DEBUG ' + str(dict(neck_z=neck_z, HEIGHT=HEIGHT, zmax=float(co[:, 2].max()), zmin=float(co[:, 2].min()),
+                                 above=int((co[:, 2] > neck_z).sum()), report=REPORT.get('landmarks'), neck=REPORT.get('neck'))))
     N = band[np.argmin(band[:, 1])]
     if len(head) < 10:
         head = co[co[:, 2] > neck_z - 0.1 * hh]

@@ -23,5 +23,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/DungeonSovereign/Scenes/Lab/U03F_RaceLab.unity
     guid: 0fe677e990d22b7478b00636a8c6100c
+  - enabled: 1
+    path: Assets/DungeonSovereign/Scenes/Lab/U03F_AnimLab.unity
+    guid: f689863c8de30e7439d44e529829f5e1
+  - enabled: 1
+    path: Assets/DungeonSovereign/Scenes/Lab/U03_CharacterAtlas.unity
+    guid: 59b42bdde3ea2934fad1a566b7edce97
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

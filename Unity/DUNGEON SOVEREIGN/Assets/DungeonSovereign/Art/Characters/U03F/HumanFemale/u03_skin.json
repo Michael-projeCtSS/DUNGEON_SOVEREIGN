@@ -1,0 +1,78 @@
+{
+ "key": "HumanFemale",
+ "race": "human",
+ "reference_skin_srgb": [
+  0.851,
+  0.573,
+  0.392
+ ],
+ "atlas_skin_srgb": [
+  0.725,
+  0.439,
+  0.325
+ ],
+ "mask_coverage": 0.45,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#F2C6A7",
+   "ratio_linear": [
+    1.83,
+    3.485,
+    4.467
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#D7A07D",
+   "ratio_linear": [
+    1.401,
+    2.17,
+    2.371
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#B97852",
+   "ratio_linear": [
+    1.0,
+    1.159,
+    0.975
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#90583D",
+   "ratio_linear": [
+    0.575,
+    0.602,
+    0.539
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#603D30",
+   "ratio_linear": [
+    0.241,
+    0.288,
+    0.342
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#40291F",
+   "ratio_linear": [
+    0.106,
+    0.137,
+    0.158
+   ],
+   "clipped": false
+  }
+ ]
+}

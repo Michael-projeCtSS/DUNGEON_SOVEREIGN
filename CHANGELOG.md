@@ -1,5 +1,16 @@
 # Historia zmian
 
+## U03-ATLAS · 24 bazy, moduły i test animacji · 08.12.2026
+
+- Character Atlas `Scenes/Lab/U03_CharacterAtlas.unity`: 24 sloty (23 bazy + czerwony znacznik wilkołaczki), linijki 0–3 m, wspólne światło, widoki przód/bok/tył, zoom strategiczny/taktyczny/bliski/twarz bez sztucznego limitu, klipy, tony, warianty twarzy.
+- Nowe bazy F2: wilkołak M, ogr, ogrzyca. Odświeżenie F2 na tych samych referencjach: człowiek M/K, orczyca, nieumarły M/K, krasnoludka, gnom M/K. Wysokie elfy pozostały w wersji U03, bo próba F2 nie była lepsza.
+- Naprawy importu: wagi blend shapes twarzy w prefabach zerowane (Unity importował 100 → „pudełkowe” usta we wszystkich bazach od U03). Granice SkinnedMeshRenderer dopasowane do pozy bind (wcześniej odcinanie przy kadrze z bliska).
+- Moduły: ogon bykoluda (Tail1–4 na Hips, TailSway, przenikanie ≤ 2,7 %). Irokez i broda trolla (kość Head, 0 %).
+- Pomiar wariantów twarzy: kształty są lokalne, ale za słabe (REVISE).
+- Test metody animacji na orku: 30 kości palców w Humanoid, IK, 9 klipów, nagrania PRZED/PO z Unity (kamera bliska i 2.5D). Obecne klipy oznaczone jako TECHNICAL PLACEHOLDER. Audyt metod i licencji: `docs/ANIMATION_AUDIT.md`.
+- Macierz 24 baz × 8 kategorii, testy U03AtlasTests. Raport `reports/U03-ATLAS/index.html`, paczka `exports/review/CHARACTER_ATLAS_REVIEW.zip`.
+- U04 (modularne lochy) przygotowany w BACKLOG, nie rozpoczęty.
+
 ## U03F · bazy F2: trolle i taureni · 08.12.2026
 
 - Troll M, trollica, tauren M i taurenka F2 w Unity (`Art/Characters/U03F`), approved=false; poprzednie wersje zarchiwizowane lokalnie.

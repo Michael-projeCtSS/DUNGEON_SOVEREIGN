@@ -1,0 +1,78 @@
+{
+ "key": "GnomeFemale",
+ "race": "gnome",
+ "reference_skin_srgb": [
+  0.514,
+  0.388,
+  0.3
+ ],
+ "atlas_skin_srgb": [
+  0.522,
+  0.357,
+  0.302
+ ],
+ "mask_coverage": 0.466,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#EBC2A5",
+   "ratio_linear": [
+    3.542,
+    5.157,
+    5.07
+   ],
+   "clipped": true
+  },
+  {
+   "index": 1,
+   "srgb": "#D9A080",
+   "ratio_linear": [
+    2.958,
+    3.36,
+    2.909
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#BD8066",
+   "ratio_linear": [
+    2.17,
+    2.063,
+    1.79
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#A76455",
+   "ratio_linear": [
+    1.648,
+    1.218,
+    1.224
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#80503C",
+   "ratio_linear": [
+    0.92,
+    0.767,
+    0.609
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#593B30",
+   "ratio_linear": [
+    0.426,
+    0.418,
+    0.398
+   ],
+   "clipped": false
+  }
+ ]
+}

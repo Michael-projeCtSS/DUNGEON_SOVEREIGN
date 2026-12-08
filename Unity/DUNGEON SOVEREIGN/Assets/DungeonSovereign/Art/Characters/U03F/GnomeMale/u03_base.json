@@ -1,0 +1,16 @@
+{
+ "key": "GnomeMale",
+ "displayPl": "Gnom · mężczyzna",
+ "race": "gnome",
+ "sex": "m",
+ "status": "REVISE: ocena właściciela (U03F F2)",
+ "height": 1.05,
+ "toneNames": [
+  "jasna",
+  "różowa",
+  "piaskowa",
+  "opalona",
+  "brązowa",
+  "ciemna"
+ ]
+}

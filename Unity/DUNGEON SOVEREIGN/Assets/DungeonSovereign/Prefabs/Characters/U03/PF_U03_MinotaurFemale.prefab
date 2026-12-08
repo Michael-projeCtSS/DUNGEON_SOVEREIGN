@@ -81,9 +81,53 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0.00031811
+      objectReference: {fileID: 0}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: -0.014910221
+      objectReference: {fileID: 0}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0.05607325
+      objectReference: {fileID: 0}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.91259795
+      objectReference: {fileID: 0}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 1.4124618
+      objectReference: {fileID: 0}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.8619996
+      objectReference: {fileID: 0}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 98e3af56444f7dd42af44c4cec49fbd5, type: 2}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[2]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[3]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8337481685384770885, guid: 215b68391792a96448177fdeaf078876, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[4]'
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 215b68391792a96448177fdeaf078876, type: 3}
       propertyPath: m_Name
       value: SK_MinotaurFemale

@@ -1,0 +1,65 @@
+{
+ "method": "u03f_run.py build <base> <ta sama referencja U03> --tag F2: Pixal3D, oryginalna geometria, projekcja kontrolowana 2048, keep, QA; bez nowej generacji obrazu; 1 próba na bazę",
+ "promoted": [
+  {
+   "key": "HumanMale",
+   "base": "human_m",
+   "tag": "F2",
+   "approved": false
+  },
+  {
+   "key": "HumanFemale",
+   "base": "human_f",
+   "tag": "F2",
+   "approved": false
+  },
+  {
+   "key": "OrcFemale",
+   "base": "orc_f",
+   "tag": "F2",
+   "approved": false
+  },
+  {
+   "key": "UndeadMale",
+   "base": "undead_m",
+   "tag": "F2",
+   "approved": false
+  },
+  {
+   "key": "UndeadFemale",
+   "base": "undead_f",
+   "tag": "F2",
+   "approved": false
+  },
+  {
+   "key": "DwarfFemale",
+   "base": "dwarf_f",
+   "tag": "F2",
+   "approved": false
+  },
+  {
+   "key": "GnomeMale",
+   "base": "gnome_m",
+   "tag": "F2",
+   "approved": false
+  },
+  {
+   "key": "GnomeFemale",
+   "base": "gnome_f",
+   "tag": "F2",
+   "approved": false
+  }
+ ],
+ "kept": [
+  {
+   "key": "HighElfMale",
+   "base": "high_elf_m",
+   "reason": "F2 nie lepsze: rozmazana twarz z ciemnymi smugami"
+  },
+  {
+   "key": "HighElfFemale",
+   "base": "high_elf_f",
+   "reason": "F2 nie lepsze: wtopione białe włosy, rozmazana twarz"
+  }
+ ]
+}

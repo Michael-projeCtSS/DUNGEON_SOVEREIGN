@@ -93,16 +93,192 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0.0071336627
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: -0.07271159
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0.07597691
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 1.4143622
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 1.6098204
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 1.4322417
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: a40b807c10e465247a60099ea2f641fb, type: 2}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[2]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[3]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045348794064819827, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[4]'
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3742407835892290726, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8015064793293369522}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
 --- !u!4 &901865744029406681 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
   m_PrefabInstance: {fileID: 796762616474776114}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4098591744389916308 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3742407835892290726, guid: b9d5b665273b4304099b5ad92974c9b5, type: 3}
+  m_PrefabInstance: {fileID: 796762616474776114}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7543955487088236377
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4098591744389916308}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.0000001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.0000001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.00000006565751
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.0007514
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.7789141
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9390656
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.34373802
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.000000039578648
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.0000000144874654
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5070754276905472907, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 44124d9dc72876d4ca6c0badd5d45891, type: 2}
+    - target: {fileID: 919132149155446097, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      propertyPath: m_Name
+      value: MOD_TailBullfolk
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8533332479930074601}
+  m_SourcePrefab: {fileID: 100100000, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+--- !u!4 &448118781650598140 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -1258322735324057691, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+  m_PrefabInstance: {fileID: 7543955487088236377}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3060764750237027871 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4813088893872806214, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+  m_PrefabInstance: {fileID: 7543955487088236377}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7080280153653506449 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 789175306970932936, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+  m_PrefabInstance: {fileID: 7543955487088236377}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7237542274078206472 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+  m_PrefabInstance: {fileID: 7543955487088236377}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8533332479930074601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7237542274078206472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2be2ca950d9431c4fadf54d31a2fd208, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.TailSway
+  bones:
+  - {fileID: 7080280153653506449}
+  - {fileID: 448118781650598140}
+  - {fileID: 9042805232646688486}
+  - {fileID: 3060764750237027871}
+  stiffness: 60
+  damping: 9
+  gain: 0.012
+  maxAngle: 35
+  idleSway: 3
+--- !u!4 &8015064793293369522 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+  m_PrefabInstance: {fileID: 7543955487088236377}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &9042805232646688486 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1571752941381212607, guid: 9ae211b004367a44091586a13aa6b19f, type: 3}
+  m_PrefabInstance: {fileID: 7543955487088236377}
   m_PrefabAsset: {fileID: 0}

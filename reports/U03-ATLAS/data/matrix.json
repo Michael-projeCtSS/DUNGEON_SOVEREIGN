@@ -1,0 +1,943 @@
+{
+ "categories": [
+  "art",
+  "geometry",
+  "textures",
+  "rigging",
+  "animations",
+  "modularity",
+  "unity",
+  "readiness"
+ ],
+ "rows": [
+  {
+   "key": "HumanMale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "REVISE",
+    "note": "twarz czytelna po F2; oczy miękkie"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048, projekcja kontrolowana (odświeżenie F2)"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "HumanFemale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "REVISE",
+    "note": "twarz czytelna po F2; ciemne smugi na policzkach"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048, projekcja kontrolowana (odświeżenie F2)"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "OrcMale",
+   "generation": "U03",
+   "art": {
+    "mark": "PASS",
+    "note": "referencja U01 GD; najlepsza baza humanoidalna"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości; test U03F: +30 kości palców (osobny FBX)"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "placeholder; test metody 9 klipów: lepszy, nadal nie produkcja"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "PASS",
+    "note": "baza robocza (animacje nadal placeholder)"
+   }
+  },
+  {
+   "key": "OrcFemale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "REVISE",
+    "note": "twarz poprawiona F2; sylwetka zbyt ludzka jak na orczycę"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048, projekcja kontrolowana (odświeżenie F2)"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "REVISE",
+    "note": "kucyk włosów w siatce (z referencji, był też w U03)"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "UndeadMale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "PASS",
+    "note": "twarz czytelna po F2 (czaszka, świecące oczy)"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048, projekcja kontrolowana (odświeżenie F2)"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "PASS",
+    "note": "baza robocza (animacje nadal placeholder)"
+   }
+  },
+  {
+   "key": "UndeadFemale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "REVISE",
+    "note": "twarz poprawiona F2; czarne wydłużone artefakty przy dłoniach (z referencji)"
+   },
+   "geometry": {
+    "mark": "REVISE",
+    "note": "artefakty przy dłoniach"
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048, projekcja kontrolowana (odświeżenie F2)"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "TrollMale",
+   "generation": "U03F F2R2",
+   "art": {
+    "mark": "PASS",
+    "note": "GD: ACCEPT jako baza robocza"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": "oryginalna geometria"
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048, projekcja kontrolowana"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "test modułu: irokez + broda na kości Head, 0 % przenikania"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "PASS",
+    "note": "baza robocza (animacje nadal placeholder)"
+   }
+  },
+  {
+   "key": "TrollFemale",
+   "generation": "U03F F2R2",
+   "art": {
+    "mark": "PASS",
+    "note": "GD: ACCEPT jako baza robocza"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": "oryginalna geometria"
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "PASS",
+    "note": "baza robocza (animacje nadal placeholder)"
+   }
+  },
+  {
+   "key": "DwarfMale",
+   "generation": "U03",
+   "art": {
+    "mark": "REVISE",
+    "note": "twarz poprawna, ale bez detalu U01; tułów i dłonie uproszczone"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "REVISE",
+    "note": "1024, rozmyte"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "DwarfFemale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "REVISE",
+    "note": "twarz poprawiona F2, nadal miękka; czarne dłonie"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048, projekcja kontrolowana (odświeżenie F2)"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "HighElfMale",
+   "generation": "U03",
+   "art": {
+    "mark": "REVISE",
+    "note": "twarz miękka z projekcji 1024 (twarz w referencji ~30 px), ciemne smugi przy oczach; „pudełkowe” usta były błędem wag blend shapes w Unity (naprawione); próba F2 nie lepsza"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "REVISE",
+    "note": "twarz miękka z projekcji 1024 (twarz w referencji ~30 px), ciemne smugi przy oczach; „pudełkowe” usta były błędem wag blend shapes w Unity (naprawione)"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "HighElfFemale",
+   "generation": "U03",
+   "art": {
+    "mark": "REVISE",
+    "note": "twarz miękka z projekcji 1024 (twarz w referencji ~30 px), ciemne smugi przy oczach; „pudełkowe” usta były błędem wag blend shapes w Unity (naprawione); próba F2 nie lepsza"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "REVISE",
+    "note": "twarz miękka z projekcji 1024 (twarz w referencji ~30 px), ciemne smugi przy oczach; „pudełkowe” usta były błędem wag blend shapes w Unity (naprawione)"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "REVISE",
+    "note": "wtopione białe włosy w siatce i teksturze → nowa referencja"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "DarkElfMale",
+   "generation": "U03",
+   "art": {
+    "mark": "REVISE",
+    "note": "akceptowalna twarz, uproszczona anatomia dłoni"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "REVISE",
+    "note": "1024"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "DarkElfFemale",
+   "generation": "U03",
+   "art": {
+    "mark": "REVISE",
+    "note": "akceptowalna twarz, uproszczona anatomia dłoni"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "REVISE",
+    "note": "1024"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "GoblinMale",
+   "generation": "U03",
+   "art": {
+    "mark": "REVISE",
+    "note": "czytelna sylwetka i twarz; detal poniżej U01"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "REVISE",
+    "note": "1024"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "GoblinFemale",
+   "generation": "U03",
+   "art": {
+    "mark": "REVISE",
+    "note": "czytelna sylwetka i twarz; detal poniżej U01"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "REVISE",
+    "note": "1024"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "GnomeMale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "PASS",
+    "note": "twarz szczegółowa i czytelna po F2"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048, projekcja kontrolowana (odświeżenie F2)"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "PASS",
+    "note": "baza robocza (animacje nadal placeholder)"
+   }
+  },
+  {
+   "key": "GnomeFemale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "REVISE",
+    "note": "twarz poprawiona F2 (bez smug), nadal miękka"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048, projekcja kontrolowana (odświeżenie F2)"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "MinotaurMale",
+   "generation": "U03F F2R2",
+   "art": {
+    "mark": "PASS",
+    "note": "GD: ACCEPT jako baza robocza"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": "oryginalna geometria, kopyta"
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości; kopyta = Foot + ToeBase wystarczą"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "test modułu ogona: Tail1–4 na Hips, przenikanie ≤ 2,7 %"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "PASS",
+    "note": "baza robocza (animacje nadal placeholder)"
+   }
+  },
+  {
+   "key": "MinotaurFemale",
+   "generation": "U03F F2R3",
+   "art": {
+    "mark": "REVISE",
+    "note": "najlepszy wynik po 2+ próbach; wtopione włosy/warkocze"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości (test); palce do dodania metodą z testu orka"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "REVISE",
+    "note": "włosy w siatce; inpaint FLUX (próby 1–9) nie usunął włosów → do modułu i nowej referencji"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "WerewolfMale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "PASS",
+    "note": "referencja U01 GD; zwierzęca anatomia zachowana"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": "oryginalna geometria, IoU 0.937"
+   },
+   "textures": {
+    "mark": "PASS",
+    "note": "2048"
+   },
+   "rigging": {
+    "mark": "REVISE",
+    "note": "nogi digitigradowe: 22 kości zginają w złym miejscu; potrzebny segment śródstopia"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "WerewolfFemale",
+   "generation": "—",
+   "art": {
+    "mark": "BLOCKED",
+    "note": "brak referencji: FLUX daje samca albo kobietę z wilczą głową (zakazane)"
+   },
+   "geometry": {
+    "mark": "NOT RUN",
+    "note": "brak bazy"
+   },
+   "textures": {
+    "mark": "NOT RUN",
+    "note": "brak bazy"
+   },
+   "rigging": {
+    "mark": "NOT RUN",
+    "note": "brak bazy"
+   },
+   "animations": {
+    "mark": "NOT RUN",
+    "note": "brak bazy"
+   },
+   "modularity": {
+    "mark": "NOT RUN",
+    "note": "brak bazy"
+   },
+   "unity": {
+    "mark": "BLOCKED",
+    "note": "znacznik w Atlasie"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "BLOCKED",
+    "note": "wymaga tablicy referencyjnej od właściciela/GD"
+   }
+  },
+  {
+   "key": "OgreMale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "REVISE",
+    "note": "kreskówkowa twarz, owijki na goleniach, szwy na barkach, dziwne dłonie"
+   },
+   "geometry": {
+    "mark": "REVISE",
+    "note": "dłonie: zlane palce"
+   },
+   "textures": {
+    "mark": "REVISE",
+    "note": "rozmazany tył"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości; landmark fallback (brak szyi)"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  },
+  {
+   "key": "OgreFemale",
+   "generation": "U03F F2",
+   "art": {
+    "mark": "REVISE",
+    "note": "ciemna plama na plecach, spiczaste dłonie"
+   },
+   "geometry": {
+    "mark": "PASS",
+    "note": ""
+   },
+   "textures": {
+    "mark": "REVISE",
+    "note": "ciemna plama na plecach"
+   },
+   "rigging": {
+    "mark": "PASS",
+    "note": "22 kości; fallback ramion"
+   },
+   "animations": {
+    "mark": "REVISE",
+    "note": "TECHNICAL PLACEHOLDER (7 klipów testowych)"
+   },
+   "modularity": {
+    "mark": "PASS",
+    "note": "bez włosów, zarostu i sprzętu"
+   },
+   "unity": {
+    "mark": "PASS",
+    "note": "Humanoid avatar, 7 klipów, prefab, Race Lab/Atlas"
+   },
+   "note": "",
+   "readiness": {
+    "mark": "REVISE",
+    "note": "baza robocza do poprawy, nie gotowa do wydania"
+   }
+  }
+ ],
+ "counts": {
+  "art": {
+   "REVISE": 16,
+   "PASS": 7,
+   "BLOCKED": 1
+  },
+  "geometry": {
+   "PASS": 21,
+   "REVISE": 2,
+   "NOT RUN": 1
+  },
+  "textures": {
+   "PASS": 14,
+   "REVISE": 9,
+   "NOT RUN": 1
+  },
+  "rigging": {
+   "PASS": 22,
+   "REVISE": 1,
+   "NOT RUN": 1
+  },
+  "animations": {
+   "REVISE": 23,
+   "NOT RUN": 1
+  },
+  "modularity": {
+   "PASS": 20,
+   "REVISE": 3,
+   "NOT RUN": 1
+  },
+  "unity": {
+   "PASS": 23,
+   "BLOCKED": 1
+  },
+  "readiness": {
+   "REVISE": 17,
+   "PASS": 6,
+   "BLOCKED": 1
+  }
+ },
+ "note": "ocena wykonawcy; nie jest akceptacją właściciela ani GD"
+}

@@ -1,0 +1,16 @@
+{
+ "key": "UndeadFemale",
+ "displayPl": "Nieumarły · kobieta",
+ "race": "undead",
+ "sex": "f",
+ "status": "REVISE: ocena właściciela (U03F F2)",
+ "height": 1.72,
+ "toneNames": [
+  "popielata",
+  "grafitowa",
+  "mchowa",
+  "fioletowa",
+  "ziemista",
+  "mroczna"
+ ]
+}

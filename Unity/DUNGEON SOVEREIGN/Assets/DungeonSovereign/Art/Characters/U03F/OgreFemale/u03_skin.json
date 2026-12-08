@@ -1,0 +1,78 @@
+{
+ "key": "OgreFemale",
+ "race": "ogre",
+ "reference_skin_srgb": [
+  0.239,
+  0.18,
+  0.165
+ ],
+ "atlas_skin_srgb": [
+  0.239,
+  0.118,
+  0.067
+ ],
+ "mask_coverage": 0.353,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#D3B398",
+   "ratio_linear": [
+    13.959,
+    34.721,
+    56.015
+   ],
+   "clipped": true
+  },
+  {
+   "index": 1,
+   "srgb": "#B9997F",
+   "ratio_linear": [
+    10.396,
+    24.536,
+    37.862
+   ],
+   "clipped": true
+  },
+  {
+   "index": 2,
+   "srgb": "#9C806D",
+   "ratio_linear": [
+    7.124,
+    16.626,
+    27.282
+   ],
+   "clipped": true
+  },
+  {
+   "index": 3,
+   "srgb": "#82766F",
+   "ratio_linear": [
+    4.784,
+    13.954,
+    28.359
+   ],
+   "clipped": true
+  },
+  {
+   "index": 4,
+   "srgb": "#A1848B",
+   "ratio_linear": [
+    7.637,
+    17.772,
+    46.06
+   ],
+   "clipped": true
+  },
+  {
+   "index": 5,
+   "srgb": "#6E5657",
+   "ratio_linear": [
+    3.341,
+    7.168,
+    17.003
+   ],
+   "clipped": true
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "source": "MinotaurFemale",
+ "destination": "MinotaurMale",
+ "tilt_deg": 45.0,
+ "bones": 4,
+ "source_tail": {
+  "faces": 1715,
+  "z_top": 1.353,
+  "z_tip": 0.398,
+  "length_m": 0.956,
+  "other_candidates": []
+ },
+ "placement": {
+  "scale": 1.087,
+  "root": [
+   0.0,
+   0.186,
+   1.205
+  ],
+  "dst_height": 2.5,
+  "top_radius_m": 0.036
+ },
+ "rig": {
+  "bones": [
+   "Tail1",
+   "Tail2",
+   "Tail3",
+   "Tail4"
+  ],
+  "parent_bone": "Hips",
+  "length_m": 1.123,
+  "weights": "linear blend along the centreline (own rig, not body weights)"
+ },
+ "clips": {
+  "Idle": {
+   "frames": [
+    0,
+    60
+   ],
+   "worst_frame": 0,
+   "inside_vertices": 0,
+   "tested_vertices": 1,
+   "inside_share": 0.0,
+   "max_depth_m": 0.0
+  },
+  "Walk": {
+   "frames": [
+    0,
+    32
+   ],
+   "worst_frame": 30,
+   "inside_vertices": 1,
+   "tested_vertices": 787,
+   "inside_share": 0.0013,
+   "max_depth_m": 0.0105
+  },
+  "Run": {
+   "frames": [
+    0,
+    20
+   ],
+   "worst_frame": 3,
+   "inside_vertices": 21,
+   "tested_vertices": 787,
+   "inside_share": 0.0267,
+   "max_depth_m": 0.0349
+  },
+  "Attack": {
+   "frames": [
+    0,
+    32
+   ],
+   "worst_frame": 0,
+   "inside_vertices": 0,
+   "tested_vertices": 1,
+   "inside_share": 0.0,
+   "max_depth_m": 0.0
+  },
+  "Cast": {
+   "frames": [
+    0,
+    38
+   ],
+   "worst_frame": 0,
+   "inside_vertices": 0,
+   "tested_vertices": 1,
+   "inside_share": 0.0,
+   "max_depth_m": 0.0
+  },
+  "Hit": {
+   "frames": [
+    0,
+    16
+   ],
+   "worst_frame": 0,
+   "inside_vertices": 0,
+   "tested_vertices": 1,
+   "inside_share": 0.0,
+   "max_depth_m": 0.0
+  },
+  "Death": {
+   "frames": [
+    0,
+    46
+   ],
+   "worst_frame": 15,
+   "inside_vertices": 4,
+   "tested_vertices": 787,
+   "inside_share": 0.0051,
+   "max_depth_m": 0.0142
+  }
+ },
+ "fbx": "SK_TailBullfolk.fbx",
+ "root_world": [
+  0.0,
+  0.1858,
+  1.205
+ ],
+ "hips_rest_world": [
+  0.0,
+  -0.0512,
+  1.2671
+ ]
+}

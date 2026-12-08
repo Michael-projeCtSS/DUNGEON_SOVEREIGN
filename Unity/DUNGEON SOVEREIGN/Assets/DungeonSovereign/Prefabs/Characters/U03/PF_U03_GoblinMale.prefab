@@ -81,9 +81,53 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0.0028212667
+      objectReference: {fileID: 0}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0.06624168
+      objectReference: {fileID: 0}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.039281696
+      objectReference: {fileID: 0}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.5265265
+      objectReference: {fileID: 0}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.77658755
+      objectReference: {fileID: 0}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.4271648
+      objectReference: {fileID: 0}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7f727f628b1ac8046bacb9eb4f58df3e, type: 2}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[2]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[3]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 917883043936066144, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[4]'
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 601168f07b6b09a47a8a25339f970541, type: 3}
       propertyPath: m_Name
       value: SK_GoblinMale

@@ -75,6 +75,10 @@ RACE = {
     'werewolf_m': 'adult male werewolf, anthropomorphic wolf beast, full wolf head with a long wolf muzzle, tall wolf ears, '
                   'sharp fangs, thick grey fur covering the entire body including the chest and belly, powerful athletic '
                   'build, clawed hands with five fingers, digitigrade wolf legs with clawed paws, plain dark loincloth',
+    'ogre_m': 'adult male ogre, monumental huge heavy body, big head, wide heavy underbite jaw with two lower tusks, broad '
+              'flat nose, small deep-set eyes, heavy brow, thick neck, enormous round belly with strong muscle under natural '
+              'body fat, very thick arms and forearms, huge hands with five thick separated fingers, short thick legs, big '
+              'feet with five toes, tan grey-pink weathered skin with warts and creases, bald head, no beard, plain dark loincloth',
     'ogre_f': 'adult female ogre woman, huge very massive heavy body, big head, wide heavy jaw with two small lower tusks, '
               'broad flat nose, small eyes, thick neck, wide torso, mix of strong muscle and natural body fat, round belly, '
               'very thick forearms, huge hands with five separated fingers, big feet, tan grey-pink skin, bald head, '
@@ -118,6 +122,23 @@ def i2i(base, src, denoise, seeds, take, steps, extra=''):
         dest = out / f'i2i_t{take}_s{k}.png'
         shutil.copyfile(png, dest)
         ledger_add(out / 'refs.json', dict(base=base, file=dest.name, source=src, denoise=denoise, seed=seed, steps=steps,
+                                           size=list(size), prompt=prompt, model='flux1-schnell-fp8.safetensors',
+                                           seconds=seconds(job), sha256=digest(dest), paid_pln=0))
+        print(base, dest.name, seconds(job), 's', flush=True)
+    (out / 'last-job.json').unlink(missing_ok=True)
+
+
+def t2i(base, seeds, take, steps, extra='', size=(1024, 1536)):
+    """Text-to-image for a base with no usable high-resolution reference (no source image, FLUX Schnell, local)."""
+    out = LOCAL / 'refs' / base
+    out.mkdir(parents=True, exist_ok=True)
+    prompt = RACE[base] + ', ' + MASTER + (', ' + extra if extra else '')
+    for k in range(seeds):
+        seed = 980000 + take * 1000 + k * 17 + sum(map(ord, base))
+        png, job = flux(prompt, seed, size, f'DS_factory/U03F/{base}_{uuid4().hex[:8]}', out / 'last-job.json', steps=steps)
+        dest = out / f't2i_t{take}_s{k}.png'
+        shutil.copyfile(png, dest)
+        ledger_add(out / 'refs.json', dict(base=base, file=dest.name, source=None, method='t2i', seed=seed, steps=steps,
                                            size=list(size), prompt=prompt, model='flux1-schnell-fp8.safetensors',
                                            seconds=seconds(job), sha256=digest(dest), paid_pln=0))
         print(base, dest.name, seconds(job), 's', flush=True)
@@ -312,7 +333,7 @@ def pose(base, src, pivot, line, deg, hand, take, cut=''):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('cmd', choices=['board', 'i2i', 'inpaint', 'mask', 'pose'])
+    p.add_argument('cmd', choices=['board', 'i2i', 'inpaint', 'mask', 'pose', 't2i'])
     p.add_argument('--base', required=True)
     p.add_argument('--board', type=int)
     p.add_argument('--box')
@@ -348,5 +369,7 @@ if __name__ == '__main__':
             pose(a.base, a.src, a.pivot, a.line, a.deg, a.hand, a.take, a.cut)
         elif a.cmd == 'inpaint':
             inpaint(a.base, a.src, a.mask, a.seeds, a.take, a.steps, a.denoise, a.extra, a.scale)
+        elif a.cmd == 't2i':
+            t2i(a.base, a.seeds, a.take, a.steps, a.extra)
         else:
             i2i(a.base, a.src, a.denoise, a.seeds, a.take, a.steps, a.extra)

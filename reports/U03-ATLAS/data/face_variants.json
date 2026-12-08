@@ -1,0 +1,1040 @@
+{
+ "HumanMale": {
+  "key": "HumanMale",
+  "neck_z": 1.607,
+  "head_vertices": 776,
+  "head_height_m": 0.212,
+  "shapes": {
+   "Face_JawWide": {
+    "max_mm": 18.7,
+    "max_rel_head": 0.088,
+    "head_moved_gt1mm": 0.26,
+    "target": "lower (jaw, chin)",
+    "locality": 0.692,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.1,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 3.6,
+      "share_of_total": 0.059
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 18.7,
+      "share_of_total": 0.692
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 4.4,
+      "share_of_total": 0.017
+     },
+     "body": {
+      "max_mm": 16.2,
+      "share_of_total": 0.231
+     }
+    }
+   },
+   "Face_BrowHeavy": {
+    "max_mm": 8.7,
+    "max_rel_head": 0.041,
+    "head_moved_gt1mm": 0.122,
+    "target": "brow/upper",
+    "locality": 0.067,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 6.5,
+      "share_of_total": 0.067
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 8.7,
+      "share_of_total": 0.778
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 4.8,
+      "share_of_total": 0.15
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.3,
+      "share_of_total": 0.006
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_NoseBroad": {
+    "max_mm": 4.5,
+    "max_rel_head": 0.021,
+    "head_moved_gt1mm": 0.049,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.403,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 3.3,
+      "share_of_total": 0.403
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 4.5,
+      "share_of_total": 0.597
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_CheekGaunt": {
+    "max_mm": 6.0,
+    "max_rel_head": 0.028,
+    "head_moved_gt1mm": 0.139,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.278,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 3.5,
+      "share_of_total": 0.278
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 6.0,
+      "share_of_total": 0.704
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.9,
+      "share_of_total": 0.016
+     },
+     "body": {
+      "max_mm": 0.1,
+      "share_of_total": 0.002
+     }
+    }
+   },
+   "Face_ChinStrong": {
+    "max_mm": 10.6,
+    "max_rel_head": 0.05,
+    "head_moved_gt1mm": 0.057,
+    "target": "lower (jaw, chin)",
+    "locality": 0.474,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 10.0,
+      "share_of_total": 0.474
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 10.6,
+      "share_of_total": 0.525
+     }
+    }
+   }
+  }
+ },
+ "OrcMale": {
+  "key": "OrcMale",
+  "neck_z": 1.911,
+  "head_vertices": 699,
+  "head_height_m": 0.189,
+  "shapes": {
+   "Face_JawWide": {
+    "max_mm": 15.0,
+    "max_rel_head": 0.079,
+    "head_moved_gt1mm": 0.169,
+    "target": "lower (jaw, chin)",
+    "locality": 0.803,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 1.8,
+      "share_of_total": 0.011
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 15.0,
+      "share_of_total": 0.803
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 11.9,
+      "share_of_total": 0.187
+     }
+    }
+   },
+   "Face_BrowHeavy": {
+    "max_mm": 7.7,
+    "max_rel_head": 0.041,
+    "head_moved_gt1mm": 0.023,
+    "target": "brow/upper",
+    "locality": 0.107,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 2.4,
+      "share_of_total": 0.107
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 7.7,
+      "share_of_total": 0.663
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 2.4,
+      "share_of_total": 0.23
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_NoseBroad": {
+    "max_mm": 3.8,
+    "max_rel_head": 0.02,
+    "head_moved_gt1mm": 0.011,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.163,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 2.4,
+      "share_of_total": 0.163
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 3.8,
+      "share_of_total": 0.837
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_CheekGaunt": {
+    "max_mm": 3.2,
+    "max_rel_head": 0.017,
+    "head_moved_gt1mm": 0.067,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.06,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 1.7,
+      "share_of_total": 0.06
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 3.2,
+      "share_of_total": 0.937
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.1,
+      "share_of_total": 0.004
+     }
+    }
+   },
+   "Face_ChinStrong": {
+    "max_mm": 3.7,
+    "max_rel_head": 0.02,
+    "head_moved_gt1mm": 0.039,
+    "target": "lower (jaw, chin)",
+    "locality": 0.778,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 3.7,
+      "share_of_total": 0.778
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 2.2,
+      "share_of_total": 0.222
+     }
+    }
+   }
+  }
+ },
+ "TrollMale": {
+  "key": "TrollMale",
+  "neck_z": 2.139,
+  "head_vertices": 934,
+  "head_height_m": 0.211,
+  "shapes": {
+   "Face_JawWide": {
+    "max_mm": 15.4,
+    "max_rel_head": 0.073,
+    "head_moved_gt1mm": 0.173,
+    "target": "lower (jaw, chin)",
+    "locality": 0.735,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.1,
+      "share_of_total": 0.001
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 4.2,
+      "share_of_total": 0.068
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 15.4,
+      "share_of_total": 0.735
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 9.7,
+      "share_of_total": 0.196
+     }
+    }
+   },
+   "Face_BrowHeavy": {
+    "max_mm": 9.6,
+    "max_rel_head": 0.045,
+    "head_moved_gt1mm": 0.055,
+    "target": "brow/upper",
+    "locality": 0.162,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 7.6,
+      "share_of_total": 0.162
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 9.6,
+      "share_of_total": 0.7
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 2.5,
+      "share_of_total": 0.139
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_NoseBroad": {
+    "max_mm": 4.7,
+    "max_rel_head": 0.022,
+    "head_moved_gt1mm": 0.024,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.495,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 4.7,
+      "share_of_total": 0.495
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 4.3,
+      "share_of_total": 0.505
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_CheekGaunt": {
+    "max_mm": 5.4,
+    "max_rel_head": 0.026,
+    "head_moved_gt1mm": 0.035,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.276,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.1,
+      "share_of_total": 0.001
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 4.4,
+      "share_of_total": 0.276
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 5.4,
+      "share_of_total": 0.722
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.001
+     }
+    }
+   },
+   "Face_ChinStrong": {
+    "max_mm": 10.3,
+    "max_rel_head": 0.049,
+    "head_moved_gt1mm": 0.043,
+    "target": "lower (jaw, chin)",
+    "locality": 0.571,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 0.1,
+      "share_of_total": 0.001
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 10.3,
+      "share_of_total": 0.571
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 7.6,
+      "share_of_total": 0.428
+     }
+    }
+   }
+  }
+ },
+ "MinotaurMale": {
+  "key": "MinotaurMale",
+  "neck_z": 2.224,
+  "head_vertices": 1865,
+  "head_height_m": 0.276,
+  "shapes": {
+   "Face_JawWide": {
+    "max_mm": 15.4,
+    "max_rel_head": 0.056,
+    "head_moved_gt1mm": 0.083,
+    "target": "lower (jaw, chin)",
+    "locality": 0.808,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 1.5,
+      "share_of_total": 0.013
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 15.4,
+      "share_of_total": 0.808
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 14.9,
+      "share_of_total": 0.179
+     }
+    }
+   },
+   "Face_BrowHeavy": {
+    "max_mm": 12.1,
+    "max_rel_head": 0.044,
+    "head_moved_gt1mm": 0.01,
+    "target": "brow/upper",
+    "locality": 0.031,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.9,
+      "share_of_total": 0.031
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 12.1,
+      "share_of_total": 0.721
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 6.0,
+      "share_of_total": 0.249
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_NoseBroad": {
+    "max_mm": 5.5,
+    "max_rel_head": 0.02,
+    "head_moved_gt1mm": 0.005,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.057,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 1.4,
+      "share_of_total": 0.057
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 5.5,
+      "share_of_total": 0.943
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_CheekGaunt": {
+    "max_mm": 3.3,
+    "max_rel_head": 0.012,
+    "head_moved_gt1mm": 0.014,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.049,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 0.8,
+      "share_of_total": 0.049
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 3.3,
+      "share_of_total": 0.947
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.1,
+      "share_of_total": 0.004
+     }
+    }
+   },
+   "Face_ChinStrong": {
+    "max_mm": 3.7,
+    "max_rel_head": 0.014,
+    "head_moved_gt1mm": 0.004,
+    "target": "lower (jaw, chin)",
+    "locality": 0.67,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 2.6,
+      "share_of_total": 0.67
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 3.7,
+      "share_of_total": 0.329
+     }
+    }
+   }
+  }
+ },
+ "WerewolfMale": {
+  "key": "WerewolfMale",
+  "neck_z": 1.994,
+  "head_vertices": 1643,
+  "head_height_m": 0.206,
+  "shapes": {
+   "Face_JawWide": {
+    "max_mm": 3.2,
+    "max_rel_head": 0.016,
+    "head_moved_gt1mm": 0.023,
+    "target": "lower (jaw, chin)",
+    "locality": 0.791,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.003
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 0.3,
+      "share_of_total": 0.071
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 3.2,
+      "share_of_total": 0.791
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 1.2,
+      "share_of_total": 0.135
+     }
+    }
+   },
+   "Face_BrowHeavy": {
+    "max_mm": 8.8,
+    "max_rel_head": 0.043,
+    "head_moved_gt1mm": 0.025,
+    "target": "brow/upper",
+    "locality": 0.085,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 3.0,
+      "share_of_total": 0.085
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 8.8,
+      "share_of_total": 0.715
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 5.7,
+      "share_of_total": 0.199
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_NoseBroad": {
+    "max_mm": 4.1,
+    "max_rel_head": 0.02,
+    "head_moved_gt1mm": 0.005,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.12,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 0.9,
+      "share_of_total": 0.12
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 4.1,
+      "share_of_total": 0.88
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_CheekGaunt": {
+    "max_mm": 0.3,
+    "max_rel_head": 0.002,
+    "head_moved_gt1mm": 0.0,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.251,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.004
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 0.1,
+      "share_of_total": 0.251
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 0.3,
+      "share_of_total": 0.745
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_ChinStrong": {
+    "max_mm": 7.3,
+    "max_rel_head": 0.035,
+    "head_moved_gt1mm": 0.003,
+    "target": "lower (jaw, chin)",
+    "locality": 0.375,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 4.7,
+      "share_of_total": 0.375
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 7.3,
+      "share_of_total": 0.625
+     }
+    }
+   }
+  }
+ },
+ "GnomeFemale": {
+  "key": "GnomeFemale",
+  "neck_z": 0.786,
+  "head_vertices": 2781,
+  "head_height_m": 0.214,
+  "shapes": {
+   "Face_JawWide": {
+    "max_mm": 22.6,
+    "max_rel_head": 0.106,
+    "head_moved_gt1mm": 0.18,
+    "target": "lower (jaw, chin)",
+    "locality": 0.921,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 2.5,
+      "share_of_total": 0.049
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 22.6,
+      "share_of_total": 0.921
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 21.3,
+      "share_of_total": 0.03
+     }
+    }
+   },
+   "Face_BrowHeavy": {
+    "max_mm": 9.6,
+    "max_rel_head": 0.045,
+    "head_moved_gt1mm": 0.166,
+    "target": "brow/upper",
+    "locality": 0.039,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 4.2,
+      "share_of_total": 0.039
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 9.6,
+      "share_of_total": 0.756
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 6.8,
+      "share_of_total": 0.205
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_NoseBroad": {
+    "max_mm": 4.9,
+    "max_rel_head": 0.023,
+    "head_moved_gt1mm": 0.045,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.08,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 1.7,
+      "share_of_total": 0.08
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 4.9,
+      "share_of_total": 0.92
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     }
+    }
+   },
+   "Face_CheekGaunt": {
+    "max_mm": 7.0,
+    "max_rel_head": 0.033,
+    "head_moved_gt1mm": 0.133,
+    "target": "mid (nose, cheeks)",
+    "locality": 0.126,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 2.5,
+      "share_of_total": 0.126
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 7.0,
+      "share_of_total": 0.872
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 0.4,
+      "share_of_total": 0.002
+     }
+    }
+   },
+   "Face_ChinStrong": {
+    "max_mm": 9.8,
+    "max_rel_head": 0.046,
+    "head_moved_gt1mm": 0.047,
+    "target": "lower (jaw, chin)",
+    "locality": 0.893,
+    "regions": {
+     "brow/upper": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "mid (nose, cheeks)": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "lower (jaw, chin)": {
+      "max_mm": 9.8,
+      "share_of_total": 0.893
+     },
+     "back of skull": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "ears/side": {
+      "max_mm": 0.0,
+      "share_of_total": 0.0
+     },
+     "body": {
+      "max_mm": 9.8,
+      "share_of_total": 0.107
+     }
+    }
+   }
+  }
+ }
+}

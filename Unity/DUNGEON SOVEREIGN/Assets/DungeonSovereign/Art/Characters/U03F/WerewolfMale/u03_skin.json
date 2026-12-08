@@ -7,18 +7,18 @@
   0.341
  ],
  "atlas_skin_srgb": [
-  0.388,
+  0.384,
   0.353,
   0.337
  ],
- "mask_coverage": 0.834,
+ "mask_coverage": 0.838,
  "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
  "tones": [
   {
    "index": 0,
    "srgb": "#B3ABA0",
    "ratio_linear": [
-    3.613,
+    3.691,
     3.983,
     3.778
    ],
@@ -28,7 +28,7 @@
    "index": 1,
    "srgb": "#797A7C",
    "ratio_linear": [
-    1.532,
+    1.565,
     1.904,
     2.166
    ],
@@ -38,7 +38,7 @@
    "index": 2,
    "srgb": "#535964",
    "ratio_linear": [
-    0.693,
+    0.708,
     0.977,
     1.369
    ],
@@ -48,7 +48,7 @@
    "index": 3,
    "srgb": "#34363C",
    "ratio_linear": [
-    0.275,
+    0.281,
     0.361,
     0.486
    ],
@@ -58,7 +58,7 @@
    "index": 4,
    "srgb": "#80674F",
    "ratio_linear": [
-    1.73,
+    1.767,
     1.327,
     0.84
    ],
@@ -68,7 +68,7 @@
    "index": 5,
    "srgb": "#A28A6D",
    "ratio_linear": [
-    2.896,
+    2.958,
     2.486,
     1.643
    ],

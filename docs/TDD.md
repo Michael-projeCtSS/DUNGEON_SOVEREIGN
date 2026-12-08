@@ -62,3 +62,33 @@ Po zatwierdzeniu 2D pierwsza próba techniczna powinna łączyć jedno ciało, d
 - `tools/local_ai/u03f_refs.py pose` (obrót ramienia w 2D), `u03f_anatomy.py` (specyfikacje w `tools/local_ai/u03f_specs/`), `u03f_profile.py` (profil pleców), `u03f_detail.py` (miara hf), `u03f_report_media.py`, `u03f_videos.sh`.
 - `tools/blender/u02_character.py`: `separate_hanging_hands` — geodezyjne etykiety (Dijkstra po krawędziach od rdzeni ramion, nóg i kręgosłupa) poniżej łokcia; wierzchołki ramienia zachowują tylko grupy łańcucha ramienia, reszta tylko pozostałe; raport `hanging_hand_separation`.
 - Unity: generacja `U03RaceLabBuilder.U03F` (`Art/Characters/U03F`, prefaby `PF_U03F_<Key>`, kontrolery `AC_U03F_<Key>`, scena `Scenes/Lab/U03F_RaceLab.unity`, `BuildFinal()`).
+
+## U03-ATLAS · Atlas, moduły, test animacji
+**Atlas postaci**
+- `U03AtlasBuilder.Build()` najpierw przebudowuje generację U03F (prefaby z modułami), potem tworzy scenę `Scenes/Lab/U03_CharacterAtlas.unity`.
+  - W scenie są 24 sloty w kolejności ras. Każdy slot dostaje prefab U03F, a jeśli go nie ma, prefab U03; bez żadnego prefabu pojawia się znacznik `MISSING_<Key>`.
+  - Linijki wysokości 0–3 m i etykiety gotowości pochodzą z `Assets/DungeonSovereign/Data/u03_atlas_status.json`, generowanego przez `tools/local_ai/u03_atlas_matrix.py`.
+- `RaceLab`: `View(Front|Side|Back)`, `Zoom(Strategic|Tactical|Close|Face)` oraz pole `title`. Atlas ustawia `minDistance` 0,25, `minPitch` −10 i `groundClearance` 0,02, czyli bez sztucznego limitu zbliżenia.
+
+**Moduły wyglądu**
+- Ogon (`tools/blender/u03f_tail.py`): ogon wycięty z taurenki F2R3 jako osobna siatka z własnym UV. Ma armaturę TailRig z kośćmi Tail1–4 przypiętą do Hips, wagi liniowe wzdłuż osi, sprężynę testową w Blenderze i test przenikania parzystością promieni.
+  - FBX: `Art/Characters/Parts/U03F/TailBullfolk/`. W Unity działa `TailSway` (Runtime, LateUpdate po Animatorze).
+- Włosy (`tools/blender/u03f_hair.py`): irokez i warkocz brody jako proceduralne siatki pasm z teksturą pasm. Mocowanie na kość Head, eksport w przestrzeni bind ciała. FBX: `Art/Characters/Parts/U03F/TrollHair/`.
+- `U03FAnimLabBuilder.AttachModules(key, model)` wstawia moduł do przestrzeni korzenia modelu i przepina go na kość z zachowaniem pozycji świata. Wywołanie jest w `U03RaceLabBuilder.Prefab` dla generacji U03F.
+
+**Pomiary i test animacji**
+- `tools/blender/u03f_faces.py`: przemieszczenie blend shapes Face_* w regionach głowy.
+- `tools/blender/u03f_orc_anim.py`:
+  - kości palców 5 × 3 na dłoń, z segmentacji siatki (kciuk jako wyspa przy niskim progu);
+  - roll palców ustawiony na normalną dłoni; znak zgięcia wyznaczony z pozy spoczynkowej;
+  - rig kontrolny z IK nóg (pole fit z pozy FK) i IK lewej ręki do chwytu na broni dwuręcznej;
+  - 9 klipów zapiekanych do FK (`nla.bake`, visual keying); kości kontrolne usunięte przed eksportem;
+  - broń skinowana do RightHand.
+- Unity: `U03FAnimLabBuilder.Build()` tworzy prefab `PF_U03F_OrcMaleAnim`, kontroler z 9 stanami i scenę `Scenes/Lab/U03F_AnimLab.unity` z `AnimCompareLab` (PRZED/PO, zastępcze stany dla placeholderów, broń widoczna tylko w swoim ataku). `FingerReport()` raportuje mapowanie palców w Humanoid.
+- Nagrania: `AgentScripts/U03FAnimRecord.cs` (poza Git, Play Mode, `FrameRecorder`) i ffmpeg.
+- `tools/blender/fbx_scrub.py`: usuwa lokalne ścieżki z FBX modułów i testów.
+
+**Naprawy importu postaci (U03-ATLAS)**
+- `U03RaceLabBuilder.ZeroBlendShapes`: FBX z Blendera trafia do Unity z wagą 100 dla każdego shape key. Prefaby bazowe mają teraz wszystkie Face_* = 0 (twarz Standard). Test: `BasePrefabsShowTheStandardFace`.
+- `U03RaceLabBuilder.FitSkinnedBounds`: `localBounds` każdego SkinnedMeshRenderer jest dopasowywane do siatki w pozie bind (w przestrzeni rootBone, zapas 25 % przekątnej). Test: `SkinnedBoundsContainTheBindPoseMesh`.
+- Odświeżenie F2 baz U03: `u03f_run.py build <base> <ta sama referencja> --tag F2`, ocena przed/po, `promote` tylko przy realnej poprawie (`reports/U03-ATLAS/data/f2_refresh.json`).

@@ -1,0 +1,16 @@
+{
+ "key": "OgreMale",
+ "displayPl": "Ogr · mężczyzna",
+ "race": "ogre",
+ "sex": "m",
+ "status": "REVISE: ocena właściciela (U03F F2)",
+ "height": 2.6,
+ "toneNames": [
+  "beżowa",
+  "piaskowa",
+  "szara",
+  "oliwkowa",
+  "brązowa",
+  "ciemna"
+ ]
+}

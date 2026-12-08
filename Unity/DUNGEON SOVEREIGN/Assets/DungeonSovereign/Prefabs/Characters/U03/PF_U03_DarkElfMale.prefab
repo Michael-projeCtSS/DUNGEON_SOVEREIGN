@@ -93,9 +93,53 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0.0025664568
+      objectReference: {fileID: 0}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: -0.08781767
+      objectReference: {fileID: 0}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: -0.04869649
+      objectReference: {fileID: 0}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.7239843
+      objectReference: {fileID: 0}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 1.2076931
+      objectReference: {fileID: 0}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: 0.55898035
+      objectReference: {fileID: 0}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: dcce82b56a0d7af4f8943a8b5a5b258e, type: 2}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[1]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[2]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[3]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7568438946222488917, guid: 4cdffc754d56d40449fef0464cf5ee9f, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[4]'
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,0 +1,16 @@
+{
+ "key": "GnomeFemale",
+ "displayPl": "Gnom · kobieta",
+ "race": "gnome",
+ "sex": "f",
+ "status": "REVISE: ocena właściciela (U03F F2)",
+ "height": 1.0,
+ "toneNames": [
+  "jasna",
+  "różowa",
+  "piaskowa",
+  "opalona",
+  "brązowa",
+  "ciemna"
+ ]
+}

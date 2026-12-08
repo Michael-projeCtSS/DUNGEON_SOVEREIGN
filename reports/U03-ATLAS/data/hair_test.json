@@ -1,0 +1,24 @@
+{
+ "key": "TrollMale",
+ "height": 2.35,
+ "neck_z": 2.139,
+ "mohawk_roots": 9,
+ "head_size_m": 0.248,
+ "mohawk_root_embed_m": 0.008,
+ "nose": [
+  0.023,
+  -0.393,
+  2.188
+ ],
+ "chin": [
+  0.0,
+  -0.361,
+  2.093
+ ],
+ "mohawk_inside_share": 0.0,
+ "beard_inside_share": 0.0,
+ "mohawk_tris": 10440,
+ "beard_tris": 392,
+ "attach_bone": "Head",
+ "note": "stylised game hair geometry generated procedurally; test of the module pipeline, not final art"
+}

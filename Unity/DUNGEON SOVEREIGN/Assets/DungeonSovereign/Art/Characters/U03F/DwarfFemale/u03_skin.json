@@ -1,0 +1,78 @@
+{
+ "key": "DwarfFemale",
+ "race": "dwarf",
+ "reference_skin_srgb": [
+  0.612,
+  0.42,
+  0.298
+ ],
+ "atlas_skin_srgb": [
+  0.627,
+  0.424,
+  0.345
+ ],
+ "mask_coverage": 0.461,
+ "method": "soft Lab distance (chroma + 0.35 lightness) to the sampled skin colour",
+ "tones": [
+  {
+   "index": 0,
+   "srgb": "#F0C0A2",
+   "ratio_linear": [
+    2.479,
+    3.515,
+    3.702
+   ],
+   "clipped": false
+  },
+  {
+   "index": 1,
+   "srgb": "#D49771",
+   "ratio_linear": [
+    1.873,
+    2.064,
+    1.692
+   ],
+   "clipped": false
+  },
+  {
+   "index": 2,
+   "srgb": "#B4764D",
+   "ratio_linear": [
+    1.298,
+    1.208,
+    0.76
+   ],
+   "clipped": false
+  },
+  {
+   "index": 3,
+   "srgb": "#9B6242",
+   "ratio_linear": [
+    0.932,
+    0.814,
+    0.558
+   ],
+   "clipped": false
+  },
+  {
+   "index": 4,
+   "srgb": "#724731",
+   "ratio_linear": [
+    0.479,
+    0.42,
+    0.315
+   ],
+   "clipped": false
+  },
+  {
+   "index": 5,
+   "srgb": "#54382A",
+   "ratio_linear": [
+    0.252,
+    0.264,
+    0.237
+   ],
+   "clipped": false
+  }
+ ]
+}
