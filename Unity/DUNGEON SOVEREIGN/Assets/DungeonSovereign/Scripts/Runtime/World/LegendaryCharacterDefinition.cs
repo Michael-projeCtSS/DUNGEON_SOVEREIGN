@@ -20,6 +20,10 @@ namespace DungeonSovereign.World
         public string raceId;
         public string cultureId;
         public string factionId;
+        [Tooltip("U08: side of the conflict (Alliance/Horde equivalent, Crypt Lords or an independent border lord); separate from the role.")]
+        public ConflictSide side = ConflictSide.Unaligned;
+        [Tooltip("U08: legendary characters are produced as complete authored models by default.")]
+        public CharacterProductionCategory production = CharacterProductionCategory.UniqueFixed;
         [TextArea] public string summary;
         public List<string> personality = new();
         public List<string> goals = new();

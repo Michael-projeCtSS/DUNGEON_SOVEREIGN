@@ -18,6 +18,8 @@ MonoBehaviour:
   raceId: treant_human
   cultureId: forest_temple
   factionId: green_circle
+  side: 1
+  production: 1
   summary: "Starzec na wp\xF3\u0142 drzewo, kt\xF3ry pami\u0119ta czasy przed kr\xF3lestwami. Ro\u015Bnie przez korzenie pod lochami i wie, co dzieje si\u0119 w ka\u017Cdej sali."
   personality:
   - spokojny

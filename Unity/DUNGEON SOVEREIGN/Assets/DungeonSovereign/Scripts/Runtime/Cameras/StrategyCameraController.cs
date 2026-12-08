@@ -35,13 +35,14 @@ namespace DungeonSovereign.Cameras
         public float minPitch = 12f;
         public float maxPitch = 85f;
         public float minDistance = 1.6f;
-        public float maxDistance = 60f;
+        [Tooltip("U08: monumental halls (30-120 m) need a far strategic view; scenes may lower it.")]
+        public float maxDistance = 180f;
         [Tooltip("Pivot height above the ground the camera orbits (chest height reads characters best up close).")]
         public float pivotHeight = 1.1f;
         [Tooltip("Minimum clearance between the camera and the ground below it.")]
         public float groundClearance = 0.6f;
         public LayerMask groundMask = ~0;
-        public Bounds panBounds = new Bounds(Vector3.zero, new Vector3(200f, 0f, 200f));
+        public Bounds panBounds = new Bounds(Vector3.zero, new Vector3(400f, 0f, 400f));
 
         [Header("Speed")]
         public float panSpeed = 1.1f;          // fraction of distance per second
@@ -132,6 +133,8 @@ namespace DungeonSovereign.Cameras
             float floor = GroundHeight(position) + groundClearance;
             if (position.y < floor) position.y = floor;   // terrain guard
             transform.SetPositionAndRotation(position, Quaternion.LookRotation(at - position, Vector3.up));
+            float far = d * 3f + 250f;   // keep distant architecture visible at any zoom
+            if (cam != null && cam.farClipPlane < far) cam.farClipPlane = far;
         }
 
         float GroundHeight(Vector3 p)

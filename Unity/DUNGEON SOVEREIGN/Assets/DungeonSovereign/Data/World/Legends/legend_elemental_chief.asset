@@ -18,6 +18,8 @@ MonoBehaviour:
   raceId: stone_giant
   cultureId: volcanic_forge
   factionId: elemental_clans
+  side: 2
+  production: 1
   summary: "W\xF3dz o sk\xF3rze z kamienia i magmy, kt\xF3ry rozmawia z burz\u0105 i ziemi\u0105. Prowadzi klany \u017Cywio\u0142\xF3w przeciw tym, kt\xF3rzy dr\u0105\u017C\u0105 g\xF3ry."
   personality:
   - "gwa\u0142towny"

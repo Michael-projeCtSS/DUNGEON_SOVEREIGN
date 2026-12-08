@@ -39,3 +39,17 @@ Pełne środowisko 3D oglądamy w strategicznej perspektywie 2.5D. Jedna płynna
 Styl: inspirowany Warcraftem, ale oryginalne uniwersum; ręcznie malowane heroic fantasy, mocne proporcje ras, duże czytelne kształty, bez generycznego low poly jako kierunku finalnego. Pierwsze rasy produkcyjne: ludzie, orkowie, nieumarli (wariant mroczny) i wilkołaki (robocza nazwa). Propozycje regionów: Złote Wyżyny (ludzie), Wyjąca Puszcza (wilkołaki), Popielna Zaraza (nieumarli), pasmo bazaltowych gór i kuźni (orkowie). Nazwy są robocze. Koncepcje w reports/U01/index.html czekają na wybór właściciela.
 
 Prezentacja: pełne 3D, dynamiczna kamera strategiczna 2.5D z obrotem (ustalenia S01A obowiązują jako wymaganie, implementacja do odtworzenia w Unity po bramkach art).
+
+## U08 · struktura świata i kategorie postaci (decyzja właściciela, 09.12.2026)
+**Trzy strony konfliktu:** odpowiednik Przymierza, odpowiednik Hordy oraz **Crypt Lords** — niezależni władcy lochów i domen (gracz jest jednym z nich). Crypt Lords nie tworzą jednolitej organizacji: zawierają pakty, walczą ze sobą, mogą sprzymierzać się z Hordą lub Przymierzem i mają różne filozofie.
+- Legendarni bohaterowie, królowie i antagoniści **nie** są czwartą frakcją. Każda legendarna postać ma indywidualną przynależność, motywacje i relacje (archetypy: król Przymierza, wódz Hordy, Król Lisz jako Crypt Lord, czarnoksiężnik-uzurpator jako potencjalny Crypt Lord, wygnany łowca jako niezależny władca na pograniczu Crypt Lords z własną domeną i jednostkami).
+- **Przynależność polityczna jest oddzielona od roli.** Ta sama postać może być królem, dowódcą, bossem, sojusznikiem lub przeciwnikiem bez tworzenia nowej tożsamości.
+- Warcraft to odniesienie projektowe; postacie, nazwy, historia i świat są oryginalne.
+
+**Kategorie produkcji postaci:**
+- **UNIQUE_FIXED** — legendarni liderzy, unikalni bossowie, postacie fabularne (np. Death Sovereign). Kompletny, stały model z autorskim wyposażeniem; broń osobno, gdy wymaga tego animacja; dopuszczalne warianty fabularne / fazy bossa. Bez wymogu modularnego pancerza.
+- **CREATURE_VARIANTS** — moby, elity, bestie, demony, nieumarli, konstrukty. Kompletne modele lub kilka zaprojektowanych wariantów, bez systemu wymiennego wyposażenia.
+- **MODULAR_HERO** — symulowani bohaterowie MMORPG (drużyny 5-osobowe, raidy konfigurowalne do 40). Rasy i płcie, twarze, włosy, zarost, klasy i specjalizacje, wymienne wyposażenie i pełne zestawy, zmiana wyglądu wraz z rozwojem, dopasowanie do rodzin anatomii. Trwałe ID, historia, gildia, przynależność, poziom, talenty, ekwipunek, osobowość; ten sam bohater wraca silniejszy, tożsamość nie jest tworzona na nowo.
+
+## U08 · skala i Vertical Slice
+Lochy mają skalę instancji MMORPG: korytarze 6–12 m, komnaty walki 15–30 m, hale 30–60 m, areny bossów 35–80 m, sklepienia 15–40 m (wartości robocze do testów w Unity). Siatka 2 m pozostaje jednostką konstrukcyjną. Pierwszy reprezentatywny loch: **Nekropolia Wiecznej Śmierci** (wejście, hala pierwszego starcia, most nad przepaścią, komnata rytualna, królewska krypta, sala tronowa Death Sovereigna, przestrzenie boczne).

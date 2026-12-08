@@ -6,7 +6,7 @@ heavy_job()  context manager for ONE heavy GPU job at a time across processes (F
              Blender Cycles): takes the cross-process lock .local/gpu_heavy.lock (stale locks of dead PIDs are cleared, live
              ones are waited for, never killed), waits for headroom, samples power every 2 s to integrate energy, and appends
              kind, seconds, peak VRAM, energy and outcome to reports/<sprint>/data/gpu_jobs.jsonl for COST_TRACKING.
-Sprint folder: env DS_SPRINT (default U07). Every snapshot also goes to reports/<sprint>/data/resources.jsonl.
+Sprint folder: env DS_SPRINT (default U08). Every snapshot also goes to reports/<sprint>/data/resources.jsonl.
 
 python tools/local_ai/gpu_guard.py            -> prints one snapshot and logs it
 """
@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SPRINT = os.environ.get('DS_SPRINT', 'U07')
+SPRINT = os.environ.get('DS_SPRINT', 'U08')
 DATA = ROOT / 'reports' / SPRINT / 'data'
 LOG = DATA / 'resources.jsonl'
 JOBS = DATA / 'gpu_jobs.jsonl'

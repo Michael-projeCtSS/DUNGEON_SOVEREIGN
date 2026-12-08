@@ -18,6 +18,8 @@ MonoBehaviour:
   raceId: human
   cultureId: forest_temple
   factionId: outcasts
+  side: 4
+  production: 1
   summary: "\u0141owczyni wygnana przez w\u0142asny lud po polowaniu na \u015Bwi\u0119t\u0105 besti\u0119. Tropi potwory loch\xF3w na zlecenie gildii i w\u0142asnej zemsty."
   personality:
   - samotna

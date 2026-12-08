@@ -18,6 +18,8 @@ MonoBehaviour:
   raceId: human
   cultureId: abandoned_city
   factionId: vessmark
+  side: 1
+  production: 1
   summary: "Stary kr\xF3l ludzi, kt\xF3ry prze\u017Cy\u0142 upadek w\u0142asnej stolicy i prowadzi wyprawy, aby odzyska\u0107 ziemie zabrane przez w\u0142adc\xF3w loch\xF3w."
   personality:
   - honorowy

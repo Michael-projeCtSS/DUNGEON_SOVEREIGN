@@ -18,6 +18,8 @@ MonoBehaviour:
   raceId: undead_human
   cultureId: abandoned_city
   factionId: the_forsaken
+  side: 2
+  production: 1
   summary: "Nieumar\u0142a kr\xF3lowa miasta umar\u0142ych, kt\xF3re odrzuci\u0142o zar\xF3wno \u017Cywych, jak i Kr\xF3la \u015Amierci. Gra o w\u0142asn\u0105 niezale\u017Cno\u015B\u0107."
   personality:
   - wyrafinowana

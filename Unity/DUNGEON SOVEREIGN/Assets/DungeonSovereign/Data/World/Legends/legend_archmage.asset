@@ -18,6 +18,8 @@ MonoBehaviour:
   raceId: human
   cultureId: elf_palace
   factionId: orrery_order
+  side: 1
+  production: 1
   summary: "Najstarszy z mag\xF3w zakonu astronom\xF3w. Liczy ruchy gwiazd, by przewidzie\u0107, gdzie powstanie nast\u0119pny loch."
   personality:
   - roztargniony

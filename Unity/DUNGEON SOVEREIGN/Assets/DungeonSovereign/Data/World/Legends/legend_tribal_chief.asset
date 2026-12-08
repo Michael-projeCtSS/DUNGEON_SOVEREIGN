@@ -18,6 +18,8 @@ MonoBehaviour:
   raceId: highland_giant
   cultureId: orc_fortress
   factionId: highland_tribes
+  side: 2
+  production: 1
   summary: "Stary olbrzym z wy\u017Cyn, kt\xF3ry \u0142\u0105czy plemiona przysi\u0119g\u0105 przy totemie i rozstrzyga ich spory."
   personality:
   - "m\u0105dry"

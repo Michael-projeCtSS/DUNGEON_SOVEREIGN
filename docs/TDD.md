@@ -120,3 +120,8 @@ Po zatwierdzeniu 2D pierwsza próba techniczna powinna łączyć jedno ciało, d
   - `U05ArchitectTests`: 27 testów EditMode;
   - `U05ArchitectPlayTests`: 3 testy PlayMode (budowa narzędziami i wyprawa; drużyna w obu lochach).
 - Narzędzia poza Git: `AgentScripts/U05Capture.cs` (ujęcia, plan, plansza VFX), `U05Shots.cs` (Play Mode), `U05Audit.cs` (zbliżenia twarzy i dłoni).
+
+## U08 · kategorie produkcji postaci i pipeline jakości
+- `CharacterProductionCategory { UniqueFixed, CreatureVariants, ModularHero }` jako dane postaci (ScriptableObject). UNIQUE_FIXED: jeden skinned mesh (+ osobne prefaby broni na socketach), warianty faz jako osobne prefaby/materiały. CREATURE_VARIANTS: prefab + lista wariantów. MODULAR_HERO: obecny system `CharacterInstance` / `EquipmentDefinition` / `AttachmentSockets` / zestawy, rozszerzany o skinned armour (weight transfer, maski ciała).
+- Przynależność (`Affiliation`: Alliance-equivalent, Horde-equivalent, CryptLord, Independent) i rola (`King`, `Commander`, `Boss`, `Ally`…) są osobnymi polami tej samej tożsamości postaci.
+- Pipeline 3D U08 (`tools/local_ai/u08_mesh.py`): zapis surowej siatki MASTER z TRELLIS.2 (przed remeshem), upsample 1536, wersja gameplayowa z budżetem per asset i atlasem 4096 dla bohaterów i UNIQUE_FIXED; mapy normal/AO pieczone z siatki MASTER. Mastery w `.local/u08/`, wersje gameplayowe jako FBX w `Assets/DungeonSovereign/Art/`.

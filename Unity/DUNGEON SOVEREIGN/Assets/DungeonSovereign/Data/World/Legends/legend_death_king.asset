@@ -18,6 +18,8 @@ MonoBehaviour:
   raceId: undead_human
   cultureId: crypt
   factionId: ash_bell
+  side: 3
+  production: 1
   summary: "Dawny w\u0142adca kr\xF3lestwa pogrzebowego, kt\xF3ry wybi\u0142 w\u0142asny dzwon \u017Ca\u0142obny i zamkn\u0105\u0142 w nim dusze poddanych. Rz\u0105dzi nekropoliami pod ziemi\u0105 i wysy\u0142a do \u015Bwiata \u017Cywych procesje umar\u0142ych."
   personality:
   - cierpliwy

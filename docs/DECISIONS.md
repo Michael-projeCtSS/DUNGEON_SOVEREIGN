@@ -152,3 +152,18 @@ Rutynowe decyzje wykonawcy:
 - podest tronu: 4 stopnie po 0,3 m (walka fazy 3 na podeście dostępna dla drużyny);
 - w repo tylko WebP i wybrane MP3; PNG z Unity, pełne wersje głosów i pliki Suno lokalnie;
 - `/free` ComfyUI przed zadaniem FLUX, gdy kolejka pusta, a model z poprzedniego zadania zajmował VRAM.
+
+## U08 · ART OVERHAUL & VISUAL QUALITY RECOVERY · 09.12.2026
+Decyzje właściciela i GD (brief U08, rzeczywiste odpowiedzi; nie pytać ponownie):
+- **DS3-MASTER: ACCEPT.** **DS-3D-PRODUCTION: AUTHORIZED** (master `DS3-FINAL_s2_RC` jako podstawa; niespójne widoki front/bok/tył nie blokują produkcji).
+- **ENV-U07: REJECT_ART / KEEP_TECH.** **EQUIP-U07: REJECT_ART / KEEP_TECH** (systemy slotów, socketów, definicji i loot zostają; warstwa artystyczna do przebudowy).
+- **CHARACTER-ATLAS: REVISE.** **DUNGEON-SCALE: MAJOR_INCREASE.** **DECORATIONS: MAJOR_REWORK.** **ART-PIPELINE: OVERHAUL.**
+- **VOICE-DEATH-SOVEREIGN: B (Ancient Death Emperor)**; A zachowany jako alternatywny profil; C do archiwum; nie mieszać A i B w kwestiach Króla Lisza.
+- **VOICE-POST:** GAMEPLAY w rozgrywce, CINEMATIC w dialogach i scenach, POWER przy aktywacji mocy, DRY jako master źródłowy.
+- **OTHER-CHARACTER-VOICES: PRODUCTION ENABLED.** **ANIMATIONS: PRODUCTION ENABLED.**
+- **COST_TRACKING, GPU_RESOURCE_MANAGER: MANDATORY.** **ADDITIONAL PAID API: NOT AUTHORIZED.**
+- Styl: stylizowane heroic fantasy na poziomie jakości Warcrafta (proporcje, architektura, atmosfera), bez kopiowania IP; nie fotorealizm, nie low-poly, nie grafika mobilna.
+
+Addendum U08 (WORLD STRUCTURE & CHARACTER PRODUCTION), decyzja właściciela:
+- Trzy strony konfliktu: odpowiednik Przymierza, odpowiednik Hordy, Crypt Lords. Legendarne postacie nie są czwartą frakcją; przynależność oddzielona od roli.
+- Kategorie produkcji: UNIQUE_FIXED, CREATURE_VARIANTS, MODULAR_HERO (opis w GDD). Pełna modularność głównie dla bohaterów MMORPG.
