@@ -460,5 +460,53 @@
   "cat": "animations",
   "title": "HumanMale · idle / walk / run (Play Mode)",
   "note": "rig bez zmian; test regresji HumanMale_IdleWalkRun_LegsStayCorrect PASS"
+ },
+ {
+  "file": "reports/U09/unity/cape_v3/cape_v3_ab_board.png",
+  "cat": "animations",
+  "title": "Peleryna V3 · plansza A/B (przód, tył, bok, obrót)",
+  "note": "v2 CapeSpring (REJECT_ART) | V3-A łańcuch kości | V3-B Unity Cloth; ten sam ruch"
+ },
+ {
+  "file": "reports/U09/unity/cape_v3/cape_ab_back.mp4",
+  "cat": "animations",
+  "title": "Peleryna V3 · A/B · widok z tyłu (Play Mode)",
+  "note": "idle, start i marsz 1,1 m/s, stop, obrót 180°, uspokojenie; bez efektów"
+ },
+ {
+  "file": "reports/U09/unity/cape_v3/cape_ab_side.mp4",
+  "cat": "animations",
+  "title": "Peleryna V3 · A/B · widok z boku (Play Mode)",
+  "note": "ten sam scenariusz"
+ },
+ {
+  "file": "reports/U09/unity/cape_v3/cape_ab_front.mp4",
+  "cat": "animations",
+  "title": "Peleryna V3 · A/B · widok z przodu (Play Mode)",
+  "note": "ten sam scenariusz"
+ },
+ {
+  "file": "reports/U09/unity/cape_v3/leg_block_before_after.png",
+  "cat": "comparisons",
+  "title": "DS · blok między nogami · przed/po",
+  "note": "v2: skorupa starej peleryny; V3: usunięta, ten sam model źródłowy"
+ },
+ {
+  "file": "reports/U09/unity/anim_audit/ba_avatar_Boss_March.png",
+  "cat": "comparisons",
+  "title": "DS · Avatar przed/po (Boss_March)",
+  "note": "referencja = poza wiązania (przykucnięta) → wymuszona poza T; ten sam klip"
+ },
+ {
+  "file": "reports/U09/unity/anim_audit/ba_avatar_Boss_Idle.png",
+  "cat": "comparisons",
+  "title": "DS · Avatar przed/po (Boss_Idle)",
+  "note": "kolana 160/164° → 178/180°"
+ },
+ {
+  "file": "reports/U09/unity/anim_audit/ba_avatar_Boss_CombatStance.png",
+  "cat": "comparisons",
+  "title": "DS · Avatar przed/po (Boss_CombatStance)",
+  "note": "ten sam klip"
  }
 ]

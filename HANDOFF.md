@@ -15,7 +15,9 @@
 - `8f106b3` (8: 16 animacji bossa);
 - `cdefa3f` (9: testy regresji HumanMale i DS, poprawka IK miecza wbitego);
 - `41c9eed` (10: DS na tronie, BossIntroSequence, głos B w scenie);
-- następny commit: korekta integracji raportowania (Mr. Mak, jeden generator, REVIEW.zip INTERIM).
+- `0c3d673` (korekta raportowania: Mr. Mak, jeden generator, REVIEW.zip INTERIM);
+- `f141b52` (11: audyt animacji, AvatarTPose dla DS, decyzje właściciela);
+- `5184af7` (12: peleryna V3 A/B, usunięty blok między nogami, rig v3).
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
@@ -49,8 +51,21 @@
   - paczka INTERIM: `exports/review/DUNGEON_SOVEREIGN_U09_REVIEW.zip` + `_VIDEOS.zip`;
   - nowy plik `SESSION_BOOTSTRAP.md`.
 
+- **Korekta krytyczna animacji (decyzje właściciela 09.12: DS-CAPE-V2 i DS-ANIMATION mają REJECT_ART):**
+  - przyczyny i naprawy opisane w `docs/ANIMATION_AUDIT.md` (sekcja U09);
+  - `AvatarTPose` (Editor): referencja Avatara w pozie T, bez ruszania siatki;
+  - rig v3 (`SK_DeathSovereign_v3_Rig.fbx`, `--cape-v3 1`);
+  - prefaby `PF_U09_DeathSovereign_v3` (A: `CapeChain`) i `_v3_ClothB` (B: `CapeClothRig`, Unity Cloth);
+  - scena A/B `Scenes/Lab/U09_CapeAB.unity`; skrypt `tools/unity/u09/U09CapeAB.cs` (Build / Setup / Measure / Record);
+  - dane `reports/U09/data/cape_v3_ab.json`; filmy i plansze `reports/U09/unity/cape_v3/`.
+  - Scena tronu wciąż używa DS v2. Podmiana na v3 nastąpi po wyborze A/B przez właściciela i po animacjach V2.
+
 ## Do zrobienia (statusy: `reports/U09/intel/requirements.json`)
-- **DS:** odbiór artystyczny klipów i peleryny. Znane problemy są opisane w U09-CHR-DS.
+- **DS animacje V2 (blokada: źródło ruchu):**
+  - właściciel pobiera Quaternius UAL 1 i 2 Standard (CC0, itch.io, 0 USD) oraz opcjonalnie Mixamo Great Sword Pack, siadanie, wstawanie, mowę i rzucanie czarów;
+  - potem retarget na Avatar v3 z korektą per klip;
+  - następnie AvatarTPose dla ras (per rodzina) i Quality Gate DS/Warrior/Mage.
+- **DS:** wybór peleryny A/B i odbiór artystyczny należą do właściciela.
 - **Legendy, moby i elity, ekwipunek modułowy, poprawki ras.** Nie ruszać WIP Dwarf/Troll (niezacommitowane pliki właściciela).
 - **Głosy i dialogi PL/EN.**
 - **Środowisko:**

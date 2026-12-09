@@ -70,5 +70,29 @@
   "alternatives": "GDQ-U09-1",
   "consequences": "odchylenie od planszy",
   "systems": "art"
+ },
+ {
+  "id": "U09-D-INT",
+  "date": "2026-12-09",
+  "sprint": "U09",
+  "desc": "Przegląd pośredni GD: DS-RIG ACCEPT_TECH, HUMANMALE ACCEPT_TECH, GD-ENV-001/002/003 REVISE, GD-ENV-004 ACCEPT_DIRECTION/POLISH, MONUMENTS ACCEPT_DIRECTION, REPORTING REVISE_DATA_CONSISTENCY",
+  "author": "Game Director + właściciel",
+  "status": "zatwierdzona",
+  "why": "przegląd pośredni U09",
+  "alternatives": "",
+  "consequences": "zapis w docs/DECISIONS.md",
+  "systems": "środowisko, postacie, raportowanie"
+ },
+ {
+  "id": "U09-D-ANIM",
+  "date": "2026-12-09",
+  "sprint": "U09",
+  "desc": "Korekta krytyczna: DS-CAPE-V2 REJECT_ART/REWORK, DS-ANIMATION REJECT_ART, DS-SWORD REVISE, CHARACTER-ANIMATIONS GLOBAL_REVIEW, ANIMATION_PIPELINE REWORK; Quality Gate DS/Warrior/Mage",
+  "author": "Game Director + właściciel",
+  "status": "zatwierdzona",
+  "why": "jakość animacji i peleryny niewystarczająca",
+  "alternatives": "",
+  "consequences": "zapis w docs/DECISIONS.md",
+  "systems": "animacje, peleryna, pipeline"
  }
 ]
