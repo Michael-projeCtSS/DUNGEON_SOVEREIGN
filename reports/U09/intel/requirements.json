@@ -141,8 +141,8 @@
   "commits": [],
   "evidence": "reports/U09/unity/ds_rig/ds_rig_sheet_{q34,side}.png, ds_rig_v1_playmode_combat.mp4 (Play Mode, 12 s: chód, Attack, Cast, Hit), ds_playmode_contact.png, ds_rig_v1_anim.mp4 (kroki Animatora w edytorze), failed_side_cape_rule.png ; reports/U09/unity/ds_weapon/ds_weapon_{before,after}.png ; reports/U09/unity/ds_v2/ds_v2_playmode_combat.mp4 + ds_v2_playmode_contact.png ; reports/U09/review/DS_rig/layers_*.png ; reports/U09/unity/ds_boss_anim/ds_boss_reel_playmode.mp4 + ds_boss_reel_contact.png + Boss_*_sheet.png",
   "tests": "Avatar valid=True human=True; wagi: 0 nieprzypisanych z 125661 wierzchołków; render 7 stanów × 4 fazy; wideo Play Mode 360 klatek (FrameRecorder)",
-  "limits": "Peleryna zlana z siatką TRELLIS: fałduje i przenika przy Attack/Cast; klipy UndeadMale nie są dedykowane dla bossa; brak głosu B w scenie; dłoń kompromisowo przesunięta (Unity odrzuca nadgarstek y=-0,46).",
-  "remaining": "osobna siatka peleryny z kośćmi, klipy bossa, głos B",
+  "limits": "Klipy bossa to pierwszy przebieg pozycji kluczowych (ART REVIEW REQUIRED); krawędź peleryny przy barku lekko unosi się z ramieniem w Cast (oryginalna geometria nad pięścią, celowo nietknięta); z przodu między nogami widoczny ciemny blok wsuniętej powłoki ciała.",
+  "remaining": "Odbiór artystyczny 16 klipów i peleryny; ewentualny polish pozycji; cloth tylko do cinematiców (opcjonalnie).",
   "deps": "kolejność sprintu"
  },
  {
@@ -213,14 +213,14 @@
   "goal": "Głosy i dialogi PL/EN",
   "scope": "nowe postacie, dialogi",
   "priority": "P2",
-  "status": "NOT STARTED",
-  "work": "",
+  "status": "PARTIAL",
+  "work": " | Checkpoint 10: profil B DS w prawdziwej scenie tronu: BossIntroSequence (siedzi → wstaje → DS2_INTRO_01 CINEMATIC → aura + DS2_PHASE_01 POWER + rozbłysk światła → przywołanie → gardą), PL i EN; muzyka z wyciszaniem pod głosem (OST lokalnie).",
   "files": [],
   "commits": [],
-  "evidence": "",
+  "evidence": " | reports/U09/unity/throne_demo/ds_throne_demo_{EN,PL}_voice.mp4 (Play Mode; audio zmiksowane offline wg tej samej osi czasu); wersja z muzyką tylko w .local (prawa nieustalone)",
   "tests": "",
   "limits": "Odsłuch tylko przez człowieka",
-  "remaining": "całość",
+  "remaining": "Kontynuacja głosów legend i ras PL/EN; odsłuch człowieka (NOT RUN); muzyka w paczce po potwierdzeniu praw",
   "deps": "postacie"
  },
  {
@@ -249,13 +249,13 @@
   "scope": "25 sekcji, generator, ZIP",
   "priority": "P0",
   "status": "IN PROGRESS",
-  "work": "docs/REPORTING_STANDARD.md, tools/report_intel.py, inwentarz Unity, dane intel",
+  "work": "docs/REPORTING_STANDARD.md, tools/report_intel.py, inwentarz Unity, dane intel | Korekta integracji: zakładka U09 i karta z 21 sekcjami w Mr. Mak (publish-workspace), oceny grafik/kategorii i decyzje GD w REPORT.html, tabele bez zagnieżdżonego przewijania, raport INTERIM, jeden generator --all (Mr. Mak + HTML + MD/JSON/CSV + ZIP + statystyki kumulatywne).",
   "files": [
    "tools/report_intel.py",
    "tools/unity/u09/U09Inventory.cs"
   ],
   "commits": [],
-  "evidence": "reports/U09/package/REPORT.html",
+  "evidence": "reports/U09/package/REPORT.html | exports/review/DUNGEON_SOVEREIGN_U09_REVIEW.zip; workspace/workspace.json (dungeon-sovereign-u09); reports/history/cumulative/",
   "tests": "generacja bez błędów",
   "limits": "Część sekcji NOT RUN do końca sprintu",
   "remaining": "integracja z export-review, wideo, wydajność",
@@ -281,14 +281,14 @@
   "goal": "Testy i paczka",
   "scope": "test-unity.ps1, koszty, paczka GD",
   "priority": "P0",
-  "status": "NOT STARTED",
-  "work": "",
+  "status": "PARTIAL",
+  "work": "Testy regresji PlayMode: HumanMale_IdleWalkRun_LegsStayCorrect i DeathSovereign_BossMarchGuardAndPlantedSword (2/2 PASS, 15,7 s); walidacja paczki REVIEW (CRC, SHA-256, odnośniki, prywatne dane, odtwarzanie mediów w przeglądarce).",
   "files": [],
   "commits": [],
-  "evidence": "",
+  "evidence": "Assets/DungeonSovereign/Tests/PlayMode/U09CharacterRegressionPlayTests.cs; exports/review/DUNGEON_SOVEREIGN_U09_REVIEW.zip",
   "tests": "NOT RUN",
   "limits": "",
-  "remaining": "na zamknięciu",
+  "remaining": "Pełny tools/test-unity.ps1 na koniec sprintu; build standalone; wydajność 5/40 jednostek.",
   "deps": ""
  }
 ]

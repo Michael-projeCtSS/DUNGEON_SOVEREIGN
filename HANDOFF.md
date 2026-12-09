@@ -10,7 +10,12 @@
 - `8ca461a` (3: standard raportowania);
 - `2d7e865` (4: atmosfera);
 - `493fd8d` (5: rig DS);
-- `3fd9bdc` (6: wideo Play Mode).
+- `3fd9bdc` (6: wideo Play Mode);
+- `897e7e9` (7: peleryna DS v2, greatsword v2, WeaponGrip IK);
+- `8f106b3` (8: 16 animacji bossa);
+- `cdefa3f` (9: testy regresji HumanMale i DS, poprawka IK miecza wbitego);
+- `41c9eed` (10: DS na tronie, BossIntroSequence, głos B w scenie);
+- następny commit: korekta integracji raportowania (Mr. Mak, jeden generator, REVIEW.zip INTERIM).
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
@@ -32,11 +37,20 @@
 - **HumanMale:** wideo Play Mode potwierdza poprawne nogi. Zgięcie z U08 było artefaktem próbkowania edytora.
 - **Git:** audyt sekretów w historii (wynik w intel U09-GIT). Historii nie przepisywano, zgodnie z decyzją właściciela.
 
+- **Death Sovereign v2 (addendum):**
+  - osobna peleryna na kościach (CapeSpring);
+  - greatsword v2 z gripem, socketem i IK dwóch rąk (WeaponGrip, tryb Curve sterowany krzywymi klipów);
+  - 16 dedykowanych klipów `Boss_*` + `Boss_Locomotion`;
+  - DS siedzi na tronie w `U09_ThroneOfEternalWinter`; `BossIntroSequence`: wstaje → kwestia → moc → przywołanie, PL/EN.
+  - Wideo: `reports/U09/unity/{ds_v2,ds_boss_anim,throne_demo}/`. Wersja z muzyką tylko w `.local/u09/throne_demo/` (prawa nieustalone).
+- **Testy regresji PlayMode:** `U09CharacterRegressionPlayTests` 2/2 PASS.
+- **Raportowanie (korekta właściciela):**
+  - `python tools/report_intel.py U09 --all` aktualizuje Mr. Mak (zakładka U09 + karta z 21 sekcjami), REPORT.html, MD/JSON/CSV, ZIP i `reports/history/cumulative/`;
+  - paczka INTERIM: `exports/review/DUNGEON_SOVEREIGN_U09_REVIEW.zip` + `_VIDEOS.zip`;
+  - nowy plik `SESSION_BOOTSTRAP.md`.
+
 ## Do zrobienia (statusy: `reports/U09/intel/requirements.json`)
-- **DS:**
-  - osobna siatka peleryny z kośćmi (obecnie zlana z TRELLIS, fałduje przy Attack/Cast);
-  - klipy bossa;
-  - głos B w scenie.
+- **DS:** odbiór artystyczny klipów i peleryny. Znane problemy są opisane w U09-CHR-DS.
 - **Legendy, moby i elity, ekwipunek modułowy, poprawki ras.** Nie ruszać WIP Dwarf/Troll (niezacommitowane pliki właściciela).
 - **Głosy i dialogi PL/EN.**
 - **Środowisko:**
@@ -48,8 +62,8 @@
 - **Zamknięcie sprintu:**
   1. czysta scena → `tools/test-unity.ps1`;
   2. `python tools/cost_tracking/cost_report.py --current U09`;
-  3. `report_intel.py U09`;
-  4. `publish-workspace.py --finalize U09`;
+  3. `python tools/report_intel.py U09 --all` (zdejmij `report_stage` INTERIM w `intel/summary.json`);
+  4. sprawdzenie ZIP i zakładki w Mr. Mak;
   5. pełny HANDOFF;
   6. `session.py end claude`.
 

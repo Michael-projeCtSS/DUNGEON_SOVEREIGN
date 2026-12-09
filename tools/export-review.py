@@ -186,6 +186,8 @@ def verify(path):
             raise ValueError('Niepoprawne CRC')
         names=z.namelist()
         records=json.loads(z.read('MANIFEST.json'))['files']
+        # films split into the companion archive are referenced in place: unpacked into the same folder, they play in the report
+        companion=set(json.loads(z.read('VIDEO_COMPANION.json'))['files']) if 'VIDEO_COMPANION.json' in names else set()
         if len(set(names))!=len(names) or set(names)!={r['path'] for r in records}|{'MANIFEST.json'}:
             raise ValueError('Manifest różni się od zawartości ZIP')
         for rec in records:
@@ -201,7 +203,7 @@ def verify(path):
                 for ref in refs(text,suffix):
                     if local(ref):
                         target=posixpath.normpath(posixpath.join(posixpath.dirname(name),unquote(urlsplit(ref).path)))
-                        if target not in names:
+                        if target not in names and target not in companion:
                             raise ValueError('Brak zależności '+ref)
                     elif ref.startswith('#'):
                         parser=Links()
@@ -244,23 +246,23 @@ def main():
         base=Path(tmp)/(name+'.zip')
         build(base,payload,tag)
         archives=[base]
-        movies={k:v for k,v in payload.items() if k.startswith(('videos/','media/videos/'))}
+        movies={k:v for k,v in payload.items() if k.startswith(('videos/','media/')) and k.lower().endswith(('.mp4','.webm'))}
         if base.stat().st_size>LIMIT and movies:
             companion=Path(tmp)/(name+'_VIDEOS.zip')
             build(companion,movies,tag)
             for k in movies:
                 del payload[k]
             contents=payload[entry].decode()
-            notice=f'<p>Nagranie w osobnym archiwum {companion.name}. Po rozpakowaniu otwórz plik w katalogu videos.</p>'
+            notice=(f'<p class="note">Nagranie w osobnym archiwum {companion.name}. Rozpakuj oba archiwa do tego samego folderu, '
+                    'wtedy film odtworzy się tutaj.</p>')
             for media in movies:
-                contents=re.sub(r'<video\b[^>]*\bsrc="'+re.escape(media)+r'"[^>]*>\s*</video>',notice,contents,flags=re.I)
+                contents=re.sub(r'(<video\b[^>]*\bsrc="'+re.escape(media)+r'"[^>]*>\s*</video>)',lambda m:m[1]+notice,contents,flags=re.I)
             payload[entry]=contents.encode()
             if 'report.json' in payload:
                 portable=json.loads(payload['report.json'])
                 portable['video_companion']={'archive':companion.name,'files':list(movies)}
                 payload['report.json']=dump(portable)
-            else:
-                payload['VIDEO_COMPANION.json']=dump({'archive':companion.name,'files':list(movies)})
+            payload['VIDEO_COMPANION.json']=dump({'archive':companion.name,'files':list(movies)})
             build(base,payload,tag)
             archives=[companion,base]
         for archive in archives:

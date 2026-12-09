@@ -61,6 +61,8 @@ Każdy raport sprintu i korekty spełnia `docs/REPORTING_STANDARD.md`.
   - Dane automatyczne: manifest, git, koszty, GPU, testy, inwentarz Unity.
   - Dane ręczne: `reports/<Uxx>/intel/*.json`.
 - **Wynik:** `reports/<Uxx>/package/` z REPORT.html (21 zakładek), plikami 00–13 *.md, data/, media/, tests/, documentation/ i PACKAGE_MANIFEST.json, oraz migawka `reports/history/<Uxx>.json`. `--finalize` pakuje ją do `DUNGEON_SOVEREIGN_<Uxx>_REVIEW.zip`.
+- **Jedno polecenie, jedne dane:** `python tools/report_intel.py <Uxx> --all` aktualizuje zakładkę sprintu w Mr. Mak, REPORT.html, MD/JSON/CSV, `DUNGEON_SOVEREIGN_<Uxx>_REVIEW.zip` i statystyki kumulatywne. Nie twórz drugiego systemu raportowania; raport pośredni oznacz `report_stage: INTERIM / IN PROGRESS`.
+- **Obowiązek stały:** każdy sprint i istotny checkpoint musi umożliwiać wygenerowanie aktualnego raportu i paczki REVIEW. Formalne zakończenie sprintu wymaga: aktualnego raportu w Mr. Mak, samodzielnego raportu HTML, kompletnego REVIEW.zip, rozliczenia wymagań, rozliczenia tokenów w PLN, wyników testów i aktualnego handoffu. Weryfikuj realnie (zakładka w Mr. Mak, sekcje, obrazy, filmy, audio, rozpakowanie ZIP, ścieżki względne, brak prywatnych danych).
 - **Statusy:** COMPLETE / PARTIAL / IN PROGRESS / NOT STARTED / BLOCKED / FAILED / TECHNICAL PLACEHOLDER / ART REVIEW REQUIRED / ACCEPT_TECH / ACCEPT_ART. ACCEPT_ART nadaje tylko właściciel.
 - **Stan projektu:** dojrzałość obszarów w skali 0–6, bez procentów.
 - **Brak danych:** NOT AVAILABLE, brak pomiaru: NOT RUN, szacunek: ESTIMATE z metodą.

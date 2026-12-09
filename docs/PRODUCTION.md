@@ -2,12 +2,15 @@
 
 > **Unity (U00, 07.12.2026).** Iteracje Unity mają identyfikatory U01, U02… Raport: `reports/Uxx/report.json` → `python tools/report.py reports/Uxx/report.json` → `python tools/publish-workspace.py --finalize Uxx` (karta Mr. Mak i paczka `exports/review/DUNGEON_SOVEREIGN_Uxx_REVIEW.zip`). Dowody silnika: `tools/test-unity.ps1` oraz natywne ujęcia URP z `RaceStagingBuilder.CaptureAll` lub `unity command capture game_view`. Pozostałe zasady procesu nie zależą od silnika.
 > **Production Intelligence (U09+, standard stały).**
-> - Raport sprintu Unity powstaje w `docs/REPORTING_STANDARD.md`:
->   1. `python tools/report_intel.py Uxx`;
->   2. wynik trafia do `reports/Uxx/package/REPORT.html`;
->   3. wynik pakuje `python tools/publish-workspace.py --finalize Uxx`.
-> - Gdy pakiet istnieje, `tools/export-review.py` pakuje go w miejsce starego index.html.
-> - Stary generator `tools/report.py` (karty Mr. Mak, wybory wariantów) pozostaje do kart decyzji.
+> - Raport sprintu Unity powstaje według `docs/REPORTING_STANDARD.md` jednym poleceniem `python tools/report_intel.py Uxx --all`. Z tych samych danych (`reports/Uxx/intel/*.json` + dane automatyczne) powstają:
+>   1. zakładka Uxx w karcie Dungeon Sovereign oraz karta sprintu z 21 sekcjami w Mr. Mak (`publish-workspace.py` kopiuje `reports/Uxx/package/` do `workspace/`);
+>   2. samodzielny `reports/Uxx/package/REPORT.html` z ocenami grafik, modeli i kategorii (ACCEPT / REVISE / REJECT / MIX, ocena 1–5, uwagi), decyzjami GD i eksportem JSON;
+>   3. pliki MD (00–14), JSON i CSV;
+>   4. `exports/review/DUNGEON_SOVEREIGN_Uxx_REVIEW.zip` ze sprawdzeniem CRC, SHA-256, odnośników i prywatnych danych (filmy ponad 50 MB w `_VIDEOS.zip`, odtwarzane w raporcie po rozpakowaniu obu archiwów w tym samym folderze);
+>   5. statystyki kumulatywne `reports/history/` (migawka sprintu i `cumulative/project_cumulative.{json,csv}`).
+> - Nie utrzymuj drugiej, ręcznej wersji raportu. Eksport jest możliwy na każdym etapie sprintu; raport pośredni oznacz `"report_stage": "INTERIM / IN PROGRESS"` w `intel/summary.json`.
+> - **Obowiązek stały (od korekty U09):** każdy sprint i istotny checkpoint musi dać się wyeksportować tym poleceniem. Formalne zamknięcie sprintu wymaga: aktualnego raportu w Mr. Mak, samodzielnego REPORT.html, kompletnego REVIEW.zip, rozliczenia wymagań, rozliczenia tokenów w PLN, wyników testów i aktualnego HANDOFF.md.
+> - Stary generator `tools/report.py` obsługuje wyłącznie archiwalne raporty sprzed U09 (karty pozostają dostępne w Mr. Mak).
 
 ## Decyzje w raporcie i Workspace
 

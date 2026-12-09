@@ -30,7 +30,13 @@ Obowiązuje od U09 (decyzja właściciela z 09.12.2026), na stałe, dla Claude C
 - **Prywatność.** Żadnych ścieżek lokalnych, adresów e-mail ani loginów. Materiały o nieustalonych prawach tylko lokalnie. Generator zamienia ścieżki profilu na `<LOCAL>`, a export-review odrzuca paczkę z danymi prywatnymi.
 
 ## Jeden mechanizm dla obu agentów
-`python tools/report_intel.py <Uxx>` (opcja `--no-media` daje szybki podgląd danych).
+`python tools/report_intel.py <Uxx>` (opcja `--no-media` daje szybki podgląd danych). `--all` (= `--publish --zip`) z tych samych danych dodatkowo aktualizuje zakładkę sprintu i kartę z 21 sekcjami w Mr. Mak (`tools/publish-workspace.py`), tworzy i weryfikuje `exports/review/DUNGEON_SOVEREIGN_<Uxx>_REVIEW.zip` (`tools/export-review.py`). Zawsze aktualizuje też statystyki kumulatywne w `reports/history/cumulative/`. Etap raportu: `report_stage` w `intel/summary.json` albo `--stage` (np. `INTERIM / IN PROGRESS`), widoczny w banerze, tytule karty i danych.
+
+**Interfejs REPORT.html:**
+- tabele z wyborem kolumn, rozwijaniem wierszy, filtrem, sortowaniem i stronicowaniem (bez zagnieżdżonego przewijania);
+- galeria z filtrami kategorii i powiększaniem;
+- karty „Oceń” (ACCEPT / REVISE / REJECT / MIX, ocena 1–5, uwagi) przy obrazach, filmach, nagraniach i planszach lokacji, decyzje dla całych kategorii, wybór wariantów w pytaniach GD;
+- panel „Decyzje i oceny” zapisuje stan w przeglądarce i eksportuje JSON (kopiuj do rozmowy / pobierz). Import do `docs/DECISIONS.md` wykonuje agent po potwierdzeniu właściciela.
 
 **Dane automatyczne:**
 - art/manifest.json;

@@ -10,6 +10,10 @@ Missing data is written as NOT AVAILABLE; a measurement not performed as NOT RUN
 
 python tools/report_intel.py U09            # build the package
 python tools/report_intel.py U09 --no-media # data + documents only (fast)
+python tools/report_intel.py U09 --all      # package + Mr. Mak tab (publish-workspace) + DUNGEON_SOVEREIGN_U09_REVIEW.zip (export-review)
+The same data feed the Mr. Mak tab, the standalone REPORT.html, the MD/JSON/CSV files, the ZIP and reports/history (cumulative stats):
+there is no second report. Any moment of a sprint can be exported; intel/summary.json "report_stage" (e.g. INTERIM / IN PROGRESS)
+or --stage marks an interim package.
 """
 import argparse
 import csv
@@ -37,7 +41,105 @@ TABS = [('exec', 'Executive Summary'), ('sprint', 'Sprint Progress'), ('global',
         ('anim', 'Animation'), ('audio', 'Voice & Audio'), ('gameplay', 'Gameplay'), ('perf', 'Performance'),
         ('prod', 'Production Analytics'), ('cost', 'Cost Tracking'), ('tech', 'Technical Architecture'), ('qa', 'QA'),
         ('risk', 'Risk Register'), ('lore', 'Lore & World'), ('dec', 'Decisions'), ('gd', 'Game Director Review'), ('next', 'Next Sprint')]
+# evidence folder -> gallery category (reports/<S>/unity/<folder>, reports/<S>/review/<folder>)
+FOLDER_CAT = {'ds_weapon': 'comparisons', 'ds_boss_anim': 'animations', 'ds_rig': 'animations', 'ds_v2': 'animations', 'hm_play': 'animations',
+              'throne_demo': 'videos', 'DS_rig': 'characters', 'DS_anim': 'animations', 'lineup': 'characters'}
 PRIVATE = re.compile(r'(?i)[a-z]:[\\/]+users[\\/]+(?!public[\\/])[^\\/"\s]+|/c/users/(?!public/)[^/"\s]+')
+
+
+PAGE_CSS = r'''
+:root{--bg:#0e1016;--pn:#161a24;--ln:#262c3a;--tx:#dfe3ee;--mu:#8d96ab;--ac:#8fa6ff}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);display:flex}
+nav{width:240px;flex:none;min-height:100vh;background:var(--pn);border-right:1px solid var(--ln);position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto;padding:12px 0}
+nav h1{font-size:15px;margin:4px 16px 12px}nav a{display:block;padding:5px 16px;color:var(--mu);text-decoration:none}nav a.on,nav a:hover{color:#fff;background:#222a3c}
+main{flex:1;min-width:0;padding:18px 26px 80px;max-width:1600px}.tab{display:none}.tab.on{display:block}h2{margin-top:0}h3{margin-top:26px;color:#c9d2ff}
+.stage{background:#3a2c0c;border:1px solid #8a6a1c;color:#ffd27a;padding:8px 14px;margin:0 0 14px;font-weight:600}
+.tw{margin:8px 0 18px}.tb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.tx{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border:1px solid var(--ln);padding:5px 7px;vertical-align:top;text-align:left}th{background:#1d2230;cursor:pointer;white-space:nowrap}
+td{min-width:70px;max-width:520px}td .c{max-height:7.6em;overflow:hidden;overflow-wrap:anywhere}tr.open td .c{max-height:none}
+td.more .c{-webkit-mask-image:linear-gradient(#000 70%,transparent)}tbody tr{cursor:pointer}tbody tr:hover{background:#141927}
+.hc{display:none}.pg{display:none}.flt{background:#10131b;border:1px solid var(--ln);color:var(--tx);padding:5px 8px;width:240px}.cnt{color:var(--mu);font-size:12px}
+.colbtn,.morebtn,.chip,.btn{background:#1d2230;color:var(--tx);border:1px solid var(--ln);padding:4px 10px;cursor:pointer}
+.cols{display:none;flex-wrap:wrap;gap:4px 12px;width:100%;font-size:12px;color:var(--mu)}.cols.on{display:flex}
+.na{color:#d39a6a}.note{color:var(--mu)}.meta{color:var(--mu)}.kpis{display:flex;flex-wrap:wrap;gap:10px}.kpi{background:var(--pn);border:1px solid var(--ln);padding:10px 14px;min-width:150px}
+.kpi b{display:block;font-size:20px;color:#fff}.kpi span{color:var(--mu);font-size:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin:8px 0 18px}.card{margin:0;background:var(--pn);border:1px solid var(--ln);display:flex;flex-direction:column}
+.card img{width:100%;display:block;cursor:zoom-in;aspect-ratio:16/10;object-fit:contain;background:#0a0c11}.card video{width:100%;display:block;background:#000}
+.card audio{width:100%;display:block}.aud{font-size:34px;text-align:center;color:var(--mu);padding:8px}
+.card figcaption{padding:6px 8px;font-size:12px;flex:1}img.wide{width:100%;cursor:zoom-in;border:1px solid var(--ln)}.chips{margin:8px 0}.chip{margin:2px}
+.chip.on{background:var(--ac);color:#000}.chart{width:100%;max-width:820px;background:var(--pn);border:1px solid var(--ln);margin:8px 0}.ct{fill:#fff;font-size:13px}.cx{fill:var(--mu);font-size:10px}.cv{fill:#fff;font-size:10px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9}#lb img{max-width:96vw;max-height:94vh}
+.q{border:1px solid var(--ln);padding:10px 14px;margin:10px 0;background:var(--pn)}pre{white-space:pre-wrap;color:var(--mu);font-size:11px}
+.rv{padding:4px 8px 8px;font-size:12px;border-top:1px solid var(--ln)}.rv summary{cursor:pointer;color:var(--ac)}.rv.set summary{color:#7ee08f}.rv.set summary::after{content:" ✓"}
+.rv select,.catv{background:#10131b;color:var(--tx);border:1px solid var(--ln);margin:4px 4px 0 0}.rv textarea,#gnotes,#payload{width:100%;background:#10131b;color:var(--tx);border:1px solid var(--ln);margin-top:4px}
+.catd{margin:8px 0}.catd label{display:inline-block;margin:4px 14px 4px 0}fieldset.gdq{border:1px solid var(--ln);margin:8px 0}fieldset.gdq label{margin-right:16px}
+#dbtn{position:fixed;right:18px;bottom:16px;z-index:8;background:var(--ac);color:#000;border:0;padding:9px 14px;font-weight:600;cursor:pointer}
+#dpan{position:fixed;right:0;top:0;bottom:0;width:min(480px,96vw);background:var(--pn);border-left:1px solid var(--ln);z-index:10;padding:14px;overflow:auto;display:none}#dpan.on{display:block}
+.st-COMPLETE,.st-PASS,.st-ACCEPTTECH,.st-ACCEPTART{color:#7ee08f}.st-PARTIAL,.st-INPROGRESS,.st-ARTREVIEWREQUIRED{color:#ffd27a}.st-FAILED,.st-BLOCKED,.st-FAIL{color:#ff7a8a}
+@media (max-width:900px){body{display:block}nav{position:static;width:auto;min-height:0;max-height:none}.two{grid-template-columns:1fr}}
+'''
+PAGE_JS = r'''
+const tabs=[...document.querySelectorAll('.tab')],links=[...document.querySelectorAll('nav a')];
+function show(id){if(!tabs.some(t=>t.id===id))id='exec';tabs.forEach(t=>t.classList.toggle('on',t.id===id));links.forEach(a=>a.classList.toggle('on',a.dataset.tab===id));window.scrollTo(0,0);}
+links.forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.tab);history.replaceState(null,'','#'+a.dataset.tab);});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));show((location.hash||'#exec').slice(1));
+// tables: column chooser, clamp + expand on click, paging over 50 rows, filter, sort
+const PAGE=50;
+document.querySelectorAll('table.sortable').forEach(t=>{
+  const hide=new Set((t.dataset.hide||'').split(',').filter(x=>x!=='').map(Number)),ths=[...t.tHead.rows[0].cells],w=t.closest('.tw'),box=w.querySelector('.cols'),btn=w.querySelector('.colbtn');
+  const apply=()=>{[...t.rows].forEach(r=>[...r.cells].forEach((c,i)=>c.classList.toggle('hc',hide.has(i))));btn.textContent='Kolumny ('+(ths.length-hide.size)+'/'+ths.length+')';mark();};
+  ths.forEach((th,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!hide.has(i);c.onchange=()=>{c.checked?hide.delete(i):hide.add(i);apply();};l.append(c,' '+th.textContent);box.append(l);});
+  btn.onclick=()=>box.classList.toggle('on');
+  const rows=[...t.tBodies[0].rows];
+  const page=()=>{rows.forEach((r,i)=>r.classList.toggle('pg',!w.dataset.all&&i>=PAGE));};
+  if(rows.length>PAGE){const b=document.createElement('button');b.className='morebtn';b.textContent='Pokaż wszystkie ('+rows.length+')';b.onclick=()=>{w.dataset.all=1;page();b.remove();mark();};w.append(b);}
+  page();
+  t.tBodies[0].addEventListener('click',e=>{if(e.target.closest('a,select,textarea,input,button,audio,video'))return;const r=e.target.closest('tr');if(r)r.classList.toggle('open');});
+  ths.forEach((th,k)=>th.onclick=()=>{const asc=th.dataset.o!=='a';th.dataset.o=asc?'a':'d';
+    rows.sort((x,y)=>{const p=x.cells[k].textContent,q=y.cells[k].textContent,n=parseFloat(p.replace(/[^0-9.-]/g,'')),m=parseFloat(q.replace(/[^0-9.-]/g,''));
+    return (isNaN(n)||isNaN(m)?p.localeCompare(q,'pl'):n-m)*(asc?1:-1);}).forEach(r=>t.tBodies[0].appendChild(r));page();});
+  apply();
+});
+function mark(){document.querySelectorAll('.tab.on td').forEach(td=>{const c=td.firstElementChild;if(c)td.classList.toggle('more',c.scrollHeight>c.clientHeight+2);});}
+links.forEach(a=>a.addEventListener('click',()=>setTimeout(mark,30)));setTimeout(mark,60);
+document.querySelectorAll('.flt').forEach(i=>i.oninput=()=>{const q=i.value.toLowerCase(),t=document.getElementById(i.dataset.t),full=!t.closest('.tw').querySelector('.morebtn');
+  [...t.tBodies[0].rows].forEach((r,n)=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';r.classList.toggle('pg',!q&&!full&&n>=PAGE);});});
+const lb=document.getElementById('lb');document.querySelectorAll('.card img,img.wide').forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display='flex';});lb.onclick=()=>lb.style.display='none';
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+  document.querySelectorAll('#gal .card').forEach(f=>f.style.display=(c.dataset.cat==='wszystkie'||f.dataset.cat===c.dataset.cat)?'':'none');});
+// owner's decisions and ratings: kept in localStorage, exported as JSON (copy to the conversation or download)
+const S=document.body.dataset.sprint,KEY='ds-review-'+S,st={reviews:{},categories:{},decisions:{},notes:''};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in st)if(o[k]!==undefined)st[k]=o[k];}catch(e){}
+const pl=document.getElementById('payload'),nd=document.getElementById('ndec'),stl=document.getElementById('dstat');
+function payload(){return{report:document.title,sprint:S,stage:document.body.dataset.stage,created_at:new Date().toISOString(),
+  decisions:Object.entries(st.decisions).filter(e=>e[1]).map(([group,choice])=>({group,choice})),
+  categories:Object.entries(st.categories).filter(e=>e[1]).map(([category,verdict])=>({category,verdict})),
+  reviews:Object.entries(st.reviews).filter(e=>e[1].verdict||e[1].score||e[1].notes).map(([id,v])=>Object.assign({id},v)),notes:st.notes};}
+function save(){const p=payload();pl.value=JSON.stringify(p,null,2);nd.textContent=p.decisions.length+p.categories.length+p.reviews.length;stl.textContent='';
+  try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function sync(id,src){const v=st.reviews[id]||{};document.querySelectorAll('.rv').forEach(d=>{if(d.dataset.id!==id)return;
+  if(d!==src){d.querySelector('.vd').value=v.verdict||'';d.querySelector('.sc').value=v.score||'';d.querySelector('.nt').value=v.notes||'';}
+  d.classList.toggle('set',!!(v.verdict||v.score||v.notes));});}
+document.querySelectorAll('.rv').forEach(d=>{const id=d.dataset.id,upd=()=>{st.reviews[id]={title:d.dataset.title,cat:d.dataset.cat,verdict:d.querySelector('.vd').value,
+  score:d.querySelector('.sc').value,notes:d.querySelector('.nt').value};sync(id,d);save();};
+  d.querySelectorAll('select').forEach(x=>x.addEventListener('change',upd));d.querySelector('textarea').addEventListener('input',upd);});
+Object.keys(st.reviews).forEach(id=>sync(id,null));
+document.querySelectorAll('.catv').forEach(s=>{s.value=st.categories[s.dataset.cat]||'';s.onchange=()=>{st.categories[s.dataset.cat]=s.value;save();};});
+document.querySelectorAll('fieldset.gdq input[type=radio]').forEach(r=>{if(st.decisions[r.name]===r.value)r.checked=true;r.onchange=()=>{st.decisions[r.name]=r.value;save();};});
+document.querySelectorAll('fieldset.gdq .clear').forEach(b=>b.onclick=()=>{b.closest('fieldset').querySelectorAll('input').forEach(i=>{i.checked=false;delete st.decisions[i.name];});save();});
+const gn=document.getElementById('gnotes');gn.value=st.notes||'';gn.oninput=()=>{st.notes=gn.value;save();};
+document.getElementById('dbtn').onclick=()=>document.getElementById('dpan').classList.toggle('on');
+document.getElementById('dclose').onclick=()=>document.getElementById('dpan').classList.remove('on');
+document.getElementById('dcopy').onclick=async()=>{pl.focus();pl.select();try{await navigator.clipboard.writeText(pl.value);stl.textContent='Skopiowano. Wklej treść do rozmowy.';}
+  catch(e){let ok=false;try{ok=document.execCommand('copy');}catch(_){}stl.textContent=ok?'Skopiowano. Wklej treść do rozmowy.':'Treść zaznaczona: Ctrl+C i wklej do rozmowy.';}};
+document.getElementById('dsave').onclick=()=>{const u=URL.createObjectURL(new Blob([pl.value],{type:'application/json'})),a=document.createElement('a');
+  a.href=u;a.download='director-decisions-'+S+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+  stl.textContent='Zlecono pobranie. Jeśli plik jest niewidoczny, użyj „Kopiuj do rozmowy”.';};
+document.getElementById('dclear').onclick=()=>{if(!confirm('Wyczyścić wszystkie oceny tego raportu?'))return;st.reviews={};st.categories={};st.decisions={};st.notes='';
+  try{localStorage.removeItem(KEY);}catch(e){}location.reload();};
+save();
+'''
 
 
 # ------------------------------------------------------------------ io helpers
@@ -305,13 +407,58 @@ def esc(v):
     return s
 
 
+# columns hidden by default in wide tables (the reader re-enables them with "Kolumny"); long cells are clamped, a click on a row expands it
+LOW_COLS = {'files', 'commits', 'deps', 'tests', 'scope', 'license', 'source', 'retarget', 'root_motion', 'versions', 'consequences', 'alternatives',
+            'systems', 'utc', 'sessions', 'cache_write_5m', 'cache_write_1h', 'colliders', 'tex_max', 'scenes', 'materials', 'lods', 'skeleton',
+            'deform', 'foot_contact', 'setpass', 'gc', 'load_s', 'cpu_ms', 'gpu_ms', 'low1', 'fps_median', 'batches', 'effects', 'animated',
+            'vram_peak_gb', 'commit_free_before_gb', 'temp_max_c', 'energy_wh', 'artifacts', 'attempts', 'engine', 'true_peak', 'author', 'priority'}
+MAX_VISIBLE = 8
+
+
 def table(rows, cols, tid, caption=''):
     if not rows:
         return f'<p class="na">{NA}{(": " + html.escape(caption)) if caption else ""}</p>'
+    hidden = [i for i, (k, _) in enumerate(cols) if k in LOW_COLS] if len(cols) > MAX_VISIBLE else []
+    vis = [i for i in range(len(cols)) if i not in hidden]
+    hidden += vis[MAX_VISIBLE:]
     head = ''.join(f'<th data-k="{i}">{html.escape(label)}</th>' for i, (_, label) in enumerate(cols))
-    body = ''.join('<tr>' + ''.join(f'<td>{esc(r.get(k))}</td>' for k, _ in cols) + '</tr>' for r in rows)
-    return (f'<div class="tw"><input class="flt" placeholder="filtruj…" data-t="{tid}"><span class="cnt">{len(rows)} wierszy</span>'
-            f'<table id="{tid}" class="sortable"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+    body = ''.join('<tr>' + ''.join(f'<td><div class="c">{esc(r.get(k))}</div></td>' for k, _ in cols) + '</tr>' for r in rows)
+    return (f'<div class="tw"><div class="tb"><input class="flt" placeholder="filtruj…" data-t="{tid}"><span class="cnt">{len(rows)} wierszy</span>'
+            f'<button type="button" class="colbtn" data-t="{tid}">Kolumny ({len(cols) - len(set(hidden))}/{len(cols)})</button><span class="cols"></span></div>'
+            f'<div class="tx"><table id="{tid}" class="sortable" data-hide="{",".join(map(str, sorted(set(hidden))))}"><thead><tr>{head}</tr></thead>'
+            f'<tbody>{body}</tbody></table></div></div>')
+
+
+VERDICTS = ('ACCEPT', 'REVISE', 'REJECT', 'MIX')       # the same choices as the ART-xxx review boards (tools/art_review.py)
+
+
+def review(rid, title, cat):
+    """Owner's rating widget (verdict, 1–5 score, note) for one image / model / board; state lives in the decision panel."""
+    a = lambda v: html.escape(str(v), quote=True)
+    return (f'<details class="rv" data-id="{a(rid)}" data-title="{a(title)}" data-cat="{a(cat)}"><summary>Oceń</summary>'
+            '<select class="vd"><option value="">Bez decyzji</option>' + ''.join(f'<option>{v}</option>' for v in VERDICTS) + '</select>'
+            '<select class="sc"><option value="">ocena 1–5</option>' + ''.join(f'<option>{i}</option>' for i in range(1, 6)) + '</select>'
+            '<textarea class="nt" rows="2" placeholder="Co zachować lub poprawić?"></textarea></details>')
+
+
+def card(m):
+    """One media tile (image / video / audio) with the owner's rating widget."""
+    rel, title = m.get('rel'), m.get('title', '')
+    if rel and rel.endswith('.webp'):
+        media = f'<img loading="lazy" src="{rel}" alt="{html.escape(title, quote=True)}">'
+    elif rel and rel.endswith(('.mp4', '.webm')):
+        media = f'<video controls preload="metadata" src="{rel}"></video>'
+    elif rel and rel.endswith(('.mp3', '.ogg', '.wav')):
+        media = f'<div class="aud">♪</div><audio controls preload="none" src="{rel}"></audio>'
+    else:
+        media = f'<p class="na">{NA}: {html.escape(m.get("file", ""))}</p>'
+    return (f'<figure class="card" data-cat="{m["cat"]}">{media}<figcaption><b>{html.escape(title)}</b><br><small>{html.escape(m["cat"])} · '
+            f'{html.escape(m.get("note", ""))}</small></figcaption>{review(m.get("source") or m.get("file", title), title, m["cat"]) if rel else ""}</figure>')
+
+
+def cards(media, cats):
+    sel = [m for m in media if m['cat'] in cats]
+    return ('<div class="grid">' + ''.join(card(m) for m in sel) + '</div>') if sel else f'<p class="na">{NA}</p>'
 
 
 def bullets(items):
@@ -349,13 +496,18 @@ def build_media(sprint, pkg, intel, use_media):
         rel = f.relative_to(ROOT).as_posix()
         if rel not in seen:
             scene = f.parent.name
-            cat = ('failed_attempts' if f.stem.startswith('failed') else 'comparisons' if scene == 'compare'
-                   else 'animations' if scene.endswith('_rig') else 'characters' if 'party' in f.stem or 'lineup' in f.stem else 'environments')
+            cat = ('failed_attempts' if f.stem.startswith('failed') else 'comparisons' if scene == 'compare' or re.search(r'before|after|(^|_)ba_', f.stem)
+                   else FOLDER_CAT.get(scene) or ('animations' if scene.endswith('_rig') else 'characters' if 'party' in f.stem or 'lineup' in f.stem
+                                                 else 'environments'))
             auto.append(dict(file=rel, cat=cat, title=f'{scene} · {f.stem}', note='Unity URP, natywny render kamery (AgentScripts)'))
     for f in sorted((base / 'unity').rglob('*.mp4')):              # editor/Play Mode videos (frames joined with ffmpeg)
         rel = f.relative_to(ROOT).as_posix()
         if rel not in seen:
             auto.append(dict(file=rel, cat='videos', title=f'{f.parent.name} · {f.stem}', note='wideo z klatek Unity (metodę podaje intel/animations.json)'))
+    for f in sorted((base / 'review').glob('*/*.png')):             # Unity / Blender diagnostic boards next to the per-asset sheets
+        rel = f.relative_to(ROOT).as_posix()
+        if rel not in seen and f.is_file() and f.name != 'sheet.png' and f.parent.name in FOLDER_CAT:
+            auto.append(dict(file=rel, cat=FOLDER_CAT[f.parent.name], title=f'{f.parent.name} · {f.stem}', note='plansza diagnostyczna'))
     for f in sorted((base / 'review').glob('*/sheet.png')):
         rel = f.relative_to(ROOT).as_posix()
         if rel not in seen:
@@ -388,7 +540,14 @@ def build_media(sprint, pkg, intel, use_media):
             rel = f'media/{cat}/{stem}{ext}'
             if use_media:
                 (pkg / rel).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(src, pkg / rel)
+                ff = shutil.which('ffmpeg')
+                if ext in ('.mp4', '.m4v') and ff:      # web playback: index (moov) at the start, streams copied bit-exact
+                    r = subprocess.run([ff, '-y', '-loglevel', 'error', '-i', str(src), '-map', '0', '-c', 'copy', '-movflags', '+faststart', str(pkg / rel)],
+                                       capture_output=True, text=True)
+                    if r.returncode != 0:
+                        shutil.copy2(src, pkg / rel)
+                else:
+                    shutil.copy2(src, pkg / rel)
         out.append(dict(e, cat=cat, rel=rel, source=e['file']))
     return out
 
@@ -456,6 +615,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('sprint')
     ap.add_argument('--no-media', action='store_true')
+    ap.add_argument('--stage', help='etap raportu, np. "INTERIM / IN PROGRESS" albo FINAL (domyślnie intel/summary.json report_stage)')
+    ap.add_argument('--publish', action='store_true', help='po zbudowaniu zaktualizuj zakładkę w Mr. Mak (tools/publish-workspace.py)')
+    ap.add_argument('--zip', action='store_true', help='po zbudowaniu wyeksportuj i sprawdź DUNGEON_SOVEREIGN_<S>_REVIEW.zip')
+    ap.add_argument('--all', action='store_true', help='--publish i --zip')
     a = ap.parse_args()
     S = a.sprint.upper()
     base = ROOT / 'reports' / S
@@ -468,6 +631,7 @@ def main():
         (pkg / sub).mkdir(parents=True, exist_ok=True)
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     summ = intel.get('summary') or {}
+    stage = a.stage or summ.get('report_stage') or 'FINAL'
 
     inventory = jload(base / 'data' / 'unity_inventory.json', {})
     assets = collect_assets(S, inventory)
@@ -515,8 +679,9 @@ def main():
         p = ROOT / 'docs' / f'{doc}.md'
         if p.exists():
             (pkg / 'documentation' / f'{doc}_snapshot.md').write_text(scrub(p.read_text(encoding='utf-8')), encoding='utf-8')
-    if (ROOT / 'HANDOFF.md').exists():
-        (pkg / 'HANDOFF.md').write_text(scrub((ROOT / 'HANDOFF.md').read_text(encoding='utf-8')), encoding='utf-8')
+    for name in ('HANDOFF.md', 'SESSION_BOOTSTRAP.md'):
+        if (ROOT / name).exists():
+            (pkg / name).write_text(scrub((ROOT / name).read_text(encoding='utf-8')), encoding='utf-8')
 
     # ---------- aggregates
     per_sprint = list((costs.get('per_sprint_pln') or {}).items())
@@ -546,10 +711,34 @@ def main():
                 assets_by_category=dict(Counter(x['category'] for x in assets)), assets_by_stage=dict(Counter(x['stage'] for x in assets)),
                 requirements_by_status=dict(Counter(r.get('status') for r in (intel.get('requirements') or []))),
                 maturity={r.get('area'): r.get('maturity') for r in (intel.get('project_status') or [])},
-                tracked_files=code['tracked_files'], gpu_jobs=len([j for j in gpu if j['sprint'] == S]))
+                tracked_files=code['tracked_files'], gpu_jobs=len([j for j in gpu if j['sprint'] == S]), stage=stage,
+                media=len(media), commits=len(commits))
     (ROOT / 'reports' / 'history').mkdir(exist_ok=True)
     wjson(ROOT / 'reports' / 'history' / f'{S}.json', hist)
     history = [jload(p) for p in sorted((ROOT / 'reports' / 'history').glob('*.json'))]
+    # cumulative project statistics: one row per sprint snapshot + token costs of every sprint (also sprints without a PI snapshot)
+    snap = {h.get('sprint'): h for h in history if h}
+    cumul, acc2 = [], 0.0
+    for k, v in per_sprint:
+        acc2 += v
+        h = snap.get(k) or {}
+        cumul.append(dict(sprint=k, stage=h.get('stage', NA), hypothetical_pln=round(v, 2), cumulative_pln=round(acc2, 2),
+                          requirements=sum((h.get('requirements_by_status') or {}).values()) or NA, assets=sum((h.get('assets_by_category') or {}).values()) or NA,
+                          gpu_jobs=h.get('gpu_jobs', NA), media=h.get('media', NA), tracked_files=h.get('tracked_files', NA), generated_utc=h.get('generated_utc', NA)))
+    cdir = ROOT / 'reports' / 'history' / 'cumulative'
+    cdir.mkdir(exist_ok=True)
+    ctot = dict(generated_utc=now, by_sprint=cumul, total_hypothetical_pln=costs.get('total_hypothetical_pln', NA),
+                actual_additional_api_pln=costs.get('actual_additional_api_pln', NA), gpu_jobs_total=len(gpu),
+                gpu_hours_total=round(sum(j['seconds'] for j in gpu if isinstance(j['seconds'], (int, float))) / 3600, 2), assets_now=len(assets))
+    for d0 in (cdir, D):
+        wjson(d0 / 'project_cumulative.json', ctot)
+        wcsv(d0 / 'project_cumulative.csv', cumul, list(cumul[0]) if cumul else None)
+    # open tasks and blockers (everything that is not finished), one list for HTML, MD and CSV
+    DONE = {'COMPLETE', 'ACCEPT_TECH', 'ACCEPT_ART'}
+    open_rows = [dict(id=r.get('id'), goal=r.get('goal'), status=r.get('status'), remaining=r.get('remaining'), deps=r.get('deps'))
+                 for r in (intel.get('requirements') or []) if r.get('status') not in DONE]
+    blockers = list((intel.get('next_sprint') or {}).get('blockers') or [])
+    wcsv(D / 'open_tasks.csv', open_rows or [dict(id=NA)], ['id', 'goal', 'status', 'remaining', 'deps'])
 
     # ---------- sections (HTML)
     sec = {}
@@ -576,6 +765,9 @@ def main():
     sec['sprint'] = ('<h2>Rozliczenie wymagań sprintu</h2>' + table(req, [('id', 'ID'), ('goal', 'Cel'), ('scope', 'Zakres'), ('priority', 'Priorytet'),
                      ('status', 'Status'), ('work', 'Wykonane prace'), ('files', 'Pliki'), ('commits', 'Commity'), ('evidence', 'Dowody'), ('tests', 'Testy'),
                      ('limits', 'Ograniczenia'), ('remaining', 'Pozostało'), ('deps', 'Zależności / blockery')], 't_req')
+                     + '<h3>Niewykonane zadania i blockery</h3>' + table(open_rows, [('id', 'ID'), ('goal', 'Cel'), ('status', 'Status'), ('remaining', 'Pozostało'),
+                                                                                  ('deps', 'Zależności / blockery')], 't_open')
+                     + bullets(summ.get('not_done')) + '<h4>Blockery</h4>' + bullets(blockers)
                      + '<h3>Commity sprintu</h3>' + table(commits, [('hash', 'Hash'), ('date', 'Data'), ('subject', 'Opis')], 't_commits'))
     ps = intel.get('project_status') or []
     for r in ps:
@@ -595,13 +787,14 @@ def main():
         + '<h3>Zależności</h3>' + table(rm.get('blocked_by') or [], [('task', 'Zadanie'), ('needs', 'Wymaga')], 't_dep') \
         + f'<p class="note">{esc(rm.get("estimates_note"))}</p>'
     cats = sorted({m['cat'] for m in media})
-    sec['gallery'] = ('<h2>Galeria</h2><div class="chips">' + ''.join(f'<button class="chip" data-cat="{c}">{c}</button>' for c in ['wszystkie'] + cats) + '</div>'
-                      + '<div class="grid">' + ''.join(
-                          f'<figure class="card" data-cat="{m["cat"]}">' + (f'<img loading="lazy" src="{m["rel"]}" alt="{html.escape(m.get("title", ""))}">' if m.get('rel') and m['rel'].endswith('.webp')
-                          else (f'<video controls src="{m["rel"]}"></video>' if m.get('rel') and m['rel'].endswith(('.mp4', '.webm')) else
-                                (f'<audio controls src="{m["rel"]}"></audio>' if m.get('rel') and m['rel'].endswith(('.mp3', '.ogg', '.wav')) else f'<p class="na">{NA}</p>')))
-                          + f'<figcaption><b>{html.escape(m.get("title", ""))}</b><br><small>{html.escape(m["cat"])} · {html.escape(m.get("note", ""))}</small></figcaption></figure>'
-                          for m in media) + '</div>'
+    sec['gallery'] = ('<h2>Galeria</h2><p class="note">Filtr kategorii, kliknięcie obrazu powiększa go. „Oceń” zapisuje werdykt (ACCEPT / REVISE / REJECT / MIX), '
+                      'ocenę 1–5 i uwagę w panelu „Decyzje i oceny”, skąd eksportujesz JSON do rozmowy z Game Directorem. ACCEPT_ART nadaje wyłącznie właściciel.</p>'
+                      '<div class="chips">' + ''.join(f'<button class="chip" data-cat="{c}">{c} <small>{sum(1 for m in media if m["cat"] == c) if c != "wszystkie" else len(media)}</small></button>'
+                                                      for c in ['wszystkie'] + cats) + '</div>'
+                      + '<details class="catd"><summary>Decyzje dla całych kategorii</summary>' + ''.join(
+                          f'<label>{c} <select class="catv" data-cat="{c}"><option value="">Bez decyzji</option>' + ''.join(f'<option>{v}</option>' for v in VERDICTS)
+                          + '</select></label>' for c in cats) + '</details>'
+                      + '<div class="grid" id="gal">' + ''.join(card(m) for m in media) + '</div>'
                       + '<h3>Katalog assetów</h3>' + table(assets, [('id', 'ID'), ('category', 'Kategoria'), ('stage', 'Etap'), ('version', 'Wersja'),
                           ('status', 'Status'), ('approved', 'ACCEPT_ART'), ('tris', 'Tris'), ('materials', 'Mat.'), ('bones', 'Kości'), ('lods', 'LOD'),
                           ('colliders', 'Kolizje'), ('tex_max', 'Tekstura max'), ('scenes', 'Sceny'), ('license', 'Licencja'), ('note', 'Uwagi')], 't_assets'))
@@ -610,18 +803,21 @@ def main():
         [dict(category=c, stage=s, n=n) for (c, s), n in sorted(stage_counts.items())], [('category', 'Kategoria'), ('stage', 'Etap'), ('n', 'Liczba')], 't_stage')
     sec['env'] = '<h2>Przegląd środowisk</h2>' + ''.join(
         f'<h3>{html.escape(c["board"])} · {html.escape(c.get("title", ""))}</h3><img class="wide" loading="lazy" src="{c["rel"]}">'
+        + review('board:' + c['board'], f'{c["board"]} · {c.get("title", "")}', 'environments')
+        + 
         f'<div class="two"><div><h4>Zgodne z zamierzeniem</h4>{bullets(c.get("matches"))}</div><div><h4>Brakuje</h4>{bullets(c.get("missing"))}</div></div>'
         for c in comps) + ('' if comps else f'<p class="na">{NA}: intel/comparisons.json</p>')
     ch = intel.get('characters') or []
-    sec['atlas'] = '<h2>Atlas postaci</h2>' + table(ch, [('id', 'ID'), ('name', 'Nazwa'), ('group', 'Grupa'), ('category', 'Kategoria'), ('status', 'Status'),
+    sec['atlas'] = '<h2>Atlas postaci</h2>' + cards(media, ('characters', 'concepts')) + '<h3>Karty postaci</h3>' + table(ch, [('id', 'ID'), ('name', 'Nazwa'), ('group', 'Grupa'), ('category', 'Kategoria'), ('status', 'Status'),
                                                         ('equipment', 'Wyposażenie'), ('rig', 'Rig'), ('animations', 'Animacje'), ('issues', 'Problemy'), ('versions', 'Wersje')], 't_chars')
     sec['equip'] = '<h2>Wyposażenie</h2>' + table([x for x in assets if x['category'] == 'EQUIPMENT'], [('id', 'ID'), ('stage', 'Etap'), ('status', 'Status'),
                                                   ('tris', 'Tris'), ('bones', 'Kości'), ('note', 'Uwagi')], 't_equip') + table(intel.get('equipment') or [], [('id', 'ID'), ('slot', 'Slot'), ('status', 'Status'), ('note', 'Uwagi')], 't_eq2', 'intel/equipment.json')
-    sec['anim'] = '<h2>Animacje</h2>' + table(intel.get('animations') or [], [('clip', 'Klip'), ('source', 'Źródło'), ('license', 'Licencja'), ('skeleton', 'Szkielet'),
+    sec['anim'] = '<h2>Animacje</h2>' + cards(media, ('animations', 'videos')) + '<h3>Klipy</h3>' + table(intel.get('animations') or [], [('clip', 'Klip'), ('source', 'Źródło'), ('license', 'Licencja'), ('skeleton', 'Szkielet'),
                      ('length_s', 'Długość s'), ('loop', 'Loop'), ('root_motion', 'Root motion'), ('retarget', 'Retarget'), ('ik', 'IK'), ('foot_contact', 'Kontakt stóp'),
                      ('weapon_grip', 'Chwyt broni'), ('deform', 'Deformacja'), ('unity', 'Unity'), ('issues', 'Problemy')], 't_anim')
     vo = intel.get('voices') or {}
-    sec['audio'] = '<h2>Dubbing i audio</h2>' + table(vo.get('profiles') if isinstance(vo, dict) else vo, [('character', 'Postać'), ('profile', 'Voice profile'), ('lang', 'Język'),
+    sec['audio'] = ('<h2>Dubbing i audio</h2><p class="note">Odsłuch ocenia człowiek; pomiar LUFS nie zastępuje odsłuchu. Muzyka o nieustalonych prawach '
+                    'nie trafia do paczki.</p>' + cards(media, ('audio',)) + '<h3>Profile głosów</h3>') + table(vo.get('profiles') if isinstance(vo, dict) else vo, [('character', 'Postać'), ('profile', 'Voice profile'), ('lang', 'Język'),
                      ('unique_lines', 'Kwestie'), ('recordings', 'Nagrania'), ('variants', 'DRY/GAMEPLAY/CINEMATIC/POWER'), ('engine', 'TTS'), ('attempts', 'Próby'),
                      ('lufs', 'LUFS'), ('true_peak', 'True peak'), ('artifacts', 'Artefakty'), ('listen_status', 'Odsłuch')], 't_voice') \
         + ''.join(f'<h3>{t}</h3>' + table(vo.get(k) or [], [('id', 'ID'), ('name', 'Nazwa'), ('status', 'Status'), ('license', 'Licencja'), ('note', 'Uwagi')], 't_' + k)
@@ -677,6 +873,10 @@ def main():
     sec['gd'] = '<h2>Pytania do Game Directora</h2>' + (''.join(
         f'<div class="q"><h3>{html.escape(q.get("id", ""))} · {html.escape(q.get("problem", ""))}</h3>'
         + table(q.get('options') or [], [('id', 'Wariant'), ('desc', 'Opis'), ('pros', 'Zalety'), ('cons', 'Wady')], 't_gq_' + str(i))
+        + '<fieldset class="gdq"><legend>Decyzja właściciela</legend>' + ''.join(
+            f'<label><input type="radio" name="{html.escape(str(q.get("id")), quote=True)}" value="{html.escape(str(o.get("id")), quote=True)}"> '
+            f'{html.escape(str(o.get("id")))}</label>' for o in (q.get('options') or []))
+        + '<button type="button" class="clear">Pozostaw otwarte</button></fieldset>'
         + ''.join(f'<p><b>{t}:</b> {esc(q.get(k))}</p>' for k, t in [('impact_production', 'Wpływ na produkcję'), ('impact_gameplay', 'Wpływ na gameplay'),
                   ('impact_quality', 'Wpływ na jakość'), ('recommendation', 'Rekomendacja wykonawcy'), ('defer_consequence', 'Konsekwencje odłożenia')])
         + bullets(q.get('materials')) + '</div>' for i, q in enumerate(gq)) or f'<p class="na">{NA}</p>')
@@ -689,36 +889,19 @@ def main():
     # ---------- REPORT.html
     nav = ''.join(f'<a href="#{k}" data-tab="{k}">{i + 1}. {html.escape(t)}</a>' for i, (k, t) in enumerate(TABS))
     body = ''.join(f'<section id="{k}" class="tab">{sec.get(k, NA)}</section>' for k, _ in TABS)
-    page = f'''<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DUNGEON SOVEREIGN · {S} · Production Intelligence</title><style>
-:root{{--bg:#0e1016;--pn:#161a24;--ln:#262c3a;--tx:#dfe3ee;--mu:#8d96ab;--ac:#8fa6ff}}
-*{{box-sizing:border-box}}body{{margin:0;font:14px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);display:flex}}
-nav{{width:250px;min-height:100vh;background:var(--pn);border-right:1px solid var(--ln);position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto;padding:12px 0}}
-nav h1{{font-size:15px;margin:4px 16px 12px}}nav a{{display:block;padding:6px 16px;color:var(--mu);text-decoration:none}}nav a.on,nav a:hover{{color:#fff;background:#222a3c}}
-main{{flex:1;padding:22px 30px;max-width:1500px}}.tab{{display:none}}.tab.on{{display:block}}h2{{margin-top:0}}h3{{margin-top:26px;color:#c9d2ff}}
-table{{border-collapse:collapse;width:100%;font-size:12.5px}}th,td{{border:1px solid var(--ln);padding:5px 7px;vertical-align:top;text-align:left}}th{{background:#1d2230;cursor:pointer;position:sticky;top:0}}
-.tw{{overflow:auto;max-height:620px;margin:8px 0 18px}}.flt{{background:#10131b;border:1px solid var(--ln);color:var(--tx);padding:5px 8px;margin:0 8px 6px 0;width:260px}}.cnt{{color:var(--mu);font-size:12px}}
-.na{{color:#d39a6a}}.note{{color:var(--mu)}}.meta{{color:var(--mu)}}.kpis{{display:flex;flex-wrap:wrap;gap:10px}}.kpi{{background:var(--pn);border:1px solid var(--ln);padding:10px 14px;min-width:150px}}
-.kpi b{{display:block;font-size:20px;color:#fff}}.kpi span{{color:var(--mu);font-size:12px}}.two{{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}}.card{{margin:0;background:var(--pn);border:1px solid var(--ln)}}.card img{{width:100%;display:block;cursor:zoom-in}}
-.card figcaption{{padding:6px 8px;font-size:12px}}img.wide{{width:100%;cursor:zoom-in;border:1px solid var(--ln)}}.chips{{margin:8px 0}}.chip{{background:#1d2230;color:var(--tx);border:1px solid var(--ln);padding:4px 10px;margin:2px;cursor:pointer}}
-.chip.on{{background:var(--ac);color:#000}}.chart{{width:100%;max-width:820px;background:var(--pn);border:1px solid var(--ln);margin:8px 0}}.ct{{fill:#fff;font-size:13px}}.cx{{fill:var(--mu);font-size:10px}}.cv{{fill:#fff;font-size:10px}}
-#lb{{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9}}#lb img{{max-width:96vw;max-height:94vh}}
-.q{{border:1px solid var(--ln);padding:10px 14px;margin:10px 0;background:var(--pn)}}pre{{white-space:pre-wrap;color:var(--mu);font-size:11px}}
-.st-COMPLETE,.st-PASS,.st-ACCEPTTECH,.st-ACCEPTART{{color:#7ee08f}}.st-PARTIAL,.st-INPROGRESS,.st-ARTREVIEWREQUIRED{{color:#ffd27a}}.st-FAILED,.st-BLOCKED,.st-FAIL{{color:#ff7a8a}}
-</style></head><body><nav><h1>DUNGEON SOVEREIGN<br><small>{S} · Production Intelligence</small></h1>{nav}</nav><main>{body}</main><div id="lb"><img alt=""></div>
-<script>
-const tabs=[...document.querySelectorAll('.tab')],links=[...document.querySelectorAll('nav a')];
-function show(id){{tabs.forEach(t=>t.classList.toggle('on',t.id===id));links.forEach(a=>a.classList.toggle('on',a.dataset.tab===id));}}
-links.forEach(a=>a.onclick=e=>{{e.preventDefault();show(a.dataset.tab);history.replaceState(null,'','#'+a.dataset.tab);}});show((location.hash||'#exec').slice(1));
-document.querySelectorAll('.flt').forEach(i=>i.oninput=()=>{{const q=i.value.toLowerCase();document.querySelectorAll('#'+i.dataset.t+' tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none');}});
-document.querySelectorAll('table.sortable th').forEach(th=>th.onclick=()=>{{const t=th.closest('table'),k=+th.dataset.k,b=t.tBodies[0],asc=th.dataset.o!=='a';th.dataset.o=asc?'a':'d';
-[...b.rows].sort((x,y)=>{{const p=x.cells[k].textContent,q=y.cells[k].textContent,n=parseFloat(p.replace(/[^0-9.-]/g,'')),m=parseFloat(q.replace(/[^0-9.-]/g,''));
-return (isNaN(n)||isNaN(m)?p.localeCompare(q):n-m)*(asc?1:-1);}}).forEach(r=>b.appendChild(r));}});
-const lb=document.getElementById('lb');document.querySelectorAll('.card img,img.wide').forEach(i=>i.onclick=()=>{{lb.firstChild.src=i.src;lb.style.display='flex';}});lb.onclick=()=>lb.style.display='none';
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
-document.querySelectorAll('.card').forEach(f=>f.style.display=(c.dataset.cat==='wszystkie'||f.dataset.cat===c.dataset.cat)?'':'none');}});
-</script></body></html>'''
+    stage_banner = (f'<div class="stage">{html.escape(stage)} · raport pośredni: sprint {S} trwa, statusy i materiały mogą się jeszcze zmienić</div>'
+                    if stage.upper() != 'FINAL' else '')
+    panel = ('<button id="dbtn" type="button">Decyzje i oceny (<span id="ndec">0</span>)</button><aside id="dpan"><h3>Decyzje i oceny właściciela</h3>'
+             '<p class="note">Werdykty z kart „Oceń”, decyzje kategorii i pytań GD. Zapis lokalny w przeglądarce; eksport JSON przekaż do rozmowy. '
+             'Import do docs/DECISIONS.md wykonuje agent po potwierdzeniu właściciela.</p><label>Uwagi ogólne<textarea id="gnotes" rows="4"></textarea></label>'
+             '<textarea id="payload" readonly rows="14"></textarea><p><button class="btn" id="dcopy" type="button">Kopiuj do rozmowy</button> '
+             '<button class="btn" id="dsave" type="button">Pobierz JSON</button> <button class="btn" id="dclear" type="button">Wyczyść</button> '
+             '<button class="btn" id="dclose" type="button">Zamknij</button></p><p id="dstat" class="note"></p></aside>')
+    page = (f'<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>DUNGEON SOVEREIGN · {S} · Production Intelligence{" · " + html.escape(stage) if stage.upper() != "FINAL" else ""}</title>'
+            f'<style>{PAGE_CSS}</style></head><body data-sprint="{S}" data-stage="{html.escape(stage, quote=True)}"><nav><h1>DUNGEON SOVEREIGN<br>'
+            f'<small>{S} · Production Intelligence<br>{html.escape(stage)}</small></h1>{nav}</nav><main>{stage_banner}{body}</main>{panel}'
+            f'<div id="lb"><img alt=""></div><script>{PAGE_JS}</script></body></html>')
     (pkg / 'REPORT.html').write_text(scrub(page), encoding='utf-8')
 
     # ---------- markdown documents 00..13
@@ -761,11 +944,21 @@ document.querySelectorAll('.card').forEach(f=>f.style.display=(c.dataset.cat==='
     doc('12_DECISIONS.md', 'Decision Log', md_table(intel.get('decisions') or [], [('id', 'ID'), ('date', 'Data'), ('sprint', 'Sprint'), ('desc', 'Opis'), ('author', 'Autor'), ('status', 'Status'), ('why', 'Uzasadnienie')])
         + '\n## Pytania do Game Directora\n' + ''.join(f'### {q.get("id")} · {q.get("problem")}\n' + md_table(q.get('options') or [], [('id', 'Wariant'), ('desc', 'Opis'), ('pros', 'Zalety'), ('cons', 'Wady')])
         + f'\nRekomendacja: {q.get("recommendation", NA)}\nOdłożenie: {q.get("defer_consequence", NA)}\n\n' for q in gq))
+    doc('14_OPEN_TASKS.md', 'Open Tasks & Blockers', md_table(open_rows, [('id', 'ID'), ('goal', 'Cel'), ('status', 'Status'), ('remaining', 'Pozostało'),
+        ('deps', 'Zależności / blockery')]) + f'\n## Niewykonane (podsumowanie)\n{md_list(summ.get("not_done"))}\n## Blockery\n{md_list(blockers)}')
     doc('13_NEXT_SPRINT_PROPOSAL.md', 'Next Sprint Proposal', f'**{ns.get("id", NA)}** {ns.get("title", "")}\n\n' + ''.join(f'## {t}\n{md_list(ns.get(k))}\n' for k, t in [('priorities', 'Priorytety'),
         ('backlog', 'Zaległości'), ('blockers', 'Blockery'), ('fixes', 'Poprawki'), ('workflow', 'Workflow'), ('deps', 'Zależności'), ('deliverables', 'Deliverables'), ('acceptance', 'Kryteria odbioru'), ('risks', 'Ryzyka')]))
 
+    # ---------- one entry page per section: Mr. Mak steps point here (the app encodes '#' in step paths)
+    (pkg / 'sections').mkdir(exist_ok=True)
+    for i, (k, t) in enumerate(TABS):
+        (pkg / 'sections' / f'{i + 1:02d}_{k}.html').write_text(
+            f'<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../REPORT.html#{k}">'
+            f'<title>{S} · {html.escape(t)}</title></head><body style="background:#0e1016;color:#dfe3ee;font:14px system-ui">'
+            f'<a style="color:#8fa6ff" href="../REPORT.html#{k}">{S} · {i + 1}. {html.escape(t)}</a></body></html>', encoding='utf-8')
+
     # ---------- package manifest (purpose + source for every file)
-    purpose = {'data': 'dane maszynowe', 'media': 'materiały wizualne/audio', 'tests': 'surowe wyniki testów', 'documentation': 'migawka dokumentacji'}
+    purpose = {'sections': 'wejście do sekcji (karta Mr. Mak)', 'data': 'dane maszynowe', 'media': 'materiały wizualne/audio', 'tests': 'surowe wyniki testów', 'documentation': 'migawka dokumentacji'}
     files = []
     for f in sorted(pkg.rglob('*')):
         if f.is_file():
@@ -773,9 +966,16 @@ document.querySelectorAll('.card').forEach(f=>f.style.display=(c.dataset.cat==='
             top = rel.split('/')[0]
             src = next((m.get('source') for m in media if m.get('rel') == rel), None)
             files.append(dict(path=rel, bytes=f.stat().st_size, purpose=purpose.get(top, 'raport / dokument'), source=src or 'tools/report_intel.py'))
-    wjson(pkg / 'PACKAGE_MANIFEST.json', dict(sprint=S, generated_utc=now, generator='tools/report_intel.py', files=files))
+    wjson(pkg / 'PACKAGE_MANIFEST.json', dict(sprint=S, stage=stage, generated_utc=now, generator='tools/report_intel.py',
+                                              sections=[dict(n=i + 1, id=k, title=t, entry=f'sections/{i + 1:02d}_{k}.html') for i, (k, t) in enumerate(TABS)],
+                                              files=files))
     total = sum(x['bytes'] for x in files)
-    print(f'REPORT_INTEL {S}: {len(files)} plików, {total / 1e6:.1f} MB -> {pkg.relative_to(ROOT)} ; historia reports/history/{S}.json')
+    print(f'REPORT_INTEL {S} [{stage}]: {len(files)} plików, {total / 1e6:.1f} MB -> {pkg.relative_to(ROOT)} ; historia reports/history/{S}.json')
+    # ---------- the same package feeds Mr. Mak and the Game Director ZIP
+    if a.publish or a.all:
+        subprocess.run([sys.executable, str(ROOT / 'tools' / 'publish-workspace.py')], check=True)
+    if a.zip or a.all:
+        subprocess.run([sys.executable, str(ROOT / 'tools' / 'export-review.py'), S], check=True)
 
 
 if __name__ == '__main__':

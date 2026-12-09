@@ -1,32 +1,33 @@
 {
  "sprint": "U09",
- "generated_utc": "2026-12-09T14:14:07+00:00",
- "hypothetical_pln": "NOT AVAILABLE",
- "cumulative_pln": 1146.26,
+ "generated_utc": "2026-12-09T15:47:27+00:00",
+ "hypothetical_pln": 255.91,
+ "cumulative_pln": 1416.19,
  "actual_api_pln": 0.0,
  "assets_by_category": {
-  "OTHER": 90,
+  "OTHER": 91,
   "CONCEPT": 60,
   "MODULAR_HERO": 10,
   "EQUIPMENT": 2,
   "ENVIRONMENT": 75,
   "VFX": 7,
-  "UNIQUE_FIXED": 2
+  "UNIQUE_FIXED": 4
  },
  "assets_by_stage": {
   "generated_source": 32,
   "accepted_art": 6,
   "reference": 1,
-  "concept_or_other": 69,
-  "used_in_scenes": 47,
+  "concept_or_other": 70,
+  "used_in_scenes": 48,
   "rejected": 8,
-  "imported_unity": 83
+  "imported_unity": 84
  },
  "requirements_by_status": {
   "ART REVIEW REQUIRED": 4,
-  "PARTIAL": 3,
+  "PARTIAL": 4,
   "ACCEPT_TECH": 1,
-  "NOT STARTED": 6,
+  "ACCEPT_TECH_PENDING_REVIEW": 1,
+  "NOT STARTED": 4,
   "COMPLETE": 1,
   "IN PROGRESS": 1
  },
@@ -74,6 +75,9 @@
   "Koszty i telemetria produkcji": 4,
   "Dokumentacja i decyzje": 4
  },
- "tracked_files": 5754,
- "gpu_jobs": 17
+ "tracked_files": 5848,
+ "gpu_jobs": 17,
+ "stage": "INTERIM / IN PROGRESS",
+ "media": 263,
+ "commits": 11
 }

@@ -88,5 +88,6 @@
   "Co powinno być priorytetem kolejnego sprintu?": "Połączony vertical slice: loch z 2–3 lokacji, drużyna 5 bohaterów, boss, jedna pętla rozgrywki.",
   "Czy obecny kierunek jest zgodny z wizją DUNGEON SOVEREIGN?": "Tak w warstwie wizualnej; wymaga powrotu do rozgrywki.",
   "Jakie problemy mogą zagrozić dalszemu rozwojowi?": "Koszt czasu na sceny pokazowe, brak testów wydajności przy 40 bohaterach, ręczne kroki w łańcuchu assetów."
- }
+ },
+ "report_stage": "INTERIM / IN PROGRESS"
 }
