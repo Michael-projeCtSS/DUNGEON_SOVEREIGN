@@ -1,3 +1,65 @@
+# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 09.12.2026
+
+**Agent:** Claude Code (Opus 5.5).
+
+**Stan:** sprint w toku; NIE zamknięty. Lock sesji: `claude`.
+
+**Checkpointy (wypchnięte, origin/main zweryfikowany):**
+- `dae784f` (1);
+- `b91da2e` (2);
+- `8ca461a` (3: standard raportowania);
+- `2d7e865` (4: atmosfera);
+- `493fd8d` (5: rig DS);
+- `3fd9bdc` (6: wideo Play Mode).
+
+**Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
+
+## Zrobione w U09
+- **Necropolis Kit i biblioteka kamienia CC0:**
+  - 9 monumentów TRELLIS z izolowanych referencji;
+  - cztery lokacje GD: Gate v2, Throne v3 (warianty A/B/C), Bridge v2, Rotunda v2;
+  - NavMesh, kamery strategiczne i bohaterskie;
+  - przed/po tą samą kamerą w `reports/U09/unity/compare/`.
+- **Standard Production Intelligence:**
+  - `docs/REPORTING_STANDARD.md`;
+  - generator `python tools/report_intel.py U09`;
+  - dane ręczne w `reports/U09/intel/*.json`.
+- **Death Sovereign:**
+  - rig Humanoid: `tools/blender/u09_ds_rig.py` oraz `tools/unity/u09/U09DS.cs`;
+  - prefaby `PF_U09_DeathSovereign_v1_Rig(_Armed)`;
+  - animowany na tronie (Throne v3);
+  - wideo Play Mode: `reports/U09/unity/ds_rig/`.
+- **HumanMale:** wideo Play Mode potwierdza poprawne nogi. Zgięcie z U08 było artefaktem próbkowania edytora.
+- **Git:** audyt sekretów w historii (wynik w intel U09-GIT). Historii nie przepisywano, zgodnie z decyzją właściciela.
+
+## Do zrobienia (statusy: `reports/U09/intel/requirements.json`)
+- **DS:**
+  - osobna siatka peleryny z kośćmi (obecnie zlana z TRELLIS, fałduje przy Attack/Cast);
+  - klipy bossa;
+  - głos B w scenie.
+- **Legendy, moby i elity, ekwipunek modułowy, poprawki ras.** Nie ruszać WIP Dwarf/Troll (niezacommitowane pliki właściciela).
+- **Głosy i dialogi PL/EN.**
+- **Środowisko:**
+  - relief i ornament bramy, emblematy GD3/GD4, klify;
+  - Throne przed/po z v1 (`dae784f`);
+  - połączony loch;
+  - Gate: PathPartial 0,75 m.
+- **Scenariusze wydajności (U09-PERF).**
+- **Zamknięcie sprintu:**
+  1. czysta scena → `tools/test-unity.ps1`;
+  2. `python tools/cost_tracking/cost_report.py --current U09`;
+  3. `report_intel.py U09`;
+  4. `publish-workspace.py --finalize U09`;
+  5. pełny HANDOFF;
+  6. `session.py end claude`.
+
+## Uwagi techniczne
+- **Wideo Play Mode:** `tools/unity/u09/U09PlayVideo.cs`, ffmpeg z WinGet.
+- **Ręczny `cam.Render` w Edit Mode:** wymaga `SkinnedMeshRenderer.forceMatrixRecalculationPerRender`.
+- **Niezwiązane zmiany do pominięcia w commitach:** w drzewie zostają zmiany `M_U07_ARM_*.mat` (Unity auto `_MainTex`) i Troll `.mat`. Nie commitować ich.
+
+---
+
 # Handoff · U08 / ART OVERHAUL & VISUAL QUALITY RECOVERY · 09.12.2026
 
 **Agent:** Claude Code (Opus 5.5).
