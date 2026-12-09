@@ -1,0 +1,41 @@
+{
+ "jobs": 29,
+ "outcomes": {
+  "ok": 29
+ },
+ "overlapping_jobs": 0,
+ "kinds": {
+  "trellis": {
+   "jobs": 18,
+   "seconds": 3116.3,
+   "energy_wh": 175.9
+  },
+  "pixal3d": {
+   "jobs": 1,
+   "seconds": 128.9,
+   "energy_wh": 7.2
+  },
+  "flux": {
+   "jobs": 3,
+   "seconds": 1236.2,
+   "energy_wh": 79.8
+  },
+  "qwen3_tts": {
+   "jobs": 3,
+   "seconds": 1126.9,
+   "energy_wh": 26.1
+  },
+  "chatterbox": {
+   "jobs": 4,
+   "seconds": 518.5,
+   "energy_wh": 14.0
+  }
+ },
+ "energy_wh": 303.2,
+ "vram_peak_gb": 15.58,
+ "temp_max_c": 74.29,
+ "ram_free_min_gb": 3.83,
+ "commit_free_min_gb": 8.7,
+ "gpu": "NVIDIA GeForce RTX 5080",
+ "note": "Zadania GPU wyłącznie przez gpu_guard.heavy_job (blokada .local/gpu_heavy.lock). Pomiar przed zadaniem i co 2 s w trakcie. Dwa przerwania kolejki przez reaper pamięci Claude Code (nie przez gpu_guard); zadania wznowione po weryfikacji PID i zwolnieniu blokady."
+}

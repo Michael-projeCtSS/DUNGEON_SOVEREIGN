@@ -1,0 +1,569 @@
+{
+ "title": "U08 · ART OVERHAUL & VISUAL QUALITY RECOVERY: Death Sovereign 3D, Nekropolia w skali, drużyna z rigiem, głosy",
+ "version": "DUNGEON SOVEREIGN · U08",
+ "status": "Do odbioru. Wszystkie nowe modele i sceny: ART REVIEW REQUIRED (żaden asset nie ma ACCEPT_ART). Testy Unity PASS, build gracza PASS. Odsłuch NOT RUN. Animacje docelowe BLOCKED (biblioteka CC0 pobiera właściciel). Sklepienia, kopuła i posadzki: BLOCKOUT.",
+ "workspace_card": true,
+ "review_archive": "exports/review/U08_REVIEW.zip",
+ "summary": "U08 odbudowuje jakość wizualną po odrzuceniu grafiki U07 (REJECT_ART / KEEP_TECH). Nowy pipeline: osobna referencja FLUX dla każdego obiektu, potem TRELLIS.2 (upsample 1536, remesh, atlas 4096), obróbka w Blenderze i materiały URP z mapą ORM. Działająca technika U07 zostaje. Death Sovereign v1 (UNIQUE_FIXED, 3,0 m) powstał z zaakceptowanego DS3 MASTER: ciało wycięte z siatki, miecz jako osobny asset na sockecie, wersje z bronią i bez. Nekropolia jest w dużej skali. Wielka Sala 36 × 60 m ze sklepieniem 24 m ma posągi 12 m, tron 9 m, bramę 25 × 18 m z ruchomymi drzwiami, filary 18 m, przęsła ścian 24 m i produkcyjne kosze. Rotunda rytualna ma średnicę 32 m i kryształ dusz. Krypta królewska ma 24 × 40 m i 10 sarkofagów. Wszystkie trzy sale mają NavMesh z kompletnymi ścieżkami. Drużyna (tank, healer, łotrzyk, mag, łowca, gwardia DS) powstała jako kompletne postacie z referencji na sylwetkach baz ras. Dostała rig Humanoid przez nowy autoskin: wagi z ciała bazowego, nogi dopasowane do stóp, spódnica maga. Postacie grają klipy U03F przez kontroler rasy. „Zgięta prawa noga HumanMale” okazała się artefaktem podglądu w edytorze, nie błędem gry. Arkusze idą teraz ścieżką Animatora gry, a tank i łowca wrócili do własnych klipów. Głos: pełny dubbing DS w profilu B (80 kwestii EN/PL × 4 wersje postprodukcji) oraz 8 nowych tożsamości legend i ras. Wszystko lokalnie (Qwen3-TTS, Chatterbox), z jednym ciężkim zadaniem GPU naraz. Koszt API: 0 zł.",
+ "lead": [
+  {
+   "media": "media/H_entrance.webp",
+   "title": "PO · Wielka Sala 36 × 60 m, sklepienie 24 m (Unity URP, kamera na wysokości postaci): drużyna U08 na rigach Humanoid w idle."
+  },
+  {
+   "media": "media/R_ritual_crystal.webp",
+   "title": "Kryształ dusz (emisja tylko z partii kryształu), Death Sovereign i ołtarz."
+  },
+  {
+   "media": "media/DS_v1_armed_q34.webp",
+   "title": "PO · Death Sovereign v1 w Unity URP z osobnym mieczem (3/4). UNIQUE_FIXED, 3,0 m. ART REVIEW REQUIRED."
+  },
+  {
+   "media": "audio/ds/DS_DUB_REEL_EN.mp3",
+   "title": "Dubbing DS EN (8 kwestii, GAMEPLAY). ODSŁUCH WYMAGANY."
+  },
+  {
+   "media": "audio/voices/REEL_VOICES_EN.mp3",
+   "title": "Głosy legend i ras EN (calm + combat). ODSŁUCH WYMAGANY."
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Nowe modele 3D w Unity",
+   "value": "DS v1 + miecz · 10 rekwizytów · 6 postaci"
+  },
+  {
+   "label": "Sale w Unity z NavMesh",
+   "value": "3 (Wielka Sala, rotunda, krypta)"
+  },
+  {
+   "label": "Ścieżki NavMesh PathComplete",
+   "value": "4/4"
+  },
+  {
+   "label": "Rigi Humanoid ubranych postaci",
+   "value": "6/6"
+  },
+  {
+   "label": "Dubbing DS",
+   "value": "80 EN + 80 PL × 4 wersje"
+  },
+  {
+   "label": "Głosy legend i ras",
+   "value": "8 tożsamości · 32 próbki"
+  },
+  {
+   "label": "Testy EditMode / PlayMode",
+   "value": "97/97 · 5/5"
+  },
+  {
+   "label": "Build gracza (dev)",
+   "value": "Succeeded · 699 MB"
+  },
+  {
+   "label": "Klatka w edytorze 1080p (sala / rotunda)",
+   "value": "4.8 / 4.4 ms"
+  },
+  {
+   "label": "Zadania GPU (sekwencyjnie)",
+   "value": "29 · 0 równoległych"
+  },
+  {
+   "label": "Faktyczny dodatkowy koszt API",
+   "value": "0.0 PLN"
+  },
+  {
+   "label": "Hipotetyczna wartość tokenów U08",
+   "value": "157.88 PLN"
+  },
+  {
+   "label": "Wartość kumulatywna (hipotet.)",
+   "value": "1146.26 PLN"
+  }
+ ],
+ "captures": [
+  {
+   "media": "media/B_U07_throne_entrance.webp",
+   "title": "PRZED · U07: sala tronowa z modułów kitu (ENV-U07: REJECT_ART / KEEP_TECH). Ciasna skala, bryłowate posągi."
+  },
+  {
+   "media": "media/B_U07_equipment.webp",
+   "title": "PRZED · U07: wyposażenie sztywne na bazach ras (EQUIP-U07: REJECT_ART / KEEP_TECH)."
+  },
+  {
+   "media": "media/B_U07_DS3_board.webp",
+   "title": "Źródło · DS3 MASTER (zaakceptowany przez właściciela): punkt wyjścia modelu 3D U08."
+  },
+  {
+   "media": "media/DS_v1_armed_q34.webp",
+   "title": "PO · Death Sovereign v1 w Unity URP z osobnym mieczem (3/4). UNIQUE_FIXED, 3,0 m. ART REVIEW REQUIRED."
+  },
+  {
+   "media": "media/DS_v1_armed_front.webp",
+   "title": "Death Sovereign v1: przód (Unity)."
+  },
+  {
+   "media": "media/DS_v1_helm.webp",
+   "title": "Death Sovereign v1: hełm-korona (Unity)."
+  },
+  {
+   "media": "media/DS_v1_unarmed_q34.webp",
+   "title": "Death Sovereign v1 bez miecza: ciało wycięte z siatki TRELLIS, miecz jako osobny asset."
+  },
+  {
+   "media": "media/DS_v1_scale.webp",
+   "title": "Skala: Death Sovereign 3,0 m obok ciała bazowego 1,8 m."
+  },
+  {
+   "media": "media/P_KingStatue.webp",
+   "title": "Posąg króla 12 m: render / clay / siatka (Blender). ART REVIEW REQUIRED."
+  },
+  {
+   "media": "media/P_NecroThrone.webp",
+   "title": "Tron nekropolii 9 m. ART REVIEW REQUIRED."
+  },
+  {
+   "media": "media/P_GothicGate.webp",
+   "title": "Brama 25 × 18 m; w Unity podzielona na przejście i ruchome drzwi. ART REVIEW REQUIRED."
+  },
+  {
+   "media": "media/P_OrnatePillar.webp",
+   "title": "Filar 18 m. ART REVIEW REQUIRED."
+  },
+  {
+   "media": "media/P_set2.webp",
+   "title": "Drugi zestaw (referencje zatwierdzone roboczo do 3D): przęsło ściany, kolumna nawy, kosz, sarkofag, ołtarz, kryształ dusz. Kolumny: front / 3/4 / clay."
+  },
+  {
+   "media": "media/H_entrance.webp",
+   "title": "PO · Wielka Sala 36 × 60 m, sklepienie 24 m (Unity URP, kamera na wysokości postaci): drużyna U08 na rigach Humanoid w idle."
+  },
+  {
+   "media": "media/H_party_gate.webp",
+   "title": "Drużyna od tyłu przed bramą; produkcyjne kosze z ogniem (VFX U05 KEEP_TECH)."
+  },
+  {
+   "media": "media/H_gate_open.webp",
+   "title": "Brama otwarta: drzwi opuszczone 6,5 m, przejście 5,7 × 4,8 m."
+  },
+  {
+   "media": "media/H_ds_throne.webp",
+   "title": "Death Sovereign przed tronem 9 m."
+  },
+  {
+   "media": "media/H_gate_inside.webp",
+   "title": "Widok na bramę od strony tronu, kolumnada posągów 12 m."
+  },
+  {
+   "media": "media/H_strategy_60.webp",
+   "title": "Kamera strategiczna 60 m."
+  },
+  {
+   "media": "media/H_strategy_120.webp",
+   "title": "Kamera strategiczna 120 m: przęsła ścian po bokach; sklepienie i posadzka BLOCKOUT."
+  },
+  {
+   "media": "media/R_ritual_entrance.webp",
+   "title": "PO · Rotunda rytualna Ø 32 m: 14 przęseł, 8 kolumn, krąg run, kryształ dusz 3,6 m. Kopuła BLOCKOUT."
+  },
+  {
+   "media": "media/R_ritual_crystal.webp",
+   "title": "Kryształ dusz (emisja tylko z partii kryształu), Death Sovereign i ołtarz."
+  },
+  {
+   "media": "media/R_crypt_aisle.webp",
+   "title": "Krypta królewska 24 × 40 m (poziom −4,8 m): nawa z koszami i sarkofagami."
+  },
+  {
+   "media": "media/R_crypt_sarc.webp",
+   "title": "Sarkofagi z efigiami."
+  },
+  {
+   "media": "media/R_strategy_ritual.webp",
+   "title": "Rotunda z kamery strategicznej."
+  },
+  {
+   "media": "media/R_strategy_crypt.webp",
+   "title": "Krypta z kamery strategicznej."
+  },
+  {
+   "media": "media/L_front.webp",
+   "title": "PO · Drużyna (MODULAR_HERO, krok 1: kompletne postacie): tank, healer, łotrzyk, mag, łowca, gwardia DS. ART REVIEW REQUIRED."
+  },
+  {
+   "media": "media/L_q34.webp",
+   "title": "Drużyna 3/4."
+  },
+  {
+   "media": "media/L_back.webp",
+   "title": "Drużyna od tyłu."
+  },
+  {
+   "media": "media/L_vs_ds.webp",
+   "title": "Drużyna naprzeciw Death Sovereigna (skala)."
+  },
+  {
+   "media": "media/A_party_clips.webp",
+   "title": "Rig ubranych postaci (u08_autoskin): klipy U03F przez ścieżkę Animatora gry: Idle, Walk, Run, Attack, Cast, Death."
+  },
+  {
+   "media": "media/A_humanmale_fixed.webp",
+   "title": "HumanMale: obie nogi proste w grze. „Zgięta prawa noga” była artefaktem podglądu edytora (AnimationMode / surowy PlayableGraph), nie błędem gry."
+  },
+  {
+   "media": "audio/ds/DS_DUB_REEL_PL.mp3",
+   "title": "Dubbing DS PL (8 kwestii, GAMEPLAY)."
+  },
+  {
+   "media": "audio/ds/DS2_INTRO_01_EN_DRY.mp3",
+   "title": "DS2_INTRO_01 EN · DRY"
+  },
+  {
+   "media": "audio/ds/DS2_INTRO_01_EN_GAMEPLAY.mp3",
+   "title": "DS2_INTRO_01 EN · GAMEPLAY"
+  },
+  {
+   "media": "audio/ds/DS2_INTRO_01_EN_CINEMATIC.mp3",
+   "title": "DS2_INTRO_01 EN · CINEMATIC"
+  },
+  {
+   "media": "audio/ds/DS2_INTRO_01_EN_POWER.mp3",
+   "title": "DS2_INTRO_01 EN · POWER"
+  },
+  {
+   "media": "audio/voices/REEL_VOICES_PL.mp3",
+   "title": "Głosy legend i ras PL (Chatterbox, ta sama referencja co EN)."
+  }
+ ],
+ "choices": [
+  {
+   "id": "DS-V1-MODEL",
+   "title": "Death Sovereign v1: model 3D w Unity (ART-004 krok 9)",
+   "options": [
+    {
+     "id": "ACCEPT_ART",
+     "title": "ACCEPT_ART",
+     "description": "Model zgodny z DS3 MASTER; następny krok: rig UNIQUE_FIXED i animacje po bibliotece CC0.",
+     "media": "media/DS_v1_armed_q34.webp"
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Wskaż elementy do poprawy (hełm, naramienniki, płaszcz, miecz, materiały)."
+    },
+    {
+     "id": "REJECT_ART",
+     "title": "REJECT_ART",
+     "description": "Nowa generacja z innej referencji."
+    }
+   ]
+  },
+  {
+   "id": "ENV-U08-PROPS",
+   "title": "Rekwizyty monumentalne (10 modeli + brama dzielona)",
+   "options": [
+    {
+     "id": "ACCEPT_ART",
+     "title": "ACCEPT_ART dla całego zestawu",
+     "description": "Przejście do LOD i wariantów.",
+     "media": "media/P_set2.webp"
+    },
+    {
+     "id": "MIX",
+     "title": "MIX",
+     "description": "Akceptacja wybranych ID (posąg, tron, brama, filar, przęsło, kolumna, kosz, sarkofag, ołtarz, kryształ), reszta REVISE."
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Uwagi do stylu lub skali."
+    }
+   ]
+  },
+  {
+   "id": "HALL-U08",
+   "title": "Wielka Sala Nekropolii: kierunek sceny",
+   "options": [
+    {
+     "id": "ACCEPT",
+     "title": "ACCEPT kierunku",
+     "description": "Następnie moduły sklepienia i posadzki zamiast blockoutu, LOD.",
+     "media": "media/H_entrance.webp"
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Światło, skala, gęstość posągów, kolorystyka."
+    }
+   ]
+  },
+  {
+   "id": "ROOMS-U08",
+   "title": "Rotunda rytualna i krypta królewska",
+   "options": [
+    {
+     "id": "ACCEPT",
+     "title": "ACCEPT kierunku",
+     "description": "Następnie kopuła i sklepienie produkcyjne, kolejne sale (most, dziedziniec).",
+     "media": "media/R_ritual_crystal.webp"
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Uwagi do układu, światła i rekwizytów."
+    }
+   ]
+  },
+  {
+   "id": "PARTY-U08",
+   "title": "Drużyna: kompletne postacie z rigiem (MODULAR_HERO krok 1)",
+   "options": [
+    {
+     "id": "ACCEPT_ART",
+     "title": "ACCEPT_ART",
+     "description": "Krok 2: zestawy, potem części ze stałymi ID; tarcza tanka na sockecie.",
+     "media": "media/L_front.webp"
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Uwagi per postać (tank, healer, łotrzyk, mag, łowca, gwardia)."
+    }
+   ]
+  },
+  {
+   "id": "VOICES-U08",
+   "title": "Głosy legend i ras (po odsłuchu reeli)",
+   "options": [
+    {
+     "id": "ACCEPT",
+     "title": "ACCEPT",
+     "description": "Dubbing kwestii tych postaci w kolejnym sprincie.",
+     "media": "audio/voices/REEL_VOICES_EN.mp3"
+    },
+    {
+     "id": "REVISE",
+     "title": "REVISE",
+     "description": "Wskaż tożsamości do przeprojektowania.",
+     "media": "audio/voices/REEL_VOICES_PL.mp3"
+    }
+   ]
+  },
+  {
+   "id": "DS-DUB-B",
+   "title": "Dubbing Death Sovereigna (profil B, 80 kwestii EN/PL)",
+   "options": [
+    {
+     "id": "ACCEPT",
+     "title": "ACCEPT",
+     "description": "Integracja z BossArena i Music Director.",
+     "media": "audio/ds/DS_DUB_REEL_EN.mp3"
+    },
+    {
+     "id": "REDO",
+     "title": "REDO wskazanych kwestii",
+     "description": "Lista ID kwestii do ponownej generacji.",
+     "media": "audio/ds/DS_DUB_REEL_PL.mp3"
+    }
+   ]
+  },
+  {
+   "id": "ANIM-SOURCE",
+   "title": "Źródło animacji docelowych",
+   "options": [
+    {
+     "id": "QUATERNIUS",
+     "title": "Quaternius CC0 (pobiera właściciel do inbox/anim/quaternius)",
+     "description": "Po pobraniu: poprawka pozy spoczynkowej baz i retarget na rigi Humanoid."
+    },
+    {
+     "id": "OTHER",
+     "title": "Inne źródło wskazane przez właściciela",
+     "description": "Licencja do sprawdzenia przed importem."
+    }
+   ]
+  }
+ ],
+ "changes": [
+  "U08A: audyt strat jakości pipeline’u (docs/ART_PIPELINE_AUDIT_U08.md) i ras (docs/RACE_AUDIT_U08.md); kategorie produkcji UNIQUE_FIXED / CREATURE_VARIANTS / MODULAR_HERO, ConflictSide, zoom kamery do 180 m.",
+  "U08B/C: Death Sovereign v0 → v1 (TRELLIS.2 kontra Pixal3D, wycięcie miecza `u08_split_region.py`, miecz na sockecie `u08_weapon_align`), prefaby z bronią i bez.",
+  "U08B/G: 10 rekwizytów monumentalnych z osobnych referencji (`tools/art/u08_prop_chain.sh`, `u08_tex_urp.py`), emisja kryształów z maski albedo, brama podzielona na przejście i drzwi.",
+  "U08D/I: 6 kompletnych postaci drużyny; `tools/blender/u08_autoskin.py` (--keep-height, --fit-legs, --skirt), import Humanoid w CharacterArtPostprocessor, prefaby `PF_U08_Hero*_v1_Rig`.",
+  "U08F/H/K: Wielka Sala (`U08_Necropolis_HallTest`), rotunda i krypta (`U08_Necropolis_Rooms`), NavMesh, światło key/fill/rim, VFX ognia, iskier, mgły i run (U05 KEEP_TECH), post ACES.",
+  "U08J: dubbing DS profil B (`u08_ds_dub.py`, kontrola F0) i fabryka głosów legend i ras (`u08_voices.py`: design / pick / pl / post).",
+  "U08L: testy Unity, build gracza dev, wydajność w edytorze, koszty tokenów, podsumowanie GPU, raport i paczka.",
+  "Naprawy: collider spłaszczonych cylindrów (kula 18 m blokowała NavMesh), obrót korzenia prefabów FBX przy kafelkowaniu, harness podglądu animacji."
+ ],
+ "blockers": [
+  "Animacje docelowe: BLOCKED. inbox/anim/quaternius jest pusty; pobiera właściciel. Do tego czasu klipy U03F (testowe, mała amplituda) i bez poprawki pozy spoczynkowej baz.",
+  "Rig Death Sovereigna (UNIQUE_FIXED, 3,0 m): NOT RUN. Czeka na akceptację modelu (DS-V1-MODEL) i na bibliotekę animacji.",
+  "Sklepienie sali, kopuła rotundy, sklepienie krypty i posadzki to BLOCKOUT. Moduły czekają na akceptację kierunku (HALL-U08, ROOMS-U08).",
+  "Brak LOD: sala 5,0 mln, sale 6,7 mln trójkątów. W edytorze 2,4–4,8 ms na klatkę, ale LOD jest konieczny przed produkcją poziomów.",
+  "Okrzyki bojowe głosów ras mają bardzo wysokie F0 (troll 355–448 Hz, orczyca 466 Hz); wymagany odsłuch. Kwestia DS2_SUMMON_02 PL ma 171,9 Hz (limit 165).",
+  "U08E (poprawki atlasu ras: rozstaw nóg, twarze, dłonie): rollout po bibliotece animacji. WIP krasnoluda i trolla nietknięty."
+ ],
+ "next": [
+  "Decyzje: DS-V1-MODEL, ENV-U08-PROPS, HALL-U08, ROOMS-U08, PARTY-U08, VOICES-U08, DS-DUB-B, ANIM-SOURCE → docs/DECISIONS.md.",
+  "Po ACCEPT kierunku sal: moduły sklepienia, kopuły i posadzek (osobne referencje → TRELLIS), LOD dla rekwizytów, kolejne sale (most, dziedziniec).",
+  "Po bibliotece CC0: retarget na rigi Humanoid, rig DS, poprawka pozy baz ras (U08E), tarcza tanka na sockecie; MODULAR_HERO krok 2 (zestawy)."
+ ],
+ "review_files": [
+  {
+   "source": "reports/U08/data/test-unity.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U08/data/build_player.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U08/data/perf_editor.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U08/data/resources_summary.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U08/data/ds_dub_metrics.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U08/data/voices_measure.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U08/data/voices_pick_f0.json",
+   "group": "tests"
+  },
+  {
+   "source": "reports/U08/data/voices_catalog.json",
+   "group": "data"
+  },
+  {
+   "source": "reports/U08/data/refs.json",
+   "group": "data"
+  },
+  {
+   "source": "reports/costs/token_costs.json",
+   "group": "costs"
+  },
+  {
+   "source": "docs/ART_PIPELINE_AUDIT_U08.md",
+   "group": "docs"
+  },
+  {
+   "source": "docs/RACE_AUDIT_U08.md",
+   "group": "docs"
+  }
+ ],
+ "tests": [
+  {
+   "name": "Unity: kompilacja, EditMode, PlayMode, konsola (tools/test-unity.ps1)",
+   "status": "PASS",
+   "evidence": "editor PASS; kompilacja PASS; EditMode 97 passed, 0 failed; PlayMode 5/5; konsola 0 błędów",
+   "file": "data/test-unity.json",
+   "link_label": "test-unity.json"
+  },
+  {
+   "name": "Build gracza Windows (development, 2 sceny U08)",
+   "status": "PASS",
+   "evidence": "Succeeded, 105 s, 699 MB, błędy 0, ostrzeżenia 1. Uruchomienie 25 s: proces żywy, 801 MB, Player.log bez wyjątków i błędów. Obraz z buildu nie był oceniany.",
+   "file": "data/build_player.json",
+   "link_label": "build_player.json"
+  },
+  {
+   "name": "Wydajność renderu w edytorze (1080p, 120 klatek, post on)",
+   "status": "PASS",
+   "evidence": "hall_entrance 4.8 ms (p95 8.2), 5.0 mln trójkątów; hall_strategy 2.4 ms (p95 4.5), 5.0 mln trójkątów; rotunda_entrance 4.4 ms (p95 6.0), 6.7 mln trójkątów; crypt_aisle 4.5 ms (p95 6.2), 6.7 mln trójkątów. Edytor, nie build; brak LOD.",
+   "file": "data/perf_editor.json",
+   "link_label": "perf_editor.json"
+  },
+  {
+   "name": "NavMesh: Wielka Sala, rotunda, krypta",
+   "status": "PASS",
+   "evidence": "Wszystkie ścieżki PathComplete: sala wejście → podest 43,0 m; rotunda wejście → ołtarz 20,6 m, obejście kryształu 12,2 m; krypta wejście → relikwiarz 33,7 m. Naprawiony collider spłaszczonych cylindrów (kula 18 m)."
+  },
+  {
+   "name": "Rig ubranych postaci: deformacja w 7 klipach U03F",
+   "status": "PASS",
+   "evidence": "6/6 postaci; Humanoid avatar valid; kontrolery ras: Rogue/Mage HumanFemale, Tank/Hunter HumanMale, Healer DwarfFemale, Guard UndeadMale. Klipy U03F to testowe animacje o małej amplitudzie."
+  },
+  {
+   "name": "HumanMale: prawa noga",
+   "status": "PASS",
+   "evidence": "W grze poprawnie (Animator + AC_U03F_HumanMale, stopy 0,11 / 0,11 m). Zastępcze klipy UndeadMale usunięte; arkusze przez ścieżkę gry."
+  },
+  {
+   "name": "Dubbing DS (profil B): 80 kwestii EN + 80 PL × DRY/GAMEPLAY/CINEMATIC/POWER",
+   "status": "PASS",
+   "evidence": "Podobieństwo mówcy EN śr. 0.88, PL 0.842; F0 ≤ 165 Hz w 159/160 (poza: DS2_SUMMON_02 PL).",
+   "file": "data/ds_dub_metrics.json",
+   "link_label": "ds_dub_metrics.json"
+  },
+  {
+   "name": "Głosy legend i ras: 8 tożsamości × calm/combat × EN/PL",
+   "status": "PASS",
+   "evidence": "32 próbki + 2 reele. Wybór seeda według niższej mediany F0 (voices_pick.json). Spokojne: L-ALLIANCE-KING 89 Hz, L-EXILED-HUNTER 168 Hz, L-HORDE-WARCHIEF 91 Hz, L-WARLOCK-USURPER 97 Hz, R-DWARF-MALE 113 Hz, R-ORC-FEMALE 240 Hz, R-TROLL-MALE 141 Hz, R-UNDEAD-FEMALE 160 Hz. Okrzyki bojowe 217–466 Hz: do odsłuchu.",
+   "file": "data/voices_measure.json",
+   "link_label": "voices_measure.json"
+  },
+  {
+   "name": "Odsłuch głosów i dubbingu przez człowieka",
+   "status": "NOT RUN",
+   "evidence": "Wymagany. Pomiar F0 i podobieństwa mówcy nie zastępuje ucha."
+  },
+  {
+   "name": "Porównanie w silniku z wybranym konceptem i akceptacja modeli (ART-004 krok 9)",
+   "status": "ART REVIEW REQUIRED",
+   "evidence": "Wszystkie nowe modele: decyzja właściciela. Żaden asset nie ma ACCEPT_ART."
+  },
+  {
+   "name": "Monitoring GPU/RAM/VRAM (gpu_guard)",
+   "status": "PASS",
+   "evidence": "29 zadań, 0 równoległych, szczyt VRAM 15.58 GB, maks. 74.29 °C, energia 303.2 Wh, min. wolny commit 8.7 GB.",
+   "file": "data/resources_summary.json",
+   "link_label": "resources_summary.json"
+  },
+  {
+   "name": "Animacje docelowe (biblioteka CC0)",
+   "status": "BLOCKED",
+   "evidence": "inbox/anim/quaternius pusty; pobiera właściciel."
+  },
+  {
+   "name": "Niezależny review innego agenta",
+   "status": "NOT RUN",
+   "evidence": "Codex nie uruchamiany (zasada repo); review w kolejnej sesji."
+  }
+ ],
+ "costs": {
+  "rows": [
+   {
+    "label": "Hipotetyczna wartość tokenów U08 (cennik API)",
+    "value": "157.88 PLN",
+    "note": "Claude Opus 5.5  logi lokalne Claude Code: 109 195 122 tokenów (wejście  zapis cache 5m/1h  odczyt cache  wyjście)  38.59 USD; kurs NBP 4.0912 (średni z dnia żądania). To NIE są pieniądze zapłacone."
+   },
+   {
+    "label": "Faktyczny dodatkowy koszt API",
+    "value": "0.0 PLN",
+    "note": "Brak płatnych API; generatory lokalne (FLUX Schnell, TRELLIS.2, Pixal3D, Qwen3-TTS, Chatterbox, Blender)."
+   },
+   {
+    "label": "Wartość kumulatywna projektu (hipotetyczna)",
+    "value": "1146.26 PLN",
+    "note": "Wszystkie sprinty od S00, Claude Code i Codex, bez podwójnego liczenia."
+   },
+   {
+    "label": "Subskrypcje",
+    "value": "NOT PROVIDED",
+    "note": "Kwoty subskrypcji nie zostały podane, nie są szacowane."
+   },
+   {
+    "label": "Energia zadań GPU U08",
+    "value": "303.2 Wh",
+    "note": "Suma z gpu_jobs.jsonl (pomiar mocy nvidia-smi co 2 s)."
+   }
+  ],
+  "note": "Źródło: reports/costs/token_costs.json (tools/cost_tracking/cost_report.py --current U08). Wartość U08 obejmuje stan na chwilę generowania raportu."
+ }
+}

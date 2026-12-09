@@ -147,7 +147,9 @@ Pozostało:
 4. U07F pancerze skinned (napierśniki, rękawice, pasy, spodnie, buty, peleryny), topory dwuręczne, tarcze, kołczany; nadpisania socketów dla ogra, trolla, gnoma.
 5. U07G dubbing 80 kwestii wybranym głosem i import do Unity; U07H VFX aureoli i mgły, światło mniej monochromatyczne, Music Director w scenach, film z rozgrywki, cinematic PoC.
 6. U07I build gracza, pomiar FPS/pamięci w buildzie, LOD modułów tronu (~2 mln trójkątów).
-## U08 · ART OVERHAUL & VISUAL QUALITY RECOVERY · W TOKU (09.12.2026)
+## U08 · ART OVERHAUL & VISUAL QUALITY RECOVERY · DO ODBIORU (09.12.2026)
+Stan na zamknięcie: punkty 1–3 i 5–7 wykonane (ART REVIEW REQUIRED). Punkt 4 (U08E) i animacje docelowe są BLOCKED do pobrania biblioteki CC0. Szczegóły w HANDOFF.md i reports/U08.
+
 Zrobione:
 - U08A: audyt pipeline'u i ras.
 - U08B (część): benchmark DS TRELLIS kontra Pixal.

@@ -1,5 +1,17 @@
 # Historia zmian
 
+## U08 · ART OVERHAUL & VISUAL QUALITY RECOVERY · 08–09.12.2026
+
+- Audyt pipeline'u i ras (U08A); kategorie produkcji UNIQUE_FIXED / CREATURE_VARIANTS / MODULAR_HERO, ConflictSide, zoom kamery do 180 m.
+- Nowy pipeline 3D: osobna referencja FLUX dla każdego obiektu, TRELLIS.2 (upsample 1536, atlas 4096), obróbka w Blenderze, materiały URP z ORM.
+- Death Sovereign v1 (3,0 m) z osobnym mieczem na sockecie, wersje z bronią i bez.
+- 10 rekwizytów monumentalnych: posąg, tron, brama z ruchomymi drzwiami, filar, przęsło ściany, kolumna nawy, kosz, sarkofag, ołtarz, kryształ dusz.
+- Sale w Unity z NavMesh: Wielka Sala 36 × 60 m, rotunda rytualna Ø 32 m, krypta królewska 24 × 40 m; VFX ognia, mgły i run; post ACES.
+- Drużyna (6 kompletnych postaci) z rigiem Humanoid (`u08_autoskin.py`); „zgięta noga HumanMale” wyjaśniona jako artefakt podglądu w edytorze.
+- Dubbing DS w profilu B: 80 kwestii EN/PL × 4 wersje; 8 głosów legend i ras EN/PL. Odsłuch NOT RUN.
+- Testy: EditMode 97/97, PlayMode 5/5, build gracza dev. Koszty i GPU: raport `reports/U08/index.html`, paczka `exports/review/U08_REVIEW.zip`.
+- Wszystko ART REVIEW REQUIRED.
+
 ## U07 · VISUAL PRODUCTION: Death Sovereign, sala tronowa, wyposażenie, głos · 08–09.12.2026 (częściowo)
 
 - Sala tronowa (U07D): 25 modułów kitu w standardzie U04, scena `U07_ThroneHall` z NavMesh i `BossArena` (3 fazy). Trasa domeny (U07E): brama, most, sanktuarium Dzwonu, krypta królewska (`U07_DomainApproach`).

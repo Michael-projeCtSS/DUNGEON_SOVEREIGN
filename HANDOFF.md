@@ -1,65 +1,146 @@
-# Handoff · U07 / VISUAL PRODUCTION: Death Sovereign, sala tronowa, wyposażenie, głos · 09.12.2026
+# Handoff · U08 / ART OVERHAUL & VISUAL QUALITY RECOVERY · 09.12.2026
 
-**Agent:** Claude Code (Opus 5.5). **Baza Git:** `56fcc73` (koniec U06); checkpoint `8cee252`; commit zamykający i stan zdalny w GIT_INFO.md w paczce ZIP. **Status:** U07 **CZĘŚCIOWO** ukończony, do odbioru właściciela i GD. Statusy to ocena wykonawcy; ACCEPT_ART nadaje tylko właściciel. Rzeczywiste decyzje z briefu U07 zapisane w docs/DECISIONS.md.
+**Agent:** Claude Code (Opus 5.5).
+**Baza Git:**
+- `dcc0d0d` (koniec U07);
+- checkpointy U08: `f142544`, `998a382`, `b884690`, `2f80ba7`, `059513a`, `ae02b88`;
+- commit zamykający i stan zdalny: GIT_INFO.md w paczce ZIP.
+
+**Status:** U08 ukończony w zakresie wykonawczym, do odbioru właściciela i GD.
+- Wszystkie nowe modele i sceny mają status ART REVIEW REQUIRED. Żaden asset nie ma ACCEPT_ART; ten status nadaje tylko właściciel.
+- Rzeczywiste decyzje właściciela z U08 są w docs/DECISIONS.md. Wybory z raportu to propozycje.
 
 ## Odbiór
-- Raport: `reports/U07/index.html` (karta „U07”): plansza `media/DS3_BOARD.webp`, zrzuty Unity `media/TH_*`, `media/DM_*`, `media/EQ_*`, reele głosu `audio/REEL_[ABC]_[EN|PL].mp3`, porównanie wersji `audio/*_DRY|GAMEPLAY|CINEMATIC|POWER.mp3`.
-- Paczka GD: `exports/review/U07_REVIEW.zip`.
+- Raport: `reports/U08/index.html` (karta „U08”):
+  - zrzuty Unity `media/H_*` (Wielka Sala), `media/R_*` (rotunda, krypta), `media/DS_*`, `media/L_*`, `media/A_*`;
+  - rekwizyty `media/P_*`;
+  - dubbing DS `audio/ds/`, głosy legend i ras `audio/voices/`.
+- Paczka GD: `exports/review/U08_REVIEW.zip`.
 
 ## Wynik
-- **U07A referencja DS3:** 32 ujęcia FLUX (img2img z DS2-C, txt2img dla widoków, korekta 5 ujęć), korekta kolorów (czerwień → granat, złoto → srebro), plansza z paletą. MASTER `DS3-FINAL_s2_RC`. Widoki front/bok/tył mają inny hełm. ART REVIEW REQUIRED.
-- **U07B model 3D DS:** NOT RUN (czeka na DS3-REF i spójny arkusz widoków).
-- **U07C rig i animacje:** BLOCKED (`inbox/anim/quaternius` pusty; pobiera właściciel).
-- **U07D sala tronowa:** 25 modułów (`tools/blender/u07_throne_kit.py`), scena `Scenes/Dungeon/U07_ThroneHall.unity` (524 moduły, 32 światła): arena z kręgiem run, schody do 3,6 m, tarasy z posągami, tron na podeście 4 × 0,3 m, ekran i Popielny Dzwon, NavMesh, `BossArena` (3 fazy, spawny, siedzisko, kamera intro). ART REVIEW REQUIRED.
-- **U07E trasa domeny:** `Scenes/Dungeon/U07_DomainApproach.unity`: wielka brama, most nad otchłanią, sanktuarium Dzwonu, krypta królewska, NavMesh. ART REVIEW REQUIRED.
-- **U07F wyposażenie:** 20 elementów sztywnych (`tools/blender/u07_arms_kit.py`, `U07ArmsContent`), dane loot/BiS, 9 zestawów ze statusem ART REVIEW REQUIRED, lineup `Scenes/Characters/U07_ArmsLineup.unity`. Pancerze skinned: PLANNED. Poprawki ras: NOT RUN (nie ruszałem WIP krasnoluda i trolla).
-- **U07G głos:** A/B/C × 5 typów, EN (Qwen3-TTS VoiceDesign) i PL (Chatterbox), 120 wersji post. Rekomendacja pomiarowa **B** (spójność EN 0,88 / PL 0,82, rozpiętość tonu 10,8 st). Odsłuch NOT RUN, dubbing wstrzymany. Profil `art/source/voice/DS_voice_profiles_u07.json`, dialogi `art/source/dialogue/DS_orthan_pack_v2.json` (80 kwestii).
-- **U07H:** Music Director (Runtime/Audio, `U07MusicContent`) gotowy i przetestowany, nie umieszczony w scenach; pliki Suno lokalnie (RIGHTS UNVERIFIED). VFX, film i cinematic: NOT RUN.
-- **Koszty (PLN):** hipotetyczna wartość tokenów U07 111,65 PLN (cennik API, NBP 4,0913 z 08.12.2026); faktyczny dodatkowy koszt API 0 PLN; wartość kumulatywna projektu 981,47 PLN; subskrypcje NOT PROVIDED.
+- **U08A audyt:**
+  - `docs/ART_PIPELINE_AUDIT_U08.md` i `docs/RACE_AUDIT_U08.md`;
+  - kategorie produkcji UNIQUE_FIXED / CREATURE_VARIANTS / MODULAR_HERO;
+  - ConflictSide;
+  - zoom kamery do 180 m.
+- **U08B/C Death Sovereign v1 (3,0 m):**
+  - TRELLIS.2 (wybrany po benchmarku z Pixal3D);
+  - ciało bez miecza (`tools/blender/u08_split_region.py`);
+  - miecz jako osobny asset na sockecie (`u08_weapon_align.py`);
+  - prefaby `PF_U08_DeathSovereign_v1` / `_Armed`.
+  - Rig DS: NOT RUN.
+- **U08B/G rekwizyty (10):** posąg 12 m, tron 9 m, brama 25 × 18 m (przejście + ruchome drzwi), filar 18 m, przęsło ściany 12 m, kolumna nawy 18 m, kosz z ogniem, sarkofag, ołtarz-relikwiarz, kryształ dusz.
+  - Każdy powstał z osobnej referencji. Referencje drugiego zestawu właściciel zatwierdził roboczo do 3D, nie zatwierdził ich jakości.
+  - Łańcuch: `tools/art/u08_prop_chain.sh`. Materiały URP: `tools/art/u08_tex_urp.py`.
+- **U08D/I drużyna:** tank, healer, łotrzyk, mag, łowca, gwardia DS jako kompletne postacie.
+  - Rig Humanoid przez `tools/blender/u08_autoskin.py` (`--keep-height --fit-legs`, mag `--skirt`); prefaby `PF_U08_Hero*_v1_Rig`.
+  - Kontrolery ras U03F: HumanFemale (łotrzyk, mag), HumanMale (tank, łowca), DwarfFemale (healer), UndeadMale (gwardia).
+- **HumanMale „prawa noga”:** to nie był błąd gry. Animator z `AC_U03F_HumanMale` gra klipy poprawnie. Zgięcie dawało tylko próbkowanie w edytorze (`AnimationMode.SampleAnimationClip` i surowy `PlayableGraph`).
+  - Arkusze klipów (`AgentScripts/U08Anim.cs`) idą teraz ścieżką gry.
+  - Zastępcze klipy UndeadMale zostały usunięte.
+- **U08F/H/K sale:**
+  - Wielka Sala: `Scenes/Dungeon/U08_Necropolis_HallTest.unity`, 36 × 60 m, sklepienie 24 m, przęsła ścian, produkcyjne kosze, drużyna w idle, NavMesh 43 m.
+  - Rotunda rytualna (Ø 32 m) i krypta królewska (24 × 40 m): `U08_Necropolis_Rooms.unity`, NavMesh, 3 ścieżki PathComplete.
+  - Sklepienia, kopuła i posadzki: BLOCKOUT.
+- **U08J głos:**
+  - Dubbing DS w profilu B: 80 EN + 80 PL × DRY / GAMEPLAY / CINEMATIC / POWER (`tools/local_ai/u08_ds_dub.py`). F0 w limicie 165 Hz dla 159/160; wyjątek DS2_SUMMON_02 PL ma 171,9 Hz.
+  - 8 tożsamości legend i ras × calm/combat × EN/PL (`tools/local_ai/u08_voices.py`). Seed wybrany według niższej mediany F0.
+  - Odsłuch NOT RUN.
+- **U08L:**
+  - testy PASS;
+  - build gracza dev PASS;
+  - wydajność w edytorze;
+  - koszty;
+  - GPU;
+  - raport i paczka.
+- **Koszty (PLN):**
+  - hipotetyczna wartość tokenów U08: 157,88 PLN (cennik API, 38,59 USD, kurs NBP 4,0912);
+  - faktyczny dodatkowy koszt API: 0 PLN;
+  - wartość kumulatywna projektu: 1 146,26 PLN;
+  - subskrypcje: NOT PROVIDED;
+  - energia zadań GPU: 303 Wh.
 
-## Środowiska narzędzi (poza repo)
-- ComfyUI: `C:\AI\ComfyUI_windows_portable`, FLUX Schnell fp8, 127.0.0.1:8188.
-- Qwen3-TTS: `%USERPROFILE%\Documents\AI_TOOLS\Qwen3-TTS` (własny venv; modele Base, VoiceDesign, CustomVoice; Apache 2.0). Brak języka polskiego.
-- Chatterbox: `%USERPROFILE%\Documents\AI_TOOLS\Chatterbox`:
-  - osobny `.venv` (torch 2.8 cu128, chatterbox-tts 0.1.7, truststore);
-  - wagi w `hf/` (3,0 GB, MIT);
-  - uruchamiać z `HF_HOME=…\Chatterbox\hf HF_HUB_OFFLINE=1`.
-  - Pobieranie z Hugging Face wymaga `truststore` (antywirus podmienia certyfikat TLS). Weryfikacji SSL nie wyłączam.
-- Polecenia U07:
-  - `"$QWEN/.venv/Scripts/python.exe" -I tools/local_ai/u07_voice_factory.py design A B C`;
-  - `HF_HOME=$CB/hf HF_HUB_OFFLINE=1 "$CB/.venv/Scripts/python.exe" -I tools/local_ai/u07_voice_factory.py pl`;
-  - `"$CB/.venv/Scripts/python.exe" -I tools/local_ai/u07_voice_post.py select|plselect|post|metrics`;
-  - `python tools/local_ai/u07_ds_ref.py run [view…]` (ComfyUI; przy braku VRAM przy pustej kolejce: POST `/free`);
-  - `blender -b --factory-startup --python tools/blender/u07_throne_kit.py -- all` oraz `u07_arms_kit.py -- all`;
-  - Unity: `unity command --project-path "Unity/DUNGEON SOVEREIGN" script run --file AgentScripts/U07Env.cs --entry U07Env.Kit|Throne|Domain`, `AgentScripts/U07Arms.cs --entry U07Arms.Build|Lineup`, zrzuty `AgentScripts/U07Capture.cs`, `U07LineupShot.cs`, wydajność `U07Perf.cs`.
-- Polecenia U06:
-  - `"$QWEN/.venv/Scripts/python.exe" tools/local_ai/u06_tts_qwen.py design 3 | clone <ref.wav>`;
-  - `"$CB/.venv/Scripts/python.exe" -I tools/local_ai/u06_tts_chatterbox.py <ref.wav> [ID…]`;
-  - `"$CB/.venv/Scripts/python.exe" -I tools/local_ai/u06_audio_post.py <ref.wav> <ve.pt>`.
+## Polecenia U08
+- Siatki: `"$TRELLIS_PY" tools/local_ai/u08_mesh.py run --id X --src png --faces N --tex T --tag t1` (przez gpu_guard) → `.local/u08/mesh/<ID>_t1`.
+- Rekwizyt: `bash tools/art/u08_prop_chain.sh <MESH_ID_TAG> <Folder> <Name> <wysokość> [metal]`, następnie Unity `AgentScripts/U08Props.cs --entry U08Props.Build --args '["Folder","Name"]'`.
+- Rig: `blender -b --python tools/blender/u08_autoskin.py -- <body SK.fbx> <hero SK.fbx> <out.fbx> --keep-height --fit-legs [--skirt]`, następnie `AgentScripts/U08Anim.cs --entry U08Anim.Rig --args '["Rola","x","CiałoKlipów"]'` oraz `U08Anim.Sheet`.
+- Sceny: `AgentScripts/U08Hall.cs --entry U08Hall.Build`, `AgentScripts/U08Rooms.cs --entry U08Rooms.Build`, `U08Lineup.cs`. Wydajność: `U08Perf.cs`. Build: `U08Build.cs`.
+- Głos:
+  - `"$QWEN/.venv/Scripts/python.exe" -I tools/local_ai/u08_voices.py design`;
+  - Chatterbox (`HF_HOME=$CB/hf HF_HUB_OFFLINE=1`) `u08_voices.py pick|pl|post`;
+  - dubbing: `u08_ds_dub.py` (`DUB_TRIES=4` dla ponownych prób F0).
+- Raport: `python tools/local_ai/u08_report.py && python tools/report.py reports/U08/report.json`.
+- Pamięć: przed TTS wywołaj POST `127.0.0.1:8188/free` (ComfyUI). Reaper pamięci Claude Code zabija procesy w tle, gdy sesja jest bezczynna: utrzymuj sesję aktywną.
 
 ## Zmienione pliki
-- Narzędzia: `tools/blender/u07_throne_kit.py`, `u07_arms_kit.py`, `tools/local_ai/u07_ds_ref.py`, `u07_voice_factory.py`, `u07_voice_post.py`, `gpu_guard.py`, `tools/art/u07_ds_recolor.py`, `tools/audio/u07_music_import.py`, `tools/cost_tracking/*`, `tools/report.py` (sekcja kosztów).
-- Unity: `U07ThroneBuilder`, `U07DomainBuilder`, `U07ArmsContent`, `U07EquipmentContent`, `U07MusicContent`, `U04CryptBuilder` (parametry BuildPiece), `BossArena`, Runtime/Audio, `AttachmentSockets`, `ItemTaxonomy`, `EquipmentSetDefinition`, `StatWeightsDefinition`, `CharacterInstance`, `EquipmentDefinition`, `EquipmentSlot`; testy `U07*Tests`, `RaceBaseAssetTests` (slot Ammunition); asmdef Editor + Unity.AI.Navigation.
-- Dane i dokumentacja: `art/manifest.json`, `art/source/voice`, `art/source/dialogue`, `art/source/music`, DECISIONS, BACKLOG, ART, ENVIRONMENT, EQUIPMENT (nowy), CHANGELOG, AGENTS/CLAUDE (koszty i GPU), skille handoff i visual-review.
+- **Narzędzia:**
+  - `tools/blender/`: `u08_autoskin.py`, `u08_split_region.py`, `u08_weapon_align.py`;
+  - `tools/art/`: `u08_prop_chain.sh`, `u08_tex_urp.py`, `u08_sheet.py`;
+  - `tools/local_ai/`: `u08_mesh.py`, `u08_refs.py`, `u08_ds_dub.py`, `u08_voices.py`, `u08_report.py`.
+- **Unity:**
+  - `CharacterArtPostprocessor` (gałąź `Unique/**/*_Rig.fbx` → Humanoid) i `U08UniqueCharacterBuilder` (warianty rekwizytów);
+  - prefaby i assety w `Art/Characters/Unique`, `Art/Environment/Monumental`, `Prefabs/Characters/Unique`, `Prefabs/Environment/Monumental`;
+  - sceny `U08_*`.
+- **Dane i dokumentacja:**
+  - `art/manifest.json` (U08-DS-*, U08-ENV-*, U08-HERO-*: art_review_required);
+  - ART, BACKLOG, DECISIONS, ART_PIPELINE_AUDIT_U08, RACE_AUDIT_U08, CHANGELOG.
 
 ## Testy (rzeczywiste, 09.12.2026)
-- `tools/test-unity.ps1`: edytor, kompilacja, konsola PASS; **EditMode 97/97**; **PlayMode 5/5**.
-- U07ThroneTests 9/9, U07DomainTests 5/5, U07ArmsTests 3/3, U07EquipmentTests 5/5, U07MusicTests 7/7, regresja U04CryptTests 10/10.
-- Wydajność w edytorze (1080p, 120 klatek): tron 2,78 ms (p95 4,21), domena 1,89 ms, krypta 3,99 ms (`reports/U07/data/perf_editor.json`).
-- GPU: 9 zadań, 0 równoległych, szczyt VRAM 15,1 GB, maks. 72 °C (`reports/U07/data/resources_summary.json`).
-- NOT RUN: odsłuch, build gracza, film z rozgrywki, niezależny review, model 3D DS. BLOCKED: animacje.
+- `tools/test-unity.ps1`: edytor, kompilacja i konsola PASS; **EditMode 97/97**; **PlayMode 5/5**.
+- Build gracza Windows dev, 2 sceny U08: Succeeded, 105 s, 699 MB, 0 błędów.
+  - Uruchomienie 25 s: 801 MB, Player.log bez błędów.
+  - Obrazu z buildu nie oceniano.
+- Wydajność w edytorze (1080p, 120 klatek), `reports/U08/data/perf_editor.json`:
+
+  | Widok | ms/klatkę | p95 |
+  |---|---|---|
+  | sala | 4,8 | 8,2 |
+  | sala, widok strategiczny | 2,4 | — |
+  | rotunda | 4,4 | — |
+  | krypta | 4,5 | — |
+
+  Brak LOD: sala ma 5,0 mln trójkątów, sale 6,7 mln.
+- NavMesh: 4/4 ścieżki PathComplete.
+- GPU (`reports/U08/data/resources_summary.json`):
+  - 29 zadań, 0 równoległych;
+  - szczyt VRAM 15,6 GB, maks. 74 °C;
+  - min. wolny commit 8,7 GB.
+  - Dwa przerwania kolejki przez reaper pamięci Claude Code. Blokadę zwolniłem po weryfikacji PID na polecenie właściciela.
+- NOT RUN: odsłuch, film z rozgrywki, niezależny review, rig DS. BLOCKED: animacje docelowe.
 
 ## Znane problemy
-- Broń w pozie A wisi ostrzem w dół (kalibracja chwytu z animacjami); hełm i naramienniki ogra odstają.
-- Sala tronowa ~2 mln trójkątów bez LOD; światło monochromatyczne; posągi bryłowate.
-- FLUX Schnell: brak aureoli, pseudo-podpisy, czerwień i złoto wracają w img2img; brzegi płaszcza w MASTER nadal lekko bordowe.
-- B_anger EN: mediana F0 262 Hz (krzyk); DRY PL do -17 LUFS.
+- Klipy U03F to testowe animacje o małej amplitudzie.
+- Szata maga: przy rąbku zostaje drobny pas rozciągnięcia.
+- Pozycja spoczynkowa baz ras: szeroki rozstaw nóg. Poprawka (`u08_leg_fix.py`) czeka na bibliotekę animacji.
+- Okrzyki bojowe głosów ras: bardzo wysokie F0 (troll 355–448 Hz, orczyca 466 Hz). DS2_SUMMON_02 PL: 171,9 Hz.
+- Brak LOD; sklepienia, kopuła i posadzki to blockout; Wielka Sala jest ciemna przy ścianach.
+- `U08_Necropolis_Rooms` nie ma kamery gracza. W buildzie scena 1 (sala) ma kamerę ostatniego ujęcia.
 
 ## Następne kroki
-1. Decyzje z raportu U07: VOICE-U07, VOICE-POST, DS3-REF, ENV-U07, EQUIP-U07, ANIM-SOURCE → DECISIONS.
-2. Po DS3-REF: spójny arkusz front/bok/tył → model 3D DS (części, UV, PBR, LOD, prefab) → porównanie i akceptacja; po pobraniu biblioteki animacji: rig i 15 animacji.
-3. Dubbing wybranym głosem i import do Unity; VFX aureoli/mgły, Music Director w scenach, pancerze skinned, build i film.
+1. Decyzje z raportu U08 → DECISIONS:
+   - DS-V1-MODEL;
+   - ENV-U08-PROPS;
+   - HALL-U08;
+   - ROOMS-U08;
+   - PARTY-U08;
+   - VOICES-U08;
+   - DS-DUB-B;
+   - ANIM-SOURCE.
+2. Po akceptacji kierunku sal:
+   - moduły sklepienia, kopuły i posadzek;
+   - LOD;
+   - kolejne sale (most, dziedziniec).
+3. Po pobraniu biblioteki CC0:
+   - retarget na rigi Humanoid;
+   - rig DS;
+   - poprawka baz ras (U08E);
+   - tarcza tanka;
+   - MODULAR_HERO krok 2.
 
 ## Lokalne (poza Git)
-- `reports/U07/concepts/` (PNG FLUX i plansza), `reports/U07/unity/` (PNG z Unity), `reports/U07/audio/raw/` i `audio/post/` (WAV, 120 MP3), `Audio/Music/Local/` (Suno), `.local/u07/` (.blend).
-- Nie ruszane: pliki krasnoluda U02 (`Art/Characters/Bodies/Dwarf`, `PF_Body_Dwarf`, `Race_Dwarf`, `Body_Dwarf`) oraz `M_Troll.mat`, `M_Troll_RawAlbedo.mat`.
+- `reports/U08/unity/` i `reports/U08/review/` (PNG).
+- `reports/U08/audio/raw/` i `audio/post/` (WAV i 640 MP3 dubbingu).
+- `.local/u08/`: siatki, .blend, logi, build `.local/u08/build/`.
+- Nie ruszane:
+  - pliki krasnoluda U02: `Art/Characters/Bodies/Dwarf`, `PF_Body_Dwarf`, `Race_Dwarf`, `Body_Dwarf`;
+  - `M_Troll.mat`, `M_Troll_RawAlbedo.mat`.

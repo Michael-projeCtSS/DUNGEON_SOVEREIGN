@@ -1,0 +1,6 @@
+[
+{"scene":"U08_Necropolis_HallTest","view":"hall_entrance","frames":120,"ms_mean":4.80,"ms_p95":8.23,"renderers":62,"lights":20,"tris":4988516,"mono_mb":127,"allocated_mb":1630,"gfx_mb":1581},
+{"scene":"U08_Necropolis_HallTest","view":"hall_strategy","frames":120,"ms_mean":2.42,"ms_p95":4.51,"renderers":62,"lights":20,"tris":4988516,"mono_mb":127,"allocated_mb":1629,"gfx_mb":1581},
+{"scene":"U08_Necropolis_Rooms","view":"rotunda_entrance","frames":120,"ms_mean":4.36,"ms_p95":6.03,"renderers":89,"lights":23,"tris":6659857,"mono_mb":129,"allocated_mb":1544,"gfx_mb":1665},
+{"scene":"U08_Necropolis_Rooms","view":"crypt_aisle","frames":120,"ms_mean":4.47,"ms_p95":6.21,"renderers":89,"lights":23,"tris":6659857,"mono_mb":128,"allocated_mb":1610,"gfx_mb":1400}
+]
