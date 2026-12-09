@@ -237,3 +237,32 @@ Decyzje techniczne wykonawcy (odwracalne, U09 kolejka B i sceny):
   - nowe postaci i moby; porównania 4 lokacji z planszami GD; demo modularności bohaterów;
   - wydajność dla 5 i 40 jednostek; testy regresji Unity; samodzielny build;
   - SESSION_BOOTSTRAP; pełna paczka ZIP.
+
+## U09 · przegląd pośredni Game Directora i korekta krytyczna animacji (09.12.2026, decyzje właściciela)
+Decyzje z przeglądu pośredniego. Korekta krytyczna wydana tego samego dnia zastępuje decyzje o pelerynie, animacji i mieczu.
+- **DS:**
+  - DS-RIG: ACCEPT_TECH;
+  - DS-SWORD: REVISE;
+  - DS-CAPE-V2: **REJECT_ART / REWORK** (peleryna V3, warianty A: rig + secondary motion i B: cloth, z porównaniem jakości i wydajności);
+  - DS-ANIMATION: **REJECT_ART** (animacje V2 dla ciężkiego wojownika z mieczem dwuręcznym).
+  - DS ma być wyprostowany i majestatyczny. Usunąć ciemny blok geometrii między nogami. Nie regenerować całego modelu bez uzasadnienia.
+- **Animacje (globalnie):**
+  - CHARACTER-ANIMATIONS: GLOBAL_REVIEW;
+  - ANIMATION_PIPELINE: REWORK, wymagany pełny audyt (modele, topologia, rest/bind pose, kości, rigging, wagi, retarget, Avatar, root motion, IK, Animator, przejścia, wyposażenie, tkaniny, kolizje).
+  - Animation Quality Gate przed masową produkcją: DS (boss dwuręczny), Warrior (modularny humanoid), Mage (szata, magia).
+  - Źródła ruchu: zbadać Quaternius, Mixamo, mocap o właściwych licencjach, Blender NLA, Unity Animation Rigging i lokalne generatory. Bez płatnych usług bez zgody, bez bezmyślnej instalacji narzędzi.
+- **HUMANMALE:** ACCEPT_TECH na podstawie dowodów z Play Mode.
+- **Środowisko:**
+  - GD-ENV-001, 002 i 003: REVISE (kompozycja, posadzki, ściany, ornamenty, światło, odległa architektura, klify i głębia, lód, czytelność z kamery strategicznej). Most nie może wisieć nad pustką. Brama potrzebuje reliefu i wykończonego placu. Sala tronowa jest zbyt ciemna i zbyt niebieska.
+  - GD-ENV-004: ACCEPT_DIRECTION / POLISH.
+  - MONUMENTS: ACCEPT_DIRECTION.
+  - Połączyć lokacje w dungeon zgodny z Dungeon Architect.
+- **Postacie:** podział UNIQUE_FIXED, CREATURE_VARIANTS i MODULAR_HERO. Legendy priorytetowe: Król Wojownik, Wódz Żywiołów, Pradawny Czarnoksiężnik, Wygnany Łowca. Klasy bazowe: Hunter, Mage, Warlock, Druid, Rogue, Priest, Shaman, Paladin, Warrior.
+- **Świat:** trzy główne strony konfliktu: odpowiednik Przymierza, Hordy i Crypt Lords. Legendy nie są czwartą frakcją. Nowe strony polityczne tylko decyzją właściciela.
+- **Raportowanie:** REVISE_DATA_CONSISTENCY:
+  - jedno źródło prawdy dla statusów;
+  - walidator sprzeczności, nieaktualnych podsumowań i brakujących dowodów;
+  - znacznik czasu i commit w każdym raporcie;
+  - ręczny tekst nie może nadpisywać aktualnych wyników.
+- **Testy:** rzeczywista wydajność (pusta scena, 5 bohaterów, 5 bohaterów i moby, 40 jednostek, aktywne VFX), pełne testy regresji, samodzielny build.
+- **Ogólne:** nie deklarować ACCEPT_ART na podstawie tego, że animacja się odtwarza. Nie zamykać U09 przed rozliczeniem tych problemów.
