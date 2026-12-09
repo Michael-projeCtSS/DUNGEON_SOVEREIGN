@@ -41,6 +41,9 @@ Po każdym sprincie i każdej iteracji korekcyjnej przygotuj handoff, changelog,
 ## ART-004 · kolejność produkcji grafiki
 Analiza referencji → koncepcje 2D → jawny wybór właściciela dla danej grafiki lub elementu → indywidualna referencja produkcyjna dla wybranego obiektu (w razie potrzeby przód, bok, tył) → siatka 3D → obróbka w Blenderze → import do Unity → porównanie w silniku z wybranym konceptem → jawna akceptacja modelu → budowa właściwej sceny. Obie akceptacje są osobnymi bramkami. Uwagi MIX wymagają zapisania identyfikatorów składników oraz uzgodnienia wersji złożonej. Dotyczy Codexa i Claude Code.
 
+## Niezależna geometria postaci (U09, obowiązkowe)
+Peleryny, szaty, broń i ruchome wyposażenie są osobnymi siatkami. Ciało nie nosi tkaniny przewiązanej do kości kończyn. Przed odbiorem postaci wykonaj audyt geometrii oraz testy A/B/C/D z bliska z porównaniem BEFORE/AFTER wg `docs/CHARACTER_GEOMETRY_STANDARD.md`.
+
 ## COST_TRACKING i GPU_RESOURCE_MANAGER (U07, obowiązkowe dla Claude Code i Codexa)
 - Na koniec każdej sesji i sprintu uruchom `python tools/cost_tracking/cost_report.py --current <Uxx>`. Skrypt czyta wyłącznie lokalne logi Claude Code (`~/.claude/projects/<repo>`) i Codexa (`~/.codex/sessions`), niczego nie wysyła i zapisuje `reports/costs/token_costs.{json,csv}`.
 - Raportuj właścicielowi w PLN, osobno:

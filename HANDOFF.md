@@ -18,7 +18,8 @@
 - `0c3d673` (korekta raportowania: Mr. Mak, jeden generator, REVIEW.zip INTERIM);
 - `f141b52` (11: audyt animacji, AvatarTPose dla DS, decyzje właściciela);
 - `5184af7` (12: peleryna V3 A/B, usunięty blok między nogami, rig v3);
-- `7bcb92a` (13: Animation Factory, animacje DS V2, chwyt miecza ze szkieletu źródłowego).
+- `7bcb92a` (13: Animation Factory, animacje DS V2, chwyt miecza ze szkieletu źródłowego);
+- checkpoint 14: korekta siatki DS, ciało v4 i peleryna V4 (hash w `git log`).
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
@@ -84,6 +85,36 @@
     - śmierć z mieczem w dłoni;
     - bieg 5,86 m/s jest pochylonym sprintem;
     - Throne v3 i `BossIntroSequence` wciąż używają DS v2 (podmiana jest następnym krokiem).
+- **Korekta krytyczna siatki DS (09.12.2026; DS-CAPE-V3-B REJECT_ART, DS-CAPE-V4 REQUIRED), checkpoint 14:**
+  - **Przyczyna znaleziona testem A**, czyli DS bez peleryny i bez Cloth:
+    - tkanina siedziała w ciele: płaty z ramion przewiązane w V2 do ud i łydek;
+    - stara skorupa peleryny była dociągnięta do kapsuł nóg (ciemne „kapsuły”);
+    - przy kostkach leżały płachty, a do tego boczne płaty i kolec przy bucie.
+  - **Ciało v4** (`tools/blender/u09_ds_cape.py --cape-v4 1`):
+    - audyt klas ścian w `.local/u09/ds_rig_v4/body_audit_v4.json`; usunięte ok. 40 tys. ścian;
+    - stopy, dłonie, głowa i nakolanniki chronione;
+    - tył nóg i pasa zrekonstruowany lokalnie.
+  - **Peleryna V4:**
+    - nowa siatka z własnym UV i proceduralną tkaniną;
+    - wagi tylko Spine2 i łańcuchy;
+    - Unity Cloth (`CapeClothRig`: kapsuły tułowia dopasowane do spoczynkowej peleryny, pas przypięcia w poprawnej przestrzeni).
+  - **Prefaby:** `PF_U09_DeathSovereign_v4_Rig`, `_v4`, `_v4_ClothB`, `_v4_Anim` (`AC_U09_DS_V2`).
+  - **Bieg:** Pro Magic „Standing Run Forward”, pochylenie 17,7° zamiast 30,1°.
+  - **Dowody:** `reports/U09/unity/ds_mesh_fix/`
+    - testy A/B/C+D przed i po (3 kamery z bliska);
+    - `CMP_*_before_after.mp4`;
+    - `BOARD_before_after_v3_v4.png`;
+    - audyt Blendera.
+  - **Narzędzia:** `tools/unity/u09/U09DSDiag.cs` (`Stage`/`RecordV`), `encode_reel.py`, `tools/blender/u09_ds_body_render.py`.
+  - **Standard globalny:** `docs/CHARACTER_GEOMETRY_STANDARD.md` (wpis w AGENTS.md).
+  - **Otwarte:**
+    - odbiór artystyczny właściciela;
+    - górny brzeg peleryny prosty;
+    - kolor i krój peleryny proceduralne, bez konceptu;
+    - brak klipu odkładania i podnoszenia miecza (przejście Rest 0,3 s);
+    - przy śmierci miecz zostaje w dłoni;
+    - dłonie: rig DS bez kości palców;
+    - scena tronu i `BossIntroSequence` nadal na DS v2.
 - **Quality Gate Warrior/Mage (W TOKU, niezweryfikowane wizualnie):**
   - `tools/unity/u09/U09QualityGate.cs` (`BuildAll`) zbudował `PF_U09_QG_Warrior` (HeroTank, miecz i tarcza) i `PF_U09_QG_Mage` (HeroMage, kostur) oraz kontrolery `AC_U09_QG_{Warrior,Mage}`;
   - chód i bieg są wybierane według zmierzonej prędkości do przodu: Warrior 1,63/3,73 m/s, Mage 1,74/3,95 m/s;
@@ -91,8 +122,8 @@
   - rekwizyty U07 (EQUIP-U07 REJECT_ART) pełnią wyłącznie rolę TECHNICAL PLACEHOLDER;
   - nic z tego nie jest jeszcze zacommitowane w Unity (prefaby i kontrolery QG).
 - **Następne kroki (P0):**
-  1. Sprawdzić arkusze QG, poprawić sockety broni i tarczy, nagrać rolki 4-widokowe (`U09DSReel` z innym prefabem), zacommitować.
-  2. Scena tronu: DS V2 (Cloth B), sekwencja z głosem B PL/EN.
+  1. Odbiór DS V4 przez właściciela (`reports/U09/unity/ds_mesh_fix/CMP_*`). Po akceptacji: scena tronu na `PF_U09_DeathSovereign_v4_Anim`, sekwencja z głosem B PL/EN.
+  2. Sprawdzić arkusze QG Warrior/Mage. Zastosować standard geometrii (testy A/B/C/D) do szaty Maga i tarczy Warriora. Poprawić sockety, nagrać rolki, zacommitować.
   3. Polish środowisk GD-ENV-001..004 (Gate PathPartial 0,75 m, oświetlenie tronu, otchłań mostu, ossuarium).
 - **DS:** odbiór artystyczny należy do właściciela.
 - **Legendy, moby i elity, ekwipunek modułowy, poprawki ras.** Nie ruszać WIP Dwarf/Troll (niezacommitowane pliki właściciela).
@@ -206,7 +237,8 @@
   - ART, BACKLOG, DECISIONS, ART_PIPELINE_AUDIT_U08, RACE_AUDIT_U08, CHANGELOG.
 
 ## Testy (rzeczywiste, 09.12.2026)
-- `tools/test-unity.ps1`: edytor, kompilacja i konsola PASS; **EditMode 97/97**; **PlayMode 5/5**.
+- Checkpoint 14 (`tools/test-unity.ps1`, 18:57 UTC): edytor, kompilacja i konsola PASS; **EditMode 98/98**; **PlayMode 7/7**; 0 błędów konsoli.
+- Wcześniej (U08): EditMode 97/97; PlayMode 5/5.
 - Build gracza Windows dev, 2 sceny U08: Succeeded, 105 s, 699 MB, 0 błędów.
   - Uruchomienie 25 s: 801 MB, Player.log bez błędów.
   - Obrazu z buildu nie oceniano.

@@ -1,512 +1,566 @@
 [
- {
-  "file": ".local/reference/gd/GD-ENV-001_GateOfFallenKings.png",
-  "cat": "references",
-  "title": "Referencja GD · GD-ENV-001 Brama Upadłych Królów",
-  "note": "plansza Game Directora (wzorzec lokacji U09, lokalna kopia)"
- },
- {
-  "file": ".local/reference/gd/GD-ENV-002_ThroneOfEternalWinter.png",
-  "cat": "references",
-  "title": "Referencja GD · GD-ENV-002 Sala Tronowa Wiecznej Zimy",
-  "note": "plansza Game Directora (wzorzec lokacji U09, lokalna kopia)"
- },
- {
-  "file": ".local/reference/gd/GD-ENV-003_BridgeOfMourners.png",
-  "cat": "references",
-  "title": "Referencja GD · GD-ENV-003 Most Żałobników",
-  "note": "plansza Game Directora (wzorzec lokacji U09, lokalna kopia)"
- },
- {
-  "file": ".local/reference/gd/GD-ENV-004_RoyalOssuaryRotunda.png",
-  "cat": "references",
-  "title": "Referencja GD · GD-ENV-004 Królewskie Ossuarium Dusz",
-  "note": "plansza Game Directora (wzorzec lokacji U09, lokalna kopia)"
- },
- {
-  "file": "reports/U07/media/DS3-FINAL_s2.webp",
-  "cat": "concepts",
-  "title": "DS3 · koncept finalny (wzorzec DS v2)",
-  "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
- },
- {
-  "file": "reports/U07/media/DS3-FRONT_s2.webp",
-  "cat": "concepts",
-  "title": "DS3 · przód",
-  "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
- },
- {
-  "file": "reports/U07/media/DS3-SWORD_s2.webp",
-  "cat": "concepts",
-  "title": "DS3 · miecz",
-  "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
- },
- {
-  "file": "reports/U07/media/DS3-HERO34_s0.webp",
-  "cat": "concepts",
-  "title": "DS3 · 3/4",
-  "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
- },
- {
-  "file": "reports/U07/media/DS3-ARMOUR_s0.webp",
-  "cat": "concepts",
-  "title": "DS3 · zbroja",
-  "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
- },
- {
-  "file": "reports/U07/media/DS3-POWER_s0_RC.webp",
-  "cat": "concepts",
-  "title": "DS3 · moc",
-  "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
- },
- {
-  "file": "reports/U06/media/ENV_BOARD.webp",
-  "cat": "concepts",
-  "title": "Koncepty środowisk (U06)",
-  "note": "plansza konceptów lokacji"
- },
- {
-  "file": "reports/U08/media/L_front.webp",
-  "cat": "characters",
-  "title": "Atlas: line-up przód (U08, stan aktualny ciał ras i bohaterów)",
-  "note": "Unity URP, scena line-up"
- },
- {
-  "file": "reports/U08/media/L_q34.webp",
-  "cat": "characters",
-  "title": "Atlas: line-up 3/4 (U08, stan aktualny ciał ras i bohaterów)",
-  "note": "Unity URP, scena line-up"
- },
- {
-  "file": "reports/U08/media/L_back.webp",
-  "cat": "characters",
-  "title": "Atlas: line-up tył (U08, stan aktualny ciał ras i bohaterów)",
-  "note": "Unity URP, scena line-up"
- },
- {
-  "file": "reports/U08/media/L_vs_ds.webp",
-  "cat": "characters",
-  "title": "Atlas: skala bohaterowie vs Death Sovereign (U08, stan aktualny ciał ras i bohaterów)",
-  "note": "Unity URP, scena line-up"
- },
- {
-  "file": "reports/U08/review/HeroTank/sheet.png",
-  "cat": "characters",
-  "title": "Atlas: HeroTank · arkusz modelu",
-  "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
- },
- {
-  "file": "reports/U08/review/HeroGuard/sheet.png",
-  "cat": "characters",
-  "title": "Atlas: HeroGuard · arkusz modelu",
-  "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
- },
- {
-  "file": "reports/U08/review/HeroHealer/sheet.png",
-  "cat": "characters",
-  "title": "Atlas: HeroHealer · arkusz modelu",
-  "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
- },
- {
-  "file": "reports/U08/review/HeroHunter/sheet.png",
-  "cat": "characters",
-  "title": "Atlas: HeroHunter · arkusz modelu",
-  "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
- },
- {
-  "file": "reports/U08/review/HeroMage/sheet.png",
-  "cat": "characters",
-  "title": "Atlas: HeroMage · arkusz modelu",
-  "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
- },
- {
-  "file": "reports/U08/review/HeroRogue/sheet.png",
-  "cat": "characters",
-  "title": "Atlas: HeroRogue · arkusz modelu",
-  "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/DRY/DS2_INTRO_01_EN_DRY.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_INTRO_01 · EN · DRY",
-  "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/GAMEPLAY/DS2_INTRO_01_EN_GAMEPLAY.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_INTRO_01 · EN · GAMEPLAY",
-  "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/CINEMATIC/DS2_INTRO_01_EN_CINEMATIC.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_INTRO_01 · EN · CINEMATIC",
-  "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/POWER/DS2_INTRO_01_EN_POWER.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_INTRO_01 · EN · POWER",
-  "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/DRY/DS2_INTRO_01_PL_DRY.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_INTRO_01 · PL · DRY",
-  "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/GAMEPLAY/DS2_INTRO_01_PL_GAMEPLAY.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_INTRO_01 · PL · GAMEPLAY",
-  "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/CINEMATIC/DS2_INTRO_01_PL_CINEMATIC.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_INTRO_01 · PL · CINEMATIC",
-  "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/POWER/DS2_INTRO_01_PL_POWER.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_INTRO_01 · PL · POWER",
-  "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/POWER/DS2_PHASE_01_EN_POWER.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_PHASE_01 · EN · POWER",
-  "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/POWER/DS2_PHASE_01_PL_POWER.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_PHASE_01 · PL · POWER",
-  "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/POWER/DS2_SUMMON_01_EN_POWER.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_SUMMON_01 · EN · POWER",
-  "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/POWER/DS2_SUMMON_01_PL_POWER.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_SUMMON_01 · PL · POWER",
-  "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/POWER/DS2_ABIL_01_EN_POWER.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_ABIL_01 · EN · POWER",
-  "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/post/DS_B/POWER/DS2_ABIL_01_PL_POWER.mp3",
-  "cat": "audio",
-  "title": "DS głos B · DS2_ABIL_01 · PL · POWER",
-  "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/ds/DS_DUB_REEL_EN.mp3",
-  "cat": "audio",
-  "title": "DS · reel dubbingu EN",
-  "note": "zestawienie kwestii profilu B"
- },
- {
-  "file": "reports/U08/audio/voices/REEL_VOICES_EN.mp3",
-  "cat": "audio",
-  "title": "Legendy i rasy · reel głosów EN",
-  "note": "8 tożsamości, calm/combat"
- },
- {
-  "file": "reports/U08/audio/ds/DS_DUB_REEL_PL.mp3",
-  "cat": "audio",
-  "title": "DS · reel dubbingu PL",
-  "note": "zestawienie kwestii profilu B"
- },
- {
-  "file": "reports/U08/audio/voices/REEL_VOICES_PL.mp3",
-  "cat": "audio",
-  "title": "Legendy i rasy · reel głosów PL",
-  "note": "8 tożsamości, calm/combat"
- },
- {
-  "file": "reports/U08/audio/voices/L-ALLIANCE-KING_calm_EN.mp3",
-  "cat": "audio",
-  "title": "L-ALLIANCE-KING · calm · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-ALLIANCE-KING_calm_PL.mp3",
-  "cat": "audio",
-  "title": "L-ALLIANCE-KING · calm · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-ALLIANCE-KING_combat_EN.mp3",
-  "cat": "audio",
-  "title": "L-ALLIANCE-KING · combat · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-ALLIANCE-KING_combat_PL.mp3",
-  "cat": "audio",
-  "title": "L-ALLIANCE-KING · combat · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-HORDE-WARCHIEF_calm_EN.mp3",
-  "cat": "audio",
-  "title": "L-HORDE-WARCHIEF · calm · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-HORDE-WARCHIEF_calm_PL.mp3",
-  "cat": "audio",
-  "title": "L-HORDE-WARCHIEF · calm · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-HORDE-WARCHIEF_combat_EN.mp3",
-  "cat": "audio",
-  "title": "L-HORDE-WARCHIEF · combat · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-HORDE-WARCHIEF_combat_PL.mp3",
-  "cat": "audio",
-  "title": "L-HORDE-WARCHIEF · combat · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-WARLOCK-USURPER_calm_EN.mp3",
-  "cat": "audio",
-  "title": "L-WARLOCK-USURPER · calm · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-WARLOCK-USURPER_calm_PL.mp3",
-  "cat": "audio",
-  "title": "L-WARLOCK-USURPER · calm · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-WARLOCK-USURPER_combat_EN.mp3",
-  "cat": "audio",
-  "title": "L-WARLOCK-USURPER · combat · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-WARLOCK-USURPER_combat_PL.mp3",
-  "cat": "audio",
-  "title": "L-WARLOCK-USURPER · combat · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-EXILED-HUNTER_calm_EN.mp3",
-  "cat": "audio",
-  "title": "L-EXILED-HUNTER · calm · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-EXILED-HUNTER_calm_PL.mp3",
-  "cat": "audio",
-  "title": "L-EXILED-HUNTER · calm · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-EXILED-HUNTER_combat_EN.mp3",
-  "cat": "audio",
-  "title": "L-EXILED-HUNTER · combat · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/L-EXILED-HUNTER_combat_PL.mp3",
-  "cat": "audio",
-  "title": "L-EXILED-HUNTER · combat · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-DWARF-MALE_calm_EN.mp3",
-  "cat": "audio",
-  "title": "R-DWARF-MALE · calm · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-DWARF-MALE_calm_PL.mp3",
-  "cat": "audio",
-  "title": "R-DWARF-MALE · calm · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-DWARF-MALE_combat_EN.mp3",
-  "cat": "audio",
-  "title": "R-DWARF-MALE · combat · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-DWARF-MALE_combat_PL.mp3",
-  "cat": "audio",
-  "title": "R-DWARF-MALE · combat · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-ORC-FEMALE_calm_EN.mp3",
-  "cat": "audio",
-  "title": "R-ORC-FEMALE · calm · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-ORC-FEMALE_calm_PL.mp3",
-  "cat": "audio",
-  "title": "R-ORC-FEMALE · calm · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-ORC-FEMALE_combat_EN.mp3",
-  "cat": "audio",
-  "title": "R-ORC-FEMALE · combat · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-ORC-FEMALE_combat_PL.mp3",
-  "cat": "audio",
-  "title": "R-ORC-FEMALE · combat · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-TROLL-MALE_calm_EN.mp3",
-  "cat": "audio",
-  "title": "R-TROLL-MALE · calm · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-TROLL-MALE_calm_PL.mp3",
-  "cat": "audio",
-  "title": "R-TROLL-MALE · calm · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-TROLL-MALE_combat_EN.mp3",
-  "cat": "audio",
-  "title": "R-TROLL-MALE · combat · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-TROLL-MALE_combat_PL.mp3",
-  "cat": "audio",
-  "title": "R-TROLL-MALE · combat · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-UNDEAD-FEMALE_calm_EN.mp3",
-  "cat": "audio",
-  "title": "R-UNDEAD-FEMALE · calm · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-UNDEAD-FEMALE_calm_PL.mp3",
-  "cat": "audio",
-  "title": "R-UNDEAD-FEMALE · calm · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-UNDEAD-FEMALE_combat_EN.mp3",
-  "cat": "audio",
-  "title": "R-UNDEAD-FEMALE · combat · EN",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U08/audio/voices/R-UNDEAD-FEMALE_combat_PL.mp3",
-  "cat": "audio",
-  "title": "R-UNDEAD-FEMALE · combat · PL",
-  "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
- },
- {
-  "file": "reports/U09/unity/ds_rig/ds_rig_v1_playmode_combat.mp4",
-  "cat": "failed_attempts",
-  "title": "BEFORE · DS v1 w Play Mode: peleryna rozciągnięta w smugi, miecz bez IK",
-  "note": "odrzucone; zastąpione przez DS v2 (peleryna CapeSpring, greatsword v2, WeaponGrip)"
- },
- {
-  "file": "reports/U09/unity/ds_v2/ds_v2_playmode_combat.mp4",
-  "cat": "comparisons",
-  "title": "AFTER · DS v2 w Play Mode: peleryna na kościach, miecz z IK dwóch rąk",
-  "note": "ten sam zestaw klipów co BEFORE"
- },
- {
-  "file": "reports/U09/unity/throne_demo/ds_throne_demo_EN_voice.mp4",
-  "cat": "videos",
-  "title": "Demo tronu (EN): siedzi → wstaje → kwestia → aktywacja mocy → przywołanie",
-  "note": "Play Mode, BossIntroSequence; audio zmiksowane offline wg tej samej osi czasu; bez muzyki (prawa nieustalone)"
- },
- {
-  "file": "reports/U09/unity/throne_demo/ds_throne_demo_PL_voice.mp4",
-  "cat": "videos",
-  "title": "Demo tronu (PL): siedzi → wstaje → kwestia → aktywacja mocy → przywołanie",
-  "note": "jak wyżej, dubbing PL"
- },
- {
-  "file": "reports/U09/unity/ds_boss_anim/ds_boss_reel_playmode.mp4",
-  "cat": "animations",
-  "title": "DS · 16 dedykowanych animacji bossa (Play Mode)",
-  "note": "pierwszy przebieg pozycji kluczowych; ART REVIEW REQUIRED"
- },
- {
-  "file": "reports/U09/unity/hm_play/hm_tank_playmode_locomotion.mp4",
-  "cat": "animations",
-  "title": "HumanMale · idle / walk / run (Play Mode)",
-  "note": "rig bez zmian; test regresji HumanMale_IdleWalkRun_LegsStayCorrect PASS"
- },
- {
-  "file": "reports/U09/unity/cape_v3/cape_v3_ab_board.png",
-  "cat": "animations",
-  "title": "Peleryna V3 · plansza A/B (przód, tył, bok, obrót)",
-  "note": "v2 CapeSpring (REJECT_ART) | V3-A łańcuch kości | V3-B Unity Cloth; ten sam ruch"
- },
- {
-  "file": "reports/U09/unity/cape_v3/cape_ab_back.mp4",
-  "cat": "animations",
-  "title": "Peleryna V3 · A/B · widok z tyłu (Play Mode)",
-  "note": "idle, start i marsz 1,1 m/s, stop, obrót 180°, uspokojenie; bez efektów"
- },
- {
-  "file": "reports/U09/unity/cape_v3/cape_ab_side.mp4",
-  "cat": "animations",
-  "title": "Peleryna V3 · A/B · widok z boku (Play Mode)",
-  "note": "ten sam scenariusz"
- },
- {
-  "file": "reports/U09/unity/cape_v3/cape_ab_front.mp4",
-  "cat": "animations",
-  "title": "Peleryna V3 · A/B · widok z przodu (Play Mode)",
-  "note": "ten sam scenariusz"
- },
- {
-  "file": "reports/U09/unity/cape_v3/leg_block_before_after.png",
-  "cat": "comparisons",
-  "title": "DS · blok między nogami · przed/po",
-  "note": "v2: skorupa starej peleryny; V3: usunięta, ten sam model źródłowy"
- },
- {
-  "file": "reports/U09/unity/anim_audit/ba_avatar_Boss_March.png",
-  "cat": "comparisons",
-  "title": "DS · Avatar przed/po (Boss_March)",
-  "note": "referencja = poza wiązania (przykucnięta) → wymuszona poza T; ten sam klip"
- },
- {
-  "file": "reports/U09/unity/anim_audit/ba_avatar_Boss_Idle.png",
-  "cat": "comparisons",
-  "title": "DS · Avatar przed/po (Boss_Idle)",
-  "note": "kolana 160/164° → 178/180°"
- },
- {
-  "file": "reports/U09/unity/anim_audit/ba_avatar_Boss_CombatStance.png",
-  "cat": "comparisons",
-  "title": "DS · Avatar przed/po (Boss_CombatStance)",
-  "note": "ten sam klip"
- }
+  {
+    "file": ".local/reference/gd/GD-ENV-001_GateOfFallenKings.png",
+    "cat": "references",
+    "title": "Referencja GD · GD-ENV-001 Brama Upadłych Królów",
+    "note": "plansza Game Directora (wzorzec lokacji U09, lokalna kopia)"
+  },
+  {
+    "file": ".local/reference/gd/GD-ENV-002_ThroneOfEternalWinter.png",
+    "cat": "references",
+    "title": "Referencja GD · GD-ENV-002 Sala Tronowa Wiecznej Zimy",
+    "note": "plansza Game Directora (wzorzec lokacji U09, lokalna kopia)"
+  },
+  {
+    "file": ".local/reference/gd/GD-ENV-003_BridgeOfMourners.png",
+    "cat": "references",
+    "title": "Referencja GD · GD-ENV-003 Most Żałobników",
+    "note": "plansza Game Directora (wzorzec lokacji U09, lokalna kopia)"
+  },
+  {
+    "file": ".local/reference/gd/GD-ENV-004_RoyalOssuaryRotunda.png",
+    "cat": "references",
+    "title": "Referencja GD · GD-ENV-004 Królewskie Ossuarium Dusz",
+    "note": "plansza Game Directora (wzorzec lokacji U09, lokalna kopia)"
+  },
+  {
+    "file": "reports/U07/media/DS3-FINAL_s2.webp",
+    "cat": "concepts",
+    "title": "DS3 · koncept finalny (wzorzec DS v2)",
+    "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
+  },
+  {
+    "file": "reports/U07/media/DS3-FRONT_s2.webp",
+    "cat": "concepts",
+    "title": "DS3 · przód",
+    "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
+  },
+  {
+    "file": "reports/U07/media/DS3-SWORD_s2.webp",
+    "cat": "concepts",
+    "title": "DS3 · miecz",
+    "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
+  },
+  {
+    "file": "reports/U07/media/DS3-HERO34_s0.webp",
+    "cat": "concepts",
+    "title": "DS3 · 3/4",
+    "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
+  },
+  {
+    "file": "reports/U07/media/DS3-ARMOUR_s0.webp",
+    "cat": "concepts",
+    "title": "DS3 · zbroja",
+    "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
+  },
+  {
+    "file": "reports/U07/media/DS3-POWER_s0_RC.webp",
+    "cat": "concepts",
+    "title": "DS3 · moc",
+    "note": "koncept 2D z U07 (ART-004: wybór właściciela), referencja dla DS v2"
+  },
+  {
+    "file": "reports/U06/media/ENV_BOARD.webp",
+    "cat": "concepts",
+    "title": "Koncepty środowisk (U06)",
+    "note": "plansza konceptów lokacji"
+  },
+  {
+    "file": "reports/U08/media/L_front.webp",
+    "cat": "characters",
+    "title": "Atlas: line-up przód (U08, stan aktualny ciał ras i bohaterów)",
+    "note": "Unity URP, scena line-up"
+  },
+  {
+    "file": "reports/U08/media/L_q34.webp",
+    "cat": "characters",
+    "title": "Atlas: line-up 3/4 (U08, stan aktualny ciał ras i bohaterów)",
+    "note": "Unity URP, scena line-up"
+  },
+  {
+    "file": "reports/U08/media/L_back.webp",
+    "cat": "characters",
+    "title": "Atlas: line-up tył (U08, stan aktualny ciał ras i bohaterów)",
+    "note": "Unity URP, scena line-up"
+  },
+  {
+    "file": "reports/U08/media/L_vs_ds.webp",
+    "cat": "characters",
+    "title": "Atlas: skala bohaterowie vs Death Sovereign (U08, stan aktualny ciał ras i bohaterów)",
+    "note": "Unity URP, scena line-up"
+  },
+  {
+    "file": "reports/U08/review/HeroTank/sheet.png",
+    "cat": "characters",
+    "title": "Atlas: HeroTank · arkusz modelu",
+    "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
+  },
+  {
+    "file": "reports/U08/review/HeroGuard/sheet.png",
+    "cat": "characters",
+    "title": "Atlas: HeroGuard · arkusz modelu",
+    "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
+  },
+  {
+    "file": "reports/U08/review/HeroHealer/sheet.png",
+    "cat": "characters",
+    "title": "Atlas: HeroHealer · arkusz modelu",
+    "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
+  },
+  {
+    "file": "reports/U08/review/HeroHunter/sheet.png",
+    "cat": "characters",
+    "title": "Atlas: HeroHunter · arkusz modelu",
+    "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
+  },
+  {
+    "file": "reports/U08/review/HeroMage/sheet.png",
+    "cat": "characters",
+    "title": "Atlas: HeroMage · arkusz modelu",
+    "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
+  },
+  {
+    "file": "reports/U08/review/HeroRogue/sheet.png",
+    "cat": "characters",
+    "title": "Atlas: HeroRogue · arkusz modelu",
+    "note": "Blender EEVEE: przód, bok, tył, 3/4, clay, wireframe (U08)"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/DRY/DS2_INTRO_01_EN_DRY.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_INTRO_01 · EN · DRY",
+    "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/GAMEPLAY/DS2_INTRO_01_EN_GAMEPLAY.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_INTRO_01 · EN · GAMEPLAY",
+    "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/CINEMATIC/DS2_INTRO_01_EN_CINEMATIC.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_INTRO_01 · EN · CINEMATIC",
+    "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/POWER/DS2_INTRO_01_EN_POWER.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_INTRO_01 · EN · POWER",
+    "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/DRY/DS2_INTRO_01_PL_DRY.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_INTRO_01 · PL · DRY",
+    "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/GAMEPLAY/DS2_INTRO_01_PL_GAMEPLAY.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_INTRO_01 · PL · GAMEPLAY",
+    "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/CINEMATIC/DS2_INTRO_01_PL_CINEMATIC.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_INTRO_01 · PL · CINEMATIC",
+    "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/POWER/DS2_INTRO_01_PL_POWER.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_INTRO_01 · PL · POWER",
+    "note": "lokalny TTS + postprodukcja; odsłuch: NOT RUN (ocenia człowiek)"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/POWER/DS2_PHASE_01_EN_POWER.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_PHASE_01 · EN · POWER",
+    "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/POWER/DS2_PHASE_01_PL_POWER.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_PHASE_01 · PL · POWER",
+    "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/POWER/DS2_SUMMON_01_EN_POWER.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_SUMMON_01 · EN · POWER",
+    "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/POWER/DS2_SUMMON_01_PL_POWER.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_SUMMON_01 · PL · POWER",
+    "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/POWER/DS2_ABIL_01_EN_POWER.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_ABIL_01 · EN · POWER",
+    "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/post/DS_B/POWER/DS2_ABIL_01_PL_POWER.mp3",
+    "cat": "audio",
+    "title": "DS głos B · DS2_ABIL_01 · PL · POWER",
+    "note": "użyte w demo tronu (PHASE_01); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/ds/DS_DUB_REEL_EN.mp3",
+    "cat": "audio",
+    "title": "DS · reel dubbingu EN",
+    "note": "zestawienie kwestii profilu B"
+  },
+  {
+    "file": "reports/U08/audio/voices/REEL_VOICES_EN.mp3",
+    "cat": "audio",
+    "title": "Legendy i rasy · reel głosów EN",
+    "note": "8 tożsamości, calm/combat"
+  },
+  {
+    "file": "reports/U08/audio/ds/DS_DUB_REEL_PL.mp3",
+    "cat": "audio",
+    "title": "DS · reel dubbingu PL",
+    "note": "zestawienie kwestii profilu B"
+  },
+  {
+    "file": "reports/U08/audio/voices/REEL_VOICES_PL.mp3",
+    "cat": "audio",
+    "title": "Legendy i rasy · reel głosów PL",
+    "note": "8 tożsamości, calm/combat"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-ALLIANCE-KING_calm_EN.mp3",
+    "cat": "audio",
+    "title": "L-ALLIANCE-KING · calm · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-ALLIANCE-KING_calm_PL.mp3",
+    "cat": "audio",
+    "title": "L-ALLIANCE-KING · calm · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-ALLIANCE-KING_combat_EN.mp3",
+    "cat": "audio",
+    "title": "L-ALLIANCE-KING · combat · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-ALLIANCE-KING_combat_PL.mp3",
+    "cat": "audio",
+    "title": "L-ALLIANCE-KING · combat · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-HORDE-WARCHIEF_calm_EN.mp3",
+    "cat": "audio",
+    "title": "L-HORDE-WARCHIEF · calm · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-HORDE-WARCHIEF_calm_PL.mp3",
+    "cat": "audio",
+    "title": "L-HORDE-WARCHIEF · calm · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-HORDE-WARCHIEF_combat_EN.mp3",
+    "cat": "audio",
+    "title": "L-HORDE-WARCHIEF · combat · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-HORDE-WARCHIEF_combat_PL.mp3",
+    "cat": "audio",
+    "title": "L-HORDE-WARCHIEF · combat · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-WARLOCK-USURPER_calm_EN.mp3",
+    "cat": "audio",
+    "title": "L-WARLOCK-USURPER · calm · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-WARLOCK-USURPER_calm_PL.mp3",
+    "cat": "audio",
+    "title": "L-WARLOCK-USURPER · calm · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-WARLOCK-USURPER_combat_EN.mp3",
+    "cat": "audio",
+    "title": "L-WARLOCK-USURPER · combat · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-WARLOCK-USURPER_combat_PL.mp3",
+    "cat": "audio",
+    "title": "L-WARLOCK-USURPER · combat · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-EXILED-HUNTER_calm_EN.mp3",
+    "cat": "audio",
+    "title": "L-EXILED-HUNTER · calm · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-EXILED-HUNTER_calm_PL.mp3",
+    "cat": "audio",
+    "title": "L-EXILED-HUNTER · calm · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-EXILED-HUNTER_combat_EN.mp3",
+    "cat": "audio",
+    "title": "L-EXILED-HUNTER · combat · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/L-EXILED-HUNTER_combat_PL.mp3",
+    "cat": "audio",
+    "title": "L-EXILED-HUNTER · combat · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-DWARF-MALE_calm_EN.mp3",
+    "cat": "audio",
+    "title": "R-DWARF-MALE · calm · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-DWARF-MALE_calm_PL.mp3",
+    "cat": "audio",
+    "title": "R-DWARF-MALE · calm · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-DWARF-MALE_combat_EN.mp3",
+    "cat": "audio",
+    "title": "R-DWARF-MALE · combat · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-DWARF-MALE_combat_PL.mp3",
+    "cat": "audio",
+    "title": "R-DWARF-MALE · combat · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-ORC-FEMALE_calm_EN.mp3",
+    "cat": "audio",
+    "title": "R-ORC-FEMALE · calm · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-ORC-FEMALE_calm_PL.mp3",
+    "cat": "audio",
+    "title": "R-ORC-FEMALE · calm · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-ORC-FEMALE_combat_EN.mp3",
+    "cat": "audio",
+    "title": "R-ORC-FEMALE · combat · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-ORC-FEMALE_combat_PL.mp3",
+    "cat": "audio",
+    "title": "R-ORC-FEMALE · combat · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-TROLL-MALE_calm_EN.mp3",
+    "cat": "audio",
+    "title": "R-TROLL-MALE · calm · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-TROLL-MALE_calm_PL.mp3",
+    "cat": "audio",
+    "title": "R-TROLL-MALE · calm · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-TROLL-MALE_combat_EN.mp3",
+    "cat": "audio",
+    "title": "R-TROLL-MALE · combat · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-TROLL-MALE_combat_PL.mp3",
+    "cat": "audio",
+    "title": "R-TROLL-MALE · combat · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-UNDEAD-FEMALE_calm_EN.mp3",
+    "cat": "audio",
+    "title": "R-UNDEAD-FEMALE · calm · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-UNDEAD-FEMALE_calm_PL.mp3",
+    "cat": "audio",
+    "title": "R-UNDEAD-FEMALE · calm · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-UNDEAD-FEMALE_combat_EN.mp3",
+    "cat": "audio",
+    "title": "R-UNDEAD-FEMALE · combat · EN",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U08/audio/voices/R-UNDEAD-FEMALE_combat_PL.mp3",
+    "cat": "audio",
+    "title": "R-UNDEAD-FEMALE · combat · PL",
+    "note": "Qwen3-TTS design + Chatterbox (U08); odsłuch: NOT RUN"
+  },
+  {
+    "file": "reports/U09/unity/ds_rig/ds_rig_v1_playmode_combat.mp4",
+    "cat": "failed_attempts",
+    "title": "BEFORE · DS v1 w Play Mode: peleryna rozciągnięta w smugi, miecz bez IK",
+    "note": "odrzucone; zastąpione przez DS v2 (peleryna CapeSpring, greatsword v2, WeaponGrip)"
+  },
+  {
+    "file": "reports/U09/unity/ds_v2/ds_v2_playmode_combat.mp4",
+    "cat": "comparisons",
+    "title": "AFTER · DS v2 w Play Mode: peleryna na kościach, miecz z IK dwóch rąk",
+    "note": "ten sam zestaw klipów co BEFORE"
+  },
+  {
+    "file": "reports/U09/unity/throne_demo/ds_throne_demo_EN_voice.mp4",
+    "cat": "videos",
+    "title": "Demo tronu (EN): siedzi → wstaje → kwestia → aktywacja mocy → przywołanie",
+    "note": "Play Mode, BossIntroSequence; audio zmiksowane offline wg tej samej osi czasu; bez muzyki (prawa nieustalone)"
+  },
+  {
+    "file": "reports/U09/unity/throne_demo/ds_throne_demo_PL_voice.mp4",
+    "cat": "videos",
+    "title": "Demo tronu (PL): siedzi → wstaje → kwestia → aktywacja mocy → przywołanie",
+    "note": "jak wyżej, dubbing PL"
+  },
+  {
+    "file": "reports/U09/unity/ds_boss_anim/ds_boss_reel_playmode.mp4",
+    "cat": "animations",
+    "title": "DS · 16 dedykowanych animacji bossa (Play Mode)",
+    "note": "pierwszy przebieg pozycji kluczowych; ART REVIEW REQUIRED"
+  },
+  {
+    "file": "reports/U09/unity/hm_play/hm_tank_playmode_locomotion.mp4",
+    "cat": "animations",
+    "title": "HumanMale · idle / walk / run (Play Mode)",
+    "note": "rig bez zmian; test regresji HumanMale_IdleWalkRun_LegsStayCorrect PASS"
+  },
+  {
+    "file": "reports/U09/unity/cape_v3/cape_v3_ab_board.png",
+    "cat": "animations",
+    "title": "Peleryna V3 · plansza A/B (przód, tył, bok, obrót)",
+    "note": "v2 CapeSpring (REJECT_ART) | V3-A łańcuch kości | V3-B Unity Cloth; ten sam ruch"
+  },
+  {
+    "file": "reports/U09/unity/cape_v3/cape_ab_back.mp4",
+    "cat": "animations",
+    "title": "Peleryna V3 · A/B · widok z tyłu (Play Mode)",
+    "note": "idle, start i marsz 1,1 m/s, stop, obrót 180°, uspokojenie; bez efektów"
+  },
+  {
+    "file": "reports/U09/unity/cape_v3/cape_ab_side.mp4",
+    "cat": "animations",
+    "title": "Peleryna V3 · A/B · widok z boku (Play Mode)",
+    "note": "ten sam scenariusz"
+  },
+  {
+    "file": "reports/U09/unity/cape_v3/cape_ab_front.mp4",
+    "cat": "animations",
+    "title": "Peleryna V3 · A/B · widok z przodu (Play Mode)",
+    "note": "ten sam scenariusz"
+  },
+  {
+    "file": "reports/U09/unity/cape_v3/leg_block_before_after.png",
+    "cat": "comparisons",
+    "title": "DS · blok między nogami · przed/po",
+    "note": "v2: skorupa starej peleryny; V3: usunięta, ten sam model źródłowy"
+  },
+  {
+    "file": "reports/U09/unity/anim_audit/ba_avatar_Boss_March.png",
+    "cat": "comparisons",
+    "title": "DS · Avatar przed/po (Boss_March)",
+    "note": "referencja = poza wiązania (przykucnięta) → wymuszona poza T; ten sam klip"
+  },
+  {
+    "file": "reports/U09/unity/anim_audit/ba_avatar_Boss_Idle.png",
+    "cat": "comparisons",
+    "title": "DS · Avatar przed/po (Boss_Idle)",
+    "note": "kolana 160/164° → 178/180°"
+  },
+  {
+    "file": "reports/U09/unity/anim_audit/ba_avatar_Boss_CombatStance.png",
+    "cat": "comparisons",
+    "title": "DS · Avatar przed/po (Boss_CombatStance)",
+    "note": "ten sam klip"
+  },
+  {
+    "file": "reports/U09/unity/ds_mesh_fix/CMP_A_no_cape_before_after.mp4",
+    "cat": "comparisons",
+    "title": "DS · Test A bez peleryny · BEFORE (góra) / AFTER (dół)",
+    "note": "renderer i Cloth usunięte; przed: czerwone płaty z ramion, ciemne kapsuły starej skorupy na nogach, płachty na podłodze"
+  },
+  {
+    "file": "reports/U09/unity/ds_mesh_fix/CMP_B_cape_only_before_after.mp4",
+    "cat": "comparisons",
+    "title": "DS · Test B sama peleryna · V3-B / V4",
+    "note": "po: cząstki Cloth czerwone = przypięte przy barkach, zielone = swobodne do 0,5 m; kapsuły kolizji"
+  },
+  {
+    "file": "reports/U09/unity/ds_mesh_fix/CMP_CD_full_before_after.mp4",
+    "cat": "comparisons",
+    "title": "DS · Testy C+D kompletny model · V3-B / V4",
+    "note": "chód, bieg, ataki, zaklęcia, aura, obrót 180; przód | bok | tył, zbliżenie"
+  },
+  {
+    "file": "reports/U09/unity/ds_mesh_fix/BOARD_before_after_v3_v4.png",
+    "cat": "comparisons",
+    "title": "DS · plansza BEFORE/AFTER (v3 / v4)",
+    "note": "idle, chód, bieg, postawa bojowa"
+  },
+  {
+    "file": "reports/U09/unity/ds_mesh_fix/blender_body_v3_vs_v4.png",
+    "cat": "characters",
+    "title": "DS · ciało bez peleryny w Blenderze: v3 / v4 (pierwszy przebieg V4)",
+    "note": "pierwszy przebieg V4 przeciął lewy nakolannik — naprawione regułą „przed nogą”"
+  },
+  {
+    "file": "reports/U09/unity/ds_mesh_fix/blender_audit_v4_classes.png",
+    "cat": "characters",
+    "title": "DS · audyt geometrii: klasy ścian",
+    "note": "szary = pancerz, zielony = chronione (stopy, dłonie, głowa), czerwony = tkanina z ramion, pomarańczowy = ciepła tkanina, niebieski = zapadnięta skorupa"
+  },
+  {
+    "file": "reports/U09/unity/ds_mesh_fix/A_no_cape_AFTER_v4.mp4",
+    "cat": "animations",
+    "title": "DS V4 · Test A (bez peleryny)",
+    "note": "3 kamery z bliska: przód | bok | tył"
+  },
+  {
+    "file": "reports/U09/unity/ds_mesh_fix/B_cape_only_AFTER_v4.mp4",
+    "cat": "animations",
+    "title": "DS V4 · Test B (sama peleryna, ograniczenia Cloth)",
+    "note": ""
+  },
+  {
+    "file": "reports/U09/unity/ds_mesh_fix/CD_full_AFTER_v4.mp4",
+    "cat": "animations",
+    "title": "DS V4 · Testy C+D (kompletny model)",
+    "note": ""
+  }
 ]

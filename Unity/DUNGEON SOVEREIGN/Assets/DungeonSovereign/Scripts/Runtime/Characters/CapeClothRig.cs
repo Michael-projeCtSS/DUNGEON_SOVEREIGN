@@ -20,7 +20,17 @@ namespace DungeonSovereign.Characters
         public float randomWind = 0.6f;
         public float worldVelocityScale = 0.6f, worldAccelerationScale = 0.8f;
 
+        public bool fitTorso = true;           // fit torso capsules to the resting cape (just inside it)
+        public float torsoClearance = 0.03f;
+        public float maxTorsoRadius = 0.7f;
+
         public Cloth Cloth { get; private set; }
+
+        static float SegDist(Vector3 p, Vector3 a, Vector3 b)
+        {
+            Vector3 ab = b - a; float t = Mathf.Clamp01(Vector3.Dot(p - a, ab) / Mathf.Max(1e-6f, ab.sqrMagnitude));
+            return Vector3.Distance(p, a + ab * t);
+        }
 
         void Start() => Setup();
 
@@ -36,10 +46,13 @@ namespace DungeonSovereign.Characters
             Cloth.useGravity = true; Cloth.useTethers = true; Cloth.clothSolverFrequency = 180;
 
             var verts = Cloth.vertices;
+            // before the first simulation step the particles are still the mesh vertices (renderer space); once simulated
+            // they are reported in the root bone's space (U09 V4: wrong pin band when mixed up)
             var to = cape.transform;
+            var wp = new Vector3[verts.Length];
             float top = float.MinValue, bottom = float.MaxValue;
             var wy = new float[verts.Length];
-            for (int i = 0; i < verts.Length; i++) { wy[i] = to.TransformPoint(verts[i]).y; top = Mathf.Max(top, wy[i]); bottom = Mathf.Min(bottom, wy[i]); }
+            for (int i = 0; i < verts.Length; i++) { wp[i] = to.TransformPoint(verts[i]); wy[i] = wp[i].y; top = Mathf.Max(top, wy[i]); bottom = Mathf.Min(bottom, wy[i]); }
             var co = new ClothSkinningCoefficient[verts.Length];
             for (int i = 0; i < verts.Length; i++)
             {
@@ -63,7 +76,19 @@ namespace DungeonSovereign.Characters
                     var cc = go.AddComponent<CapsuleCollider>();
                     Vector3 lb = a.InverseTransformPoint(b.position);
                     float scale = a.lossyScale.x;
-                    cc.direction = 1; cc.radius = c.radius / scale; cc.height = lb.magnitude + 2 * c.radius / scale;
+                    float r = c.radius;
+                    if (fitTorso && (c.from == HumanBodyBones.Hips || c.from == HumanBodyBones.Spine || c.from == HumanBodyBones.Chest))
+                    {
+                        // a torso capsule must stay inside the resting cape: otherwise it pokes through the slightly free
+                        // particles under the pinned band (U09 V4 test B)
+                        float min = float.MaxValue;
+                        for (int i = 0; i < wp.Length; i++)
+                            if (co[i].maxDistance > 0f) min = Mathf.Min(min, SegDist(wp[i], a.position, b.position));
+                        // grow or shrink: the capsule fills the armour volume under the cape (pushes cloth over bumps that
+                        // move with the spine) but never reaches the resting cape
+                        if (min < float.MaxValue) r = Mathf.Clamp(min - torsoClearance, 0.05f, maxTorsoRadius);
+                    }
+                    cc.direction = 1; cc.radius = r / scale; cc.height = lb.magnitude + 2 * r / scale;
                     go.transform.localRotation = Quaternion.FromToRotation(Vector3.up, lb.normalized);
                     go.transform.localPosition = lb * 0.5f;
                     go.layer = 2;                                          // Ignore Raycast: cloth only

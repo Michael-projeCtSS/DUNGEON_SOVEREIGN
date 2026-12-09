@@ -303,3 +303,27 @@ Zastępują wcześniejsze pytania o pelerynę i biblioteki.
   - Tryb `Rest`: przy mowie, rozkazach i przywołaniu miecz zostaje wbity obok lewej nogi, a obie dłonie gestykulują. Przejście trwa około 0,3 s (blend). Docelowo potrzebny klip odłożenia i podniesienia.
   - Odrzucono klipy idące do tyłu (`great sword walk (2)`, `great sword run`) wybrane w pierwszej wersji. Odrzucono też `great sword idle (5)`, bo puszcza rękojeść i miecz sterczy w bok.
   - Rig DS v3 (v4 w manifeście): usunięte resztki przy podłodze przypięte do bioder (ornament za piętą, odłamki starej skorupy). Pierwsza reguła usunęła stopy i została wycofana jako nieudana próba.
+
+## U09 · korekta krytyczna siatki Death Sovereigna (09.12.2026, decyzja właściciela i GD po `ds_v2_reel_4view.mp4`)
+- **DS-CAPE-V3-B: REJECT_ART.** Mimo Unity Cloth fragmenty tkaniny wyglądają na przyklejone do nóg i rąk, najwyraźniej w atakach, biegu i przy podnoszeniu ręki.
+- **DS-CAPE-V4: REQUIRED.** Nowa, niezależna peleryna (własna topologia, UV i materiał). Mocowanie wyłącznie przy barkach. Dolne i boczne fragmenty nie mogą być przypięte do kości nóg ani rąk. Bez maskowania problemu nadmiernym usztywnieniem.
+- **Wymagane dowody:**
+  - test izolacji bez peleryny;
+  - audyt geometrii w Blenderze;
+  - demonstracje A (bez peleryny), B (sama peleryna z ograniczeniami Cloth), C (ruch), D (ręce, ataki, zaklęcia, obroty);
+  - każda demonstracja z bliska, z przodu, boku i tyłu;
+  - porównanie BEFORE/AFTER.
+- **Dodatkowo:** sprint, chwyt miecza, płynne odkładanie i podnoszenie broni, przenikanie miecza, postawa bojowa, deformacje pancerza, dłonie.
+- **Standard globalny:** obowiązkowa kontrola niezależnej geometrii broni, peleryn, szat i ruchomych elementów dla wszystkich przyszłych modeli.
+- **Kryterium odbioru:** rzeczywisty efekt wizualny w animacji, nie metryki.
+- **Wykonanie (09.12.2026, Claude Code, decyzje wykonawcze i odwracalne, bez ACCEPT_ART):**
+  - **Przyczyna:** test A bez peleryny pokazał, że tkanina siedzi w ciele. Były to płaty z ramion przewiązane w V2 do ud i łydek, stara skorupa peleryny dociągnięta w V2 do kapsuł nóg, płachty przy kostkach, boczne płaty oraz kolec przy bucie. Unity Cloth nie był przyczyną.
+  - **Ciało v4:** klasyfikacja i usunięcie tych ścian; stopy, dłonie, głowa i nakolanniki chronione. Tył nóg i pasa odtworzony lokalnie (lustro przedniego pancerza segmentu i gładka płyta, wagi tylko kości segmentu).
+  - **Peleryna V4:** nowa siatka, nic z oryginału image-to-3D. Wagi tylko Spine2 i łańcuchy, górny brzeg pod naramiennikami.
+  - **Unity Cloth:** kapsuły tułowia dopasowane do spoczynkowej peleryny w `CapeClothRig`.
+  - **Bieg:** „Standing Run Forward”, pochylenie 17,7° zamiast 30,1°.
+  - **Nieudane próby w raporcie:**
+    - pierwszy przebieg przeciął lewy nakolannik (reguła „hanging”);
+    - reguła skrawków podziurawiła naramienniki;
+    - pas przypięcia liczony w złej przestrzeni zsunął pelerynę na bok.
+  - **Standard globalny:** `docs/CHARACTER_GEOMETRY_STANDARD.md`, wpis w AGENTS.md.

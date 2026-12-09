@@ -36,8 +36,9 @@ TW, TH = TEX.size
 TPX = np.array(TEX.pixels[:], dtype=np.float32).reshape(TH, TW, TEX.channels)[:, :, :3]
 
 me = ds.data
-V3 = opt.get('cape-v3') == '1'
-CV = 'v3' if V3 else 'v2'
+V4 = opt.get('cape-v4') == '1'
+V3 = opt.get('cape-v3') == '1' or V4
+CV = 'v4' if V4 else 'v3' if V3 else 'v2'
 NAMES = [g.name for g in ds.vertex_groups]
 gidx = {n: i for i, n in enumerate(NAMES)}
 
@@ -532,6 +533,338 @@ if V3:
     bm_.to_mesh(me); bm_.free(); me.update()
     uvl = me.uv_layers.active.data
     print('CAPE V3 floor remnants deleted: islands', n_isl, 'faces', len(kill), '+ heel faces on Hips', len(heel), 'of', len(isl), 'islands')
+
+if V4:
+    # U09 V4 (owner: DS-CAPE-V3-B REJECT_ART; test A without any cape still showed cloth glued to the limbs): the BODY
+    # keeps fabric of the image-to-3D original that the new cape never replaced. Audit every face, then delete:
+    #   arm_cloth   - the cloth that hung from the arms past the fists (released to hips/thighs/shins in step 0: it
+    #                 follows the legs, so it reads as fabric glued to the legs; while an arm rises it stretches);
+    #   warm_cloth  - faces with the cape's warm fabric colour anywhere below the neck (side flaps, scraps);
+    #   floor_shell - pulled-in old shell that collapsed onto the ankle ends of the leg capsules (curved planks on
+    #                 the floor);
+    # never touching faces that have any vertex on the feet, toes, hands, fingers, head or neck.
+    import json as _json
+    PROTECT = ('Foot', 'Toe', 'Hand', 'Thumb', 'Index', 'Middle', 'Ring', 'Pinky', 'Head', 'Neck')
+    #   hanging     - a sheet below the fists, farther than 0.40 m from the leg and pelvis axes (armour hugs the legs)
+    HAND_Z = min(h.z for h in HANDS.values())
+    HANG_AX = [(J('Hips'), J('Spine'))] + [(J(sd + a), J(sd + b)) for sd in ('Left', 'Right') for a, b in (('UpLeg', 'Leg'), ('Leg', 'Foot'))]
+
+    def _hang(p_):
+        best_ = None
+        for a_, b_ in HANG_AX:
+            ab_ = b_ - a_; t_ = max(0.0, min(1.0, (p_ - a_).dot(ab_) / ab_.length_squared)); c_ = a_ + ab_ * t_
+            if best_ is None or (p_ - c_).length < best_[0]:
+                best_ = ((p_ - c_).length, c_)
+        d_, c_ = best_
+        return d_ > 0.40 and (p_ - c_).normalized().y > -0.35          # never in front of a leg (knee plates)
+    LEG_AX = [(sd, J(sd + a), J(sd + b)) for sd in ('Left', 'Right') for a, b in (('UpLeg', 'Leg'), ('Leg', 'Foot'))]
+
+    def _side_flap(p_):
+        #   side_flap - tattered panel hanging on the outer side of a leg (>0.30 m from its axis, pointing outward)
+        best_ = None
+        for sd_, a_, b_ in LEG_AX:
+            ab_ = b_ - a_; t_ = max(0.0, min(1.0, (p_ - a_).dot(ab_) / ab_.length_squared)); o_ = p_ - (a_ + ab_ * t_)
+            if best_ is None or o_.length < best_[0]:
+                best_ = (o_.length, o_, sd_)
+        d_, o_, sd_ = best_
+        out_x = o_.x if sd_ == 'Left' else -o_.x                         # DS left side is +X
+        return d_ > 0.30 and out_x > 0.55 * d_
+    #   pulled_shell - the old cape shell that V2/V3 pulled onto the torso/leg capsules with a dark UV: it read as dark
+    #                  fabric glued to the back of the legs (test A); removed and rebuilt below as armour
+    bm_ = bmesh.new(); bm_.from_mesh(me); bm_.verts.ensure_lookup_table(); bm_.faces.ensure_lookup_table()
+    uvb = bm_.loops.layers.uv.active
+    cls_count = {}; kill = []; audit = []
+    dup = {}
+    for f in bm_.faces:
+        ids = [v.index for v in f.verts]
+        c = f.calc_center_median()
+        key = (round(c.x, 3), round(c.y, 3), round(c.z, 3))
+        dup[key] = dup.get(key, 0) + 1
+        if any(any(k in vdom[i] for k in PROTECT) for i in ids):
+            cl = 'protected'
+        elif min(float(rel[i]) for i in ids) > 0.15:
+            cl = 'arm_cloth'
+        elif all(i in moved for i in ids) and max(orig_co[i].z for i in ids) < 0.40:
+            cl = 'floor_shell'
+        elif sum(i in moved for i in ids) * 2 >= len(ids):
+            cl = 'pulled_shell'
+        elif all(0.05 < me.vertices[i].co.z < HAND_Z - 0.05 and _hang(me.vertices[i].co) for i in ids):
+            cl = 'hanging'
+        elif all(0.02 < me.vertices[i].co.z < J('Hips').z - 0.10 and _side_flap(me.vertices[i].co) for i in ids):
+            cl = 'side_flap'
+        else:
+            col = np.zeros(3, np.float32)
+            for l in f.loops:
+                uv = l[uvb].uv
+                col += TPX[min(TH - 1, max(0, int(uv.y * TH))), min(TW - 1, max(0, int(uv.x * TW)))]
+            col /= len(f.loops)
+            cl = 'warm_cloth' if (c.z < Z_TOP and not any(i in moved for i in ids) and warm(col)) else 'keep'
+        cls_count[cl] = cls_count.get(cl, 0) + 1
+        if cl in ('arm_cloth', 'warm_cloth', 'floor_shell', 'hanging', 'pulled_shell', 'side_flap'):
+            kill.append(f)
+        if f.index % 2 == 0:
+            audit.append([round(c.x, 3), round(c.y, 3), round(c.z, 3), cl, vdom[ids[0]]])
+    n_dup = sum(n - 1 for n in dup.values() if n > 1)
+    # bones that drive the deleted fabric (why it looked glued)
+    drive = {}
+    for f in kill:
+        for v in f.verts:
+            drive[vdom[v.index]] = drive.get(vdom[v.index], 0) + 1
+    bmesh.ops.delete(bm_, geom=kill, context='FACES_ONLY')
+    bm_.to_mesh(me); bm_.free(); me.update()
+    uvl = me.uv_layers.active.data
+    (CAPE_OUT / 'body_audit_v4.json').write_text(_json.dumps({
+        'classes': cls_count, 'deleted_faces': len(kill), 'duplicate_face_centres': n_dup,
+        'deleted_fabric_dominant_bones': dict(sorted(drive.items(), key=lambda kv: -kv[1])[:20]),
+        'faces_sampled': audit}), encoding='utf-8')
+    print('CAPE V4 body audit', cls_count, 'deleted', len(kill), 'duplicate centres', n_dup)
+
+    # ---- local reconstruction: the back of each leg segment and of the pelvis/waist is the mirror of the front armour of
+    #      the same segment (same UV, same weights), its radius clamped to the median front radius (no knee plate behind)
+    bm_ = bmesh.new(); bm_.from_mesh(me); bm_.verts.ensure_lookup_table(); bm_.faces.ensure_lookup_table()
+    uvb = bm_.loops.layers.uv.active; dfl = bm_.verts.layers.deform.verify()
+    kept_polys = [[v.index for v in f.verts] for f in bm_.faces]
+    bvh_keep = BVHTree.FromPolygons([v.co for v in bm_.verts], kept_polys)
+    REC = [(sd + 'UpLeg', J(sd + 'UpLeg'), J(sd + 'Leg'), {sd + 'UpLeg'}) for sd in ('Left', 'Right')] + \
+          [(sd + 'Leg', J(sd + 'Leg'), J(sd + 'Foot'), {sd + 'Leg'}) for sd in ('Left', 'Right')] + \
+          [('Hips', J('Hips') - Vector((0, 0, 0.05)), J('Spine1'), {'Hips', 'Spine', 'Spine1'})]
+    # plain steel patch of the original texture: armour hue, low local variation (for the reconstructed back plates)
+    _hsv = np.array([colorsys.rgb_to_hsv(*px) for px in TPX[::4, ::4].reshape(-1, 3)]).reshape(TH // 4 + (TH % 4 > 0), TW // 4 + (TW % 4 > 0), 3)
+    _st = ((_hsv[..., 0] * 360 > 195) & (_hsv[..., 0] * 360 < 235) & (_hsv[..., 1] > 0.25) & (_hsv[..., 1] < 0.65) & (_hsv[..., 2] > 0.16) & (_hsv[..., 2] < 0.34)).astype(np.float32)
+    _sc = box(_st, 6)
+    _yy, _xx = np.unravel_index(np.argmax(_sc), _sc.shape)
+    STEEL_UV = ((_xx * 4 + 2) / TW, (_yy * 4 + 2) / TH)
+    print('CAPE V4 steel uv', STEEL_UV, 'coverage', float(_sc.max()))
+    X_ = Vector((1, 0, 0)); added = 0; rec_log = {}; new_verts = []
+    for name_, a_, b_, bones_ in REC:
+        ax_ = (b_ - a_).normalized(); n_ = ax_.cross(X_).normalized()
+        if n_.y < 0: n_ = -n_                                            # +Y = behind
+        def off(p_):
+            t_ = max(0.0, min(1.0, (p_ - a_).dot(b_ - a_) / (b_ - a_).length_squared)); c_ = a_ + (b_ - a_) * t_
+            return c_, p_ - c_
+        zlo = J('Hips').z - 0.05 if name_ == 'Hips' else -1
+        src = [f for f in bm_.faces if all(vdom[v.index] in bones_ for v in f.verts)
+               and all(off(v.co)[1].dot(n_) < -0.01 for v in f.verts) and all(v.co.z > zlo for v in f.verts)]
+        if not src:
+            continue
+        rads = sorted((off(v.co)[1] - ax_ * off(v.co)[1].dot(ax_)).length for f in src for v in f.verts)
+        rmax = rads[len(rads) // 2] * 1.12
+        vmap = {}; n0 = 0
+        for f in src:
+            cs_ = []
+            for v in f.verts:
+                if v.index not in vmap:
+                    c_, o_ = off(v.co)
+                    o2 = o_ - 2 * o_.dot(n_) * n_
+                    rad_ = o2 - ax_ * o2.dot(ax_)
+                    if rad_.length > rmax:
+                        o2 = ax_ * o2.dot(ax_) + rad_.normalized() * rmax
+                    vmap[v.index] = c_ + o2
+                cs_.append(vmap[v.index])
+            ctr_ = sum(cs_, Vector()) / len(cs_)
+            loc_, _, _, dd_ = bvh_keep.find_nearest(ctr_)
+            if loc_ is not None and dd_ < 0.03:
+                continue                                                  # real geometry already there
+            nv = []
+            for v in reversed(f.verts):
+                nvv = bm_.verts.new(vmap[v.index] if isinstance(vmap[v.index], Vector) else vmap[v.index])
+                for gk, gw in v[dfl].items():
+                    nvv[dfl][gk] = gw
+                nv.append((nvv, v)); new_verts.append(nvv)
+            try:
+                nf = bm_.faces.new([x for x, _ in nv])
+            except ValueError:
+                continue
+            for l, (_, v0) in zip(nf.loops, nv):
+                l0 = next(L for L in f.loops if L.vert == v0); l[uvb].uv = l0[uvb].uv
+            for _, v0 in nv:
+                vdom.append(vdom[v0.index])
+            n0 += 1
+        # continuous back plate under the mirrored detail (fills the gaps): half cylinder behind the axis, radius from the
+        # front armour of the segment (ray at the mirrored angle), plain steel UV patch, weights only on this segment
+        bvh_src = BVHTree.FromPolygons([v.co.copy() for v in bm_.verts], [[v.index for v in f.verts] for f in src])
+        e1 = (X_ - ax_ * X_.dot(ax_)).normalized(); e2 = n_
+        NCp, NRp = 17, 14
+        par = {'LeftUpLeg': 'Hips', 'RightUpLeg': 'Hips', 'LeftLeg': 'LeftUpLeg', 'RightLeg': 'RightUpLeg', 'Hips': 'Hips'}[name_]
+        chi = {'LeftUpLeg': 'LeftLeg', 'RightUpLeg': 'RightLeg', 'LeftLeg': 'LeftFoot', 'RightLeg': 'RightFoot', 'Hips': 'Spine1'}[name_]
+        own = {'Hips': 'Spine'}.get(name_, name_)
+        L_ = (b_ - a_).length; rad_g = np.zeros((NRp, NCp))
+        for r_ in range(NRp):
+            for c_ in range(NCp):
+                t_ = 0.02 + 0.96 * r_ / (NRp - 1); ph = math.pi * c_ / (NCp - 1)
+                dfront = e1 * math.cos(ph) - e2 * math.sin(ph)           # mirrored (front) direction
+                cpt = a_ + (b_ - a_) * t_
+                hit = bvh_src.ray_cast(cpt + dfront * 1.2, -dfront, 1.2)
+                rad_g[r_, c_] = (hit[0] - cpt).length if hit[0] is not None else np.nan
+        med = np.nanmedian(rad_g) if np.isfinite(rad_g).any() else rmax
+        rad_g = np.where(np.isfinite(rad_g), np.minimum(rad_g, rmax), med)
+        rad_g = blur(rad_g, 1.2) - 0.012
+        pv = {}
+        for r_ in range(NRp):
+            for c_ in range(NCp):
+                t_ = 0.02 + 0.96 * r_ / (NRp - 1); ph = math.pi * c_ / (NCp - 1)
+                dback = e1 * math.cos(ph) + e2 * math.sin(ph)
+                vv = bm_.verts.new(a_ + (b_ - a_) * t_ + dback * float(rad_g[r_, c_]))
+                wpar = max(0.0, 1 - t_ / 0.18); wchi = max(0.0, (t_ - 0.82) / 0.18)
+                ws = {own: 1 - wpar - wchi}
+                if wpar: ws[par] = ws.get(par, 0) + wpar
+                if wchi: ws[chi] = ws.get(chi, 0) + wchi
+                if name_ == 'Hips':
+                    ws = {'Hips': max(0.0, 1 - t_ * 1.6), 'Spine': min(t_ * 1.6, 2 - t_ * 1.6) if t_ < 1.25 else 0.0, 'Spine1': max(0.0, t_ * 1.6 - 1)}
+                tot = sum(w for w in ws.values() if w > 0)
+                for gn, w in ws.items():
+                    if w > 0 and gn in gidx:
+                        vv[dfl][gidx[gn]] = w / tot
+                pv[r_, c_] = vv; vdom.append(max(ws, key=ws.get))
+        for r_ in range(NRp - 1):
+            for c_ in range(NCp - 1):
+                q = [pv[r_, c_], pv[r_ + 1, c_], pv[r_ + 1, c_ + 1], pv[r_, c_ + 1]]
+                ctr_ = sum((v.co for v in q), Vector()) / 4
+                nf = bm_.faces.new(q)
+                if nf.normal.dot(ctr_ - (a_ + ax_ * (ctr_ - a_).dot(ax_))) < 0:
+                    nf.normal_flip()
+                for l, (rr, cc) in zip(nf.loops, [(r_, c_), (r_ + 1, c_), (r_ + 1, c_ + 1), (r_, c_ + 1)]):
+                    l[uvb].uv = (STEEL_UV[0] + (cc / (NCp - 1) - 0.5) * 0.03, STEEL_UV[1] + (rr / (NRp - 1) - 0.5) * 0.03)
+                n0 += 1
+        rec_log[name_] = n0; added += n0
+    bmesh.ops.remove_doubles(bm_, verts=[v for v in new_verts if v.is_valid], dist=0.0005)
+    # small loose islands without protected vertices (scraps left between deleted regions)
+    FEETJ0 = [J(n) for n in ('LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase') if n in NAMES]
+    bm_.faces.ensure_lookup_table(); seen = set(); scraps = []
+    for f0 in bm_.faces:
+        if f0 in seen: continue
+        st = [f0]; comp = []; seen.add(f0)
+        while st:
+            f = st.pop(); comp.append(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g not in seen: seen.add(g); st.append(g)
+        low = all(v.co.z < HAND_Z for f in comp for v in f.verts)
+        if max(v.co.z for f in comp for v in f.verts) < 0.6 and \
+                max(min((v.co - fj).length for fj in FEETJ0) for f in comp for v in f.verts) > 0.45:
+            scraps += comp                                                 # spike / plank sticking out of a boot
+            continue
+        if low and len(comp) < 60:
+            scraps += comp
+            continue
+        cc_ = sum((f.calc_center_median() for f in comp), Vector()) / len(comp)
+        dl, ol = min(((_segd(cc_, a_, b_), cc_ - (a_ + (b_ - a_) * max(0.0, min(1.0, (cc_ - a_).dot(b_ - a_) / (b_ - a_).length_squared))))
+                      for _, a_, b_ in LEG_AX), key=lambda x: x[0])
+        if cc_.z < HAND_Z and dl > 0.32:
+            front = ol.normalized().y < -0.7 and abs(ol.x) < 0.25                               # knee plates stick out in front: keep
+            if False: print('CAPE V4 far island', len(comp), 'low', low, 'centre', tuple(round(x, 2) for x in cc_), 'dist', round(dl, 2), 'front', front)
+            if low and not front and len(comp) < 3000:                     # loose sliver away from the legs (floor planks)
+                scraps += comp
+    bm_.verts.index_update()
+    FEETJ = [J(n) for n in ('LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase') if n in NAMES]
+    NONFOOT = tuple(k for k in PROTECT if k not in ('Foot', 'Toe'))
+    def _keep_island(fs):
+        if any(v.index < len(vdom) and any(k in vdom[v.index] for k in NONFOOT) for f in fs for v in f.verts):
+            return True
+        c_ = sum((f.calc_center_median() for f in fs), Vector()) / len(fs)
+        far_ = max(min((v.co - fj).length for fj in FEETJ) for f in fs for v in f.verts)
+        return min((c_ - fj).length for fj in FEETJ) < 0.30 and far_ < 0.45   # a real foot part, not a plank weighted to the foot
+    # scraps were appended island by island: regroup by connectivity to judge each island once
+    left_ = set(scraps); kept_back = []
+    while left_:
+        f0 = left_.pop(); st = [f0]; comp = [f0]
+        while st:
+            f = st.pop()
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g in left_: left_.discard(g); st.append(g); comp.append(g)
+        if _keep_island(comp): kept_back += comp
+    kb = set(kept_back)
+    scraps = [f for f in scraps if f not in kb]
+    bmesh.ops.delete(bm_, geom=scraps, context='FACES_ONLY')
+    bm_.to_mesh(me); bm_.free(); me.update()
+    vdom = [dom(v) for v in me.vertices]
+    print('CAPE V4 reconstruction faces', added, rec_log, 'scrap faces removed', len(scraps))
+
+    # ---- cape V4: new sheet. Shape: clearance over the CLEANED body (torso and legs, no arms), a free drape that never
+    #      narrows going down and flares below the hips. Texture: procedural fabric (nothing sampled from the original).
+    ARML = ('Shoulder', 'Arm', 'Hand', 'Head', 'Neck', 'Thumb', 'Index', 'Middle', 'Ring', 'Pinky')
+    bpolys = [list(p.vertices) for p in me.polygons if not any(any(k in vdom[i] for k in ARML) for i in p.vertices)]
+    bvh4 = BVHTree.FromPolygons([v.co.copy() for v in me.vertices], bpolys)
+    Z_TOP = J('Neck').z - 0.05                                            # V4: the cape starts at the collar, under the pauldrons
+    R4 = np.zeros((NZ, NT))
+    for j in range(NT):
+        last = 0.45
+        for i in range(NZ):
+            z = Z_TOP - (Z_TOP - Z_BOT) * i / (NZ - 1); th = -TMAX + 2 * TMAX * j / (NT - 1)
+            d = Vector((math.sin(th), math.cos(th), 0.0)); o = Vector((0.0, AXIS_Y, z)) + d * 2.5
+            hit = bvh4.ray_cast(o, -d, 3.0)
+            if hit[0] is not None:
+                last = math.hypot(hit[0].x, hit[0].y - AXIS_Y)
+            R4[i, j] = last
+    R4 = np.maximum(blur(R4, 1.6), R4) + 0.07                            # never closer than 7 cm to any armour bump
+    hips_i = int((Z_TOP - J('Hips').z) / (Z_TOP - Z_BOT) * (NZ - 1))
+    for i in range(1, NZ):
+        R4[i] = np.maximum(R4[i], R4[i - 1]) + (0.0035 if i > hips_i else 0.0)
+    R4 = blur(R4, 1.2)
+    R = R4
+    rng4 = np.random.default_rng(41)
+
+    def noise1(n, octaves):
+        out_ = np.zeros(n)
+        for k, amp in octaves:
+            pts_ = rng4.random(k + 3)
+            out_ += amp * np.interp(np.linspace(0, k, n), np.arange(k + 3), pts_)
+        return out_
+    yy, xx = np.mgrid[0:TS, 0:TS]
+    tz = 1 - yy / (TS - 1)
+    zpx = Z_TOP - (Z_TOP - Z_BOT) * tz
+    theta_px = -TMAX + 2 * TMAX * xx / (TS - 1)
+    half = np.radians(56) + (np.radians(82) - np.radians(56)) * tz ** 0.75 + np.radians(2.5) * (noise1(TS, [(9, 1.0)])[yy] - 0.5) * tz
+    tat = noise1(TS, [(7, 0.55), (23, 0.30), (61, 0.15)])
+    tat = np.clip((tat - tat.min()) / (np.ptp(tat) + 1e-6), 0, 1) ** 1.6
+    notch = np.zeros(TS)
+    for c_ in rng4.choice(TS, 9, replace=False):
+        w_ = rng4.integers(6, 18); notch[max(0, c_ - w_):c_ + w_] += np.hanning(len(notch[max(0, c_ - w_):c_ + w_])) * rng4.uniform(0.12, 0.30)
+    hem_z = Z_BOT + 0.02 + 0.16 * tat + notch
+    mask4 = (np.abs(theta_px) <= half) & (zpx >= hem_z[xx])
+    # fabric: deep crimson-black wool, vertical fold tone, fine weave, worn and dusty toward the hem, dim steel trim
+    base = np.array([0.070, 0.026, 0.036], np.float32)
+    folds = np.sin(theta_px * 11 + 2.2 * noise1(TS, [(5, 1.0)])[xx]) * 0.5 + 0.5
+    weave = rng4.normal(0, 1, (TS, TS)).astype(np.float32)
+    for _ in range(3): weave = (np.roll(weave, 1, 0) + weave + np.roll(weave, -1, 0)) / 3
+    weave = 1 + 0.05 * weave / (weave.std() + 1e-6)
+    img4 = base[None, None, :] * (0.82 + 0.30 * folds)[..., None] * weave[..., None]
+    dust = np.clip(1 - (zpx - hem_z[xx]) / 0.35, 0, 1)[..., None]
+    img4 = img4 * (1 - 0.45 * dust) + np.array([0.085, 0.078, 0.080], np.float32) * 0.45 * dust
+    edge_m = np.abs(np.abs(theta_px) - half) * np.maximum(R4.mean(), 0.4)       # metres from the side edge
+    trim = ((edge_m > 0.035) & (edge_m < 0.055)) | ((zpx - Z_TOP > -0.07) & (zpx - Z_TOP < -0.05))
+    img4[trim] = np.array([0.16, 0.175, 0.20], np.float32)
+    img4 = np.clip(img4, 0, 1)
+    alpha4 = np.clip(box(mask4, 1), 0, 1)
+    CAPE_MASK = mask4
+    out_img.pixels = np.concatenate([img4, alpha4[..., None].astype(np.float32)], axis=2).ravel()
+    out_img.save()
+    bpy.data.objects.remove(cape, do_unlink=True)
+    bm = bmesh.new(); uvly = bm.loops.layers.uv.new('UVMap'); vg = {}
+    for i in range(NZ):
+        for j in range(NT):
+            if in_mask(i, j, grow=TS / NT * 1.5):
+                vg[i, j] = bm.verts.new(P(i, j))
+    for i in range(NZ - 1):
+        for j in range(NT - 1):
+            q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
+            if all(k in vg for k in q):
+                f = bm.faces.new([vg[k] for k in q])
+                for l, (a, b) in zip(f.loops, q):
+                    l[uvly].uv = (b / (NT - 1), 1 - a / (NZ - 1))
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context='VERTS')
+    vg = {k: v for k, v in vg.items() if v.is_valid}
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    flip = sum(1 for f in bm.faces if f.normal.dot(f.calc_center_median() - Vector((0, AXIS_Y, f.calc_center_median().z))) < 0)
+    if flip > len(bm.faces) / 2:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    cape_me = bpy.data.meshes.new('DS_Cape'); bm.to_mesh(cape_me); bm.free()
+    cape = bpy.data.objects.new('DS_Cape', cape_me); sc.collection.objects.link(cape)
+    for p_ in cape_me.polygons:
+        p_.use_smooth = True
+    print('CAPE V4 new sheet verts', len(cape_me.vertices), 'faces', len(cape_me.polygons), 'R top/hem', round(float(R4[0].mean()), 3), round(float(R4[-1].mean()), 3))
 
 # ---- cape bones: 7 chains x 5 bones under Spine2, along the sheet
 NC, NS = (9, 8) if V3 else (7, 5)

@@ -60,7 +60,7 @@ public static class U09DSAnimV2
         ("Death", GS + "two handed sword death.fbx", true, false, false),
     };
     // forward-travelling loops (measured: "walk (2)" and "run" travel backwards)
-    const string Walk = GS + "great sword walk.fbx", Run = GS + "great sword run (2).fbx", IdleLoco = GS + "great sword idle (3).fbx";
+    const string Walk = GS + "great sword walk.fbx", Run = Lib + "Mixamo/Pro Magic Pack/Standing Run Forward.fbx"   /* U09 V4: upright run (torso lean 17.7 deg vs 30.1 deg of great sword run (2), owner: unnatural sprint) */, IdleLoco = GS + "great sword idle (3).fbx";
     static readonly Dictionary<string, WeaponGripMode> Fixed = new()
     {
         ["Boss_ThroneSit"] = WeaponGripMode.Planted, ["Boss_ThroneStand"] = WeaponGripMode.Planted,
@@ -70,7 +70,8 @@ public static class U09DSAnimV2
 
     static float NaturalSpeed(AnimationClip c, float humanScale) => new Vector3(c.averageSpeed.x, 0, c.averageSpeed.z).magnitude * humanScale;
 
-    public static string Build(string basePrefab)
+    public static string Build(string basePrefab) => BuildTo(basePrefab, basePrefab.Contains("_v4") ? basePrefab.Replace("_ClothB", "_Anim") : Prefab);
+    public static string BuildTo(string basePrefab, string outPrefab)
     {
         AssetDatabase.Refresh();
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -121,8 +122,8 @@ public static class U09DSAnimV2
         rest.localPosition = grip.plantedAnchor.localPosition + new Vector3(-0.95f, -0.25f, -0.25f);
         rest.localRotation = grip.plantedAnchor.localRotation;
         grip.restAnchor = rest;
-        go.name = Path.GetFileNameWithoutExtension(Prefab);
-        PrefabUtility.SaveAsPrefabAsset(go, Prefab); Object.DestroyImmediate(go);
+        go.name = Path.GetFileNameWithoutExtension(outPrefab);
+        PrefabUtility.SaveAsPrefabAsset(go, outPrefab); Object.DestroyImmediate(go);
         AssetDatabase.SaveAssets();
         File.WriteAllText("../../reports/U09/data/ds_anim_v2_grip.txt", report, new UTF8Encoding(false));
         return $"humanScale {hs:0.000}; walk {vWalk:0.00} m/s, run {vRun:0.00} m/s; states {States.Length + 2}\n{report}";
