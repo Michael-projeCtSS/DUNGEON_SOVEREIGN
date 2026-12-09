@@ -4,14 +4,15 @@ using UnityEngine;
 
 namespace DungeonSovereign.Characters
 {
-    public enum WeaponGripMode { OneHand, TwoHand, Planted, Free }
+    public enum WeaponGripMode { OneHand, TwoHand, Planted, Free, Curve }
 
     /// <summary>
     /// Holds a rigid weapon in a humanoid's hands (U09): the weapon hangs on a socket under the main hand bone and the
     /// other hand reaches the weapon's second grip with an analytic two-bone IK solved in LateUpdate, after the
     /// Animator wrote this frame's pose (no one-frame lag, no extra package). The grip changes with the animation:
-    /// a per-state table picks OneHand / TwoHand / Planted / Free, and an optional Animator float "OffHandIK"
-    /// (clip curve) overrides the off-hand weight. Planted moves the weapon to an anchor under the character root
+    /// a per-state table picks OneHand / TwoHand / Planted / Free, or Curve: the clip itself drives the grip through
+    /// the Animator floats "OffHandIK" (off hand on the second grip) and "WeaponPlant" (weapon on the planted anchor,
+    /// main hand on the main grip), so one clip can lift a planted sword into a two-handed guard. Planted moves the weapon to an anchor under the character root
     /// (sword resting on the floor) and puts both hands on the grips. The weapon root is never skinned, so the blade
     /// cannot deform; it can be animated independently through its own local transform under the socket.
     /// </summary>
@@ -55,8 +56,9 @@ namespace DungeonSovereign.Characters
         Transform mU, mL, mH, oU, oL, oH;
         readonly Dictionary<int, WeaponGripMode> byHash = new();
         float wOff, wPlant;
-        bool hasCurve;
+        bool hasOff, hasPlant;
         static readonly int OffHandIK = Animator.StringToHash("OffHandIK");
+        static readonly int WeaponPlant = Animator.StringToHash("WeaponPlant");
 
         void Awake()
         {
@@ -66,7 +68,12 @@ namespace DungeonSovereign.Characters
             mL = mH ? mH.parent : null; mU = mL ? mL.parent : null;
             oL = oH ? oH.parent : null; oU = oL ? oL.parent : null;
             foreach (var s in states) byHash[Animator.StringToHash(s.state)] = s.mode;
-            foreach (var p in an.parameters) if (p.nameHash == OffHandIK && p.type == AnimatorControllerParameterType.Float) hasCurve = true;
+            foreach (var p in an.parameters)
+            {
+                if (p.type != AnimatorControllerParameterType.Float) continue;
+                if (p.nameHash == OffHandIK) hasOff = true;
+                if (p.nameHash == WeaponPlant) hasPlant = true;
+            }
         }
 
         WeaponGripMode StateMode()
@@ -86,9 +93,16 @@ namespace DungeonSovereign.Characters
             Mode = StateMode();
             float k = 1f - Mathf.Exp(-blendSpeed * dt);
             float offT = Mode == WeaponGripMode.TwoHand || Mode == WeaponGripMode.Planted ? 1f : 0f;
-            if (hasCurve && Mode != WeaponGripMode.Planted) offT = Mathf.Clamp01(an.GetFloat(OffHandIK));
+            float plantT = Mode == WeaponGripMode.Planted ? 1f : 0f;
+            if (Mode == WeaponGripMode.Curve)
+            {
+                // the clip curve is already blended by the Animator: follow it directly (no extra lag)
+                offT = hasOff ? Mathf.Clamp01(an.GetFloat(OffHandIK)) : 0f;
+                plantT = hasPlant ? Mathf.Clamp01(an.GetFloat(WeaponPlant)) : 0f;
+                k = Mathf.Max(k, 0.5f);
+            }
             wOff = Mathf.Lerp(wOff, offT, k);
-            wPlant = Mathf.Lerp(wPlant, Mode == WeaponGripMode.Planted && plantedAnchor ? 1f : 0f, k);
+            wPlant = Mathf.Lerp(wPlant, plantedAnchor ? plantT : 0f, k);
             Apply();
         }
 

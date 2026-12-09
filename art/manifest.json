@@ -2871,6 +2871,16 @@
    "output": "Unity Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v2_Rig.fbx, T_DS_Cape_v2_BaseColor.png, M_DS_Cape_v2.mat; PF_U09_DeathSovereign_v2_Rig, PF_U09_DeathSovereign_v2 (peleryna + miecz v2 + WeaponGrip + CapeSpring)",
    "license": "Pochodna U08-DS-V1 (FLUX.1 Schnell Apache-2.0 + TRELLIS.2 MIT, lokalnie); kod własny; koszt 0 PLN",
    "note": "Model źródłowy nienaruszony. CapeSpring.cs: Verlet + kapsuły ciała + podłoga, sztywność malejąca ku dołowi. Znane: krawędź boczna przy barku lekko unosi się z ramieniem w Cast (oryginalna geometria powyżej dłoni, celowo nieruszana)."
+  },
+  {
+   "id": "U09-DS-BOSS-ANIM",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "16 dedykowanych klipów Humanoid Death Sovereigna (idle, marsz, miecz oparty, uniesienie, postawa, 2 ataki oburącz, przywołanie, lód, dusze, aura, tron siedzenie/wstanie, przemowa, zwycięstwo, porażka) z póz kluczowych; znaki mięśni zmierzone na avatarze DS (tools/unity/u09/U09MuscleNum.cs); generator tools/unity/u09/U09BossAnim.cs",
+   "output": "Unity Animation/U09/Boss/Boss_*.anim; stany w AC_U09_DeathSovereign (domyślny Boss_Locomotion); krzywe OffHandIK/WeaponPlant sterują chwytem (WeaponGrip Curve), kotwica miecza animowana (pochylenie liczone z wysokości chwytu)",
+   "license": "Własne (0 PLN); nie są przyspieszonymi animacjami wojownika",
+   "note": "Pierwsze przejście ruchu (keyposes, ClampedAuto). Wymaga odbioru artystycznego; do kinematyk zalecany mocap/ręczny polish."
   }
  ]
 }

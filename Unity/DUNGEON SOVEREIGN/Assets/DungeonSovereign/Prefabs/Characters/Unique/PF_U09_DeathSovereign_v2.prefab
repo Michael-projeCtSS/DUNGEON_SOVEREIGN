@@ -352,6 +352,40 @@ MonoBehaviour:
   states:
   - state: Death
     mode: 3
+  - state: Boss_Idle
+    mode: 4
+  - state: Boss_March
+    mode: 4
+  - state: Boss_RestSword
+    mode: 4
+  - state: Boss_RaiseSword
+    mode: 4
+  - state: Boss_CombatStance
+    mode: 4
+  - state: Boss_Attack2H_Overhead
+    mode: 4
+  - state: Boss_Attack2H_Sweep
+    mode: 4
+  - state: Boss_Summon
+    mode: 4
+  - state: Boss_CastIce
+    mode: 4
+  - state: Boss_CastSoul
+    mode: 4
+  - state: Boss_Aura
+    mode: 4
+  - state: Boss_ThroneSit
+    mode: 4
+  - state: Boss_ThroneStand
+    mode: 4
+  - state: Boss_Speech
+    mode: 4
+  - state: Boss_Victory
+    mode: 4
+  - state: Boss_Defeat
+    mode: 4
+  - state: Boss_Locomotion
+    mode: 4
   blendSpeed: 8
   floorGuard: 1
 --- !u!1 &1179109160306865787
@@ -1860,8 +1894,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5786626679565258816}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.05233596, z: 0.9986295, w: 0}
-  m_LocalPosition: {x: -0.05, y: 1.98, z: 0.75}
+  m_LocalRotation: {x: -0.74305665, y: -0.011442104, z: 0.010302595, w: -0.6690514}
+  m_LocalPosition: {x: -0.05, y: 1.9693179, z: 0.54616946}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2669,31 +2703,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7145728431289773203, guid: 3b3b6d8f3d86699408708b8cc2de46d2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: 0.00000023419334
       objectReference: {fileID: 0}
     - target: {fileID: 7145728431289773203, guid: 3b3b6d8f3d86699408708b8cc2de46d2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.00000017870339
       objectReference: {fileID: 0}
     - target: {fileID: 7145728431289773203, guid: 3b3b6d8f3d86699408708b8cc2de46d2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.00000012266874
       objectReference: {fileID: 0}
     - target: {fileID: 7145728431289773203, guid: 3b3b6d8f3d86699408708b8cc2de46d2, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 0.7071069
       objectReference: {fileID: 0}
     - target: {fileID: 7145728431289773203, guid: 3b3b6d8f3d86699408708b8cc2de46d2, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071067
+      value: -0.70710665
       objectReference: {fileID: 0}
     - target: {fileID: 7145728431289773203, guid: 3b3b6d8f3d86699408708b8cc2de46d2, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.000000030908616
+      value: -0.00000012270176
       objectReference: {fileID: 0}
     - target: {fileID: 7145728431289773203, guid: 3b3b6d8f3d86699408708b8cc2de46d2, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.000000030908623
+      value: -0.00000008940698
       objectReference: {fileID: 0}
     - target: {fileID: 7145728431289773203, guid: 3b3b6d8f3d86699408708b8cc2de46d2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

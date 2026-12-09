@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -72,6 +74,59 @@ public static class U09PlayVideo
             var c = new Vector3(hips.position.x, 1.0f, hips.position.z);
             var from = c + Quaternion.Euler(0, yaw, 0) * new Vector3(0, 0.35f, 6.2f);
             cam.transform.SetPositionAndRotation(from, Quaternion.LookRotation(c - from));
+        });
+        return $"recording {frames} frames -> {outDir}";
+    }
+
+
+    /// Boss reel (U09 dedicated DS clips): throne sit -> stand -> speech -> march -> planted rest -> raise -> guard ->
+    /// two attacks -> summon -> ice -> soul -> aura -> victory -> defeat. Writes chapters.txt (start s, clip) for labels.
+    public static readonly (string st, float len)[] BossSeq =
+    {
+        ("Boss_ThroneSit", 3.0f), ("Boss_ThroneStand", 3.2f), ("Boss_Speech", 5.0f), ("Boss_Locomotion", 4.0f), ("Boss_RestSword", 3.0f),
+        ("Boss_RaiseSword", 3.0f), ("Boss_CombatStance", 2.6f), ("Boss_Attack2H_Overhead", 2.2f), ("Boss_Attack2H_Sweep", 2.2f),
+        ("Boss_Summon", 3.2f), ("Boss_CastIce", 2.4f), ("Boss_CastSoul", 2.6f), ("Boss_Aura", 3.0f), ("Boss_Victory", 3.0f), ("Boss_Defeat", 3.6f),
+    };
+
+    public static string StageThrone()
+    {
+        var seat = GameObject.CreatePrimitive(PrimitiveType.Cube); seat.name = "Seat";
+        seat.transform.position = new Vector3(0, 0.45f, -0.45f); seat.transform.localScale = new Vector3(1.7f, 0.9f, 1.1f);
+        var back = GameObject.CreatePrimitive(PrimitiveType.Cube); back.name = "SeatBack";
+        back.transform.position = new Vector3(0, 1.9f, -1.05f); back.transform.localScale = new Vector3(1.9f, 3.8f, 0.25f);
+        var m = new Material(Shader.Find("Universal Render Pipeline/Lit")); m.SetColor("_BaseColor", new Color(0.22f, 0.25f, 0.3f));
+        seat.GetComponent<Renderer>().sharedMaterial = m; back.GetComponent<Renderer>().sharedMaterial = m;
+        return "throne block";
+    }
+
+    public static string RecordBoss(string outDir)
+    {
+        if (!Application.isPlaying) return "not in Play Mode";
+        var hero = GameObject.Find("Subject"); var cam = GameObject.Find("RecCam").GetComponent<Camera>();
+        var an = hero.GetComponent<Animator>(); an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        var hips = an.GetBoneTransform(HumanBodyBones.Hips);
+        if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
+        Directory.CreateDirectory(outDir);
+        const int fps = 30;
+        var starts = new List<int>(); int acc = 0;
+        foreach (var (st, len) in BossSeq) { starts.Add(acc); acc += Mathf.RoundToInt(len * fps); }
+        int frames = acc + fps;
+        File.WriteAllLines(Path.Combine(outDir, "..", "chapters.txt"), BossSeq.Select((b, i) => $"{starts[i] / (float)fps:0.00} {b.st}"));
+        an.Play(BossSeq[0].st, 0, 0f);
+        FrameRecorder.Begin(cam, outDir, frames, fps, 1280, 720, i =>
+        {
+            float t = i / (float)fps;
+            int k = starts.FindLastIndex(x => x <= i);
+            if (k > 0 && i == starts[k]) an.CrossFade(BossSeq[k].st, BossSeq[k].st == "Boss_ThroneStand" ? 0.05f : 0.25f, 0, 0f);
+            bool march = k >= 0 && k < BossSeq.Length && BossSeq[k].st == "Boss_Locomotion";
+            float lt = k >= 0 ? (i - starts[k]) / (float)fps : 0;
+            float speed = march ? (lt < 3.2f ? 1.1f : 0f) : 0f;
+            an.SetFloat("Speed", speed);
+            if (speed > 0) hero.transform.position += hero.transform.forward * speed / fps;
+            float yaw = Mathf.Lerp(20f, 55f, Mathf.PingPong(t / 22f, 1f));
+            var cc = new Vector3(hips.position.x, 1.55f, hips.position.z);
+            var cf = cc + Quaternion.Euler(0, yaw, 0) * new Vector3(0, 0.6f, 10.5f);
+            cam.transform.SetPositionAndRotation(cf, Quaternion.LookRotation(cc - cf));
         });
         return $"recording {frames} frames -> {outDir}";
     }

@@ -126,7 +126,7 @@
   "scope": "rig DS, klipy, scena tronu z głosem B",
   "priority": "P1",
   "status": "PARTIAL",
-  "work": "Rig Humanoid DS (szkielet UndeadMale dopasowany do sylwetki 3,0 m, wagi kapsułowe + Laplace, reguły peleryny/tabardu), Avatar valid/human, wersja Armed z mieczem na LeftHand, DS animowany w scenie tronu (idle przez Animator). ADDENDUM: peleryna przebudowana jako osobna siatka (raycast, tekstura z oryginału, alpha-clip brzeg), stara skorupa zamknięta na kapsułach, tkanina zwisająca z ramion płynnie przepisana na biodra/uda, 7x5 kości Cape_C + CapeSpring (Verlet, kapsuły, podłoga); miecz v2 zbudowany od nowa (sztywny, pivot w chwycie, Grip_Main/Grip_Off/Tip), WeaponGrip (gniazdo, IK dwóch rąk, tryby per stan, ochrona podłogi). Brak jeszcze dedykowanych klipów bossa: tryb TwoHand/Planted czeka na nie.",
+  "work": "Rig Humanoid DS (szkielet UndeadMale dopasowany do sylwetki 3,0 m, wagi kapsułowe + Laplace, reguły peleryny/tabardu), Avatar valid/human, wersja Armed z mieczem na LeftHand, DS animowany w scenie tronu (idle przez Animator). ADDENDUM: peleryna przebudowana jako osobna siatka (raycast, tekstura z oryginału, alpha-clip brzeg), stara skorupa zamknięta na kapsułach, tkanina zwisająca z ramion płynnie przepisana na biodra/uda, 7x5 kości Cape_C + CapeSpring (Verlet, kapsuły, podłoga); miecz v2 zbudowany od nowa (sztywny, pivot w chwycie, Grip_Main/Grip_Off/Tip), WeaponGrip (gniazdo, IK dwóch rąk, tryby per stan, ochrona podłogi). Brak jeszcze dedykowanych klipów bossa: tryb TwoHand/Planted czeka na nie. Dedykowane animacje bossa: 16 klipów Humanoid z póz kluczowych + Boss_Locomotion; chwyt oburącz / miecz oparty / zmiana chwytu sterowane krzywymi klipu (WeaponGrip Curve). Wideo Play Mode z etykietami.",
   "files": [
    "tools/blender/u09_ds_rig.py",
    "tools/unity/u09/U09DS.cs",
@@ -139,7 +139,7 @@
    "Prefabs/Characters/Unique/PF_U09_DeathSovereign_v2.prefab"
   ],
   "commits": [],
-  "evidence": "reports/U09/unity/ds_rig/ds_rig_sheet_{q34,side}.png, ds_rig_v1_playmode_combat.mp4 (Play Mode, 12 s: chód, Attack, Cast, Hit), ds_playmode_contact.png, ds_rig_v1_anim.mp4 (kroki Animatora w edytorze), failed_side_cape_rule.png ; reports/U09/unity/ds_weapon/ds_weapon_{before,after}.png ; reports/U09/unity/ds_v2/ds_v2_playmode_combat.mp4 + ds_v2_playmode_contact.png ; reports/U09/review/DS_rig/layers_*.png",
+  "evidence": "reports/U09/unity/ds_rig/ds_rig_sheet_{q34,side}.png, ds_rig_v1_playmode_combat.mp4 (Play Mode, 12 s: chód, Attack, Cast, Hit), ds_playmode_contact.png, ds_rig_v1_anim.mp4 (kroki Animatora w edytorze), failed_side_cape_rule.png ; reports/U09/unity/ds_weapon/ds_weapon_{before,after}.png ; reports/U09/unity/ds_v2/ds_v2_playmode_combat.mp4 + ds_v2_playmode_contact.png ; reports/U09/review/DS_rig/layers_*.png ; reports/U09/unity/ds_boss_anim/ds_boss_reel_playmode.mp4 + ds_boss_reel_contact.png + Boss_*_sheet.png",
   "tests": "Avatar valid=True human=True; wagi: 0 nieprzypisanych z 125661 wierzchołków; render 7 stanów × 4 fazy; wideo Play Mode 360 klatek (FrameRecorder)",
   "limits": "Peleryna zlana z siatką TRELLIS: fałduje i przenika przy Attack/Cast; klipy UndeadMale nie są dedykowane dla bossa; brak głosu B w scenie; dłoń kompromisowo przesunięta (Unity odrzuca nadgarstek y=-0,46).",
   "remaining": "osobna siatka peleryny z kośćmi, klipy bossa, głos B",

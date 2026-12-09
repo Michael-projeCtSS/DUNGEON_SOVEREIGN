@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using System.IO;
 using DungeonSovereign.Characters;
@@ -91,9 +92,26 @@ public static class U09DSWeapon
         Object.DestroyImmediate(old);
         // planted: blade down in front of the body, tip on the floor, grip at chest height of the 3 m king
         var plant = new GameObject("Anchor_Weapon_Planted").transform; plant.SetParent(rig.transform, false);
-        float gripH = Find(sword.transform, "Tip").localPosition.magnitude + 0.03f;
-        plant.localPosition = new Vector3(-0.05f, gripH, 0.75f);
-        plant.localRotation = Quaternion.LookRotation(Vector3.forward, Vector3.down) * Quaternion.Euler(-6f, 0, 0);
+        // the blade axis is measured (grip -> tip), not assumed: the FBX root carries its own axis rotation
+        var gT = Find(sword.transform, "Grip_Main"); var tT = Find(sword.transform, "Tip");
+        float bladeLen = Vector3.Distance(gT.position, tT.position);
+        Vector3 want = Quaternion.AngleAxis(6f, Vector3.right) * Vector3.down;      // tip 6 deg forward of the grip
+        var swR = sword.transform.rotation; var swP = sword.transform.position;
+        Quaternion best = Quaternion.identity; float bestW = -1;
+        var bladeR = sword.GetComponentsInChildren<Renderer>().FirstOrDefault(r => r.name.Contains("Steel") && !r.name.Contains("Dark")) ?? sword.GetComponentInChildren<Renderer>();
+        for (int a = 0; a < 360; a += 15)                                           // twist about the blade: flat face to the front
+        {
+            sword.transform.rotation = swR;
+            var r0 = Quaternion.FromToRotation(tT.position - gT.position, want) * swR;
+            var q = Quaternion.AngleAxis(a, want) * r0;
+            sword.transform.rotation = q;
+            float wX = bladeR.bounds.size.x - bladeR.bounds.size.z;
+            if (wX > bestW) { bestW = wX; best = q; }
+        }
+        sword.transform.SetPositionAndRotation(swP, swR);
+        float gripH = bladeLen * Mathf.Cos(6f * Mathf.Deg2Rad) + 0.03f;
+        plant.localPosition = new Vector3(-0.05f, gripH, 0.75f - bladeLen * Mathf.Sin(6f * Mathf.Deg2Rad));
+        plant.rotation = best;
         var g = rig.AddComponent<WeaponGrip>();
         g.weapon = sword.transform; g.mainSocket = sock; g.plantedAnchor = plant;
         g.mainGrip = Find(sword.transform, "Grip_Main"); g.offGrip = Find(sword.transform, "Grip_Off");
