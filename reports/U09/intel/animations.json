@@ -5,14 +5,15 @@
   "license": "zob. art/manifest.json",
   "skeleton": "Humanoid",
   "unity": "Animator + kontroler",
-  "issues": "U08: zgięcie nogi = artefakt próbkowania edytora; wideo Play Mode NOT RUN"
+  "issues": "U09: wideo Play Mode wykonane — nogi poprawne; zgięcie z U08 = artefakt próbkowania edytora",
+  "video": "reports/U09/unity/hm_play/hm_tank_playmode_locomotion.mp4"
  },
  {
   "clip": "Death Sovereign",
   "source": "AC_U03F_UndeadMale (retarget Humanoid)",
   "skeleton": "Humanoid, 22 kości, wagi kapsułowe",
-  "unity": "Animator + kontroler; wideo: kroki Animatora w edytorze co 1/30 s (NIE Play Mode)",
+  "unity": "Animator + kontroler; wideo Play Mode (FrameRecorder) + wideo z kroków Animatora w edytorze",
   "issues": "peleryna i tabard przenikają przy uniesionych ramionach; dłoń przesunięta kompromisowo; potrzebne dedykowane klipy bossa",
-  "video": "reports/U09/unity/ds_rig/ds_rig_v1_anim.mp4"
+  "video": "reports/U09/unity/ds_rig/ds_rig_v1_playmode_combat.mp4"
  }
 ]

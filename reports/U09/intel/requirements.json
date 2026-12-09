@@ -133,10 +133,10 @@
    "Prefabs/Characters/Unique/PF_U09_DeathSovereign_v1_Rig(_Armed).prefab"
   ],
   "commits": [],
-  "evidence": "reports/U09/unity/ds_rig/ds_rig_sheet_{q34,side}.png, ds_rig_v1_anim.mp4 (319 klatek, ścieżka Animatora w edytorze, NIE Play Mode), failed_side_cape_rule.png",
-  "tests": "Avatar valid=True human=True; wagi: 0 nieprzypisanych z 125661 wierzchołków; render 7 stanów × 4 fazy",
+  "evidence": "reports/U09/unity/ds_rig/ds_rig_sheet_{q34,side}.png, ds_rig_v1_playmode_combat.mp4 (Play Mode, 12 s: chód, Attack, Cast, Hit), ds_playmode_contact.png, ds_rig_v1_anim.mp4 (kroki Animatora w edytorze), failed_side_cape_rule.png",
+  "tests": "Avatar valid=True human=True; wagi: 0 nieprzypisanych z 125661 wierzchołków; render 7 stanów × 4 fazy; wideo Play Mode 360 klatek (FrameRecorder)",
   "limits": "Peleryna zlana z siatką TRELLIS: fałduje i przenika przy Attack/Cast; klipy UndeadMale nie są dedykowane dla bossa; brak głosu B w scenie; dłoń kompromisowo przesunięta (Unity odrzuca nadgarstek y=-0,46).",
-  "remaining": "osobna siatka peleryny z kośćmi, klipy bossa, głos B, wideo Play Mode",
+  "remaining": "osobna siatka peleryny z kośćmi, klipy bossa, głos B",
   "deps": "kolejność sprintu"
  },
  {
@@ -144,14 +144,16 @@
   "goal": "HumanMale prawa noga",
   "scope": "diagnoza i poprawka",
   "priority": "P1",
-  "status": "PARTIAL",
-  "work": "U08: przyczyna = próbkowanie edytora, nie gra; arkusze idą ścieżką gry",
-  "files": [],
+  "status": "COMPLETE",
+  "work": "Diagnoza wideo Play Mode (FrameRecorder, Time.captureFramerate=30, Animator na własnym update gry): Idle→Walk→Run→Walk→Idle, kamera bok→przód→3/4→tył.",
+  "files": [
+   "tools/unity/u09/U09PlayVideo.cs"
+  ],
   "commits": [],
-  "evidence": "U08 leg_audit.json",
-  "tests": "",
-  "limits": "Wymaga potwierdzenia wideo w Play Mode (standard sekcja 9)",
-  "remaining": "wideo diagnostyczne",
+  "evidence": "reports/U09/unity/hm_play/hm_tank_playmode_locomotion.mp4, hm_contact_side_front.png",
+  "tests": "Play Mode 360 klatek; obie nogi naprzemiennie, kolana zginają się do przodu w chodzie i biegu; brak defektu prawej nogi",
+  "limits": "Defekt z U08 był artefaktem próbkowania w edytorze (SampleAnimation), nie rigu; poprawka rigu niepotrzebna. Ocena wizualna przez agenta — potwierdzenie właściciela w odbiorze.",
+  "remaining": "potwierdzenie właściciela",
   "deps": ""
  },
  {
