@@ -142,3 +142,25 @@ Modele U02 odrzucone jakościowo. U01 jest minimalnym punktem odniesienia, nie m
   - Prawa noga `HumanMale` (wyjaśnione i naprawione 09.12.2026): w grze nie było błędu. Animator z kontrolerem `AC_U03F_HumanMale` gra klipy poprawnie (`live_HumanMaleBody_*.png`, obie stopy na 0,11 m). Zgiętą nogę dawała wyłącznie moja uprząż podglądu: `AnimationMode.SampleAnimationClip` oraz surowy `PlayableGraph` dla klipów HumanMale. Naprawa: arkusze klipów renderowane ścieżką gry (Animator, kontroler rasy, `Play` i `Update`), a tank i łowca wrócili do własnych klipów `HumanMale`. Zastępcze klipy `UndeadMale` usunięte. Dowody: `humanmale_fixed.png`, `party_clips.png`.
   - Mag (`--skirt`): wierzchołki szaty odległe od kości nóg idą za biodrami z płynnym przejściem do ud, więc panel między nogami już się nie rozciąga (`mage_skirt.png`). Przy rąbku zostaje drobny pas; pełne rozwiązanie to kości spódnicy albo cloth.
   - Klipy U03F to testowe animacje o małej amplitudzie. Docelowa biblioteka jest BLOCKED do czasu pobrania pakietu CC0 przez właściciela.
+- Drugi zestaw rekwizytów (referencje zatwierdzone roboczo do 3D 09.12.2026, bez akceptacji jakości):
+
+  | Rekwizyt | Wymiar | Uwagi |
+  |---|---|---|
+  | przęsło ściany | 12 m (szer. 7,3 m) | moduł kafelkowany |
+  | kolumna nawy | 18 m | |
+  | kosz z ogniem | 1,9 m | |
+  | sarkofag z efigią | 1,6 m | |
+  | ołtarz-relikwiarz | 2,0 m | |
+  | kryształ dusz | 3,6 m | |
+
+  Kryształy dostały mapę emisji z maski niebieskich partii albedo (świeci tylko kryształ). Prefaby `PF_U08_*_v1`, ART REVIEW REQUIRED, przegląd: `reports/U08/review/env2_review.png`.
+- Sale (scena `U08_Necropolis_Rooms`, `AgentScripts/U08Rooms.cs`):
+  - Rotunda rytualna: średnica 32 m, 14 przęseł, 8 kolumn, krąg run, kryształ dusz, ołtarz, kosze.
+  - Krypta królewska: 24 × 40 m na poziomie −4,8 m, 10 sarkofagów, relikwiarz.
+  - Kopuła (półsfera skierowana do wnętrza), sklepienie krypty, posadzki i ściana szczytowa to BLOCKOUT.
+  - NavMesh (NavMeshSurface z colliderów fizycznych): wszystkie trzy ścieżki testowe PathComplete:
+    - rotunda, wejście → ołtarz: 20,6 m;
+    - rotunda, obejście kryształu: 12,2 m;
+    - krypta, wejście → relikwiarz: 33,7 m.
+  - Znaleziony błąd: spłaszczony prymityw `Cylinder` zachowuje `CapsuleCollider`, który staje się kulą o promieniu 18 m. Zastąpiony `MeshCollider`.
+- Wielka Sala: produkcyjne kosze z ogniem zamiast blockoutu oraz 2 × 4 przęsła ścian w skali 2 (24 m) przed blokami tła. Drużyna U08 stoi w sali na rigach Humanoid w idle, przez ścieżkę Animatora gry (`hall_hero_entrance`, `hall_party_front`). Sklepienie i posadzka to nadal BLOCKOUT.

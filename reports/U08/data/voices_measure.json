@@ -1,0 +1,226 @@
+[
+ {
+  "file": "L-ALLIANCE-KING_calm_EN.mp3",
+  "dur": 8.12,
+  "peak_db": -1.9,
+  "f0": 89.4,
+  "f0_pl": 90.4,
+  "f0_ratio": 1.01
+ },
+ {
+  "file": "L-ALLIANCE-KING_calm_PL.mp3",
+  "dur": 5.8,
+  "peak_db": -1.9,
+  "f0": 90.4
+ },
+ {
+  "file": "L-ALLIANCE-KING_combat_EN.mp3",
+  "dur": 4.84,
+  "peak_db": -1.9,
+  "f0": 217.6,
+  "f0_pl": 247.0,
+  "f0_ratio": 1.14
+ },
+ {
+  "file": "L-ALLIANCE-KING_combat_PL.mp3",
+  "dur": 4.36,
+  "peak_db": -1.9,
+  "f0": 247.0
+ },
+ {
+  "file": "L-EXILED-HUNTER_calm_EN.mp3",
+  "dur": 5.24,
+  "peak_db": -4.7,
+  "f0": 167.8,
+  "f0_pl": 159.3,
+  "f0_ratio": 0.95
+ },
+ {
+  "file": "L-EXILED-HUNTER_calm_PL.mp3",
+  "dur": 5.76,
+  "peak_db": -3.9,
+  "f0": 159.3
+ },
+ {
+  "file": "L-EXILED-HUNTER_combat_EN.mp3",
+  "dur": 4.44,
+  "peak_db": -1.9,
+  "f0": 223.9,
+  "f0_pl": 242.8,
+  "f0_ratio": 1.08
+ },
+ {
+  "file": "L-EXILED-HUNTER_combat_PL.mp3",
+  "dur": 4.64,
+  "peak_db": -1.9,
+  "f0": 242.8
+ },
+ {
+  "file": "L-HORDE-WARCHIEF_calm_EN.mp3",
+  "dur": 7.0,
+  "peak_db": -1.9,
+  "f0": 90.9,
+  "f0_pl": 94.7,
+  "f0_ratio": 1.04
+ },
+ {
+  "file": "L-HORDE-WARCHIEF_calm_PL.mp3",
+  "dur": 6.64,
+  "peak_db": -1.9,
+  "f0": 94.7
+ },
+ {
+  "file": "L-HORDE-WARCHIEF_combat_EN.mp3",
+  "dur": 4.44,
+  "peak_db": -2.7,
+  "f0": 346.3,
+  "f0_pl": 336.5,
+  "f0_ratio": 0.97
+ },
+ {
+  "file": "L-HORDE-WARCHIEF_combat_PL.mp3",
+  "dur": 5.04,
+  "peak_db": -1.9,
+  "f0": 336.5
+ },
+ {
+  "file": "L-WARLOCK-USURPER_calm_EN.mp3",
+  "dur": 6.44,
+  "peak_db": -1.9,
+  "f0": 96.9,
+  "f0_pl": 96.4,
+  "f0_ratio": 0.99
+ },
+ {
+  "file": "L-WARLOCK-USURPER_calm_PL.mp3",
+  "dur": 7.36,
+  "peak_db": -2.0,
+  "f0": 96.4
+ },
+ {
+  "file": "L-WARLOCK-USURPER_combat_EN.mp3",
+  "dur": 6.28,
+  "peak_db": -2.0,
+  "f0": 95.2,
+  "f0_pl": 99.2,
+  "f0_ratio": 1.04
+ },
+ {
+  "file": "L-WARLOCK-USURPER_combat_PL.mp3",
+  "dur": 5.96,
+  "peak_db": -3.0,
+  "f0": 99.2
+ },
+ {
+  "file": "R-DWARF-MALE_calm_EN.mp3",
+  "dur": 4.12,
+  "peak_db": -2.0,
+  "f0": 113.0,
+  "f0_pl": 104.5,
+  "f0_ratio": 0.92
+ },
+ {
+  "file": "R-DWARF-MALE_calm_PL.mp3",
+  "dur": 5.44,
+  "peak_db": -1.9,
+  "f0": 104.5
+ },
+ {
+  "file": "R-DWARF-MALE_combat_EN.mp3",
+  "dur": 3.4,
+  "peak_db": -2.7,
+  "f0": 269.4,
+  "f0_pl": 316.7,
+  "f0_ratio": 1.18
+ },
+ {
+  "file": "R-DWARF-MALE_combat_PL.mp3",
+  "dur": 4.0,
+  "peak_db": -1.9,
+  "f0": 316.7
+ },
+ {
+  "file": "R-ORC-FEMALE_calm_EN.mp3",
+  "dur": 4.04,
+  "peak_db": -1.9,
+  "f0": 240.0,
+  "f0_pl": 233.2,
+  "f0_ratio": 0.97
+ },
+ {
+  "file": "R-ORC-FEMALE_calm_PL.mp3",
+  "dur": 5.88,
+  "peak_db": -1.9,
+  "f0": 233.2
+ },
+ {
+  "file": "R-ORC-FEMALE_combat_EN.mp3",
+  "dur": 3.4,
+  "peak_db": -4.7,
+  "f0": 466.3,
+  "f0_pl": 455.7,
+  "f0_ratio": 0.98
+ },
+ {
+  "file": "R-ORC-FEMALE_combat_PL.mp3",
+  "dur": 3.24,
+  "peak_db": -1.9,
+  "f0": 455.7
+ },
+ {
+  "file": "R-TROLL-MALE_calm_EN.mp3",
+  "dur": 4.28,
+  "peak_db": -2.1,
+  "f0": 141.1,
+  "f0_pl": 132.4,
+  "f0_ratio": 0.94
+ },
+ {
+  "file": "R-TROLL-MALE_calm_PL.mp3",
+  "dur": 4.88,
+  "peak_db": -1.9,
+  "f0": 132.4
+ },
+ {
+  "file": "R-TROLL-MALE_combat_EN.mp3",
+  "dur": 3.56,
+  "peak_db": -2.7,
+  "f0": 355.5,
+  "f0_pl": 447.9,
+  "f0_ratio": 1.26
+ },
+ {
+  "file": "R-TROLL-MALE_combat_PL.mp3",
+  "dur": 3.72,
+  "peak_db": -2.0,
+  "f0": 447.9
+ },
+ {
+  "file": "R-UNDEAD-FEMALE_calm_EN.mp3",
+  "dur": 4.44,
+  "peak_db": -2.1,
+  "f0": 160.2,
+  "f0_pl": 152.5,
+  "f0_ratio": 0.95
+ },
+ {
+  "file": "R-UNDEAD-FEMALE_calm_PL.mp3",
+  "dur": 5.0,
+  "peak_db": -3.0,
+  "f0": 152.5
+ },
+ {
+  "file": "R-UNDEAD-FEMALE_combat_EN.mp3",
+  "dur": 3.32,
+  "peak_db": -2.5,
+  "f0": 231.8,
+  "f0_pl": 274.1,
+  "f0_ratio": 1.18
+ },
+ {
+  "file": "R-UNDEAD-FEMALE_combat_PL.mp3",
+  "dur": 4.32,
+  "peak_db": -1.9,
+  "f0": 274.1
+ }
+]

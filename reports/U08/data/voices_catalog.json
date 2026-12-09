@@ -1,0 +1,114 @@
+{
+ "L-ALLIANCE-KING": {
+  "name": "Król Przymierza",
+  "identity": "A noble, warm male baritone of a middle-aged human king, clear and measured, with authority and quiet sorrow; crisp diction, steady breath, the voice of a ruler used to being obeyed.",
+  "lines": {
+   "calm": [
+    "The walls of our kingdom were raised by the living. We will not hand them to the dead.",
+    "Mury naszego królestwa wznieśli żywi. Nie oddamy ich umarłym."
+   ],
+   "combat": [
+    "Shields together! Hold the line, and let no one fall alone!",
+    "Tarcze razem! Trzymać szyk i niech nikt nie padnie sam!"
+   ]
+  }
+ },
+ "L-HORDE-WARCHIEF": {
+  "name": "Wódz Hordy",
+  "identity": "A huge, rough, gravelly male bass of a hardened tribal warchief, deep chest resonance, slow heavy words with a growl at the edges, proud and fierce but disciplined.",
+  "lines": {
+   "calm": [
+    "My people bled for every stone of this land. Speak plainly, or leave.",
+    "Mój lud przelewał krew za każdy kamień tej ziemi. Mów wprost albo odejdź."
+   ],
+   "combat": [
+    "For the clans! Break them, and leave nothing standing!",
+    "Za klany! Zmiażdżyć ich i nie zostawić niczego!"
+   ]
+  }
+ },
+ "L-WARLOCK-USURPER": {
+  "name": "Czarnoksiężnik-uzurpator",
+  "identity": "A smooth, silky, cultured male tenor with a cold, mocking smile in it, slightly nasal, precise and theatrical, a schemer who enjoys every word; a faint whispering echo.",
+  "lines": {
+   "calm": [
+    "Every crown is borrowed. I simply intend to keep mine a little longer.",
+    "Każda korona jest pożyczona. Ja po prostu zamierzam zatrzymać swoją nieco dłużej."
+   ],
+   "combat": [
+    "Burn, little heroes. Your gods are not listening tonight!",
+    "Płońcie, mali bohaterowie. Wasi bogowie dziś nie słuchają!"
+   ]
+  }
+ },
+ "L-EXILED-HUNTER": {
+  "name": "Wygnana łowczyni",
+  "identity": "A low, husky female alto of a lone ranger from the borderlands, calm and dry, few words, a slight rasp, controlled breath; patient and dangerous, never shouting without reason.",
+  "lines": {
+   "calm": [
+    "I left their banners behind. The forest asks fewer questions.",
+    "Zostawiłam ich sztandary za sobą. Las zadaje mniej pytań."
+   ],
+   "combat": [
+    "Stay low. One arrow, one kill. Now!",
+    "Nisko. Jedna strzała, jeden trup. Teraz!"
+   ]
+  }
+ },
+ "R-ORC-FEMALE": {
+  "name": "Orczyca (rasa)",
+  "identity": "A strong, deep female voice with a rough throaty texture, confident and loud, a warrior used to shouting across battlefields, short powerful phrases.",
+  "lines": {
+   "calm": [
+    "Sharpen the blades. The road to the crypt is long.",
+    "Naostrzcie ostrza. Droga do krypty jest długa."
+   ],
+   "combat": [
+    "Charge! Show them our tusks!",
+    "Do szarży! Pokażmy im kły!"
+   ]
+  }
+ },
+ "R-TROLL-MALE": {
+  "name": "Troll (rasa)",
+  "identity": "A tall, lanky, nasal male voice with a loose sing-song rhythm and a dry, amused tone, elongated vowels, unpredictable pauses, playful but menacing.",
+  "lines": {
+   "calm": [
+    "Bones talk, if you listen long enough, friend.",
+    "Kości mówią, jeśli słuchasz dość długo, przyjacielu."
+   ],
+   "combat": [
+    "Ha! Dance with the spear, little skeleton!",
+    "Ha! Zatańcz z włócznią, mały szkielecie!"
+   ]
+  }
+ },
+ "R-DWARF-MALE": {
+  "name": "Krasnolud (rasa)",
+  "identity": "A short, stocky, booming male baritone with a hearty rolling cadence, gravel and warmth, good-humoured and stubborn, strong consonants like hammer blows.",
+  "lines": {
+   "calm": [
+    "Good stone, this. Pity the dead keep living in it.",
+    "Dobry kamień. Szkoda, że umarli wciąż w nim mieszkają."
+   ],
+   "combat": [
+    "Hammers up! Not one step back, lads!",
+    "Młoty w górę! Ani kroku w tył, chłopaki!"
+   ]
+  }
+ },
+ "R-UNDEAD-FEMALE": {
+  "name": "Nieumarła (rasa)",
+  "identity": "A hollow, breathy female mezzo-soprano with a dry crackle, as if speaking from an empty chest; cold, ironic and weary, a faint ghostly echo in the room.",
+  "lines": {
+   "calm": [
+    "I remember warmth. I do not miss it.",
+    "Pamiętam ciepło. Nie tęsknię za nim."
+   ],
+   "combat": [
+    "Rise, and finish what they started!",
+    "Powstańcie i dokończcie to, co oni zaczęli!"
+   ]
+  }
+ }
+}

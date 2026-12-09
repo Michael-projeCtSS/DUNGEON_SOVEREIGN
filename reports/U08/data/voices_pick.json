@@ -1,0 +1,18 @@
+{
+ "L-ALLIANCE-KING_calm": 1,
+ "L-ALLIANCE-KING_combat": 1,
+ "L-HORDE-WARCHIEF_calm": 0,
+ "L-HORDE-WARCHIEF_combat": 1,
+ "L-WARLOCK-USURPER_calm": 1,
+ "L-WARLOCK-USURPER_combat": 0,
+ "L-EXILED-HUNTER_calm": 1,
+ "L-EXILED-HUNTER_combat": 0,
+ "R-ORC-FEMALE_calm": 1,
+ "R-ORC-FEMALE_combat": 1,
+ "R-TROLL-MALE_calm": 1,
+ "R-TROLL-MALE_combat": 1,
+ "R-DWARF-MALE_calm": 1,
+ "R-DWARF-MALE_combat": 0,
+ "R-UNDEAD-FEMALE_calm": 1,
+ "R-UNDEAD-FEMALE_combat": 0
+}

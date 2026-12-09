@@ -114,6 +114,36 @@ def design():
         job['meta']['clips'] = n
 
 
+PICK = ROOT / 'reports/U08/data/voices_pick.json'
+
+
+def take(vid, emo):
+    """EN seed chosen by pick() (default 0)."""
+    return json.loads(PICK.read_text(encoding='utf-8')).get(f'{vid}_{emo}', 0) if PICK.exists() else 0
+
+
+def pick():
+    """Objective, documented seed choice: of the two EN seeds take the one with the lower median F0 (darker timbre fits every
+    identity of this gothic cast), skipping a take where pYIN finds no voiced frames. Listening (odsłuch) is still NOT RUN."""
+    import numpy as np
+    import librosa
+    sel, info = {}, {}
+    for vid in VOICES:
+        for emo in EMOTION:
+            f0s = []
+            for k in range(2):
+                f = RAW / vid / f'{vid}_{emo}_EN_s{k}.wav'
+                y, sr = librosa.load(f, sr=24000)
+                f0, v, _ = librosa.pyin(y, fmin=60, fmax=500, sr=sr)
+                f0s.append(float(np.nanmedian(f0)) if np.any(v) else None)
+            ok = [k for k in range(2) if f0s[k] is not None]
+            sel[f'{vid}_{emo}'] = min(ok, key=lambda k: f0s[k]) if ok else 0
+            info[f'{vid}_{emo}'] = dict(f0_s0=f0s[0], f0_s1=f0s[1], chosen=sel[f'{vid}_{emo}'])
+    PICK.write_text(json.dumps(sel, indent=1), encoding='utf-8')
+    (ROOT / 'reports/U08/data/voices_pick_f0.json').write_text(json.dumps(info, indent=1), encoding='utf-8')
+    print(sel, flush=True)
+
+
 def pl():
     import truststore
     truststore.inject_into_ssl()
@@ -126,8 +156,9 @@ def pl():
         n = 0
         for vi, (vid, v) in enumerate(VOICES.items()):
             for ei, (emo, (_, ex, cfg)) in enumerate(EMOTION.items()):
-                ref = RAW / vid / f'{vid}_{emo}_EN_s0.wav'
-                out = RAW / vid / f'{vid}_{emo}_PL_s0.wav'
+                k = take(vid, emo)
+                ref = RAW / vid / f'{vid}_{emo}_EN_s{k}.wav'
+                out = RAW / vid / f'{vid}_{emo}_PL_from_s{k}.wav'
                 if out.exists() or not ref.exists():
                     continue
                 tts.prepare_conditionals(str(ref), exaggeration=ex)
@@ -145,7 +176,7 @@ def pl():
 
 
 def post():
-    """GAMEPLAY chain from U07 per take, then one reel per language: calm s0, combat s0 of every identity with 0.6 s gaps."""
+    """GAMEPLAY chain from U07 per take, then one reel per language: the picked calm and combat take of every identity, 0.6 s gaps."""
     import subprocess
     import numpy as np
     import soundfile as sf
@@ -155,7 +186,8 @@ def post():
         parts = []
         for vid in VOICES:
             for emo in EMOTION:
-                src = RAW / vid / f'{vid}_{emo}_{lang}_s0.wav'
+                k = take(vid, emo)
+                src = RAW / vid / (f'{vid}_{emo}_EN_s{k}.wav' if lang == 'EN' else f'{vid}_{emo}_PL_from_s{k}.wav')
                 if not src.exists():
                     continue
                 y = vp.build(src, 'GAMEPLAY')
@@ -176,4 +208,4 @@ def post():
 
 
 if __name__ == '__main__':
-    {'design': design, 'pl': pl, 'post': post}[sys.argv[1]]()
+    {'design': design, 'pick': pick, 'pl': pl, 'post': post}[sys.argv[1]]()

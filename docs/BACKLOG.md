@@ -169,3 +169,6 @@ Do zrobienia:
 - [U08I] Szata maga: opcja `--skirt` usunęła rozciąganie panelu między nogami. Przy rąbku zostaje drobny pas; docelowo kości spódnicy albo cloth.
 - [U08I] Docelowa biblioteka animacji (CC0) BLOCKED: pobiera właściciel do `inbox/anim/quaternius`. Dopiero potem poprawka pozy spoczynkowej baz (`u08_leg_fix.py`) z zachowaniem nazw take'ów.
 - [U08D] Tarcza tanka jako osobny asset na sockecie; po akceptacji kompletnych postaci podział na zestaw i części (MODULAR_HERO).
+- [U08F] Kopuła rotundy, sklepienie krypty i posadzki: moduły produkcyjne (referencje → TRELLIS) zamiast blockoutu. Ściany boczne Wielkiej Sali są już z przęseł; ściana szczytowa jeszcze nie.
+- [U08F] Pozostałe sale Nekropolii (most, dziedziniec) dopiero po ocenie rotundy i krypty przez właściciela.
+- [U08J] Głosy legend i ras: 8 tożsamości × calm/combat × EN/PL. Wybór seeda według niższej mediany F0 (`voices_pick.json`). Odsłuch NOT RUN, wymaga właściciela.
