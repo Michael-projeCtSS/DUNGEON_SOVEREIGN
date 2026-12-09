@@ -108,3 +108,16 @@ Modele U02 odrzucone jakościowo. U01 jest minimalnym punktem odniesienia, nie m
 - DS3 (referencja produkcyjna Death Sovereigna): `reports/U07/media/DS3_BOARD.webp`. MASTER = `DS3-FINAL_s2_RC` (img2img z DS2-C + korekta kolorów `tools/art/u07_ds_recolor.py`). Paleta: stal #14171d / #232a35, srebro #a9b3bf, granat #101a33, czerń #0b0c0f, lód #5fc8ff, oczy #9fe6ff. Widoki txt2img (front/bok/tył) mają inny hełm: tylko proporcje. ART REVIEW REQUIRED.
 - Środowiska U07: kit `tools/blender/u07_throne_kit.py` (szczegóły w docs/ENVIRONMENT.md). Zimne światło przy tronie, ciepły ogień tylko przy wejściu.
 - Wyposażenie U07F: `tools/blender/u07_arms_kit.py`, konwencje w docs/EQUIPMENT.md. Bez motywów czaszek i bez cudzego IP.
+## U08 · ART OVERHAUL · 09.12.2026
+- Decyzje: ENV-U07 i EQUIP-U07 mają REJECT_ART / KEEP_TECH, a ART-PIPELINE: OVERHAUL. Audyt strat jakości: docs/ART_PIPELINE_AUDIT_U08.md; audyt ras: docs/RACE_AUDIT_U08.md; plan Nekropolii: docs/NECROPOLIS_VS_U08.md.
+- Pipeline U08 (`tools/local_ai/u08_mesh.py`): TRELLIS.2 upsample 1536, remesh 1024 / 2 przebiegi wygładzania, mesh gry 60k–250k ścian z atlasem 4096, mapy bakowane z mastera, master GLB zawsze zapisany lokalnie. Pixal3D tylko do porównań kolorów.
+- Materiały URP (`tools/art/u08_tex_urp.py`): metal z kanału B mapy ORM. Gładkość odbudowana z detalu albedo, bo stała chropowatość generatora dawała wygląd plastiku.
+- Kategorie produkcji:
+  - UNIQUE_FIXED: kompletny model, broń osobno przy animacji; obejmuje legendy i bossów, np. Death Sovereign.
+  - CREATURE_VARIANTS.
+  - MODULAR_HERO: drużyny i rajdy do 40 osób, stałe ID części.
+- Death Sovereign v0 (UNIQUE_FIXED, 3,0 m): `Art/Characters/Unique/DeathSovereign`, `PF_U08_DeathSovereign_v0`, scena `U08_DeathSovereignStudio`. Status: ART REVIEW REQUIRED, nie ACCEPT_ART.
+- Referencje (FLUX Schnell): `tools/local_ai/u08_refs.py`, rejestr `reports/U08/data/refs.json`.
+  - Bohaterowie: img2img na sylwetce bazowego ciała danej rasy (szary manekin), żeby pancerz pasował do bazy.
+  - Rekwizyty monumentalne: osobna referencja dla każdego obiektu.
+- Oświetlenie: key / fill / rim, ciepła pochodnia kontra zimny lód, bez płaskiego niebieskiego.

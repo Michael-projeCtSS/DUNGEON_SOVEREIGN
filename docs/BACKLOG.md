@@ -147,3 +147,19 @@ Pozostało:
 4. U07F pancerze skinned (napierśniki, rękawice, pasy, spodnie, buty, peleryny), topory dwuręczne, tarcze, kołczany; nadpisania socketów dla ogra, trolla, gnoma.
 5. U07G dubbing 80 kwestii wybranym głosem i import do Unity; U07H VFX aureoli i mgły, światło mniej monochromatyczne, Music Director w scenach, film z rozgrywki, cinematic PoC.
 6. U07I build gracza, pomiar FPS/pamięci w buildzie, LOD modułów tronu (~2 mln trójkątów).
+## U08 · ART OVERHAUL & VISUAL QUALITY RECOVERY · W TOKU (09.12.2026)
+Zrobione:
+- U08A: audyt pipeline'u i ras.
+- U08B (część): benchmark DS TRELLIS kontra Pixal.
+- U08C (część): DS v0 w Unity.
+- Struktura świata: ConflictSide i CharacterProductionCategory.
+- Zoom kamery do 180 m.
+- Plan Nekropolii.
+Do zrobienia:
+1. U08B/G: TRELLIS dla posągu, tronu, bramy i filara, potem Blender i prefaby URP; arkusze porównawcze (koncept / źródło / obróbka / Unity).
+2. U08C: osobny miecz DS na sockecie, ciało bez miecza, wersje z bronią i bez, rig. Animacje BLOCKED: biblioteka CC0 pobierana przez właściciela.
+3. U08D: drużyna (tank, healer, łotrzyk, mag, łowca, gwardia DS) z referencji na bazowych ciałach; najpierw kompletna postać, potem zestaw, potem części.
+4. U08E: poprawki atlasu ras (rozstaw nóg, twarze, dłonie, ogrzyca, masa trolla). WIP krasnoluda i trolla zostaje nietknięty.
+5. U08F/K: Nekropolia w skali (sale 15–80 m), NavMesh, testy kamery; U08H światło i VFX; U08I animacje.
+6. U08J: dubbing DS (80 kwestii EN/PL, profil B) i głosy legend i ras.
+7. U08L: QA, build, profilowanie, koszty, raport, ZIP.

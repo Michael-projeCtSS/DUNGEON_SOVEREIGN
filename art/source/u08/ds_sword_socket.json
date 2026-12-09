@@ -1,0 +1,25 @@
+{
+ "source": "C:\\Users\\mjgom\\Documents\\PROJEKTY_AI\\DUNGEON_SOVEREIGN\\.local\\u08\\ds_test\\SK_DeathSovereign.fbx",
+ "blade_vertices": 8262,
+ "hand_vertices": 4163,
+ "position": [
+  -0.5944,
+  1.4692,
+  0.4346
+ ],
+ "up": [
+  0.621,
+  -0.7235,
+  0.3016
+ ],
+ "forward": [
+  -0.1839,
+  0.2396,
+  0.9533
+ ],
+ "blade_centre": [
+  0.0205,
+  0.9628,
+  0.8676
+ ]
+}

@@ -2321,6 +2321,76 @@
    "output": "Audio/Music/Local/ (ignorowane w Git), opis art/source/music/ost_catalog.json",
    "license": "RIGHTS UNVERIFIED: nie publikować do potwierdzenia warunków subskrypcji.",
    "note": "Music Director gotowy; pliki tylko lokalnie."
+  },
+  {
+   "id": "U08-DS-V0",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "Master DS3-FINAL_s2_RC -> TRELLIS.2 (tools/local_ai/u08_mesh.py, upsample 1536) -> u08_ds_process (nogi x1,2, 3,0 m) -> u08_tex_urp",
+   "output": "Unity Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v0.fbx, PF_U08_DeathSovereign_v0",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "UNIQUE_FIXED; miecz zlany z ciałem (wersja referencyjna)."
+  },
+  {
+   "id": "U08-DS-V1",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "U08-DS-V0 z wyciętym mieczem i liną (tools/blender/u08_split_region.py, art/source/u08/ds_split_sword.json); tekstury v0",
+   "output": "SK_DeathSovereign_v1_NoSword.fbx, PF_U08_DeathSovereign_v1_NoSword, PF_U08_DeathSovereign_v1_Armed (Socket_Weapon_R)",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Wersje bez broni i z bronią; rig i animacje BLOCKED."
+  },
+  {
+   "id": "U08-DS-SWORD",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "Miecz wycięty z mastera DS3 (u08_ds_sword_cut.py) -> FLUX img2img (DS-SWORD_s0) -> TRELLIS.2 60k/4096 -> u08_weapon_align (2,4 m, pivot w chwycie)",
+   "output": "SM_DS_Sword_v1.fbx, PF_U08_DS_Sword_v1; socket art/source/u08/ds_sword_socket.json",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Osobny asset broni (UNIQUE_FIXED)."
+  },
+  {
+   "id": "U08-ENV-KINGSTATUE",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "FLUX t2i ENV-STATUE_s1 (tools/local_ai/u08_refs.py) -> TRELLIS.2 160k/4096 -> u08_prop_chain.sh (12 m)",
+   "output": "Art/Environment/Monumental/Statues/SM_KingStatue_v1.fbx, PF_U08_KingStatue_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Posąg monumentalny U08G."
+  },
+  {
+   "id": "U08-ENV-NECROTHRONE",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "FLUX t2i ENV-THRONE_s2 (tools/local_ai/u08_refs.py) -> TRELLIS.2 -> tools/art/u08_prop_chain.sh",
+   "output": "Art/Environment/Monumental/Thrones/SM_NecroThrone_v1.fbx, PF_U08_NecroThrone_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "9 m z podestem; kryształ bez emisji (do dodania)."
+  },
+  {
+   "id": "U08-ENV-GOTHICGATE",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "FLUX t2i ENV-GATE_s1 (tools/local_ai/u08_refs.py) -> TRELLIS.2 -> tools/art/u08_prop_chain.sh",
+   "output": "Art/Environment/Monumental/Gates/SM_GothicGate_v1.fbx, PF_U08_GothicGate_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Fasada 25 x 18 m; otwór zamknięty kratą: przejście dla nawigacji w U08K."
+  },
+  {
+   "id": "U08-ENV-ORNATEPILLAR",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "FLUX t2i ENV-PILLAR_s0 (tools/local_ai/u08_refs.py) -> TRELLIS.2 -> tools/art/u08_prop_chain.sh",
+   "output": "Art/Environment/Monumental/Pillars/SM_OrnatePillar_v1.fbx, PF_U08_OrnatePillar_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Filar przyścienny 7,4 x 18 m."
   }
  ]
 }

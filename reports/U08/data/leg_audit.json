@@ -1,0 +1,407 @@
+[
+ {
+  "file": "SK_GnomeFemale.fbx",
+  "thigh_L_deg_from_vertical": 6.0,
+  "hip_L": [
+   0.082,
+   0.431
+  ],
+  "ankle_L": [
+   0.135,
+   0.055
+  ],
+  "thigh_R_deg_from_vertical": 5.6,
+  "hip_R": [
+   -0.083,
+   0.431
+  ],
+  "ankle_R": [
+   -0.138,
+   0.055
+  ],
+  "hip_width": 0.165,
+  "ankle_width": 0.273,
+  "ankle_to_hip": 1.65,
+  "height": 1.0,
+  "feet_centre_spacing": 0.288,
+  "feet_spacing_over_height": 0.288
+ },
+ {
+  "file": "SK_GnomeMale.fbx",
+  "thigh_L_deg_from_vertical": 10.4,
+  "hip_L": [
+   0.113,
+   0.394
+  ],
+  "ankle_L": [
+   0.172,
+   0.058
+  ],
+  "thigh_R_deg_from_vertical": 12.3,
+  "hip_R": [
+   -0.111,
+   0.394
+  ],
+  "ankle_R": [
+   -0.172,
+   0.058
+  ],
+  "hip_width": 0.224,
+  "ankle_width": 0.344,
+  "ankle_to_hip": 1.54,
+  "height": 1.05,
+  "feet_centre_spacing": 0.389,
+  "feet_spacing_over_height": 0.37
+ },
+ {
+  "file": "SK_HumanFemale.fbx",
+  "thigh_L_deg_from_vertical": 8.2,
+  "hip_L": [
+   0.102,
+   0.927
+  ],
+  "ankle_L": [
+   0.224,
+   0.095
+  ],
+  "thigh_R_deg_from_vertical": 10.7,
+  "hip_R": [
+   -0.095,
+   0.927
+  ],
+  "ankle_R": [
+   -0.238,
+   0.095
+  ],
+  "hip_width": 0.197,
+  "ankle_width": 0.462,
+  "ankle_to_hip": 2.35,
+  "height": 1.72,
+  "feet_centre_spacing": 0.488,
+  "feet_spacing_over_height": 0.284
+ },
+ {
+  "file": "SK_HumanMale.fbx",
+  "thigh_L_deg_from_vertical": 12.3,
+  "hip_L": [
+   0.099,
+   0.935
+  ],
+  "ankle_L": [
+   0.244,
+   0.1
+  ],
+  "thigh_R_deg_from_vertical": 12.9,
+  "hip_R": [
+   -0.097,
+   0.935
+  ],
+  "ankle_R": [
+   -0.251,
+   0.1
+  ],
+  "hip_width": 0.196,
+  "ankle_width": 0.495,
+  "ankle_to_hip": 2.53,
+  "height": 1.82,
+  "feet_centre_spacing": 0.529,
+  "feet_spacing_over_height": 0.291
+ },
+ {
+  "file": "SK_MinotaurFemale.fbx",
+  "thigh_L_deg_from_vertical": 3.5,
+  "hip_L": [
+   0.119,
+   1.445
+  ],
+  "ankle_L": [
+   0.232,
+   0.127
+  ],
+  "thigh_R_deg_from_vertical": 3.1,
+  "hip_R": [
+   -0.096,
+   1.445
+  ],
+  "ankle_R": [
+   -0.362,
+   0.126
+  ],
+  "hip_width": 0.215,
+  "ankle_width": 0.594,
+  "ankle_to_hip": 2.76,
+  "height": 2.3,
+  "feet_centre_spacing": 0.624,
+  "feet_spacing_over_height": 0.271
+ },
+ {
+  "file": "SK_MinotaurMale.fbx",
+  "thigh_L_deg_from_vertical": 29.7,
+  "hip_L": [
+   0.167,
+   1.242
+  ],
+  "ankle_L": [
+   0.26,
+   0.138
+  ],
+  "thigh_R_deg_from_vertical": 25.6,
+  "hip_R": [
+   -0.209,
+   1.242
+  ],
+  "ankle_R": [
+   -0.389,
+   0.137
+  ],
+  "hip_width": 0.376,
+  "ankle_width": 0.649,
+  "ankle_to_hip": 1.73,
+  "height": 2.5,
+  "feet_centre_spacing": 0.695,
+  "feet_spacing_over_height": 0.278
+ },
+ {
+  "file": "SK_OgreFemale.fbx",
+  "thigh_L_deg_from_vertical": 12.2,
+  "hip_L": [
+   0.165,
+   0.823
+  ],
+  "ankle_L": [
+   0.261,
+   0.135
+  ],
+  "thigh_R_deg_from_vertical": 12.8,
+  "hip_R": [
+   -0.234,
+   0.823
+  ],
+  "ankle_R": [
+   -0.336,
+   0.135
+  ],
+  "hip_width": 0.399,
+  "ankle_width": 0.597,
+  "ankle_to_hip": 1.5,
+  "height": 2.45,
+  "feet_centre_spacing": 0.669,
+  "feet_spacing_over_height": 0.273
+ },
+ {
+  "file": "SK_OgreMale.fbx",
+  "thigh_L_deg_from_vertical": 18.8,
+  "hip_L": [
+   0.432,
+   0.95
+  ],
+  "ankle_L": [
+   0.538,
+   0.143
+  ],
+  "thigh_R_deg_from_vertical": 23.1,
+  "hip_R": [
+   -0.398,
+   0.95
+  ],
+  "ankle_R": [
+   -0.497,
+   0.143
+  ],
+  "hip_width": 0.83,
+  "ankle_width": 1.035,
+  "ankle_to_hip": 1.25,
+  "height": 2.6,
+  "feet_centre_spacing": 1.016,
+  "feet_spacing_over_height": 0.391
+ },
+ {
+  "file": "SK_OrcFemale.fbx",
+  "thigh_L_deg_from_vertical": 8.2,
+  "hip_L": [
+   0.124,
+   1.039
+  ],
+  "ankle_L": [
+   0.275,
+   0.107
+  ],
+  "thigh_R_deg_from_vertical": 8.7,
+  "hip_R": [
+   -0.12,
+   1.039
+  ],
+  "ankle_R": [
+   -0.275,
+   0.107
+  ],
+  "hip_width": 0.244,
+  "ankle_width": 0.55,
+  "ankle_to_hip": 2.25,
+  "height": 1.95,
+  "feet_centre_spacing": 0.572,
+  "feet_spacing_over_height": 0.293
+ },
+ {
+  "file": "SK_OrcMaleAnim.fbx",
+  "thigh_L_deg_from_vertical": 13.4,
+  "hip_L": [
+   0.209,
+   0.996
+  ],
+  "ankle_L": [
+   0.405,
+   0.115
+  ],
+  "thigh_R_deg_from_vertical": 14.0,
+  "hip_R": [
+   -0.217,
+   0.996
+  ],
+  "ankle_R": [
+   -0.408,
+   0.115
+  ],
+  "hip_width": 0.426,
+  "ankle_width": 0.813,
+  "ankle_to_hip": 1.91,
+  "height": 2.1,
+  "feet_centre_spacing": 0.858,
+  "feet_spacing_over_height": 0.409
+ },
+ {
+  "file": "SK_TrollFemale.fbx",
+  "thigh_L_deg_from_vertical": 5.2,
+  "hip_L": [
+   0.114,
+   1.36
+  ],
+  "ankle_L": [
+   0.295,
+   0.121
+  ],
+  "thigh_R_deg_from_vertical": 5.2,
+  "hip_R": [
+   -0.102,
+   1.36
+  ],
+  "ankle_R": [
+   -0.241,
+   0.121
+  ],
+  "hip_width": 0.216,
+  "ankle_width": 0.536,
+  "ankle_to_hip": 2.48,
+  "height": 2.2,
+  "feet_centre_spacing": 0.487,
+  "feet_spacing_over_height": 0.221
+ },
+ {
+  "file": "SK_TrollMale.fbx",
+  "thigh_L_deg_from_vertical": 10.1,
+  "hip_L": [
+   0.093,
+   1.473
+  ],
+  "ankle_L": [
+   0.318,
+   0.129
+  ],
+  "thigh_R_deg_from_vertical": 10.8,
+  "hip_R": [
+   -0.075,
+   1.473
+  ],
+  "ankle_R": [
+   -0.331,
+   0.129
+  ],
+  "hip_width": 0.168,
+  "ankle_width": 0.649,
+  "ankle_to_hip": 3.86,
+  "height": 2.35,
+  "feet_centre_spacing": 0.61,
+  "feet_spacing_over_height": 0.26
+ },
+ {
+  "file": "SK_UndeadFemale.fbx",
+  "thigh_L_deg_from_vertical": 5.9,
+  "hip_L": [
+   0.106,
+   0.919
+  ],
+  "ankle_L": [
+   0.199,
+   0.095
+  ],
+  "thigh_R_deg_from_vertical": 6.0,
+  "hip_R": [
+   -0.11,
+   0.919
+  ],
+  "ankle_R": [
+   -0.207,
+   0.095
+  ],
+  "hip_width": 0.216,
+  "ankle_width": 0.406,
+  "ankle_to_hip": 1.88,
+  "height": 1.72,
+  "feet_centre_spacing": 0.442,
+  "feet_spacing_over_height": 0.257
+ },
+ {
+  "file": "SK_UndeadMale.fbx",
+  "thigh_L_deg_from_vertical": 8.8,
+  "hip_L": [
+   0.144,
+   0.871
+  ],
+  "ankle_L": [
+   0.254,
+   0.099
+  ],
+  "thigh_R_deg_from_vertical": 11.8,
+  "hip_R": [
+   -0.13,
+   0.871
+  ],
+  "ankle_R": [
+   -0.259,
+   0.099
+  ],
+  "hip_width": 0.274,
+  "ankle_width": 0.513,
+  "ankle_to_hip": 1.87,
+  "height": 1.8,
+  "feet_centre_spacing": 0.556,
+  "feet_spacing_over_height": 0.309
+ },
+ {
+  "file": "SK_WerewolfMale.fbx",
+  "thigh_L_deg_from_vertical": 12.5,
+  "hip_L": [
+   0.124,
+   1.188
+  ],
+  "ankle_L": [
+   0.39,
+   0.121
+  ],
+  "thigh_R_deg_from_vertical": 15.5,
+  "hip_R": [
+   -0.116,
+   1.188
+  ],
+  "ankle_R": [
+   -0.386,
+   0.121
+  ],
+  "hip_width": 0.24,
+  "ankle_width": 0.776,
+  "ankle_to_hip": 3.23,
+  "height": 2.2,
+  "feet_centre_spacing": 0.79,
+  "feet_spacing_over_height": 0.359
+ }
+]

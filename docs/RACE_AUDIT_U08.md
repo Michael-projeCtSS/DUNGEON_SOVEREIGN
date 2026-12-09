@@ -24,3 +24,35 @@
 2. **Twarze rozmyte**: atlas 1024–2048 na całe ciało, twarz zajmuje <3% UV. Poprawka: osobny materiał/UV głowy (4096 dla głowy u bohaterów) i nowa geometria głowy z referencji twarzy.
 3. **Dłonie spłaszczone**: image-to-3D nie odtwarza palców przy rozłożonych dłoniach. Poprawka: wspólny, ręcznie przygotowany moduł dłoni per rodzina anatomii.
 4. **Krasnolud i troll U02** (`Art/Characters/Bodies/Dwarf`, `Troll`): pliki z U02 odrzucone w U02-RECOVERY; zmiana w `M_Troll.mat` to wyłącznie automatyczne przypisanie tekstury `_MainTex` przez Unity. Nie są używane przez atlas U03; zostają nietknięte do decyzji właściciela.
+
+## Pomiar rozstawu nóg (09.12.2026, `tools/blender/u08_leg_audit.py`, dane `reports/U08/data/leg_audit.json`)
+Hipoteza potwierdzona: szeroki rozstaw jest zapisany w **pozie bind** (siatka i szkielet U03F), a nie wynika tylko z animacji. Rozstaw środków stóp w stosunku do wzrostu:
+
+| Ciało | Wzrost (m) | Rozstaw stóp (m) | Rozstaw / wzrost | Kostki / biodra |
+|---|---|---|---|---|
+| Człowiek, mężczyzna | 1,82 | 0,53 | 0,29 | 2,53 |
+| Człowiek, kobieta | 1,72 | 0,49 | 0,28 | 2,35 |
+| Ork, kobieta | 1,95 | 0,57 | 0,29 | 2,25 |
+| Troll, mężczyzna | 2,35 | 0,61 | 0,26 | 3,86 |
+| Wilkołak | 2,20 | 0,79 | 0,36 | 3,23 |
+| Nieumarły, mężczyzna | 1,80 | 0,56 | 0,31 | 1,87 |
+| Ogr, mężczyzna | 2,60 | 1,02 | 0,39 | 1,25 (szerokie biodra, naturalne) |
+
+Naturalna postawa stojąca to około 0,12–0,15 wzrostu.
+
+Źródłem są referencje A-pose z szeroko rozstawionymi stopami, przeniesione 1:1 do siatki i rigu.
+
+Poprawka u źródła:
+1. Nowe referencje ciał w pozie A z naturalnym rozstawem.
+2. Albo w Blenderze: obrót kości ud do wewnątrz (cel: rozstaw około 0,14 wzrostu), zastosowanie pozy jako nowej pozy spoczynkowej dla ciała i wszystkich części skinowanych na tym samym szkielecie, ponowny eksport.
+
+Animacje Humanoid (Unity) nie zależą od pozy spoczynkowej, więc nie wymagają zmian. Części modularne skinowane do starej pozy trzeba przenieść razem z ciałem.
+
+Pliki WIP krasnoluda i trolla (`Bodies/Dwarf`, `Bodies/Troll`) nie zostały ruszone ani zmierzone.
+
+### Prototyp poprawki (`tools/blender/u08_leg_fix.py`, kopia `SK_HumanMale`, wynik `reports/U08/review/legfix/`)
+- Pliki SK U03F mają pozę spoczynkową T-pose oraz akcję, która ustawia A-pose. Skrypt usuwa akcję i pracuje na pozie spoczynkowej.
+- Uda obrócone do wewnątrz o 7,9° i 8,4°, stopy skompensowane, więc podeszwa pozostaje płaska.
+- Deformacja wypieczona także w 6 shape keyach; poza zastosowana jako nowa poza spoczynkowa.
+- Kostki są teraz 0,128 m od osi zamiast 0,244–0,251 m; rozstaw wynosi 0,14 wzrostu. Ręce i twarz bez zmian.
+- Assety Unity nie zostały zmienione. Zastosowanie dla wszystkich ciał wymaga przeniesienia skinowanych części modularnych na nową pozę spoczynkową; to następny krok U08E.
