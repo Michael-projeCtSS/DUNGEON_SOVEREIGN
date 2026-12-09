@@ -438,23 +438,15 @@
   },
   {
    "source": "reports/U08/data/voices_catalog.json",
-   "group": "data"
+   "group": "tests"
   },
   {
    "source": "reports/U08/data/refs.json",
-   "group": "data"
+   "group": "tests"
   },
   {
    "source": "reports/costs/token_costs.json",
-   "group": "costs"
-  },
-  {
-   "source": "docs/ART_PIPELINE_AUDIT_U08.md",
-   "group": "docs"
-  },
-  {
-   "source": "docs/RACE_AUDIT_U08.md",
-   "group": "docs"
+   "group": "tests"
   }
  ],
  "tests": [
