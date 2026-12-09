@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/../.."
 ID=$1; FOLDER=$2; NAME=$3; H=$4; MS=${5:-0.5}
 B="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"
-PY="/c/Users/mjgom/Documents/AI_TOOLS/Chatterbox/.venv/Scripts/python.exe"
+PY="${DS_TEX_PY:-$HOME/Documents/AI_TOOLS/Chatterbox/.venv/Scripts/python.exe}"
 W=.local/u08/props/$NAME
 U="Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/$FOLDER"
 mkdir -p "$W" "$U"

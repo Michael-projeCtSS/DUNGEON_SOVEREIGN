@@ -172,3 +172,20 @@ Addendum U08 (WORLD STRUCTURE & CHARACTER PRODUCTION), decyzja właściciela:
 - Referencje drugiego zestawu rekwizytów zatwierdzone roboczo do produkcji 3D: przęsło ściany s1, kolumna nawy s2, kosz z ogniem s0, sarkofag s0, ołtarz s0, kryształ dusz s2. Ostateczna jakość artystyczna nie jest zatwierdzona (modele pozostają ART REVIEW REQUIRED).
 - Problem prawej nogi `HumanMale` należy naprawić u źródła; klipy `UndeadMale` dla tanka i łowcy to tylko obejście tymczasowe.
 - Praca U08 kontynuowana autonomicznie: jedna ciężka generacja GPU naraz, monitoring pamięci, checkpointy. Grafika jest absolutnym priorytetem. U08 nie zostaje zamknięty przed pozostałymi zadaniami, testami i raportem kosztów w PLN.
+
+## U09 · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 09.12.2026
+Decyzje Game Directora i właściciela (brief U09, rzeczywiste; nie pytać ponownie):
+- **DS-V1-MODEL: ACCEPT_BASE / POLISH.** **DS-RIG: PRODUCE.** **DS-ANIMATIONS: PRODUCE.**
+- **ENV-U08-PROPS: ACCEPT_DIRECTION.** **ENV-U08-COMPOSITION: MAJOR_REVISE.** **HALL-U08: REBUILD_ART / KEEP_TECH.** **ROOMS-U08: REVISE.**
+- **PARTY-U08: ACCEPT_BASE / MODULARIZE.** **CHARACTER-ATLAS: CONTINUE_IMPROVEMENTS.** **TRELLIS.2: CONTINUE.**
+- **ANIMATION-SOURCE: QUATERNIUS / VERIFIED ALTERNATIVES** (darmowe pliki z oficjalnych źródeł bez logowania i opłat).
+- **WORLD-STRUCTURE: THREE_MAIN_SIDES.** **UNIQUE_FIXED_CHARACTERS, CREATURE_VARIANTS: ENABLED.** **MODULAR_HEROES: REQUIRED.**
+- **VOICE-DEATH-SOVEREIGN: B.** **OTHER-VOICES: CONTINUE.** **GPU_RESOURCE_MANAGER, COST_TRACKING: MANDATORY.** **ADDITIONAL PAID API: NOT AUTHORIZED.**
+- Nadrzędne referencje środowisk: plansze GD-ENV-001 Gate of Fallen Kings, GD-ENV-002 Throne of Eternal Winter, GD-ENV-003 Bridge of Mourners, GD-ENV-004 Royal Ossuary Rotunda (kompozycja, architektura, monumenty, materiały, skala, atmosfera). Wymiary na planszach są koncepcyjne.
+- Wygnany Łowca (archetyp Illidana) to postać męska: tragiczny antybohater z zakazaną magią, niezależny lub pograniczny Crypt Lord. Interpretacja U08 (łowczyni leśna) zostaje odrzucona.
+- QUALITY FIRST: brak presji czasu; U09 nie zamyka się sztucznie.
+
+Decyzje techniczne wykonawcy (odwracalne, U09A):
+- Oryginały plansz GD lokalnie w `.local/reference/gd/` (poza repozytorium publicznym), sha256 w `art/manifest.json`, w raporcie tylko WebP.
+- Unikalne monumenty: referencja wycięta z panelu detalu planszy GD, czyszczona FLUX img2img (denoise 0,45–0,62) do izolowanego obiektu, potem TRELLIS.2. Powtarzalna architektura: kit proceduralny Blender na siatce 8 m / 2 m / 1,2 m.
+- Plan: docs/U09_PRODUCTION_PLAN.md.

@@ -1,0 +1,791 @@
+{
+ "NK_Pier12": {
+  "size": [
+   3.0,
+   3.0,
+   12.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     6.0
+    ],
+    "s": [
+     2.2,
+     2.2,
+     12.0
+    ]
+   }
+  ],
+  "id": "NK_Pier12",
+  "tris": 1248,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_Pier12.fbx"
+ },
+ "NK_Pier24": {
+  "size": [
+   3.0,
+   3.0,
+   24.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     12.0
+    ],
+    "s": [
+     2.2,
+     2.2,
+     24.0
+    ]
+   }
+  ],
+  "id": "NK_Pier24",
+  "tris": 1248,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_Pier24.fbx"
+ },
+ "NK_WallSolid": {
+  "size": [
+   8.0,
+   1.2,
+   12.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     6.0
+    ],
+    "s": [
+     8.0,
+     1.2,
+     12.0
+    ]
+   }
+  ],
+  "id": "NK_WallSolid",
+  "tris": 1388,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim"
+  ],
+  "fbx": "SM_NK_WallSolid.fbx"
+ },
+ "NK_WallNiche": {
+  "size": [
+   8.0,
+   1.2,
+   12.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     6.0
+    ],
+    "s": [
+     8.0,
+     1.2,
+     12.0
+    ]
+   }
+  ],
+  "id": "NK_WallNiche",
+  "tris": 1156,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim"
+  ],
+  "fbx": "SM_NK_WallNiche.fbx"
+ },
+ "NK_WallWindow": {
+  "size": [
+   8.0,
+   1.2,
+   12.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     6.0
+    ],
+    "s": [
+     8.0,
+     1.2,
+     12.0
+    ]
+   }
+  ],
+  "id": "NK_WallWindow",
+  "tris": 3113,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Glass"
+  ],
+  "fbx": "SM_NK_WallWindow.fbx"
+ },
+ "NK_WallArcade": {
+  "size": [
+   8.0,
+   1.2,
+   12.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     -3.45,
+     0,
+     6.0
+    ],
+    "s": [
+     1.1,
+     1.2,
+     12.0
+    ]
+   },
+   {
+    "c": [
+     3.45,
+     0,
+     6.0
+    ],
+    "s": [
+     1.1,
+     1.2,
+     12.0
+    ]
+   },
+   {
+    "c": [
+     0,
+     0,
+     11.223
+    ],
+    "s": [
+     5.8,
+     1.2,
+     1.5539999999999994
+    ]
+   }
+  ],
+  "id": "NK_WallArcade",
+  "tris": 1856,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim"
+  ],
+  "fbx": "SM_NK_WallArcade.fbx"
+ },
+ "NK_WallPortal": {
+  "size": [
+   8.0,
+   1.2,
+   12.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     -3.4,
+     0,
+     6.0
+    ],
+    "s": [
+     1.2000000000000002,
+     1.2,
+     12.0
+    ]
+   },
+   {
+    "c": [
+     3.4,
+     0,
+     6.0
+    ],
+    "s": [
+     1.2000000000000002,
+     1.2,
+     12.0
+    ]
+   },
+   {
+    "c": [
+     0,
+     0,
+     10.836
+    ],
+    "s": [
+     5.6,
+     1.2,
+     2.3280000000000003
+    ]
+   }
+  ],
+  "id": "NK_WallPortal",
+  "tris": 1856,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim"
+  ],
+  "fbx": "SM_NK_WallPortal.fbx"
+ },
+ "NK_WallSolidTall": {
+  "size": [
+   8.0,
+   1.2,
+   24.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     12.0
+    ],
+    "s": [
+     8.0,
+     1.2,
+     24.0
+    ]
+   }
+  ],
+  "id": "NK_WallSolidTall",
+  "tris": 1388,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim"
+  ],
+  "fbx": "SM_NK_WallSolidTall.fbx"
+ },
+ "NK_Vault8": {
+  "size": [
+   8.0,
+   8.0,
+   6.156854249492381
+  ],
+  "colliders": [],
+  "id": "NK_Vault8",
+  "tris": 7128,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_Vault8.fbx"
+ },
+ "NK_Vault16": {
+  "size": [
+   16.0,
+   16.0,
+   12.113708498984762
+  ],
+  "colliders": [],
+  "id": "NK_Vault16",
+  "tris": 7128,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_Vault16.fbx"
+ },
+ "NK_Balustrade4": {
+  "size": [
+   4.0,
+   0.6,
+   1.6
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     0.6
+    ],
+    "s": [
+     4.0,
+     0.5,
+     1.2
+    ]
+   }
+  ],
+  "id": "NK_Balustrade4",
+  "tris": 1304,
+  "materials": [
+   "NK_Trim",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_Balustrade4.fbx"
+ },
+ "NK_Stairs8": {
+  "size": [
+   9.6,
+   12.0,
+   5.8
+  ],
+  "rise": 4.8,
+  "run": 11.2,
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     2.4
+    ],
+    "s": [
+     8.0,
+     11.2,
+     4.8
+    ],
+    "ramp": true
+   }
+  ],
+  "id": "NK_Stairs8",
+  "tris": 1272,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Floor"
+  ],
+  "fbx": "SM_NK_Stairs8.fbx"
+ },
+ "NK_Stairs16": {
+  "size": [
+   17.6,
+   12.0,
+   5.8
+  ],
+  "rise": 4.8,
+  "run": 11.2,
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     2.4
+    ],
+    "s": [
+     16.0,
+     11.2,
+     4.8
+    ],
+    "ramp": true
+   }
+  ],
+  "id": "NK_Stairs16",
+  "tris": 1272,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Floor"
+  ],
+  "fbx": "SM_NK_Stairs16.fbx"
+ },
+ "NK_Floor8": {
+  "size": [
+   8.0,
+   8.0,
+   0.4
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     -0.2
+    ],
+    "s": [
+     8.0,
+     8.0,
+     0.4
+    ]
+   }
+  ],
+  "id": "NK_Floor8",
+  "tris": 12,
+  "materials": [
+   "NK_Floor"
+  ],
+  "fbx": "SM_NK_Floor8.fbx"
+ },
+ "NK_Gallery8": {
+  "size": [
+   8.0,
+   4.0,
+   1.6
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     -0.3
+    ],
+    "s": [
+     8.0,
+     4.0,
+     0.6
+    ]
+   },
+   {
+    "c": [
+     0,
+     -1.7,
+     0.6
+    ],
+    "s": [
+     8.0,
+     0.5,
+     1.2
+    ]
+   }
+  ],
+  "id": "NK_Gallery8",
+  "tris": 3064,
+  "materials": [
+   "NK_Trim",
+   "NK_Floor",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_Gallery8.fbx"
+ },
+ "NK_Buttress24": {
+  "size": [
+   3.2,
+   4.0,
+   24.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     -2.0,
+     4.5
+    ],
+    "s": [
+     3.2,
+     4.0,
+     9
+    ]
+   }
+  ],
+  "id": "NK_Buttress24",
+  "tris": 248,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_Buttress24.fbx"
+ },
+ "NK_Tower": {
+  "size": [
+   9.2,
+   9.2,
+   49.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     14.0
+    ],
+    "s": [
+     8.0,
+     8.0,
+     28.0
+    ]
+   }
+  ],
+  "id": "NK_Tower",
+  "tris": 4076,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Metal",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_Tower.fbx"
+ },
+ "NK_BridgeDeck8": {
+  "size": [
+   16.0,
+   8.0,
+   2.8
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     -0.6
+    ],
+    "s": [
+     16.0,
+     8.0,
+     1.2
+    ]
+   },
+   {
+    "c": [
+     -7.6,
+     0,
+     0.55
+    ],
+    "s": [
+     0.8,
+     8.0,
+     1.1
+    ]
+   },
+   {
+    "c": [
+     7.6,
+     0,
+     0.55
+    ],
+    "s": [
+     0.8,
+     8.0,
+     1.1
+    ]
+   }
+  ],
+  "id": "NK_BridgeDeck8",
+  "tris": 316,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Floor"
+  ],
+  "fbx": "SM_NK_BridgeDeck8.fbx"
+ },
+ "NK_BridgeArch16": {
+  "size": [
+   20.0,
+   14.0,
+   17.11370849898476
+  ],
+  "colliders": [],
+  "id": "NK_BridgeArch16",
+  "tris": 1720,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim"
+  ],
+  "fbx": "SM_NK_BridgeArch16.fbx"
+ },
+ "NK_BridgePier": {
+  "size": [
+   7.0,
+   21.2,
+   60.0
+  ],
+  "colliders": [],
+  "id": "NK_BridgePier",
+  "tris": 292,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim"
+  ],
+  "fbx": "SM_NK_BridgePier.fbx"
+ },
+ "NK_Banner": {
+  "size": [
+   3.6,
+   0.2,
+   9.3
+  ],
+  "colliders": [],
+  "uv": "banner",
+  "id": "NK_Banner",
+  "tris": 348,
+  "materials": [
+   "NK_Metal",
+   "NK_Gold",
+   "NK_Cloth"
+  ],
+  "fbx": "SM_NK_Banner.fbx"
+ },
+ "NK_Chain20": {
+  "size": [
+   20.0,
+   0.9,
+   3.9
+  ],
+  "colliders": [],
+  "id": "NK_Chain20",
+  "tris": 3888,
+  "materials": [
+   "NK_Metal"
+  ],
+  "fbx": "SM_NK_Chain20.fbx"
+ },
+ "NK_Candles": {
+  "size": [
+   1,
+   1,
+   0.7
+  ],
+  "colliders": [],
+  "id": "NK_Candles",
+  "tris": 684,
+  "materials": [
+   "NK_Trim",
+   "NK_Flame"
+  ],
+  "fbx": "SM_NK_Candles.fbx"
+ },
+ "NK_Vault24x8": {
+  "size": [
+   24.0,
+   8.0,
+   11.6
+  ],
+  "colliders": [],
+  "id": "NK_Vault24x8",
+  "tris": 7152,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_Vault24x8.fbx"
+ },
+ "NK_Vault8x8R": {
+  "size": [
+   8.0,
+   8.0,
+   6.1
+  ],
+  "colliders": [],
+  "id": "NK_Vault8x8R",
+  "tris": 7152,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_Vault8x8R.fbx"
+ },
+ "NK_RibDome44": {
+  "size": [
+   44.0,
+   44.0,
+   14.8
+  ],
+  "colliders": [],
+  "id": "NK_RibDome44",
+  "tris": 11914,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_RibDome44.fbx"
+ },
+ "NK_RibDome44Oculus": {
+  "size": [
+   44.0,
+   44.0,
+   14.8
+  ],
+  "colliders": [],
+  "id": "NK_RibDome44Oculus",
+  "tris": 11936,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Gold"
+  ],
+  "fbx": "SM_NK_RibDome44Oculus.fbx"
+ },
+ "NK_FloorEmblem": {
+  "size": [
+   28.0,
+   28.0,
+   0.07
+  ],
+  "colliders": [],
+  "id": "NK_FloorEmblem",
+  "tris": 4440,
+  "materials": [
+   "NK_Gold",
+   "NK_FloorDark",
+   "NK_Ice"
+  ],
+  "fbx": "SM_NK_FloorEmblem.fbx"
+ },
+ "NK_IceCluster": {
+  "size": [
+   2.5,
+   2.5,
+   6.7
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     1.2
+    ],
+    "s": [
+     1.4,
+     1.4,
+     2.4
+    ]
+   }
+  ],
+  "id": "NK_IceCluster",
+  "tris": 352,
+  "materials": [
+   "NK_Ice"
+  ],
+  "fbx": "SM_NK_IceCluster.fbx"
+ },
+ "NK_IceClusterL": {
+  "size": [
+   5.5,
+   5.5,
+   14.740000000000002
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     2.64
+    ],
+    "s": [
+     3.08,
+     3.08,
+     5.28
+    ]
+   }
+  ],
+  "id": "NK_IceClusterL",
+  "tris": 448,
+  "materials": [
+   "NK_Ice"
+  ],
+  "fbx": "SM_NK_IceClusterL.fbx"
+ }
+}

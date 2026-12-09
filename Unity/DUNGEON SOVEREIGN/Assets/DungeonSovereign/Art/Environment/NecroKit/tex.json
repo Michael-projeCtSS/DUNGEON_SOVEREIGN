@@ -1,0 +1,90 @@
+{
+ "NK_Stone": {
+  "source": "large_grey_tiles",
+  "url": "https://polyhaven.com/a/large_grey_tiles",
+  "license": "CC0 1.0 (Poly Haven)",
+  "authors": {
+   "Rob Tuytel": "All"
+  },
+  "size_m": 3.0,
+  "tiling": 1.3333,
+  "metallic": 0.0
+ },
+ "NK_StoneOld": {
+  "source": "castle_wall_slates",
+  "url": "https://polyhaven.com/a/castle_wall_slates",
+  "license": "CC0 1.0 (Poly Haven)",
+  "authors": {
+   "Rob Tuytel": "All"
+  },
+  "size_m": 2.5,
+  "tiling": 1.6,
+  "metallic": 0.0
+ },
+ "NK_Floor": {
+  "source": "granite_tile_04",
+  "url": "https://polyhaven.com/a/granite_tile_04",
+  "license": "CC0 1.0 (Poly Haven)",
+  "authors": {
+   "Amal Kumar": "All"
+  },
+  "size_m": 2.0,
+  "tiling": 2.0,
+  "metallic": 0.0
+ },
+ "NK_FloorDark": {
+  "source": "patterned_slate_tiles",
+  "url": "https://polyhaven.com/a/patterned_slate_tiles",
+  "license": "CC0 1.0 (Poly Haven)",
+  "authors": {
+   "Dimitrios Savva": "All"
+  },
+  "size_m": 2.200000047683716,
+  "tiling": 1.8182,
+  "metallic": 0.0
+ },
+ "NK_Trim": {
+  "source": "plastered_stone_wall",
+  "url": "https://polyhaven.com/a/plastered_stone_wall",
+  "license": "CC0 1.0 (Poly Haven)",
+  "authors": {
+   "Rob Tuytel": "All"
+  },
+  "size_m": 2.5,
+  "tiling": 1.6,
+  "metallic": 0.0
+ },
+ "NK_Marble": {
+  "source": "marble_01",
+  "url": "https://polyhaven.com/a/marble_01",
+  "license": "CC0 1.0 (Poly Haven)",
+  "authors": {
+   "Rob Tuytel": "All"
+  },
+  "size_m": 1.5,
+  "tiling": 2.6667,
+  "metallic": 0.0
+ },
+ "NK_Metal": {
+  "source": "metal_plate_02",
+  "url": "https://polyhaven.com/a/metal_plate_02",
+  "license": "CC0 1.0 (Poly Haven)",
+  "authors": {
+   "Rob Tuytel": "All"
+  },
+  "size_m": 2.0,
+  "tiling": 2.0,
+  "metallic": 0.9
+ },
+ "NK_Gold": {
+  "source": "metal_plate_02",
+  "url": "https://polyhaven.com/a/metal_plate_02",
+  "license": "CC0 1.0 (Poly Haven)",
+  "authors": {
+   "Rob Tuytel": "All"
+  },
+  "size_m": 2.0,
+  "tiling": 2.0,
+  "metallic": 1.0
+ }
+}

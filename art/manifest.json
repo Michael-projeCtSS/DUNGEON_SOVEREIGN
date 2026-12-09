@@ -2511,6 +2511,146 @@
    "output": "Art/Environment/Monumental/Props/SM_SoulCrystal_v1.fbx, PF_U08_SoulCrystal_v1",
    "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
    "note": "kryształ dusz 3,6 m, emisja z maski albedo"
+  },
+  {
+   "id": "GD-ENV-001",
+   "version": 1,
+   "status": "reference_authority",
+   "approved": true,
+   "source": "Plansza Game Directora „Gate of Fallen Kings”, dostarczona przez właściciela 09.12.2026 (1672 × 941 px, sha256 111d83567045a0170b06bbc9d75548d34710b5e11f8eb9cac599ad7fd2bae311)",
+   "output": ".local/reference/gd/GD-ENV-001_GateOfFallenKings.png (lokalnie, poza repozytorium); reports/U09/media/GD-ENV-001.webp",
+   "license": "Materiał projektowy właściciela i GD do użytku wewnętrznego produkcji; nie jest assetem gry. Elementy wycięte z planszy służą wyłącznie jako referencje do modeli 3D i tekstur.",
+   "note": "Nadrzędna referencja artystyczna nekropolii (decyzja U09). Wymiary na planszy koncepcyjne."
+  },
+  {
+   "id": "GD-ENV-002",
+   "version": 1,
+   "status": "reference_authority",
+   "approved": true,
+   "source": "Plansza Game Directora „Throne of Eternal Winter”, dostarczona przez właściciela 09.12.2026 (1672 × 941 px, sha256 b2e5645785bfd506d15efeac7aafdf25c1075d6afe14d796dc57fc4b48d5f6c0)",
+   "output": ".local/reference/gd/GD-ENV-002_ThroneOfEternalWinter.png (lokalnie, poza repozytorium); reports/U09/media/GD-ENV-002.webp",
+   "license": "Materiał projektowy właściciela i GD do użytku wewnętrznego produkcji; nie jest assetem gry. Elementy wycięte z planszy służą wyłącznie jako referencje do modeli 3D i tekstur.",
+   "note": "Nadrzędna referencja artystyczna nekropolii (decyzja U09). Wymiary na planszy koncepcyjne."
+  },
+  {
+   "id": "GD-ENV-003",
+   "version": 1,
+   "status": "reference_authority",
+   "approved": true,
+   "source": "Plansza Game Directora „Bridge of Mourners”, dostarczona przez właściciela 09.12.2026 (1672 × 941 px, sha256 87290b71241b7282dda362e8f781785c34d78dc99b3113f29db43b65796c6be8)",
+   "output": ".local/reference/gd/GD-ENV-003_BridgeOfMourners.png (lokalnie, poza repozytorium); reports/U09/media/GD-ENV-003.webp",
+   "license": "Materiał projektowy właściciela i GD do użytku wewnętrznego produkcji; nie jest assetem gry. Elementy wycięte z planszy służą wyłącznie jako referencje do modeli 3D i tekstur.",
+   "note": "Nadrzędna referencja artystyczna nekropolii (decyzja U09). Wymiary na planszy koncepcyjne."
+  },
+  {
+   "id": "GD-ENV-004",
+   "version": 1,
+   "status": "reference_authority",
+   "approved": true,
+   "source": "Plansza Game Directora „Royal Ossuary Rotunda”, dostarczona przez właściciela 09.12.2026 (1672 × 941 px, sha256 4a3a7508257705a1bfc7051bdb0efea183e595bafce8f41f2223b4b85651e22c)",
+   "output": ".local/reference/gd/GD-ENV-004_RoyalOssuaryRotunda.png (lokalnie, poza repozytorium); reports/U09/media/GD-ENV-004.webp",
+   "license": "Materiał projektowy właściciela i GD do użytku wewnętrznego produkcji; nie jest assetem gry. Elementy wycięte z planszy służą wyłącznie jako referencje do modeli 3D i tekstur.",
+   "note": "Nadrzędna referencja artystyczna nekropolii (decyzja U09). Wymiary na planszy koncepcyjne."
+  },
+  {
+   "id": "ENV-NECROKIT",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "Proceduralny kit architektury gotyckiej (Blender Python tools/blender/u09_kit.py), siatka 8 m / 2 m / 1,2 m; materiały URP AgentScripts/U09Kit.cs",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/ (SM_NK_*.fbx, kit.json) + Prefabs/Environment/NecroKit/PF_NK_*.prefab",
+   "license": "Oryginalny projekt studia (geometria generowana kodem projektu)",
+   "note": "30 modułów: NK_Pier12 1248 tris, NK_Pier24 1248 tris, NK_WallSolid 1388 tris, NK_WallNiche 1156 tris, NK_WallWindow 3113 tris, NK_WallArcade 1856 tris, NK_WallPortal 1856 tris, NK_WallSolidTall 1388 tris, NK_Vault8 7128 tris, NK_Vault16 7128 tris, NK_Balustrade4 1304 tris, NK_Stairs8 1272 tris, NK_Stairs16 1272 tris, NK_Floor8 12 tris, NK_Gallery8 3064 tris, NK_Buttress24 248 tris, NK_Tower 4076 tris, NK_BridgeDeck8 316 tris, NK_BridgeArch16 1720 tris, NK_BridgePier 292 tris, NK_Banner 348 tris, NK_Chain20 3888 tris, NK_Candles 684 tris, NK_Vault24x8 7152 tris, NK_Vault8x8R 7152 tris, NK_RibDome44 11914 tris, NK_RibDome44Oculus 11936 tris, NK_FloorEmblem 4440 tris, NK_IceCluster 352 tris, NK_IceClusterL 448 tris"
+  },
+  {
+   "id": "TEX-NK-STONE",
+   "version": 1,
+   "status": "ACCEPT_TECH",
+   "approved": false,
+   "source": "Poly Haven „large_grey_tiles” (https://polyhaven.com/a/large_grey_tiles), autorzy: Rob Tuytel; stylizacja tools/local_ai/u09_texproc.py",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Textures/T_NK_Stone_*",
+   "license": "CC0 1.0 (Poly Haven)",
+   "note": "Rozmiar rzeczywisty 3.0 m, tiling 1.3333 na UV kitu (4 m). Oryginały 2K lokalnie .local/u09/cc0/large_grey_tiles/ (sha256 w info.json)."
+  },
+  {
+   "id": "TEX-NK-STONEOLD",
+   "version": 1,
+   "status": "ACCEPT_TECH",
+   "approved": false,
+   "source": "Poly Haven „castle_wall_slates” (https://polyhaven.com/a/castle_wall_slates), autorzy: Rob Tuytel; stylizacja tools/local_ai/u09_texproc.py",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Textures/T_NK_StoneOld_*",
+   "license": "CC0 1.0 (Poly Haven)",
+   "note": "Rozmiar rzeczywisty 2.5 m, tiling 1.6 na UV kitu (4 m). Oryginały 2K lokalnie .local/u09/cc0/castle_wall_slates/ (sha256 w info.json)."
+  },
+  {
+   "id": "TEX-NK-FLOOR",
+   "version": 1,
+   "status": "ACCEPT_TECH",
+   "approved": false,
+   "source": "Poly Haven „granite_tile_04” (https://polyhaven.com/a/granite_tile_04), autorzy: Amal Kumar; stylizacja tools/local_ai/u09_texproc.py",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Textures/T_NK_Floor_*",
+   "license": "CC0 1.0 (Poly Haven)",
+   "note": "Rozmiar rzeczywisty 2.0 m, tiling 2.0 na UV kitu (4 m). Oryginały 2K lokalnie .local/u09/cc0/granite_tile_04/ (sha256 w info.json)."
+  },
+  {
+   "id": "TEX-NK-FLOORDARK",
+   "version": 1,
+   "status": "ACCEPT_TECH",
+   "approved": false,
+   "source": "Poly Haven „patterned_slate_tiles” (https://polyhaven.com/a/patterned_slate_tiles), autorzy: Dimitrios Savva; stylizacja tools/local_ai/u09_texproc.py",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Textures/T_NK_FloorDark_*",
+   "license": "CC0 1.0 (Poly Haven)",
+   "note": "Rozmiar rzeczywisty 2.200000047683716 m, tiling 1.8182 na UV kitu (4 m). Oryginały 2K lokalnie .local/u09/cc0/patterned_slate_tiles/ (sha256 w info.json)."
+  },
+  {
+   "id": "TEX-NK-TRIM",
+   "version": 1,
+   "status": "ACCEPT_TECH",
+   "approved": false,
+   "source": "Poly Haven „plastered_stone_wall” (https://polyhaven.com/a/plastered_stone_wall), autorzy: Rob Tuytel; stylizacja tools/local_ai/u09_texproc.py",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Textures/T_NK_Trim_*",
+   "license": "CC0 1.0 (Poly Haven)",
+   "note": "Rozmiar rzeczywisty 2.5 m, tiling 1.6 na UV kitu (4 m). Oryginały 2K lokalnie .local/u09/cc0/plastered_stone_wall/ (sha256 w info.json)."
+  },
+  {
+   "id": "TEX-NK-MARBLE",
+   "version": 1,
+   "status": "ACCEPT_TECH",
+   "approved": false,
+   "source": "Poly Haven „marble_01” (https://polyhaven.com/a/marble_01), autorzy: Rob Tuytel; stylizacja tools/local_ai/u09_texproc.py",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Textures/T_NK_Marble_*",
+   "license": "CC0 1.0 (Poly Haven)",
+   "note": "Rozmiar rzeczywisty 1.5 m, tiling 2.6667 na UV kitu (4 m). Oryginały 2K lokalnie .local/u09/cc0/marble_01/ (sha256 w info.json)."
+  },
+  {
+   "id": "TEX-NK-METAL",
+   "version": 1,
+   "status": "ACCEPT_TECH",
+   "approved": false,
+   "source": "Poly Haven „metal_plate_02” (https://polyhaven.com/a/metal_plate_02), autorzy: Rob Tuytel; stylizacja tools/local_ai/u09_texproc.py",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Textures/T_NK_Metal_*",
+   "license": "CC0 1.0 (Poly Haven)",
+   "note": "Rozmiar rzeczywisty 2.0 m, tiling 2.0 na UV kitu (4 m). Oryginały 2K lokalnie .local/u09/cc0/metal_plate_02/ (sha256 w info.json)."
+  },
+  {
+   "id": "TEX-NK-GOLD",
+   "version": 1,
+   "status": "ACCEPT_TECH",
+   "approved": false,
+   "source": "Poly Haven „metal_plate_02” (https://polyhaven.com/a/metal_plate_02), autorzy: Rob Tuytel; stylizacja tools/local_ai/u09_texproc.py",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Textures/T_NK_Gold_*",
+   "license": "CC0 1.0 (Poly Haven)",
+   "note": "Rozmiar rzeczywisty 2.0 m, tiling 2.0 na UV kitu (4 m). Oryginały 2K lokalnie .local/u09/cc0/metal_plate_02/ (sha256 w info.json)."
+  },
+  {
+   "id": "ENV-GD4-SARCOPHAGUS",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie z referencji GD4-SARCOPHAGUS_s0 (FLUX Schnell img2img z wycinka planszy GD-ENV-004), łańcuch tools/art/u09_prop_chain.sh",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Ossuary/SM_GD4Sarcophagus_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD4Sarcophagus_v1.prefab",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "1,9 m, 119 984 tris, 4K tekstury URP"
   }
  ]
 }
