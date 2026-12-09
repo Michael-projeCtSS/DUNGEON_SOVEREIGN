@@ -189,3 +189,18 @@ Decyzje techniczne wykonawcy (odwracalne, U09A):
 - Oryginały plansz GD lokalnie w `.local/reference/gd/` (poza repozytorium publicznym), sha256 w `art/manifest.json`, w raporcie tylko WebP.
 - Unikalne monumenty: referencja wycięta z panelu detalu planszy GD, czyszczona FLUX img2img (denoise 0,45–0,62) do izolowanego obiektu, potem TRELLIS.2. Powtarzalna architektura: kit proceduralny Blender na siatce 8 m / 2 m / 1,2 m.
 - Plan: docs/U09_PRODUCTION_PLAN.md.
+
+### U09 · decyzje właściciela (09.12.2026, druga wiadomość)
+- Zgoda na wznowienie kolejki TRELLIS dla 11 monumentów na pierwszym planie i na **autonomiczne wznawianie kolejnych zadań produkcyjnych U09** bez pytania, pod warunkiem bezpiecznego zarządzania zasobami (bez wyłączania ochrony przed OOM, bez zamykania programów właściciela).
+- Zgoda na czyszczenie lokalnych ścieżek w bieżących i przyszłych plikach. **Przepisywanie historii Git i force-push: NIE zatwierdzone.** Problem udokumentowany w docs/REPO_PRIVACY.md.
+- Pytać tylko o wydatki, zmiany nieodwracalne, ryzykowną ingerencję w system i istotną zmianę zatwierdzonego kierunku artystycznego.
+- **Nowy stały standard raportowania (U09 Addendum: Production Intelligence & Game Director Reporting Standard)** obowiązuje od U09 dla Claude Code i Codexa; opis w docs/REPORTING_STANDARD.md.
+
+Decyzje techniczne wykonawcy (odwracalne, U09 kolejka B i sceny):
+- TRELLIS uruchamiany jako `tools/local_ai/u09_mesh_next.py`: **jeden model na wywołanie** na pierwszym planie (< 10 min), checkpoint w `reports/U09/data/mesh_queue_b.jsonl`, kontrola pamięci commit ≥ 9 GB przed startem, przy braku zwolnienie modeli ComfyUI (`/free`) i odroczenie zadania (bez obniżania jakości).
+- **Bramka geometrii** w łańcuchu: siatka o stosunku min/max wymiaru < 0,08 nie trafia do Unity (płaska karta). Wizualna kontrola arkusza obowiązkowa (bramka nie wykrywa wtopionej płyty tła).
+- Efekty z referencji wypalone przez TRELLIS w geometrię (duch, płomień) usuwane po kolorze tekstury: `tools/blender/u09_color_cut.py`.
+- Gdy TRELLIS dwukrotnie zawodzi dla obiektu o prostej, architektonicznej formie (tron GD2, kosz z koroną GD1), obiekt powstaje proceduralnie w kicie NK zamiast kolejnych prób.
+- LOD monumentów: wbudowany Mesh LOD Unity 6 (`ModelImporter.generateMeshLods`), 13–14 poziomów w jednej siatce, bez osobnych prefabów LOD.
+- Lód NK v2: nieregularne kryształy z kamiennym korzeniem i półprzezroczysty materiał URP (v1 heksagonalne pręty, nieprzezroczyste — odrzucone wewnętrznie jako sztuczne).
+- Skala lokacji: etykiety wymiarów z plansz (posągi 120 m, szczyt bramy 220 m) traktowane jako nastrój; skala grywalna: posągi Bramy 37 m, brama 35 × 36 m, posągi ~20× wzrostu bohatera.

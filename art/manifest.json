@@ -2651,6 +2651,196 @@
    "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Ossuary/SM_GD4Sarcophagus_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD4Sarcophagus_v1.prefab",
    "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
    "note": "1,9 m, 119 984 tris, 4K tekstury URP"
+  },
+  {
+   "id": "ENV-GD2-GUARDIAN",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B, tag u9b) z odizolowanej referencji GD2-GUARDIAN_v3_s0 (FLUX img2img z wycinka planszy GD), łańcuch tools/art/u09_prop_chain.sh",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Throne/SM_GD2Guardian_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD2Guardian_v1.prefab",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "12 m, 149 986 tris; strażnik tronu GD2 (czaszka w koronie, futro, miecz); Unity Mesh LOD 13-14 poziomów"
+  },
+  {
+   "id": "ENV-GD4-SOULCRYSTAL",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B, tag u9b) z odizolowanej referencji GD4-SOULCRYSTAL_v2_s0 (FLUX img2img z wycinka planszy GD), łańcuch tools/art/u09_prop_chain.sh",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Ossuary/SM_GD4SoulCrystal_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD4SoulCrystal_v1.prefab",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "10 m, 99 994 tris; zawieszony kryształ dusz w koronie; Unity Mesh LOD 13-14 poziomów"
+  },
+  {
+   "id": "ENV-GD1-KINGSTATUE",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B, tag u9b) z odizolowanej referencji GD1-KINGSTATUE_v2_s0 (FLUX img2img z wycinka planszy GD), łańcuch tools/art/u09_prop_chain.sh",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Statues/SM_GD1KingStatue_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD1KingStatue_v1.prefab",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "24 m, 149 982 tris; posąg upadłego króla z płytą niszy z tyłu (do ustawienia przy ścianie); Unity Mesh LOD 13-14 poziomów"
+  },
+  {
+   "id": "ENV-GD2-COLUMN",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B, tag u9b) z odizolowanej referencji GD2-COLUMN_v3_s1 (FLUX img2img z wycinka planszy GD), łańcuch tools/art/u09_prop_chain.sh",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Pillars/SM_GD2Column_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD2Column_v1.prefab",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "16 m, 119 994 tris; bęben kolumny z rzeźbionymi postaciami; Unity Mesh LOD 13-14 poziomów"
+  },
+  {
+   "id": "ENV-GD4-ALTAR",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B, tag u9b) z odizolowanej referencji GD4-ALTAR_v2_s1 (FLUX img2img z wycinka planszy GD), łańcuch tools/art/u09_prop_chain.sh",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Ossuary/SM_GD4Altar_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD4Altar_v1.prefab",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "3,2 m, 119 978 tris; tył zgadywany przez generator (ustawiany przy ścianie); Unity Mesh LOD 13-14 poziomów"
+  },
+  {
+   "id": "ENV-GD3-SOULBRAZIER",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B, tag u9b) z odizolowanej referencji GD3-SOULBRAZIER_s0 (FLUX img2img z wycinka planszy GD), łańcuch tools/art/u09_prop_chain.sh",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Props/SM_GD3SoulBrazier_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD3SoulBrazier_v1.prefab",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "2,4 m, 79 933 tris; płomień z referencji wypalony w misie jako ciemne odłamki (zakryty VFX); Unity Mesh LOD 13-14 poziomów"
+  },
+  {
+   "id": "ENV-GD4-GUARDIAN",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B, tag u9b) z odizolowanej referencji GD4-GUARDIAN_s1 (FLUX img2img z wycinka planszy GD), łańcuch tools/art/u09_prop_chain.sh",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Statues/SM_GD4Guardian_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD4Guardian_v1.prefab",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "6 m, 149 970 tris; strażnik z aureolą; Unity Mesh LOD 13-14 poziomów"
+  },
+  {
+   "id": "ENV-GD3-MOURNER",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B, tag u9b) z odizolowanej referencji GD3-MOURNER_v2_s0 (FLUX img2img z wycinka planszy GD), łańcuch tools/art/u09_prop_chain.sh",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Statues/SM_GD3Mourner_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD3Mourner_v1.prefab",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "5 m, 139 987 tris po wycięciu turkusowej bryły ducha (u09_color_cut.py, -9 987 ścian); tekstura odbarwiona do kamienia; Unity Mesh LOD 13-14 poziomów"
+  },
+  {
+   "id": "ENV-GD3-COLOSSUS",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B, tag u9b) z odizolowanej referencji GD3-COLOSSUS_v2_s0 (FLUX img2img z wycinka planszy GD), łańcuch tools/art/u09_prop_chain.sh",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Statues/SM_GD3Colossus_v1.fbx + Prefabs/Environment/Monumental/PF_U08_GD3Colossus_v1.prefab",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "18 m, 149 990 tris; popiersie skutego kolosa; Unity Mesh LOD 13-14 poziomów"
+  },
+  {
+   "id": "ENV-NK-ICE-V2",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "Blender Python tools/blender/u09_kit.py (proceduralnie)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/ + Prefabs/Environment/NecroKit/ (NK_IceCluster / NK_IceClusterL)",
+   "license": "Oryginalny asset projektu (kod proceduralny), materiały CC0 Poly Haven",
+   "note": "v2: nieregularne kryształy z kamiennego korzenia, półprzezroczysty materiał (v1 heksagonalne pręty odrzucone jako sztuczne)"
+  },
+  {
+   "id": "ENV-NK-ICICLES",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "Blender Python tools/blender/u09_kit.py (proceduralnie)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/ + Prefabs/Environment/NecroKit/ (NK_Icicles8)",
+   "license": "Oryginalny asset projektu (kod proceduralny), materiały CC0 Poly Haven",
+   "note": "sople pod krawędziami galerii"
+  },
+  {
+   "id": "ENV-NK-CROWNBRAZIER",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "Blender Python tools/blender/u09_kit.py (proceduralnie)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/ + Prefabs/Environment/NecroKit/ (NK_CrownBrazier)",
+   "license": "Oryginalny asset projektu (kod proceduralny), materiały CC0 Poly Haven",
+   "note": "kosz z koroną GD1, proceduralny zamiennik nieudanej generacji TRELLIS"
+  },
+  {
+   "id": "ENV-NK-THRONESCREEN",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "Blender Python tools/blender/u09_kit.py (proceduralnie)",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/ + Prefabs/Environment/NecroKit/ (NK_ThroneScreen)",
+   "license": "Oryginalny asset projektu (kod proceduralny), materiały CC0 Poly Haven",
+   "note": "ekran iglic, lancety z lodowego szkła i kolczasta aureola za tronem GD2"
+  },
+  {
+   "id": "ENV-GD2-THRONE-TRELLIS",
+   "version": 1,
+   "status": "FAILED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B)",
+   "output": "brak (nie importowano do Unity; arkusz w reports/U09/review/_failed lub wpis w reports/U09/data/mesh_queue_b.jsonl)",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "FAILED: płaska karta (stosunek głębokości 0,001) mimo izolowanej referencji; tron = U08 NecroThrone + proceduralny ekran NK_ThroneScreen"
+  },
+  {
+   "id": "ENV-GD1-CROWNBRAZIER-TRELLIS",
+   "version": 1,
+   "status": "FAILED",
+   "approved": false,
+   "source": "TRELLIS.2 lokalnie (kolejka U09 B)",
+   "output": "brak (nie importowano do Unity; arkusz w reports/U09/review/_failed lub wpis w reports/U09/data/mesh_queue_b.jsonl)",
+   "license": "Oryginalny asset projektu (generacja lokalna z planszy właściciela/GD, koszt API 0)",
+   "note": "FAILED: płyta tła referencji wtopiona w siatkę; zastąpione NK_CrownBrazier"
+  },
+  {
+   "id": "SCN-U09-GATE",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "AgentScripts U09*.cs (lokalny builder Unity, poza repo) z kitu NK i monumentów",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Dungeon/U09_GateOfFallenKings.unity",
+   "license": "Oryginalna scena projektu",
+   "note": "GD-ENV-001 · most dojazdowy, plac, schody królewskie, brama 35x36 m, posągi 37 m, NavMesh most->brama 133 m PathComplete"
+  },
+  {
+   "id": "SCN-U09-THRONE",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "AgentScripts U09*.cs (lokalny builder Unity, poza repo) z kitu NK i monumentów",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Dungeon/U09_ThroneOfEternalWinter.unity",
+   "license": "Oryginalna scena projektu",
+   "note": "GD-ENV-002 v2 · gwardianie GD2, ekran iglic, kolumny GD2, lód v2, sople, warianty A/B/C, NavMesh 113,9 m"
+  },
+  {
+   "id": "SCN-U09-BRIDGE",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "AgentScripts U09*.cs (lokalny builder Unity, poza repo) z kitu NK i monumentów",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Dungeon/U09_BridgeOfMourners.unity",
+   "license": "Oryginalna scena projektu",
+   "note": "GD-ENV-003 · 2 przęsła + arena-bastion, żałobnicy 20 m, kolos, morze mgły, brama miasta, NavMesh 174 m"
+  },
+  {
+   "id": "SCN-U09-ROTUNDA",
+   "version": 1,
+   "status": "ART REVIEW REQUIRED",
+   "approved": false,
+   "source": "AgentScripts U09*.cs (lokalny builder Unity, poza repo) z kitu NK i monumentów",
+   "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Dungeon/U09_RoyalOssuaryRotunda.unity",
+   "license": "Oryginalna scena projektu",
+   "note": "GD-ENV-004 · rotunda z kopułą z okulusem, kryształ na łańcuchach, 8 sarkofagów, ołtarz, NavMesh pełny"
   }
  ]
 }

@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")/../.."
 ID=$1; ROLE=$2; H=$3
 B="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"
-PY="/c/Users/mjgom/Documents/AI_TOOLS/Chatterbox/.venv/Scripts/python.exe"
+PY="${DS_TEX_PY:-$HOME/Documents/AI_TOOLS/Chatterbox/.venv/Scripts/python.exe}"
 NAME=Hero$ROLE
 W=.local/u08/heroes/$NAME
 U="Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/$ROLE"

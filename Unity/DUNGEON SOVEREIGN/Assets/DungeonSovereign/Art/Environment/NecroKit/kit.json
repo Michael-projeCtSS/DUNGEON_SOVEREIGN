@@ -736,9 +736,9 @@
  },
  "NK_IceCluster": {
   "size": [
-   2.5,
-   2.5,
-   6.7
+   3.4,
+   3.4,
+   5.2
   ],
   "colliders": [
    {
@@ -748,24 +748,25 @@
      1.2
     ],
     "s": [
-     1.4,
-     1.4,
+     1.8,
+     1.8,
      2.4
     ]
    }
   ],
   "id": "NK_IceCluster",
-  "tris": 352,
+  "tris": 1294,
   "materials": [
+   "NK_Stone",
    "NK_Ice"
   ],
   "fbx": "SM_NK_IceCluster.fbx"
  },
  "NK_IceClusterL": {
   "size": [
-   5.5,
-   5.5,
-   14.740000000000002
+   7.48,
+   7.48,
+   11.440000000000001
   ],
   "colliders": [
    {
@@ -775,17 +776,93 @@
      2.64
     ],
     "s": [
-     3.08,
-     3.08,
+     3.9600000000000004,
+     3.9600000000000004,
      5.28
     ]
    }
   ],
   "id": "NK_IceClusterL",
-  "tris": 448,
+  "tris": 1582,
   "materials": [
+   "NK_Stone",
    "NK_Ice"
   ],
   "fbx": "SM_NK_IceClusterL.fbx"
+ },
+ "NK_Icicles8": {
+  "size": [
+   8.0,
+   0.6,
+   3.0
+  ],
+  "colliders": [],
+  "id": "NK_Icicles8",
+  "tris": 1716,
+  "materials": [
+   "NK_Ice"
+  ],
+  "fbx": "SM_NK_Icicles8.fbx"
+ },
+ "NK_CrownBrazier": {
+  "size": [
+   1.7,
+   1.7,
+   3.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0,
+     1.1
+    ],
+    "s": [
+     1.5,
+     1.5,
+     2.2
+    ]
+   }
+  ],
+  "id": "NK_CrownBrazier",
+  "tris": 2284,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Metal",
+   "NK_Gold",
+   "NK_Glass"
+  ],
+  "fbx": "SM_NK_CrownBrazier.fbx"
+ },
+ "NK_ThroneScreen": {
+  "size": [
+   20.0,
+   2.0,
+   21.0
+  ],
+  "colliders": [
+   {
+    "c": [
+     0,
+     0.9,
+     4.0
+    ],
+    "s": [
+     20.0,
+     0.8,
+     8.0
+    ]
+   }
+  ],
+  "id": "NK_ThroneScreen",
+  "tris": 3810,
+  "materials": [
+   "NK_Stone",
+   "NK_Trim",
+   "NK_Gold",
+   "NK_Glass"
+  ],
+  "fbx": "SM_NK_ThroneScreen.fbx"
  }
 }

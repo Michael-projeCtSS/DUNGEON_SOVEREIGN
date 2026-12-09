@@ -766,29 +766,147 @@ def m_floor_emblem(R=14.0):
     return b, dict(size=[2 * R, 2 * R, 0.07], colliders=[])
 
 
-def m_ice_cluster(n=11, seed=7, scale=1.0):
-    """Cluster of magical ice shards (hexagonal prisms with pointed tips), leaning outward from a common root."""
+def shard(b, base, axis, h, r, rnd, m='NK_Ice', sides=None, root=-0.12):
+    """Irregular crystal: 4-7 sided prism with jittered rings, a slight belly and a slanted chisel tip (not a clean hex pencil)."""
+    sides = sides or rnd.choice((4, 5, 5, 6, 7))
+    R = axis.to_track_quat('Z', 'Y').to_matrix()
+    lat = R @ Vector((1, 0, 0))
+    ph = rnd.uniform(0, 6.28)
+    jit = [rnd.uniform(0.78, 1.22) for _ in range(sides)]
+    rings = []
+    for f, rm in ((root, 0.92), (0.0, 1.0), (0.4, rnd.uniform(1.0, 1.12)), (0.72, rnd.uniform(0.82, 0.95)), (0.86, rnd.uniform(0.45, 0.62))):
+        ring = []
+        for s_ in range(sides):
+            ang = ph + 2 * math.pi * s_ / sides + rnd.uniform(-0.12, 0.12)
+            rr = r * rm * jit[s_] * rnd.uniform(0.94, 1.06)
+            ring.append(b.bm.verts.new(base + R @ Vector((rr * math.cos(ang), rr * math.sin(ang), f * h))))
+        rings.append(ring)
+    tip = b.bm.verts.new(base + axis * h + lat * r * rnd.uniform(-0.45, 0.45))
+    mi = b.mat(m)
+    for A, B_ in zip(rings, rings[1:]):
+        for s_ in range(sides):
+            b.bm.faces.new((A[s_], A[(s_ + 1) % sides], B_[(s_ + 1) % sides], B_[s_])).material_index = mi
+    for s_ in range(sides):
+        b.bm.faces.new((rings[-1][s_], rings[-1][(s_ + 1) % sides], tip)).material_index = mi
+    b.bm.faces.new(list(reversed(rings[0]))).material_index = mi
+
+
+def rock(b, c, s, rnd, m='NK_Stone', subdiv=2):
+    """Irregular boulder (jittered icosphere), used as the root that ice grows out of."""
+    t = bmesh.new()
+    bmesh.ops.create_icosphere(t, subdivisions=subdiv, radius=1.0)
+    for v in t.verts:
+        n = v.co.normalized()
+        v.co = Vector((n.x * s[0], n.y * s[1], max(n.z, -0.25) * s[2])) * rnd.uniform(0.82, 1.12)
+    bmesh.ops.translate(t, vec=Vector(c), verts=t.verts)
+    b.merge(t, m)
+
+
+def m_ice_cluster(n=9, seed=7, scale=1.0):
+    """U09 v2 · magical ice growing from a frost-split stone root: a dominant leaning crystal, a ring of irregular secondary
+    shards and a skirt of small chips; chisel tips and uneven facets (v1 hexagonal pencils read as artificial)."""
     import random
     rnd = random.Random(seed)
     b = Builder()
+    rock(b, (0, 0, 0.05 * scale), (1.25 * scale, 1.0 * scale, 0.45 * scale), rnd)
     for k in range(n):
-        h = rnd.uniform(1.2, 4.2) * scale * (1.6 if k == 0 else 1.0)
-        r = h * rnd.uniform(0.08, 0.13)
-        a = rnd.uniform(0, 2 * math.pi)
-        tilt = 0 if k == 0 else rnd.uniform(0.15, 0.55)
-        base = Vector((math.cos(a), math.sin(a), 0)) * rnd.uniform(0, 0.9 * scale)
-        axis = (Vector((math.cos(a) * math.sin(tilt), math.sin(a) * math.sin(tilt), math.cos(tilt)))).normalized()
-        R = axis.to_track_quat('Z', 'Y').to_matrix()
-        prof = [(r, -0.3 * scale), (r, h * 0.78), (r * 0.15, h)]
-        rings = [[b.bm.verts.new(base + R @ Vector((rr * math.cos(2 * math.pi * s / 6 + k), rr * math.sin(2 * math.pi * s / 6 + k), z))) for s in range(6)]
-                 for rr, z in prof]
-        mi = b.mat('NK_Ice')
-        for A, B_ in zip(rings, rings[1:]):
-            for s in range(6):
-                b.bm.faces.new((A[s], A[(s + 1) % 6], B_[(s + 1) % 6], B_[s])).material_index = mi
-        b.bm.faces.new(list(reversed(rings[0]))).material_index = mi
-        b.bm.faces.new(rings[-1]).material_index = mi
-    return b, dict(size=[2.5 * scale, 2.5 * scale, 6.7 * scale], colliders=[dict(c=[0, 0, 1.2 * scale], s=[1.4 * scale, 1.4 * scale, 2.4 * scale])])
+        main = k == 0
+        h = (rnd.uniform(4.2, 5.0) if main else rnd.uniform(1.4, 3.4)) * scale
+        r = h * (rnd.uniform(0.16, 0.2) if main else rnd.uniform(0.1, 0.16))
+        a = rnd.uniform(0, 2 * math.pi) if not main else rnd.uniform(0, 1)
+        tilt = rnd.uniform(0.08, 0.2) if main else rnd.uniform(0.25, 0.75)
+        base = Vector((math.cos(a), math.sin(a), 0)) * (0 if main else rnd.uniform(0.25, 0.85) * scale) + Vector((0, 0, 0.1 * scale))
+        axis = Vector((math.cos(a) * math.sin(tilt), math.sin(a) * math.sin(tilt), math.cos(tilt))).normalized()
+        shard(b, base, axis, h, r, rnd)
+    for k in range(n + 5):                                  # chips at the foot
+        a = rnd.uniform(0, 2 * math.pi); d = rnd.uniform(0.9, 1.6) * scale
+        h = rnd.uniform(0.3, 0.9) * scale
+        axis = Vector((math.cos(a) * 0.6, math.sin(a) * 0.6, 0.8)).normalized()
+        shard(b, Vector((math.cos(a) * d, math.sin(a) * d, -0.05)), axis, h, h * rnd.uniform(0.18, 0.3), rnd)
+    return b, dict(size=[3.4 * scale, 3.4 * scale, 5.2 * scale], colliders=[dict(c=[0, 0, 1.2 * scale], s=[1.8 * scale, 1.8 * scale, 2.4 * scale])])
+
+
+def m_icicles(L=8.0, seed=5):
+    """Frost crust with hanging icicles along a ledge (gallery edge, balustrade, cornice). Pivot at the ledge top front edge,
+    icicles hang down (-Z), crust spans x in [-L/2, L/2]."""
+    import random
+    rnd = random.Random(seed)
+    b = Builder()
+    b.box((0, 0.15, -0.12), (L, 0.5, 0.26), 'NK_Ice', bevel=0.05)
+    x = -L / 2 + 0.1
+    while x < L / 2 - 0.1:
+        ln = rnd.choice((0.3, 0.5, 0.7, 0.9, 1.3, 1.9, 2.6)) * rnd.uniform(0.8, 1.2)
+        r = 0.04 + ln * 0.05
+        shard(b, Vector((x, rnd.uniform(0.0, 0.3), -0.2)), Vector((rnd.uniform(-0.05, 0.05), 0, -1)).normalized(), ln, r, rnd, sides=rnd.choice((4, 5, 6)), root=-0.02)
+        x += rnd.uniform(0.12, 0.38)
+    return b, dict(size=[L, 0.6, 3.0], colliders=[])
+
+
+def spike(b, base, d, length, w, m):
+    """Square pyramid spike from base along direction d."""
+    d = d.normalized()
+    u = d.cross(Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))).normalized(); v = d.cross(u)
+    q = [b.bm.verts.new(base + (u * sx + v * sy) * w / 2) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    t = b.bm.verts.new(base + d * length)
+    mi = b.mat(m)
+    for i in range(4):
+        b.bm.faces.new((q[i], q[(i + 1) % 4], t)).material_index = mi
+    b.bm.faces.new(list(reversed(q))).material_index = mi
+
+
+def m_crown_brazier():
+    """GD1 crown brazier (procedural replacement for the TRELLIS attempt that fused the reference background): stone pedestal,
+    dark-metal bowl, gold crown band with eight tall points and eight orbs, ice-glass gems. Fire VFX sits at +2.15 m."""
+    b = Builder()
+    b.box((0, 0, 0.15), (1.7, 1.7, 0.3), 'NK_Stone', bevel=0.04)
+    b.box((0, 0, 0.36), (1.5, 1.5, 0.12), 'NK_Trim', bevel=0.03)
+    b.box((0, 0, 0.92), (1.05, 1.05, 1.0), 'NK_Stone', bevel=0.05)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            b.box((sx * 0.5, sy * 0.5, 0.92), (0.16, 0.16, 1.0), 'NK_Trim', bevel=0.02)
+    b.box((0, 0, 1.5), (1.4, 1.4, 0.16), 'NK_Trim', bevel=0.04)
+    b.lathe([(0.25, 1.58), (0.42, 1.66), (0.78, 1.86), (0.98, 2.08), (1.0, 2.14), (0.9, 2.14), (0.7, 1.95), (0.3, 1.82), (0.0, 1.8)], 32, m='NK_Metal', cap=False)
+    b.lathe([(1.0, 2.0), (1.06, 2.02), (1.06, 2.38), (1.0, 2.4), (0.95, 2.38), (0.95, 2.02)], 48, m='NK_Gold')
+    for k in range(16):
+        a = 2 * math.pi * k / 16
+        d = Vector((math.cos(a), math.sin(a), 0))
+        if k % 2 == 0:
+            spike(b, d * 1.02 + Vector((0, 0, 2.38)), Vector((d.x * 0.18, d.y * 0.18, 1)), 0.62, 0.2, 'NK_Gold')
+        else:
+            b.lathe([(0.0, 0), (0.07, 0.04), (0.08, 0.09), (0.05, 0.15), (0.0, 0.17)], 8, tuple(d * 1.02 + Vector((0, 0, 2.38))), 'NK_Gold')
+        b.box(tuple(d * 1.065 + Vector((0, 0, 2.2))), (0.1, 0.1, 0.12), 'NK_Glass')
+    return b, dict(size=[1.7, 1.7, 3.0], colliders=[dict(c=[0, 0, 1.1], s=[1.5, 1.5, 2.2])])
+
+
+def m_throne_screen(W=20.0, H=20.0):
+    """GD2 throne screen: a fan of octagonal gothic spires behind the throne (centre tallest), an ice-glass back wall with stone
+    mullions, and a gold spiked halo ring. Pivot at the dais floor, centre; the throne stands in front (-Y side)."""
+    b = Builder()
+    b.box((0, 0.9, 4.0), (W, 0.8, 8.0), 'NK_Trim', bevel=0.06)
+    for i in range(-7, 8):                                   # ice-glass lancets in the back wall
+        b.box((i * 1.25, 0.45, 4.6), (0.75, 0.12, 6.2), 'NK_Glass')
+        b.box((i * 1.25 + 0.625, 0.42, 4.2), (0.18, 0.2, 7.6), 'NK_Stone')
+    for i in range(-5, 6):
+        x = i * (W / 11.0)
+        h = H - abs(i) * 2.25 - (0.6 if i % 2 else 0)
+        w = 1.2 - abs(i) * 0.06
+        b.box((x, 0.2, h * 0.35), (w, w, h * 0.7), 'NK_Stone', bevel=0.05)
+        b.box((x, 0.2, h * 0.7), (w * 1.25, w * 1.25, 0.28), 'NK_Gold', bevel=0.03)
+        b.lathe([(w * 0.62, h * 0.7 + 0.14), (w * 0.62, h * 0.76), (w * 0.72, h * 0.77), (w * 0.3, h * 0.92), (0.02, h)], 8, (x, 0.2, 0), 'NK_Stone')
+        for sx in (-1, 1):                                    # crockets climbing the spire
+            for t in (0.8, 0.86):
+                spike(b, Vector((x + sx * w * (0.62 - (t - 0.77) * 2.2), 0.2, h * t)), Vector((sx, 0, 0.8)), 0.35, 0.14, 'NK_Stone')
+        spike(b, Vector((x, 0.2, h - 0.05)), Vector((0, 0, 1)), 0.9, 0.12, 'NK_Gold')
+    zc, R = 13.0, 5.2                                         # halo above the throne back, in the XZ plane, in front of the spires
+    ring = [Vector((R * math.cos(2 * math.pi * k / 72), -0.9, zc + R * math.sin(2 * math.pi * k / 72))) for k in range(72)]
+    b.sweep([(-0.22, -0.12), (0.22, -0.12), (0.22, 0.12), (-0.22, 0.12)], ring, 'NK_Gold', normal_ref=Vector((0, 1, 0)), closed_path=True)
+    ring2 = [Vector(((R - 0.55) * math.cos(2 * math.pi * k / 72), -0.9, zc + (R - 0.55) * math.sin(2 * math.pi * k / 72))) for k in range(72)]
+    b.sweep([(-0.08, -0.06), (0.08, -0.06), (0.08, 0.06), (-0.08, 0.06)], ring2, 'NK_Gold', normal_ref=Vector((0, 1, 0)), closed_path=True)
+    for k in range(20):
+        a = 2 * math.pi * k / 20
+        d = Vector((math.cos(a), 0, math.sin(a)))
+        spike(b, Vector((0, -0.9, zc)) + d * (R + 0.15), d, 2.6 if k % 2 == 0 else 1.3, 0.34 if k % 2 == 0 else 0.22, 'NK_Gold')
+    return b, dict(size=[W, 2.0, H + 1.0], colliders=[dict(c=[0, 0.9, 4.0], s=[W, 0.8, 8.0])])
 
 
 MODULES = {
@@ -821,7 +939,10 @@ MODULES = {
     'NK_Candles': lambda: m_candles(),
     'NK_FloorEmblem': lambda: m_floor_emblem(),
     'NK_IceCluster': lambda: m_ice_cluster(),
-    'NK_IceClusterL': lambda: m_ice_cluster(14, 11, 2.2),
+    'NK_IceClusterL': lambda: m_ice_cluster(12, 11, 2.2),
+    'NK_Icicles8': lambda: m_icicles(),
+    'NK_CrownBrazier': lambda: m_crown_brazier(),
+    'NK_ThroneScreen': lambda: m_throne_screen(),
 }
 
 

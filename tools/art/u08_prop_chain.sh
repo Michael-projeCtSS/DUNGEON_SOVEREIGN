@@ -15,4 +15,5 @@ python tools/art/u08_sheet.py reports/U08/review/$NAME front side back q34 clay_
 "$PY" -I tools/art/u08_tex_urp.py "$W/T_${NAME}_Image_0.png" "$W/T_${NAME}_Image_1.png" "$W/T_${NAME}_Image_2.png" "$U" ${NAME}_v1 --metal_smooth $MS --cloth_smooth 0.3 --emit 0 | tail -1
 rm -f "$U/T_${NAME}_v1_Emission.png"
 cp "$W/SM_$NAME.fbx" "$U/SM_${NAME}_v1.fbx"
+python tools/blender/fbx_scrub.py "$U/SM_${NAME}_v1.fbx" >/dev/null   # no local paths in Git
 echo "CHAIN_OK $NAME"
