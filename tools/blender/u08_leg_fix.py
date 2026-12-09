@@ -70,7 +70,7 @@ for side, sgn in (('l', 1), ('r', -1)):
     Mi = M.inverted()
     hip = M @ th.head; ank = M @ ft.head                    # world space (the FBX armature object may carry a rotation/scale)
     dz = hip.z - ank.z
-    ax_goal = TARGET * H / 2
+    ax_goal = max(TARGET * H / 2, abs(hip.x) * 1.08)  # wide-hipped bodies (ogre): never past vertical
     ang = math.atan2(abs(ank.x) - abs(hip.x), dz) - math.atan2(ax_goal - abs(hip.x), dz)
     # world rotation about +Y around the hip: a positive angle moves the left (+x) ankle towards the centre
     Rw = Matrix.Translation(hip) @ Matrix.Rotation(sgn * ang, 4, 'Y') @ Matrix.Translation(-hip)

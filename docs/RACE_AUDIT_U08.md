@@ -56,3 +56,13 @@ Pliki WIP krasnoluda i trolla (`Bodies/Dwarf`, `Bodies/Troll`) nie zostały rusz
 - Deformacja wypieczona także w 6 shape keyach; poza zastosowana jako nowa poza spoczynkowa.
 - Kostki są teraz 0,128 m od osi zamiast 0,244–0,251 m; rozstaw wynosi 0,14 wzrostu. Ręce i twarz bez zmian.
 - Assety Unity nie zostały zmienione. Zastosowanie dla wszystkich ciał wymaga przeniesienia skinowanych części modularnych na nową pozę spoczynkową; to następny krok U08E.
+
+### Wdrożenie: decyzja wykonawcy (09.12.2026)
+Pliki `SK_*.fbx` U03F zawierają osadzone klipy (Attack, Idle i inne). Kontrolery `Animation/U03F/AC_U03F_*.controller` odwołują się do nich przez fileID, który zależy od nazwy klipu. Typ importu to Humanoid.
+
+Ponowny eksport z Blendera z nową pozą spoczynkową zmienia nazwy take'ów i niesie ryzyko zerwania tych referencji, a także zmiany samych klipów. To naruszałoby zasadę „nie psuj działających systemów”.
+
+Plan:
+1. Poprawkę stosować razem z nową biblioteką animacji (U08I, BLOCKED do czasu pobrania biblioteki CC0 przez właściciela). Przy Humanoidzie postawę w grze wyznaczają klipy w przestrzeni mięśni, a nowe klipy z naturalnym rozstawem usuną efekt w ruchu.
+2. Pozę spoczynkową poprawić skryptem `u08_leg_fix.py` z zachowaniem nazw take'ów, z testem kontrolerów w Unity przed commitem.
+3. Dla ogra skrypt ogranicza cel do szerokości bioder × 1,08, bo ogr ma naturalnie szerokie biodra.

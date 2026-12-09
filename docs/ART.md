@@ -121,3 +121,24 @@ Modele U02 odrzucone jakościowo. U01 jest minimalnym punktem odniesienia, nie m
   - Bohaterowie: img2img na sylwetce bazowego ciała danej rasy (szary manekin), żeby pancerz pasował do bazy.
   - Rekwizyty monumentalne: osobna referencja dla każdego obiektu.
 - Oświetlenie: key / fill / rim, ciepła pochodnia kontra zimny lód, bez płaskiego niebieskiego.
+- Death Sovereign v1 (UNIQUE_FIXED): ciało bez miecza wycięte z siatki TRELLIS (`tools/blender/u08_split_region.py`) i miecz jako osobny asset (`u08_weapon_align.py`, `SM_DS_Sword_v1`) na sockecie `Socket_Weapon_R`, który odtwarza pozę mastera (`u08_socket_from_cut.py`). Prefaby `PF_U08_DeathSovereign_v1_NoSword`, `_Armed`, `PF_U08_DS_Sword_v1`.
+- Rekwizyty monumentalne (osobne referencje, TRELLIS.2, `tools/art/u08_prop_chain.sh`):
+
+  | Rekwizyt | Wymiary |
+  |---|---|
+  | posąg króla | 12 m |
+  | tron | 9 m |
+  | brama | 25 × 18 m |
+  | filar | 18 m |
+
+  Prefaby `PF_U08_*_v1` mają collider i flagi statyczne. Wszystkie: ART REVIEW REQUIRED.
+- Wielka Sala (36 × 60 m, sklepienie 24 m): scena testowa `U08_Necropolis_HallTest`. Architektura ścian i sklepienia to wciąż BLOCKOUT; referencje modułów (przęsło ściany, kolumna nawy) są w kolejce.
+  - Światło: ciepłe kosze z ogniem i iskrami (VFX U05, KEEP_TECH) kontra chłodne kontry na posągach, mgła przy posadzce i świecący kryształ tronu.
+  - Post: ACES, bez split toningu, który dawał płaski błękit.
+- Drużyna (MODULAR_HERO, krok 1: kompletna postać): tank, healer, łotrzyk, mag, łowca, gwardia DS. Źródło: FLUX img2img na szarych manekinach baz ras, potem TRELLIS.2 (`tools/art/u08_hero_chain.sh`). Prefaby `PF_U08_Hero*_v1`, scena `U08_Lineup`.
+- U08I · rig ubranych postaci (`tools/blender/u08_autoskin.py`): wagi przenoszone z powierzchni ciała bazowego U03F w pozie A, szkielet skalowany do wzrostu bohatera (`--keep-height`). Import Humanoid przez `CharacterArtPostprocessor` (pliki `Unique/**/*_Rig.fbx`), kontroler rasy U03F, prefaby `PF_U08_Hero*_v1_Rig`.
+  - Spoczynek: pierwsza klatka Idle. `--fit-legs` obraca uda tak, żeby kostki szkieletu stanęły nad stopami siatki (szeroka poza bazowa U03F).
+  - Test klipów w Unity (`reports/U08/unity/anim/party_clips.png`): łotrzyk, tank, healer, łowca i gwardia deformują się poprawnie.
+  - Błąd istniejący wcześniej, znaleziony przy teście: klipy Humanoid `U03F/HumanMale` w Unity unoszą i zginają prawą nogę także na gołym ciele bazowym (`body_vs_hero.png`). Źródłowe klipy w Blenderze są poprawne, więc winny jest import avatara `HumanMale`. Obejście: tank i łowca (szkielet HumanMale) grają klipy i kontroler `UndeadMale`, co Humanoid umożliwia.
+  - Mag: dół szaty rozciąga się między nogami; potrzebne kości spódnicy.
+  - Klipy U03F to testowe animacje o małej amplitudzie. Docelowa biblioteka jest BLOCKED do czasu pobrania pakietu CC0 przez właściciela.

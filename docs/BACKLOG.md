@@ -163,3 +163,9 @@ Do zrobienia:
 5. U08F/K: Nekropolia w skali (sale 15–80 m), NavMesh, testy kamery; U08H światło i VFX; U08I animacje.
 6. U08J: dubbing DS (80 kwestii EN/PL, profil B) i głosy legend i ras.
 7. U08L: QA, build, profilowanie, koszty, raport, ZIP.
+
+### U08 · nowe pozycje (09.12.2026)
+- [BUG, istniał wcześniej] `U03F/HumanMale`: klipy Humanoid w Unity unoszą i zginają prawą nogę (Idle, Walk, Attack) także na gołym ciele. Źródło w Blenderze jest poprawne. Do sprawdzenia: konfiguracja avatara w meta (`humanDescription.skeleton`) i ponowne utworzenie avatara z testem kontrolera `AC_U03F_HumanMale`. Dowód: `reports/U08/unity/anim/body_vs_hero.png`.
+- [U08I] Szata maga: dół rozciąga się między nogami. Potrzebne kości spódnicy albo cloth, ewentualnie rozcięcie siatki szaty.
+- [U08I] Docelowa biblioteka animacji (CC0) BLOCKED: pobiera właściciel do `inbox/anim/quaternius`. Dopiero potem poprawka pozy spoczynkowej baz (`u08_leg_fix.py`) z zachowaniem nazw take'ów.
+- [U08D] Tarcza tanka jako osobny asset na sockecie; po akceptacji kompletnych postaci podział na zestaw i części (MODULAR_HERO).

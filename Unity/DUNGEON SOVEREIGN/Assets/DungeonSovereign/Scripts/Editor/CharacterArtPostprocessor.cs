@@ -46,6 +46,15 @@ namespace DungeonSovereign.EditorTools
                 importer.optimizeGameObjects = false;          // equipment attaches to named bones
                 importer.skinWeights = ModelImporterSkinWeights.Standard;   // 4 influences
             }
+            else if (assetPath.StartsWith(Root + "Unique/") && assetPath.EndsWith("_Rig.fbx"))
+            {
+                // U08I: complete dressed character skinned to a base-body Humanoid skeleton (tools/blender/u08_autoskin.py);
+                // no clips of its own, it plays the race clips through the Humanoid avatar.
+                importer.animationType = ModelImporterAnimationType.Human;
+                importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                importer.importAnimation = false;
+                importer.skinWeights = ModelImporterSkinWeights.Standard;
+            }
             else if (assetPath.StartsWith(Equipment) || assetPath.StartsWith(Parts))
             {
                 importer.animationType = ModelImporterAnimationType.Generic;
