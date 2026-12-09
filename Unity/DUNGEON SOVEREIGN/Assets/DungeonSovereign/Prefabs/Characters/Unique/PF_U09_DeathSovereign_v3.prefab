@@ -614,7 +614,7 @@ GameObject:
   - component: {fileID: 2998793129914153822}
   - component: {fileID: 4049440834527823515}
   - component: {fileID: 6165484383007026582}
-  - component: {fileID: 7185018332531373489}
+  - component: {fileID: 4099713630850541084}
   m_Layer: 0
   m_Name: PF_U09_DeathSovereign_v3
   m_TagString: Untagged
@@ -689,9 +689,15 @@ MonoBehaviour:
   states:
   - state: Death
     mode: 3
+    offHand:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
   blendSpeed: 8
   floorGuard: 1
---- !u!114 &7185018332531373489
+--- !u!114 &4099713630850541084
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1447,8 +1453,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 8386609462333560471}
   m_AABB:
-    m_Center: {x: 0.029042065, y: -0.06543177, z: 0.02436158}
-    m_Extent: {x: 1.1578364, y: 1.7246754, z: 1.0069349}
+    m_Center: {x: 0.029042065, y: -0.06543177, z: 0.17058882}
+    m_Extent: {x: 1.1578364, y: 1.7246754, z: 0.86070764}
   m_DirtyAABB: 0
 --- !u!1 &3641276683867153131
 GameObject:

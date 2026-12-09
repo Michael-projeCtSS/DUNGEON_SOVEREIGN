@@ -266,3 +266,40 @@ Decyzje z przeglądu pośredniego. Korekta krytyczna wydana tego samego dnia zas
   - ręczny tekst nie może nadpisywać aktualnych wyników.
 - **Testy:** rzeczywista wydajność (pusta scena, 5 bohaterów, 5 bohaterów i moby, 40 jednostek, aktywne VFX), pełne testy regresji, samodzielny build.
 - **Ogólne:** nie deklarować ACCEPT_ART na podstawie tego, że animacja się odtwarza. Nie zamykać U09 przed rozliczeniem tych problemów.
+
+## U09 · kontynuacja: profesjonalne animacje, świat, postacie (09.12.2026, decyzje właściciela)
+Zastępują wcześniejsze pytania o pelerynę i biblioteki.
+- **DS:**
+  - DS-MODEL: ACCEPT_BASE / POLISH;
+  - DS-CAPE-V2: REJECTED;
+  - DS-CAPE-V3-A: ARCHIVE / PERFORMANCE_FALLBACK;
+  - **DS-CAPE-V3-B (Unity Cloth): SELECTED.** Zatwierdza kierunek techniczny, nie końcowy odbiór artystyczny;
+  - DS-POSTURE: ACCEPT_DIRECTION;
+  - DS-LEG-BLOCK: FIX ACCEPTED;
+  - DS-SWORD: REVISE GRIP / IK / ANIMATION;
+  - DS-ANIMATION-PLACEHOLDERS: REJECT_ART;
+  - VOICE-DEATH-SOVEREIGN: B.
+- **Animacje:**
+  - PROFESSIONAL-ANIMATIONS: ENABLED. Podstawą są biblioteki pobrane przez właściciela do `.local/anim_sources/`: Quaternius UAL 1 i 2, KayKit, KinemIQ (CC0) oraz pakiety Mixamo;
+  - AVATAR-TPOSE: VALIDATE AND CONTINUE PER ANATOMICAL FAMILY;
+  - CHARACTER-ANIMATIONS: GLOBAL_REVIEW;
+  - Quality Gate: DS, Warrior, Mage w Play Mode.
+- **Produkcja:**
+  - CHARACTER-ATLAS: CONTINUE;
+  - ENVIRONMENT: MAJOR_POLISH;
+  - MONUMENTS: ACCEPT_DIRECTION;
+  - LEGENDARY-CHARACTERS, CREATURES: PRODUCTION ENABLED;
+  - MODULAR-HEROES: REQUIRED.
+- **Świat:** THREE_MAIN_SIDES: REQUIRED.
+- **Zasady stałe:**
+  - CINEMATIC_READINESS, COST_TRACKING, PRODUCTION_INTELLIGENCE, GPU_RESOURCE_MANAGER: obowiązkowe;
+  - dodatkowe płatne API: NOT AUTHORIZED.
+- **Licencje animacji (decyzja wykonawcza, odwracalna):**
+  - Surowe pliki Mixamo oraz klipy z nich wyprowadzone pozostają lokalnie, w ignorowanym przez Git `Assets/DungeonSovereign/Art/Animation/Library/`. Do publicznego repozytorium trafia katalog i narzędzia do odtworzenia importu. Powód: Mixamo zezwala na użycie w grze, ale nie na redystrybucję plików animacji jako samodzielnych zasobów.
+  - Klipy CC0 mogą być wersjonowane.
+- **Animacje DS V2 (decyzje wykonawcze, odwracalne, bez ACCEPT_ART):**
+  - Klipy Mixamo Great Sword odtwarzane z lustrzanym odbiciem, bo zatwierdzony koncept trzyma miecz w lewej dłoni. Wyjątek: zaklęcie lodowe (`standing 1H cast spell 01`) bez odbicia, więc wolna prawa dłoń rzuca czar, a miecz zostaje w lewej. Odrzucono przykucnięty `great sword casting`, bo łamał zatwierdzoną wyprostowaną postawę.
+  - Chwyt miecza wyliczany ze szkieletu źródłowego, nie z dłoni DS. Retargeting Humanoid przenosi rotacje, więc na masywnym DS pięści rozjeżdżają się o około 0,6 m. Oś miecza pochodzi z dwuręcznych klatek źródła, a druga dłoń trafia na rękojeść przez IK z wagą z krzywej per stan.
+  - Tryb `Rest`: przy mowie, rozkazach i przywołaniu miecz zostaje wbity obok lewej nogi, a obie dłonie gestykulują. Przejście trwa około 0,3 s (blend). Docelowo potrzebny klip odłożenia i podniesienia.
+  - Odrzucono klipy idące do tyłu (`great sword walk (2)`, `great sword run`) wybrane w pierwszej wersji. Odrzucono też `great sword idle (5)`, bo puszcza rękojeść i miecz sterczy w bok.
+  - Rig DS v3 (v4 w manifeście): usunięte resztki przy podłodze przypięte do bioder (ornament za piętą, odłamki starej skorupy). Pierwsza reguła usunęła stopy i została wycofana jako nieudana próba.

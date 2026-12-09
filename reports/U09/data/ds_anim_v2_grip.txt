@@ -1,0 +1,48 @@
+source humanScale 0,998, DS 1,602
+state | source hand gap (normalized human units) at 0..1 | two-hand share
+Boss_Idle | 0,13 0,13 0,13 0,13 0,13 0,13 0,13 0,13 0,13 0,13 0,13 | 1,00
+Boss_CombatStance | 0,14 0,14 0,14 0,14 0,14 0,13 0,12 0,14 0,16 0,17 0,14 | 1,00
+Boss_Turn90L | 0,13 0,13 0,12 0,12 0,11 0,11 0,10 0,11 0,12 0,12 0,13 | 1,00
+Boss_Turn90R | 0,13 0,12 0,11 0,12 0,12 0,12 0,12 0,12 0,12 0,13 0,13 | 1,00
+Boss_Turn180 | 0,15 0,16 0,18 0,19 0,19 0,14 0,10 0,09 0,12 0,13 0,15 | 0,71
+Boss_DrawSword | 1,02 1,02 0,98 0,92 0,79 0,54 0,29 0,20 0,20 0,19 0,18 | 0,00
+Boss_Attack2H_Sweep | 0,13 0,10 0,12 0,13 0,15 0,09 0,08 0,07 0,12 0,13 0,13 | 1,00
+Boss_Attack2H_Overhead | 0,12 0,11 0,12 0,11 0,12 0,11 0,11 0,11 0,10 0,11 0,12 | 1,00
+Boss_Attack2H_Combo | 0,13 0,14 0,17 0,21 0,20 0,09 0,16 0,12 0,14 0,13 0,13 | 0,73
+Boss_HeavyStrike | 0,11 0,15 0,09 0,22 0,22 0,13 0,11 0,17 0,18 0,15 0,14 | 0,71
+Boss_Block | 0,08 0,08 0,08 0,08 0,08 0,08 0,08 0,08 0,08 0,08 0,08 | 1,00
+Hit | 0,13 0,28 0,59 0,73 0,81 0,71 0,39 0,18 0,13 0,13 0,13 | 0,37
+Boss_CastIce | 0,93 0,99 0,70 1,24 1,27 1,13 0,89 0,98 1,02 0,97 0,93 | 0,00
+Cast | 0,13 0,17 0,32 0,59 0,61 0,59 0,53 0,34 0,25 0,17 0,13 | 0,24
+Boss_Aura | 0,13 0,16 0,13 0,10 0,09 0,09 0,09 0,14 0,14 0,12 0,13 | 1,00
+Boss_Summon | 0,48 0,30 1,12 0,65 0,98 1,42 1,44 0,74 0,36 0,49 0,48 | 0,00
+Speech | 0,54 0,57 0,77 0,76 0,92 0,86 0,79 0,59 0,56 0,54 0,54 | 0,00
+Boss_Command | 0,48 0,56 0,68 0,66 0,71 0,79 0,98 0,37 0,39 0,46 0,48 | 0,00
+Boss_ThroneSit | 0,24 0,24 0,24 0,24 0,24 0,24 0,24 0,24 0,24 0,24 0,24 | 0,00
+Boss_ThroneStand | 0,21 0,21 0,21 0,21 0,21 0,21 0,21 0,21 0,21 0,21 0,21 | 0,00
+Boss_Victory | 0,13 0,16 0,13 0,10 0,09 0,09 0,09 0,14 0,14 0,12 0,13 | 1,00
+Death | 0,13 0,15 0,27 0,38 0,48 0,53 0,74 1,24 1,42 1,43 1,44 | 0,12
+Boss_Locomotion | 0,13 0,13 0,13 0,13 0,13 0,13 0,13 0,13 0,14 0,13 0,13 | 1,00
+Locomotion | 0,13 0,13 0,13 0,13 0,13 0,13 0,13 0,13 0,14 0,13 0,13 | 1,00
+two-hand samples 569; kept 413 within 30 deg of the line (sign-free), mean deviation 13,0 deg
+right-hand frame: mean deviation 25,5 deg; per state Boss_Idle 4, Boss_CombatStance 10, Boss_Turn90L 15, Boss_Turn90R 9, Boss_Turn180 25, Boss_Attack2H_Sweep 38, Boss_Attack2H_Overhead 34, Boss_Attack2H_Combo 39, Boss_HeavyStrike 43, Boss_Block 74, Hit 14, Cast 10, Boss_Aura 21, Boss_Victory 21, Death 34, Boss_Locomotion 21, Locomotion 21
+left-hand frame (all samples): mean deviation 25,3 deg
+  Boss_Idle: line deviation mean 3 deg, max 3; off hand side pommel (+1,00)
+  Boss_CombatStance: line deviation mean 10 deg, max 33; off hand side pommel (+1,00)
+  Boss_Turn90L: line deviation mean 13 deg, max 24; off hand side pommel (+1,00)
+  Boss_Turn90R: line deviation mean 8 deg, max 12; off hand side pommel (+1,00)
+  Boss_Turn180: line deviation mean 26 deg, max 52; off hand side pommel (+1,00)
+  Boss_Attack2H_Sweep: line deviation mean 38 deg, max 87; off hand side pommel (+0,12)
+  Boss_Attack2H_Overhead: line deviation mean 34 deg, max 86; off hand side pommel (+0,07)
+  Boss_Attack2H_Combo: line deviation mean 38 deg, max 84; off hand side pommel (+0,60)
+  Boss_HeavyStrike: line deviation mean 43 deg, max 77; off hand side pommel (+0,31)
+  Boss_Block: line deviation mean 76 deg, max 76; off hand side guard (-1,00)
+  Hit: line deviation mean 13 deg, max 47; off hand side pommel (+1,00)
+  Cast: line deviation mean 10 deg, max 50; off hand side pommel (+1,00)
+  Boss_Aura: line deviation mean 19 deg, max 49; off hand side pommel (+1,00)
+  Boss_Victory: line deviation mean 19 deg, max 49; off hand side pommel (+1,00)
+  Death: line deviation mean 33 deg, max 76; off hand side pommel (+1,00)
+  Boss_Locomotion: line deviation mean 21 deg, max 25; off hand side pommel (+1,00)
+  Locomotion: line deviation mean 21 deg, max 25; off hand side pommel (+1,00)
+sword along axis from main grip: off -0,24, guard 0,15, pommel -0,62, tip 1,95 m
+blade width 0,365 m; socket local pos (-0.03, 0.11, 0.01), rot (25.69, 22.44, 278.11)

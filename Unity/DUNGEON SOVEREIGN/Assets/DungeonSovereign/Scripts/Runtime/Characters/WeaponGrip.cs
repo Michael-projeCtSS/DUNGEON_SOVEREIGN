@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace DungeonSovereign.Characters
 {
-    public enum WeaponGripMode { OneHand, TwoHand, Planted, Free, Curve }
+    public enum WeaponGripMode { OneHand, TwoHand, Planted, Free, Curve, Rest }
 
     /// <summary>
     /// Holds a rigid weapon in a humanoid's hands (U09): the weapon hangs on a socket under the main hand bone and the
@@ -24,6 +24,8 @@ namespace DungeonSovereign.Characters
         {
             public string state;
             public WeaponGripMode mode;
+            [Tooltip("Curve mode: off-hand weight by normalized state time (0..1). Empty: the Animator float OffHandIK drives it.")]
+            public AnimationCurve offHand;
         }
 
         [Header("Weapon")]
@@ -33,6 +35,8 @@ namespace DungeonSovereign.Characters
         public Transform offGrip;
         [Tooltip("Weapon pose while planted (under the character root).")]
         public Transform plantedAnchor;
+        [Tooltip("Rest: weapon left standing in the floor beside the character, both hands free (speech, commands, summons).")]
+        public Transform restAnchor;
         [Tooltip("Weapon tip and pommel, for the floor guard.")]
         public Transform tip;
         public Transform pommel;
@@ -51,11 +55,13 @@ namespace DungeonSovereign.Characters
 
         public WeaponGripMode Mode { get; private set; }
         public float OffWeight => wOff;
+        public float RestWeight => wRest;
 
         Animator an;
         Transform mU, mL, mH, oU, oL, oH;
         readonly Dictionary<int, WeaponGripMode> byHash = new();
-        float wOff, wPlant;
+        readonly Dictionary<int, AnimationCurve> curveByHash = new();
+        float wOff, wPlant, wRest;
         bool hasOff, hasPlant;
         static readonly int OffHandIK = Animator.StringToHash("OffHandIK");
         static readonly int WeaponPlant = Animator.StringToHash("WeaponPlant");
@@ -67,7 +73,12 @@ namespace DungeonSovereign.Characters
             oH = an.GetBoneTransform(offHand);
             mL = mH ? mH.parent : null; mU = mL ? mL.parent : null;
             oL = oH ? oH.parent : null; oU = oL ? oL.parent : null;
-            foreach (var s in states) byHash[Animator.StringToHash(s.state)] = s.mode;
+            foreach (var s in states)
+            {
+                int h = Animator.StringToHash(s.state);
+                byHash[h] = s.mode;
+                if (s.offHand != null && s.offHand.length > 0) curveByHash[h] = s.offHand;
+            }
             foreach (var p in an.parameters)
             {
                 if (p.type != AnimatorControllerParameterType.Float) continue;
@@ -76,9 +87,11 @@ namespace DungeonSovereign.Characters
             }
         }
 
+        AnimatorStateInfo GripState() => an.IsInTransition(0) ? an.GetNextAnimatorStateInfo(0) : an.GetCurrentAnimatorStateInfo(0);
+
         WeaponGripMode StateMode()
         {
-            var st = an.IsInTransition(0) ? an.GetNextAnimatorStateInfo(0) : an.GetCurrentAnimatorStateInfo(0);
+            var st = GripState();
             return byHash.TryGetValue(st.shortNameHash, out var m) ? m : defaultMode;
         }
 
@@ -97,12 +110,16 @@ namespace DungeonSovereign.Characters
             if (Mode == WeaponGripMode.Curve)
             {
                 // the clip curve is already blended by the Animator: follow it directly (no extra lag)
-                offT = hasOff ? Mathf.Clamp01(an.GetFloat(OffHandIK)) : 0f;
+                var st = GripState();
+                if (curveByHash.TryGetValue(st.shortNameHash, out var cv))
+                    offT = Mathf.Clamp01(cv.Evaluate(st.loop ? Mathf.Repeat(st.normalizedTime, 1f) : Mathf.Clamp01(st.normalizedTime)));
+                else offT = hasOff ? Mathf.Clamp01(an.GetFloat(OffHandIK)) : 0f;
                 plantT = hasPlant ? Mathf.Clamp01(an.GetFloat(WeaponPlant)) : 0f;
                 k = Mathf.Max(k, 0.5f);
             }
             wOff = Mathf.Lerp(wOff, offT, k);
             wPlant = Mathf.Lerp(wPlant, plantedAnchor ? plantT : 0f, k);
+            wRest = Mathf.Lerp(wRest, restAnchor && Mode == WeaponGripMode.Rest ? 1f : 0f, k);
             Apply();
         }
 
@@ -112,8 +129,9 @@ namespace DungeonSovereign.Characters
             // weapon pose: main-hand socket, blended toward the planted anchor
             Vector3 p = mainSocket.position; Quaternion r = mainSocket.rotation;
             if (wPlant > 0.001f) { p = Vector3.Lerp(p, plantedAnchor.position, wPlant); r = Quaternion.Slerp(r, plantedAnchor.rotation, wPlant); }
+            if (wRest > 0.001f) { p = Vector3.Lerp(p, restAnchor.position, wRest); r = Quaternion.Slerp(r, restAnchor.rotation, wRest); }
             weapon.SetPositionAndRotation(p, r);
-            if (floorGuard && wPlant < 0.5f) GuardFloor();
+            if (floorGuard && wPlant < 0.5f && wRest < 0.5f) GuardFloor();
 
             if (wPlant > 0.001f && mainGrip != null)
             {

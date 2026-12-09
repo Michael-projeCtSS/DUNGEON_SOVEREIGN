@@ -500,6 +500,39 @@ if V3:
     uvl = me.uv_layers.active.data
     print('CAPE V3 web faces deleted', len(kill))
 
+    # U09 continuation: remnants near the floor that hang on the HIPS (a gilded ornament behind the right heel and
+    # loose shards of the old shell). Skinned to the pelvis, they float and slide with the hips while the feet are
+    # planted. Removed: (a) islands entirely below 0.6 m, smaller than 5 % of the main shell and mostly on the Hips, (b) faces whose
+    # vertices are all below 0.45 m, behind the heels (+Y, the model faces -Y) and dominated by Hips.
+    bm_ = bmesh.new(); bm_.from_mesh(me); bm_.verts.ensure_lookup_table(); bm_.faces.ensure_lookup_table()
+    seen, isl = set(), []
+    for f0 in bm_.faces:
+        if f0.index in seen:
+            continue
+        comp, stack = [], [f0]; seen.add(f0.index)
+        while stack:
+            f = stack.pop(); comp.append(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g.index not in seen:
+                        seen.add(g.index); stack.append(g)
+        isl.append(comp)
+    big = max(len(c) for c in isl)
+    # the feet and claws are islands too (failed attempt: size + height alone deleted the feet): only islands whose
+    # vertices are mostly skinned to the Hips qualify
+    def on_hips(c):
+        vs = {v.index for f in c for v in f.verts}
+        return sum(1 for i in vs if vdom[i] == 'Hips') > 0.6 * len(vs)
+    rem = [c for c in isl if len(c) < 0.05 * big and max(v.co.z for f in c for v in f.verts) < 0.6 and on_hips(c)]
+    kill = [f for c in rem for f in c]
+    n_isl = len(rem)
+    ks = set(kill)
+    heel = [f for f in bm_.faces if f not in ks and all(v.co.z < 0.45 and v.co.y > 0.34 and vdom[v.index] == 'Hips' for v in f.verts)]
+    bmesh.ops.delete(bm_, geom=kill + heel, context='FACES_ONLY')
+    bm_.to_mesh(me); bm_.free(); me.update()
+    uvl = me.uv_layers.active.data
+    print('CAPE V3 floor remnants deleted: islands', n_isl, 'faces', len(kill), '+ heel faces on Hips', len(heel), 'of', len(isl), 'islands')
+
 # ---- cape bones: 7 chains x 5 bones under Spine2, along the sheet
 NC, NS = (9, 8) if V3 else (7, 5)
 bpy.context.view_layer.objects.active = arm

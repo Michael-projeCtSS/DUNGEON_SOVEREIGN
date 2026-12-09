@@ -49,6 +49,8 @@ namespace DungeonSovereign.EditorTools
             if (!AssetDatabase.IsValidFolder(Library.TrimEnd('/'))) return new List<AnimationClip>();
             return AssetDatabase.FindAssets("t:AnimationClip", new[] { Library.TrimEnd('/') })
                 .Select(AssetDatabase.GUIDToAssetPath).Distinct()
+                // U04 trial = the CC0 Quaternius libraries only; Mixamo (U09, local-only licence) has its own catalogue
+                .Where(p => !p.Contains("/Mixamo/"))
                 .SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>())
                 .Where(c => !c.name.StartsWith("__preview__") && c.isHumanMotion).ToList();
         }

@@ -1,0 +1,95 @@
+{
+ "archives": 15,
+ "single_files": 16,
+ "libraries": [
+  "KayKit Character Animations 1.1",
+  "KinemIQ Free Animations",
+  "Mixamo",
+  "Quaternius UAL 1 Standard",
+  "Quaternius UAL 2 Standard"
+ ],
+ "packs": 16,
+ "clips_total": 713,
+ "clips_unique": 611,
+ "motions_unique_est": 547,
+ "motions_unique_method": "unique by motion fingerprint, minus KinemIQ re-exports and UAL _RM variants",
+ "duplicates": 102,
+ "scan_errors": 3,
+ "by_category": {
+  "Locomotion": 166,
+  "Combat locomotion": 63,
+  "One-handed weapon": 62,
+  "Sword and shield": 50,
+  "Two-handed weapon": 47,
+  "Social": 39,
+  "Stealth": 32,
+  "Hit reactions": 32,
+  "Spellcasting": 28,
+  "Death": 26,
+  "Creature movement": 26,
+  "Bow": 18,
+  "Axe": 8,
+  "Knockback": 6,
+  "Dual wield": 5,
+  "Healing": 2,
+  "Summoning": 1
+ },
+ "by_weapon": {
+  "none": 297,
+  "magic": 69,
+  "sword_shield": 56,
+  "greatsword": 51,
+  "axe": 49,
+  "bow": 46,
+  "sword": 31,
+  "unarmed": 12
+ },
+ "by_library": {
+  "Mixamo": 300,
+  "KayKit Character Animations 1.1": 162,
+  "Quaternius UAL 2 Standard": 61,
+  "Quaternius UAL 1 Standard": 52,
+  "KinemIQ Free Animations": 36
+ },
+ "by_license": {
+  "Adobe Mixamo terms": 300,
+  "CC0-1.0": 275,
+  "CC0-1.0 (motion from Quaternius UAL)": 36
+ },
+ "by_class": {
+  "all": 297,
+  "Warrior": 187,
+  "Paladin": 138,
+  "Shaman": 118,
+  "Mage": 69,
+  "Warlock": 69,
+  "Priest": 69,
+  "Druid": 69,
+  "Death Sovereign": 51,
+  "Hunter": 46,
+  "Rogue": 43,
+  "Monk (proposal)": 12
+ },
+ "by_family": {
+  "humanoid": 600,
+  "cinematic": 39,
+  "undead": 20,
+  "creature": 13,
+  "humanoid_female": 10
+ },
+ "fps": {
+  "60.0": 332,
+  "30.0": 381
+ },
+ "root_motion": 185,
+ "loops": 163,
+ "cinematic": 64,
+ "skeleton_families": {
+  "mixamo": 332,
+  "quaternius_universal": 381
+ },
+ "missing_categories": [
+  "Crossbow",
+  "Staff"
+ ]
+}

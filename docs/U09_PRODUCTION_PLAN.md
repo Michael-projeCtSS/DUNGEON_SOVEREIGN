@@ -106,3 +106,22 @@ Tory niezależne biegną równolegle w ramach zasobów, z jednym ciężkim zadan
 - U09I moby;
 - U09J legendy;
 - U09K modularność.
+
+## Kontynuacja U09 (09.12.2026): kolejność po decyzjach właściciela
+- **P0:**
+  - Animation Factory (inwentaryzacja `.local/anim_sources/`, katalog, import);
+  - DS z profesjonalnymi animacjami, peleryna Unity Cloth, miecz i IK;
+  - Quality Gate DS / Warrior / Mage w Play Mode;
+  - poprawiona scena tronowa z głosem B (PL/EN w Unity);
+  - wykończenie środowisk GD-ENV-001..004.
+- **P1:**
+  - połączony dungeon (Dungeon Architect);
+  - legendy (Król Wojownik, Wódz Żywiołów, Pradawny Czarnoksiężnik, Wygnany Łowca);
+  - rodzina nieumarłych (moby i elity);
+  - modularne wyposażenie;
+  - poprawki ras;
+  - rozszerzenie AvatarTPose per rodzina anatomiczna.
+- **P2:** głosy, dialogi, muzyka (shuffle bag, crossfade, ducking), VFX, katalog cinematic.
+- **Przed zamknięciem:**
+  - regresja, profilowanie (scenariusze 1–10), samodzielny build Windows;
+  - raport (Animation Factory, walidator spójności), COST_TRACKING, ZIP-y, Mr. Mak, HANDOFF.

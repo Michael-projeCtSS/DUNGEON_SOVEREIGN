@@ -2884,13 +2884,33 @@
   },
   {
    "id": "U09-DS-RIG-V3",
-   "version": 3,
+   "version": 4,
    "status": "art_review_required",
    "approved": false,
-   "source": "U09-DS-RIG v1 + peleryna V3 (tools/blender/u09_ds_cape.py --cape-v3 1, po REJECT_ART v2): wolno zwisająca draperia zamiast powłoki leżącej 1,6 cm nad ciałem (owinięcie ±82°, promień nie maleje w dół, rozszerzenie poniżej bioder, brzeg 12 cm nad podłogą), 9 łańcuchów x 8 kości; stara skorupa wciągnięta aż do podłogi, pajęczyna między nogami usunięta (2853 ściany). Avatar: referencja w pozie T (AvatarTPose).",
+   "source": "U09-DS-RIG v1 + peleryna V3 (tools/blender/u09_ds_cape.py --cape-v3 1, po REJECT_ART v2): wolno zwisająca draperia zamiast powłoki leżącej 1,6 cm nad ciałem (owinięcie ±82°, promień nie maleje w dół, rozszerzenie poniżej bioder, brzeg 12 cm nad podłogą), 9 łańcuchów x 8 kości; stara skorupa wciągnięta aż do podłogi, pajęczyna między nogami usunięta (2853 ściany). Avatar: referencja w pozie T (AvatarTPose). V4 (kontynuacja U09): usunięte resztki przy podłodze przypięte do bioder (złoty ornament za prawą piętą, 97 wysp odłamków starej skorupy, 50 ścian za piętą); stopy nienaruszone (pierwsza wersja reguły usunęła stopy, odrzucona: reports/U09/unity/ds_anim_v2/failed/).",
    "output": "Unity Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v3_Rig.fbx, T_DS_Cape_v3_BaseColor.png, M_DS_Cape_v3.mat; PF_U09_DeathSovereign_v3_Rig; PF_U09_DeathSovereign_v3 (wariant A: CapeChain); PF_U09_DeathSovereign_v3_ClothB (wariant B: Unity Cloth, CapeClothRig)",
    "license": "Pochodna U08-DS-V1 (FLUX.1 Schnell Apache-2.0 + TRELLIS.2 MIT, lokalnie); kod własny; Unity Cloth = moduł wbudowany; koszt 0 PLN",
    "note": "Model źródłowy nienaruszony. Porównanie A/B: reports/U09/data/cape_v3_ab.json, filmy reports/U09/unity/cape_v3/. Rekomendacja techniczna: B. Wymaga decyzji właściciela (ACCEPT_ART tylko właściciel)."
+  },
+  {
+   "id": "U09-ANIM-LIBRARY",
+   "version": 1,
+   "status": "technical",
+   "approved": false,
+   "source": "Animation Factory U09: 15 archiwów właściciela w .local/anim_sources (Quaternius UAL1/UAL2 Standard, KayKit Character Animations 1.1, KinemIQ, paczki i pojedyncze pliki Mixamo), CRC OK, rozpakowane do .local/anim_work/extracted bez zmiany oryginałów; skan Blender 389 FBX (tools/anim_factory/scan_fbx.py), katalog tools/anim_factory/build_catalog.py: 713 klipów, 611 unikalnych odcisków ruchu, 102 duplikaty, ~547 unikalnych ruchów po odjęciu reeksportów KinemIQ i wariantów UAL _RM.",
+   "output": "art/animation_catalog.json, .csv, _summary.json; Unity Assets/DungeonSovereign/Art/Animation/Library/ (gitignorowane, 202 FBX Humanoid, wszystkie avatary poprawne; instalacja: python tools/anim_factory/install_library.py)",
+   "license": "Quaternius UAL1/UAL2, KayKit, KinemIQ: CC0. Mixamo (Adobe): użycie w grze dozwolone, bez redystrybucji surowych plików, więc surowe i pochodne klipy Mixamo tylko lokalnie (nie w publicznym repozytorium). Koszt 0 PLN.",
+   "note": "Brakujące kategorie: kusza, kostur (staff). Katalog zawiera wyłącznie metadane."
+  },
+  {
+   "id": "U09-DS-ANIM-V2",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "Death Sovereign V2: kontroler AC_U09_DS_V2 (24 stany, nazwy zgodne z BossIntroSequence) z klipów Mixamo Great Sword Pack / Pro Magic / pojedynczych (lustrzane odbicie: miecz w lewej dłoni jak w koncepcie), blend lokomocji z prędkości klipów (chód 1,64 m/s, bieg 5,86 m/s), RootMotionPolicy per stan, chwyt miecza wyliczony ze szkieletu źródłowego (oś miecza z dwuręcznych klatek źródła, krzywa wagi drugiej dłoni per stan), tryb Rest (miecz wbity obok przy mowie/rozkazach/przywołaniu), peleryna Unity Cloth (wariant B).",
+   "output": "Unity Animation/U09/AC_U09_DS_V2.controller; Prefabs/Characters/Unique/PF_U09_DeathSovereign_v3_Anim.prefab; reports/U09/unity/ds_anim_v2/ds_v2_reel_4view.mp4",
+   "license": "Kod własny; klipy jak U09-ANIM-LIBRARY (Mixamo: lokalnie, bez redystrybucji); koszt 0 PLN",
+   "note": "Kontroler wymaga lokalnie zainstalowanej biblioteki (install_library.py). ACCEPT_ART tylko właściciel."
   }
  ]
 }

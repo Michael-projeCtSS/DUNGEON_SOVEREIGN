@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b57306db759f17b45a11f6142c56a35a, type: 3}
+  m_Name: AnimationCatalog_Library
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Animation.AnimationCatalog
+  entries:
+  - motion: Idle
+    clip: {fileID: 1532177651469301551, guid: f068fb9ece07fd5479826b2f76fff4fa, type: 3}
+    sourceClip: Armature|Swim_Idle_Loop
+    library: Quaternius UAL1 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
+  - motion: Walk
+    clip: {fileID: -7003542030617561338, guid: f068fb9ece07fd5479826b2f76fff4fa, type: 3}
+    sourceClip: Armature|Walk_Loop
+    library: Quaternius UAL1 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
+  - motion: Run
+    clip: {fileID: -8815886378510225334, guid: f068fb9ece07fd5479826b2f76fff4fa, type: 3}
+    sourceClip: Armature|Jog_Fwd_Loop
+    library: Quaternius UAL1 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
+  - motion: Attack1H
+    clip: {fileID: 7400775424482280638, guid: 89409e0a03db4654ba0f7c8d43654304, type: 3}
+    sourceClip: Armature|Sword_Regular_A_Rec
+    library: Quaternius UAL2 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
+  - motion: Attack2H
+    clip: {fileID: 1678460618773446439, guid: 89409e0a03db4654ba0f7c8d43654304, type: 3}
+    sourceClip: Armature|Sword_Regular_Combo
+    library: Quaternius UAL2 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
+  - motion: CastOffense
+    clip: {fileID: -5255406209399062677, guid: f068fb9ece07fd5479826b2f76fff4fa, type: 3}
+    sourceClip: Armature|Spell_Simple_Shoot
+    library: Quaternius UAL1 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
+  - motion: CastHeal
+    clip: {fileID: 3732886095724451988, guid: f068fb9ece07fd5479826b2f76fff4fa, type: 3}
+    sourceClip: Armature|Spell_Simple_Idle_Loop
+    library: Quaternius UAL1 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
+  - motion: Hit
+    clip: {fileID: -245273357908900549, guid: f068fb9ece07fd5479826b2f76fff4fa, type: 3}
+    sourceClip: Armature|Hit_Chest
+    library: Quaternius UAL1 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
+  - motion: Death
+    clip: {fileID: 3532616527226485280, guid: f068fb9ece07fd5479826b2f76fff4fa, type: 3}
+    sourceClip: Armature|Death01
+    library: Quaternius UAL1 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
+  - motion: Block
+    clip: {fileID: 5047704512850479675, guid: 89409e0a03db4654ba0f7c8d43654304, type: 3}
+    sourceClip: Armature|Sword_Block
+    library: Quaternius UAL2 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
+  - motion: Interact
+    clip: {fileID: -2328835098782832033, guid: f068fb9ece07fd5479826b2f76fff4fa, type: 3}
+    sourceClip: Armature|Interact
+    library: Quaternius UAL1 Standard
+    license: CC0 1.0 (verify LICENSE in the downloaded zip)
+    status: 1
+    notes: 
