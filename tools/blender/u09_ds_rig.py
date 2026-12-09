@@ -223,6 +223,8 @@ for v in ds.data.vertices:
             g.weight /= s
 unweighted = sum(1 for v in ds.data.vertices if not v.groups)
 print('UNWEIGHTED', unweighted, 'of', len(ds.data.vertices))
+if 'cape' in opt:   # U09 cape rework: independent cape mesh + bones, body shell closed (tools/blender/u09_ds_cape.py)
+    exec(compile((Path(__file__).resolve().parent / 'u09_ds_cape.py').read_text(encoding='utf-8'), 'u09_ds_cape.py', 'exec'))
 
 bpy.data.objects.remove(proxy, do_unlink=True)
 am = ds.modifiers.new('Armature', 'ARMATURE'); am.object = arm
@@ -255,6 +257,8 @@ if 'overlay' in opt:
 
 bpy.ops.object.select_all(action='DESELECT')
 arm.select_set(True); ds.select_set(True)
+if 'cape' in opt:
+    CAPE_OBJ.select_set(True)
 out_p.parent.mkdir(parents=True, exist_ok=True)
 bpy.ops.export_scene.fbx(filepath=str(out_p), use_selection=True, axis_forward='Z', axis_up='Y', add_leaf_bones=False, bake_anim=False,
                          mesh_smooth_type='FACE', path_mode='COPY', embed_textures=False, apply_scale_options='FBX_SCALE_ALL')

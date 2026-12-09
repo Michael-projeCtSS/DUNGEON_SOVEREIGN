@@ -204,3 +204,36 @@ Decyzje techniczne wykonawcy (odwracalne, U09 kolejka B i sceny):
 - LOD monumentów: wbudowany Mesh LOD Unity 6 (`ModelImporter.generateMeshLods`), 13–14 poziomów w jednej siatce, bez osobnych prefabów LOD.
 - Lód NK v2: nieregularne kryształy z kamiennym korzeniem i półprzezroczysty materiał URP (v1 heksagonalne pręty, nieprzezroczyste — odrzucone wewnętrznie jako sztuczne).
 - Skala lokacji: etykiety wymiarów z plansz (posągi 120 m, szczyt bramy 220 m) traktowane jako nastrój; skala grywalna: posągi Bramy 37 m, brama 35 × 36 m, posągi ~20× wzrostu bohatera.
+
+### U09 · decyzje właściciela (09.12.2026, addendum „Character Quality, Rigging & Production Continuation”)
+- U09 trwa; **U10 nie rozpoczynać**.
+- **DS-CAPE: REWORK (wysoki priorytet).** Peleryna zlana z ciałem nie jest rozwiązaniem produkcyjnym.
+  - Oddzielić lub odtworzyć pelerynę jako osobny model w istniejącym stylu i teksturach; uzupełnić odsłonięte powierzchnie ciała.
+  - Niezależne kości peleryny, wagi, secondary motion, ograniczenie przenikania.
+  - Sprawdzić stany idle, walk, run, attack, cast, hit, sit i stand.
+  - Źródło nienaruszone. Rozwiązanie „smug” (reguła bocznych paneli) odrzucone.
+  - Gameplay: kości. Symulacja tkaniny: opcja dla cinematiców.
+- **DS-SWORD: REWORK (wysoki priorytet).**
+  - Miecz jako niezależna sztywna geometria; pivot w chwycie; socket; poprawna orientacja; kontakt dłoni.
+  - Drugi punkt chwytu, two-handed IK, zmiana chwytu zależnie od animacji, brak przenikania, możliwość niezależnej animacji broni.
+  - Regenerować sam miecz tylko przy wadliwej geometrii. Nie regenerować całego DS bez uzasadnienia.
+- **DS-BOSS-ANIMATIONS: PRODUCE.** Klipy UndeadMale to tylko tymczasowy punkt wyjścia; nie przyspieszać ich i nie przedstawiać jako dedykowanych.
+  - Lista: majestatyczny idle, ciężki marsz, miecz oparty o posadzkę, podniesienie miecza, ataki dwuręczne, postawa bojowa, przywołanie nieumarłych, magia lodu i dusz, aura, siedzenie na tronie, wstawanie, przemowa, zwycięstwo, porażka.
+- **HUMANMALE-LEG: ACCEPT_TECH_PENDING_REVIEW.** Diagnoza (artefakt podglądu edytora) przyjęta. Rigu nie zmieniać. Zachować nagranie; dodać powtarzalny test regresji idle, walk i run.
+- **LEGENDS / MOBS / ELITES: PRODUCE.**
+  - Legendy (oryginalne archetypy, bez nazw, wyglądu i IP Warcrafta): Król Wojownik, Wódz Żywiołów, Pradawny Czarnoksiężnik, Wygnany Łowca (mężczyzna, antybohater).
+  - Moby: szkielet wojownik, szkielet łucznik, ghoul, nieumarły mag, nekromanta, duch, rycerz śmierci, gargulec, abominacja, kamienny kolos.
+  - Legendy i moby mogą mieć stałe modele z wyposażeniem. Pełna modularność dotyczy symulowanych bohaterów MMORPG.
+  - Trzy strony świata: Przymierze, Horda, Crypt Lords. Legendy nie są osobną frakcją.
+- **CLASS-FRAMEWORK: DESIGN ONLY (GDD).**
+  - Klasy: Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock, Druid. Death Knight, Demon Hunter i Monk to propozycje rozszerzenia.
+  - Każda klasa: specjalizacje, talenty, zasoby, zdolności, rotacje AI, preferowane wyposażenie i BiS.
+  - Systemu walki teraz nie implementować.
+- **ENV:** relief Bramy, emblematy Mostu i Ossuarium, klify i dolne poziomy, atmosfera, wykończenie, światło, przerwa NavMesh 0,75 m, połączenie lokacji w jeden reprezentatywny dungeon.
+- **AUDIO:** profil B DS w scenie tronu; demo: wstanie z tronu, kwestia, aktywacja mocy, muzyka. Kontynuować głosy legend i ras PL/EN.
+- **CINEMATIC-READINESS:** trailera teraz nie produkować. Zachowywać źródła wysokiej jakości (modele, tekstury, rigi, animacje, niezależną geometrię ruchomych elementów) do wspólnego użycia w gameplayu i cinematicach.
+- **Raport końcowy U09 wymaga dodatkowo:**
+  - przed/po miecza i peleryny; filmy DS; demo broni dwuręcznej i peleryny; nagranie HumanMale;
+  - nowe postaci i moby; porównania 4 lokacji z planszami GD; demo modularności bohaterów;
+  - wydajność dla 5 i 40 jednostek; testy regresji Unity; samodzielny build;
+  - SESSION_BOOTSTRAP; pełna paczka ZIP.

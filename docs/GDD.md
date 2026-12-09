@@ -53,3 +53,26 @@ Prezentacja: pełne 3D, dynamiczna kamera strategiczna 2.5D z obrotem (ustalenia
 
 ## U08 · skala i Vertical Slice
 Lochy mają skalę instancji MMORPG: korytarze 6–12 m, komnaty walki 15–30 m, hale 30–60 m, areny bossów 35–80 m, sklepienia 15–40 m (wartości robocze do testów w Unity). Siatka 2 m pozostaje jednostką konstrukcyjną. Pierwszy reprezentatywny loch: **Nekropolia Wiecznej Śmierci** (wejście, hala pierwszego starcia, most nad przepaścią, komnata rytualna, królewska krypta, sala tronowa Death Sovereigna, przestrzenie boczne).
+
+## U09 · ramy klas i specjalizacji bohaterów MMORPG (decyzja właściciela, 09.12.2026; DESIGN ONLY)
+Symulowani bohaterowie (MODULAR_HERO) mają pełnoprawne klasy i specjalizacje. Mechanicznie wzorujemy się na klasycznym MMORPG; nazwy zdolności, talentów, przedmiotów i wygląd są oryginalne.
+
+**Klasy podstawowe:** Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock, Druid.
+
+**Propozycje rozszerzenia (niezatwierdzone):** Death Knight, Demon Hunter, Monk.
+
+Każda klasa docelowo ma te same składniki, jako dane (ScriptableObject), niezależne od UI:
+- **Specjalizacje.** 2–4 na klasę, rola: tank, healer lub DPS (melee albo ranged).
+- **Zasób.** Np. furia, mana, energia, skupienie; tempo generacji i zużycia.
+- **Zdolności.** Rdzeń rotacji, cooldowny, kontrola tłumu, ochrona, ruch.
+- **Talenty.** Wybory w drzewie lub wierszach; wpływ na rotację i ryzyko.
+- **Rotacja AI.** Priorytety deterministyczne dla symulacji. Poziom umiejętności gracza-NPC zmienia błędy, opóźnienia i reakcję na mechaniki.
+- **Preferowane wyposażenie.** Typ pancerza, typ broni, priorytety statystyk, listy BiS na poziom lochu.
+
+Wymagania dla produkcji assetów (już teraz):
+- **Pancerz.** Zestawy według typu pancerza (cloth, leather, mail, plate) dla każdej rasy i płci MODULAR_HERO.
+- **Broń.** Każda broń ma pivot w chwycie, socket i ewentualny drugi punkt chwytu (broń dwuręczna, kostury, łuki). Lista typów: miecz 1H/2H, topór 1H/2H, buzdygan 1H/2H, sztylet, włócznia lub drzewce, kostur, różdżka, łuk, kusza, broń palna (opcjonalnie), tarcza, przedmiot do drugiej ręki.
+- **Animacje.** Zestawy według stylu broni (1H + tarcza, 2H, dual wield, łuk, kostur lub caster, pięści) i stany wspólne. Klasy dzielą zestawy według stylu.
+- **Efekty.** Szkoła magii zdolności (ogień, mróz, arkana, cień, natura, światło, żywioły, fel) określa paletę VFX i dźwięku.
+
+Systemu walki i talentów nie implementujemy w U09. Implementacja zacznie się po vertical slice, decyzją właściciela.

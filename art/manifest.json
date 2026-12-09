@@ -2851,6 +2851,26 @@
    "output": "Unity Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v1_Rig.fbx, PF_U09_DeathSovereign_v1_Rig, PF_U09_DeathSovereign_v1_Rig_Armed (Socket_Weapon_Main na LeftHand)",
    "license": "Pochodna U08-DS-V1 (FLUX.1 Schnell Apache-2.0 + TRELLIS.2 MIT, lokalnie); szkielet i klipy z U03F UndeadMale (własne); koszt 0 PLN",
    "note": "UNIQUE_FIXED; kontroler AC_U03F_UndeadMale (Idle/Walk/Run/Attack/Cast/Hit/Death). Peleryna zlana z siatką TRELLIS — fałduje przy uniesieniu ramion; pełna jakość wymaga osobnej siatki peleryny. Nieudana próba: failed_side_cape_rule.png."
+  },
+  {
+   "id": "U09-DS-GREATSWORD-V2",
+   "version": 2,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "Proceduralna rekonstrukcja miecza DS według koncepcji DS3-FINAL (tools/blender/u09_ds_greatsword.py); oryginalny miecz z siatki TRELLIS miał dziury, poszarpane krawędzie i szczątkową rękojeść",
+   "output": "Unity Art/Characters/Unique/DeathSovereign/Greatsword/SM_DS_Greatsword_v2.fbx (73 152 tris, 2,58 m, osobne obiekty na materiał, pivot w głównym chwycie, empties Grip_Main/Grip_Off/Tip/Guard/Pommel), PF_U09_DS_Greatsword_v2",
+   "license": "Własne (generator Blender Python, 0 PLN); runy abstrakcyjne, bez liter i cudzych znaków",
+   "note": "Sztywna, niezależna geometria; WeaponGrip.cs: gniazdo w LeftHand, drugi punkt chwytu, IK dwóch rąk, tryby OneHand/TwoHand/Planted/Free per stan Animatora, ochrona przed wejściem w podłogę."
+  },
+  {
+   "id": "U09-DS-RIG-V2",
+   "version": 2,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "U09-DS-RIG v1 + przebudowa peleryny (tools/blender/u09_ds_cape.py przez u09_ds_rig.py --cape): nowa, niezależna siatka peleryny z raycastu wokół osi ciała, tekstura wypieczona z oryginału (fałdy zachowane, pancerz przemalowany kolorem tkaniny), poszarpany brzeg alpha-clip; stara skorupa peleryny ściągnięta na kapsuły ciała; tkanina zwisająca z ramion płynnie przepisana na biodra/uda (wygładzony współczynnik, bez twardej granicy); 7 łańcuchów x 5 kości Cape_C* pod Spine2",
+   "output": "Unity Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v2_Rig.fbx, T_DS_Cape_v2_BaseColor.png, M_DS_Cape_v2.mat; PF_U09_DeathSovereign_v2_Rig, PF_U09_DeathSovereign_v2 (peleryna + miecz v2 + WeaponGrip + CapeSpring)",
+   "license": "Pochodna U08-DS-V1 (FLUX.1 Schnell Apache-2.0 + TRELLIS.2 MIT, lokalnie); kod własny; koszt 0 PLN",
+   "note": "Model źródłowy nienaruszony. CapeSpring.cs: Verlet + kapsuły ciała + podłoga, sztywność malejąca ku dołowi. Znane: krawędź boczna przy barku lekko unosi się z ramieniem w Cast (oryginalna geometria powyżej dłoni, celowo nieruszana)."
   }
  ]
 }

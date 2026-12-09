@@ -45,6 +45,57 @@ public static class U09DS
         return $"avatar valid={avatar?.isValid} human={avatar?.isHuman} controller={ctrl} -> {Prefab}";
     }
 
+
+    public const string PrefabV2 = "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U09_DeathSovereign_v2_Rig.prefab";
+
+    /// v2: body with the old cape shell closed + independent cape mesh (DS_Cape) on 7x5 Cape_C bones (u09_ds_rig.py --cape),
+    /// cape material (alpha-clipped tattered hem, two-sided), CapeSpring secondary motion, DS controller.
+    public static string RigV2()
+    {
+        AssetDatabase.Refresh();
+        string fbx = Dir + "SK_DeathSovereign_v2_Rig.fbx", tex = Dir + "T_DS_Cape_v2_BaseColor.png";
+        var ti = (TextureImporter)AssetImporter.GetAtPath(tex);
+        ti.sRGBTexture = true; ti.alphaIsTransparency = true; ti.alphaSource = TextureImporterAlphaSource.FromInput; ti.mipmapEnabled = true;
+        ti.maxTextureSize = 1024; ti.SaveAndReimport();
+        var mi = (ModelImporter)AssetImporter.GetAtPath(fbx);
+        mi.animationType = ModelImporterAnimationType.Human; mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+        mi.importAnimation = false; mi.materialImportMode = ModelImporterMaterialImportMode.None; mi.importCameras = mi.importLights = false;
+        var src = (ModelImporter)AssetImporter.GetAtPath("Assets/DungeonSovereign/Art/Characters/U03F/UndeadMale/SK_UndeadMale.fbx");
+        var hd = src.humanDescription;
+        var names = new HashSet<string>(AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Transform>().Select(t => t.name));
+        hd.human = hd.human.Where(h => names.Contains(h.boneName)).ToArray();
+        hd.skeleton = new SkeletonBone[0];
+        mi.humanDescription = hd;
+        mi.SaveAndReimport();
+        var avatar = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Avatar>().FirstOrDefault();
+        string capeMatPath = Dir + "M_DS_Cape_v2.mat";
+        var capeMat = AssetDatabase.LoadAssetAtPath<Material>(capeMatPath);
+        if (capeMat == null) { capeMat = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(capeMat, capeMatPath); }
+        capeMat.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(tex)); capeMat.SetColor("_BaseColor", Color.white);
+        capeMat.SetFloat("_AlphaClip", 1); capeMat.EnableKeyword("_ALPHATEST_ON"); capeMat.SetFloat("_Cutoff", 0.5f);
+        capeMat.SetFloat("_Cull", 0); capeMat.doubleSidedGI = true;                 // two-sided cloth
+        capeMat.SetFloat("_Smoothness", 0.18f); capeMat.SetFloat("_Metallic", 0f);
+        capeMat.renderQueue = (int)RenderQueue.AlphaTest; EditorUtility.SetDirty(capeMat);
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(fbx));
+        PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+        go.name = "PF_U09_DeathSovereign_v2_Rig";
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(Dir + "M_DeathSovereign_v1_NoSword.mat");
+        int capeR = 0;
+        foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>())
+        {
+            bool cape = r.name.Contains("Cape"); capeR += cape ? 1 : 0;
+            r.sharedMaterial = cape ? capeMat : mat; r.updateWhenOffscreen = false; r.quality = SkinQuality.Bone4;
+        }
+        var an = go.GetComponent<Animator>() ?? go.AddComponent<Animator>();
+        an.avatar = avatar; an.applyRootMotion = false;
+        an.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/DungeonSovereign/Animation/U09/AC_U09_DeathSovereign.controller");
+        var cs = go.AddComponent<DungeonSovereign.Characters.CapeSpring>();
+        cs.body = DungeonSovereign.Characters.CapeSpring.DefaultBody();
+        int capeBones = go.GetComponentsInChildren<Transform>().Count(t => t.name.StartsWith("Cape_C"));
+        PrefabUtility.SaveAsPrefabAsset(go, PrefabV2); Object.DestroyImmediate(go);
+        return $"avatar valid={avatar?.isValid} human={avatar?.isHuman} cape renderers={capeR} cape bones={capeBones} -> {PrefabV2}";
+    }
+
     /// Game path (Animator + controller, Play + Update), 4 phases per state, front-3/4 and side, one contact sheet per view.
     public static string Sheet()
     {

@@ -1,0 +1,513 @@
+"""U09 · Death Sovereign cape rework, executed inside tools/blender/u09_ds_rig.py (exec with its globals) when the
+rig script gets --cape <out_dir> --cape-tex <T_DeathSovereign_v0_BaseColor.png>.
+
+The TRELLIS body has the cape fused into one shell with the back and the legs, so skin weights alone cannot let it
+move like cloth. This module:
+  1. FINDS the cape surface: rays cast inward toward the body axis on a (theta, z) grid around the back, against the
+     torso/hip/leg faces only (arms, head excluded). A hit counts as cape when it hangs clear of the legs, lies behind
+     the back plane or has the cape's warm colour; the hem per column is where the cape run ends.
+  2. BUILDS a new, independent cape: a clean grid sheet over the smoothed hits (+1.5 cm), UV = grid, with its own
+     base-colour texture sampled from the original texture at the ray hits (holes filled from neighbours), so the
+     style and the painted folds of the original are kept. The source model file is never modified.
+  3. CLOSES the body: vertices of the old cape shell are pulled inward onto the torso/leg capsules (no holes, no
+     open back), re-weighted to those bones, and their UVs moved onto a dark armour texel (hidden under the cape).
+  4. RIGS the cape: 7 chains x 5 bones (Cape_C<c>_<k>) under Spine2; weights interpolate between neighbouring chains
+     and along the chain, the top rows blend into Spine2 so the cape is pinned under the pauldrons.
+In Unity the chains are driven at runtime by DungeonSovereign.Characters.CapeSpring (verlet springs + body capsules).
+"""
+import colorsys
+import math
+
+import bmesh
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+CAPE_OUT = Path(opt['cape']).resolve()
+CAPE_OUT.mkdir(parents=True, exist_ok=True)
+TEX = bpy.data.images.load(str(Path(opt['cape-tex']).resolve()))
+TW, TH = TEX.size
+TPX = np.array(TEX.pixels[:], dtype=np.float32).reshape(TH, TW, TEX.channels)[:, :, :3]
+
+me = ds.data
+NAMES = [g.name for g in ds.vertex_groups]
+gidx = {n: i for i, n in enumerate(NAMES)}
+
+
+def dom(v):
+    return NAMES[max(v.groups, key=lambda g: g.weight).group] if v.groups else ''
+
+
+# 0. RELEASE the hanging cloth remnant from the arms. The TRELLIS skin binds the cloth that falls from the arms down to
+#    the shins (about 2,500 verts below the fists) to the arm bones, so a raised arm lifts it as a long flap. These verts
+#    are blended to the hips / thighs / shins of their side like a skirt. The release factor depends on the distance from
+#    the wrist and the height under the fist, and it is smoothed over the mesh (Laplacian), so there is no hard weight
+#    boundary (the hard side-cape reassignment tore the geometry into streaks: failed_side_cape_rule.png).
+ARMISH = [i for i, n in enumerate(NAMES) if any(k in n for k in ('Arm', 'Hand', 'Shoulder'))]
+ARMSET = set(ARMISH)
+HANDS = {'Left': J('LeftHand'), 'Right': J('RightHand')}
+SEGS = {side: [('Hips', J('Hips'), J('Spine')), (side + 'UpLeg', J(side + 'UpLeg'), J(side + 'Leg')),
+               (side + 'Leg', J(side + 'Leg'), J(side + 'Foot'))] for side in ('Left', 'Right')}
+
+
+def _segd(p, a, b):
+    ab = b - a
+    t = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-9)))
+    return (p - (a + ab * t)).length
+
+
+def _sstep(a, b, x):
+    t = max(0.0, min(1.0, (x - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+NV = len(me.vertices)
+rel = np.zeros(NV, np.float32)
+for v in me.vertices:
+    aw = sum(g.weight for g in v.groups if g.group in ARMSET)
+    if aw < 0.05:
+        continue
+    p = v.co
+    dh = min((p - h).length for h in HANDS.values())
+    under = min(h.z for h in HANDS.values()) - p.z
+    rel[v.index] = _sstep(0.16, 0.34, dh) * _sstep(0.06, 0.26, under)
+nbr = [[] for _ in range(NV)]
+for e in me.edges:
+    a, b = e.vertices
+    nbr[a].append(b); nbr[b].append(a)
+for _ in range(8):                                   # smooth the factor across the surface (no seams)
+    nxt = rel.copy()
+    acc = np.zeros(NV, np.float32); cnt = np.zeros(NV, np.float32)
+    for i, ns in enumerate(nbr):
+        if ns:
+            acc[i] = rel[ns].sum(); cnt[i] = len(ns)
+    has = cnt > 0
+    nxt[has] = 0.5 * rel[has] + 0.5 * acc[has] / cnt[has]
+    rel = nxt
+released = 0
+for v in me.vertices:
+    f = float(rel[v.index])
+    old = {g.group: g.weight for g in v.groups}
+    aw = sum(w for gi_, w in old.items() if gi_ in ARMSET)
+    if f < 0.02 or aw < 0.02:
+        continue
+    side = 'Left' if v.co.x > 0 else 'Right'
+    ds_ = [(n, _segd(v.co, a, b)) for n, a, b in SEGS[side]]
+    inv = [(n, 1.0 / max(d, 0.05) ** 2) for n, d in ds_]
+    tot = sum(w for _, w in inv)
+    move = aw * f                                    # weight taken from the arm chain
+    new = {gi_: (w * (1 - f) if gi_ in ARMSET else w) for gi_, w in old.items()}
+    for n, w in inv:
+        if n in gidx:
+            new[gidx[n]] = new.get(gidx[n], 0.0) + move * w / tot
+    s_ = sum(new.values()) or 1.0
+    for gi_, w in new.items():
+        if w / s_ < 0.005:
+            ds.vertex_groups[gi_].remove([v.index])
+        else:
+            ds.vertex_groups[gi_].add([v.index], w / s_, 'REPLACE')
+    released += 1
+print('CAPE released arm cloth verts', released)
+
+
+BODY = {'Hips', 'Spine', 'Spine1', 'Spine2', 'LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg'}
+ARMLIKE = ('Shoulder', 'Arm', 'Hand', 'Head', 'Neck')
+vdom = [dom(v) for v in me.vertices]
+keep_face = [p.index for p in me.polygons if not any(any(a in vdom[i] for a in ARMLIKE) for i in p.vertices)]
+verts = [v.co.copy() for v in me.vertices]
+polys = [list(me.polygons[i].vertices) for i in keep_face]
+bvh = BVHTree.FromPolygons(verts, polys)
+uvl = me.uv_layers.active.data
+
+AXIS_Y = J('Spine1').y
+Z_TOP = J('Neck').z - 0.16
+Z_BOT = 0.04
+TMAX = math.radians(104)
+NT, NZ = 44, 56
+legseg = [(J(s + a), J(s + b), r) for s in ('Left', 'Right') for a, b, r in (('UpLeg', 'Leg', 0.20), ('Leg', 'Foot', 0.17))]
+
+
+def seg_dist(p, a, b):
+    ab = b - a
+    t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
+    return (p - (a + ab * t)).length
+
+
+def tex_at(face_local, p):
+    """Base colour of the original at point p on kept face index face_local (barycentric over its first triangle fan)."""
+    poly = me.polygons[keep_face[face_local]]
+    li = list(poly.loop_indices)
+    vs = [verts[i] for i in poly.vertices]
+    best = None
+    for k in range(1, len(vs) - 1):
+        a, b, c = vs[0], vs[k], vs[k + 1]
+        v0, v1, v2 = b - a, c - a, p - a
+        d00, d01, d11, d20, d21 = v0.dot(v0), v0.dot(v1), v1.dot(v1), v2.dot(v0), v2.dot(v1)
+        den = d00 * d11 - d01 * d01
+        if abs(den) < 1e-14:
+            continue
+        w1 = (d11 * d20 - d01 * d21) / den
+        w2 = (d00 * d21 - d01 * d20) / den
+        w0 = 1 - w1 - w2
+        err = -min(w0, w1, w2)
+        if best is None or err < best[0]:
+            best = (err, w0, w1, w2, k)
+    _, w0, w1, w2, k = best
+    uv = uvl[li[0]].uv * w0 + uvl[li[k]].uv * w1 + uvl[li[k + 1]].uv * w2
+    x = min(TW - 1, max(0, int(uv.x * TW)))
+    y = min(TH - 1, max(0, int(uv.y * TH)))
+    return TPX[y, x]
+
+
+def warm(rgb):
+    h, s, _ = colorsys.rgb_to_hsv(*[float(c) for c in rgb])
+    return (h * 360 >= 280 or h * 360 < 40) and s > 0.12
+
+
+def cast(theta, z):
+    d = Vector((math.sin(theta), math.cos(theta), 0.0))
+    o = Vector((0.0, AXIS_Y, z)) + d * 2.5
+    hit = bvh.ray_cast(o, -d, 3.0)
+    return hit  # (location, normal, index, distance)
+
+
+back_y = J('Spine1').y + 0.30
+grid = [[None] * NT for _ in range(NZ)]
+capef = np.zeros((NZ, NT), bool)
+for i in range(NZ):
+    z = Z_TOP - (Z_TOP - Z_BOT) * i / (NZ - 1)
+    for j in range(NT):
+        th = -TMAX + 2 * TMAX * j / (NT - 1)
+        loc, nrm, fi, dist = cast(th, z)
+        if loc is None:
+            continue
+        clear = min(seg_dist(loc, a, b) - r for a, b, r in legseg)
+        is_cape = loc.y > back_y or clear > 0.06 or warm(tex_at(fi, loc)) or z > J('Hips').z
+        grid[i][j] = (loc, nrm, fi)
+        capef[i, j] = is_cape
+# hem per column: first run of 2 non-cape rows going down
+hem = np.full(NT, NZ - 1)
+for j in range(NT):
+    for i in range(NZ - 2):
+        if not capef[i, j] and not capef[i + 1, j]:
+            hem[j] = max(i - 1, 4)
+            break
+hem = np.round(np.convolve(np.pad(hem.astype(float), 2, mode='edge'), np.ones(5) / 5, mode='valid')).astype(int)
+# radius field (distance from the axis) smoothed; missing cells take the column above
+R = np.zeros((NZ, NT))
+for j in range(NT):
+    last = 0.4
+    for i in range(NZ):
+        g = grid[i][j]
+        if g is not None:
+            last = math.hypot(g[0].x, g[0].y - AXIS_Y)
+        R[i, j] = last
+
+
+def blur(a, s):
+    k = np.exp(-0.5 * (np.arange(-3, 4) / s) ** 2)
+    k /= k.sum()
+    a = np.apply_along_axis(lambda r: np.convolve(np.pad(r, 3, mode='edge'), k, mode='valid'), 1, a)
+    return np.apply_along_axis(lambda c: np.convolve(np.pad(c, 3, mode='edge'), k, mode='valid'), 0, a)
+
+
+R = blur(R, 0.9) + 0.016
+# a cape hangs: below the hips it must not get closer to the axis than the row above minus a little (no tucking under)
+for i in range(1, NZ):
+    R[i] = np.maximum(R[i], R[i - 1] - 0.012)
+
+
+def P(i, j):
+    z = Z_TOP - (Z_TOP - Z_BOT) * i / (NZ - 1)
+    th = -TMAX + 2 * TMAX * j / (NT - 1)
+    return Vector((R[i, j] * math.sin(th), AXIS_Y + R[i, j] * math.cos(th), z))
+
+
+# ---- cape texture: original colour sampled at the ray hit for each texel
+TS = 1024
+img = np.zeros((TS, TS, 3), np.float32)
+have = np.zeros((TS, TS), bool)
+for ty in range(TS):
+    a = (1 - (ty + 0.5) / TS) * (NZ - 1)          # grid row
+    z = Z_TOP - (Z_TOP - Z_BOT) * a / (NZ - 1)
+    for tx in range(TS):
+        b = (tx + 0.5) / TS * (NT - 1)
+        th = -TMAX + 2 * TMAX * b / (NT - 1)
+        loc, nrm, fi, dist = cast(th, z)
+        if loc is None:
+            continue
+        img[ty, tx] = tex_at(fi, loc)
+        have[ty, tx] = True
+# fill holes by repeated neighbour averaging
+for _ in range(40):
+    if have.all():
+        break
+    acc = np.zeros_like(img)
+    cnt = np.zeros((TS, TS))
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        acc += np.roll(np.roll(img * have[..., None], dy, 0), dx, 1)
+        cnt += np.roll(np.roll(have, dy, 0), dx, 1)
+    new = (~have) & (cnt > 0)
+    img[new] = acc[new] / cnt[new][:, None]
+    have |= new
+
+# ---- cape mask in the (theta, z) texel domain: warm cloth hue, plus dark texels surrounded by cloth; cleaned up,
+#      largest region through the centre of the back, holes filled. Becomes the alpha (tattered hem and side edges).
+import colorsys as _cs
+hsv = np.array([_cs.rgb_to_hsv(*px) for px in img.reshape(-1, 3)]).reshape(TS, TS, 3)
+H_, S_, V_ = hsv[..., 0] * 360, hsv[..., 1], hsv[..., 2]
+warmm = (((H_ >= 280) | (H_ < 40)) & (S_ > 0.10)) | ((H_ >= 250) & (S_ > 0.22) & (V_ < 0.35))
+
+
+def box(a, r):
+    out = np.zeros(a.shape, np.float32)
+    for dy in range(-r, r + 1):
+        out += np.roll(a.astype(np.float32), dy, 0)
+    tmp = out.copy(); out[:] = 0
+    for dx in range(-r, r + 1):
+        out += np.roll(tmp, dx, 1)
+    return out / (2 * r + 1) ** 2
+
+
+m = warmm | ((V_ < 0.10) & (box(warmm, 6) > 0.3))
+m = box(m, 4) > 0.5                       # close small gaps / remove speckle
+m = box(m, 3) > 0.35
+# largest component through the centre column (flood fill on a 4-neighbourhood)
+seed = (TS // 2, TS // 2)
+if not m[seed]:
+    ys_, xs_ = np.where(m); k = np.argmin((ys_ - seed[0]) ** 2 + (xs_ - seed[1]) ** 2); seed = (ys_[k], xs_[k])
+reach = np.zeros_like(m); reach[seed] = True
+while True:
+    grow = reach.copy()
+    grow[1:] |= reach[:-1]; grow[:-1] |= reach[1:]; grow[:, 1:] |= reach[:, :-1]; grow[:, :-1] |= reach[:, 1:]
+    grow &= m
+    if (grow == reach).all():
+        break
+    reach = grow
+m = reach
+# fill holes: background = what the border reaches through non-mask
+bg = np.zeros_like(m); bg[0, :] = bg[-1, :] = bg[:, 0] = bg[:, -1] = True; bg &= ~m
+while True:
+    grow = bg.copy()
+    grow[1:] |= bg[:-1]; grow[:-1] |= bg[1:]; grow[:, 1:] |= bg[:, :-1]; grow[:, :-1] |= bg[:, 1:]
+    grow &= ~m
+    if (grow == bg).all():
+        break
+    bg = grow
+m = ~bg
+CLOTH = m.copy()                          # texels whose original colour is the cape cloth
+# solid cloth shape (no rips in the middle): the outline is a flared cape in (theta, z) - half width from ~55 deg under
+# the pauldrons to ~100 deg at the hem (the colour of the upper back is ambiguous dark armour/cloth, so the side edges
+# are geometric); only the hem line comes from the cloth colour (lowest cloth texel per column, smoothed), which keeps
+# the tattered outline of the original.
+yy, xx = np.mgrid[0:TS, 0:TS]
+tz = 1 - yy / (TS - 1)                                   # 0 at the top row of the sheet, 1 at the bottom
+half = np.radians(55) + (np.radians(100) - np.radians(55)) * tz ** 0.8
+theta_px = -TMAX + 2 * TMAX * xx / (TS - 1)
+hem_t = np.zeros(TS, int)
+for tx in range(TS):
+    col = np.where(m[:, tx])[0]
+    hem_t[tx] = col.min() if len(col) else 0
+hem_t = np.convolve(np.pad(hem_t.astype(float), 4, mode='edge'), np.ones(9) / 9, mode='valid').astype(int)
+hem_t = np.minimum(hem_t, int(TS * 0.35))               # the hem never rises above 65 % of the height
+solid = (np.abs(theta_px) <= half) & (yy >= hem_t[xx])
+m = solid
+alpha = np.clip(box(m, 2), 0, 1)
+CAPE_MASK = m
+# every texel that is not cloth in the original (armour hit at the sides, outside the outline) takes the nearest cloth
+# colour: no armour texture stretched onto the cape edge
+# armour texels (saturated steel blue, bright silver) inside the outline are repainted; dark cloth folds stay original
+armour = (((H_ >= 185) & (H_ < 255) & (S_ > 0.22) & (V_ > 0.16)) | ((V_ > 0.30) & (S_ < 0.36) & ((H_ >= 170) & (H_ < 260))))
+armour = box(armour, 2) > 0.3
+keep = m & ~armour
+# broad cloth colour: normalised blur of the cloth texels at growing radii (fills any distance without streaks)
+wsum = np.zeros((TS, TS)); csum = np.zeros_like(img)
+for rad_ in (8, 24, 64, 160):
+    wk = box(keep, rad_) + 1e-6
+    ck = np.stack([box(img[..., c] * keep, rad_) for c in range(3)], -1)
+    take = (wsum < 0.5) & (wk > 0.02)
+    csum[take] = ck[take] / wk[take][:, None]
+    wsum[take] = 1.0
+csum[wsum < 0.5] = np.median(img[keep], axis=0)
+# fabric grain: low-amplitude noise stretched along the fall of the cloth (vertical), so fills do not read as flat paint
+rng = np.random.default_rng(7)
+grain = rng.normal(0, 1, (TS, TS)).astype(np.float32)
+for _ in range(12):
+    grain = (np.roll(grain, 1, 0) + grain + np.roll(grain, -1, 0)) / 3
+grain = box(grain, 1)
+grain = 1 + 0.07 * grain / (grain.std() + 1e-6)
+fill = m & ~keep
+img[fill] = np.clip(csum[fill] * grain[fill][:, None], 0, 1)
+# soften the seam between original and filled cloth
+edge = (box(keep, 3) > 0.05) & (box(keep, 3) < 0.95)
+blurred = np.stack([box(img[..., c], 2) for c in range(3)], -1)
+img[edge] = blurred[edge]
+
+def in_mask(i, j, grow=0.0):
+    """grid cell (row i, column j) -> mask texel; grow > 0 tests a dilated mask (in texels)"""
+    ty = int((1 - i / (NZ - 1)) * (TS - 1)); tx = int(j / (NT - 1) * (TS - 1))
+    if grow:
+        r = int(grow)
+        return CAPE_MASK[max(0, ty - r):ty + r + 1, max(0, tx - r):tx + r + 1].any()
+    return CAPE_MASK[ty, tx]
+
+# ---- cape mesh
+bm = bmesh.new()
+uvly = bm.loops.layers.uv.new('UVMap')
+vg = {}
+for i in range(NZ):
+    for j in range(NT):
+        if in_mask(i, j, grow=TS / NT * 1.5):
+            vg[i, j] = bm.verts.new(P(i, j))
+for i in range(NZ - 1):
+    for j in range(NT - 1):
+        q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
+        if all(k in vg for k in q):
+            f = bm.faces.new([vg[k] for k in q])
+            for l, (a, b) in zip(f.loops, q):
+                l[uvly].uv = (b / (NT - 1), 1 - a / (NZ - 1))
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+# outward normals (away from the axis)
+c0 = Vector((0, AXIS_Y, 1.2))
+flip = sum(1 for f in bm.faces if f.normal.dot(f.calc_center_median() - Vector((0, AXIS_Y, f.calc_center_median().z))) < 0)
+if flip > len(bm.faces) / 2:
+    bmesh.ops.reverse_faces(bm, faces=bm.faces)
+cape_me = bpy.data.meshes.new('DS_Cape')
+bm.to_mesh(cape_me)
+bm.free()
+cape = bpy.data.objects.new('DS_Cape', cape_me)
+sc.collection.objects.link(cape)
+for p in cape_me.polygons:
+    p.use_smooth = True
+
+out_img = bpy.data.images.new('T_DS_Cape_v2_BaseColor', TS, TS, alpha=True)
+rgba = np.concatenate([img, alpha[..., None].astype(np.float32)], axis=2)
+out_img.pixels = rgba.ravel()
+out_img.filepath_raw = str(CAPE_OUT / 'T_DS_Cape_v2_BaseColor.png')
+out_img.file_format = 'PNG'
+out_img.save()
+
+# ---- body: pull the old cape shell onto the torso/leg capsules, re-weight, dark UV
+BODYSEG = [('Hips', J('Hips'), J('Spine'), 0.30), ('Spine', J('Spine'), J('Spine1'), 0.30), ('Spine1', J('Spine1'), J('Spine2'), 0.31),
+           ('LeftUpLeg', J('LeftUpLeg'), J('LeftLeg'), 0.19), ('RightUpLeg', J('RightUpLeg'), J('RightLeg'), 0.19),
+           ('LeftLeg', J('LeftLeg'), J('LeftFoot'), 0.15), ('RightLeg', J('RightLeg'), J('RightFoot'), 0.15)]
+
+
+def nearest_body(p):
+    best = None
+    for n, a, b, r in BODYSEG:
+        ab = b - a
+        t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
+        c = a + ab * t
+        d = (p - c).length - r
+        if best is None or d < best[0]:
+            best = (d, n, c, r)
+    return best
+
+
+# darkest large region of the original texture: the mean UV of the 2 % darkest texels near the armour hue
+lum = TPX.mean(axis=2)
+ys, xs = np.where(lum < np.percentile(lum, 2))
+dark_uv = Vector(((xs.mean() + 0.5) / TW, (ys.mean() + 0.5) / TH))
+
+moved = set()
+th_lim = TMAX
+for v in me.vertices:
+    p = v.co
+    if not (Z_BOT + 0.02 < p.z < Z_TOP - 0.04) or any(a in vdom[v.index] for a in ARMLIKE):
+        continue
+    th = math.atan2(p.x, p.y - AXIS_Y)
+    if abs(th) > th_lim:
+        continue
+    gi_ = (Z_TOP - p.z) / (Z_TOP - Z_BOT) * (NZ - 1); gj_ = (th + TMAX) / (2 * TMAX) * (NT - 1)
+    if not in_mask(min(NZ - 1, max(0, gi_)), min(NT - 1, max(0, gj_)), grow=24):
+        continue
+    d, n, c, r = nearest_body(p)
+    out = p - c
+    if d < 0.03 or out.length < 1e-6 or out.normalized().y < -0.10:
+        continue
+    v.co = c + out.normalized() * (r + 0.005)
+    for g in list(v.groups):
+        ds.vertex_groups[g.group].remove([v.index])
+    ds.vertex_groups[n].add([v.index], 1.0, 'REPLACE')
+    moved.add(v.index)
+for p in me.polygons:
+    if any(i in moved for i in p.vertices):
+        for li in p.loop_indices:
+            uvl[li].uv = dark_uv
+print('CAPE body verts pulled in', len(moved), 'dark uv', tuple(round(x, 3) for x in dark_uv))
+
+# ---- cape bones: 7 chains x 5 bones under Spine2, along the sheet
+NC, NS = 7, 5
+bpy.context.view_layer.objects.active = arm
+bpy.ops.object.mode_set(mode='EDIT')
+eb = arm.data.edit_bones
+chains = []
+for c in range(NC):
+    jf = (NT - 1) * (0.06 + 0.88 * c / (NC - 1))
+    j0 = int(round(jf))
+    rows = [i for i in range(NZ) if (i, j0) in vg]
+    h = max(rows) if rows else hem[j0]
+    top = min(rows) if rows else 0
+    names = []
+    parent = eb['Spine2']
+    for k in range(NS):
+        ia = int(round(top + (h - top) * k / NS))
+        ib = int(round(top + (h - top) * (k + 1) / NS))
+        b = eb.new(f'Cape_C{c}_{k}')
+        b.head = P(ia, j0) - Vector((0, 0.02, 0)) * 0 + (Vector((0, AXIS_Y, P(ia, j0).z)) - P(ia, j0)).normalized() * 0.04
+        b.tail = P(ib, j0) + (Vector((0, AXIS_Y, P(ib, j0).z)) - P(ib, j0)).normalized() * 0.04
+        b.parent = parent
+        b.use_connect = k > 0
+        b.use_deform = True
+        names.append((b.name, ia, ib, top))
+        parent = b
+    chains.append((jf, names))
+bpy.ops.object.mode_set(mode='OBJECT')
+
+# weights: neighbouring chains by column, along the chain by row; top rows blend into Spine2
+for n in ['Spine2'] + [b[0] for _, ch in chains for b in ch]:
+    if n not in cape.vertex_groups:
+        cape.vertex_groups.new(name=n)
+col_of = {}
+for (i, j), _ in sorted(vg.items()):
+    pass
+cape_vi = 0
+order = [(i, j) for i in range(NZ) for j in range(NT) if (i, j) in vg]
+for vi, (i, j) in enumerate(order):
+    jfs = [jf for jf, _ in chains]
+    if j <= jfs[0]:
+        pair = [(0, 1.0)]
+    elif j >= jfs[-1]:
+        pair = [(NC - 1, 1.0)]
+    else:
+        c = max(k for k in range(NC) if jfs[k] <= j)
+        f = (j - jfs[c]) / (jfs[c + 1] - jfs[c])
+        pair = [(c, 1 - f), (c + 1, f)]
+    wsum = {}
+    for c, wc in pair:
+        _, names = chains[c]
+        total, top_ = names[-1][2], names[0][3]
+        u = min(max(i - top_, 0) / max(total - top_, 1) * NS, NS - 1e-3)
+        k = int(u)
+        f = u - k
+        if k == 0:
+            pin = max(0.0, 1 - u / 0.6)                 # top 12 % of the length stays on the chest
+            wsum['Spine2'] = wsum.get('Spine2', 0) + wc * pin
+            wsum[names[0][0]] = wsum.get(names[0][0], 0) + wc * (1 - pin)
+        else:
+            wp = max(0.0, (0.3 - f) / 0.6)
+            wsum[names[k - 1][0]] = wsum.get(names[k - 1][0], 0) + wc * wp
+            wsum[names[k][0]] = wsum.get(names[k][0], 0) + wc * (1 - wp)
+    s = sum(wsum.values())
+    for n, w in wsum.items():
+        if w > 1e-4:
+            cape.vertex_groups[n].add([vi], w / s, 'REPLACE')
+cape.parent = arm
+mod = cape.modifiers.new('Armature', 'ARMATURE')
+mod.object = arm
+mat = bpy.data.materials.new('M_DS_Cape_v2')
+cape.data.materials.append(mat)
+print('CAPE sheet verts', len(cape_me.vertices), 'faces', len(cape_me.polygons), 'hem rows', int(hem.min()), int(hem.max()),
+      'chains', NC, 'x', NS, 'texture', str(CAPE_OUT / 'T_DS_Cape_v2_BaseColor.png'))
+CAPE_OBJ = cape
