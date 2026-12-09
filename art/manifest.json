@@ -2391,6 +2391,66 @@
    "output": "Art/Environment/Monumental/Pillars/SM_OrnatePillar_v1.fbx, PF_U08_OrnatePillar_v1",
    "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
    "note": "Filar przyścienny 7,4 x 18 m."
+  },
+  {
+   "id": "U08-HERO-TANK",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "FLUX img2img na szarym manekinie ciała HumanMale (P7, HERO-TANK2_s1) -> TRELLIS.2 160k/4096 -> tools/art/u08_hero_chain.sh",
+   "output": "Art/Characters/Unique/Party/Tank/SK_HeroTank_v1.fbx, PF_U08_HeroTank_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Kompletna ubrana postać (krok 1 Armor Factory), bez rigu; 1,9 m; krępe proporcje (krótkie nogi); tarcza jako osobny asset: do zrobienia"
+  },
+  {
+   "id": "U08-HERO-HEALER",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "FLUX img2img na szarym manekinie ciała DwarfFemale (P7, HERO-HEALER2_s0) -> TRELLIS.2 160k/4096 -> tools/art/u08_hero_chain.sh",
+   "output": "Art/Characters/Unique/Party/Healer/SK_HeroHealer_v1.fbx, PF_U08_HeroHealer_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Kompletna ubrana postać (krok 1 Armor Factory), bez rigu; 1,4 m"
+  },
+  {
+   "id": "U08-HERO-ROGUE",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "FLUX img2img na szarym manekinie ciała HumanFemale (P7, HERO-ROGUE2_s0) -> TRELLIS.2 160k/4096 -> tools/art/u08_hero_chain.sh",
+   "output": "Art/Characters/Unique/Party/Rogue/SK_HeroRogue_v1.fbx, PF_U08_HeroRogue_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Kompletna ubrana postać (krok 1 Armor Factory), bez rigu; 1,75 m"
+  },
+  {
+   "id": "U08-HERO-MAGE",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "FLUX img2img na szarym manekinie ciała HighElfFemale (P7, HERO-MAGE2_s0) -> TRELLIS.2 160k/4096 -> tools/art/u08_hero_chain.sh",
+   "output": "Art/Characters/Unique/Party/Mage/SK_HeroMage_v1.fbx, PF_U08_HeroMage_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Kompletna ubrana postać (krok 1 Armor Factory), bez rigu; 1,85 m"
+  },
+  {
+   "id": "U08-HERO-HUNTER",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "FLUX img2img na szarym manekinie ciała DarkElfMale (P7, HERO-HUNTER2_s1) -> TRELLIS.2 160k/4096 -> tools/art/u08_hero_chain.sh",
+   "output": "Art/Characters/Unique/Party/Hunter/SK_HeroHunter_v1.fbx, PF_U08_HeroHunter_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Kompletna ubrana postać (krok 1 Armor Factory), bez rigu; 2,0 m"
+  },
+  {
+   "id": "U08-HERO-GUARD",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "FLUX img2img na szarym manekinie ciała UndeadMale (P7, HERO-GUARD2_s1) -> TRELLIS.2 160k/4096 -> tools/art/u08_hero_chain.sh",
+   "output": "Art/Characters/Unique/Party/Guard/SK_HeroGuard_v1.fbx, PF_U08_HeroGuard_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "Kompletna ubrana postać (krok 1 Armor Factory), bez rigu; 2,2 m; elitarna gwardia Death Sovereigna"
   }
  ]
 }

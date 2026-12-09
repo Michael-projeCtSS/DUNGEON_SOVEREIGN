@@ -92,6 +92,23 @@ PROPS = {
                    'guardian reliefs, a clustered shaft of four bundled colonnettes with spiral silver bands, a richly carved capital '
                    'of stylised frost leaves and small crowned heads, an impost block for a vault rib on top. '),
 }
+# U08F/G second set: architecture that is still blockout in the Great Hall test, and the slice's unique decorations.
+PROPS.update({
+    'ENV-WALLBAY': (832, 1216, 'One modular gothic interior wall bay of a vast necropolis hall, seen from the front: a tall flat-backed '
+                    'wall section with a blind pointed arcade of two lancet niches, a thin carved string course, a narrow clerestory '
+                    'window with ice-blue glass high above, a slim engaged half-column at each side edge, a moulded plinth at the foot. '),
+    'ENV-COLUMN': (640, 1408, 'A single very tall slender gothic nave column: a tall moulded octagonal base, a slim clustered shaft of '
+                   'bundled colonnettes rising very high, silver bands at intervals, a carved capital of frost leaves that splits into '
+                   'four vault ribs. Tall and thin proportions, about one to seven. '),
+    'ENV-BRAZIER': (1024, 1024, 'A tall wrought black iron brazier on a tripod of clawed legs with silver rings, a wide shallow bowl with '
+                    'glowing orange embers and low warm flames, small chains hanging from the rim. '),
+    'ENV-SARCOPHAGUS': (1216, 832, 'A royal stone sarcophagus of an ancient king on a low stepped base: a carved effigy of an armoured '
+                        'knight lying on the lid with hands crossed over a sword, silver edging, carved shields along the sides, frost. '),
+    'ENV-ALTAR': (1216, 832, 'A ritual altar of a death cult: a heavy rectangular black marble altar block on two steps, carved rune bands '
+                  'glowing faint ice-blue, a shallow basin on top holding a floating pale blue soul crystal, candles of black wax. '),
+    'ENV-SOULCRYSTAL': (832, 1216, 'A large floating jagged soul crystal of pale glowing ice-blue light held in a cage of three curved '
+                        'black iron claws rising from a round carved stone pedestal with silver runes. '),
+})
 # id: (mode, seeds, prompt, source, denoise[, mask])
 JOBS = {k: ('i2i', 3, p + SHEET + STYLE, BODIES / f'{b}.png', 0.74) for k, (b, p) in HEROES.items()}
 # P6 (denoise 0.74 over the skin-coloured body) kept the nude body; P7: grey mannequin of the same body, denoise 0.88
