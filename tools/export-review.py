@@ -223,11 +223,20 @@ def main():
         art=unity  # ten sam układ katalogu: reports/<ID>
     tag=art[0] if art else 'S'+match[1]
     folder=ROOT/'reports'/(tag if art else 'SPRINT-'+match[1])
-    report=json.loads((folder/'report.json').read_text(encoding='utf-8-sig'))
-    payload=collect(folder,report)
-    for name in ('CHANGELOG.md','HANDOFF.md'):
-        payload[name]=(ROOT/name).read_bytes()
-    payload.update({'REVIEW.md':review_text(report),'GIT_INFO.md':git_info()})
+    pkg=folder/'package'
+    if (pkg/'REPORT.html').is_file():
+        # standard Production Intelligence (U09+, docs/REPORTING_STANDARD.md): paczka z tools/report_intel.py
+        payload={f.relative_to(pkg).as_posix():f.read_bytes() for f in sorted(pkg.rglob('*')) if f.is_file()}
+        payload['CHANGELOG.md']=(ROOT/'CHANGELOG.md').read_bytes()
+        payload['GIT_INFO.md']=git_info()
+        entry='REPORT.html'
+    else:
+        report=json.loads((folder/'report.json').read_text(encoding='utf-8-sig'))
+        payload=collect(folder,report)
+        for name in ('CHANGELOG.md','HANDOFF.md'):
+            payload[name]=(ROOT/name).read_bytes()
+        payload.update({'REVIEW.md':review_text(report),'GIT_INFO.md':git_info()})
+        entry='index.html'
     out=ROOT/'exports/review'
     out.mkdir(parents=True,exist_ok=True)
     name=f'DUNGEON_SOVEREIGN_{tag}_REVIEW' if (unity or not art) else f'{tag}_REVIEW'
@@ -235,20 +244,23 @@ def main():
         base=Path(tmp)/(name+'.zip')
         build(base,payload,tag)
         archives=[base]
-        movies={k:v for k,v in payload.items() if k.startswith('videos/')}
+        movies={k:v for k,v in payload.items() if k.startswith(('videos/','media/videos/'))}
         if base.stat().st_size>LIMIT and movies:
             companion=Path(tmp)/(name+'_VIDEOS.zip')
             build(companion,movies,tag)
             for k in movies:
                 del payload[k]
-            contents=payload['index.html'].decode()
+            contents=payload[entry].decode()
             notice=f'<p>Nagranie w osobnym archiwum {companion.name}. Po rozpakowaniu otwórz plik w katalogu videos.</p>'
             for media in movies:
                 contents=re.sub(r'<video\b[^>]*\bsrc="'+re.escape(media)+r'"[^>]*>\s*</video>',notice,contents,flags=re.I)
-            payload['index.html']=contents.encode()
-            portable=json.loads(payload['report.json'])
-            portable['video_companion']={'archive':companion.name,'files':list(movies)}
-            payload['report.json']=dump(portable)
+            payload[entry]=contents.encode()
+            if 'report.json' in payload:
+                portable=json.loads(payload['report.json'])
+                portable['video_companion']={'archive':companion.name,'files':list(movies)}
+                payload['report.json']=dump(portable)
+            else:
+                payload['VIDEO_COMPANION.json']=dump({'archive':companion.name,'files':list(movies)})
             build(base,payload,tag)
             archives=[companion,base]
         for archive in archives:

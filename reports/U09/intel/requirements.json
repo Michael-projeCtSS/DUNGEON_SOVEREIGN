@@ -1,0 +1,281 @@
+[
+ {
+  "id": "U09-ENV-001",
+  "goal": "GD-ENV-001 Brama Upadłych Królów",
+  "scope": "most, plac, schody, taras, portal, fasada, posągi królów",
+  "priority": "P0",
+  "status": "ART REVIEW REQUIRED",
+  "work": "Scena U09_GateOfFallenKings: most 6 przęseł, plac 72×48 na podium, schody 2-biegowe, brama GothicGate ×(1.4,2,1.4), fasada 3 kondygnacje, posągi GD1KingStatue ×1.55, kosze-korony, mgła przepaści",
+  "files": [
+   "tools/unity/u09/U09Gate.cs",
+   "Scenes/Dungeon/U09_GateOfFallenKings.unity"
+  ],
+  "commits": [
+   "b91da2e"
+  ],
+  "evidence": "reports/U09/unity/gate/*.png (11 ujęć)",
+  "tests": "NavMesh most→brama 133,3 m PathComplete",
+  "limits": "Brak reliefu tympanonu i ornamentu łuku z koronami",
+  "remaining": "relief, ornament, klify",
+  "deps": "GD1-RELIEF (referencja istnieje)"
+ },
+ {
+  "id": "U09-ENV-002",
+  "goal": "GD-ENV-002 Sala Tronowa Wiecznej Zimy",
+  "scope": "plan krzyżowy, arena, apsyda, galerie, lód, 3 warianty światła",
+  "priority": "P0",
+  "status": "ART REVIEW REQUIRED",
+  "work": "Throne v2: sople, formacje lodu, kosze dusz, gwardia GD2, NK_ThroneScreen, rękawy kolumn GD2Column, profile A/B/C",
+  "files": [
+   "tools/unity/u09/U09Throne.cs"
+  ],
+  "commits": [
+   "dae784f",
+   "b91da2e"
+  ],
+  "evidence": "reports/U09/unity/throne_v2/",
+  "tests": "NavMesh 113,9 m PathComplete",
+  "limits": "Szkło lancetów zbyt jasne; ujęcia v1 nadpisane",
+  "remaining": "ton szkła, przed/po z dae784f",
+  "deps": ""
+ },
+ {
+  "id": "U09-ENV-003",
+  "goal": "GD-ENV-003 Most Żałobników",
+  "scope": "2 przęsła, arena bastionu, filary, żałobnicy, kolosy, dalsze miasto",
+  "priority": "P0",
+  "status": "ART REVIEW REQUIRED",
+  "work": "Scena U09_BridgeOfMourners: przęsła A/B, bastion 32×32 z łańcuchami, żałobnicy ×4, kolosy, brama daleka z wardenami GD4, 18 wież, burzowe niebo",
+  "files": [
+   "tools/unity/u09/U09Bridge.cs"
+  ],
+  "commits": [
+   "b91da2e"
+  ],
+  "evidence": "reports/U09/unity/bridge/",
+  "tests": "NavMesh 174 m PathComplete",
+  "limits": "Emblemat posadzki = płatek DS (odchylenie od GD3); brak klifów i wodospadów",
+  "remaining": "emblemat GD3, klify",
+  "deps": ""
+ },
+ {
+  "id": "U09-ENV-004",
+  "goal": "GD-ENV-004 Królewskie Ossuarium Dusz",
+  "scope": "rotunda Ø44, galeria, kopuła z oculusem, kryształ, ołtarz, sarkofagi",
+  "priority": "P0",
+  "status": "ART REVIEW REQUIRED",
+  "work": "Scena U09_RoyalOssuaryRotunda: 16-kąt, nisze, galerie, kopuła RibDome44Oculus, przedsionek i sanktuarium, 8 sarkofagów, kryształ na 4 łańcuchach, marmur",
+  "files": [
+   "tools/unity/u09/U09Rotunda.cs"
+  ],
+  "commits": [
+   "b91da2e"
+  ],
+  "evidence": "reports/U09/unity/rotunda/",
+  "tests": "NavMesh PathComplete",
+  "limits": "Emblemat = płatek DS; brak wirów dusz VFX",
+  "remaining": "emblemat GD4, VFX",
+  "deps": ""
+ },
+ {
+  "id": "U09-MON",
+  "goal": "Monumenty z izolowanych referencji",
+  "scope": "11 zadań TRELLIS, obróbka, LOD, kolizje, Unity",
+  "priority": "P0",
+  "status": "PARTIAL",
+  "work": "9 przyjętych do Unity z Mesh LOD i kolizjami; 2 odrzucone (płaska karta, tło) i zastąpione kitem",
+  "files": [
+   "tools/local_ai/u09_mesh_next.py",
+   "tools/art/u09_prop_chain.sh",
+   "tools/unity/u09/U09Props.cs",
+   "tools/unity/u09/U09Lod.cs"
+  ],
+  "commits": [
+   "b91da2e"
+  ],
+  "evidence": "reports/U09/review/*/sheet.png, reports/U09/data/mesh_queue_b.jsonl",
+  "tests": "bramka głębokości; przegląd arkuszy",
+  "limits": "Żałobnik: postrzępione krawędzie po wycięciu smugi",
+  "remaining": "GD1-RELIEF, GD3-FUNERARY",
+  "deps": "kolejka GPU"
+ },
+ {
+  "id": "U09-KIT",
+  "goal": "Wspólny kit nekropolii",
+  "scope": "moduły NK_*, materiały",
+  "priority": "P0",
+  "status": "ACCEPT_TECH",
+  "work": "33 moduły, 12 materiałów URP, lód v2, sople, kosz-korona, ekran tronu",
+  "files": [
+   "tools/blender/u09_kit.py",
+   "tools/unity/u09/U09Kit.cs"
+  ],
+  "commits": [
+   "dae784f",
+   "b91da2e"
+  ],
+  "evidence": "prefaby Prefabs/Environment/NecroKit",
+  "tests": "build kitu bez błędów",
+  "limits": "ostrzeżenie: Vault8x8R samoprzecinający się wielokąt; ACCEPT_TECH = ocena wykonawcy, nie właściciela",
+  "remaining": "",
+  "deps": ""
+ },
+ {
+  "id": "U09-CHR-DS",
+  "goal": "Rig i animacje Death Sovereign",
+  "scope": "rig DS, klipy, scena tronu z głosem B",
+  "priority": "P1",
+  "status": "NOT STARTED",
+  "work": "",
+  "files": [],
+  "commits": [],
+  "evidence": "",
+  "tests": "",
+  "limits": "",
+  "remaining": "całość",
+  "deps": "kolejność sprintu"
+ },
+ {
+  "id": "U09-CHR-HM",
+  "goal": "HumanMale prawa noga",
+  "scope": "diagnoza i poprawka",
+  "priority": "P1",
+  "status": "PARTIAL",
+  "work": "U08: przyczyna = próbkowanie edytora, nie gra; arkusze idą ścieżką gry",
+  "files": [],
+  "commits": [],
+  "evidence": "U08 leg_audit.json",
+  "tests": "",
+  "limits": "Wymaga potwierdzenia wideo w Play Mode (standard sekcja 9)",
+  "remaining": "wideo diagnostyczne",
+  "deps": ""
+ },
+ {
+  "id": "U09-CHR-LEG",
+  "goal": "Postacie legendarne, moby, elity",
+  "scope": "UNIQUE_FIXED, CREATURE_VARIANTS",
+  "priority": "P1",
+  "status": "NOT STARTED",
+  "work": "",
+  "files": [],
+  "commits": [],
+  "evidence": "",
+  "tests": "",
+  "limits": "",
+  "remaining": "całość",
+  "deps": "referencje, GPU"
+ },
+ {
+  "id": "U09-EQ",
+  "goal": "Modularny ekwipunek MMORPG",
+  "scope": "MODULAR_HERO sloty",
+  "priority": "P1",
+  "status": "NOT STARTED",
+  "work": "",
+  "files": [],
+  "commits": [],
+  "evidence": "",
+  "tests": "",
+  "limits": "",
+  "remaining": "całość",
+  "deps": "rig bazowy ras"
+ },
+ {
+  "id": "U09-RACE",
+  "goal": "Poprawki ras",
+  "scope": "audyt U08",
+  "priority": "P2",
+  "status": "NOT STARTED",
+  "work": "",
+  "files": [],
+  "commits": [],
+  "evidence": "",
+  "tests": "",
+  "limits": "Prace Dwarf/Troll właściciela w drzewie roboczym — nie dotykać",
+  "remaining": "całość",
+  "deps": "decyzja właściciela"
+ },
+ {
+  "id": "U09-VO",
+  "goal": "Głosy i dialogi PL/EN",
+  "scope": "nowe postacie, dialogi",
+  "priority": "P2",
+  "status": "NOT STARTED",
+  "work": "",
+  "files": [],
+  "commits": [],
+  "evidence": "",
+  "tests": "",
+  "limits": "Odsłuch tylko przez człowieka",
+  "remaining": "całość",
+  "deps": "postacie"
+ },
+ {
+  "id": "U09-GIT",
+  "goal": "Prywatność repozytorium",
+  "scope": "czyszczenie ścieżek, audyt sekretów",
+  "priority": "P0",
+  "status": "COMPLETE",
+  "work": "Ścieżki usunięte z bieżących plików; fbx_scrub w łańcuchach; audyt 36 commitów: 0 sekretów; historia nieprzepisana (brak zgody)",
+  "files": [
+   "docs/REPO_PRIVACY.md",
+   "tools/blender/fbx_scrub.py"
+  ],
+  "commits": [
+   "b91da2e"
+  ],
+  "evidence": "docs/REPO_PRIVACY.md",
+  "tests": "grep przed każdym commitem",
+  "limits": "Ścieżki pozostają w historii",
+  "remaining": "decyzja właściciela o historii",
+  "deps": ""
+ },
+ {
+  "id": "U09-REP",
+  "goal": "Standard raportowania Production Intelligence",
+  "scope": "25 sekcji, generator, ZIP",
+  "priority": "P0",
+  "status": "IN PROGRESS",
+  "work": "docs/REPORTING_STANDARD.md, tools/report_intel.py, inwentarz Unity, dane intel",
+  "files": [
+   "tools/report_intel.py",
+   "tools/unity/u09/U09Inventory.cs"
+  ],
+  "commits": [],
+  "evidence": "reports/U09/package/REPORT.html",
+  "tests": "generacja bez błędów",
+  "limits": "Część sekcji NOT RUN do końca sprintu",
+  "remaining": "integracja z export-review, wideo, wydajność",
+  "deps": ""
+ },
+ {
+  "id": "U09-PERF",
+  "goal": "Wydajność scenariuszy",
+  "scope": "pusta, 5, 5+moby, 40, FX, cały loch",
+  "priority": "P1",
+  "status": "NOT STARTED",
+  "work": "",
+  "files": [],
+  "commits": [],
+  "evidence": "",
+  "tests": "",
+  "limits": "",
+  "remaining": "całość",
+  "deps": "postacie w scenach"
+ },
+ {
+  "id": "U09-QA",
+  "goal": "Testy i paczka",
+  "scope": "test-unity.ps1, koszty, paczka GD",
+  "priority": "P0",
+  "status": "NOT STARTED",
+  "work": "",
+  "files": [],
+  "commits": [],
+  "evidence": "",
+  "tests": "NOT RUN",
+  "limits": "",
+  "remaining": "na zamknięciu",
+  "deps": ""
+ }
+]

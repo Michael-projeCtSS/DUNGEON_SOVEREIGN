@@ -1,0 +1,26 @@
+[
+ {
+  "feature": "Dungeon Architect (U05)",
+  "status": "działa",
+  "how_to_run": "Scenes/Dungeon/U05_DungeonArchitect.unity → Play",
+  "evidence": "testy PlayMode U05"
+ },
+ {
+  "feature": "Sceny GD U09",
+  "status": "eksploracja kamerą, NavMesh; brak rozgrywki",
+  "how_to_run": "Scenes/Dungeon/U09_*.unity",
+  "evidence": "ujęcia reports/U09/unity"
+ },
+ {
+  "feature": "Boss arena fazy (U07)",
+  "status": "działa w U07_ThroneHall",
+  "how_to_run": "U07_ThroneHall.unity",
+  "evidence": "testy U07Throne"
+ },
+ {
+  "feature": "Wideo Play Mode / build U09",
+  "status": "NOT RUN",
+  "how_to_run": "",
+  "evidence": ""
+ }
+]

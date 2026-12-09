@@ -54,3 +54,19 @@ Analiza referencji → koncepcje 2D → jawny wybór właściciela dla danej gra
   - pomiar RAM, commit, VRAM, temperatury, mocy i dysku;
   - dziennik `reports/<sprint>/data/gpu_jobs.jsonl`.
 - Nie zabijaj cudzych procesów. Przy braku zasobów czekaj lub zmień kolejność zadań; nie obniżaj jakości assetu.
+
+## Production Intelligence · standard raportowania (U09+, obowiązkowe dla Claude Code i Codexa)
+Każdy raport sprintu i korekty spełnia `docs/REPORTING_STANDARD.md`.
+- **Jeden generator dla obu agentów:** `python tools/report_intel.py <Uxx>`.
+  - Dane automatyczne: manifest, git, koszty, GPU, testy, inwentarz Unity.
+  - Dane ręczne: `reports/<Uxx>/intel/*.json`.
+- **Wynik:** `reports/<Uxx>/package/` z REPORT.html (21 zakładek), plikami 00–13 *.md, data/, media/, tests/, documentation/ i PACKAGE_MANIFEST.json, oraz migawka `reports/history/<Uxx>.json`. `--finalize` pakuje ją do `DUNGEON_SOVEREIGN_<Uxx>_REVIEW.zip`.
+- **Statusy:** COMPLETE / PARTIAL / IN PROGRESS / NOT STARTED / BLOCKED / FAILED / TECHNICAL PLACEHOLDER / ART REVIEW REQUIRED / ACCEPT_TECH / ACCEPT_ART. ACCEPT_ART nadaje tylko właściciel.
+- **Stan projektu:** dojrzałość obszarów w skali 0–6, bez procentów.
+- **Brak danych:** NOT AVAILABLE, brak pomiaru: NOT RUN, szacunek: ESTIMATE z metodą.
+- **Dowody:**
+  - plansze porównawcze GD (referencja | assety 3D | Unity);
+  - nieudane próby;
+  - przed/po tą samą kamerą;
+  - wideo z Play Mode i buildu.
+- Odbiór artystyczny i odsłuch oceniamy osobno od testów technicznych.

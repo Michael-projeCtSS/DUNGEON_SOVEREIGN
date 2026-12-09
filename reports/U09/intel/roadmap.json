@@ -1,0 +1,71 @@
+{
+ "done": [
+  "S00–S01 Godot (archiwum)",
+  "U00 przejście na Unity",
+  "U01–U03 rasy, atlas postaci, animacje",
+  "U04 krypta modularna",
+  "U05 Dungeon Architect, synergie, legendy",
+  "U06–U07 wizualia, DS, audio",
+  "U08 overhaul grafiki, DS v1, drużyna 5"
+ ],
+ "current": [
+  "U09 monumentalny świat GD-ENV-001…004, postacie, standard raportowania"
+ ],
+ "next": [
+  "U09: postacie, animacje, głosy, wydajność",
+  "U10: połączony vertical slice lochu"
+ ],
+ "long_term": [
+  "pełna symulacja MMO",
+  "polityka i kampania",
+  "raidy 40"
+ ],
+ "critical_path": [
+  "rig DS → boss w Sali Tronowej",
+  "AI walki + symulacja → pętla rozgrywki",
+  "lokacje GD → szablony pomieszczeń → połączony loch"
+ ],
+ "parallel": [
+  "monumenty i kit",
+  "głosy",
+  "raportowanie"
+ ],
+ "vertical_slice": [
+  "mały loch",
+  "5 trwałych bohaterów",
+  "1 boss",
+  "powtórna wizyta",
+  "2 wybory łupu",
+  "mierzalna kontrstrategia"
+ ],
+ "full_game": [
+  "frakcje i polityka",
+  "kampania",
+  "trudność HYBRID",
+  "UI produkcyjne",
+  "lokalizacja"
+ ],
+ "optional": [
+  "wodospady/klify",
+  "dodatkowe warianty oświetlenia"
+ ],
+ "future": [
+  "dodatkowe frakcje lordów",
+  "edytor modów"
+ ],
+ "blocked_by": [
+  {
+   "task": "boss DS w Sali Tronowej",
+   "needs": "rig DS"
+  },
+  {
+   "task": "test 40 bohaterów",
+   "needs": "bohaterowie w scenach U09"
+  },
+  {
+   "task": "połączony loch",
+   "needs": "szablony pomieszczeń z lokacji GD"
+  }
+ ],
+ "estimates_note": "Brak szacunków czasu: tempo zależy od dostępności GPU i decyzji właściciela (ESTIMATE nie podano)."
+}

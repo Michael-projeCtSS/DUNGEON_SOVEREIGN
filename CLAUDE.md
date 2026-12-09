@@ -11,3 +11,6 @@ Stosuj dziesięć kroków ART-004 z AGENTS.md. Zapisuj decyzje dla poszczególny
 
 ## COST_TRACKING · GPU_RESOURCE_MANAGER
 Przy zamknięciu każdej sesji i sprintu uruchom `python tools/cost_tracking/cost_report.py --current <Uxx>`. W raporcie i handoffie podaj w PLN: hipotetyczną wartość tokenów według cennika API, faktyczny dodatkowy koszt API i wartość kumulatywną (zasady w AGENTS.md). Ciężkie zadania GPU uruchamiaj tylko przez `gpu_guard.heavy_job`.
+
+## Production Intelligence (od U09)
+Raport sprintu buduj wyłącznie według `docs/REPORTING_STANDARD.md`, wspólnym generatorem `python tools/report_intel.py <Uxx>`. Dane, których nie da się zmierzyć, uzupełniaj w `reports/<Uxx>/intel/*.json`. Braki oznaczaj NOT AVAILABLE / NOT RUN / ESTIMATE. Nie przerywaj produkcji z powodu raportu.

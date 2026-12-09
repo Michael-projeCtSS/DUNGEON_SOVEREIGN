@@ -1,0 +1,98 @@
+[
+ {
+  "id": "R-01",
+  "desc": "Brak vertical slice rozgrywki mimo rosnącej liczby scen",
+  "area": "produkcja",
+  "prob": "wysokie",
+  "impact": "wysoki",
+  "priority": "P0",
+  "status": "otwarte",
+  "consequences": "wizja reverse MMORPG niezweryfikowana",
+  "mitigation": "następny sprint: połączony loch + 1 pętla",
+  "deps": "AI walki, symulacja"
+ },
+ {
+  "id": "R-02",
+  "desc": "Zmienna jakość TRELLIS (płaskie karty, tła, smugi)",
+  "area": "grafika",
+  "prob": "średnie",
+  "impact": "średni",
+  "priority": "P1",
+  "status": "ograniczone",
+  "consequences": "odrzucone assety, czas",
+  "mitigation": "bramka głębokości + obowiązkowy przegląd arkusza; zastępstwo kitem",
+  "deps": "GPU"
+ },
+ {
+  "id": "R-03",
+  "desc": "Wydajność ciężkich scen (monumenty 150k tris, wiele świateł) niezmierzona",
+  "area": "technika",
+  "prob": "średnie",
+  "impact": "wysoki",
+  "priority": "P1",
+  "status": "otwarte",
+  "consequences": "FPS przy 40 bohaterach",
+  "mitigation": "Mesh LOD, pomiary scenariuszy U09-PERF",
+  "deps": "postacie"
+ },
+ {
+  "id": "R-04",
+  "desc": "Lokalne ścieżki w historii Git (30 plików)",
+  "area": "prywatność",
+  "prob": "pewne",
+  "impact": "niski",
+  "priority": "P2",
+  "status": "zaakceptowane do decyzji",
+  "consequences": "nazwa profilu w historii publicznej",
+  "mitigation": "opis w docs/REPO_PRIVACY.md; przepisanie tylko za zgodą",
+  "deps": "właściciel"
+ },
+ {
+  "id": "R-05",
+  "desc": "Brak pamięci RAM/commit przy zadaniach GPU",
+  "area": "infrastruktura",
+  "prob": "średnie",
+  "impact": "średni",
+  "priority": "P1",
+  "status": "ograniczone",
+  "consequences": "OOM, utrata zadania",
+  "mitigation": "kontrola commit ≥ 9 GB, /free ComfyUI, odroczenie bez obniżania jakości",
+  "deps": ""
+ },
+ {
+  "id": "R-06",
+  "desc": "Materiały o nieustalonych prawach (muzyka Suno)",
+  "area": "prawa",
+  "prob": "niskie",
+  "impact": "wysoki",
+  "priority": "P1",
+  "status": "ograniczone",
+  "consequences": "publikacja bez praw",
+  "mitigation": "tylko lokalnie, gitignore",
+  "deps": "właściciel"
+ },
+ {
+  "id": "R-07",
+  "desc": "Odsłuch głosów tylko metrykami",
+  "area": "audio",
+  "prob": "wysokie",
+  "impact": "średni",
+  "priority": "P2",
+  "status": "otwarte",
+  "consequences": "artefakty niewykryte",
+  "mitigation": "odsłuch człowieka przed akceptacją",
+  "deps": "właściciel"
+ },
+ {
+  "id": "R-08",
+  "desc": "AgentScripts poza repo — buildery scen zależne od kopii",
+  "area": "technika",
+  "prob": "średnie",
+  "impact": "średni",
+  "priority": "P2",
+  "status": "otwarte",
+  "consequences": "niereprodukowalne sceny",
+  "mitigation": "kopie w tools/unity/<sprint>/; docelowo Editor/",
+  "deps": ""
+ }
+]

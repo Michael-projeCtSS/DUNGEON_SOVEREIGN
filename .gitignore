@@ -102,3 +102,6 @@ exports/
 /reports/U08/audio/post/
 /reports/U09/unity/
 /reports/U09/review/
+
+# Production Intelligence: paczka generowana przez tools/report_intel.py (lokalnie, nie w repo)
+/reports/*/package/

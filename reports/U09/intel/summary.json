@@ -1,0 +1,92 @@
+{
+ "title": "U09 · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY",
+ "version": "0.9-U09 (w toku)",
+ "agent": "Claude Code (Opus 5.5)",
+ "goal": "Zbudować cztery lokacje nekropolii z plansz Game Directora (GD-ENV-001…004) jako połączone, monumentalne przestrzenie Unity URP oraz kontynuować produkcję postaci, animacji i głosów.",
+ "secondary_goals": [
+  "Unikalne monumenty z izolowanych referencji (TRELLIS.2) z pełną obróbką, LOD i kolizjami",
+  "Wspólny kit proceduralny nekropolii NK_*",
+  "Rig i animacje Death Sovereign, diagnostyka HumanMale",
+  "Legendy, moby, elity, modularny ekwipunek bohaterów, głosy PL/EN",
+  "Stały standard raportowania Production Intelligence",
+  "Prywatność repozytorium: usunięcie lokalnych ścieżek, audyt sekretów"
+ ],
+ "state_before": "U08: Wielka Sala, rotunda i krypta jako blockout; 10 rekwizytów TRELLIS; DS v1 bez riggingu; drużyna 5 bohaterów z rigiem Humanoid; dubbing DS EN/PL bez odsłuchu.",
+ "state_after": "W toku. Gotowe: kit NK_* (33 moduły), 9 monumentów TRELLIS w Unity z Mesh LOD, cztery sceny GD z NavMesh i kamerami hero/cinematic/strategy, generator raportów. Nie rozpoczęte: rig DS, nowe postacie, głosy U09, pomiary wydajności U09.",
+ "achievements": [
+  "4 sceny GD (Brama, Sala Tronowa v2, Most, Rotunda) z pełnym NavMesh (PathComplete 113–174 m)",
+  "11 zadań TRELLIS kolejki B wykonanych na pierwszym planie bez OOM (kontrola pamięci + zwalnianie modeli ComfyUI)",
+  "Bramka płaskości siatki wykryła płaską kartę tronu; przegląd wizualny wykrył płaszczyznę tła w koszu-koronie",
+  "Kit NK_* rozszerzony o lód v2, sople, kosz-koronę i ekran tronu",
+  "Mesh LOD Unity 6 (13–14 poziomów) na 10 monumentach",
+  "Audyt historii Git: 0 kluczy/tokenów/haseł; ścieżki lokalne usunięte z bieżących plików"
+ ],
+ "failures": [
+  "GD2-THRONE z TRELLIS: płaska karta (głębokość 0,001) — odrzucony, zastąpiony proceduralnym NK_ThroneScreen + tron U08",
+  "GD1-CROWNBRAZIER z TRELLIS: wtopiona płaszczyzna tła — odrzucony, zastąpiony proceduralnym NK_CrownBrazier",
+  "Żałobnik GD3: po wycięciu turkusowej smugi pozostały postrzępione krawędzie"
+ ],
+ "solved": [
+  "Bramka głębokości w łańcuchu u09_prop_chain.sh",
+  "Automatyczne czyszczenie ścieżek w FBX (fbx_scrub)",
+  "Odwrócony znak nachylenia łańcuchów (ChainBetween)",
+  "Prześwietlony lód — ciemniejsza, półprzezroczysta baza"
+ ],
+ "new_problems": [
+  "Szkło lancetów w Sali Tronowej nadal zbyt jasne",
+  "Godło posadzki (płatek DS) użyte w GD3 i GD4 zamiast emblematów z plansz",
+  "Brak klifów/wodospadów w przepaści, brak reliefu tympanonu i ornamentu łuku bramy",
+  "Sceny ciemne w ujęciach strategicznych"
+ ],
+ "regressions": [
+  "Ujęcia Sali Tronowej v1 zostały nadpisane (brak wersjonowania); scena v1 jest w commicie dae784f — do odtworzenia na potrzeby przed/po"
+ ],
+ "not_done": [
+  "Rig i animacje DS",
+  "Nowe postacie legendarne, moby, elity",
+  "Modularny ekwipunek MMORPG",
+  "Głosy i dialogi PL/EN U09",
+  "Połączony loch (RoomTemplateDefinition)",
+  "Pomiary wydajności scenariuszy standardu",
+  "Filmy z animacji i rozgrywki"
+ ],
+ "owner_decisions_needed": [
+  "Ocena artystyczna czterech scen GD (ART REVIEW REQUIRED)",
+  "Czy przepisać historię Git, aby usunąć lokalne ścieżki z 30 plików historycznych (obecnie: NIE zatwierdzone)",
+  "Emblematy posadzek GD3/GD4 — wierne planszy czy wspólny symbol DS"
+ ],
+ "recommended_next": [
+  "Dokończyć U09: postacie, animacje, głosy, plansze porównawcze, wydajność",
+  "Następnie połączony vertical slice lochu z czterech lokacji"
+ ],
+ "vision_alignment": {
+  "verdict": "Częściowo zgodny. Sprint buduje monumentalną skalę i tożsamość wizualną nekropolii (filar 3 GDD: czytelna, mroczna fantasy), ale nie posuwa mechaniki odwróconego MMORPG (filary 1–2). Ryzyko: rozrost scen pokazowych przed vertical slice (filar 4).",
+  "aligned": [
+   "Skala instancji MMORPG (korytarze, areny 35–80 m) zgodna z decyzją U08",
+   "Oryginalne lokacje Crypt Lords, bez assetów Warcraft",
+   "Kamera strategiczna 2.5D: ujęcia strategy z 70/130/200 m",
+   "NavMesh dla raidu przez wszystkie lokacje"
+  ],
+  "gaps": [
+   "Brak rozgrywki w nowych scenach (bohaterowie nie wchodzą, brak spotkań)",
+   "Lokacje nie są jeszcze typami pomieszczeń Dungeon Architect",
+   "Postacie i animacje nie posunęły się w U09"
+  ]
+ },
+ "director_answers": {
+  "Co zostało wykonane?": "Kit NK_*, 9 monumentów TRELLIS w Unity, 4 sceny GD z NavMesh i ujęciami, generator raportów, audyt prywatności.",
+  "Co zostało wykonane częściowo?": "Polerowanie scen (emblematy, szkło, przepaść, ornament bramy); postacie i animacje nie rozpoczęte w U09.",
+  "Co nie zostało wykonane?": "Rig DS, nowe postacie, głosy U09, połączony loch, pomiary wydajności, filmy.",
+  "Dlaczego?": "Priorytet środowisk GD i monumentów; kolejka TRELLIS jedna na raz (bezpieczeństwo pamięci); standard raportowania wdrożony w trakcie sprintu.",
+  "Jak zmienił się stan całego projektu?": "Środowiska: z blockoutu do monumentalnych scen z NavMesh. Pozostałe obszary bez zmian dojrzałości.",
+  "Czy projekt zbliżył się do wizji gry?": "Wizualnie tak; mechanicznie nie.",
+  "Jakie są największe ryzyka?": "Brak vertical slice rozgrywki; jakość TRELLIS zmienna; wydajność ciężkich scen niezmierzona; ścieżki lokalne w historii Git.",
+  "Jakie decyzje są potrzebne?": "Ocena scen GD; historia Git; emblematy GD3/GD4.",
+  "Które elementy wymagają poprawy artystycznej?": "Szkło tronu, ornament bramy, klify przepaści, krawędzie żałobnika, jasność ujęć strategicznych.",
+  "Które elementy są technicznie gotowe?": "Kit NK_*, monumenty z LOD i kolizjami, NavMesh czterech scen.",
+  "Które elementy mają jedynie status placeholdera?": "Godła posadzek GD3/GD4, sztandary, mgła przepaści (płaszczyzny).",
+  "Co powinno być priorytetem kolejnego sprintu?": "Połączony vertical slice: loch z 2–3 lokacji, drużyna 5 bohaterów, boss, jedna pętla rozgrywki.",
+  "Czy obecny kierunek jest zgodny z wizją DUNGEON SOVEREIGN?": "Tak w warstwie wizualnej; wymaga powrotu do rozgrywki.",
+  "Jakie problemy mogą zagrozić dalszemu rozwojowi?": "Koszt czasu na sceny pokazowe, brak testów wydajności przy 40 bohaterach, ręczne kroki w łańcuchu assetów."
+ }
+}

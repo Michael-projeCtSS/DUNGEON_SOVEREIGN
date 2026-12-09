@@ -1,0 +1,122 @@
+[
+ {
+  "board": "GD-ENV-001",
+  "title": "Brama Upadłych Królów",
+  "board_file": ".local/reference/gd/GD-ENV-001_GateOfFallenKings.png",
+  "unity": [
+   "reports/U09/unity/gate/gate_hero_plaza.png",
+   "reports/U09/unity/gate/gate_approach_bridge.png",
+   "reports/U09/unity/gate/gate_cine_statue.png",
+   "reports/U09/unity/gate/gate_strategy_130.png",
+   "reports/U09/unity/gate/gate_exterior_wide.png"
+  ],
+  "assets": [
+   "reports/U09/review/GD1KingStatue/sheet.png"
+  ],
+  "matches": [
+   "most nad przepaścią prowadzący na plac",
+   "ceremonialne schody i taras",
+   "ostrołukowy portal z wieżami",
+   "dwa posągi królów po bokach",
+   "kosze z niebieskim ogniem, sztandary"
+  ],
+  "missing": [
+   "atmosfera i jasność: plansza ma jasną, mglistą głębię; Unity jest wyraźnie ciemniejsze i płaskie tonalnie",
+   "relief Upadłych Królów w tympanonie",
+   "ornament łuku z koronami",
+   "klify i wodospady w przepaści",
+   "pełna skala wież 72 m"
+  ]
+ },
+ {
+  "board": "GD-ENV-002",
+  "title": "Sala Tronowa Wiecznej Zimy",
+  "board_file": ".local/reference/gd/GD-ENV-002_ThroneOfEternalWinter.png",
+  "unity": [
+   "reports/U09/unity/throne_v2/throne_A_cine_throne.png",
+   "reports/U09/unity/throne_v2/throne_A_hero_nave.png",
+   "reports/U09/unity/throne_v2/throne_A_hero_arena.png",
+   "reports/U09/unity/throne_v2/throne_A_strategy_130.png",
+   "reports/U09/unity/throne_v2/throne_B_cine_throne.png"
+  ],
+  "assets": [
+   "reports/U09/review/GD2Guardian/sheet.png",
+   "reports/U09/review/GD2Column/sheet.png",
+   "reports/U09/review/GD3SoulBrazier/sheet.png"
+  ],
+  "matches": [
+   "plan krzyżowy z areną i apsydą",
+   "posągi gwardii przy tronie",
+   "sople i formacje lodu",
+   "galerie na +12 m",
+   "trzy warianty światła A/B/C"
+  ],
+  "missing": [
+   "atmosfera: plansza ma jasny, mroźny błękit, mgłę i lodowy pałac za tronem; Unity jest znacznie ciemniejsze, lód i szkło nie dają efektu planszy",
+   "tron z lodowymi iglicami jako unikalny monument (TRELLIS odrzucony, użyty tron U08 + ekran)",
+   "szkło lancetów zbyt jasne",
+   "gwiazda-płatek na posadzce areny w skali planszy"
+  ]
+ },
+ {
+  "board": "GD-ENV-003",
+  "title": "Most Żałobników",
+  "board_file": ".local/reference/gd/GD-ENV-003_BridgeOfMourners.png",
+  "unity": [
+   "reports/U09/unity/bridge/bridge_hero_start.png",
+   "reports/U09/unity/bridge/bridge_hero_arena.png",
+   "reports/U09/unity/bridge/bridge_cine_colossus.png",
+   "reports/U09/unity/bridge/bridge_strategy_130.png",
+   "reports/U09/unity/bridge/bridge_cine_mourner.png"
+  ],
+  "assets": [
+   "reports/U09/review/GD3Mourner/sheet.png",
+   "reports/U09/review/GD3Colossus/sheet.png",
+   "reports/U09/review/GD3SoulBrazier/sheet.png"
+  ],
+  "matches": [
+   "dwa przęsła z poszerzoną areną",
+   "posągi żałobników na filarach",
+   "kolosy nad przepaścią",
+   "turkusowy ogień dusz, łańcuchy",
+   "burzowe niebo, dalsze wieże"
+  ],
+  "missing": [
+   "atmosfera: brak mgły objętościowej, wodospadów i warstw miasta; Unity ciemne, niebo jednolite",
+   "medalion GD3 w posadzce (użyto płatka DS)",
+   "klify i niższe poziomy nekropolii pod mostem",
+   "mgła wolumetryczna (obecnie płaszczyzny)"
+  ]
+ },
+ {
+  "board": "GD-ENV-004",
+  "title": "Królewskie Ossuarium Dusz",
+  "board_file": ".local/reference/gd/GD-ENV-004_RoyalOssuaryRotunda.png",
+  "unity": [
+   "reports/U09/unity/rotunda/rotunda_hero_entrance.png",
+   "reports/U09/unity/rotunda/rotunda_cine_crystal.png",
+   "reports/U09/unity/rotunda/rotunda_hero_ring.png",
+   "reports/U09/unity/rotunda/rotunda_strategy_130.png",
+   "reports/U09/unity/rotunda/rotunda_dome_up.png"
+  ],
+  "assets": [
+   "reports/U09/review/GD4SoulCrystal/sheet.png",
+   "reports/U09/review/GD4Altar/sheet.png",
+   "reports/U09/review/GD4Sarcophagus/sheet.png",
+   "reports/U09/review/GD4Guardian/sheet.png"
+  ],
+  "matches": [
+   "rotunda z niszami, galerią i kopułą z oculusem",
+   "zawieszony kryształ na łańcuchach",
+   "pierścień 8 sarkofagów",
+   "ołtarz na podeście, strażnicy",
+   "marmur, złoto, purpura, świece"
+  ],
+  "missing": [
+   "atmosfera: kontrast zimny kryształ / ciepłe świece słabszy niż na planszy",
+   "koncentryczny ornament posadzki z planszy (użyto płatka DS)",
+   "wiry dusz VFX",
+   "efigie na sarkofagach w detalu planszy"
+  ]
+ }
+]

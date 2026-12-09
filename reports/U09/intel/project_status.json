@@ -1,0 +1,422 @@
+[
+ {
+  "area": "Silnik i infrastruktura Unity 6 URP",
+  "maturity": 4,
+  "works": "projekt, asmdef, CLI, builder AgentScripts",
+  "placeholder": "",
+  "improve": "AgentScripts poza repo (kopie w tools/unity)",
+  "missing": "CI",
+  "deps": "",
+  "next": "przenieść stabilne buildery do Editor/"
+ },
+ {
+  "area": "Pipeline testów",
+  "maturity": 4,
+  "works": "test-unity.ps1: kompilacja, 97 EditMode, 5 PlayMode, konsola (U08)",
+  "placeholder": "",
+  "improve": "mało testów PlayMode scen",
+  "missing": "testy wydajności automatyczne",
+  "deps": "",
+  "next": "testy NavMesh scen U09"
+ },
+ {
+  "area": "Kamera strategiczna 2.5D",
+  "maturity": 3,
+  "works": "StrategyCameraController, zoom do 180 m, obrót",
+  "placeholder": "",
+  "improve": "parametry finalne",
+  "missing": "tryb cinematic",
+  "deps": "",
+  "next": "test w scenach U09"
+ },
+ {
+  "area": "Dungeon Architect (budowanie)",
+  "maturity": 3,
+  "works": "ArchitectCore/Ops/View, scena U05, zapis",
+  "placeholder": "prefaby pomieszczeń U05",
+  "improve": "integracja z monumentalnymi salami",
+  "missing": "edytor gracza w nowych lokacjach",
+  "deps": "RoomTemplateDefinition",
+  "next": "lokacje GD jako szablony"
+ },
+ {
+  "area": "Szablony pomieszczeń",
+  "maturity": 2,
+  "works": "RoomTemplateDefinition (dane)",
+  "placeholder": "",
+  "improve": "",
+  "missing": "lokacje U09 jako szablony",
+  "deps": "kit NK",
+  "next": "U09/U10"
+ },
+ {
+  "area": "Synergie pomieszczeń",
+  "maturity": 2,
+  "works": "SynergyEvaluator + testy",
+  "placeholder": "",
+  "improve": "",
+  "missing": "wizualizacja synergii",
+  "deps": "",
+  "next": "—"
+ },
+ {
+  "area": "Symulacja bohaterów MMO",
+  "maturity": 2,
+  "works": "CharacterInstance, DeterministicRandom, StatWeights",
+  "placeholder": "",
+  "improve": "",
+  "missing": "cele, pamięć, ryzyko",
+  "deps": "GDD",
+  "next": "vertical slice"
+ },
+ {
+  "area": "Drużyny i raidy",
+  "maturity": 2,
+  "works": "PartyRunner (U05)",
+  "placeholder": "",
+  "improve": "",
+  "missing": "raid 40, kompozycje",
+  "deps": "symulacja",
+  "next": "—"
+ },
+ {
+  "area": "AI walki",
+  "maturity": 1,
+  "works": "projekt w GDD",
+  "placeholder": "",
+  "improve": "",
+  "missing": "threat, role, interrupty",
+  "deps": "symulacja",
+  "next": "vertical slice"
+ },
+ {
+  "area": "Threat / aggro i role",
+  "maturity": 1,
+  "works": "projekt w GDD",
+  "placeholder": "",
+  "improve": "",
+  "missing": "implementacja",
+  "deps": "AI walki",
+  "next": "—"
+ },
+ {
+  "area": "Pułapki i placeables",
+  "maturity": 2,
+  "works": "PlaceableDefinition",
+  "placeholder": "",
+  "improve": "",
+  "missing": "pułapki działające w scenie",
+  "deps": "Architect",
+  "next": "—"
+ },
+ {
+  "area": "Jednostki lorda (moby)",
+  "maturity": 2,
+  "works": "UnitDefinition",
+  "placeholder": "",
+  "improve": "modele mobów",
+  "missing": "moby CREATURE_VARIANTS",
+  "deps": "art",
+  "next": "U09-CHR-LEG"
+ },
+ {
+  "area": "Bossowie i areny",
+  "maturity": 3,
+  "works": "BossDefinition, BossArena (fazy, U07)",
+  "placeholder": "",
+  "improve": "",
+  "missing": "boss w scenie U09",
+  "deps": "DS rig",
+  "next": "DS w Sali Tronowej"
+ },
+ {
+  "area": "Ekonomia łupów",
+  "maturity": 2,
+  "works": "LootTableDefinition, ItemTaxonomy",
+  "placeholder": "",
+  "improve": "",
+  "missing": "pętla nagród",
+  "deps": "symulacja",
+  "next": "—"
+ },
+ {
+  "area": "Ekwipunek (dane)",
+  "maturity": 3,
+  "works": "EquipmentDefinition/Set/Slot, testy U07",
+  "placeholder": "",
+  "improve": "",
+  "missing": "modularny ekwipunek wizualny",
+  "deps": "art",
+  "next": "U09-EQ"
+ },
+ {
+  "area": "Polityka, frakcje, wpływ",
+  "maturity": 1,
+  "works": "WorldState, DomainDefinition",
+  "placeholder": "",
+  "improve": "",
+  "missing": "rywale, wydarzenia",
+  "deps": "GDD",
+  "next": "—"
+ },
+ {
+  "area": "Kampania rozgałęziona",
+  "maturity": 1,
+  "works": "opis GDD",
+  "placeholder": "",
+  "improve": "",
+  "missing": "misje, flagi",
+  "deps": "—",
+  "next": "—"
+ },
+ {
+  "area": "Trudność HYBRID (D-010)",
+  "maturity": 1,
+  "works": "decyzja D-010",
+  "placeholder": "",
+  "improve": "",
+  "missing": "implementacja",
+  "deps": "—",
+  "next": "odłożona"
+ },
+ {
+  "area": "Zapis gry",
+  "maturity": 3,
+  "works": "DungeonSave (wersjonowany)",
+  "placeholder": "",
+  "improve": "",
+  "missing": "zapis świata",
+  "deps": "—",
+  "next": "—"
+ },
+ {
+  "area": "UI / HUD",
+  "maturity": 2,
+  "works": "DungeonDemoHud",
+  "placeholder": "HUD demo",
+  "improve": "",
+  "missing": "UI produkcyjne",
+  "deps": "—",
+  "next": "—"
+ },
+ {
+  "area": "Lokalizacja PL/EN",
+  "maturity": 1,
+  "works": "tekst PL w danych",
+  "placeholder": "",
+  "improve": "",
+  "missing": "pakiet Localization",
+  "deps": "—",
+  "next": "—"
+ },
+ {
+  "area": "Rasy bazowe (ciała)",
+  "maturity": 3,
+  "works": "RaceBase, ciała U03F, rigi Humanoid",
+  "placeholder": "",
+  "improve": "audyt ras U08",
+  "missing": "Dwarf/Troll (WIP właściciela)",
+  "deps": "art",
+  "next": "U09-RACE"
+ },
+ {
+  "area": "Bohaterowie modularni (wygląd)",
+  "maturity": 3,
+  "works": "drużyna 5 (U08), CharacterAppearance",
+  "placeholder": "",
+  "improve": "twarze, włosy",
+  "missing": "wymiana pełnych zestawów",
+  "deps": "ekwipunek",
+  "next": "U09-EQ"
+ },
+ {
+  "area": "Postacie UNIQUE_FIXED",
+  "maturity": 2,
+  "works": "DS v1 (bez rigu)",
+  "placeholder": "",
+  "improve": "jakość mesha",
+  "missing": "rig DS, legendy",
+  "deps": "TRELLIS",
+  "next": "U09-CHR-DS"
+ },
+ {
+  "area": "Stwory CREATURE_VARIANTS",
+  "maturity": 1,
+  "works": "kategoria zdefiniowana",
+  "placeholder": "",
+  "improve": "",
+  "missing": "modele",
+  "deps": "art",
+  "next": "U09-CHR-LEG"
+ },
+ {
+  "area": "Animacje humanoidalne",
+  "maturity": 3,
+  "works": "AnimationCatalog, kontrolery ras U03F",
+  "placeholder": "",
+  "improve": "HumanMale potwierdzenie wideo",
+  "missing": "klipy walki pełne",
+  "deps": "źródła",
+  "next": "U09-CHR-HM"
+ },
+ {
+  "area": "Animacje UNIQUE/stworów",
+  "maturity": 1,
+  "works": "—",
+  "placeholder": "",
+  "improve": "",
+  "missing": "rig DS, rig stworów",
+  "deps": "rig",
+  "next": "U09-CHR-DS"
+ },
+ {
+  "area": "Kit środowiska nekropolii",
+  "maturity": 4,
+  "works": "NK_* 33 moduły, materiały URP",
+  "placeholder": "",
+  "improve": "Vault8x8R ostrzeżenie",
+  "missing": "trim/decale ornamentu",
+  "deps": "",
+  "next": "polerowanie"
+ },
+ {
+  "area": "Monumenty unikalne",
+  "maturity": 3,
+  "works": "9 TRELLIS z LOD i kolizjami",
+  "placeholder": "",
+  "improve": "krawędzie żałobnika",
+  "missing": "relief, funerary",
+  "deps": "GPU",
+  "next": "U09-MON"
+ },
+ {
+  "area": "Lokacje GD (sceny)",
+  "maturity": 3,
+  "works": "4 sceny z NavMesh i kamerami",
+  "placeholder": "godła posadzek",
+  "improve": "szkło, przepaść, ornament",
+  "missing": "rozgrywka w scenach",
+  "deps": "kit, monumenty",
+  "next": "plansze porównawcze"
+ },
+ {
+  "area": "Oświetlenie i post-process",
+  "maturity": 3,
+  "works": "profile Volume, sonda odbić, warianty A/B/C",
+  "placeholder": "",
+  "improve": "jasność strategiczna",
+  "missing": "bake/GI",
+  "deps": "",
+  "next": "—"
+ },
+ {
+  "area": "VFX",
+  "maturity": 2,
+  "works": "U05 VFX, ogień dusz",
+  "placeholder": "mgła jako płaszczyzny",
+  "improve": "",
+  "missing": "wiry dusz, aura tronu",
+  "deps": "—",
+  "next": "—"
+ },
+ {
+  "area": "Nawigacja (NavMesh)",
+  "maturity": 4,
+  "works": "NavMeshSurface, ścieżki 43–174 m",
+  "placeholder": "",
+  "improve": "",
+  "missing": "off-mesh links, schody galerii",
+  "deps": "",
+  "next": "—"
+ },
+ {
+  "area": "Muzyka",
+  "maturity": 2,
+  "works": "MusicDirector, ShuffleBag, katalog OST (lokalny)",
+  "placeholder": "utwory o nieustalonych prawach tylko lokalnie",
+  "improve": "",
+  "missing": "prawa do publikacji",
+  "deps": "właściciel",
+  "next": "—"
+ },
+ {
+  "area": "Głosy i dubbing",
+  "maturity": 2,
+  "works": "DS 80+80 kwestii × 4 warianty, 8 tożsamości",
+  "placeholder": "",
+  "improve": "",
+  "missing": "odsłuch człowieka, nowe postacie",
+  "deps": "TTS lokalny",
+  "next": "U09-VO"
+ },
+ {
+  "area": "SFX i ambient",
+  "maturity": 1,
+  "works": "AudioBuses",
+  "placeholder": "",
+  "improve": "",
+  "missing": "biblioteka SFX",
+  "deps": "—",
+  "next": "—"
+ },
+ {
+  "area": "Wydajność",
+  "maturity": 2,
+  "works": "PerfProbe, pomiary edytora U08",
+  "placeholder": "",
+  "improve": "",
+  "missing": "scenariusze 40 bohaterów, build",
+  "deps": "postacie w scenach",
+  "next": "U09-PERF"
+ },
+ {
+  "area": "Build gracza",
+  "maturity": 3,
+  "works": "build dev PASS (U08)",
+  "placeholder": "",
+  "improve": "",
+  "missing": "build release",
+  "deps": "—",
+  "next": "build U09"
+ },
+ {
+  "area": "Pipeline grafiki lokalnej (GPU)",
+  "maturity": 4,
+  "works": "FLUX, TRELLIS, gpu_guard, kolejki z checkpointem",
+  "placeholder": "",
+  "improve": "ręczne kroki",
+  "missing": "automatyczna recenzja",
+  "deps": "—",
+  "next": "—"
+ },
+ {
+  "area": "Raportowanie i paczka GD",
+  "maturity": 3,
+  "works": "report_intel.py, export-review, koszty",
+  "placeholder": "",
+  "improve": "sekcje NOT RUN",
+  "missing": "wideo automatyczne",
+  "deps": "—",
+  "next": "U09-REP"
+ },
+ {
+  "area": "Koszty i telemetria produkcji",
+  "maturity": 4,
+  "works": "cost_report.py, gpu_jobs.jsonl, energia",
+  "placeholder": "",
+  "improve": "",
+  "missing": "koszt wg obszaru",
+  "deps": "—",
+  "next": "—"
+ },
+ {
+  "area": "Dokumentacja i decyzje",
+  "maturity": 4,
+  "works": "GDD, TDD, ART, DECISIONS, HANDOFF",
+  "placeholder": "",
+  "improve": "GDD 0.2 krótki",
+  "missing": "pełna specyfikacja vertical slice",
+  "deps": "—",
+  "next": "—"
+ }
+]

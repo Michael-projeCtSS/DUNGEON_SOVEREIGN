@@ -1,0 +1,777 @@
+"""DUNGEON SOVEREIGN · Production Intelligence report (standard U09+, docs/REPORTING_STANDARD.md).
+
+One generator for Claude Code and Codex. Builds the Game Director package for a sprint from real project data:
+  automatic : art/manifest.json, git, reports/costs/token_costs.json, reports/*/data/gpu_jobs.jsonl, reports/<S>/data/test-unity.json
+              (+ tests_raw_*.json), reports/<S>/data/unity_inventory.json, reports/<S>/data/mesh_queue_*.jsonl, perf_*.json
+  hand-made : reports/<S>/intel/*.json  (single source of truth for what cannot be measured: summary, requirements, status, risks...)
+Output (gitignored, regenerated): reports/<S>/package/  00..13 *.md, HANDOFF.md, REPORT.html, data/, media/, tests/, documentation/,
+PACKAGE_MANIFEST.json; plus the committed history snapshot reports/history/<S>.json used for sprint-to-sprint comparisons.
+Missing data is written as NOT AVAILABLE; a measurement not performed as NOT RUN; estimates carry ESTIMATE + method.
+
+python tools/report_intel.py U09            # build the package
+python tools/report_intel.py U09 --no-media # data + documents only (fast)
+"""
+import argparse
+import csv
+import datetime as dt
+import html
+import io
+import json
+import re
+import shutil
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+NA, NR = 'NOT AVAILABLE', 'NOT RUN'
+STATUSES = ['COMPLETE', 'PARTIAL', 'IN PROGRESS', 'NOT STARTED', 'BLOCKED', 'FAILED', 'TECHNICAL PLACEHOLDER', 'ART REVIEW REQUIRED',
+            'ACCEPT_TECH', 'ACCEPT_ART']
+MATURITY = {0: 'NOT STARTED', 1: 'DESIGN ONLY', 2: 'PROTOTYPE', 3: 'FUNCTIONAL FOUNDATION', 4: 'INTEGRATED SYSTEM', 5: 'PRODUCTION READY',
+            6: 'FINAL POLISH / OWNER ACCEPTED'}
+MEDIA_CATS = ['concepts', 'references', 'comparisons', 'characters', 'armor', 'creatures', 'legendary', 'environments', 'monuments', 'unity',
+              'animations', 'videos', 'audio', 'failed_attempts']
+TABS = [('exec', 'Executive Summary'), ('sprint', 'Sprint Progress'), ('global', 'Global Project Status'), ('roadmap', 'Roadmap'),
+        ('gallery', 'Art Gallery'), ('env', 'Environment Review'), ('atlas', 'Character Atlas'), ('equip', 'Equipment'),
+        ('anim', 'Animation'), ('audio', 'Voice & Audio'), ('gameplay', 'Gameplay'), ('perf', 'Performance'),
+        ('prod', 'Production Analytics'), ('cost', 'Cost Tracking'), ('tech', 'Technical Architecture'), ('qa', 'QA'),
+        ('risk', 'Risk Register'), ('lore', 'Lore & World'), ('dec', 'Decisions'), ('gd', 'Game Director Review'), ('next', 'Next Sprint')]
+PRIVATE = re.compile(r'(?i)[a-z]:[\\/]+users[\\/]+(?!public[\\/])[^\\/"\s]+|/c/users/(?!public/)[^/"\s]+')
+
+
+# ------------------------------------------------------------------ io helpers
+def jload(p, default=None):
+    p = Path(p)
+    if not p.exists():
+        return default
+    try:
+        return json.loads(p.read_text(encoding='utf-8-sig'))
+    except Exception as e:  # a broken data file is reported, never silently ignored
+        print('WARN unreadable', p, e)
+        return default
+
+
+def jsonl(p):
+    out = []
+    p = Path(p)
+    if p.exists():
+        for line in p.read_text(encoding='utf-8-sig').splitlines():
+            line = line.strip()
+            if line:
+                try:
+                    out.append(json.loads(line))
+                except Exception:
+                    pass
+    return out
+
+
+def git(*args):
+    try:
+        return subprocess.run(['git', *args], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace').stdout
+    except Exception:
+        return ''
+
+
+def scrub(text):
+    """No local user paths in any generated file."""
+    return PRIVATE.sub('<LOCAL>', text)
+
+
+def wcsv(path, rows, cols=None):
+    cols = cols or sorted({k for r in rows for k in r})
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=cols, extrasaction='ignore')
+    w.writeheader()
+    for r in rows:
+        w.writerow({k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in r.items()})
+    path.write_text(scrub(buf.getvalue()), encoding='utf-8')
+
+
+def wjson(path, data):
+    path.write_text(scrub(json.dumps(data, ensure_ascii=False, indent=1)), encoding='utf-8')
+
+
+# ------------------------------------------------------------------ automatic collectors
+def classify_asset(a):
+    if a.get('category'):
+        return a['category']
+    i, o = a.get('id', '').upper(), (a.get('output', '') + ' ' + a.get('source', '')).replace('\\', '/')
+    if '/Party/' in o or i.startswith('PARTY') or '/Bodies/' in o or i.startswith(('RACE', 'BODY', 'HERO')):
+        return 'MODULAR_HERO'
+    if '/Unique/' in o or i.startswith(('DS-', 'CHAR-DS', 'LEG', 'UNI')):
+        return 'UNIQUE_FIXED'
+    if '/Creatures/' in o or '/Mobs/' in o or i.startswith(('MOB', 'CRE', 'ELITE')):
+        return 'CREATURE_VARIANTS'
+    if '/Equipment/' in o or '/Weapons/' in o or i.startswith(('EQ', 'ARM', 'WPN')):
+        return 'EQUIPMENT'
+    if '/VFX/' in o or i.startswith('VFX'):
+        return 'VFX'
+    if '/Audio/' in o or i.startswith(('AUD', 'VOICE', 'MUS', 'SFX')):
+        return 'AUDIO'
+    if i.startswith(('ENV', 'SCN', 'TEX', 'GD-ENV', 'KIT')) or '/Environment/' in o:
+        return 'ENVIRONMENT'
+    if i.startswith(('ART-', 'CON')) or 'concept' in o.lower():
+        return 'CONCEPT'
+    return 'OTHER'
+
+
+def stage_of(a, inv):
+    st = str(a.get('status', '')).upper()
+    o = a.get('output', '')
+    if 'FAIL' in st or 'REJECT' in st:
+        return 'rejected'
+    if a.get('approved') is True or 'ACCEPT_ART' in st:
+        return 'accepted_art'
+    if inv and inv.get('scenes'):
+        return 'used_in_scenes'
+    if '.fbx' in o.lower() or '.prefab' in o.lower() or 'Unity/' in o:
+        return 'imported_unity'
+    if '.glb' in o.lower():
+        return 'generated_source'
+    if a.get('id', '').startswith('GD-ENV') or 'reference' in st.lower():
+        return 'reference'
+    return 'concept_or_other'
+
+
+def collect_assets(sprint, inventory):
+    man = jload(ROOT / 'art/manifest.json', {}) or {}
+    def core(n):
+        n = n.lower()
+        for pre in ('pf_u08_', 'pf_u09_', 'pf_', 'sm_', 'sk_'):
+            if n.startswith(pre):
+                n = n[len(pre):]
+                break
+        return re.sub(r'_v\d+$', '', n)
+    inv_by = {}
+    for item in (inventory or {}).get('prefabs', []):
+        inv_by.setdefault(core(item.get('name', '')), item)
+    rows = []
+    for a in man.get('assets', []):
+        out = a.get('output', '')
+        inv = None
+        for n in re.findall(r'(?:PF|SM|SK|NK)_[A-Za-z0-9_]+', out):
+            inv = inv_by.get(core(n)) or inv
+            if inv:
+                break
+        r = dict(id=a.get('id'), name=a.get('name', a.get('id')), category=classify_asset(a), version=a.get('version'),
+                 status=a.get('status', NA), approved=a.get('approved', False), source=a.get('source', NA), output=out,
+                 license=a.get('license', NA), note=a.get('note', ''), stage=stage_of(a, inv))
+        if inv:
+            r.update({k: inv.get(k) for k in ('tris', 'verts', 'materials', 'bones', 'lods', 'colliders', 'tex_max', 'animator', 'scenes')})
+        rows.append(r)
+    return rows
+
+
+def collect_gpu():
+    jobs = []
+    for f in sorted(ROOT.glob('reports/*/data/gpu_jobs.jsonl')):
+        for j in jsonl(f):
+            if 'kind' not in j:
+                continue
+            b = j.get('before', {}) or {}
+            jobs.append(dict(job_id=j.get('tag'), sprint=j.get('sprint', f.parts[-3]), kind=j.get('kind'),
+                             model=(j.get('meta') or {}).get('model', NA), start_utc=j.get('start_utc'), end_utc=j.get('end_utc', NA),
+                             seconds=j.get('seconds', NA), outcome=j.get('outcome', NA), vram_peak_gb=j.get('vram_peak_gb', NA),
+                             ram_free_before_gb=b.get('ram_free_gb', NA), commit_free_before_gb=b.get('commit_free_gb', NA),
+                             temp_max_c=j.get('temp_max_c', NA), energy_wh=j.get('energy_wh', NA), power_mean_w=j.get('power_mean_w', NA),
+                             error=j.get('error', '')))
+    return jobs
+
+
+def collect_queue(sprint):
+    out = []
+    for f in sorted((ROOT / 'reports' / sprint / 'data').glob('mesh_queue_*.jsonl')):
+        out += [dict(r, ledger=f.name) for r in jsonl(f)]
+    return out
+
+
+def collect_code():
+    files = [f for f in git('ls-files').splitlines() if f]
+    area_rules = [('Unity Runtime C#', r'Assets/DungeonSovereign/Scripts/Runtime/.*\.cs$'), ('Unity Editor C#', r'Assets/DungeonSovereign/Scripts/Editor/.*\.cs$'),
+                  ('Unity Tests C#', r'Assets/DungeonSovereign/Tests/.*\.cs$'), ('Unity builders (copied AgentScripts)', r'^tools/unity/.*\.cs$'),
+                  ('Python tools', r'^tools/.*\.py$'), ('Blender Python', r'^tools/blender/.*\.py$'), ('Shell/PowerShell', r'\.(sh|ps1|cmd)$'),
+                  ('Godot archive (GDScript)', r'\.gd$'), ('Docs (md)', r'\.md$')]
+    stats = []
+    for area, rx in area_rules:
+        sel = [f for f in files if re.search(rx, f)]
+        loc = 0
+        for f in sel:
+            try:
+                loc += sum(1 for _ in open(ROOT / f, encoding='utf-8', errors='ignore'))
+            except OSError:
+                pass
+        stats.append(dict(area=area, files=len(sel), lines=loc))
+    ext = Counter(Path(f).suffix.lower() or '(none)' for f in files)
+    local_agent = list((ROOT / 'Unity/DUNGEON SOVEREIGN/AgentScripts').glob('*.cs'))
+    return dict(tracked_files=len(files), by_area=stats, by_extension=dict(ext.most_common(25)),
+                agent_scripts_local=dict(files=len(local_agent), note='AgentScripts/ jest gitignorowany; kopie builderów sprintu w tools/unity/<sprint>/'),
+                note='Liczba linii nie jest miarą jakości ani postępu funkcjonalnego.')
+
+
+def collect_commits(sprint):
+    log = git('log', '--pretty=%h|%ad|%s', '--date=short', '-n', '400')
+    rows = []
+    for line in log.splitlines():
+        h, d, s = (line.split('|', 2) + ['', ''])[:3]
+        if re.match(rf'{re.escape(sprint)}\b', s):
+            rows.append(dict(hash=h, date=d, subject=s))
+    return rows
+
+
+def collect_tests(sprint):
+    t = jload(ROOT / 'reports' / sprint / 'data' / 'test-unity.json')
+    steps = []
+    if t:
+        for name, v in (t.get('steps') or {}).items():
+            steps.append(dict(name=name, status=v.get('status'), evidence=v.get('evidence'), utc=t.get('utc')))
+    raw = {}
+    for f in (ROOT / 'reports' / sprint / 'data').glob('tests_raw_*.json'):
+        raw[f.stem] = jload(f)
+    return dict(steps=steps or [dict(name='tools/test-unity.ps1', status=NR, evidence='brak reports/%s/data/test-unity.json' % sprint)], raw=raw)
+
+
+def collect_costs():
+    c = jload(ROOT / 'reports/costs/token_costs.json', {}) or {}
+    return c
+
+
+# ------------------------------------------------------------------ svg charts (no external libraries)
+def svg_bars(items, title, unit='', w=760, h=260, color='#6f8cff'):
+    if not items:
+        return f'<p class="na">{NA}: {html.escape(title)}</p>'
+    mx = max(v for _, v in items) or 1
+    bw = (w - 60) / len(items)
+    out = [f'<svg viewBox="0 0 {w} {h}" class="chart" role="img" aria-label="{html.escape(title)}"><text x="8" y="16" class="ct">{html.escape(title)}</text>']
+    for i, (k, v) in enumerate(items):
+        bh = (h - 70) * v / mx
+        x = 50 + i * bw
+        out.append(f'<rect x="{x + 3:.1f}" y="{h - 40 - bh:.1f}" width="{bw - 6:.1f}" height="{bh:.1f}" fill="{color}"><title>{html.escape(str(k))}: {v:,.2f} {unit}</title></rect>')
+        out.append(f'<text x="{x + bw / 2:.1f}" y="{h - 26}" class="cx" text-anchor="middle">{html.escape(str(k))[:9]}</text>')
+        out.append(f'<text x="{x + bw / 2:.1f}" y="{h - 44 - bh:.1f}" class="cv" text-anchor="middle">{v:,.0f}</text>')
+    out.append('</svg>')
+    return ''.join(out)
+
+
+def svg_line(items, title, unit='', w=760, h=260, color='#ffb15c'):
+    if len(items) < 2:
+        return svg_bars(items, title, unit, w, h, color)
+    mx = max(v for _, v in items) or 1
+    step = (w - 70) / (len(items) - 1)
+    pts = [(50 + i * step, h - 40 - (h - 70) * v / mx) for i, (_, v) in enumerate(items)]
+    out = [f'<svg viewBox="0 0 {w} {h}" class="chart"><text x="8" y="16" class="ct">{html.escape(title)}</text>',
+           '<polyline fill="none" stroke="%s" stroke-width="2.5" points="%s"/>' % (color, ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts))]
+    for (x, y), (k, v) in zip(pts, items):
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{color}"><title>{html.escape(str(k))}: {v:,.2f} {unit}</title></circle>')
+        out.append(f'<text x="{x:.1f}" y="{h - 26}" class="cx" text-anchor="middle">{html.escape(str(k))[:9]}</text>')
+    out.append(f'<text x="{pts[-1][0]:.1f}" y="{pts[-1][1] - 8:.1f}" class="cv" text-anchor="end">{items[-1][1]:,.2f} {unit}</text></svg>')
+    return ''.join(out)
+
+
+def svg_stack(rows, keys, title, w=760, h=280):
+    if not rows:
+        return f'<p class="na">{NA}: {html.escape(title)}</p>'
+    pal = ['#6f8cff', '#4fd1c5', '#ffb15c', '#f56f8d', '#b28dff']
+    mx = max(sum(r[1].get(k, 0) for k in keys) for r in rows) or 1
+    bw = (w - 60) / len(rows)
+    out = [f'<svg viewBox="0 0 {w} {h}" class="chart"><text x="8" y="16" class="ct">{html.escape(title)}</text>']
+    for i, (label, vals) in enumerate(rows):
+        y = h - 40
+        for j, k in enumerate(keys):
+            v = vals.get(k, 0)
+            bh = (h - 80) * v / mx
+            y -= bh
+            out.append(f'<rect x="{50 + i * bw + 3:.1f}" y="{y:.1f}" width="{bw - 6:.1f}" height="{bh:.1f}" fill="{pal[j % len(pal)]}"><title>{html.escape(label)} {k}: {v:,.0f}</title></rect>')
+        out.append(f'<text x="{50 + i * bw + bw / 2:.1f}" y="{h - 26}" class="cx" text-anchor="middle">{html.escape(label)[:9]}</text>')
+    for j, k in enumerate(keys):
+        out.append(f'<rect x="{60 + j * 140}" y="{h - 14}" width="10" height="10" fill="{pal[j % len(pal)]}"/><text x="{74 + j * 140}" y="{h - 5}" class="cx">{html.escape(k)}</text>')
+    out.append('</svg>')
+    return ''.join(out)
+
+
+# ------------------------------------------------------------------ html pieces
+def esc(v):
+    if v is None or v == '':
+        return f'<span class="na">{NA}</span>'
+    if isinstance(v, bool):
+        return 'tak' if v else 'nie'
+    if isinstance(v, (list, tuple)):
+        return '<br>'.join(esc(x) for x in v) if v else f'<span class="na">—</span>'
+    if isinstance(v, dict):
+        return '<br>'.join(f'<b>{html.escape(str(k))}</b>: {esc(x)}' for k, x in v.items())
+    s = html.escape(str(v))
+    for st in STATUSES + [NA, NR, 'ESTIMATE', 'PASS', 'FAIL']:
+        s = s.replace(st, f'<span class="st st-{re.sub(r"[^A-Za-z]", "", st)}">{st}</span>') if s == st else s
+    return s
+
+
+def table(rows, cols, tid, caption=''):
+    if not rows:
+        return f'<p class="na">{NA}{(": " + html.escape(caption)) if caption else ""}</p>'
+    head = ''.join(f'<th data-k="{i}">{html.escape(label)}</th>' for i, (_, label) in enumerate(cols))
+    body = ''.join('<tr>' + ''.join(f'<td>{esc(r.get(k))}</td>' for k, _ in cols) + '</tr>' for r in rows)
+    return (f'<div class="tw"><input class="flt" placeholder="filtruj…" data-t="{tid}"><span class="cnt">{len(rows)} wierszy</span>'
+            f'<table id="{tid}" class="sortable"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+
+
+def bullets(items):
+    if not items:
+        return f'<p class="na">{NA}</p>'
+    return '<ul>' + ''.join(f'<li>{esc(i)}</li>' for i in items) + '</ul>'
+
+
+def md_table(rows, cols):
+    if not rows:
+        return NA + '\n'
+    out = ['| ' + ' | '.join(l for _, l in cols) + ' |', '|' + '---|' * len(cols)]
+    for r in rows:
+        cells = []
+        for k, _ in cols:
+            v = r.get(k)
+            v = NA if v in (None, '') else (', '.join(map(str, v)) if isinstance(v, list) else str(v))
+            cells.append(v.replace('|', '/').replace('\n', ' '))
+        out.append('| ' + ' | '.join(cells) + ' |')
+    return '\n'.join(out) + '\n'
+
+
+def md_list(items):
+    return '\n'.join(f'- {i}' for i in items) + '\n' if items else NA + '\n'
+
+
+# ------------------------------------------------------------------ media
+def build_media(sprint, pkg, intel, use_media):
+    """Collect gallery entries: explicit intel/media.json + automatic (Unity shots, review sheets, failed attempts). WebP, max 1600 px."""
+    entries = list(intel.get('media') or [])
+    seen = {e['file'] for e in entries}
+    base = ROOT / 'reports' / sprint
+    auto = []
+    for f in sorted((base / 'unity').rglob('*.png')):
+        rel = f.relative_to(ROOT).as_posix()
+        if rel not in seen:
+            scene = f.parent.name
+            cat = 'characters' if 'party' in f.stem or 'lineup' in f.stem else 'environments'
+            auto.append(dict(file=rel, cat=cat, title=f'{scene} · {f.stem}', note='Unity URP, natywny render kamery (AgentScripts)'))
+    for f in sorted((base / 'review').glob('*/sheet.png')):
+        rel = f.relative_to(ROOT).as_posix()
+        if rel not in seen:
+            auto.append(dict(file=rel, cat='monuments', title=f'{f.parent.name} · arkusz: przód, bok, tył, 3/4, clay, wireframe',
+                             note='Blender EEVEE, neutralne światło, bez efektów maskujących'))
+    for f in sorted((base / 'review' / '_failed').rglob('sheet.png')):
+        auto.append(dict(file=f.relative_to(ROOT).as_posix(), cat='failed_attempts', title=f'{f.parent.name} · odrzucona próba', note='zachowane do analizy'))
+    entries += auto
+    out = []
+    if use_media:
+        from PIL import Image
+    for e in entries:
+        src = ROOT / e['file']
+        cat = e.get('cat') if e.get('cat') in MEDIA_CATS else 'unity'
+        if not src.exists():
+            out.append(dict(e, cat=cat, rel=None, missing=True))
+            continue
+        ext = src.suffix.lower()
+        stem = re.sub(r'[^A-Za-z0-9_.-]+', '_', f'{src.parent.name}_{src.stem}')[:90]
+        if ext in ('.png', '.jpg', '.jpeg', '.webp'):
+            rel = f'media/{cat}/{stem}.webp'
+            if use_media:
+                dst = pkg / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                im = Image.open(src).convert('RGB')
+                if im.width > 1600:
+                    im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+                im.save(dst, 'WEBP', quality=80, method=4)
+        else:
+            rel = f'media/{cat}/{stem}{ext}'
+            if use_media:
+                (pkg / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, pkg / rel)
+        out.append(dict(e, cat=cat, rel=rel, source=e['file']))
+    return out
+
+
+def build_comparisons(sprint, pkg, intel, use_media):
+    """One board per GD location: reference | 3D assets | Unity result, composed with PIL (identical layout for all four)."""
+    out = []
+    comps = intel.get('comparisons') or []
+    if not comps:
+        return out
+    if use_media:
+        from PIL import Image, ImageDraw
+    for c in comps:
+        rel = f"media/comparisons/{c['board']}_comparison.webp"
+        if use_media:
+            from PIL import ImageFont
+            def font(sz):
+                for f in ('C:/Windows/Fonts/segoeui.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'):
+                    try:
+                        return ImageFont.truetype(f, sz)
+                    except OSError:
+                        pass
+                return ImageFont.load_default()
+            F1, F2 = font(30), font(22)
+            W, H = 2400, 1780
+            canvas = Image.new('RGB', (W, H), (14, 16, 22))
+            d = ImageDraw.Draw(canvas)
+
+            def paste(path, box, label=None):
+                p = ROOT / path
+                if not p.exists():
+                    d.rectangle(box, outline=(120, 60, 60)); d.text((box[0] + 10, box[1] + 10), NA, fill=(200, 120, 120), font=F2); return
+                im = Image.open(p).convert('RGB'); bw, bh = box[2] - box[0], box[3] - box[1]
+                sc = min(bw / im.width, bh / im.height); im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
+                canvas.paste(im, (box[0] + (bw - im.width) // 2, box[1] + (bh - im.height) // 2))
+                if label:
+                    d.rectangle((box[0], box[1], box[0] + 12 * len(label) + 20, box[1] + 32), fill=(0, 0, 0)); d.text((box[0] + 8, box[1] + 3), label, fill=(240, 240, 250), font=F2)
+            d.text((20, 10), f"{c['board']} · {c.get('title', '')}  —  referencja GD (lewo) | wynik Unity URP (prawo, dół) | assety 3D", fill=(235, 235, 245), font=F1)
+            paste(c['board_file'], (20, 60, 1190, 720), 'REFERENCJA GD')
+            un = c.get('unity') or []
+            if un:
+                paste(un[0], (1210, 60, 2380, 720), 'UNITY · ' + Path(un[0]).stem)
+            for i, u in enumerate(un[1:5]):
+                x0 = 20 + i * 595
+                paste(u, (x0, 740, x0 + 585, 1070), 'UNITY · ' + Path(u).stem)
+            assets = (c.get('assets') or [])[:4]
+            for i, a2 in enumerate(assets):
+                x0 = 20 + i * 595
+                paste(a2, (x0, 1090, x0 + 585, 1480), 'ASSET 3D · ' + Path(a2).parent.name)
+            d.text((20, 1500), 'Zgodne z planszą:', fill=(150, 220, 160), font=F2)
+            for i, t in enumerate(c.get('matches', [])[:5]):
+                d.text((30, 1532 + i * 30), '• ' + t, fill=(190, 230, 195), font=F2)
+            d.text((1210, 1500), 'Brakuje / odchylenia:', fill=(240, 170, 120), font=F2)
+            for i, t in enumerate(c.get('missing', [])[:5]):
+                d.text((1220, 1532 + i * 30), '• ' + t[:95], fill=(245, 200, 165), font=F2)
+            dst = pkg / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            canvas.save(dst, 'WEBP', quality=82)
+        out.append(dict(c, rel=rel))
+    return out
+
+
+# ------------------------------------------------------------------ main build
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('sprint')
+    ap.add_argument('--no-media', action='store_true')
+    a = ap.parse_args()
+    S = a.sprint.upper()
+    base = ROOT / 'reports' / S
+    idir = base / 'intel'
+    intel = {p.stem: jload(p) for p in sorted(idir.glob('*.json'))} if idir.exists() else {}
+    pkg = base / 'package'
+    if pkg.exists():
+        shutil.rmtree(pkg)
+    for sub in ['data', 'tests/editmode', 'tests/playmode', 'tests/standalone', 'tests/profiling', 'documentation'] + ['media/' + c for c in MEDIA_CATS]:
+        (pkg / sub).mkdir(parents=True, exist_ok=True)
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+    summ = intel.get('summary') or {}
+
+    inventory = jload(base / 'data' / 'unity_inventory.json', {})
+    assets = collect_assets(S, inventory)
+    gpu = collect_gpu()
+    queue = collect_queue(S)
+    code = collect_code()
+    commits = collect_commits(S)
+    tests = collect_tests(S)
+    costs = collect_costs()
+    media = build_media(S, pkg, intel, not a.no_media)
+    comps = build_comparisons(S, pkg, intel, not a.no_media)
+
+    # ---------- data/
+    D = pkg / 'data'
+    wjson(D / 'project_status.json', intel.get('project_status') or [])
+    wjson(D / 'sprint_requirements.json', intel.get('requirements') or [])
+    wjson(D / 'assets.json', assets)
+    wcsv(D / 'assets.csv', assets, ['id', 'name', 'category', 'stage', 'version', 'status', 'approved', 'tris', 'verts', 'materials', 'bones', 'lods',
+                                    'colliders', 'tex_max', 'license', 'source', 'output', 'note'])
+    for k in ('characters', 'animations', 'voices', 'risks', 'decisions', 'roadmap'):
+        wjson(D / f'{k}.json', intel.get(k) or [])
+    rows = costs.get('rows', [])
+    wjson(D / 'token_costs.json', costs)
+    wcsv(D / 'token_costs.csv', rows)
+    wcsv(D / 'gpu_metrics.csv', gpu, ['job_id', 'sprint', 'kind', 'model', 'start_utc', 'end_utc', 'seconds', 'outcome', 'vram_peak_gb',
+                                      'ram_free_before_gb', 'commit_free_before_gb', 'temp_max_c', 'power_mean_w', 'energy_wh', 'error'])
+    wcsv(D / 'production_jobs.csv', queue or [dict(note=NA)])
+    perf = intel.get('performance') or []
+    wcsv(D / 'performance.csv', perf or [dict(scene=NR, note='brak pomiarów w intel/performance.json')])
+    wjson(D / 'tests.json', tests)
+    wjson(D / 'code_stats.json', code)
+    wjson(D / 'commits.json', commits)
+
+    # ---------- tests/, documentation/
+    if (base / 'data' / 'test-unity.json').exists():
+        shutil.copy2(base / 'data' / 'test-unity.json', pkg / 'tests' / 'test-unity.json')
+    for name, data in tests['raw'].items():
+        sub = 'playmode' if 'play' in name else 'editmode'
+        wjson(pkg / 'tests' / sub / f'{name}.json', data)
+    for f in (base / 'data').glob('perf*.json'):
+        shutil.copy2(f, pkg / 'tests' / 'profiling' / f.name)
+    for f in (base / 'data').glob('build*.json'):
+        shutil.copy2(f, pkg / 'tests' / 'standalone' / f.name)
+    for doc in ['GDD', 'TDD', 'ART', 'DECISIONS', 'BACKLOG', 'REPORTING_STANDARD', f'{S}_PRODUCTION_PLAN']:
+        p = ROOT / 'docs' / f'{doc}.md'
+        if p.exists():
+            (pkg / 'documentation' / f'{doc}_snapshot.md').write_text(scrub(p.read_text(encoding='utf-8')), encoding='utf-8')
+    if (ROOT / 'HANDOFF.md').exists():
+        (pkg / 'HANDOFF.md').write_text(scrub((ROOT / 'HANDOFF.md').read_text(encoding='utf-8')), encoding='utf-8')
+
+    # ---------- aggregates
+    per_sprint = list((costs.get('per_sprint_pln') or {}).items())
+    cum, acc = [], 0.0
+    for k, v in per_sprint:
+        acc += v; cum.append((k, round(acc, 2)))
+    tok = defaultdict(lambda: defaultdict(float))
+    by_agent, by_model = defaultdict(float), defaultdict(float)
+    for r in rows:
+        t = tok[r['sprint']]
+        t['wejście'] += r.get('input_uncached', 0); t['cache read'] += r.get('cache_read', 0)
+        t['cache write'] += r.get('cache_write_5m', 0) + r.get('cache_write_1h', 0); t['wyjście'] += r.get('output', 0)
+        by_agent[r.get('agent', NA)] += r.get('hypothetical_pln', 0); by_model[r.get('model', NA)] += r.get('hypothetical_pln', 0)
+    gpu_by = defaultdict(lambda: defaultdict(float))
+    gstat = Counter()
+    for j in gpu:
+        if isinstance(j['seconds'], (int, float)):
+            gpu_by[j['sprint']][j['kind']] += j['seconds'] / 60
+        gstat[(j['kind'], j['outcome'])] += 1
+    gpu_kinds = sorted({k for v in gpu_by.values() for k in v})
+    cur_cost = dict(per_sprint).get(S)
+    history = sorted((ROOT / 'reports' / 'history').glob('*.json'))
+
+    # ---------- history snapshot (committed)
+    hist = dict(sprint=S, generated_utc=now, hypothetical_pln=cur_cost if cur_cost is not None else NA,
+                cumulative_pln=costs.get('total_hypothetical_pln', NA), actual_api_pln=costs.get('actual_additional_api_pln', NA),
+                assets_by_category=dict(Counter(x['category'] for x in assets)), assets_by_stage=dict(Counter(x['stage'] for x in assets)),
+                requirements_by_status=dict(Counter(r.get('status') for r in (intel.get('requirements') or []))),
+                maturity={r.get('area'): r.get('maturity') for r in (intel.get('project_status') or [])},
+                tracked_files=code['tracked_files'], gpu_jobs=len([j for j in gpu if j['sprint'] == S]))
+    (ROOT / 'reports' / 'history').mkdir(exist_ok=True)
+    wjson(ROOT / 'reports' / 'history' / f'{S}.json', hist)
+    history = [jload(p) for p in sorted((ROOT / 'reports' / 'history').glob('*.json'))]
+
+    # ---------- sections (HTML)
+    sec = {}
+    req = intel.get('requirements') or []
+    rc = Counter(r.get('status') for r in req)
+    sec['exec'] = (
+        f'<h2>{html.escape(summ.get("title", S))}</h2><p class="meta">Sprint {S} · wersja {esc(summ.get("version"))} · wygenerowano {now} · '
+        f'agent {esc(summ.get("agent"))}</p>'
+        f'<div class="kpis">' + ''.join(f'<div class="kpi"><b>{v}</b><span>{html.escape(k)}</span></div>' for k, v in [
+            ('wymagania', len(req)), ('COMPLETE', rc.get('COMPLETE', 0)), ('PARTIAL / IN PROGRESS', rc.get('PARTIAL', 0) + rc.get('IN PROGRESS', 0)),
+            ('ART REVIEW REQUIRED', rc.get('ART REVIEW REQUIRED', 0)), ('BLOCKED / FAILED', rc.get('BLOCKED', 0) + rc.get('FAILED', 0)),
+            ('koszt sprintu (hipot.)', f'{cur_cost:,.2f} PLN' if isinstance(cur_cost, (int, float)) else NA),
+            ('kumulatywnie (hipot.)', f'{costs.get("total_hypothetical_pln", 0):,.2f} PLN'), ('faktyczne API', f'{costs.get("actual_additional_api_pln", 0):,.2f} PLN')]) + '</div>'
+        + ''.join(f'<h3>{t}</h3>{bullets(summ.get(k)) if isinstance(summ.get(k), list) else "<p>" + esc(summ.get(k)) + "</p>"}' for k, t in [
+            ('goal', 'Główny cel'), ('secondary_goals', 'Cele dodatkowe'), ('state_before', 'Stan przed sprintem'), ('state_after', 'Stan po sprincie'),
+            ('achievements', 'Najważniejsze osiągnięcia'), ('failures', 'Najważniejsze niepowodzenia'), ('solved', 'Problemy rozwiązane'),
+            ('new_problems', 'Nowe problemy'), ('regressions', 'Regresje'), ('not_done', 'Niewykonane zadania'),
+            ('owner_decisions_needed', 'Decyzje wymagające akceptacji właściciela'), ('recommended_next', 'Rekomendowany kierunek kolejnego sprintu')])
+        + '<h3>Zgodność z wizją gry</h3>' + esc((summ.get('vision_alignment') or {}).get('verdict'))
+        + '<div class="two"><div><h4>Zgodne</h4>' + bullets((summ.get('vision_alignment') or {}).get('aligned')) + '</div><div><h4>Rozbieżności</h4>'
+        + bullets((summ.get('vision_alignment') or {}).get('gaps')) + '</div></div>'
+        + '<h3>Odpowiedzi dla niezależnego Game Directora (sekcja 25)</h3>' + table(
+            [dict(q=k, a=v) for k, v in (summ.get('director_answers') or {}).items()], [('q', 'Pytanie'), ('a', 'Odpowiedź')], 't_da'))
+    sec['sprint'] = ('<h2>Rozliczenie wymagań sprintu</h2>' + table(req, [('id', 'ID'), ('goal', 'Cel'), ('scope', 'Zakres'), ('priority', 'Priorytet'),
+                     ('status', 'Status'), ('work', 'Wykonane prace'), ('files', 'Pliki'), ('commits', 'Commity'), ('evidence', 'Dowody'), ('tests', 'Testy'),
+                     ('limits', 'Ograniczenia'), ('remaining', 'Pozostało'), ('deps', 'Zależności / blockery')], 't_req')
+                     + '<h3>Commity sprintu</h3>' + table(commits, [('hash', 'Hash'), ('date', 'Data'), ('subject', 'Opis')], 't_commits'))
+    ps = intel.get('project_status') or []
+    for r in ps:
+        r['maturity_label'] = f"{r.get('maturity')} — {MATURITY.get(r.get('maturity'), NA)}"
+    sec['global'] = ('<h2>Stan całego projektu</h2><p>Skala dojrzałości 0–6: ' + ', '.join(f'{k} {v}' for k, v in MATURITY.items())
+                     + '. Brak procentów ukończenia gry — dojrzałość jest oceną obszaru na podstawie działających dowodów.</p>'
+                     + table(ps, [('area', 'Obszar'), ('maturity_label', 'Dojrzałość'), ('works', 'Co działa'), ('placeholder', 'Placeholder'),
+                                  ('improve', 'Do poprawy'), ('missing', 'Nie istnieje'), ('deps', 'Zależności'), ('next', 'Następny krok')], 't_ps')
+                     + '<h3>Historia dojrzałości (migawki sprintów)</h3>' + table(
+                         [dict(sprint=h.get('sprint'), **{k: v for k, v in (h.get('maturity') or {}).items()}) for h in history if h],
+                         [('sprint', 'Sprint')] + [(r.get('area'), r.get('area')) for r in ps], 't_mhist'))
+    rm = intel.get('roadmap') or {}
+    sec['roadmap'] = '<h2>Roadmapa i mapa zależności</h2>' + ''.join(f'<h3>{t}</h3>{bullets(rm.get(k))}' for k, t in [
+        ('done', 'Zakończone etapy'), ('current', 'Aktualnie realizowane'), ('next', 'Najbliższe etapy'), ('long_term', 'Cele długoterminowe'),
+        ('critical_path', 'Ścieżka krytyczna'), ('parallel', 'Możliwe równolegle'), ('vertical_slice', 'Niezbędne do pierwszego vertical slice'),
+        ('full_game', 'Niezbędne do pełnej gry'), ('optional', 'Opcjonalne'), ('future', 'Przyszłe rozszerzenia')]) \
+        + '<h3>Zależności</h3>' + table(rm.get('blocked_by') or [], [('task', 'Zadanie'), ('needs', 'Wymaga')], 't_dep') \
+        + f'<p class="note">{esc(rm.get("estimates_note"))}</p>'
+    cats = sorted({m['cat'] for m in media})
+    sec['gallery'] = ('<h2>Galeria</h2><div class="chips">' + ''.join(f'<button class="chip" data-cat="{c}">{c}</button>' for c in ['wszystkie'] + cats) + '</div>'
+                      + '<div class="grid">' + ''.join(
+                          f'<figure class="card" data-cat="{m["cat"]}">' + (f'<img loading="lazy" src="{m["rel"]}" alt="{html.escape(m.get("title", ""))}">' if m.get('rel') and m['rel'].endswith('.webp')
+                          else (f'<video controls src="{m["rel"]}"></video>' if m.get('rel') and m['rel'].endswith(('.mp4', '.webm')) else
+                                (f'<audio controls src="{m["rel"]}"></audio>' if m.get('rel') and m['rel'].endswith(('.mp3', '.ogg', '.wav')) else f'<p class="na">{NA}</p>')))
+                          + f'<figcaption><b>{html.escape(m.get("title", ""))}</b><br><small>{html.escape(m["cat"])} · {html.escape(m.get("note", ""))}</small></figcaption></figure>'
+                          for m in media) + '</div>'
+                      + '<h3>Katalog assetów</h3>' + table(assets, [('id', 'ID'), ('category', 'Kategoria'), ('stage', 'Etap'), ('version', 'Wersja'),
+                          ('status', 'Status'), ('approved', 'ACCEPT_ART'), ('tris', 'Tris'), ('materials', 'Mat.'), ('bones', 'Kości'), ('lods', 'LOD'),
+                          ('colliders', 'Kolizje'), ('tex_max', 'Tekstura max'), ('scenes', 'Sceny'), ('license', 'Licencja'), ('note', 'Uwagi')], 't_assets'))
+    stage_counts = Counter((x['category'], x['stage']) for x in assets)
+    sec['gallery'] += '<h3>Etapy produkcji wg kategorii</h3>' + table(
+        [dict(category=c, stage=s, n=n) for (c, s), n in sorted(stage_counts.items())], [('category', 'Kategoria'), ('stage', 'Etap'), ('n', 'Liczba')], 't_stage')
+    sec['env'] = '<h2>Przegląd środowisk</h2>' + ''.join(
+        f'<h3>{html.escape(c["board"])} · {html.escape(c.get("title", ""))}</h3><img class="wide" loading="lazy" src="{c["rel"]}">'
+        f'<div class="two"><div><h4>Zgodne z zamierzeniem</h4>{bullets(c.get("matches"))}</div><div><h4>Brakuje</h4>{bullets(c.get("missing"))}</div></div>'
+        for c in comps) + ('' if comps else f'<p class="na">{NA}: intel/comparisons.json</p>')
+    ch = intel.get('characters') or []
+    sec['atlas'] = '<h2>Atlas postaci</h2>' + table(ch, [('id', 'ID'), ('name', 'Nazwa'), ('group', 'Grupa'), ('category', 'Kategoria'), ('status', 'Status'),
+                                                        ('equipment', 'Wyposażenie'), ('rig', 'Rig'), ('animations', 'Animacje'), ('issues', 'Problemy'), ('versions', 'Wersje')], 't_chars')
+    sec['equip'] = '<h2>Wyposażenie</h2>' + table([x for x in assets if x['category'] == 'EQUIPMENT'], [('id', 'ID'), ('stage', 'Etap'), ('status', 'Status'),
+                                                  ('tris', 'Tris'), ('bones', 'Kości'), ('note', 'Uwagi')], 't_equip') + table(intel.get('equipment') or [], [('id', 'ID'), ('slot', 'Slot'), ('status', 'Status'), ('note', 'Uwagi')], 't_eq2', 'intel/equipment.json')
+    sec['anim'] = '<h2>Animacje</h2>' + table(intel.get('animations') or [], [('clip', 'Klip'), ('source', 'Źródło'), ('license', 'Licencja'), ('skeleton', 'Szkielet'),
+                     ('length_s', 'Długość s'), ('loop', 'Loop'), ('root_motion', 'Root motion'), ('retarget', 'Retarget'), ('ik', 'IK'), ('foot_contact', 'Kontakt stóp'),
+                     ('weapon_grip', 'Chwyt broni'), ('deform', 'Deformacja'), ('unity', 'Unity'), ('issues', 'Problemy')], 't_anim')
+    vo = intel.get('voices') or {}
+    sec['audio'] = '<h2>Dubbing i audio</h2>' + table(vo.get('profiles') if isinstance(vo, dict) else vo, [('character', 'Postać'), ('profile', 'Voice profile'), ('lang', 'Język'),
+                     ('unique_lines', 'Kwestie'), ('recordings', 'Nagrania'), ('variants', 'DRY/GAMEPLAY/CINEMATIC/POWER'), ('engine', 'TTS'), ('attempts', 'Próby'),
+                     ('lufs', 'LUFS'), ('true_peak', 'True peak'), ('artifacts', 'Artefakty'), ('listen_status', 'Odsłuch')], 't_voice') \
+        + ''.join(f'<h3>{t}</h3>' + table(vo.get(k) or [], [('id', 'ID'), ('name', 'Nazwa'), ('status', 'Status'), ('license', 'Licencja'), ('note', 'Uwagi')], 't_' + k)
+                  for k, t in [('music', 'Muzyka'), ('sfx', 'SFX'), ('ambient', 'Ambient')] if isinstance(vo, dict))
+    sec['gameplay'] = '<h2>Rozgrywka i systemy</h2>' + table(intel.get('gameplay') or [], [('feature', 'Funkcja'), ('status', 'Status'), ('how_to_run', 'Jak uruchomić'), ('evidence', 'Dowód')], 't_gp')
+    sec['perf'] = '<h2>Wydajność</h2>' + table(perf, [('scene', 'Scena'), ('mode', 'Editor/Build'), ('resolution', 'Rozdz.'), ('units', 'Jednostki'), ('animated', 'Animowane'),
+                     ('effects', 'Efekty'), ('duration_s', 'Czas s'), ('fps_avg', 'FPS śr.'), ('fps_median', 'FPS med.'), ('low1', '1% low'), ('frametime_ms', 'ms'),
+                     ('cpu_ms', 'CPU ms'), ('gpu_ms', 'GPU ms'), ('ram_mb', 'RAM MB'), ('vram_mb', 'VRAM MB'), ('draw_calls', 'Draw calls'), ('batches', 'Batches'),
+                     ('setpass', 'SetPass'), ('tris', 'Tris'), ('lights', 'Światła'), ('gc', 'GC'), ('load_s', 'Ładowanie s'), ('notes', 'Uwagi')], 't_perf', 'NOT RUN')
+    gs = [dict(kind=k, outcome=o, n=n) for (k, o), n in sorted(gstat.items())]
+    sec['prod'] = ('<h2>GPU, RAM i analityka produkcji</h2>' + svg_stack([(s, gpu_by[s]) for s in sorted(gpu_by)], gpu_kinds, 'Czas zadań GPU [min] wg sprintu i typu')
+                   + table(gs, [('kind', 'Typ'), ('outcome', 'Wynik'), ('n', 'Liczba')], 't_gs')
+                   + '<h3>Kolejki produkcyjne sprintu (checkpointy)</h3>' + table(queue, [('id', 'Asset'), ('event', 'Zdarzenie'), ('seconds', 's'), ('rc', 'rc'), ('ok', 'OK'),
+                       ('attempt', 'Próba'), ('depth_ratio', 'Głębokość'), ('note', 'Uwagi'), ('decision', 'Decyzja')], 't_queue')
+                   + '<h3>Wszystkie zadania GPU</h3>' + table(gpu, [('sprint', 'Sprint'), ('job_id', 'Zadanie'), ('kind', 'Typ'), ('model', 'Model'), ('seconds', 's'),
+                       ('outcome', 'Wynik'), ('vram_peak_gb', 'VRAM peak GB'), ('commit_free_before_gb', 'Commit wolny GB'), ('temp_max_c', 'Temp max'), ('energy_wh', 'Wh')], 't_gpu')
+                   + f'<p class="note">{esc((intel.get("production") or {}).get("analysis"))}</p>')
+    sec['cost'] = ('<h2>Koszty (PLN)</h2><p><b>Hipotetyczna wartość tokenów wg cennika API ≠ faktyczne wydatki.</b> Faktyczny dodatkowy koszt API: '
+                   f'{esc(costs.get("actual_additional_api_pln"))} PLN. Abonamenty: {esc(costs.get("subscriptions"))}.</p>'
+                   + svg_bars(per_sprint, 'Hipotetyczny koszt sprintów [PLN]', 'PLN') + svg_line(cum, 'Koszt kumulatywny [PLN]', 'PLN')
+                   + svg_stack([(s, tok[s]) for s in dict(per_sprint)], ['wejście', 'cache read', 'cache write', 'wyjście'], 'Tokeny wg sprintu i kategorii')
+                   + svg_bars(sorted(by_agent.items(), key=lambda x: -x[1]), 'Podział wg wykonawcy [PLN]', 'PLN', color='#4fd1c5')
+                   + svg_bars(sorted(by_model.items(), key=lambda x: -x[1]), 'Podział wg modelu [PLN]', 'PLN', color='#b28dff')
+                   + table(rows, [('sprint', 'Sprint'), ('agent', 'Agent'), ('model', 'Model'), ('requests', 'Żądania'), ('sessions', 'Sesje'), ('input_uncached', 'Wejście'),
+                                  ('cache_write_5m', 'Cache 5m'), ('cache_write_1h', 'Cache 1h'), ('cache_read', 'Cache read'), ('output', 'Wyjście'),
+                                  ('hypothetical_pln', 'PLN hipot.'), ('cumulative_project_pln', 'PLN kum.')], 't_cost')
+                   + '<h3>Źródła stawek i kursu</h3>' + f'<pre>{html.escape(json.dumps(costs.get("sources"), ensure_ascii=False, indent=1))[:4000]}</pre>'
+                   + f'<p class="note">Koszt wg obszaru produkcji: {esc((intel.get("production") or {}).get("cost_by_area", NA))}</p>')
+    tech = intel.get('tech') or {}
+    sec['tech'] = ('<h2>Architektura i dług techniczny</h2>' + f'<p>{esc(tech.get("architecture"))}</p>'
+                   + table(code['by_area'], [('area', 'Obszar'), ('files', 'Pliki'), ('lines', 'Linie')], 't_code')
+                   + f'<p class="note">{html.escape(code["note"])} Plików śledzonych: {code["tracked_files"]}. {html.escape(code["agent_scripts_local"]["note"])}</p>'
+                   + ''.join(f'<h3>{t}</h3>{bullets(tech.get(k))}' for k, t in [('systems', 'Najważniejsze systemy'), ('new_classes', 'Nowe i zmienione klasy / moduły'),
+                             ('dependencies', 'Nowe zależności'), ('debt', 'Dług techniczny'), ('scalability', 'Skalowalność'), ('regression_risk', 'Ryzyko regresji'),
+                             ('refactor', 'Do refaktoryzacji')]))
+    qa = intel.get('qa') or {}
+    sec['qa'] = ('<h2>QA i regresje</h2><h3>Automatyczne (tools/test-unity.ps1)</h3>' + table(tests['steps'], [('name', 'Krok'), ('status', 'Wynik'), ('evidence', 'Dowód'), ('utc', 'UTC')], 't_tsteps')
+                 + '<h3>Testy szczegółowe</h3>' + table(qa.get('tests') or [], [('name', 'Nazwa'), ('system', 'System'), ('type', 'Rodzaj'), ('result', 'Wynik'),
+                     ('duration', 'Czas'), ('requirement', 'Wymaganie'), ('importance', 'Znaczenie'), ('new', 'Nowy')], 't_qa')
+                 + '<h3>Odbiór artystyczny i rozgrywka (oddzielnie od testów technicznych)</h3>' + bullets(qa.get('art_and_play'))
+                 + '<h3>Nieobjęte testami</h3>' + bullets(qa.get('not_covered')) + '<h3>Regresje</h3>' + bullets(qa.get('regressions')))
+    sec['risk'] = '<h2>Rejestr ryzyk</h2>' + table(intel.get('risks') or [], [('id', 'ID'), ('desc', 'Opis'), ('area', 'Obszar'), ('prob', 'P'), ('impact', 'Wpływ'),
+                     ('priority', 'Priorytet'), ('status', 'Status'), ('consequences', 'Konsekwencje'), ('mitigation', 'Ograniczenie'), ('deps', 'Zależności')], 't_risk')
+    lore = intel.get('lore') or {}
+    lcols = [('id', 'ID'), ('name', 'Nazwa'), ('archetype', 'Archetyp'), ('affiliation', 'Przynależność'), ('role', 'Rola'), ('character', 'Charakter'),
+             ('motivation', 'Motywacja'), ('look', 'Wygląd'), ('weapon', 'Broń'), ('voice', 'Głos'), ('production', 'Produkcja')]
+    sec['lore'] = ('<h2>Świat, frakcje i lore</h2><h3>Zatwierdzone</h3>' + table(lore.get('approved') or [], lcols, 't_lore_a')
+                   + '<h3>Propozycje (niezatwierdzone)</h3>' + table(lore.get('proposals') or [], lcols, 't_lore_p')
+                   + '<h3>Frakcje, kultury, domeny, chronologia</h3>' + table(lore.get('world') or [], [('topic', 'Temat'), ('status', 'Status'), ('content', 'Treść')], 't_world'))
+    sec['dec'] = '<h2>Rejestr decyzji</h2>' + table(intel.get('decisions') or [], [('id', 'ID'), ('date', 'Data'), ('sprint', 'Sprint'), ('desc', 'Opis'), ('author', 'Autor'),
+                     ('status', 'Status'), ('why', 'Uzasadnienie'), ('alternatives', 'Alternatywy'), ('consequences', 'Konsekwencje'), ('systems', 'Systemy')], 't_dec')
+    gq = intel.get('gd_questions') or []
+    sec['gd'] = '<h2>Pytania do Game Directora</h2>' + (''.join(
+        f'<div class="q"><h3>{html.escape(q.get("id", ""))} · {html.escape(q.get("problem", ""))}</h3>'
+        + table(q.get('options') or [], [('id', 'Wariant'), ('desc', 'Opis'), ('pros', 'Zalety'), ('cons', 'Wady')], 't_gq_' + str(i))
+        + ''.join(f'<p><b>{t}:</b> {esc(q.get(k))}</p>' for k, t in [('impact_production', 'Wpływ na produkcję'), ('impact_gameplay', 'Wpływ na gameplay'),
+                  ('impact_quality', 'Wpływ na jakość'), ('recommendation', 'Rekomendacja wykonawcy'), ('defer_consequence', 'Konsekwencje odłożenia')])
+        + bullets(q.get('materials')) + '</div>' for i, q in enumerate(gq)) or f'<p class="na">{NA}</p>')
+    ns = intel.get('next_sprint') or {}
+    sec['next'] = '<h2>Propozycja następnego sprintu</h2>' + f'<p><b>{esc(ns.get("id"))}</b> {esc(ns.get("title"))}</p>' + ''.join(
+        f'<h3>{t}</h3>{bullets(ns.get(k))}' for k, t in [('priorities', 'Priorytety'), ('backlog', 'Zaległości'), ('blockers', 'Blockery'), ('fixes', 'Najważniejsze poprawki'),
+                                                        ('workflow', 'Usprawnienia workflow'), ('deps', 'Zależności'), ('deliverables', 'Deliverables'),
+                                                        ('acceptance', 'Kryteria odbioru'), ('risks', 'Ryzyka')])
+
+    # ---------- REPORT.html
+    nav = ''.join(f'<a href="#{k}" data-tab="{k}">{i + 1}. {html.escape(t)}</a>' for i, (k, t) in enumerate(TABS))
+    body = ''.join(f'<section id="{k}" class="tab">{sec.get(k, NA)}</section>' for k, _ in TABS)
+    page = f'''<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUNGEON SOVEREIGN · {S} · Production Intelligence</title><style>
+:root{{--bg:#0e1016;--pn:#161a24;--ln:#262c3a;--tx:#dfe3ee;--mu:#8d96ab;--ac:#8fa6ff}}
+*{{box-sizing:border-box}}body{{margin:0;font:14px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);display:flex}}
+nav{{width:250px;min-height:100vh;background:var(--pn);border-right:1px solid var(--ln);position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto;padding:12px 0}}
+nav h1{{font-size:15px;margin:4px 16px 12px}}nav a{{display:block;padding:6px 16px;color:var(--mu);text-decoration:none}}nav a.on,nav a:hover{{color:#fff;background:#222a3c}}
+main{{flex:1;padding:22px 30px;max-width:1500px}}.tab{{display:none}}.tab.on{{display:block}}h2{{margin-top:0}}h3{{margin-top:26px;color:#c9d2ff}}
+table{{border-collapse:collapse;width:100%;font-size:12.5px}}th,td{{border:1px solid var(--ln);padding:5px 7px;vertical-align:top;text-align:left}}th{{background:#1d2230;cursor:pointer;position:sticky;top:0}}
+.tw{{overflow:auto;max-height:620px;margin:8px 0 18px}}.flt{{background:#10131b;border:1px solid var(--ln);color:var(--tx);padding:5px 8px;margin:0 8px 6px 0;width:260px}}.cnt{{color:var(--mu);font-size:12px}}
+.na{{color:#d39a6a}}.note{{color:var(--mu)}}.meta{{color:var(--mu)}}.kpis{{display:flex;flex-wrap:wrap;gap:10px}}.kpi{{background:var(--pn);border:1px solid var(--ln);padding:10px 14px;min-width:150px}}
+.kpi b{{display:block;font-size:20px;color:#fff}}.kpi span{{color:var(--mu);font-size:12px}}.two{{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}}.card{{margin:0;background:var(--pn);border:1px solid var(--ln)}}.card img{{width:100%;display:block;cursor:zoom-in}}
+.card figcaption{{padding:6px 8px;font-size:12px}}img.wide{{width:100%;cursor:zoom-in;border:1px solid var(--ln)}}.chips{{margin:8px 0}}.chip{{background:#1d2230;color:var(--tx);border:1px solid var(--ln);padding:4px 10px;margin:2px;cursor:pointer}}
+.chip.on{{background:var(--ac);color:#000}}.chart{{width:100%;max-width:820px;background:var(--pn);border:1px solid var(--ln);margin:8px 0}}.ct{{fill:#fff;font-size:13px}}.cx{{fill:var(--mu);font-size:10px}}.cv{{fill:#fff;font-size:10px}}
+#lb{{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9}}#lb img{{max-width:96vw;max-height:94vh}}
+.q{{border:1px solid var(--ln);padding:10px 14px;margin:10px 0;background:var(--pn)}}pre{{white-space:pre-wrap;color:var(--mu);font-size:11px}}
+.st-COMPLETE,.st-PASS,.st-ACCEPTTECH,.st-ACCEPTART{{color:#7ee08f}}.st-PARTIAL,.st-INPROGRESS,.st-ARTREVIEWREQUIRED{{color:#ffd27a}}.st-FAILED,.st-BLOCKED,.st-FAIL{{color:#ff7a8a}}
+</style></head><body><nav><h1>DUNGEON SOVEREIGN<br><small>{S} · Production Intelligence</small></h1>{nav}</nav><main>{body}</main><div id="lb"><img alt=""></div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')],links=[...document.querySelectorAll('nav a')];
+function show(id){{tabs.forEach(t=>t.classList.toggle('on',t.id===id));links.forEach(a=>a.classList.toggle('on',a.dataset.tab===id));}}
+links.forEach(a=>a.onclick=e=>{{e.preventDefault();show(a.dataset.tab);history.replaceState(null,'','#'+a.dataset.tab);}});show((location.hash||'#exec').slice(1));
+document.querySelectorAll('.flt').forEach(i=>i.oninput=()=>{{const q=i.value.toLowerCase();document.querySelectorAll('#'+i.dataset.t+' tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none');}});
+document.querySelectorAll('table.sortable th').forEach(th=>th.onclick=()=>{{const t=th.closest('table'),k=+th.dataset.k,b=t.tBodies[0],asc=th.dataset.o!=='a';th.dataset.o=asc?'a':'d';
+[...b.rows].sort((x,y)=>{{const p=x.cells[k].textContent,q=y.cells[k].textContent,n=parseFloat(p.replace(/[^0-9.-]/g,'')),m=parseFloat(q.replace(/[^0-9.-]/g,''));
+return (isNaN(n)||isNaN(m)?p.localeCompare(q):n-m)*(asc?1:-1);}}).forEach(r=>b.appendChild(r));}});
+const lb=document.getElementById('lb');document.querySelectorAll('.card img,img.wide').forEach(i=>i.onclick=()=>{{lb.firstChild.src=i.src;lb.style.display='flex';}});lb.onclick=()=>lb.style.display='none';
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+document.querySelectorAll('.card').forEach(f=>f.style.display=(c.dataset.cat==='wszystkie'||f.dataset.cat===c.dataset.cat)?'':'none');}});
+</script></body></html>'''
+    (pkg / 'REPORT.html').write_text(scrub(page), encoding='utf-8')
+
+    # ---------- markdown documents 00..13
+    def doc(name, title, content):
+        (pkg / name).write_text(scrub(f'# {title} · {S}\n\n_Wygenerowano {now} przez tools/report_intel.py z danych projektu. Brak danych = {NA}, brak pomiaru = {NR}._\n\n' + content), encoding='utf-8')
+    va = summ.get('vision_alignment') or {}
+    doc('00_EXECUTIVE_SUMMARY.md', 'Executive Summary', ''.join(f'## {t}\n' + (md_list(summ.get(k)) if isinstance(summ.get(k), list) else f'{summ.get(k) or NA}\n') + '\n' for k, t in [
+        ('goal', 'Główny cel'), ('secondary_goals', 'Cele dodatkowe'), ('state_before', 'Stan przed sprintem'), ('state_after', 'Stan po sprincie'),
+        ('achievements', 'Najważniejsze osiągnięcia'), ('failures', 'Najważniejsze niepowodzenia'), ('solved', 'Problemy rozwiązane'), ('new_problems', 'Nowe problemy'),
+        ('regressions', 'Regresje'), ('not_done', 'Niewykonane zadania'), ('owner_decisions_needed', 'Decyzje wymagające akceptacji właściciela'),
+        ('recommended_next', 'Rekomendowany kierunek kolejnego sprintu')]) + f'## Zgodność z wizją\n{va.get("verdict", NA)}\n\n'
+        + '## Odpowiedzi dla Game Directora\n' + md_table([dict(q=k, a=v) for k, v in (summ.get('director_answers') or {}).items()], [('q', 'Pytanie'), ('a', 'Odpowiedź')]))
+    doc('01_SPRINT_REPORT.md', 'Sprint Requirements Traceability', md_table(req, [('id', 'ID'), ('goal', 'Cel'), ('priority', 'Priorytet'), ('status', 'Status'), ('work', 'Wykonane prace'),
+        ('evidence', 'Dowody'), ('tests', 'Testy'), ('limits', 'Ograniczenia'), ('remaining', 'Pozostało'), ('deps', 'Zależności')]) + '\n## Commity\n' + md_table(commits, [('hash', 'Hash'), ('date', 'Data'), ('subject', 'Opis')]))
+    doc('02_GLOBAL_PROJECT_STATUS.md', 'Global Project Status', 'Skala: ' + ', '.join(f'{k} {v}' for k, v in MATURITY.items()) + '\n\n' + md_table(ps, [('area', 'Obszar'), ('maturity_label', 'Dojrzałość'),
+        ('works', 'Co działa'), ('placeholder', 'Placeholder'), ('improve', 'Do poprawy'), ('missing', 'Nie istnieje'), ('deps', 'Zależności'), ('next', 'Następny krok')]))
+    doc('03_ROADMAP.md', 'Roadmap & Dependency Map', ''.join(f'## {t}\n{md_list(rm.get(k))}\n' for k, t in [('done', 'Zakończone'), ('current', 'W toku'), ('next', 'Najbliższe'),
+        ('long_term', 'Długoterminowe'), ('critical_path', 'Ścieżka krytyczna'), ('parallel', 'Równolegle'), ('vertical_slice', 'Vertical slice'), ('full_game', 'Pełna gra'),
+        ('optional', 'Opcjonalne'), ('future', 'Rozszerzenia')]) + md_table(rm.get('blocked_by') or [], [('task', 'Zadanie'), ('needs', 'Wymaga')]) + f'\n{rm.get("estimates_note", "")}\n')
+    doc('04_GAME_VISION_ALIGNMENT.md', 'Game Vision Alignment', f'{va.get("verdict", NA)}\n\n## Zgodne\n{md_list(va.get("aligned"))}\n## Rozbieżności\n{md_list(va.get("gaps"))}')
+    doc('05_ART_REVIEW.md', 'Art Production Report', md_table([dict(category=c, stage=s, n=n) for (c, s), n in sorted(stage_counts.items())], [('category', 'Kategoria'), ('stage', 'Etap'), ('n', 'Liczba')])
+        + '\n## Karty assetów\n' + md_table(assets, [('id', 'ID'), ('category', 'Kategoria'), ('stage', 'Etap'), ('status', 'Status'), ('tris', 'Tris'), ('lods', 'LOD'), ('bones', 'Kości'),
+        ('license', 'Licencja'), ('note', 'Uwagi')]) + '\n## Plansze porównawcze\n' + ''.join(f'### {c["board"]}\n![{c["board"]}]({c["rel"]})\n\nZgodne:\n{md_list(c.get("matches"))}\nBrakuje:\n{md_list(c.get("missing"))}\n' for c in comps)
+        + f'\n## Media ({len(media)})\n' + ''.join(f'- [{m.get("title")}]({m.get("rel")}) — {m["cat"]}\n' for m in media if m.get('rel')))
+    doc('06_GAMEPLAY_REPORT.md', 'Gameplay & System Demonstration', md_table(intel.get('gameplay') or [], [('feature', 'Funkcja'), ('status', 'Status'), ('how_to_run', 'Jak uruchomić'), ('evidence', 'Dowód')]))
+    doc('07_PERFORMANCE_REPORT.md', 'Performance Report', md_table(perf, [('scene', 'Scena'), ('mode', 'Tryb'), ('resolution', 'Rozdz.'), ('units', 'Jedn.'), ('fps_avg', 'FPS'),
+        ('frametime_ms', 'ms'), ('draw_calls', 'DC'), ('batches', 'Batches'), ('tris', 'Tris'), ('ram_mb', 'RAM'), ('vram_mb', 'VRAM'), ('notes', 'Uwagi')]) if perf else f'{NR}: brak pomiarów w intel/performance.json\n')
+    doc('08_COST_REPORT.md', 'Cost Tracking & Project Economics', f'Hipotetyczna wartość tokenów ≠ faktyczne wydatki. Faktyczny dodatkowy koszt API: {costs.get("actual_additional_api_pln", NA)} PLN. '
+        f'Kumulatywnie (hipot.): {costs.get("total_hypothetical_pln", NA)} PLN. Abonamenty: {costs.get("subscriptions", NA)}\n\n' + md_table([dict(sprint=k, pln=v, cum=c) for (k, v), (_, c) in zip(per_sprint, cum)],
+        [('sprint', 'Sprint'), ('pln', 'PLN hipot.'), ('cum', 'PLN kum.')]) + '\n' + md_table(rows, [('sprint', 'Sprint'), ('agent', 'Agent'), ('model', 'Model'), ('requests', 'Żądania'),
+        ('input_uncached', 'Wejście'), ('cache_read', 'Cache read'), ('cache_write_5m', 'Cache 5m'), ('cache_write_1h', 'Cache 1h'), ('output', 'Wyjście'), ('hypothetical_pln', 'PLN')])
+        + f'\nKoszt wg obszaru: {(intel.get("production") or {}).get("cost_by_area", NA)}\n')
+    doc('09_TECHNICAL_REPORT.md', 'Codebase & Technical Debt', f'{tech.get("architecture", NA)}\n\n' + md_table(code['by_area'], [('area', 'Obszar'), ('files', 'Pliki'), ('lines', 'Linie')])
+        + f'\n{code["note"]}\n' + ''.join(f'## {t}\n{md_list(tech.get(k))}\n' for k, t in [('systems', 'Systemy'), ('new_classes', 'Nowe klasy/moduły'), ('dependencies', 'Zależności'),
+        ('debt', 'Dług techniczny'), ('scalability', 'Skalowalność'), ('regression_risk', 'Ryzyko regresji'), ('refactor', 'Refaktoryzacja')]))
+    doc('10_QA_REPORT.md', 'QA & Regression', md_table(tests['steps'], [('name', 'Krok'), ('status', 'Wynik'), ('evidence', 'Dowód')]) + '\n' + md_table(qa.get('tests') or [], [('name', 'Nazwa'),
+        ('system', 'System'), ('type', 'Rodzaj'), ('result', 'Wynik'), ('requirement', 'Wymaganie')]) + f'\n## Odbiór artystyczny i rozgrywka\n{md_list(qa.get("art_and_play"))}\n## Nieobjęte testami\n{md_list(qa.get("not_covered"))}')
+    doc('11_RISK_REGISTER.md', 'Project Risk Register', md_table(intel.get('risks') or [], [('id', 'ID'), ('desc', 'Opis'), ('area', 'Obszar'), ('prob', 'P'), ('impact', 'Wpływ'), ('priority', 'Priorytet'),
+        ('status', 'Status'), ('mitigation', 'Ograniczenie')]))
+    doc('12_DECISIONS.md', 'Decision Log', md_table(intel.get('decisions') or [], [('id', 'ID'), ('date', 'Data'), ('sprint', 'Sprint'), ('desc', 'Opis'), ('author', 'Autor'), ('status', 'Status'), ('why', 'Uzasadnienie')])
+        + '\n## Pytania do Game Directora\n' + ''.join(f'### {q.get("id")} · {q.get("problem")}\n' + md_table(q.get('options') or [], [('id', 'Wariant'), ('desc', 'Opis'), ('pros', 'Zalety'), ('cons', 'Wady')])
+        + f'\nRekomendacja: {q.get("recommendation", NA)}\nOdłożenie: {q.get("defer_consequence", NA)}\n\n' for q in gq))
+    doc('13_NEXT_SPRINT_PROPOSAL.md', 'Next Sprint Proposal', f'**{ns.get("id", NA)}** {ns.get("title", "")}\n\n' + ''.join(f'## {t}\n{md_list(ns.get(k))}\n' for k, t in [('priorities', 'Priorytety'),
+        ('backlog', 'Zaległości'), ('blockers', 'Blockery'), ('fixes', 'Poprawki'), ('workflow', 'Workflow'), ('deps', 'Zależności'), ('deliverables', 'Deliverables'), ('acceptance', 'Kryteria odbioru'), ('risks', 'Ryzyka')]))
+
+    # ---------- package manifest (purpose + source for every file)
+    purpose = {'data': 'dane maszynowe', 'media': 'materiały wizualne/audio', 'tests': 'surowe wyniki testów', 'documentation': 'migawka dokumentacji'}
+    files = []
+    for f in sorted(pkg.rglob('*')):
+        if f.is_file():
+            rel = f.relative_to(pkg).as_posix()
+            top = rel.split('/')[0]
+            src = next((m.get('source') for m in media if m.get('rel') == rel), None)
+            files.append(dict(path=rel, bytes=f.stat().st_size, purpose=purpose.get(top, 'raport / dokument'), source=src or 'tools/report_intel.py'))
+    wjson(pkg / 'PACKAGE_MANIFEST.json', dict(sprint=S, generated_utc=now, generator='tools/report_intel.py', files=files))
+    total = sum(x['bytes'] for x in files)
+    print(f'REPORT_INTEL {S}: {len(files)} plików, {total / 1e6:.1f} MB -> {pkg.relative_to(ROOT)} ; historia reports/history/{S}.json')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

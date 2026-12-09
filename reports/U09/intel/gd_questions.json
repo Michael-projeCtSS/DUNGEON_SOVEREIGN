@@ -1,0 +1,85 @@
+[
+ {
+  "id": "GDQ-U09-1",
+  "problem": "Emblematy posadzek Mostu i Ossuarium",
+  "options": [
+   {
+    "id": "A",
+    "desc": "wierne godła z plansz GD3/GD4 (nowe referencje)",
+    "pros": "zgodność z planszą",
+    "cons": "+2 zadania GPU"
+   },
+   {
+    "id": "B",
+    "desc": "wspólny płatek DS",
+    "pros": "spójna marka",
+    "cons": "odchylenie od planszy"
+   },
+   {
+    "id": "C",
+    "desc": "osobne godło każdej lokacji z kitu",
+    "pros": "kontrola",
+    "cons": "czas modelowania"
+   }
+  ],
+  "impact_production": "niski",
+  "impact_gameplay": "brak",
+  "impact_quality": "średni",
+  "recommendation": "A",
+  "defer_consequence": "placeholder zostaje w scenach",
+  "materials": [
+   "reports/U09/unity/bridge",
+   "reports/U09/unity/rotunda"
+  ]
+ },
+ {
+  "id": "GDQ-U09-2",
+  "problem": "Historia Git z lokalnymi ścieżkami",
+  "options": [
+   {
+    "id": "A",
+    "desc": "zostawić historię",
+    "pros": "bez ryzyka",
+    "cons": "ścieżka profilu w historii"
+   },
+   {
+    "id": "B",
+    "desc": "git filter-repo + force-push",
+    "pros": "czysta historia",
+    "cons": "nieodwracalne, zmiana hashy"
+   }
+  ],
+  "impact_production": "niski",
+  "impact_gameplay": "brak",
+  "impact_quality": "brak",
+  "recommendation": "A do czasu decyzji właściciela",
+  "defer_consequence": "brak",
+  "materials": [
+   "docs/REPO_PRIVACY.md"
+  ]
+ },
+ {
+  "id": "GDQ-U09-3",
+  "problem": "Priorytet po U09: polerowanie scen czy vertical slice",
+  "options": [
+   {
+    "id": "A",
+    "desc": "vertical slice z 2–3 lokacji",
+    "pros": "weryfikacja wizji gry",
+    "cons": "sceny mniej dopracowane"
+   },
+   {
+    "id": "B",
+    "desc": "dalsze polerowanie scen",
+    "pros": "jakość wizualna",
+    "cons": "brak rozgrywki"
+   }
+  ],
+  "impact_production": "wysoki",
+  "impact_gameplay": "wysoki",
+  "impact_quality": "średni",
+  "recommendation": "A",
+  "defer_consequence": "rosnące ryzyko R-01",
+  "materials": []
+ }
+]

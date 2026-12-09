@@ -1,0 +1,98 @@
+[
+ {
+  "id": "DS",
+  "name": "Death Sovereign v1",
+  "group": "legendarny / boss",
+  "category": "UNIQUE_FIXED",
+  "status": "ART REVIEW REQUIRED",
+  "equipment": "miecz na sockecie",
+  "rig": "NOT STARTED",
+  "animations": "brak",
+  "issues": "rig, animacje",
+  "versions": "v1 (U08), v1A studio"
+ },
+ {
+  "id": "HERO-TANK",
+  "name": "Tank (HumanMale)",
+  "group": "drużyna",
+  "category": "MODULAR_HERO",
+  "status": "ART REVIEW REQUIRED",
+  "equipment": "pełny zestaw U08",
+  "rig": "Humanoid (u08_autoskin)",
+  "animations": "AC_U03F_HumanMale",
+  "issues": "potwierdzenie wideo nogi",
+  "versions": "v1"
+ },
+ {
+  "id": "HERO-HEALER",
+  "name": "Healer (DwarfFemale)",
+  "group": "drużyna",
+  "category": "MODULAR_HERO",
+  "status": "ART REVIEW REQUIRED",
+  "equipment": "pełny zestaw U08",
+  "rig": "Humanoid",
+  "animations": "AC DwarfFemale",
+  "issues": "",
+  "versions": "v1"
+ },
+ {
+  "id": "HERO-ROGUE",
+  "name": "Łotrzyk (HumanFemale)",
+  "group": "drużyna",
+  "category": "MODULAR_HERO",
+  "status": "ART REVIEW REQUIRED",
+  "equipment": "pełny zestaw U08",
+  "rig": "Humanoid",
+  "animations": "AC HumanFemale",
+  "issues": "",
+  "versions": "v1"
+ },
+ {
+  "id": "HERO-MAGE",
+  "name": "Mag (HumanFemale)",
+  "group": "drużyna",
+  "category": "MODULAR_HERO",
+  "status": "ART REVIEW REQUIRED",
+  "equipment": "pełny zestaw U08 (spódnica)",
+  "rig": "Humanoid --skirt",
+  "animations": "AC HumanFemale",
+  "issues": "",
+  "versions": "v1"
+ },
+ {
+  "id": "HERO-HUNTER",
+  "name": "Łowca (HumanMale)",
+  "group": "drużyna",
+  "category": "MODULAR_HERO",
+  "status": "ART REVIEW REQUIRED",
+  "equipment": "pełny zestaw U08",
+  "rig": "Humanoid",
+  "animations": "AC HumanMale",
+  "issues": "",
+  "versions": "v1"
+ },
+ {
+  "id": "DS-GUARD",
+  "name": "Gwardia DS (UndeadMale)",
+  "group": "moby/elity",
+  "category": "CREATURE_VARIANTS",
+  "status": "ART REVIEW REQUIRED",
+  "equipment": "stały",
+  "rig": "Humanoid",
+  "animations": "AC UndeadMale",
+  "issues": "",
+  "versions": "v1"
+ },
+ {
+  "id": "EXILED-HUNTER",
+  "name": "Exiled Hunter (MALE)",
+  "group": "legendarny",
+  "category": "UNIQUE_FIXED",
+  "status": "NOT STARTED",
+  "equipment": "",
+  "rig": "",
+  "animations": "",
+  "issues": "",
+  "versions": ""
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "clip": "AC_U03F_HumanMale (zestaw)",
+  "source": "biblioteka U04 / U03F",
+  "license": "zob. art/manifest.json",
+  "skeleton": "Humanoid",
+  "unity": "Animator + kontroler",
+  "issues": "U08: zgięcie nogi = artefakt próbkowania edytora; wideo Play Mode NOT RUN"
+ },
+ {
+  "clip": "Death Sovereign",
+  "source": "—",
+  "skeleton": "NOT STARTED",
+  "unity": "—",
+  "issues": "rig DS NOT STARTED"
+ }
+]

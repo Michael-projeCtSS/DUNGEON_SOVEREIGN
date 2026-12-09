@@ -1,0 +1,66 @@
+{
+ "tests": [
+  {
+   "name": "NavMesh Brama most→brama",
+   "system": "nawigacja",
+   "type": "skrypt Unity",
+   "result": "PASS 133,3 m PathComplete",
+   "duration": "",
+   "requirement": "U09-ENV-001",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "NavMesh Sala Tronowa",
+   "system": "nawigacja",
+   "type": "skrypt Unity",
+   "result": "PASS 113,9 m",
+   "duration": "",
+   "requirement": "U09-ENV-002",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "NavMesh Most",
+   "system": "nawigacja",
+   "type": "skrypt Unity",
+   "result": "PASS 174 m",
+   "duration": "",
+   "requirement": "U09-ENV-003",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "NavMesh Rotunda",
+   "system": "nawigacja",
+   "type": "skrypt Unity",
+   "result": "PASS PathComplete",
+   "duration": "",
+   "requirement": "U09-ENV-004",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "Bramka głębokości TRELLIS",
+   "system": "pipeline art",
+   "type": "automatyczny",
+   "result": "1 FAIL wykryty (GD2-THRONE), 10 PASS",
+   "duration": "",
+   "requirement": "U09-MON",
+   "importance": "średnia",
+   "new": true
+  }
+ ],
+ "art_and_play": [
+  "Wszystkie sceny i monumenty: ART REVIEW REQUIRED (ocena właściciela)",
+  "Rozgrywka w scenach U09: NOT RUN"
+ ],
+ "not_covered": [
+  "test-unity.ps1 dla U09: NOT RUN (na zamknięciu)",
+  "build gracza U09: NOT RUN",
+  "wydajność U09: NOT RUN"
+ ],
+ "regressions": [
+  "brak wykrytych; ujęcia Throne v1 nadpisane"
+ ]
+}

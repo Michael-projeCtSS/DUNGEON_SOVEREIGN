@@ -1,0 +1,51 @@
+{
+ "approved": [
+  {
+   "id": "FAC-ALLIANCE",
+   "name": "odpowiednik Przymierza",
+   "archetype": "frakcja bohaterów",
+   "affiliation": "—",
+   "role": "klienci/wrogowie lochu",
+   "production": "nazwa nieustalona"
+  },
+  {
+   "id": "FAC-HORDE",
+   "name": "odpowiednik Hordy",
+   "archetype": "frakcja bohaterów",
+   "affiliation": "—",
+   "role": "klienci/wrogowie lochu",
+   "production": "nazwa nieustalona"
+  },
+  {
+   "id": "FAC-CRYPT",
+   "name": "Crypt Lords",
+   "archetype": "niezależni władcy lochów",
+   "affiliation": "gracz jest jednym z nich",
+   "role": "rywale/sojusznicy",
+   "production": "—"
+  },
+  {
+   "id": "DS",
+   "name": "Death Sovereign",
+   "archetype": "UNIQUE_FIXED, władca nieumarłych",
+   "affiliation": "Crypt Lords",
+   "role": "boss / lord",
+   "weapon": "miecz na sockecie",
+   "voice": "profil B EN/PL",
+   "production": "v1 mesh, rig NOT STARTED"
+  }
+ ],
+ "proposals": [],
+ "world": [
+  {
+   "topic": "Legendarne postacie nie są czwartą frakcją",
+   "status": "zatwierdzone (U08)",
+   "content": "indywidualna przynależność i rola"
+  },
+  {
+   "topic": "Nekropolia GD-ENV-001…004",
+   "status": "zatwierdzone jako kierunek wizualny",
+   "content": "Brama, Sala Tronowa, Most, Ossuarium"
+  }
+ ]
+}

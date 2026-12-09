@@ -1,0 +1,33 @@
+{
+ "profiles": [
+  {
+   "character": "Death Sovereign",
+   "profile": "B",
+   "lang": "EN+PL",
+   "unique_lines": 160,
+   "recordings": 640,
+   "variants": "DRY/GAMEPLAY/CINEMATIC/POWER",
+   "engine": "lokalny TTS (U08)",
+   "lufs": "zob. reports/U08/data/ds_dub_metrics.json",
+   "listen_status": "NOT RUN — wymaga odsłuchu człowieka"
+  },
+  {
+   "character": "8 tożsamości legend i ras",
+   "profile": "calm/combat",
+   "lang": "EN+PL",
+   "engine": "Qwen3-TTS design + Chatterbox",
+   "listen_status": "NOT RUN"
+  }
+ ],
+ "music": [
+  {
+   "id": "OST",
+   "name": "katalog Suno",
+   "status": "tylko lokalnie",
+   "license": "prawa nieustalone",
+   "note": "nie publikowane"
+  }
+ ],
+ "sfx": [],
+ "ambient": []
+}
