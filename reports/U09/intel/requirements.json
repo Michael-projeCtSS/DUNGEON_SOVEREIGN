@@ -126,7 +126,7 @@
   "scope": "rig DS, klipy, scena tronu z głosem B",
   "priority": "P1",
   "status": "PARTIAL",
-  "work": "Rig Humanoid DS (szkielet UndeadMale dopasowany do sylwetki 3,0 m, wagi kapsułowe + Laplace, reguły peleryny/tabardu), Avatar valid/human, wersja Armed z mieczem na LeftHand, DS animowany w scenie tronu (idle przez Animator). ADDENDUM: peleryna przebudowana jako osobna siatka (raycast, tekstura z oryginału, alpha-clip brzeg), stara skorupa zamknięta na kapsułach, tkanina zwisająca z ramion płynnie przepisana na biodra/uda, 7x5 kości Cape_C + CapeSpring (Verlet, kapsuły, podłoga); miecz v2 zbudowany od nowa (sztywny, pivot w chwycie, Grip_Main/Grip_Off/Tip), WeaponGrip (gniazdo, IK dwóch rąk, tryby per stan, ochrona podłogi). Brak jeszcze dedykowanych klipów bossa: tryb TwoHand/Planted czeka na nie. Dedykowane animacje bossa: 16 klipów Humanoid z póz kluczowych + Boss_Locomotion; chwyt oburącz / miecz oparty / zmiana chwytu sterowane krzywymi klipu (WeaponGrip Curve). Wideo Play Mode z etykietami.",
+  "work": "Rig Humanoid DS (szkielet UndeadMale dopasowany do sylwetki 3,0 m, wagi kapsułowe + Laplace, reguły peleryny/tabardu), Avatar valid/human, wersja Armed z mieczem na LeftHand, DS animowany w scenie tronu (idle przez Animator). ADDENDUM: peleryna przebudowana jako osobna siatka (raycast, tekstura z oryginału, alpha-clip brzeg), stara skorupa zamknięta na kapsułach, tkanina zwisająca z ramion płynnie przepisana na biodra/uda, 7x5 kości Cape_C + CapeSpring (Verlet, kapsuły, podłoga); miecz v2 zbudowany od nowa (sztywny, pivot w chwycie, Grip_Main/Grip_Off/Tip), WeaponGrip (gniazdo, IK dwóch rąk, tryby per stan, ochrona podłogi). Brak jeszcze dedykowanych klipów bossa: tryb TwoHand/Planted czeka na nie. Dedykowane animacje bossa: 16 klipów Humanoid z póz kluczowych + Boss_Locomotion; chwyt oburącz / miecz oparty / zmiana chwytu sterowane krzywymi klipu (WeaponGrip Curve). Wideo Play Mode z etykietami. Test PlayMode DeathSovereign_BossMarchGuardAndPlantedSword (marsz, obie pięści na rękojeści, czubek opartego miecza na podłodze, sztywność ostrza) — PASS; wykrył i naprawiono błąd: IK ręki ciągnęła oparty miecz (0,35 m nad podłogą).",
   "files": [
    "tools/blender/u09_ds_rig.py",
    "tools/unity/u09/U09DS.cs",
@@ -151,9 +151,10 @@
   "scope": "diagnoza i poprawka",
   "priority": "P1",
   "status": "ACCEPT_TECH_PENDING_REVIEW",
-  "work": "Diagnoza wideo Play Mode (FrameRecorder, Time.captureFramerate=30, Animator na własnym update gry): Idle→Walk→Run→Walk→Idle, kamera bok→przód→3/4→tył.",
+  "work": "Diagnoza wideo Play Mode (FrameRecorder, Time.captureFramerate=30, Animator na własnym update gry): Idle→Walk→Run→Walk→Idle, kamera bok→przód→3/4→tył. Regresja: test PlayMode U09CharacterRegressionPlayTests.HumanMale_IdleWalkRun_LegsStayCorrect (PF_U03F_HumanMale i PF_U08_HeroTank_v1_Rig; kolano zgina się do przodu, kąt kolana, stopy nad podłogą, naprzemienne kroki) — PASS.",
   "files": [
-   "tools/unity/u09/U09PlayVideo.cs"
+   "tools/unity/u09/U09PlayVideo.cs",
+   "Tests/PlayMode/U09CharacterRegressionPlayTests.cs"
   ],
   "commits": [],
   "evidence": "reports/U09/unity/hm_play/hm_tank_playmode_locomotion.mp4, hm_contact_side_front.png",

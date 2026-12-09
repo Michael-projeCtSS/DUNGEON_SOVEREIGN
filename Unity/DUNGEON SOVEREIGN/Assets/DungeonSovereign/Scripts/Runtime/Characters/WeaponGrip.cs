@@ -115,7 +115,13 @@ namespace DungeonSovereign.Characters
             weapon.SetPositionAndRotation(p, r);
             if (floorGuard && wPlant < 0.5f) GuardFloor();
 
-            if (wPlant > 0.001f && mainGrip != null) Reach(mU, mL, mH, mainGrip.position, wPlant);
+            if (wPlant > 0.001f && mainGrip != null)
+            {
+                // the weapon hangs under the main hand: the hand IK would drag it off the anchor, so restore its pose
+                Vector3 wp = weapon.position; Quaternion wr = weapon.rotation;
+                Reach(mU, mL, mH, mainGrip.position, wPlant);
+                weapon.SetPositionAndRotation(wp, wr);
+            }
             if (wOff > 0.001f && offGrip != null) Reach(oU, oL, oH, offGrip.position, wOff);
         }
 

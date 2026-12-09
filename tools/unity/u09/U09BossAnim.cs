@@ -392,6 +392,6 @@ public static class U09BossAnimDbg
         for (int i = 0; i < 30; i++) { an.Update(T / 30); g.Step(T / 30); }
         var anchor = go.transform.Find("Anchor_Weapon_Planted");
         var info = an.GetCurrentAnimatorStateInfo(0);
-        return $"params=[{string.Join(",", an.parameters.Select(p => p.name))}] plant={an.GetFloat("WeaponPlant"):0.00} off={an.GetFloat("OffHandIK"):0.00} mode={g.Mode} offW={g.OffWeight:0.00} state={info.IsName(state)} anchor={anchor?.localPosition} rot={anchor?.eulerAngles} weapon={g.weapon.position} wrot={g.weapon.eulerAngles} states={g.states.Count} isHuman={an.isHuman} hasCurves={an.hasBoundPlayables}";
+        return $"tip={g.tip.position} grip={g.mainGrip.position} weaponRoot={g.weapon.position} pommel={g.pommel.position} params=[{string.Join(",", an.parameters.Select(p => p.name))}] plant={an.GetFloat("WeaponPlant"):0.00} off={an.GetFloat("OffHandIK"):0.00} mode={g.Mode} offW={g.OffWeight:0.00} state={info.IsName(state)} anchor={anchor?.localPosition} rot={anchor?.eulerAngles} weapon={g.weapon.position} wrot={g.weapon.eulerAngles} states={g.states.Count} isHuman={an.isHuman} hasCurves={an.hasBoundPlayables}";
     }
 }
