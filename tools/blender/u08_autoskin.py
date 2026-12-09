@@ -139,6 +139,44 @@ dt.layers_vgroup_select_src = 'ALL'
 dt.layers_vgroup_select_dst = 'NAME'
 bpy.context.view_layer.objects.active = hero
 bpy.ops.object.modifier_apply(modifier=dt.name)
+if '--skirt' in argv:
+    # Long robes: cloth that hangs away from the legs follows the hips (blended towards the nearer thigh) instead of the
+    # nearest shin/foot, so the panel between the legs does not stretch when a leg moves.
+    from mathutils.geometry import intersect_point_line
+    H = bhi.z - blo.z
+    M = arm.matrix_world
+    seg = {}
+    for side in ('Left', 'Right'):
+        a, k, f = (M @ arm.data.bones[side + n].head_local for n in ('UpLeg', 'Leg', 'Foot'))
+        seg[side] = ((a, k), (k, f))
+    hip_z = (M @ arm.data.bones['Hips'].head_local).z
+    ank_z = (M @ arm.data.bones['LeftFoot'].head_local).z
+    r = 0.045 * H
+    gi = {g.name: g.index for g in hero.vertex_groups}
+    def dist(p, s):
+        c, t = intersect_point_line(p, *s)
+        t = min(max(t, 0.0), 1.0)
+        return (p - (s[0] + (s[1] - s[0]) * t)).length
+    moved = 0
+    for v in hero.data.vertices:
+        p = v.co
+        if not (ank_z < p.z < hip_z):
+            continue
+        d = min(dist(p, s) for side in seg for s in seg[side])
+        t = min(max((d - r) / r, 0.0), 1.0)
+        if t <= 0:
+            continue
+        sx = min(max((p.x - bfx) / (0.12 * H), -1.0), 1.0)
+        target = {'Hips': 0.5, 'LeftUpLeg': 0.25 * (1 + sx), 'RightUpLeg': 0.25 * (1 - sx)}
+        old = {hero.vertex_groups[g.group].name: g.weight for g in v.groups}
+        new = {n: (1 - t) * old.get(n, 0.0) + t * target.get(n, 0.0) for n in set(old) | set(target)}
+        for n, w in new.items():
+            if w > 1e-4:
+                hero.vertex_groups[gi[n]].add([v.index], w, 'REPLACE')
+            elif n in old:
+                hero.vertex_groups[gi[n]].remove([v.index])
+        moved += 1
+    print('SKIRT reweighted', moved)
 am = hero.modifiers.new('Armature', 'ARMATURE')
 am.object = arm
 hero.parent = arm

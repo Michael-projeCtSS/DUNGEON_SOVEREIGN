@@ -167,3 +167,8 @@ Decyzje właściciela i GD (brief U08, rzeczywiste odpowiedzi; nie pytać ponown
 Addendum U08 (WORLD STRUCTURE & CHARACTER PRODUCTION), decyzja właściciela:
 - Trzy strony konfliktu: odpowiednik Przymierza, odpowiednik Hordy, Crypt Lords. Legendarne postacie nie są czwartą frakcją; przynależność oddzielona od roli.
 - Kategorie produkcji: UNIQUE_FIXED, CREATURE_VARIANTS, MODULAR_HERO (opis w GDD). Pełna modularność głównie dla bohaterów MMORPG.
+
+### U08 · decyzja właściciela (09.12.2026): referencje rekwizytów, HumanMale
+- Referencje drugiego zestawu rekwizytów zatwierdzone roboczo do produkcji 3D: przęsło ściany s1, kolumna nawy s2, kosz z ogniem s0, sarkofag s0, ołtarz s0, kryształ dusz s2. Ostateczna jakość artystyczna nie jest zatwierdzona (modele pozostają ART REVIEW REQUIRED).
+- Problem prawej nogi `HumanMale` należy naprawić u źródła; klipy `UndeadMale` dla tanka i łowcy to tylko obejście tymczasowe.
+- Praca U08 kontynuowana autonomicznie: jedna ciężka generacja GPU naraz, monitoring pamięci, checkpointy. Grafika jest absolutnym priorytetem. U08 nie zostaje zamknięty przed pozostałymi zadaniami, testami i raportem kosztów w PLN.

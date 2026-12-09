@@ -165,7 +165,7 @@ Do zrobienia:
 7. U08L: QA, build, profilowanie, koszty, raport, ZIP.
 
 ### U08 · nowe pozycje (09.12.2026)
-- [BUG, istniał wcześniej] `U03F/HumanMale`: klipy Humanoid w Unity unoszą i zginają prawą nogę (Idle, Walk, Attack) także na gołym ciele. Źródło w Blenderze jest poprawne. Do sprawdzenia: konfiguracja avatara w meta (`humanDescription.skeleton`) i ponowne utworzenie avatara z testem kontrolera `AC_U03F_HumanMale`. Dowód: `reports/U08/unity/anim/body_vs_hero.png`.
-- [U08I] Szata maga: dół rozciąga się między nogami. Potrzebne kości spódnicy albo cloth, ewentualnie rozcięcie siatki szaty.
+- [ZAMKNIĘTE 09.12.2026] `U03F/HumanMale` „zgięta prawa noga”: to artefakt podglądu w edytorze (`AnimationMode.SampleAnimationClip` i surowy `PlayableGraph`), nie błąd gry. Animator z kontrolerem rasy gra klipy poprawnie. Arkusze klipów korzystają teraz ze ścieżki gry, a tank i łowca grają własne klipy HumanMale. Otwarte pytanie techniczne (niski priorytet): dlaczego próbkowanie bez kontrolera daje inny wynik tylko dla klipów HumanMale.
+- [U08I] Szata maga: opcja `--skirt` usunęła rozciąganie panelu między nogami. Przy rąbku zostaje drobny pas; docelowo kości spódnicy albo cloth.
 - [U08I] Docelowa biblioteka animacji (CC0) BLOCKED: pobiera właściciel do `inbox/anim/quaternius`. Dopiero potem poprawka pozy spoczynkowej baz (`u08_leg_fix.py`) z zachowaniem nazw take'ów.
 - [U08D] Tarcza tanka jako osobny asset na sockecie; po akceptacji kompletnych postaci podział na zestaw i części (MODULAR_HERO).

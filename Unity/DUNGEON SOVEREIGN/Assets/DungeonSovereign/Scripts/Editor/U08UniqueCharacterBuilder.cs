@@ -39,6 +39,10 @@ namespace DungeonSovereign.Editor
         public static GameObject BuildProp(string folder, string name, string meshFile) =>
             Make(PropArtRoot, PropPrefabRoot, folder, name, meshFile, true);
 
+        /// A part split from a prop (e.g. the opening doors of a gate) that shares the prop's texture set.
+        public static GameObject BuildPropVariant(string folder, string name, string meshFile, string textureName) =>
+            Make(PropArtRoot, PropPrefabRoot, folder, name, meshFile, true, textureName);
+
         static GameObject Make(string artRoot, string prefabRoot, string folder, string name, string meshFile, bool prop, string textureName = null)
         {
             string dir = artRoot + folder + "/";

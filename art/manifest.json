@@ -2378,7 +2378,7 @@
    "status": "art_review_required",
    "approved": false,
    "source": "FLUX t2i ENV-GATE_s1 (tools/local_ai/u08_refs.py) -> TRELLIS.2 -> tools/art/u08_prop_chain.sh",
-   "output": "Art/Environment/Monumental/Gates/SM_GothicGate_v1.fbx, PF_U08_GothicGate_v1",
+   "output": "Art/Environment/Monumental/Gates/SM_GothicGate_v1.fbx, PF_U08_GothicGate_v1; części: SM_GothicGate_v1_Open.fbx (przejście 5,7 × 4,8 m) i SM_GothicGate_v1_Doors.fbx (ruchome drzwi), tools/blender/u08_split_region.py + art/source/u08/gate_split_doors.json",
    "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
    "note": "Fasada 25 x 18 m; otwór zamknięty kratą: przejście dla nawigacji w U08K."
   },
@@ -2451,6 +2451,66 @@
    "output": "Art/Characters/Unique/Party/Guard/SK_HeroGuard_v1.fbx, PF_U08_HeroGuard_v1",
    "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
    "note": "Kompletna ubrana postać (krok 1 Armor Factory), bez rigu; 2,2 m; elitarna gwardia Death Sovereigna"
+  },
+  {
+   "id": "U08-ENV-WALLBAY",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "Referencja FLUX ENV-WALLBAY_s1 (zatwierdzona roboczo do produkcji 3D, decyzja właściciela 09.12.2026) -> TRELLIS.2 -> tools/art/u08_prop_chain.sh",
+   "output": "Art/Environment/Monumental/Walls/SM_WallBay_v1.fbx, PF_U08_WallBay_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "przęsło ściany 12 m (7,3 m szer.), kafelkowane w rotundzie i krypcie"
+  },
+  {
+   "id": "U08-ENV-NAVECOLUMN",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "Referencja FLUX ENV-COLUMN_s2 (zatwierdzona roboczo do produkcji 3D, decyzja właściciela 09.12.2026) -> TRELLIS.2 -> tools/art/u08_prop_chain.sh",
+   "output": "Art/Environment/Monumental/Pillars/SM_NaveColumn_v1.fbx, PF_U08_NaveColumn_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "kolumna nawy 18 m (w krypcie skala 0,67)"
+  },
+  {
+   "id": "U08-ENV-BRAZIER",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "Referencja FLUX ENV-BRAZIER_s0 (zatwierdzona roboczo do produkcji 3D, decyzja właściciela 09.12.2026) -> TRELLIS.2 -> tools/art/u08_prop_chain.sh",
+   "output": "Art/Environment/Monumental/Props/SM_Brazier_v1.fbx, PF_U08_Brazier_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "kosz 1,9 m; ogień i iskry z VFX U05"
+  },
+  {
+   "id": "U08-ENV-SARCOPHAGUS",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "Referencja FLUX ENV-SARCOPHAGUS_s0 (zatwierdzona roboczo do produkcji 3D, decyzja właściciela 09.12.2026) -> TRELLIS.2 -> tools/art/u08_prop_chain.sh",
+   "output": "Art/Environment/Monumental/Props/SM_Sarcophagus_v1.fbx, PF_U08_Sarcophagus_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "sarkofag z efigią 1,6 m"
+  },
+  {
+   "id": "U08-ENV-ALTAR",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "Referencja FLUX ENV-ALTAR_s0 (zatwierdzona roboczo do produkcji 3D, decyzja właściciela 09.12.2026) -> TRELLIS.2 -> tools/art/u08_prop_chain.sh",
+   "output": "Art/Environment/Monumental/Props/SM_Altar_v1.fbx, PF_U08_Altar_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "ołtarz / relikwiarz 2,0 m, emisja kryształu z maski albedo"
+  },
+  {
+   "id": "U08-ENV-SOULCRYSTAL",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "Referencja FLUX ENV-SOULCRYSTAL_s2 (zatwierdzona roboczo do produkcji 3D, decyzja właściciela 09.12.2026) -> TRELLIS.2 -> tools/art/u08_prop_chain.sh",
+   "output": "Art/Environment/Monumental/Props/SM_SoulCrystal_v1.fbx, PF_U08_SoulCrystal_v1",
+   "license": "Wygenerowane lokalnie: FLUX.1 Schnell (Apache-2.0) + TRELLIS.2 (MIT) w ComfyUI, obróbka Blender/Python; koszt 0 PLN",
+   "note": "kryształ dusz 3,6 m, emisja z maski albedo"
   }
  ]
 }

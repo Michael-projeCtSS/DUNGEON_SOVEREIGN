@@ -77,7 +77,8 @@ def en():
             ref = ROOT / PICKS[rt]['en']
             ref_text = U07PACK[REF_LINE[rt]]['en']
             best = None
-            for k in range(3 if rt == 'combat' else 1):
+            # DUB_TRIES (redo pass): more seeds for any line whose take ran over MAX_F0
+            for k in range(int(os.environ.get('DUB_TRIES', 0)) or (3 if rt == 'combat' else 1)):
                 seed = 20800 + i * 10 + k
                 torch.manual_seed(seed)
                 t = time.time()
@@ -124,10 +125,19 @@ def pl():
             if cur != rt:
                 tts.prepare_conditionals(str(ROOT / PICKS[rt]['en']), exaggeration=ex)
                 cur = rt
-            seed = 30800 + PACK['lines'].index(l)
-            torch.manual_seed(seed)
-            t = time.time()
-            wav = tts.generate(l['pl'], language_id='pl', exaggeration=ex, cfg_weight=cfg, temperature=0.75)
+            best = None
+            for k in range(int(os.environ.get('DUB_TRIES', 0)) or 1):
+                seed = 30800 + PACK['lines'].index(l) + 1000 * k
+                torch.manual_seed(seed)
+                t = time.time()
+                wav = tts.generate(l['pl'], language_id='pl', exaggeration=ex, cfg_weight=cfg, temperature=0.75)
+                sf.write(out, wav.squeeze(0).numpy(), tts.sr)
+                f0 = f0_median(out)
+                if best is None or (f0 or 999) < (best[1] or 999):
+                    best = (wav, f0, seed)
+                if f0 is not None and f0 <= MAX_F0:
+                    break
+            wav, f0, seed = best
             sf.write(out, wav.squeeze(0).numpy(), tts.sr)
             n += 1
             log(stage='u08_dub_pl', voice='B', line_id=l['id'], ref_type=rt, ref=PICKS[rt]['en'], text=l['pl'], seed=seed,
