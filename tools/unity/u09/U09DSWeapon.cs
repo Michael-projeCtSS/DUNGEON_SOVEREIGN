@@ -31,8 +31,11 @@ public static class U09DSWeapon
         return m;
     }
 
-    public static string Build()
+    public static string Build() => BuildVer("v2");
+
+    public static string BuildVer(string ver)
     {
+        string armedOut = Pf + $"PF_U09_DeathSovereign_{ver}.prefab";
         AssetDatabase.Refresh();
         string fbx = GDir + "SM_DS_Greatsword_v2.fbx";
         // emission kept low: ACES turns saturated HDR blue above ~1 into white
@@ -74,7 +77,7 @@ public static class U09DSWeapon
         // armed DS: socket = weapon pose. Position/orientation from the U08 static armed prefab (the fist that held the
         // TRELLIS sword in the approved concept pose), the weapon axes follow the same convention (blade +Y, flat +Z).
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        var rig = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U09_DeathSovereign_v2_Rig.prefab"));
+        var rig = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U09_DeathSovereign_{ver}_Rig.prefab"));
         PrefabUtility.UnpackPrefabInstance(rig, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
         var old = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Pf + "PF_U08_DeathSovereign_v1_Armed.prefab"));
         var oldSword = Find(old.transform, "PF_U08_DS_Sword_v1"); var eyes = old.transform.Find("EyeGlow");
@@ -121,7 +124,7 @@ public static class U09DSWeapon
         g.states = new List<WeaponGrip.StateGrip> {
             new() { state = "Death", mode = WeaponGripMode.Free } };   // UndeadMale Attack is one-handed: two-hand states come with the boss clips
         rig.name = "PF_U09_DeathSovereign_v2";
-        PrefabUtility.SaveAsPrefabAsset(rig, Armed2); Object.DestroyImmediate(rig);
+        PrefabUtility.SaveAsPrefabAsset(rig, armedOut); Object.DestroyImmediate(rig);
         AssetDatabase.SaveAssets();
         return $"sword prefab {Sword} (missing: '{missing}'), controller {Ctrl}, armed {Armed2}, planted grip height {gripH:0.00} m";
     }

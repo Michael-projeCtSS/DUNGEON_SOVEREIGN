@@ -50,10 +50,14 @@ public static class U09DS
 
     /// v2: body with the old cape shell closed + independent cape mesh (DS_Cape) on 7x5 Cape_C bones (u09_ds_rig.py --cape),
     /// cape material (alpha-clipped tattered hem, two-sided), CapeSpring secondary motion, DS controller.
-    public static string RigV2()
+    public static string RigV2() => RigVer("v2");
+
+    /// v3 (owner REJECT_ART of the glued v2 cape): free-hanging drape cape 9x8 bones, avatar reference in upright T-pose.
+    public static string RigVer(string ver)
     {
         AssetDatabase.Refresh();
-        string fbx = Dir + "SK_DeathSovereign_v2_Rig.fbx", tex = Dir + "T_DS_Cape_v2_BaseColor.png";
+        string fbx = Dir + $"SK_DeathSovereign_{ver}_Rig.fbx", tex = Dir + $"T_DS_Cape_{ver}_BaseColor.png";
+        string prefabOut = $"Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U09_DeathSovereign_{ver}_Rig.prefab";
         var ti = (TextureImporter)AssetImporter.GetAtPath(tex);
         ti.sRGBTexture = true; ti.alphaIsTransparency = true; ti.alphaSource = TextureImporterAlphaSource.FromInput; ti.mipmapEnabled = true;
         ti.maxTextureSize = 1024; ti.SaveAndReimport();
@@ -67,8 +71,9 @@ public static class U09DS
         hd.skeleton = new SkeletonBone[0];
         mi.humanDescription = hd;
         mi.SaveAndReimport();
-        var avatar = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<Avatar>().FirstOrDefault();
-        string capeMatPath = Dir + "M_DS_Cape_v2.mat";
+        // retarget reference = upright T-pose, not the generated (crouched) bind pose (U09 animation audit)
+        var avatar = DungeonSovereign.EditorTools.AvatarTPose.Apply(fbx, DungeonSovereign.EditorTools.AvatarTPose.Options.All);
+        string capeMatPath = Dir + $"M_DS_Cape_{ver}.mat";
         var capeMat = AssetDatabase.LoadAssetAtPath<Material>(capeMatPath);
         if (capeMat == null) { capeMat = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(capeMat, capeMatPath); }
         capeMat.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(tex)); capeMat.SetColor("_BaseColor", Color.white);
@@ -78,7 +83,7 @@ public static class U09DS
         capeMat.renderQueue = (int)RenderQueue.AlphaTest; EditorUtility.SetDirty(capeMat);
         var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(fbx));
         PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-        go.name = "PF_U09_DeathSovereign_v2_Rig";
+        go.name = $"PF_U09_DeathSovereign_{ver}_Rig";
         var mat = AssetDatabase.LoadAssetAtPath<Material>(Dir + "M_DeathSovereign_v1_NoSword.mat");
         int capeR = 0;
         foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>())
@@ -92,8 +97,8 @@ public static class U09DS
         var cs = go.AddComponent<DungeonSovereign.Characters.CapeSpring>();
         cs.body = DungeonSovereign.Characters.CapeSpring.DefaultBody();
         int capeBones = go.GetComponentsInChildren<Transform>().Count(t => t.name.StartsWith("Cape_C"));
-        PrefabUtility.SaveAsPrefabAsset(go, PrefabV2); Object.DestroyImmediate(go);
-        return $"avatar valid={avatar?.isValid} human={avatar?.isHuman} cape renderers={capeR} cape bones={capeBones} -> {PrefabV2}";
+        PrefabUtility.SaveAsPrefabAsset(go, prefabOut); Object.DestroyImmediate(go);
+        return $"avatar valid={avatar?.isValid} human={avatar?.isHuman} cape renderers={capeR} cape bones={capeBones} -> {prefabOut}";
     }
 
     /// Game path (Animator + controller, Play + Update), 4 phases per state, front-3/4 and side, one contact sheet per view.

@@ -20,11 +20,21 @@ namespace DungeonSovereign.Dev
         {
             var go = new GameObject("FrameRecorder");
             var r = go.AddComponent<FrameRecorder>();
-            r.StartCoroutine(r.Run(camera, directory, frames, fps, width, height, onFrame));
+            r.StartCoroutine(r.Run(new[] { camera }, directory, frames, fps, width, height, onFrame));
             return r;
         }
 
-        IEnumerator Run(Camera camera, string directory, int frames, int fps, int width, int height, Action<int> onFrame)
+        /// <summary>Several cameras composited into one frame, each through its own normalised viewport (camera.rect).</summary>
+        public static FrameRecorder Begin(Camera[] cameras, string directory, int frames, int fps = 30,
+                                          int width = 1920, int height = 720, Action<int> onFrame = null)
+        {
+            var go = new GameObject("FrameRecorder");
+            var r = go.AddComponent<FrameRecorder>();
+            r.StartCoroutine(r.Run(cameras, directory, frames, fps, width, height, onFrame));
+            return r;
+        }
+
+        IEnumerator Run(Camera[] cameras, string directory, int frames, int fps, int width, int height, Action<int> onFrame)
         {
             Directory.CreateDirectory(directory);
             int previous = Time.captureFramerate;
@@ -37,10 +47,13 @@ namespace DungeonSovereign.Dev
                 {
                     onFrame?.Invoke(i);
                     yield return new WaitForEndOfFrame();
-                    var old = camera.targetTexture;
-                    camera.targetTexture = rt;
-                    camera.Render();
-                    camera.targetTexture = old;
+                    foreach (var camera in cameras)
+                    {
+                        var old = camera.targetTexture;
+                        camera.targetTexture = rt;
+                        camera.Render();
+                        camera.targetTexture = old;
+                    }
                     var active = RenderTexture.active;
                     RenderTexture.active = rt;
                     tex.ReadPixels(new Rect(0, 0, width, height), 0, 0);

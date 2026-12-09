@@ -67,7 +67,8 @@ namespace DungeonSovereign.Architect.View
 
         void Bake()
         {
-            surface = view.Root.GetComponent<NavMeshSurface>() ?? view.Root.gameObject.AddComponent<NavMeshSurface>();
+            surface = view.Root.GetComponent<NavMeshSurface>();
+            if (!surface) surface = view.Root.gameObject.AddComponent<NavMeshSurface>();
             surface.agentTypeID = AgentType;
             surface.collectObjects = CollectObjects.Children;
             surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;

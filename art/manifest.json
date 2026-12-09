@@ -2881,6 +2881,16 @@
    "output": "Unity Animation/U09/Boss/Boss_*.anim; stany w AC_U09_DeathSovereign (domyślny Boss_Locomotion); krzywe OffHandIK/WeaponPlant sterują chwytem (WeaponGrip Curve), kotwica miecza animowana (pochylenie liczone z wysokości chwytu)",
    "license": "Własne (0 PLN); nie są przyspieszonymi animacjami wojownika",
    "note": "Pierwsze przejście ruchu (keyposes, ClampedAuto). Wymaga odbioru artystycznego; do kinematyk zalecany mocap/ręczny polish."
+  },
+  {
+   "id": "U09-DS-RIG-V3",
+   "version": 3,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "U09-DS-RIG v1 + peleryna V3 (tools/blender/u09_ds_cape.py --cape-v3 1, po REJECT_ART v2): wolno zwisająca draperia zamiast powłoki leżącej 1,6 cm nad ciałem (owinięcie ±82°, promień nie maleje w dół, rozszerzenie poniżej bioder, brzeg 12 cm nad podłogą), 9 łańcuchów x 8 kości; stara skorupa wciągnięta aż do podłogi, pajęczyna między nogami usunięta (2853 ściany). Avatar: referencja w pozie T (AvatarTPose).",
+   "output": "Unity Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v3_Rig.fbx, T_DS_Cape_v3_BaseColor.png, M_DS_Cape_v3.mat; PF_U09_DeathSovereign_v3_Rig; PF_U09_DeathSovereign_v3 (wariant A: CapeChain); PF_U09_DeathSovereign_v3_ClothB (wariant B: Unity Cloth, CapeClothRig)",
+   "license": "Pochodna U08-DS-V1 (FLUX.1 Schnell Apache-2.0 + TRELLIS.2 MIT, lokalnie); kod własny; Unity Cloth = moduł wbudowany; koszt 0 PLN",
+   "note": "Model źródłowy nienaruszony. Porównanie A/B: reports/U09/data/cape_v3_ab.json, filmy reports/U09/unity/cape_v3/. Rekomendacja techniczna: B. Wymaga decyzji właściciela (ACCEPT_ART tylko właściciel)."
   }
  ]
 }

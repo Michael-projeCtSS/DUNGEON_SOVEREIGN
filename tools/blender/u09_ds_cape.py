@@ -14,6 +14,12 @@ move like cloth. This module:
   4. RIGS the cape: 7 chains x 5 bones (Cape_C<c>_<k>) under Spine2; weights interpolate between neighbouring chains
      and along the chain, the top rows blend into Spine2 so the cape is pinned under the pauldrons.
 In Unity the chains are driven at runtime by DungeonSovereign.Characters.CapeSpring (verlet springs + body capsules).
+
+V3 (--cape-v3 1, owner REJECT_ART of v2 "glued cape"): the v2 sheet was laid 1.6 cm over the body surface, so its rest shape
+WAS the back-and-legs contour and the cloth could only follow the body. V3 builds a free-hanging drape instead: narrower
+wrap (+-82 deg), radius never decreasing downward (the cloth falls from the widest point, it does not tuck between the
+legs) with a gentle flare, hem 12 cm above the floor, 9 x 8 bones. The body closure also deletes the stretched web of the
+old shell that was spanning between the legs (the dark block seen from the front).
 """
 import colorsys
 import math
@@ -30,6 +36,8 @@ TW, TH = TEX.size
 TPX = np.array(TEX.pixels[:], dtype=np.float32).reshape(TH, TW, TEX.channels)[:, :, :3]
 
 me = ds.data
+V3 = opt.get('cape-v3') == '1'
+CV = 'v3' if V3 else 'v2'
 NAMES = [g.name for g in ds.vertex_groups]
 gidx = {n: i for i, n in enumerate(NAMES)}
 
@@ -121,8 +129,8 @@ uvl = me.uv_layers.active.data
 
 AXIS_Y = J('Spine1').y
 Z_TOP = J('Neck').z - 0.16
-Z_BOT = 0.04
-TMAX = math.radians(104)
+Z_BOT = 0.12 if V3 else 0.04
+TMAX = math.radians(82 if V3 else 104)
 NT, NZ = 44, 56
 legseg = [(J(s + a), J(s + b), r) for s in ('Left', 'Right') for a, b, r in (('UpLeg', 'Leg', 0.20), ('Leg', 'Foot', 0.17))]
 
@@ -211,10 +219,18 @@ def blur(a, s):
     return np.apply_along_axis(lambda c: np.convolve(np.pad(c, 3, mode='edge'), k, mode='valid'), 0, a)
 
 
-R = blur(R, 0.9) + 0.016
-# a cape hangs: below the hips it must not get closer to the axis than the row above minus a little (no tucking under)
-for i in range(1, NZ):
-    R[i] = np.maximum(R[i], R[i - 1] - 0.012)
+if V3:
+    # free drape: clearance over the body, radius non-decreasing downward (falls from the widest point), flare below the hips
+    R = blur(R, 1.2) + 0.035
+    hips_i = int((Z_TOP - J('Hips').z) / (Z_TOP - Z_BOT) * (NZ - 1))
+    for i in range(1, NZ):
+        R[i] = np.maximum(R[i], R[i - 1]) + (0.0028 if i > hips_i else 0.0)
+    R = blur(R, 1.0)
+else:
+    R = blur(R, 0.9) + 0.016
+    # a cape hangs: below the hips it must not get closer to the axis than the row above minus a little (no tucking under)
+    for i in range(1, NZ):
+        R[i] = np.maximum(R[i], R[i - 1] - 0.012)
 
 
 def P(i, j):
@@ -309,7 +325,7 @@ for tx in range(TS):
     col = np.where(m[:, tx])[0]
     hem_t[tx] = col.min() if len(col) else 0
 hem_t = np.convolve(np.pad(hem_t.astype(float), 4, mode='edge'), np.ones(9) / 9, mode='valid').astype(int)
-hem_t = np.minimum(hem_t, int(TS * 0.35))               # the hem never rises above 65 % of the height
+hem_t = np.minimum(hem_t, int(TS * (0.10 if V3 else 0.35)))               # the hem never rises above 65 % of the height
 solid = (np.abs(theta_px) <= half) & (yy >= hem_t[xx])
 m = solid
 alpha = np.clip(box(m, 2), 0, 1)
@@ -366,6 +382,28 @@ for i in range(NZ - 1):
             f = bm.faces.new([vg[k] for k in q])
             for l, (a, b) in zip(f.loops, q):
                 l[uvly].uv = (b / (NT - 1), 1 - a / (NZ - 1))
+if V3:
+    # drop small disconnected islands of the sheet (stray quads kept by the dilated mask: scraps on the floor)
+    seen, islands = set(), []
+    for f0 in bm.faces:
+        if f0 in seen:
+            continue
+        stack, comp = [f0], []
+        seen.add(f0)
+        while stack:
+            f = stack.pop(); comp.append(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g not in seen:
+                        seen.add(g); stack.append(g)
+        islands.append(comp)
+    big = max(len(c) for c in islands)
+    small = [f for c in islands if len(c) < 0.05 * big for f in c]
+    bmesh.ops.delete(bm, geom=small, context='FACES')
+    loose = [v for v in bm.verts if not v.link_faces]
+    bmesh.ops.delete(bm, geom=loose, context='VERTS')
+    vg = {k: v for k, v in vg.items() if v.is_valid}
+    print('CAPE V3 islands', len(islands), 'small faces removed', len(small))
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 # outward normals (away from the axis)
 c0 = Vector((0, AXIS_Y, 1.2))
@@ -380,10 +418,10 @@ sc.collection.objects.link(cape)
 for p in cape_me.polygons:
     p.use_smooth = True
 
-out_img = bpy.data.images.new('T_DS_Cape_v2_BaseColor', TS, TS, alpha=True)
+out_img = bpy.data.images.new(f'T_DS_Cape_{CV}_BaseColor', TS, TS, alpha=True)
 rgba = np.concatenate([img, alpha[..., None].astype(np.float32)], axis=2)
 out_img.pixels = rgba.ravel()
-out_img.filepath_raw = str(CAPE_OUT / 'T_DS_Cape_v2_BaseColor.png')
+out_img.filepath_raw = str(CAPE_OUT / f'T_DS_Cape_{CV}_BaseColor.png')
 out_img.file_format = 'PNG'
 out_img.save()
 
@@ -411,10 +449,11 @@ ys, xs = np.where(lum < np.percentile(lum, 2))
 dark_uv = Vector(((xs.mean() + 0.5) / TW, (ys.mean() + 0.5) / TH))
 
 moved = set()
+moved_to, orig_co = {}, {}
 th_lim = TMAX
 for v in me.vertices:
     p = v.co
-    if not (Z_BOT + 0.02 < p.z < Z_TOP - 0.04) or any(a in vdom[v.index] for a in ARMLIKE):
+    if not ((0.0 if V3 else Z_BOT + 0.02) < p.z < Z_TOP - 0.04) or any(a in vdom[v.index] for a in ARMLIKE):
         continue
     th = math.atan2(p.x, p.y - AXIS_Y)
     if abs(th) > th_lim:
@@ -426,7 +465,9 @@ for v in me.vertices:
     out = p - c
     if d < 0.03 or out.length < 1e-6 or out.normalized().y < -0.10:
         continue
+    orig_co[v.index] = p.copy()
     v.co = c + out.normalized() * (r + 0.005)
+    moved_to[v.index] = n
     for g in list(v.groups):
         ds.vertex_groups[g.group].remove([v.index])
     ds.vertex_groups[n].add([v.index], 1.0, 'REPLACE')
@@ -436,9 +477,31 @@ for p in me.polygons:
         for li in p.loop_indices:
             uvl[li].uv = dark_uv
 print('CAPE body verts pulled in', len(moved), 'dark uv', tuple(round(x, 3) for x in dark_uv))
+if V3:
+    # the old shell between the legs, once pulled onto both leg capsules, becomes a stretched web (dark block from the
+    # front): delete faces that join the two legs or were stretched > 2.5x; vertices stay (indices unchanged)
+    def side(n):
+        return 'L' if n.startswith('Left') else 'R' if n.startswith('Right') else None
+    bm_ = bmesh.new(); bm_.from_mesh(me); bm_.verts.ensure_lookup_table()
+    kill = []
+    for f in bm_.faces:
+        ids = [v.index for v in f.verts]
+        if not any(i in moved for i in ids):
+            continue
+        sides = {side(moved_to[i]) for i in ids if i in moved_to} - {None}
+        before = max((orig_co.get(a.index, a.co) - orig_co.get(b.index, b.co)).length for a, b in
+                     [(f.verts[k], f.verts[(k + 1) % len(f.verts)]) for k in range(len(f.verts))])
+        after = max(e.calc_length() for e in f.edges)
+        mixed = any(v.index not in moved for v in f.verts)
+        if len(sides) > 1 or after > (1.6 if mixed else 2.5) * max(before, 1e-4):
+            kill.append(f)
+    bmesh.ops.delete(bm_, geom=kill, context='FACES_ONLY')
+    bm_.to_mesh(me); bm_.free(); me.update()
+    uvl = me.uv_layers.active.data
+    print('CAPE V3 web faces deleted', len(kill))
 
 # ---- cape bones: 7 chains x 5 bones under Spine2, along the sheet
-NC, NS = 7, 5
+NC, NS = (9, 8) if V3 else (7, 5)
 bpy.context.view_layer.objects.active = arm
 bpy.ops.object.mode_set(mode='EDIT')
 eb = arm.data.edit_bones
@@ -506,8 +569,8 @@ for vi, (i, j) in enumerate(order):
 cape.parent = arm
 mod = cape.modifiers.new('Armature', 'ARMATURE')
 mod.object = arm
-mat = bpy.data.materials.new('M_DS_Cape_v2')
+mat = bpy.data.materials.new(f'M_DS_Cape_{CV}')
 cape.data.materials.append(mat)
 print('CAPE sheet verts', len(cape_me.vertices), 'faces', len(cape_me.polygons), 'hem rows', int(hem.min()), int(hem.max()),
-      'chains', NC, 'x', NS, 'texture', str(CAPE_OUT / 'T_DS_Cape_v2_BaseColor.png'))
+      'chains', NC, 'x', NS, 'texture', str(CAPE_OUT / f'T_DS_Cape_{CV}_BaseColor.png'))
 CAPE_OBJ = cape
