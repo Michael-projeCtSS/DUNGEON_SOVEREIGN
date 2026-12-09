@@ -19,7 +19,7 @@ public static class U09Bridge
     const string Mon = "Assets/DungeonSovereign/Prefabs/Environment/Monumental/";
     const string Uni = "Assets/DungeonSovereign/Prefabs/Characters/Unique/";
     const string Gen = "Assets/DungeonSovereign/Art/Environment/NecroKit/Generated/";
-    const string Out = "../../reports/U09/unity/bridge";
+    const string Out = "../../reports/U09/unity/bridge_v2";
     static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "..", Out));
     static Transform tArch, tRoof, tProps, tLights, tVfx;
     static Material stoneMat;
@@ -254,17 +254,17 @@ public static class U09Bridge
 
         // ---------------- lighting: overcast moonlit storm, teal soul fire, grey mist
         RenderSettings.ambientMode = AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor = new Color(0.34f, 0.37f, 0.44f); RenderSettings.ambientEquatorColor = new Color(0.18f, 0.2f, 0.23f);
+        RenderSettings.ambientSkyColor = new Color(0.44f, 0.48f, 0.56f); RenderSettings.ambientEquatorColor = new Color(0.25f, 0.28f, 0.32f);
         RenderSettings.ambientGroundColor = new Color(0.05f, 0.06f, 0.07f);
-        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = 0.0052f;
-        RenderSettings.fogColor = new Color(0.2f, 0.22f, 0.26f);
-        Lamp("Moon_Overcast", LightType.Directional, Vector3.zero, new Vector3(38, 150, 0), 0.9f, 0, new Color(0.7f, 0.76f, 0.88f), tLights, 0, true);
+        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = 0.0068f;
+        RenderSettings.fogColor = new Color(0.36f, 0.4f, 0.46f);   // v2: storm haze, aerial perspective for the distant city
+        Lamp("Moon_Overcast", LightType.Directional, Vector3.zero, new Vector3(38, 150, 0), 1.2f, 0, new Color(0.7f, 0.76f, 0.88f), tLights, 0, true);
         Lamp("Arena_Key", LightType.Spot, new Vector3(-20f, 40f, 50f), new Vector3(55, 50, 0), 1400f, 70f, new Color(0.75f, 0.82f, 0.95f), tLights, 50, true);
         Lamp("Colossus_Rim", LightType.Spot, new Vector3(30f, -6f, 50f), new Vector3(-25, 40, 0), 1500f, 60f, Teal, tLights, 40);
         foreach (var (x, z) in new[] { (-27f, 26f), (27f, 118f) })
             Lamp("Mourner_Uplight", LightType.Spot, new Vector3(x * 0.55f, 0.5f, z - 12f), Quaternion.LookRotation(new Vector3(x * 0.45f, 18f, 12f)).eulerAngles, 900f, 45f, new Color(0.7f, 0.8f, 0.95f), tLights, 40);
         var sky = new Material(Shader.Find("Skybox/Procedural"));
-        sky.SetFloat("_SunDisk", 0f); sky.SetFloat("_AtmosphereThickness", 0.9f); sky.SetFloat("_Exposure", 0.42f);
+        sky.SetFloat("_SunDisk", 0f); sky.SetFloat("_AtmosphereThickness", 0.9f); sky.SetFloat("_Exposure", 0.62f);
         sky.SetColor("_SkyTint", new Color(0.42f, 0.45f, 0.52f)); sky.SetColor("_GroundColor", new Color(0.12f, 0.13f, 0.15f));
         AssetDatabase.CreateAsset(sky, "Assets/DungeonSovereign/Art/Environment/NecroKit/Materials/M_U09_StormSky.mat");
         RenderSettings.skybox = sky;
@@ -318,12 +318,16 @@ public static class U09Bridge
         Shot("bridge_far_gate", new Vector3(3f, 1.8f, 120f), new Vector3(0, 14f, 176f), 58);
         Shot("bridge_exterior_wide", new Vector3(110f, 60f, -60f), new Vector3(0, -5f, 80f), 45);
         var fill = Lamp("Strategy_Fill", LightType.Directional, Vector3.zero, new Vector3(62, 200, 0), 0.4f, 0, new Color(0.75f, 0.8f, 0.9f), tLights, 0, true);
+        float fog0 = RenderSettings.fogDensity;   // strategy camera: haze thins with camera distance (keeps aerial depth up close, readability from 70-200 m)
         foreach (var d in new[] { 70f, 130f, 200f })
         {
             var piv = new Vector3(0, 0, 72f); var dir = Quaternion.Euler(50, 25, 0) * Vector3.back;
+            RenderSettings.fogDensity = fog0 * Mathf.Clamp(40f / d, 0.22f, 1f);
             Shot("bridge_strategy_" + (int)d, piv + dir * d, piv, 38);
         }
+        RenderSettings.fogDensity = fog0 * 0.18f;
         Shot("bridge_top", new Vector3(0, 300f, 80f), new Vector3(0, 0, 81f), 42);
+        RenderSettings.fogDensity = fog0;
         Object.DestroyImmediate(fill.gameObject);
         Object.DestroyImmediate(cam.gameObject);
         EditorSceneManager.SaveScene(scene, "Assets/DungeonSovereign/Scenes/Dungeon/U09_BridgeOfMourners.unity");

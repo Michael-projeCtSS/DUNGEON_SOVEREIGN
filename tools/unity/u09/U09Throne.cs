@@ -20,7 +20,7 @@ public static class U09Throne
     const string Mon = "Assets/DungeonSovereign/Prefabs/Environment/Monumental/";
     const string Uni = "Assets/DungeonSovereign/Prefabs/Characters/Unique/";
     const string Gen = "Assets/DungeonSovereign/Art/Environment/NecroKit/Generated/";
-    const string Out = "../../reports/U09/unity/throne";
+    const string Out = "../../reports/U09/unity/throne_v3";
     static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "..", Out));
 
     const float Ra = 22f;                       // arena apothem
@@ -270,10 +270,10 @@ public static class U09Throne
 
         // ---------------- lighting: shared base + three variant groups
         RenderSettings.ambientMode = AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor = new Color(0.34f, 0.4f, 0.52f); RenderSettings.ambientEquatorColor = new Color(0.18f, 0.2f, 0.25f);
-        RenderSettings.ambientGroundColor = new Color(0.05f, 0.05f, 0.06f);
-        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = 0.0045f;
-        RenderSettings.fogColor = new Color(0.09f, 0.1f, 0.12f);
+        RenderSettings.ambientSkyColor = new Color(0.46f, 0.56f, 0.74f); RenderSettings.ambientEquatorColor = new Color(0.27f, 0.32f, 0.42f);
+        RenderSettings.ambientGroundColor = new Color(0.08f, 0.09f, 0.11f);
+        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = 0.0075f;
+        RenderSettings.fogColor = new Color(0.25f, 0.34f, 0.5f);   // v3: cold frost haze (GD-ENV-002 reads bright icy blue, not black)
         var cold = new Color(0.62f, 0.78f, 1f); var warm = new Color(1f, 0.6f, 0.28f); var soul = new Color(0.4f, 0.75f, 1f);
 
         // A ceremonial: cold window shafts + warm braziers along the nave and the stair + candles on the dais
@@ -396,12 +396,16 @@ public static class U09Throne
         tRoof.gameObject.SetActive(false);                         // strategic views: roof cut away
         // strategic camera mode: a cold top fill replaces the light the cut-away roof would block (camera-mode lighting, not a scene light)
         var fill = Lamp("Strategy_Fill", LightType.Directional, Vector3.zero, new Vector3(62, 200, 0), 0.55f, 0, new Color(0.7f, 0.8f, 1f), tLightsA, 0, true);
+        float fog0 = RenderSettings.fogDensity;   // strategy camera: haze thins with camera distance (keeps aerial depth up close, readability from 70-200 m)
         foreach (var d in new[] { 70f, 130f, 200f })
         {
             var piv = new Vector3(0, 0, 0); var dir = Quaternion.Euler(52, 215, 0) * Vector3.back;
+            RenderSettings.fogDensity = fog0 * Mathf.Clamp(40f / d, 0.22f, 1f);
             Shot("throne_A_strategy_" + (int)d, piv + dir * d, piv, 38);
         }
+        RenderSettings.fogDensity = fog0 * 0.18f;
         Shot("throne_A_top", new Vector3(0, 230, -1f), new Vector3(0, 0, 0), 40);
+        RenderSettings.fogDensity = fog0;
         tRoof.gameObject.SetActive(true);
         Object.DestroyImmediate(fill.gameObject);
         Shot("throne_A_exterior_roof", new Vector3(70f, 75f, -95f), new Vector3(0, 20f, 0), 45);

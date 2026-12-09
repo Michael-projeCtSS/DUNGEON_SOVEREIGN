@@ -19,7 +19,7 @@ public static class U09Rotunda
     const string Mon = "Assets/DungeonSovereign/Prefabs/Environment/Monumental/";
     const string Uni = "Assets/DungeonSovereign/Prefabs/Characters/Unique/";
     const string Gen = "Assets/DungeonSovereign/Art/Environment/NecroKit/Generated/";
-    const string Out = "../../reports/U09/unity/rotunda";
+    const string Out = "../../reports/U09/unity/rotunda_v2";
     static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "..", Out));
     const float Ra = 22f, Rc = 22.43f, HalfArm = 12.46f, ArmStart = 18.65f, Bay = 8f, Sanct = 2.4f;
     static Transform tArch, tRoof, tProps, tLights, tVfx;
@@ -223,10 +223,10 @@ public static class U09Rotunda
 
         // ---------------- lighting: violet soul crystal, moonlit oculus shaft, candle warmth, cold gallery uplights
         RenderSettings.ambientMode = AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor = new Color(0.36f, 0.36f, 0.5f); RenderSettings.ambientEquatorColor = new Color(0.2f, 0.19f, 0.26f);
+        RenderSettings.ambientSkyColor = new Color(0.44f, 0.43f, 0.6f); RenderSettings.ambientEquatorColor = new Color(0.25f, 0.23f, 0.32f);
         RenderSettings.ambientGroundColor = new Color(0.07f, 0.06f, 0.08f);
-        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = 0.004f;
-        RenderSettings.fogColor = new Color(0.12f, 0.11f, 0.16f);
+        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = 0.0055f;
+        RenderSettings.fogColor = new Color(0.24f, 0.22f, 0.34f);   // v2: violet incense haze under the dome
         Lamp("Crystal_Core", LightType.Point, new Vector3(0, cy + 3.5f, 0), Vector3.zero, 900f, 38f, Violet, tLights, 60, true);
         Lamp("Crystal_Floor", LightType.Point, new Vector3(0, 2.5f, 0), Vector3.zero, 120f, 18f, new Color(0.5f, 0.55f, 1f), tLights);
         Lamp("Oculus_Shaft", LightType.Spot, new Vector3(0, 46f, -3f), new Vector3(86, 0, 0), 1600f, 60f, new Color(0.7f, 0.78f, 1f), tLights, 28, true);
@@ -286,12 +286,16 @@ public static class U09Rotunda
         Shot("rotunda_party_close", new Vector3(1.6f, 1.6f, -15.5f), new Vector3(0.3f, 1.0f, -21f), 42);
         tRoof.gameObject.SetActive(false);
         var fill = Lamp("Strategy_Fill", LightType.Directional, Vector3.zero, new Vector3(62, 200, 0), 0.5f, 0, new Color(0.75f, 0.75f, 1f), tLights, 0, true);
+        float fog0 = RenderSettings.fogDensity;   // strategy camera: haze thins with camera distance (keeps aerial depth up close, readability from 70-200 m)
         foreach (var d in new[] { 70f, 130f })
         {
             var piv = Vector3.zero; var dir = Quaternion.Euler(52, 25, 0) * Vector3.back;
+            RenderSettings.fogDensity = fog0 * Mathf.Clamp(40f / d, 0.22f, 1f);
             Shot("rotunda_strategy_" + (int)d, piv + dir * d, piv, 38);
         }
+        RenderSettings.fogDensity = fog0 * 0.18f;
         Shot("rotunda_top", new Vector3(0, 180f, -1f), Vector3.zero, 40);
+        RenderSettings.fogDensity = fog0;
         Object.DestroyImmediate(fill.gameObject);
         tRoof.gameObject.SetActive(true);
         Object.DestroyImmediate(cam.gameObject);

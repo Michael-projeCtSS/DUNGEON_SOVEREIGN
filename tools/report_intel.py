@@ -349,7 +349,7 @@ def build_media(sprint, pkg, intel, use_media):
         rel = f.relative_to(ROOT).as_posix()
         if rel not in seen:
             scene = f.parent.name
-            cat = 'characters' if 'party' in f.stem or 'lineup' in f.stem else 'environments'
+            cat = 'comparisons' if scene == 'compare' else ('characters' if 'party' in f.stem or 'lineup' in f.stem else 'environments')
             auto.append(dict(file=rel, cat=cat, title=f'{scene} · {f.stem}', note='Unity URP, natywny render kamery (AgentScripts)'))
     for f in sorted((base / 'review').glob('*/sheet.png')):
         rel = f.relative_to(ROOT).as_posix()

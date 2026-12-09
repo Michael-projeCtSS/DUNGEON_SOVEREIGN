@@ -20,7 +20,7 @@ public static class U09Gate
     const string Mon = "Assets/DungeonSovereign/Prefabs/Environment/Monumental/";
     const string Uni = "Assets/DungeonSovereign/Prefabs/Characters/Unique/";
     const string Gen = "Assets/DungeonSovereign/Art/Environment/NecroKit/Generated/";
-    const string Out = "../../reports/U09/unity/gate";
+    const string Out = "../../reports/U09/unity/gate_v2";
     static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "..", Out));
     const float T = 9.6f;                       // terrace level
     static Transform tArch, tRoof, tProps, tLights, tVfx;
@@ -232,12 +232,12 @@ public static class U09Gate
 
         // ---------------- lighting: night, moon, soul fire, the gate's glow
         RenderSettings.ambientMode = AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor = new Color(0.24f, 0.29f, 0.4f); RenderSettings.ambientEquatorColor = new Color(0.13f, 0.15f, 0.2f);
-        RenderSettings.ambientGroundColor = new Color(0.04f, 0.045f, 0.06f);
-        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = 0.0042f;
-        RenderSettings.fogColor = new Color(0.1f, 0.12f, 0.17f);
+        RenderSettings.ambientSkyColor = new Color(0.4f, 0.48f, 0.66f); RenderSettings.ambientEquatorColor = new Color(0.22f, 0.27f, 0.36f);
+        RenderSettings.ambientGroundColor = new Color(0.07f, 0.08f, 0.1f);
+        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.fogDensity = 0.0058f;
+        RenderSettings.fogColor = new Color(0.27f, 0.35f, 0.48f);   // v2: aerial perspective — lighter cold haze separates the depth layers like the GD board
         var cold = new Color(0.62f, 0.76f, 1f);
-        Lamp("Moon", LightType.Directional, Vector3.zero, new Vector3(32, 24, 0), 0.75f, 0, new Color(0.62f, 0.72f, 1f), tLights, 0, true);
+        Lamp("Moon", LightType.Directional, Vector3.zero, new Vector3(32, 24, 0), 1.15f, 0, new Color(0.62f, 0.72f, 1f), tLights, 0, true);
         Lamp("Gate_Glow", LightType.Point, new Vector3(0, T + 8f, 42f), Vector3.zero, 2600f, 46f, new Color(0.35f, 0.7f, 1f), tLights);
         Lamp("Gate_Spill", LightType.Spot, new Vector3(0, T + 18f, 46f), new Vector3(24, 180, 0), 1200f, 80f, new Color(0.45f, 0.75f, 1f), tLights, 55, true);
         foreach (int sd in new[] { -1, 1 })
@@ -249,8 +249,8 @@ public static class U09Gate
         moon.transform.position = new Vector3(-70f, 112f, 150f); moon.transform.localScale = Vector3.one * 13f; moon.GetComponent<Renderer>().sharedMaterial = moonMat;
         // night sky: procedural skybox tuned to a dark blue-violet gradient with a lighter horizon band (no sun disc)
         var sky = new Material(Shader.Find("Skybox/Procedural"));
-        sky.SetFloat("_SunDisk", 0f); sky.SetFloat("_AtmosphereThickness", 0.55f); sky.SetFloat("_Exposure", 0.32f);
-        sky.SetColor("_SkyTint", new Color(0.32f, 0.38f, 0.6f)); sky.SetColor("_GroundColor", new Color(0.05f, 0.06f, 0.08f));
+        sky.SetFloat("_SunDisk", 0f); sky.SetFloat("_AtmosphereThickness", 0.55f); sky.SetFloat("_Exposure", 0.6f);
+        sky.SetColor("_SkyTint", new Color(0.4f, 0.5f, 0.78f)); sky.SetColor("_GroundColor", new Color(0.05f, 0.06f, 0.08f));
         AssetDatabase.CreateAsset(sky, "Assets/DungeonSovereign/Art/Environment/NecroKit/Materials/M_U09_NightSky.mat");
         RenderSettings.skybox = sky;
 
@@ -268,7 +268,7 @@ public static class U09Gate
         T Comp<T>() where T : VolumeComponent { if (!vp.TryGet(out T c)) { c = vp.Add<T>(true); AssetDatabase.AddObjectToAsset(c, vp); } return c; }
         Comp<Tonemapping>().mode.Override(TonemappingMode.ACES);
         var ca = Comp<ColorAdjustments>(); ca.postExposure.Override(1.25f); ca.contrast.Override(16f); ca.saturation.Override(0f);
-        var bl = Comp<Bloom>(); bl.threshold.Override(0.95f); bl.intensity.Override(1.5f); bl.scatter.Override(0.72f);
+        var bl = Comp<Bloom>(); bl.threshold.Override(0.95f); bl.intensity.Override(1.9f); bl.scatter.Override(0.75f);
         var vg = Comp<Vignette>(); vg.intensity.Override(0.28f);
         EditorUtility.SetDirty(vp); AssetDatabase.SaveAssets(); vol.sharedProfile = vp;
 
@@ -303,13 +303,17 @@ public static class U09Gate
         Shot("gate_side_elevation", new Vector3(-150f, 22f, -14f), new Vector3(0, 20f, -14f), 38);
         Shot("gate_exterior_wide", new Vector3(95f, 48f, -170f), new Vector3(0, 18f, -10f), 42);
         var fill = Lamp("Strategy_Fill", LightType.Directional, Vector3.zero, new Vector3(62, 200, 0), 0.5f, 0, new Color(0.7f, 0.8f, 1f), tLights, 0, true);
+        float fog0 = RenderSettings.fogDensity;   // strategy camera: haze thins with camera distance (keeps aerial depth up close, readability from 70-200 m)
         foreach (var d in new[] { 70f, 130f, 200f })
         {
             var piv = new Vector3(0, 4f, -14f); var dir = Quaternion.Euler(50, 25, 0) * Vector3.back;
+            RenderSettings.fogDensity = fog0 * Mathf.Clamp(40f / d, 0.22f, 1f);
             Shot("gate_strategy_" + (int)d, piv + dir * d, piv, 38);
         }
         tRoof.gameObject.SetActive(false);
+        RenderSettings.fogDensity = fog0 * 0.18f;
         Shot("gate_top", new Vector3(0, 260f, -20f), new Vector3(0, 0, -19f), 42);
+        RenderSettings.fogDensity = fog0;
         tRoof.gameObject.SetActive(true);
         Object.DestroyImmediate(fill.gameObject);
         Object.DestroyImmediate(cam.gameObject);

@@ -5,7 +5,7 @@
   "scope": "most, plac, schody, taras, portal, fasada, posągi królów",
   "priority": "P0",
   "status": "ART REVIEW REQUIRED",
-  "work": "Scena U09_GateOfFallenKings: most 6 przęseł, plac 72×48 na podium, schody 2-biegowe, brama GothicGate ×(1.4,2,1.4), fasada 3 kondygnacje, posągi GD1KingStatue ×1.55, kosze-korony, mgła przepaści",
+  "work": "Scena U09_GateOfFallenKings: most 6 przęseł, plac 72×48 na podium, schody 2-biegowe, brama GothicGate ×(1.4,2,1.4), fasada 3 kondygnacje, posągi GD1KingStatue ×1.55, kosze-korony, mgła przepaści; v2 atmosfery: jaśniejsza zimna mgła powietrzna, ambient, niebo, mgła skalowana odległością kamery strategicznej",
   "files": [
    "tools/unity/u09/U09Gate.cs",
    "Scenes/Dungeon/U09_GateOfFallenKings.unity"
@@ -13,8 +13,8 @@
   "commits": [
    "b91da2e"
   ],
-  "evidence": "reports/U09/unity/gate/*.png (11 ujęć)",
-  "tests": "NavMesh most→brama 133,3 m PathComplete",
+  "evidence": "reports/U09/unity/gate/*.png (11 ujęć); przed/po tą samą kamerą: reports/U09/unity/compare/",
+  "tests": "NavMesh v2: most→plac 80 m i plac→taras 45 m PathComplete; most→próg bramy PathPartial (koniec 0,75 m przed punktem z=33 w progu)",
   "limits": "Brak reliefu tympanonu i ornamentu łuku z koronami",
   "remaining": "relief, ornament, klify",
   "deps": "GD1-RELIEF (referencja istnieje)"
@@ -25,7 +25,7 @@
   "scope": "plan krzyżowy, arena, apsyda, galerie, lód, 3 warianty światła",
   "priority": "P0",
   "status": "ART REVIEW REQUIRED",
-  "work": "Throne v2: sople, formacje lodu, kosze dusz, gwardia GD2, NK_ThroneScreen, rękawy kolumn GD2Column, profile A/B/C",
+  "work": "Throne v2: sople, formacje lodu, kosze dusz, gwardia GD2, NK_ThroneScreen, rękawy kolumn GD2Column, profile A/B/C; v2 atmosfery: jaśniejsza zimna mgła powietrzna, ambient, niebo, mgła skalowana odległością kamery strategicznej",
   "files": [
    "tools/unity/u09/U09Throne.cs"
   ],
@@ -33,10 +33,10 @@
    "dae784f",
    "b91da2e"
   ],
-  "evidence": "reports/U09/unity/throne_v2/",
+  "evidence": "reports/U09/unity/throne_v2/; przed/po tą samą kamerą: reports/U09/unity/compare/",
   "tests": "NavMesh 113,9 m PathComplete",
-  "limits": "Szkło lancetów zbyt jasne; ujęcia v1 nadpisane",
-  "remaining": "ton szkła, przed/po z dae784f",
+  "limits": "ujęcia v1 nadpisane (scena v1 w dae784f)",
+  "remaining": "przed/po z v1",
   "deps": ""
  },
  {
@@ -45,14 +45,14 @@
   "scope": "2 przęsła, arena bastionu, filary, żałobnicy, kolosy, dalsze miasto",
   "priority": "P0",
   "status": "ART REVIEW REQUIRED",
-  "work": "Scena U09_BridgeOfMourners: przęsła A/B, bastion 32×32 z łańcuchami, żałobnicy ×4, kolosy, brama daleka z wardenami GD4, 18 wież, burzowe niebo",
+  "work": "Scena U09_BridgeOfMourners: przęsła A/B, bastion 32×32 z łańcuchami, żałobnicy ×4, kolosy, brama daleka z wardenami GD4, 18 wież, burzowe niebo; v2 atmosfery: jaśniejsza zimna mgła powietrzna, ambient, niebo, mgła skalowana odległością kamery strategicznej",
   "files": [
    "tools/unity/u09/U09Bridge.cs"
   ],
   "commits": [
    "b91da2e"
   ],
-  "evidence": "reports/U09/unity/bridge/",
+  "evidence": "reports/U09/unity/bridge/; przed/po tą samą kamerą: reports/U09/unity/compare/",
   "tests": "NavMesh 174 m PathComplete",
   "limits": "Emblemat posadzki = płatek DS (odchylenie od GD3); brak klifów i wodospadów",
   "remaining": "emblemat GD3, klify",
@@ -64,14 +64,14 @@
   "scope": "rotunda Ø44, galeria, kopuła z oculusem, kryształ, ołtarz, sarkofagi",
   "priority": "P0",
   "status": "ART REVIEW REQUIRED",
-  "work": "Scena U09_RoyalOssuaryRotunda: 16-kąt, nisze, galerie, kopuła RibDome44Oculus, przedsionek i sanktuarium, 8 sarkofagów, kryształ na 4 łańcuchach, marmur",
+  "work": "Scena U09_RoyalOssuaryRotunda: 16-kąt, nisze, galerie, kopuła RibDome44Oculus, przedsionek i sanktuarium, 8 sarkofagów, kryształ na 4 łańcuchach, marmur; v2 atmosfery: jaśniejsza zimna mgła powietrzna, ambient, niebo, mgła skalowana odległością kamery strategicznej",
   "files": [
    "tools/unity/u09/U09Rotunda.cs"
   ],
   "commits": [
    "b91da2e"
   ],
-  "evidence": "reports/U09/unity/rotunda/",
+  "evidence": "reports/U09/unity/rotunda/; przed/po tą samą kamerą: reports/U09/unity/compare/",
   "tests": "NavMesh PathComplete",
   "limits": "Emblemat = płatek DS; brak wirów dusz VFX",
   "remaining": "emblemat GD4, VFX",

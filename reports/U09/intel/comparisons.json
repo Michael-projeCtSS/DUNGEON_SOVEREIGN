@@ -4,11 +4,11 @@
   "title": "Brama Upadłych Królów",
   "board_file": ".local/reference/gd/GD-ENV-001_GateOfFallenKings.png",
   "unity": [
-   "reports/U09/unity/gate/gate_hero_plaza.png",
-   "reports/U09/unity/gate/gate_approach_bridge.png",
-   "reports/U09/unity/gate/gate_cine_statue.png",
-   "reports/U09/unity/gate/gate_strategy_130.png",
-   "reports/U09/unity/gate/gate_exterior_wide.png"
+   "reports/U09/unity/gate_v2/gate_hero_plaza.png",
+   "reports/U09/unity/gate_v2/gate_approach_bridge.png",
+   "reports/U09/unity/gate_v2/gate_cine_statue.png",
+   "reports/U09/unity/gate_v2/gate_strategy_130.png",
+   "reports/U09/unity/gate_v2/gate_exterior_wide.png"
   ],
   "assets": [
    "reports/U09/review/GD1KingStatue/sheet.png"
@@ -21,7 +21,7 @@
    "kosze z niebieskim ogniem, sztandary"
   ],
   "missing": [
-   "atmosfera i jasność: plansza ma jasną, mglistą głębię; Unity jest wyraźnie ciemniejsze i płaskie tonalnie",
+   "atmosfera i jasność: plansza ma jasną, mglistą głębię; Unity jest wyraźnie ciemniejsze i płaskie tonalnie — v2/v3: mgła powietrzna rozdziela plany głębi, nadal brak mgły wolumetrycznej i warstw tła z planszy",
    "relief Upadłych Królów w tympanonie",
    "ornament łuku z koronami",
    "klify i wodospady w przepaści",
@@ -33,11 +33,11 @@
   "title": "Sala Tronowa Wiecznej Zimy",
   "board_file": ".local/reference/gd/GD-ENV-002_ThroneOfEternalWinter.png",
   "unity": [
-   "reports/U09/unity/throne_v2/throne_A_cine_throne.png",
-   "reports/U09/unity/throne_v2/throne_A_hero_nave.png",
-   "reports/U09/unity/throne_v2/throne_A_hero_arena.png",
-   "reports/U09/unity/throne_v2/throne_A_strategy_130.png",
-   "reports/U09/unity/throne_v2/throne_B_cine_throne.png"
+   "reports/U09/unity/throne_v3/throne_A_cine_throne.png",
+   "reports/U09/unity/throne_v3/throne_A_hero_nave.png",
+   "reports/U09/unity/throne_v3/throne_A_hero_arena.png",
+   "reports/U09/unity/throne_v3/throne_A_strategy_130.png",
+   "reports/U09/unity/throne_v3/throne_B_cine_throne.png"
   ],
   "assets": [
    "reports/U09/review/GD2Guardian/sheet.png",
@@ -49,12 +49,12 @@
    "posągi gwardii przy tronie",
    "sople i formacje lodu",
    "galerie na +12 m",
-   "trzy warianty światła A/B/C"
+   "trzy warianty światła A/B/C",
+   "szkło lancetów w kolorze lodu (v3; wcześniej prześwietlone do bieli)"
   ],
   "missing": [
-   "atmosfera: plansza ma jasny, mroźny błękit, mgłę i lodowy pałac za tronem; Unity jest znacznie ciemniejsze, lód i szkło nie dają efektu planszy",
+   "atmosfera: plansza ma jasny, mroźny błękit, mgłę i lodowy pałac za tronem; Unity jest znacznie ciemniejsze, lód i szkło nie dają efektu planszy — v2/v3: mgła powietrzna rozdziela plany głębi, nadal brak mgły wolumetrycznej i warstw tła z planszy",
    "tron z lodowymi iglicami jako unikalny monument (TRELLIS odrzucony, użyty tron U08 + ekran)",
-   "szkło lancetów zbyt jasne",
    "gwiazda-płatek na posadzce areny w skali planszy"
   ]
  },
@@ -63,11 +63,11 @@
   "title": "Most Żałobników",
   "board_file": ".local/reference/gd/GD-ENV-003_BridgeOfMourners.png",
   "unity": [
-   "reports/U09/unity/bridge/bridge_hero_start.png",
-   "reports/U09/unity/bridge/bridge_hero_arena.png",
-   "reports/U09/unity/bridge/bridge_cine_colossus.png",
-   "reports/U09/unity/bridge/bridge_strategy_130.png",
-   "reports/U09/unity/bridge/bridge_cine_mourner.png"
+   "reports/U09/unity/bridge_v2/bridge_hero_start.png",
+   "reports/U09/unity/bridge_v2/bridge_hero_arena.png",
+   "reports/U09/unity/bridge_v2/bridge_cine_colossus.png",
+   "reports/U09/unity/bridge_v2/bridge_strategy_130.png",
+   "reports/U09/unity/bridge_v2/bridge_cine_mourner.png"
   ],
   "assets": [
    "reports/U09/review/GD3Mourner/sheet.png",
@@ -82,7 +82,7 @@
    "burzowe niebo, dalsze wieże"
   ],
   "missing": [
-   "atmosfera: brak mgły objętościowej, wodospadów i warstw miasta; Unity ciemne, niebo jednolite",
+   "atmosfera: brak mgły objętościowej, wodospadów i warstw miasta; Unity ciemne, niebo jednolite — v2/v3: mgła powietrzna rozdziela plany głębi, nadal brak mgły wolumetrycznej i warstw tła z planszy",
    "medalion GD3 w posadzce (użyto płatka DS)",
    "klify i niższe poziomy nekropolii pod mostem",
    "mgła wolumetryczna (obecnie płaszczyzny)"
@@ -93,11 +93,11 @@
   "title": "Królewskie Ossuarium Dusz",
   "board_file": ".local/reference/gd/GD-ENV-004_RoyalOssuaryRotunda.png",
   "unity": [
-   "reports/U09/unity/rotunda/rotunda_hero_entrance.png",
-   "reports/U09/unity/rotunda/rotunda_cine_crystal.png",
-   "reports/U09/unity/rotunda/rotunda_hero_ring.png",
-   "reports/U09/unity/rotunda/rotunda_strategy_130.png",
-   "reports/U09/unity/rotunda/rotunda_dome_up.png"
+   "reports/U09/unity/rotunda_v2/rotunda_hero_entrance.png",
+   "reports/U09/unity/rotunda_v2/rotunda_cine_crystal.png",
+   "reports/U09/unity/rotunda_v2/rotunda_hero_ring.png",
+   "reports/U09/unity/rotunda_v2/rotunda_strategy_130.png",
+   "reports/U09/unity/rotunda_v2/rotunda_dome_up.png"
   ],
   "assets": [
    "reports/U09/review/GD4SoulCrystal/sheet.png",
@@ -113,7 +113,7 @@
    "marmur, złoto, purpura, świece"
   ],
   "missing": [
-   "atmosfera: kontrast zimny kryształ / ciepłe świece słabszy niż na planszy",
+   "atmosfera: kontrast zimny kryształ / ciepłe świece słabszy niż na planszy — v2/v3: mgła powietrzna rozdziela plany głębi, nadal brak mgły wolumetrycznej i warstw tła z planszy",
    "koncentryczny ornament posadzki z planszy (użyto płatka DS)",
    "wiry dusz VFX",
    "efigie na sarkofagach w detalu planszy"

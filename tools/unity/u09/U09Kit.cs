@@ -92,13 +92,13 @@ public static class U09Kit
         }
         // stained glass of the lancet windows: cold magic light (emissive, opaque; light shafts come from the scene)
         var glass = Get("NK_Glass");
-        glass.SetColor("_BaseColor", new Color(0.18f, 0.32f, 0.55f));
-        glass.SetFloat("_Smoothness", 0.9f); glass.SetFloat("_Metallic", 0f);
+        glass.SetColor("_BaseColor", new Color(0.03f, 0.05f, 0.09f));   // dark base: scene spots no longer wash the panes to white; colour comes from emission
+        glass.SetFloat("_Smoothness", 0.6f); glass.SetFloat("_Metallic", 0f);
         glass.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Tex + "T_NK_FloorDark_Normal.jpg"));
         glass.SetTextureScale("_BaseMap", new Vector2(1.5f, 1.5f));
         glass.EnableKeyword("_NORMALMAP");
         glass.EnableKeyword("_EMISSION");
-        glass.SetColor("_EmissionColor", new Color(0.22f, 0.48f, 1.0f) * 0.8f);
+        glass.SetColor("_EmissionColor", new Color(0.16f, 0.4f, 1.0f) * 0.3f   // ACES desaturates HDR blue > ~1 to white: keep panes in the blue range);
         glass.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
         EditorUtility.SetDirty(glass); res["NK_Glass"] = glass;
         // banner cloth: deep royal purple, double sided, woven normal
