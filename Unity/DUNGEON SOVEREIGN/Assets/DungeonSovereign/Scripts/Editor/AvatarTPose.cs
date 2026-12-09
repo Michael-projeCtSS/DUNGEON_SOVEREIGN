@@ -16,8 +16,10 @@ namespace DungeonSovereign.EditorTools
     {
         public struct Options
         {
-            public bool legs, spine, arms;
+            public bool legs, spine, arms, hands;
             public static Options All => new() { legs = true, spine = true, arms = true };
+            /// U09 DSN (rig with finger bones): also the hands and the four fingers in line with the arms
+            public static Options AllWithHands => new() { legs = true, spine = true, arms = true, hands = true };
         }
 
         public static SkeletonBone[] Build(string modelPath, HumanBone[] human, Options o)
@@ -60,6 +62,16 @@ namespace DungeonSovereign.EditorTools
                     {
                         Aim(T(s + "UpperArm"), T(s + "LowerArm"), d);
                         Aim(T(s + "LowerArm"), T(s + "Hand"), d);
+                    }
+                if (o.hands)
+                    foreach (var (s, d) in new[] { ("Left", -right), ("Right", right) })
+                    {
+                        Aim(T(s + "Hand"), T(s + " Middle Proximal"), d);
+                        foreach (var f in new[] { "Index", "Middle", "Ring", "Little" })
+                        {
+                            Aim(T($"{s} {f} Proximal"), T($"{s} {f} Intermediate"), d);
+                            Aim(T($"{s} {f} Intermediate"), T($"{s} {f} Distal"), d);
+                        }
                     }
                 foreach (var kv in keep) kv.Key.rotation = kv.Value;
 

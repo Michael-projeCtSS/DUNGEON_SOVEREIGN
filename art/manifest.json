@@ -2915,12 +2915,42 @@
     {
       "id": "U09-DS-RIG-V4",
       "version": 1,
-      "status": "art_review_required",
+      "status": "rejected_art · archived_fallback",
       "approved": false,
       "source": "U09-DS-RIG v1 + tools/blender/u09_ds_cape.py --cape-v4 1: ciało oczyszczone z tkaniny obrazu 3D (audyt klas ścian: arm_cloth, pulled_shell, floor_shell, side_flap, warm_cloth, hanging; stopy/dłonie/głowa/nakolanniki chronione), tył nóg i pasa zrekonstruowany lokalnie (lustro przedniego pancerza segmentu + gładka płyta), peleryna V4 jako nowa siatka (2235 wierzchołków, własne UV, proceduralna tkanina T_DS_Cape_v4_BaseColor, wagi tylko Spine2 + 9x8 kości peleryny). Avatar w pozie T (AvatarTPose).",
       "output": "Unity Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v4_Rig.fbx, T_DS_Cape_v4_BaseColor.png, M_DS_Cape_v4.mat; PF_U09_DeathSovereign_v4_Rig, PF_U09_DeathSovereign_v4 (miecz), PF_U09_DeathSovereign_v4_ClothB (Unity Cloth), PF_U09_DeathSovereign_v4_Anim (AC_U09_DS_V2)",
       "license": "Pochodna U08-DS-V1 (FLUX.1 Schnell Apache-2.0 + TRELLIS.2 MIT, lokalnie); peleryna i tekstura proceduralne (kod własny); koszt 0 PLN",
-      "note": "Model źródłowy nienaruszony. Dowody: reports/U09/unity/ds_mesh_fix/ (testy A/B/C/D, BEFORE/AFTER, audyt). ACCEPT_ART tylko właściciel."
+      "note": "Model źródłowy nienaruszony. Dowody: reports/U09/unity/ds_mesh_fix/ (testy A/B/C/D, BEFORE/AFTER, audyt). ACCEPT_ART tylko właściciel. 09.12.2026: właściciel REJECT_ART (DS-BODY-V4 i DS-CAPE-V4). Zachowany bez zmian jako fallback i punkt porównania dla nowego DS (Character Factory V2); pliki i GUID-y nienaruszone, niczego nie usunięto."
+    },
+    {
+      "id": "U09-DSN-REFS",
+      "version": 1,
+      "status": "reference · art_review_required",
+      "approved": false,
+      "source": "tools/local_ai/u09_dsn_refs.py: FLUX.1 Schnell fp8 img2img (8 kroków, denoise 0.84–0.86) na arkuszu przewodnika pozy z manekina U03F (tools/blender/u09_dsn_guide.py, --arms 20). Sześć widoków z jednej generacji, bez peleryny, broni, łańcuchów i podstawki.",
+      "output": "reports/U09/review/dsn/refs/ (plansza, arkusze I8/D8/W8); surowe w .local/u09/dsn/refs/",
+      "license": "FLUX.1 Schnell Apache-2.0, lokalnie; przewodnik z własnego manekina; koszt 0 PLN",
+      "note": "Referencja ciała dla Character Factory V2. Wybór koncepcji: kierunek DS zachowany (DS-CHARACTER-CONCEPT: RETAIN_DIRECTION)."
+    },
+    {
+      "id": "U09-DSN-BODY-V1",
+      "version": 1,
+      "status": "art_review_required",
+      "approved": false,
+      "source": "Kandydat DSN-I-TR-W8s1-s7: TRELLIS.2 (seed 7) z widoku przodu arkusza W8_d86_s1 (U09-DSN-REFS); bramka geometrii PASS (tools/blender/u09_geometry_gate.py); rig 52 kości z palcami, wagi geodezyjne (tools/blender/u09_dsn_rig.py); awatar Humanoid z palcami (AgentScripts/U09DSN.cs, AvatarTPose hands=true, spine=false).",
+      "output": "Unity Art/Characters/Unique/DeathSovereignN/SK_DSN_v1_Rig.fbx, T_DSN_v1_{BaseColor,MetallicSmoothness,Normal}.png (2K), *_PB.png (paleta B), M_DSN_v1.mat, M_DSN_v1_PaletteB.mat; Prefabs/Characters/Unique/PF_U09_DSN_v1_Body.prefab (AC_U09_DS_V2)",
+      "license": "FLUX.1 Schnell Apache-2.0 + TRELLIS.2 MIT, lokalnie; rig i wagi kodem własnym; koszt 0 PLN",
+      "note": "Ciało bez peleryny i broni. Dowody: reports/U09/review/dsn/ (kandydaci, bramka, pozy, Unity). Ograniczenia: mniej detalu niż V4, tył z jednego widoku, rozciąganie pach >110°, palce przybliżone. ACCEPT_ART tylko właściciel. DS V4 (U09-DS-RIG-V4) pozostaje w archiwum."
+    },
+    {
+      "id": "U09-DSN-TOOLS",
+      "version": 1,
+      "status": "tool",
+      "approved": false,
+      "source": "Character Factory V2: tools/local_ai/u09_dsn_refs.py, u09_dsn_mesh.py, u09_dsn_contact.py, u09_dsn_cape_concept.py; tools/blender/u09_dsn_guide.py, u09_geometry_gate.py, u09_dsn_rig.py, u09_dsn_posetest.py; tools/art/u09_gate_board.py, u09_dsn_candidates_board.py, u09_dsn_palette.py",
+      "output": "narzędzia (kod własny)",
+      "license": "kod własny projektu",
+      "note": "Opis etapów: docs/CHARACTER_GEOMETRY_STANDARD.md, sekcja Character Factory V2."
     }
   ]
 }

@@ -562,5 +562,107 @@
     "cat": "animations",
     "title": "DS V4 · Testy C+D (kompletny model)",
     "note": ""
+  },
+  {
+    "file": "reports/U09/review/dsn/refs/DSN_refs_board.png",
+    "cat": "concepts",
+    "title": "DSN · referencje ciała bez wyposażenia (próby nieudane i kandydaci)",
+    "note": "jedna generacja 6 widoków na przewodniku pozy"
+  },
+  {
+    "file": "reports/U09/review/dsn/DSN_candidates_board.png",
+    "cat": "comparisons",
+    "title": "DSN · 12 kandydatów 3D (A–L) i bramka geometrii",
+    "note": "werdykt automatyczny + wizualny"
+  },
+  {
+    "file": "reports/U09/review/dsn/gate/DSN-I-TR-W8s1-s7_board.png",
+    "cat": "models",
+    "title": "DSN v1 (kandydat I) · bramka geometrii: tekstura, bryła, normalne, składowe, zbliżenia",
+    "note": ""
+  },
+  {
+    "file": "reports/U09/review/dsn/gate/DSN-I-TR-W8s1-s7_turntable.mp4",
+    "cat": "models",
+    "title": "DSN v1 · obrót 360° (tekstura | bryła | siatka), bez peleryny i broni",
+    "note": ""
+  },
+  {
+    "file": "reports/U09/review/dsn/gate/DSN-C-TR-D8_board.png",
+    "cat": "failed",
+    "title": "DSN kandydat C · odrzucony (ręce zrośnięte z tułowiem)",
+    "note": ""
+  },
+  {
+    "file": "reports/U09/review/dsn/pose/DSN-C_rejected_poses_solid.png",
+    "cat": "failed",
+    "title": "DSN kandydat C · test póz: kurtyna przy uniesionych rękach",
+    "note": "przyczyna: wąska poza A przewodnika"
+  },
+  {
+    "file": "reports/U09/review/dsn/pose/DSN_v1_rig_joints.png",
+    "cat": "models",
+    "title": "DSN v1 · stawy riga (52 kości, palce)",
+    "note": ""
+  },
+  {
+    "file": "reports/U09/review/dsn/pose/DSN_v1_extreme_poses.mp4",
+    "cat": "animations",
+    "title": "DSN v1 · ekstremalne pozy bez peleryny i broni (Blender)",
+    "note": "ręce w górze, przód, przysiad, wysokie kolano, skręt, pięści"
+  },
+  {
+    "file": "reports/U09/review/dsn/pose/DSN_v1_poses_solid.png",
+    "cat": "animations",
+    "title": "DSN v1 · ekstremalne pozy (bryła)",
+    "note": ""
+  },
+  {
+    "file": "reports/U09/review/dsn/unity/DSN_v1_body_anim_no_equipment.mp4",
+    "cat": "animations",
+    "title": "DSN v1 · Unity Play Mode, animacje bez wyposażenia",
+    "note": "idle, chód, bieg, postawa, cięcie, ciężkie uderzenie, zaklęcie, przyzwanie, obrót, śmierć"
+  },
+  {
+    "file": "reports/U09/review/dsn/unity/body_v1_contact.png",
+    "cat": "failed",
+    "title": "DSN v1 · pierwsze nagranie: kręgosłup wygięty przez prostowanie referencji",
+    "note": "naprawione (spine=false)"
+  },
+  {
+    "file": "reports/U09/review/dsn/unity/body_v2_contact.png",
+    "cat": "animations",
+    "title": "DSN v1 · animacje bez wyposażenia (klatki)",
+    "note": ""
+  },
+  {
+    "file": "reports/U09/review/dsn/compare/DS_V4_vs_DSN_v1_all.png",
+    "cat": "comparisons",
+    "title": "DS V4 (archiwum) vs DSN v1 · ta sama scena i kamera",
+    "note": ""
+  },
+  {
+    "file": "reports/U09/review/dsn/compare/DSN_v1_palette_A_B_V4_q_front.png",
+    "cat": "comparisons",
+    "title": "DS V4 | DSN v1 paleta A | paleta B",
+    "note": "wybór palety: właściciel"
+  },
+  {
+    "file": "reports/U09/review/dsn/unity/DSN_v1_anim_with_sword.mp4",
+    "cat": "animations",
+    "title": "DSN v1 · Unity Play Mode z mieczem (bez peleryny)",
+    "note": "dobycie, cięcia, blok, zaklęcie jedną ręką, miecz wbity przy przyzwaniu i rozkazie, śmierć"
+  },
+  {
+    "file": "reports/U09/review/dsn/unity/sword_v1_contact.png",
+    "cat": "animations",
+    "title": "DSN v1 · test z mieczem (klatki)",
+    "note": ""
+  },
+  {
+    "file": "reports/U09/review/dsn/cape/DSN_cape_concepts_board.png",
+    "cat": "concepts",
+    "title": "DSN · 12 koncepcji peleryny (granat, grafit, fiolet), ID N0F–V1B",
+    "note": "wybór: właściciel; siatka Cloth po wyborze"
   }
 ]

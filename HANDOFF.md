@@ -115,6 +115,43 @@
     - przy śmierci miecz zostaje w dłoni;
     - dłonie: rig DS bez kości palców;
     - scena tronu i `BossIntroSequence` nadal na DS v2.
+- **RESET pipeline'u postaci (decyzja właściciela 09.12.2026, `docs/DECISIONS.md`):**
+  - Statusy: DS-BODY-V4 i DS-CAPE-V4 mają REJECT_ART. Animation Factory, Unity Cloth, miecz i kierunek konceptu zostają.
+  - DS V4 jest w archiwum: fallback i porównanie, pliki i GUID nienaruszone.
+  - **Character Factory V2:** etapy i narzędzia opisane w `docs/CHARACTER_GEOMETRY_STANDARD.md`.
+- **Nowy DS (DSN v1), Character Factory V2, ART REVIEW REQUIRED:**
+  - **Referencje:**
+    - `tools/local_ai/u09_dsn_refs.py` na przewodniku pozy `tools/blender/u09_dsn_guide.py` (`--arms 20` = szersza poza A);
+    - plansza `reports/U09/review/dsn/refs/`.
+  - **Kandydaci:**
+    - 12 kandydatów 3D (A–L), `tools/local_ai/u09_dsn_mesh.py`;
+    - bramka `tools/blender/u09_geometry_gate.py` (spawanie szwów UV, automatyczne progi);
+    - plansza `reports/U09/review/dsn/DSN_candidates_board.png`, werdykty w `reports/U09/intel/dsn/candidates.json`.
+    - Wybrany kandydat: I (TRELLIS.2, ziarno 7).
+  - **Rig `tools/blender/u09_dsn_rig.py`:**
+    - 52 kości, w tym 30 kości palców, wagi geodezyjne, pionowy kręgosłup;
+    - pozy ekstremalne: `tools/blender/u09_dsn_posetest.py`, dowody w `reports/U09/review/dsn/pose/`.
+  - **Unity:**
+    - builder `tools/unity/u09/U09DSN.cs` (kopia w AgentScripts): Import / Stage / Record / Compare / PaletteB / Arm / RecordSword;
+    - assety w `Art/Characters/Unique/DeathSovereignN/` (tekstury 2K; 4K w `.local/u09/dsn/rig/DSN-I/_4k_*`);
+    - prefaby `PF_U09_DSN_v1_Body` (bez wyposażenia), `_ArmedBase`, `_Armed` (miecz v2 + WeaponGrip + RootMotionPolicy).
+  - **Chwyt miecza na nowym ciele:**
+    - `U09DSAnimV2.BuildKeepCtrl`: solver chwytu bez przebudowy kontrolera `AC_U09_DS_V2`, bo DS V4 trzyma referencję do jego GUID;
+    - raport `reports/U09/data/dsn_v1_grip.txt`.
+  - **Dowody:** `reports/U09/review/dsn/`
+    - `unity/DSN_v1_body_anim_no_equipment.mp4`;
+    - `unity/sword_v1` (test z mieczem);
+    - `compare/` (V4 kontra DSN, paleta A/B);
+    - `cape/DSN_cape_concepts_board.png` (12 koncepcji peleryny, ID N0F…V1B).
+  - **Ograniczenia (do oceny właściciela):**
+    - mniej detalu niż V4, tył z jednego widoku;
+    - rozciąganie pach w pozach powyżej ok. 110°;
+    - palce rękawic częściowo zrośnięte;
+    - krótki przedni płat.
+  - **Czeka na właściciela:**
+    - (1) ACCEPT_ART ciała DSN v1 albo kolejny przebieg referencji;
+    - (2) paleta A lub B;
+    - (3) wybór konceptu peleryny (ID z planszy). Siatkę Cloth peleryny buduje się dopiero po wyborze (ART-004).
 - **Quality Gate Warrior/Mage (W TOKU, niezweryfikowane wizualnie):**
   - `tools/unity/u09/U09QualityGate.cs` (`BuildAll`) zbudował `PF_U09_QG_Warrior` (HeroTank, miecz i tarcza) i `PF_U09_QG_Mage` (HeroMage, kostur) oraz kontrolery `AC_U09_QG_{Warrior,Mage}`;
   - chód i bieg są wybierane według zmierzonej prędkości do przodu: Warrior 1,63/3,73 m/s, Mage 1,74/3,95 m/s;
@@ -122,7 +159,7 @@
   - rekwizyty U07 (EQUIP-U07 REJECT_ART) pełnią wyłącznie rolę TECHNICAL PLACEHOLDER;
   - nic z tego nie jest jeszcze zacommitowane w Unity (prefaby i kontrolery QG).
 - **Następne kroki (P0):**
-  1. Odbiór DS V4 przez właściciela (`reports/U09/unity/ds_mesh_fix/CMP_*`). Po akceptacji: scena tronu na `PF_U09_DeathSovereign_v4_Anim`, sekwencja z głosem B PL/EN.
+  1. DSN v1: decyzje właściciela (ciało, paleta, koncept peleryny). Następnie peleryna jako osobna siatka pod Cloth, test z peleryną, kompletna postać, scena tronu z głosem B PL/EN. DS V4 pozostaje w archiwum.
   2. Sprawdzić arkusze QG Warrior/Mage. Zastosować standard geometrii (testy A/B/C/D) do szaty Maga i tarczy Warriora. Poprawić sockety, nagrać rolki, zacommitować.
   3. Polish środowisk GD-ENV-001..004 (Gate PathPartial 0,75 m, oświetlenie tronu, otchłań mostu, ossuarium).
 - **DS:** odbiór artystyczny należy do właściciela.

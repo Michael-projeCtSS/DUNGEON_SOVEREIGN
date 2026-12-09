@@ -327,3 +327,60 @@ Zastępują wcześniejsze pytania o pelerynę i biblioteki.
     - reguła skrawków podziurawiła naramienniki;
     - pas przypięcia liczony w złej przestrzeni zsunął pelerynę na bok.
   - **Standard globalny:** `docs/CHARACTER_GEOMETRY_STANDARD.md`, wpis w AGENTS.md.
+
+## U09 · reset pipeline'u produkcji postaci (09.12.2026, decyzja właściciela i GD po nagraniach DS V4)
+- **Statusy:**
+  - DS-BODY-V4: REJECT_ART;
+  - DS-CAPE-V4: REJECT_ART;
+  - ANIMATION-FACTORY: RETAIN;
+  - UNITY-CLOTH: RETAIN_TECH;
+  - DS-WEAPON: RETAIN_AND_POLISH;
+  - DS-CHARACTER-CONCEPT: RETAIN_DIRECTION.
+- **Zakaz:** kolejnej iteracji usuwania fragmentów starej siatki. Nie chcemy DS V5 jako łaty starego modelu.
+- **Nowy DS od podstaw:**
+  1. Czyste referencje FLUX/ComfyUI: bez peleryny, miecza, tarczy, płatów, łańcuchów, podstawki i VFX. Poza A lub T, spójne widoki front/back/left/right/¾.
+  2. Kilku kandydatów image-to-3D (TRELLIS.2, Pixal3D, inne lokalne) i porównanie.
+  3. Character Geometry Gate przed riggingiem.
+  4. Rig humanoidalny z palcami; pancerz sztywny.
+  5. Testy ekstremalnych póz.
+  6. Animacje: najpierw bez wyposażenia, potem z mieczem, potem z peleryną.
+- **Peleryna:**
+  - osobny concept art (królewski krój, granat, grafit lub fiolet, srebrne obszycia, ornamenty, runy, fałdy, mocowania przy barkach);
+  - osobna siatka pod Cloth;
+  - dopasowanie dopiero po zakończeniu ciała.
+- **Miecz:** osobny model (socket, pivot, grip points, chwyt palców, IK oburęczne, podnoszenie i odkładanie).
+- **DS V4:** archiwum (fallback i porównanie), nie usuwać.
+- **Character Factory V2** obowiązuje wszystkie przyszłe postacie: concept → czysta referencja ciała → generacja ciała → bramka geometrii → rigging → test animacji ciała → niezależne wyposażenie → Cloth i IK → kompletna postać → końcowa bramka jakości.
+- **Pozostałe prace U09 trwają. U09 nie zamykamy. Bez dodatkowych wydatków.**
+
+## U09 · Character Factory V2: pierwszy przebieg nowego DS (09.12.2026, wykonawczo, odwracalne)
+- **Referencje:**
+  - arkusz sześciu widoków z jednej generacji FLUX Schnell (8 kroków) na przewodniku pozy, czyli manekinie U03F;
+  - dodane nośniki tożsamości: hełm-korona i naramienniki;
+  - po rigu kandydata C poza A przewodnika poszerzona o 20° (`--arms 20`), bo pancerz wypełniał pachę, a TRELLIS zrastał ramię z tułowiem.
+- **Kandydaci 3D:** 12 kandydatów (A–L: TRELLIS.2, Pixal3D z jednego widoku, Pixal3D multi-view), plansza `reports/U09/review/dsn/DSN_candidates_board.png`.
+  - Bramka automatyczna z jawnymi progami:
+    - ręce oddzielone w co najmniej 70% wierszy;
+    - nogi w co najmniej 95%;
+    - stopa ≤ 0,22 H;
+    - jedna szczelna powłoka;
+    - brak płaskich wysp przy ziemi;
+    - nic nie wisi za łydkami.
+  - Werdykt wizualny jest nadrzędny: B i D przeszły automat, ale mają szponiaste stopy.
+- **Wybór techniczny:** DSN-I (TRELLIS.2, ziarno 7, arkusz W8 d86 s1). ART REVIEW REQUIRED, ACCEPT_ART nadaje tylko właściciel.
+- **Rig (`tools/blender/u09_dsn_rig.py`):**
+  - 52 kości: kręgosłup, szyja, głowa, obojczyki, ręce, 30 kości palców (Mixamo), nogi, palce stóp;
+  - stawy: prior z manekina dociągany do środka przekrojów;
+  - wagi: segmentacja geodezyjna po powierzchni z wąskimi przejściami (pancerz sztywny), zamiast wag euklidesowych na proxy wokselowym, przez które przeciekały między dłonią a fartuchem;
+  - kręgosłup prowadzony jako pionowa linia.
+- **Unity:**
+  - awatar Humanoid z palcami;
+  - referencja w pozie T prostuje nogi, ręce i dłonie, ale nie kręgosłup (`AvatarTPose.Options.hands`, spine=false dla DSN);
+  - tekstury 2K w repo (4K w `.local`); mapa glTF metallic-roughness przeliczona na URP metallic-smoothness.
+- **Paleta B** (`tools/art/u09_dsn_palette.py`): jasne płyty na ciemną stal, złoto na srebro. Osobny materiał `M_DSN_v1_PaletteB`; oryginał A pozostaje. Wybór należy do właściciela.
+- **Znane ograniczenia DSN v1 (do oceny właściciela):**
+  - mniej detalu i szczuplejsza sylwetka niż V4;
+  - tył zrekonstruowany z jednego widoku;
+  - rozciąganie przy pachach w pozach powyżej ok. 110°; naramienniki jadą z tułowiem;
+  - palce rękawic częściowo zrośnięte, więc artykulacja palców jest przybliżona;
+  - krótki przedni płat pancerza.

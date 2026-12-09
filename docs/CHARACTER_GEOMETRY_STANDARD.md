@@ -45,3 +45,36 @@ Liczy się efekt wizualny w animacji. Liczba kości, poprawny Avatar, brak błę
 ## Unity Cloth (CapeClothRig)
 - Pas przypięcia jest liczony od górnej krawędzi tkaniny. Przed pierwszym krokiem symulacji cząstki leżą w przestrzeni renderera, potem w przestrzeni kości głównej.
 - Kapsuły tułowia są dopasowane do spoczynkowej tkaniny: tuż pod nią, nigdy przez nią. Wypełniają objętość pancerza, żeby wypukłości poruszające się z kręgosłupem nie przebijały tkaniny.
+
+## Character Factory V2 (od 09.12.2026, obowiązkowa)
+Decyzja właściciela i GD po odrzuceniu DS-BODY-V4 i DS-CAPE-V4. Nie łatamy wadliwych generacji: jeśli bryła nie przechodzi bramki, generujemy nową.
+
+Kolejne etapy:
+1. **Concept art:** zatwierdzony kierunek postaci.
+2. **Czysta referencja ciała:** jeden arkusz sześciu widoków z jednej generacji (przód, ¾ przód, lewy, tył, ¾ tył, prawy), w pozie A, na przewodniku pozy i bryły.
+   - Bez peleryny, broni, tarczy, wiszących płatów, łańcuchów między kończynami, podstawki, VFX i otoczenia.
+   - Narzędzia: `tools/blender/u09_dsn_guide.py`, `tools/local_ai/u09_dsn_refs.py`.
+3. **Generacja ciała:** kilku kandydatów, w tym Pixal3D z kondycjonowaniem wielowidokowym (przód, lewy, tył, prawy z tego samego arkusza) oraz TRELLIS.2 i Pixal3D z jednego widoku. Narzędzie: `tools/local_ai/u09_dsn_mesh.py`.
+4. **Bramka geometrii:** `tools/blender/u09_geometry_gate.py` i `tools/art/u09_gate_board.py`.
+   - Obroty 360° w trybach tekstura, bryła i siatka; normalne i spójne składowe; zbliżenia butów, dłoni, kolan i pleców.
+   - Pomiary:
+     - rozdzielenie rąk od tułowia i nóg;
+     - wysokość krocza;
+     - ślad stóp na ziemi („narty”);
+     - cienkie wyspy przy ziemi;
+     - głębokość za nogami (resztki tkanin);
+     - krawędzie brzegowe (dziury).
+   - Kandydat bez zaliczonej bramki nie idzie do riggingu.
+5. **Rigging:** `tools/blender/u09_dsn_rig.py`.
+   - Szkielet humanoidalny z palcami rąk (15 kości na dłoń) i palcami stóp.
+   - Punkty orientacyjne mierzone na siatce; liczba rozdzielonych palców jest mierzona, nie zakładana.
+   - Wagi „sztywnego pancerza”: ostry spadek wpływu, przejścia tylko przy stawach, hełm w całości na kości głowy.
+6. **Test animacji ciała:**
+   - ekstremalne pozy w Blenderze (`tools/blender/u09_dsn_posetest.py`);
+   - reprezentatywne klipy w Unity: idle, chód, bieg, postawa, atak, ciężkie cięcie, zaklęcie, przyzwanie, obrót, śmierć.
+7. **Niezależne wyposażenie:** broń jako sztywny rekwizyt w sockecie (pivot, punkty chwytu, IK oburęczne) i peleryna z własnym konceptem, siatką pod Cloth i mocowaniem przy barkach. Dopasowanie dopiero do gotowego ciała.
+8. **Cloth i IK.**
+9. **Kompletna postać.**
+10. **Końcowa bramka jakości:** testy A/B/C/D, zbliżenia, neutralne światło i docelowa scena.
+
+Obowiązuje legendarne postacie, bossów, humanoidalne stworzenia, modularnych bohaterów, Warriora, Maga oraz pozostałe klasy i rasy. Pełna modularność pancerza nie jest wymagana. Wymagane jest oddzielenie elementów, które poruszają się niezależnie.

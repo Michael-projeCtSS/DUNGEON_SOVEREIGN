@@ -314,5 +314,29 @@
     "limits": "Peleryna V4: kolor i krój proceduralne (bez konceptu); górny brzeg prosty (wygląda jak płat zawieszony na barkach); tył nóg to rekonstrukcja (lustro + gładka płyta), nie autorskie modelowanie; boczne nakładki na cholewce zostały; ciało nadal z jednej siatki image-to-3D.",
     "remaining": "Odbiór artystyczny właściciela; odkładanie/podnoszenie miecza (brak klipu, przejście 0,3 s); miecz przy śmierci; dłonie (brak kości palców w DS rigu); scena tronu na V4.",
     "deps": "U09-DS-ANIM-V2"
+  },
+  {
+    "id": "U09-DSN",
+    "goal": "Nowy Death Sovereign od podstaw (Character Factory V2)",
+    "scope": "referencje bez wyposażenia → kandydaci 3D → bramka geometrii → rig z palcami → testy póz → animacje bez wyposażenia / z mieczem / z peleryną → porównanie V4 vs nowy",
+    "priority": "P0",
+    "status": "IN PROGRESS",
+    "work": "Referencje (przewodnik pozy, szersza poza A), 12 kandydatów 3D, bramka geometrii z progami, rig 52 kości z palcami (wagi geodezyjne), test ekstremalnych póz, import Unity (Humanoid z palcami), test animacji bez wyposażenia, porównanie z V4, paleta B. Miecz v2 na nowym ciele (socket, chwyt ze szkieletu źródłowego, IK drugiej dłoni, miecz wbity w trybie Rest) i test z mieczem. 12 koncepcji peleryny.",
+    "files": [
+      "tools/blender/u09_dsn_guide.py",
+      "tools/local_ai/u09_dsn_refs.py",
+      "tools/local_ai/u09_dsn_mesh.py",
+      "tools/blender/u09_geometry_gate.py",
+      "tools/art/u09_gate_board.py",
+      "tools/blender/u09_dsn_rig.py",
+      "tools/blender/u09_dsn_posetest.py",
+      "tools/local_ai/u09_dsn_cape_concept.py"
+    ],
+    "commits": [],
+    "evidence": "reports/U09/review/dsn/",
+    "tests": "bramka geometrii DSN-I: PASS (auto) · awatar valid, 30 kości palców · nagranie Play Mode 786 klatek · test z mieczem 1008 klatek (16 stanów)",
+    "limits": "mniej detalu niż V4, rozciąganie przy pachach w pozach >110°, palce przybliżone",
+    "remaining": "akceptacja artystyczna ciała (ACCEPT_ART właściciel), wybór palety, wybór konceptu peleryny → siatka Cloth i dopasowanie, test z peleryną, kompletna postać, scena docelowa",
+    "deps": "U09-D-RESET"
   }
 ]

@@ -71,6 +71,14 @@ public static class U09DSAnimV2
     static float NaturalSpeed(AnimationClip c, float humanScale) => new Vector3(c.averageSpeed.x, 0, c.averageSpeed.z).magnitude * humanScale;
 
     public static string Build(string basePrefab) => BuildTo(basePrefab, basePrefab.Contains("_v4") ? basePrefab.Replace("_ClothB", "_Anim") : Prefab);
+    /// U09 Character Factory V2: same grip solve and state table for another body, but the EXISTING controller is kept
+    /// (DS V4 and DSN prefabs reference its GUID; Build/BuildTo recreate it).
+    static bool keepCtrl; static string gripReport = "../../reports/U09/data/ds_anim_v2_grip.txt";
+    public static string BuildKeepCtrl(string basePrefab, string outPrefab, string report)
+    {
+        keepCtrl = true; gripReport = report;
+        try { return BuildTo(basePrefab, outPrefab); } finally { keepCtrl = false; gripReport = "../../reports/U09/data/ds_anim_v2_grip.txt"; }
+    }
     public static string BuildTo(string basePrefab, string outPrefab)
     {
         AssetDatabase.Refresh();
@@ -83,8 +91,11 @@ public static class U09DSAnimV2
         float vWalk = NaturalSpeed(walk, hs), vRun = NaturalSpeed(run, hs);
 
         // ---- controller
+        var kept = keepCtrl ? AssetDatabase.LoadAssetAtPath<AnimatorController>(Ctrl) : null;
+        AnimatorController ac;
+        if (kept != null) ac = kept; else {
         if (AssetDatabase.LoadAssetAtPath<AnimatorController>(Ctrl) != null) AssetDatabase.DeleteAsset(Ctrl);
-        var ac = AnimatorController.CreateAnimatorControllerAtPath(Ctrl);
+        ac = AnimatorController.CreateAnimatorControllerAtPath(Ctrl);
         foreach (var p in new[] { "Speed", "MoveScale", "OffHandIK", "WeaponPlant" }) ac.AddParameter(p, AnimatorControllerParameterType.Float);
         ac.parameters = ac.parameters.Select(p => { if (p.name == "MoveScale") p.defaultFloat = 1f; return p; }).ToArray();
         var sm = ac.layers[0].stateMachine;
@@ -102,6 +113,7 @@ public static class U09DSAnimV2
         { var tr = made[n].AddTransition(made["Boss_CombatStance"]); tr.hasExitTime = true; tr.exitTime = 0.92f; tr.duration = 0.25f; tr.hasFixedDuration = true; }
         { var tr = made["Boss_ThroneStand"].AddTransition(made["Boss_Idle"]); tr.hasExitTime = true; tr.exitTime = 0.95f; tr.duration = 0.3f; }
         EditorUtility.SetDirty(ac); AssetDatabase.SaveAssets();
+        }
 
         // ---- character
         an.runtimeAnimatorController = ac;
@@ -125,7 +137,7 @@ public static class U09DSAnimV2
         go.name = Path.GetFileNameWithoutExtension(outPrefab);
         PrefabUtility.SaveAsPrefabAsset(go, outPrefab); Object.DestroyImmediate(go);
         AssetDatabase.SaveAssets();
-        File.WriteAllText("../../reports/U09/data/ds_anim_v2_grip.txt", report, new UTF8Encoding(false));
+        File.WriteAllText(gripReport, report, new UTF8Encoding(false));
         return $"humanScale {hs:0.000}; walk {vWalk:0.00} m/s, run {vRun:0.00} m/s; states {States.Length + 2}\n{report}";
     }
 

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "DSN-A-MV-D8",
+  "method": "Pixal3D multi-view (przód, lewy, tył, prawy) · arkusz D8",
+  "verdict": "FAIL",
+  "notes": "Kanciasta, mało detali, szponiaste dłonie, naramienniki zlane z ramionami (ręce oddzielone w 52% wierszy)."
+ },
+ {
+  "id": "DSN-B-MV-I8",
+  "method": "Pixal3D multi-view · arkusz I8",
+  "verdict": "FAIL (wizualnie)",
+  "notes": "Automat: PASS. Wizualnie: stopy jak szpony ptaka, dłonie-szpony, zabawkowa paleta. Nie król w zbroi."
+ },
+ {
+  "id": "DSN-C-TR-D8",
+  "method": "TRELLIS.2 · przód arkusza D8 · seed 42",
+  "verdict": "FAIL (rig)",
+  "notes": "Najlepsza tożsamość i buty, ale ręce zrośnięte z tułowiem (39% wierszy). Rig i test póz: kurtyna między ramieniem a tułowiem przy uniesieniu rąk. Odrzucony bez łatania; przyczyna: zbyt wąska poza A przewodnika."
+ },
+ {
+  "id": "DSN-D-TR-I8",
+  "method": "TRELLIS.2 · przód arkusza I8",
+  "verdict": "FAIL (wizualnie)",
+  "notes": "Automat: PASS. Rozdzielone palce, ale szponiaste stopy, bordowo-turkusowa paleta, kuliste naramienniki."
+ },
+ {
+  "id": "DSN-E-PX-D8",
+  "method": "Pixal3D jeden widok · arkusz D8",
+  "verdict": "FAIL",
+  "notes": "Podobny do C, ręce zrośnięte z tułowiem (46% wierszy), niskie krocze (fartuch)."
+ },
+ {
+  "id": "DSN-F-TR-I8-s7",
+  "method": "TRELLIS.2 · arkusz I8 · seed 7",
+  "verdict": "FAIL",
+  "notes": "Narty: stopy 0,88 m, trzy składowe siatki."
+ },
+ {
+  "id": "DSN-G-TR-I8-s1234",
+  "method": "TRELLIS.2 · arkusz I8 · seed 1234",
+  "verdict": "FAIL",
+  "notes": "Szponiaste stopy i dłonie, coś wisi za łydkami (0,30 m), paleta."
+ },
+ {
+  "id": "DSN-H-TR-W8s1",
+  "method": "TRELLIS.2 · przód arkusza W8 (szersza poza A) · seed 42",
+  "verdict": "PARTIAL",
+  "notes": "Automat: PASS (ręce 77%). Dłonie bardziej szponiaste niż w I, czerwone akcenty pasa. Drugi wybór."
+ },
+ {
+  "id": "DSN-I-TR-W8s1-s7",
+  "method": "TRELLIS.2 · przód arkusza W8 · seed 7",
+  "verdict": "PASS · WYBRANY (technicznie)",
+  "notes": "Automat: PASS (ręce 82%, nogi 100%, stopy 0,575 m, jedna szczelna powłoka). Korona, lodowe oczy, naramienniki z kolcami, pas z dysków, otwarte dłonie. Ograniczenia: blade naramienniki, płaska tekstura, krótki przedni płat. ART REVIEW REQUIRED."
+ },
+ {
+  "id": "DSN-J-PX-W8s1",
+  "method": "Pixal3D jeden widok · arkusz W8",
+  "verdict": "FAIL",
+  "notes": "Nogi rozdzielone tylko w 90% wierszy (zrośnięte w kroczu)."
+ },
+ {
+  "id": "DSN-K-MV-W8d84s1",
+  "method": "Pixal3D multi-view · arkusz W8 d84 s1",
+  "verdict": "FAIL",
+  "notes": "Dwie składowe, dziury, ręce zlane z tułowiem (54%), stopy za długie; napisy z arkusza w tle."
+ },
+ {
+  "id": "DSN-L-TR-W8d86s2",
+  "method": "TRELLIS.2 · arkusz W8 d86 s2",
+  "verdict": "FAIL",
+  "notes": "Ręce oddzielone tylko w 62% wierszy."
+ }
+]

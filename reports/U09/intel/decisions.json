@@ -118,5 +118,41 @@
     "alternatives": "sword and shield run 29,5°, standard run 22,5°",
     "consequences": "bieg z mieczem w obu dłoniach (krzywa chwytu z chodu)",
     "systems": "AC_U09_DS_V2"
+  },
+  {
+    "id": "U09-D-RESET",
+    "date": "2026-12-09",
+    "sprint": "U09",
+    "desc": "Reset produkcji postaci: DS-BODY-V4 i DS-CAPE-V4 REJECT_ART; nowy DS od podstaw w Character Factory V2; Animation Factory RETAIN, Unity Cloth RETAIN_TECH, miecz RETAIN_AND_POLISH, koncepcja DS RETAIN_DIRECTION",
+    "author": "Właściciel i Game Director",
+    "status": "APPROVED (właściciel)",
+    "why": "fundamentalne wady geometrii po wielu godzinach napraw (narty pod butami, nogi, tył pancerza, dłonie bez palców, peleryna-koc)",
+    "alternatives": "kolejna łata V5 (zakazana)",
+    "consequences": "nowe referencje, kandydaci 3D, bramka geometrii, rig z palcami; V4 w archiwum",
+    "systems": "pipeline postaci, docs/CHARACTER_GEOMETRY_STANDARD.md"
+  },
+  {
+    "id": "U09-D-DSN-REFS",
+    "date": "2026-12-09",
+    "sprint": "U09",
+    "desc": "Spójne referencje sześciu widoków z JEDNEJ generacji FLUX na przewodniku pozy (manekin w pozie A, 3×2) z nośnikami tożsamości DS; 8 kroków Schnell zamiast 4",
+    "author": "Claude Code (wykonawczo, odwracalne)",
+    "status": "IMPLEMENTED · ART REVIEW REQUIRED",
+    "why": "lokalny FLUX nie ma ControlNet; osobne generacje widoków dają różne projekty; przy 4 krokach odszumianie działa skokowo (0,78 manekin / 0,82 utrata układu)",
+    "alternatives": "generacja widoków osobno (odrzucona: niespójne), stara siatka DS jako przewodnik (odrzucona: przenosi tabard i linę)",
+    "consequences": "Pixal3D multi-view może dostać przód, lewy, tył, prawy jednego projektu",
+    "systems": "tools/blender/u09_dsn_guide.py, tools/local_ai/u09_dsn_refs.py"
+  },
+  {
+    "id": "U09-D-DSN-I",
+    "date": "2026-12-09",
+    "sprint": "U09",
+    "desc": "Nowy DS v1 = kandydat I (TRELLIS.2 seed 7, arkusz W8 szersza poza A); rig z palcami, wagi geodezyjne; paleta B jako wariant",
+    "author": "Claude Code (wykonawczo, odwracalne)",
+    "status": "IMPLEMENTED · ART REVIEW REQUIRED",
+    "why": "jedyny kandydat z PASS automatu i wizualnie bez szponów, nart i zrośniętych rąk",
+    "alternatives": "H (szponiaste dłonie), C (ręce zrośnięte, kurtyna w rigu)",
+    "consequences": "właściciel ocenia ciało przed wyposażeniem",
+    "systems": "tools/blender/u09_dsn_rig.py, AgentScripts/U09DSN.cs"
   }
 ]

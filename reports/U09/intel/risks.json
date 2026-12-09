@@ -106,5 +106,17 @@
     "consequences": "odrzucenia artystyczne, przeróbki",
     "mitigation": "docs/CHARACTER_GEOMETRY_STANDARD.md: test A/B/C/D, audyt geometrii, osobne siatki tkanin i broni",
     "deps": ""
+  },
+  {
+    "id": "U09-R-DSN-ART",
+    "desc": "Nowy DS z TRELLIS (jeden widok) przechodzi bramkę geometrii, ale ma mniej detalu i szczuplejszą sylwetkę niż V4",
+    "area": "postacie",
+    "prob": "średnie",
+    "impact": "wysoki",
+    "priority": "P0",
+    "status": "OPEN · ART REVIEW REQUIRED",
+    "consequences": "możliwe kolejne przebiegi referencji lub tekstur",
+    "mitigation": "paleta B; kolejne arkusze w stylu D8 z szeroką pozą; wypiekanie tekstur z dopracowanych widoków (BakeTextureFromViews)",
+    "deps": "U09-DSN"
   }
 ]
