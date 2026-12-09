@@ -9,7 +9,7 @@
 - Sale w Unity z NavMesh: Wielka Sala 36 × 60 m, rotunda rytualna Ø 32 m, krypta królewska 24 × 40 m; VFX ognia, mgły i run; post ACES.
 - Drużyna (6 kompletnych postaci) z rigiem Humanoid (`u08_autoskin.py`); „zgięta noga HumanMale” wyjaśniona jako artefakt podglądu w edytorze.
 - Dubbing DS w profilu B: 80 kwestii EN/PL × 4 wersje; 8 głosów legend i ras EN/PL. Odsłuch NOT RUN.
-- Testy: EditMode 97/97, PlayMode 5/5, build gracza dev. Koszty i GPU: raport `reports/U08/index.html`, paczka `exports/review/U08_REVIEW.zip`.
+- Testy: EditMode 97/97, PlayMode 5/5, build gracza dev. Koszty i GPU: raport `reports/U08/index.html`, paczka `exports/review/DUNGEON_SOVEREIGN_U08_REVIEW.zip`.
 - Wszystko ART REVIEW REQUIRED.
 
 ## U07 · VISUAL PRODUCTION: Death Sovereign, sala tronowa, wyposażenie, głos · 08–09.12.2026 (częściowo)

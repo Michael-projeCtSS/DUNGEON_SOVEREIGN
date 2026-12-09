@@ -249,7 +249,7 @@ def main():
         version='DUNGEON SOVEREIGN · U08',
         status='Do odbioru. Wszystkie nowe modele i sceny: ART REVIEW REQUIRED (żaden asset nie ma ACCEPT_ART). Testy Unity PASS, build gracza PASS. Odsłuch NOT RUN. Animacje docelowe BLOCKED (biblioteka CC0 pobiera właściciel). Sklepienia, kopuła i posadzki: BLOCKOUT.',
         workspace_card=True,
-        review_archive='exports/review/U08_REVIEW.zip',
+        review_archive='exports/review/DUNGEON_SOVEREIGN_U08_REVIEW.zip',
         summary=(
             'U08 odbudowuje jakość wizualną po odrzuceniu grafiki U07 (REJECT_ART / KEEP_TECH). Nowy pipeline: osobna referencja FLUX dla każdego obiektu, potem TRELLIS.2 (upsample 1536, remesh, atlas 4096), obróbka w Blenderze i materiały URP z mapą ORM. Działająca technika U07 zostaje. '
             'Death Sovereign v1 (UNIQUE_FIXED, 3,0 m) powstał z zaakceptowanego DS3 MASTER: ciało wycięte z siatki, miecz jako osobny asset na sockecie, wersje z bronią i bez. '

@@ -15,7 +15,7 @@
   - zrzuty Unity `media/H_*` (Wielka Sala), `media/R_*` (rotunda, krypta), `media/DS_*`, `media/L_*`, `media/A_*`;
   - rekwizyty `media/P_*`;
   - dubbing DS `audio/ds/`, głosy legend i ras `audio/voices/`.
-- Paczka GD: `exports/review/U08_REVIEW.zip`.
+- Paczka GD: `exports/review/DUNGEON_SOVEREIGN_U08_REVIEW.zip`.
 
 ## Wynik
 - **U08A audyt:**
