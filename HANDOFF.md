@@ -17,7 +17,8 @@
 - `41c9eed` (10: DS na tronie, BossIntroSequence, głos B w scenie);
 - `0c3d673` (korekta raportowania: Mr. Mak, jeden generator, REVIEW.zip INTERIM);
 - `f141b52` (11: audyt animacji, AvatarTPose dla DS, decyzje właściciela);
-- `5184af7` (12: peleryna V3 A/B, usunięty blok między nogami, rig v3).
+- `5184af7` (12: peleryna V3 A/B, usunięty blok między nogami, rig v3);
+- `7bcb92a` (13: Animation Factory, animacje DS V2, chwyt miecza ze szkieletu źródłowego).
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
@@ -60,12 +61,40 @@
   - dane `reports/U09/data/cape_v3_ab.json`; filmy i plansze `reports/U09/unity/cape_v3/`.
   - Scena tronu wciąż używa DS v2. Podmiana na v3 nastąpi po wyborze A/B przez właściciela i po animacjach V2.
 
-## Do zrobienia (statusy: `reports/U09/intel/requirements.json`)
-- **DS animacje V2 (blokada: źródło ruchu):**
-  - właściciel pobiera Quaternius UAL 1 i 2 Standard (CC0, itch.io, 0 USD) oraz opcjonalnie Mixamo Great Sword Pack, siadanie, wstawanie, mowę i rzucanie czarów;
-  - potem retarget na Avatar v3 z korektą per klip;
-  - następnie AvatarTPose dla ras (per rodzina) i Quality Gate DS/Warrior/Mage.
-- **DS:** wybór peleryny A/B i odbiór artystyczny należą do właściciela.
+- **Kontynuacja U09 (decyzje właściciela w `docs/DECISIONS.md`, sekcja „U09 · kontynuacja”):**
+  - **Animation Factory:**
+    - `tools/anim_factory/` obejmuje `scan_fbx.py` (Blender, wznawialny), `build_catalog.py` i `install_library.py`;
+    - katalog: `art/animation_catalog.{json,csv}` oraz `_summary.json`, 713 klipów;
+    - surowe archiwa właściciela leżą w `.local/anim_sources/` i nie były ruszane;
+    - wypakowane pliki: `.local/anim_work/extracted/`.
+  - **Biblioteka Unity:**
+    - `Art/Animation/Library/` jest gitignorowana, bo Mixamo nie pozwala na redystrybucję;
+    - na nowej maszynie odtwarza ją `python tools/anim_factory/install_library.py`;
+    - stan: 202 FBX Humanoid, wszystkie Avatary poprawne.
+  - **DS V2:**
+    - kontroler `Animation/U09/AC_U09_DS_V2.controller` i prefab `PF_U09_DeathSovereign_v3_Anim` (wariant B, Unity Cloth);
+    - budowa: `tools/unity/u09/U09DSAnimV2.cs` (`Build(base prefab)`);
+    - wideo Play Mode z 4 widokami: `reports/U09/unity/ds_anim_v2/ds_v2_reel_4view.mp4`;
+    - przegląd stanów: `U09StateSheet.cs`; rolka: `U09DSReel.cs` (Stage → playmode → Record → Status).
+  - **Chwyt miecza:**
+    - oś liczona ze szkieletu źródłowego (`reports/U09/data/ds_anim_v2_grip.txt`);
+    - `WeaponGrip` dostał krzywą drugiej dłoni per stan oraz tryb `Rest`.
+  - **Znane braki DS V2:**
+    - brak klipu odłożenia i podniesienia miecza (przejście do `Rest` jest blendem 0,3 s);
+    - śmierć z mieczem w dłoni;
+    - bieg 5,86 m/s jest pochylonym sprintem;
+    - Throne v3 i `BossIntroSequence` wciąż używają DS v2 (podmiana jest następnym krokiem).
+- **Quality Gate Warrior/Mage (W TOKU, niezweryfikowane wizualnie):**
+  - `tools/unity/u09/U09QualityGate.cs` (`BuildAll`) zbudował `PF_U09_QG_Warrior` (HeroTank, miecz i tarcza) i `PF_U09_QG_Mage` (HeroMage, kostur) oraz kontrolery `AC_U09_QG_{Warrior,Mage}`;
+  - chód i bieg są wybierane według zmierzonej prędkości do przodu: Warrior 1,63/3,73 m/s, Mage 1,74/3,95 m/s;
+  - rigi U08 nie mają kości palców, więc chwyt broni pochodzi z przybliżenia (oś dłoni). Wymaga sprawdzenia na arkuszu `.local/anim_work/qg_{Warrior,Mage}/states_00.png` i korekty;
+  - rekwizyty U07 (EQUIP-U07 REJECT_ART) pełnią wyłącznie rolę TECHNICAL PLACEHOLDER;
+  - nic z tego nie jest jeszcze zacommitowane w Unity (prefaby i kontrolery QG).
+- **Następne kroki (P0):**
+  1. Sprawdzić arkusze QG, poprawić sockety broni i tarczy, nagrać rolki 4-widokowe (`U09DSReel` z innym prefabem), zacommitować.
+  2. Scena tronu: DS V2 (Cloth B), sekwencja z głosem B PL/EN.
+  3. Polish środowisk GD-ENV-001..004 (Gate PathPartial 0,75 m, oświetlenie tronu, otchłań mostu, ossuarium).
+- **DS:** odbiór artystyczny należy do właściciela.
 - **Legendy, moby i elity, ekwipunek modułowy, poprawki ras.** Nie ruszać WIP Dwarf/Troll (niezacommitowane pliki właściciela).
 - **Głosy i dialogi PL/EN.**
 - **Środowisko:**
