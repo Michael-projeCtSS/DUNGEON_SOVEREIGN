@@ -2841,6 +2841,16 @@
    "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Dungeon/U09_RoyalOssuaryRotunda.unity",
    "license": "Oryginalna scena projektu",
    "note": "GD-ENV-004 · rotunda z kopułą z okulusem, kryształ na łańcuchach, 8 sarkofagów, ołtarz, NavMesh pełny"
+  },
+  {
+   "id": "U09-DS-RIG",
+   "version": 1,
+   "status": "art_review_required",
+   "approved": false,
+   "source": "U08-DS-V1 (bez miecza) + szkielet Humanoid z SK_UndeadMale dopasowany do punktów orientacyjnych DS; wagi: kapsuły na proxy wokselowym + wygładzanie Laplace'a + reguły peleryny/tabardu (tools/blender/u09_ds_rig.py); Avatar/prefab: tools/unity/u09/U09DS.cs",
+   "output": "Unity Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v1_Rig.fbx, PF_U09_DeathSovereign_v1_Rig, PF_U09_DeathSovereign_v1_Rig_Armed (Socket_Weapon_Main na LeftHand)",
+   "license": "Pochodna U08-DS-V1 (FLUX.1 Schnell Apache-2.0 + TRELLIS.2 MIT, lokalnie); szkielet i klipy z U03F UndeadMale (własne); koszt 0 PLN",
+   "note": "UNIQUE_FIXED; kontroler AC_U03F_UndeadMale (Idle/Walk/Run/Attack/Cast/Hit/Death). Peleryna zlana z siatką TRELLIS — fałduje przy uniesieniu ramion; pełna jakość wymaga osobnej siatki peleryny. Nieudana próba: failed_side_cape_rule.png."
   }
  ]
 }

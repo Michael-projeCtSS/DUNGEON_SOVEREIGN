@@ -9,9 +9,10 @@
  },
  {
   "clip": "Death Sovereign",
-  "source": "—",
-  "skeleton": "NOT STARTED",
-  "unity": "—",
-  "issues": "rig DS NOT STARTED"
+  "source": "AC_U03F_UndeadMale (retarget Humanoid)",
+  "skeleton": "Humanoid, 22 kości, wagi kapsułowe",
+  "unity": "Animator + kontroler; wideo: kroki Animatora w edytorze co 1/30 s (NIE Play Mode)",
+  "issues": "peleryna i tabard przenikają przy uniesionych ramionach; dłoń przesunięta kompromisowo; potrzebne dedykowane klipy bossa",
+  "video": "reports/U09/unity/ds_rig/ds_rig_v1_anim.mp4"
  }
 ]

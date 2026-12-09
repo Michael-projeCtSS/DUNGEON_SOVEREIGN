@@ -125,14 +125,18 @@
   "goal": "Rig i animacje Death Sovereign",
   "scope": "rig DS, klipy, scena tronu z głosem B",
   "priority": "P1",
-  "status": "NOT STARTED",
-  "work": "",
-  "files": [],
+  "status": "PARTIAL",
+  "work": "Rig Humanoid DS (szkielet UndeadMale dopasowany do sylwetki 3,0 m, wagi kapsułowe + Laplace, reguły peleryny/tabardu), Avatar valid/human, wersja Armed z mieczem na LeftHand, DS animowany w scenie tronu (idle przez Animator).",
+  "files": [
+   "tools/blender/u09_ds_rig.py",
+   "tools/unity/u09/U09DS.cs",
+   "Prefabs/Characters/Unique/PF_U09_DeathSovereign_v1_Rig(_Armed).prefab"
+  ],
   "commits": [],
-  "evidence": "",
-  "tests": "",
-  "limits": "",
-  "remaining": "całość",
+  "evidence": "reports/U09/unity/ds_rig/ds_rig_sheet_{q34,side}.png, ds_rig_v1_anim.mp4 (319 klatek, ścieżka Animatora w edytorze, NIE Play Mode), failed_side_cape_rule.png",
+  "tests": "Avatar valid=True human=True; wagi: 0 nieprzypisanych z 125661 wierzchołków; render 7 stanów × 4 fazy",
+  "limits": "Peleryna zlana z siatką TRELLIS: fałduje i przenika przy Attack/Cast; klipy UndeadMale nie są dedykowane dla bossa; brak głosu B w scenie; dłoń kompromisowo przesunięta (Unity odrzuca nadgarstek y=-0,46).",
+  "remaining": "osobna siatka peleryny z kośćmi, klipy bossa, głos B, wideo Play Mode",
   "deps": "kolejność sprintu"
  },
  {

@@ -1,6 +1,6 @@
 {
  "sprint": "U09",
- "generated_utc": "2026-12-09T13:58:44+00:00",
+ "generated_utc": "2026-12-09T14:14:07+00:00",
  "hypothetical_pln": "NOT AVAILABLE",
  "cumulative_pln": 1146.26,
  "actual_api_pln": 0.0,
@@ -11,7 +11,7 @@
   "EQUIPMENT": 2,
   "ENVIRONMENT": 75,
   "VFX": 7,
-  "UNIQUE_FIXED": 1
+  "UNIQUE_FIXED": 2
  },
  "assets_by_stage": {
   "generated_source": 32,
@@ -20,13 +20,13 @@
   "concept_or_other": 69,
   "used_in_scenes": 47,
   "rejected": 8,
-  "imported_unity": 82
+  "imported_unity": 83
  },
  "requirements_by_status": {
   "ART REVIEW REQUIRED": 4,
-  "PARTIAL": 2,
+  "PARTIAL": 3,
   "ACCEPT_TECH": 1,
-  "NOT STARTED": 7,
+  "NOT STARTED": 6,
   "COMPLETE": 1,
   "IN PROGRESS": 1
  },
@@ -74,6 +74,6 @@
   "Koszty i telemetria produkcji": 4,
   "Dokumentacja i decyzje": 4
  },
- "tracked_files": 5752,
+ "tracked_files": 5754,
  "gpu_jobs": 17
 }

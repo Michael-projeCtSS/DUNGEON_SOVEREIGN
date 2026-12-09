@@ -6,10 +6,10 @@
   "category": "UNIQUE_FIXED",
   "status": "ART REVIEW REQUIRED",
   "equipment": "miecz na sockecie",
-  "rig": "NOT STARTED",
-  "animations": "brak",
-  "issues": "rig, animacje",
-  "versions": "v1 (U08), v1A studio"
+  "rig": "Humanoid U09 (u09_ds_rig.py, Avatar valid)",
+  "animations": "AC_U03F_UndeadMale: Idle/Walk/Run/Attack/Cast/Hit/Death",
+  "issues": "peleryna zlana z siatką (fałdy przy Attack/Cast), klipy nie bossowe, brak głosu B",
+  "versions": "v1 (U08), v1 Rig + Rig_Armed (U09)"
  },
  {
   "id": "HERO-TANK",

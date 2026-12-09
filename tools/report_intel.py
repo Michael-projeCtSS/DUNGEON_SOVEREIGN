@@ -349,8 +349,13 @@ def build_media(sprint, pkg, intel, use_media):
         rel = f.relative_to(ROOT).as_posix()
         if rel not in seen:
             scene = f.parent.name
-            cat = 'comparisons' if scene == 'compare' else ('characters' if 'party' in f.stem or 'lineup' in f.stem else 'environments')
+            cat = ('failed_attempts' if f.stem.startswith('failed') else 'comparisons' if scene == 'compare'
+                   else 'animations' if scene.endswith('_rig') else 'characters' if 'party' in f.stem or 'lineup' in f.stem else 'environments')
             auto.append(dict(file=rel, cat=cat, title=f'{scene} · {f.stem}', note='Unity URP, natywny render kamery (AgentScripts)'))
+    for f in sorted((base / 'unity').rglob('*.mp4')):              # editor/Play Mode videos (frames joined with ffmpeg)
+        rel = f.relative_to(ROOT).as_posix()
+        if rel not in seen:
+            auto.append(dict(file=rel, cat='videos', title=f'{f.parent.name} · {f.stem}', note='wideo z klatek Unity (metodę podaje intel/animations.json)'))
     for f in sorted((base / 'review').glob('*/sheet.png')):
         rel = f.relative_to(ROOT).as_posix()
         if rel not in seen:

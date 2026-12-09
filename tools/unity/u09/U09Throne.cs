@@ -255,7 +255,13 @@ public static class U09Throne
             var at = new Vector3(Mathf.Sin(tv), 0, Mathf.Cos(tv)) * Rc;
             Put(Mon + "PF_U08_GD2Column_v1.prefab", at, k * 22.5f + 11.25f + 180, tProps, new Vector3(0.44f, 0.6f, 0.44f));
         }
-        var ds = Put(Uni + "PF_U08_DeathSovereign_v1_Armed.prefab", new Vector3(0, Dais, apseEnd - 8.2f), 180, tProps);
+        // U09: rigged Death Sovereign (tools/blender/u09_ds_rig.py), idle through the game Animator path
+        var ds = Put(Uni + "PF_U09_DeathSovereign_v1_Rig_Armed.prefab", new Vector3(0, Dais, apseEnd - 8.2f), 180, tProps);
+        if (ds != null && ds.TryGetComponent<Animator>(out var dsAn))
+        {
+            dsAn.cullingMode = AnimatorCullingMode.AlwaysAnimate; dsAn.Rebind(); dsAn.SetFloat("Speed", 0f); dsAn.Play("Locomotion", 0, 0.3f); dsAn.Update(0f);
+            foreach (var smr in ds.GetComponentsInChildren<SkinnedMeshRenderer>()) smr.forceMatrixRecalculationPerRender = true;
+        }
 
         // party in the arena on the emblem, facing the throne (U08 rigs, idle through the game Animator path)
         var party = new (string role, Vector3 at, float yaw)[] { ("Tank", new Vector3(0.2f, 0, 9.5f), 5), ("Rogue", new Vector3(-2.2f, 0, 8.1f), -10),
@@ -313,7 +319,7 @@ public static class U09Throne
         Lamp("Throne_Threat", LightType.Spot, new Vector3(0, 22f, 30f), new Vector3(30, 180, 0), 600f, 50f, new Color(0.55f, 0.6f, 1f), tLightsB, 40);
 
         // C power activation: the emblem and the ice glow, violet-blue surge from the throne
-        Lamp("Power_Surge", LightType.Point, new Vector3(0, Dais + 3f, apseEnd - 9.5f), Vector3.zero, 450f, 40f, new Color(0.45f, 0.55f, 1f), tLightsC, 60, true);
+        Lamp("Power_Surge", LightType.Point, new Vector3(0, Dais + 7f, apseEnd - 12.5f), Vector3.zero, 200f, 40f, new Color(0.45f, 0.55f, 1f), tLightsC, 60, true);
         Lamp("Power_Emblem", LightType.Point, new Vector3(0, 1.5f, 0), Vector3.zero, 90f, 22f, new Color(0.35f, 0.7f, 1f), tLightsC);
         foreach (int sd in new[] { -1, 1 }) Lamp("Power_Ice", LightType.Point, new Vector3(sd * 10.6f, 7f, 30f), Vector3.zero, 40f, 14f, soul, tLightsC);
         // reflection probes so metals, gold inlay and polished floor read (realtime, rendered once on demand)
@@ -343,7 +349,7 @@ public static class U09Throne
         }
         var pA = Profile("A_Ceremonial", 1.3f, 14f, 0f, 1.4f, Color.white);
         var pB = Profile("B_Combat", 1.1f, 22f, -5f, 1.6f, new Color(0.95f, 0.97f, 1f));
-        var pC = Profile("C_Power", 1.0f, 20f, 5f, 2.6f, new Color(0.92f, 0.95f, 1f));
+        var pC = Profile("C_Power", 0.75f, 20f, 5f, 2.2f, new Color(0.92f, 0.95f, 1f));
         AssetDatabase.SaveAssets();
 
         // ---------------- NavMesh: nave portal -> dais (two flights)
