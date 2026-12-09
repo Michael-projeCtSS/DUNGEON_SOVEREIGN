@@ -91,6 +91,9 @@ exports/
 # U07 · muzyka Suno o niepotwierdzonych prawach: tylko lokalnie (art/source/music/ost_catalog.json opisuje pliki)
 /Unity/*/Assets/DungeonSovereign/Audio/Music/Local/
 /Unity/*/Assets/DungeonSovereign/Audio/Music/Local.meta
+# U09 · lokalne kopie dubbingu DS (głos B, TTS lokalny) do sceny tronu; źródło reports/U08/audio/post (ignorowane)
+/Unity/*/Assets/DungeonSovereign/Audio/Voice/Local/
+/Unity/*/Assets/DungeonSovereign/Audio/Voice/Local.meta
 /reports/U07/private/
 /reports/U07/audio/raw/
 /reports/U07/concepts/

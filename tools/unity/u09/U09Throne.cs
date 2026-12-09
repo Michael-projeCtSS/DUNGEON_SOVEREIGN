@@ -256,10 +256,13 @@ public static class U09Throne
             Put(Mon + "PF_U08_GD2Column_v1.prefab", at, k * 22.5f + 11.25f + 180, tProps, new Vector3(0.44f, 0.6f, 0.44f));
         }
         // U09: rigged Death Sovereign (tools/blender/u09_ds_rig.py), idle through the game Animator path
-        var ds = Put(Uni + "PF_U09_DeathSovereign_v1_Rig_Armed.prefab", new Vector3(0, Dais, apseEnd - 8.2f), 180, tProps);
+        // U09 addendum: DS v2 (new cape, greatsword v2) seated on the throne: feet on the throne's foot platform (y 11.86),
+        // hips over the seat (y 12.69); U09ThroneDemo.Setup adds the scripted entrance (stand-up, line, power, music)
+        var ds = Put(Uni + "PF_U09_DeathSovereign_v2.prefab", new Vector3(0, 11.83f, 53.6f), 180, tProps);
         if (ds != null && ds.TryGetComponent<Animator>(out var dsAn))
         {
-            dsAn.cullingMode = AnimatorCullingMode.AlwaysAnimate; dsAn.Rebind(); dsAn.SetFloat("Speed", 0f); dsAn.Play("Locomotion", 0, 0.3f); dsAn.Update(0f);
+            dsAn.cullingMode = AnimatorCullingMode.AlwaysAnimate; dsAn.Rebind(); dsAn.SetFloat("Speed", 0f); dsAn.Play("Boss_ThroneSit", 0, 0.1f); dsAn.Update(0f);
+            ds.GetComponent<DungeonSovereign.Characters.WeaponGrip>()?.Step(10f);
             foreach (var smr in ds.GetComponentsInChildren<SkinnedMeshRenderer>()) smr.forceMatrixRecalculationPerRender = true;
         }
 

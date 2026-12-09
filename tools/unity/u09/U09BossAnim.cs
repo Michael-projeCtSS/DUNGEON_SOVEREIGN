@@ -111,14 +111,14 @@ public static class U09BossAnim
                      3.0: lean=-0.10 nod=-0.05 dy=0 L.raise=0.05 R.raise=0.08 L.fwd=0.10 R.fwd=0 L.bend=0.10 R.bend=0.15 R.wrist=0" },
 
         new() { name = "Boss_ThroneSit", len = 5.0f, loop = true, note = "seated on the throne, sword planted between the knees, both hands on the pommel",
-            keys = @"0: plant=1 off=1 ax=-0.02 ay=1.50 az=0.70 dy=-0.45 dz=0.05 L.hip=1.10 R.hip=1.10 L.knee=1.85 R.knee=1.85 L.spread=0.15 R.spread=0.15 L.ankle=0.10 R.ankle=0.10 lean=-0.08 nod=0.05 L.fwd=0.55 R.fwd=0.55 L.bend=0.55 R.bend=0.55
+            keys = @"0: plant=1 off=1 ax=-0.02 ay=1.65 az=0.58 dy=-0.45 dz=0.05 L.hip=1.10 R.hip=1.10 L.knee=1.85 R.knee=1.85 L.spread=0.15 R.spread=0.15 L.ankle=0.10 R.ankle=0.10 lean=-0.08 nod=0.05 L.fwd=0.55 R.fwd=0.55 L.bend=0.55 R.bend=0.55
                      2.5: lean=-0.11 dy=-0.44 nod=0.02 turn=0.06
                      5.0: lean=-0.08 dy=-0.45 nod=0.05 turn=0" },
 
         new() { name = "Boss_ThroneStand", len = 3.2f, loop = false, note = "rises from the throne: leans in, pushes up on the sword, stands to full height, lifts the blade",
-            keys = @"0: plant=1 off=1 ax=-0.02 ay=1.50 az=0.70 dy=-0.45 dz=0.05 L.hip=1.10 R.hip=1.10 L.knee=1.85 R.knee=1.85 L.spread=0.15 R.spread=0.15 L.ankle=0.10 R.ankle=0.10 lean=-0.08 nod=0.05 L.fwd=0.55 R.fwd=0.55 L.bend=0.55 R.bend=0.55
+            keys = @"0: plant=1 off=1 ax=-0.02 ay=1.65 az=0.58 dy=-0.45 dz=0.05 L.hip=1.10 R.hip=1.10 L.knee=1.85 R.knee=1.85 L.spread=0.15 R.spread=0.15 L.ankle=0.10 R.ankle=0.10 lean=-0.08 nod=0.05 L.fwd=0.55 R.fwd=0.55 L.bend=0.55 R.bend=0.55
                      0.7: lean=0.35 nod=0.15 dz=0.18 L.hip=1.15 R.hip=1.15
-                     1.5: dy=-0.18 dz=0.22 lean=0.25 L.hip=0.65 R.hip=0.65 L.knee=1.10 R.knee=1.10 ax=-0.02 ay=1.75 az=0.62 L.ankle=0.05 R.ankle=0.05
+                     1.5: dy=-0.18 dz=0.22 lean=0.25 L.hip=0.65 R.hip=0.65 L.knee=1.10 R.knee=1.10 ax=-0.02 ay=1.80 az=0.55 L.ankle=0.05 R.ankle=0.05
                      2.2: plant=1 dy=0 dz=0 lean=-0.08 nod=0.0 L.hip=0 R.hip=0 L.knee=0 R.knee=0 L.ankle=0 R.ankle=0 L.spread=0.08 R.spread=0.08 ax=-0.05 ay=1.97 az=0.55 L.fwd=0.45 R.fwd=0.45 L.bend=0.45 R.bend=0.45
                      2.7: plant=0 off=0 L.fwd=0.10 R.fwd=0 L.bend=0.10 R.bend=0.15 L.raise=0.05 R.raise=0.08 lean=-0.12 nod=-0.08
                      3.2: lean=-0.10 nod=-0.05 L.spread=0.06 R.spread=0.06" },
