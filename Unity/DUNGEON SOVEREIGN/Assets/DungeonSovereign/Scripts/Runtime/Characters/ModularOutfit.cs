@@ -120,6 +120,14 @@ namespace DungeonSovereign.Characters
             {
                 _source = body.sharedMesh;
                 if (_source == null) return;
+                if (!_source.isReadable)
+                {
+                    // The body stays whole (pieces still toggle) instead of being rebuilt from unreadable data.
+                    Debug.LogError($"ModularOutfit '{name}': body mesh '{_source.name}' needs Read/Write (import modular bodies as *_MOD_*).", this);
+                    _source = null;
+                    Changed?.Invoke(this);
+                    return;
+                }
                 _sourceTriangles = new int[_source.subMeshCount][];
                 for (int s = 0; s < _source.subMeshCount; s++) _sourceTriangles[s] = _source.GetTriangles(s);
                 if (bodyMaterial == null && body.sharedMaterials.Length > 0) bodyMaterial = body.sharedMaterials[0];

@@ -44,5 +44,84 @@
   "Biblioteki animacji per archetyp/broń; chwyt broni przez WeaponGrip",
   "Pipeline modularny dla kolejnych bohaterów i przywódców"
  ],
- "cost_note": "CP024 ≈ 98,18 PLN hipotetycznej wartości tokenów (2320,27 − 2222,09); faktyczny dodatkowy koszt API 0 PLN; Meshy: 45 kredytów (ciało bazowe HERO-TANK-B-BASE: obraz 9, model 30, sprawdzenie rigu 1, rig 5), saldo 542"
+ "cost_note": "CP024 ≈ 98,18 PLN hipotetycznej wartości tokenów (2320,27 − 2222,09); faktyczny dodatkowy koszt API 0 PLN; Meshy: 45 kredytów (ciało bazowe HERO-TANK-B-BASE: obraz 9, model 30, sprawdzenie rigu 1, rig 5), saldo 542 (zweryfikowane get_balance 11.12.2026)",
+ "title": "Modularny bohater HERO-TANK-B",
+ "goal": "Rozdzielić wyposażenie wzorcowego krasnoluda na niezależne części na wspólnym szkielecie, pokazać trzy stany zbroi oraz zakładanie i zdejmowanie części w ruchu; Death Sovereign w docelowej wysokości 3,00 m.",
+ "highlights": [
+  "HERO-TANK-B MOD: kompletne ciało + 15 wymiennych części pancerza i osobna broda (ModularOutfit)",
+  "Trzy stany w Unity: bez zbroi, częściowy, pełny z młotem i tarczą; wideo ruchu i wymiany części na żywo",
+  "Kości szczęki i oczu w awatarze (przygotowanie mimiki i lip-sync)",
+  "Death Sovereign 3,00 m anatomicznie (3,027 m z koroną); tron, IK, peleryna i intro sprawdzone",
+  "Wysokości zmierzone z zapisanych prefabów; płeć 5 przywódczyń poprawiona"
+ ],
+ "meshy": "45 kredytów · saldo 542",
+ "content": [
+  {
+   "title": "HERO-TANK-B MOD · trzy stany wyposażenia",
+   "status": "WORK IN PROGRESS",
+   "desc": "To samo ciało i szkielet: bez zbroi | część zbroi (napierśnik, kolczuga, karwasze, pas) | pełny zestaw z młotem i tarczą. Ta sama kamera i światło.",
+   "issues": "GD CP024: pancerz pocięty z modelu zrośniętego – poszarpane krawędzie, płetwy, broda z twarzy, nowoczesna koszula. Przebudowa części jako niezależnych modeli w toku.",
+   "images": [
+    "reports/U09/review/modular/CP024_MODULAR_TANK_B_three_states.jpg",
+    "reports/U09/review/modular/states_front.png",
+    "reports/U09/review/modular/states_back.png",
+    "reports/U09/review/modular/states_q3.png"
+   ],
+   "video": "reports/U09/review/modular/CP024_MODULAR_TANK_B_states.mp4",
+   "video_title": "Play Mode: chód, bieg, atak, czar, trafienie, śmierć + zmiana części na żywo"
+  },
+  {
+   "title": "Zbliżenia i segmentacja części",
+   "status": "ART REVIEW REQUIRED",
+   "desc": "Zbliżenia trzech stanów oraz etykiety 15 części pancerza w Blenderze (napierśnik, naramienniki, kolczuga, karwasze, rękawice, pas z taszkami, nogawice, nagolenniki, trzewiki).",
+   "images": [
+    "reports/U09/review/modular/CP024_MODULAR_TANK_B_closeups.jpg",
+    "reports/U09/review/modular/CP024_MODULAR_TANK_B_segmentation.jpg"
+   ]
+  }
+ ],
+ "improvements": [
+  {
+   "title": "Death Sovereign · 3,00 m na tronie",
+   "status": "ART REVIEW REQUIRED",
+   "desc": "Przeskalowanie do 3,00 m anatomicznie; siad, dłonie na rękojeści, peleryna i intro po zmianie.",
+   "images": [
+    "reports/U09/review/ds3m/DS_3m_throne_BEFORE_AFTER.jpg"
+   ]
+  }
+ ],
+ "progress": [
+  {
+   "task": "Wzorcowy krasnolud modularny (P0)",
+   "pct": 40,
+   "status": "IN PROGRESS"
+  },
+  {
+   "task": "Separacja wyposażenia pozostałych postaci",
+   "pct": 10,
+   "status": "IN PROGRESS"
+  },
+  {
+   "task": "13 odrzuconych głów + lip-sync",
+   "pct": 10,
+   "status": "IN PROGRESS"
+  },
+  {
+   "task": "Biblioteki animacji per archetyp",
+   "pct": 15,
+   "status": "IN PROGRESS"
+  },
+  {
+   "task": "Vertical slice rozgrywki (drużyna 5)",
+   "pct": 10,
+   "status": "NOT STARTED"
+  }
+ ],
+ "tests_note": "Pierwszy pełny przebieg test-unity: FAIL U05ArchitectPlayTests.PartyClearsTheNecropolisThroughTheSecretPassage (TIMEOUT); osobno i w powtórnym pełnym przebiegu PASS. Status: FLAKY – wymaga diagnostyki przyczyny (nie uznany za niezwiązany bez sprawdzenia).",
+ "tech": [
+  "Ciało widoczne: bez zbroi 60 000 / częściowy 41 307 / pełny 17 254 trójkątów; cała postać 115 614 (brak LOD)",
+  "Awatar Humanoid 55 kości, Jaw + LeftEye/RightEye; 15 części na szkielecie ciała",
+  "Pipeline: tools/blender/u09_modular_hero.py → AgentScripts U09MOD.cs (kopia tools/unity/u09/U09MOD.cs)",
+  "Uczciwy audyt bramki v3: 0/35 ponad tolerancję; surowy wzrost w strefie sztywnej 18/35 (maks. +0,036)"
+ ]
 }

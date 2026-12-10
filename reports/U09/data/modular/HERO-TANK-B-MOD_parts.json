@@ -1,0 +1,170 @@
+{
+ "source": "tools/blender/u09_modular_hero.py parts.json (CP024 build)",
+ "items": [
+  {
+   "id": "HERO-TANK-B-MOD/BELT_TASSETS",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Waist",
+   "tris": 11112,
+   "rig": "hinged plates",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/BRACER_L",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Wrists",
+   "tris": 2851,
+   "rig": "rigid uniform",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/BRACER_R",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Wrists",
+   "tris": 3017,
+   "rig": "rigid uniform",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/CUIRASS",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Chest",
+   "tris": 10130,
+   "rig": "rigid uniform",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/CUISSES",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Legs",
+   "tris": 4472,
+   "rig": "body transfer",
+   "metal": false,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/GAUNTLET_L",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Hands",
+   "tris": 2413,
+   "rig": "outfit weights",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/GAUNTLET_R",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Hands",
+   "tris": 2047,
+   "rig": "outfit weights",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/GREAVE_L",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Legs",
+   "tris": 2877,
+   "rig": "hinged plates",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/GREAVE_R",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Legs",
+   "tris": 2860,
+   "rig": "hinged plates",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/MAIL_L",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Chest",
+   "tris": 1239,
+   "rig": "body transfer",
+   "metal": false,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/MAIL_R",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Chest",
+   "tris": 1400,
+   "rig": "body transfer",
+   "metal": false,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/PAULDRON_L",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Shoulders",
+   "tris": 1638,
+   "rig": "rigid uniform",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/PAULDRON_R",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Shoulders",
+   "tris": 1840,
+   "rig": "rigid uniform",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/SABATON_L",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Feet",
+   "tris": 1969,
+   "rig": "outfit weights",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  },
+  {
+   "id": "HERO-TANK-B-MOD/SABATON_R",
+   "owner": "HERO-TANK-B-MOD",
+   "slot": "Feet",
+   "tris": 1991,
+   "rig": "outfit weights",
+   "metal": true,
+   "status": "WORK IN PROGRESS",
+   "cp": "CP024",
+   "note": "wycięte z modelu zrośniętego (GD CP024: do przebudowy jako niezależny model)"
+  }
+ ]
+}

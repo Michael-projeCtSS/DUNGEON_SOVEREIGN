@@ -138,3 +138,11 @@ exports/
 /Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U09_EquipmentGate.unity*
 /Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U09_RigRepairGate.unity*
 /Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U09_ModularGate.unity*
+# U09 CP025 · Mr. Mak: strony checkpointów i panel projektu (media lokalne; migawki cp.json / overview.json commitowane), rendery katalogu (assety Meshy: tylko lokalnie i jako JPEG w GitHub Reports)
+/reports/*/mrmak/**/media/
+/reports/*/mrmak/*/index.html
+/reports/*/mrmak/archive.html
+/reports/overview/media/
+/reports/overview/index.html
+/reports/catalog/renders/*/
+/reports/catalog/renders/tech_partial.json

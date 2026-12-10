@@ -84,5 +84,8 @@ Po każdym checkpoincie wykonaj: commit produkcyjny → `python tools/report_int
 - Skrypt weryfikuje publikację na GitHubie i podaje linki do LATEST.md, galerii i Release.
 - Nie publikuj surowych modeli Meshy/Mixamo ani danych prywatnych. Nie zmieniaj widoczności repo gry.
 
-## LATEST ONLY (od U09 CP023, obowiązkowe dla Claude Code i Codexa)
+## Mr. Mak: jeden checkpoint = jedna zakładka (od U09 CP025, decyzja właściciela 11.12.2026, obowiązkowe dla Claude Code i Codexa)
+Każdy checkpoint dostaje własną zakładkę `<Uxx>-CPnnn` z najwyżej sześcioma sekcjami (Overview, New Content, Improvements, Gameplay, Review & Next Steps, Technical Details – zwinięte); puste sekcje pomijamy. Karta sprintu: 3 najnowsze checkpointy, archiwum sprintu, raport techniczny. Pierwsza zakładka projektu to panel projektu (roadmapa, stan produkcji, problemy, wizualna biblioteka modeli z renderami Unity przód/bok/tył/3/4, koszty, saldo Meshy). Ten sam generator `report_intel.py` (moduł `tools/report_mrmak.py`), bez drugiego systemu. Dane checkpointu w `intel/latest.json`, opisy katalogu w `reports/catalog/catalog_meta.json`, rendery `U09CAT.cs`. Szczegóły: `docs/REPORTING_STANDARD.md`.
+
+## LATEST ONLY (od U09 CP023, obowiązkowe dla Claude Code i Codexa; od CP025 dotyczy panelu projektu, biblioteki i statusów)
 Mr. Mak, REPORT.html, LATEST.md/LATEST.json i galeria pokazują tylko stan bieżący: jeden raport sprintu, zastępowany w całości przy każdej publikacji. Na górze „Co nowego” z `reports/<Uxx>/intel/latest.json` (checkpoint, data, wykonane prace, nowe materiały, naprawy, nowe problemy, decyzje właściciela, koszt checkpointu, następne zadania), potem „Aktualny stan projektu”. Każdy asset raz, w najnowszej wersji; nowe media mają pole `cp`; zastąpione wersje wpisuj do `intel/media_policy.json` albo `status` w `media.json`. BEFORE/AFTER tylko dla zmian bieżącego checkpointu. Historia wyłącznie na GitHubie (checkpoints/, Releases). Szczegóły: `docs/REPORTING_STANDARD.md`.

@@ -100,6 +100,8 @@ namespace DungeonSovereign.Tests.EditMode
             Assert.NotNull(o, "ModularOutfit");
             Assert.NotNull(o.body, "body renderer");
             int subs = o.body.sharedMesh.subMeshCount;
+            // CP025: without Read/Write only the first instance in the editor rebuilt its body; later instances and builds lost it
+            Assert.IsTrue(o.body.sharedMesh.isReadable, "modular body mesh is readable (Read/Write, *_MOD_* import rule)");
             Assert.Greater(subs, 1, "body has covered-region submeshes");
             Assert.GreaterOrEqual(o.pieces.Count, 10, "helmet-less armour split into at least 10 pieces");
             var bodyBones = new HashSet<Transform>(o.body.bones);

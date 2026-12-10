@@ -791,7 +791,7 @@ def main():
         cp_prev = prev[-1] if prev else None
         cp_cost = round(cur_cost - cp_prev['sprint_pln'], 2) if cp_prev else None
         cpl = prev + [dict(cp=cpid, utc=now, sprint_pln=cur_cost, total_pln=costs.get('total_hypothetical_pln'), cp_pln=cp_cost,
-                           commit=git('rev-parse', '--short', 'HEAD'))]
+                           commit=git('rev-parse', '--short', 'HEAD').strip())]
         wjson(cpl_path, cpl)
     history = sorted((ROOT / 'reports' / 'history').glob('*.json'))
 
@@ -937,8 +937,21 @@ def main():
     ch = intel.get('characters') or []
     sec['atlas'] = '<h2>Atlas postaci</h2>' + cards(media, ('characters', 'concepts')) + '<h3>Karty postaci</h3>' + table(ch, [('id', 'ID'), ('name', 'Nazwa'), ('group', 'Grupa'), ('category', 'Kategoria'), ('status', 'Status'),
                                                         ('equipment', 'Wyposażenie'), ('rig', 'Rig'), ('animations', 'Animacje'), ('issues', 'Problemy'), ('versions', 'Wersje')], 't_chars')
-    sec['equip'] = '<h2>Wyposażenie</h2>' + table([x for x in assets if x['category'] == 'EQUIPMENT'], [('id', 'ID'), ('stage', 'Etap'), ('status', 'Status'),
-                                                  ('tris', 'Tris'), ('bones', 'Kości'), ('note', 'Uwagi')], 't_equip') + table(intel.get('equipment') or [], [('id', 'ID'), ('slot', 'Slot'), ('status', 'Status'), ('note', 'Uwagi')], 't_eq2', 'intel/equipment.json')
+    # Equipment (owner CP024 review: the tab showed U02/U07 data): current sources first, legacy rows collapsed
+    eq_mod = (jload(base / 'data' / 'modular' / 'HERO-TANK-B-MOD_parts.json', {}) or {}).get('items') or []
+    eq_arm = []
+    am = base / 'data' / 'night' / 'ASSET_MANIFEST.csv'
+    if am.exists():
+        import csv as _csv
+        with am.open(encoding='utf-8') as fh:
+            eq_arm = [dict(id=r['asset_id'], status=r.get('art_status'), stage='imported' if r.get('stage_imported') == 'True' else 'source', prefab=r.get('unity_prefab'), note=r.get('note'))
+                      for r in _csv.DictReader(fh) if r.get('group') in ('ARMORY', 'DEATH_SOVEREIGN')]
+    eq_legacy = [x for x in assets if x['category'] == 'EQUIPMENT']
+    sec['equip'] = ('<h2>Wyposażenie</h2><p class="note">Bieżące źródła: części modularne (ModularOutfit, data/modular), zbrojownia U09 i wyposażenie DS (data/night/ASSET_MANIFEST.csv). '
+                    'Wyposażenie U02/U07 to LEGACY (zwinięte niżej).</p>'
+                    + '<h3>Części modularne HERO-TANK-B MOD</h3>' + table(eq_mod, [('id', 'Część'), ('slot', 'Slot'), ('rig', 'Skinning'), ('metal', 'Metal'), ('tris', 'Tris'), ('status', 'Status'), ('note', 'Uwagi')], 't_eqmod')
+                    + '<h3>Zbrojownia U09 i wyposażenie Death Sovereign</h3>' + table(eq_arm, [('id', 'ID'), ('stage', 'Etap'), ('status', 'Status'), ('prefab', 'Prefab'), ('note', 'Uwagi')], 't_eqarm')
+                    + (f'<details><summary>LEGACY: wyposażenie U02/U07 ({len(eq_legacy)})</summary>' + table(eq_legacy, [('id', 'ID'), ('stage', 'Etap'), ('status', 'Status'), ('tris', 'Tris'), ('note', 'Uwagi')], 't_equip') + '</details>' if eq_legacy else ''))
     sec['anim'] = '<h2>Animacje</h2>' + cards(media, ('animations', 'videos')) + '<h3>Klipy</h3>' + table(intel.get('animations') or [], [('clip', 'Klip'), ('source', 'Źródło'), ('license', 'Licencja'), ('skeleton', 'Szkielet'),
                      ('length_s', 'Długość s'), ('loop', 'Loop'), ('root_motion', 'Root motion'), ('retarget', 'Retarget'), ('ik', 'IK'), ('foot_contact', 'Kontakt stóp'),
                      ('weapon_grip', 'Chwyt broni'), ('deform', 'Deformacja'), ('unity', 'Unity'), ('issues', 'Problemy')], 't_anim')
@@ -1117,6 +1130,35 @@ def main():
                                               files=files))
     total = sum(x['bytes'] for x in files)
     print(f'REPORT_INTEL {S} [{stage}]: {len(files)} plików, {total / 1e6:.1f} MB -> {pkg.relative_to(ROOT)} ; historia reports/history/{S}.json')
+    # ---------- Mr. Mak view (owner decision 11.12.2026): one page per checkpoint + global project overview, from the same data
+    if not a.no_media:
+        import report_mrmak
+        st = {x['name']: x for x in tests['steps']}
+        def _ev(n):
+            return str((st.get(n) or {}).get('evidence') or '')
+        em = re.search(r'(\d+) passed, (\d+) failed', _ev('tests-editmode'))
+        pm = re.search(r'"total":(\d+),"passed":(\d+)', _ev('tests-playmode'))
+        tsum = ' · '.join(x for x in [f'EditMode {em.group(1)}/{int(em.group(1)) + int(em.group(2))}' if em else '',
+                                      f'PlayMode {pm.group(2)}/{pm.group(1)}' if pm else ''] if x)
+        tstep = {x['name']: dict(status=x.get('status'), evidence=x.get('evidence')) for x in tests['steps']}
+        cpc = [x for x in cpl if x.get('cp') == cpid]
+        prev_c = (cp_prev or {}).get('commit', '').strip() if cp_prev else ''
+        rng = f'{prev_c}..HEAD' if prev_c else '-n 6'
+        commits_cp = [dict(hash=l.split('|', 1)[0], subject=l.split('|', 1)[1]) for l in git('log', '--pretty=%h|%s', *rng.split()).splitlines() if '|' in l]
+        led = [json.loads(l) for l in (base / 'data' / 'meshy' / 'meshy_ledger.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()] \
+            if (base / 'data' / 'meshy' / 'meshy_ledger.jsonl').exists() else []
+        bal = next((r.get('balance') for r in reversed(led) if r.get('op') == 'balance'), NA)
+        pub = jload(ROOT / 'tools' / 'reports_repo.json', {}) or {}
+        repo_url = f'https://github.com/{pub.get("repo", "Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS")}'
+        mctx = dict(now=now, tests=dict(summary=tsum, steps=tstep), cp_cost=cp_cost, actual_api=costs.get('actual_additional_api_pln', 0),
+                    total=costs.get('total_hypothetical_pln', 0), per_sprint=per_sprint, meshy_balance=bal, commits=commits_cp,
+                    links={'Pełny raport techniczny sprintu (wszystkie dane)': '../tech/REPORT.html',
+                           'GitHub Reports · LATEST': f'{repo_url}/blob/main/LATEST.md',
+                           f'GitHub Release {S}-{cpid}': f'{repo_url}/releases/tag/{S}-{cpid}'})
+        if cpid:
+            report_mrmak.build_checkpoint(S, dict(latest, title=latest.get('title') or summ.get('title', '').split('·')[-1].strip()), mctx)
+        report_mrmak.build_overview(S, intel, dict(mctx, cp_link=f'../{S}/{cpid}/index.html'))
+        print(f'MR. MAK {S}: zakładka {S}-{cpid} (reports/{S}/mrmak/{cpid}) + panel projektu (reports/overview)')
     # ---------- the same package feeds Mr. Mak and the Game Director ZIP
     if a.publish or a.all:
         subprocess.run([sys.executable, str(ROOT / 'tools' / 'publish-workspace.py')], check=True)

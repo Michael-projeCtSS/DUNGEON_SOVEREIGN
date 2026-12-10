@@ -1,5 +1,8 @@
 """Publish canonical sprint reports into a local Mr. Mak card; no network.
-LATEST ONLY: a Production Intelligence card is replaced as a whole (folder copy + steps) at every publication."""
+Owner decision 11.12.2026 (MR. MAK REDESIGN): one checkpoint = one tab. A Production Intelligence sprint card holds the newest
+checkpoint pages (reports/<S>/mrmak/<CP>/, tools/report_mrmak.py) as tabs, then the sprint archive (older checkpoints) and the full
+technical report (package -> tech/). The project card opens on the Global Project Overview (reports/overview, LATEST ONLY).
+Manually added tabs are kept."""
 import argparse, json, shutil, re, subprocess, sys
 from pathlib import Path
 from datetime import date
@@ -22,12 +25,16 @@ for path in sorted((root/'reports').iterdir()):
         target=(dest/path.name).resolve()
         if target.parent!=dest.resolve(): raise SystemExit('Unexpected card folder '+str(target))
         if target.exists(): shutil.rmtree(target)
-        shutil.copytree(package,target)
-        steps.append({'name':path.name,'path':path.name+'/REPORT.html'})
+        shutil.copytree(package,target/'tech')
+        mm=path/'mrmak'
+        cps=sorted([d.name for d in mm.iterdir() if d.is_dir() and (d/'index.html').is_file()],reverse=True) if mm.is_dir() else []
+        for c in cps: shutil.copytree(mm/c,target/c)
+        if (mm/'archive.html').is_file(): shutil.copy2(mm/'archive.html',target/'archive.html')
+        steps.append({'name':path.name,'path':path.name+(f'/{cps[0]}/index.html' if cps else '/tech/REPORT.html')})
         manifest=json.loads((package/'PACKAGE_MANIFEST.json').read_text(encoding='utf-8'))
         summary=path/'intel'/'summary.json'
         title=json.loads(summary.read_text(encoding='utf-8-sig')).get('title',path.name) if summary.is_file() else path.name
-        pi_cards.append((path.name,title,manifest.get('stage','FINAL'),manifest.get('sections',[])))
+        pi_cards.append((path.name,title,manifest.get('stage','FINAL'),cps,(mm/'archive.html').is_file()))
         continue
     if not (path/'index.html').is_file(): continue
     if any(f.is_symlink() for f in path.rglob('*')): raise SystemExit('Refuse symlink in report '+str(path))
@@ -38,6 +45,11 @@ for path in sorted((root/'reports').iterdir()):
         report=json.loads(report_file.read_text(encoding='utf-8-sig'))
         if report.get('workspace_card'):
             sprint_cards.append((path.name,report['title']))
+overview=root/'reports'/'overview'
+if (overview/'index.html').is_file():
+    if (dest/'OVERVIEW').exists(): shutil.rmtree(dest/'OVERVIEW')
+    shutil.copytree(overview,dest/'OVERVIEW')
+    steps.insert(0,{'name':'Przegląd projektu','path':'OVERVIEW/index.html'})
 for name in ['GDD','DECISIONS','BACKLOG','PRODUCTION']:
     shutil.copy2(root/'docs'/f'{name}.md',dest/f'{name}.md'); steps.append({'name':name,'path':name+'.md'})
 entity={'id':'dungeon-sovereign','title':'Dungeon Sovereign','description':'Reverse MMORPG · development hub, reviews and decisions','type':'group','category':'project','created':'2026-12-05','updated':date.today().isoformat(),'folder':folder,'steps':steps,'status':'active','pinned':True,'sample':False,'defaultStep':0}
@@ -45,7 +57,7 @@ old=next((x for x in data['entities'] if x.get('id')==entity['id']),None)
 if old:
     if old.get('folder')!=folder: raise SystemExit('Existing card uses another folder; review manually')
     # preserve user-authored extra tabs and metadata; replace generated tabs by path
-    generated={x['path'] for x in steps}; entity['steps']+= [x for x in old.get('steps',[]) if x.get('path') not in generated]; entity['created']=old.get('created',entity['created']); old.update(entity)
+    generated={x['path'] for x in steps}; entity['steps']+= [x for x in old.get('steps',[]) if x.get('path') not in generated and not re.match(r'^[^/]+/(REPORT\.html|CP\d+/index\.html)$|^OVERVIEW/',x.get('path',''))]; entity['created']=old.get('created',entity['created']); old.update(entity)
 else: data['entities'].append(entity)
 for sprint,title in sprint_cards:
     key='dungeon-sovereign-'+sprint.lower()
@@ -60,7 +72,9 @@ for sprint,title in sprint_cards:
                 status='active',sample=False,defaultStep=0)
     if not any(step.get('path')=='index.html' for step in card['steps']):
         card['steps'].insert(0,{'name':sprint,'path':'index.html'})
-for sprint,title,stage,sections in pi_cards:
+KEEP_TABS=3   # newest checkpoint tabs; older checkpoints are grouped in the sprint archive
+GEN=re.compile(r'^(REPORT\.html|sections/|tech/|archive\.html|CP\d+/index\.html)')
+for sprint,title,stage,cps,has_archive in pi_cards:
     key='dungeon-sovereign-'+sprint.lower()
     card=next((x for x in data['entities'] if x.get('id')==key),None)
     if card and card.get('folder')!=folder+'/'+sprint:
@@ -68,15 +82,15 @@ for sprint,title,stage,sections in pi_cards:
     if card is None:
         card={'id':key,'created':date.today().isoformat(),'steps':[]}
         data['entities'].append(card)
-    generated=[{'name':f'{sprint} · raport','path':'REPORT.html'}]+[{'name':f"{s['n']}. {s['title']}",'path':s['entry']} for s in sections]
-    paths={x['path'] for x in generated}
-    lat=root/'reports'/sprint/'intel'/'latest.json'
-    cp=json.loads(lat.read_text(encoding='utf-8-sig')).get('checkpoint') if lat.is_file() else None
-    # LATEST ONLY (GD U09 CP023): one current report per sprint; the card's steps are replaced as a whole, nothing from earlier runs is kept
-    card.update(title=(f'{title} · {cp} · LATEST' if cp else title)+(f' [{stage}]' if stage.upper()!='FINAL' else ''),
-                description=f'Production Intelligence · LATEST ONLY · {cp or stage}: najpierw „Co nowego”, potem stan aktualny; historia w repozytorium raportów',
+    generated=[{'name':f'{sprint}-{c}','path':f'{c}/index.html'} for c in cps[:KEEP_TABS]]
+    if has_archive and len(cps)>0: generated.append({'name':f'{sprint} · archiwum checkpointów','path':'archive.html'})
+    generated.append({'name':f'{sprint} · raport techniczny','path':'tech/REPORT.html'})
+    manual=[x for x in card.get('steps',[]) if not GEN.match(x.get('path',''))]   # tabs added by hand stay
+    cp=cps[0] if cps else None
+    card.update(title=(f'{title} · {cp}' if cp else title)+(f' [{stage}]' if stage.upper()!='FINAL' else ''),
+                description=f'Jeden checkpoint = jedna zakładka · najnowszy {cp or stage}; starsze w archiwum sprintu, pełne dane w raporcie technicznym',
                 type='group',category='project',folder=folder+'/'+sprint,updated=date.today().isoformat(),status='active',sample=False,defaultStep=0,
-                steps=generated)
+                steps=generated+manual)
 tmp=registry.with_suffix('.tmp'); tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); tmp.replace(registry)
 print('Workspace card published:',registry)
 if args.finalize:

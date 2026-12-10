@@ -264,7 +264,7 @@
    "name": "CP024 niestabilny test PartyClearsTheNecropolisThroughTheSecretPassage",
    "system": "Architect / symulacja drużyny",
    "type": "PlayMode",
-   "result": "FAIL w 1. przebiegu (TIMEOUT drużyny w drodze do bossa), PASS osobno i w 2. pełnym przebiegu – test niestabilny, niezwiązany ze zmianami CP024",
+   "result": "FAIL w 1. przebiegu (TIMEOUT drużyny w drodze do bossa), PASS osobno i w 2. pełnym przebiegu – FLAKY: przyczyna niezdiagnozowana; wymaga diagnostyki (GD CP024: nie uznawać za niezwiązany bez sprawdzenia)",
    "duration": "",
    "requirement": "U05",
    "importance": "średnia",

@@ -226,3 +226,4 @@
 {"utc": "2026-12-10T21:08:30Z", "op": "check_rigging", "asset_id": "HERO-TANK-B-BASE", "task_id": "01a261c6-ba13-701d-8ad8-0178dc4ea668", "cost": 1, "status": "SUCCEEDED", "result": "riggable biped, animatable"}
 {"utc": "2026-12-10T21:09:00Z", "op": "rig_model", "asset_id": "HERO-TANK-B-BASE", "task_id": "01a261c7-253b-753b-8960-84c35a931d8a", "params": {"animation_type": "biped", "skeleton_template": "mixamo", "include_fingers": true}, "cost": 5, "status": "CREATED"}
 {"utc": "2026-12-10T21:12:00Z", "op": "download", "asset_id": "HERO-TANK-B-BASE", "task_id": "01a261c7-253b-753b-8960-84c35a931d8a", "cost": 0, "status": "SUCCEEDED", "note": "rigged FBX -> .local/meshy/heroes/rig/HERO-TANK-B-BASE.fbx"}
+{"utc": "2026-12-10T23:28:46Z", "op": "balance", "balance": 542, "note": "CP025 start: weryfikacja salda (get_balance); CP024 zużył 45 kredytów"}

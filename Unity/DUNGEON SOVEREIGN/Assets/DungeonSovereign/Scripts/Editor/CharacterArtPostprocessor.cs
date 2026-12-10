@@ -34,7 +34,9 @@ namespace DungeonSovereign.EditorTools
             importer.importNormals = ModelImporterNormals.Import;
             importer.importTangents = ModelImporterTangents.CalculateMikk;
             importer.meshCompression = ModelImporterMeshCompression.Off;
-            importer.isReadable = false;
+            // ModularOutfit (U09 CP024) rebuilds the visible body from the source submeshes at runtime: modular bodies (*_MOD_*) stay readable.
+            // Without Read/Write the editor serves the first read and fails every later instance and every build (found CP025).
+            importer.isReadable = IsModularBody(assetPath);
             importer.weldVertices = true;
             if (assetPath.StartsWith(Bodies) || assetPath.StartsWith(U03Bodies) || assetPath.StartsWith(U03FBodies))
             {
@@ -66,6 +68,8 @@ namespace DungeonSovereign.EditorTools
         }
 
         /// <summary>Clip names without the Blender armature prefix; locomotion clips loop; clips stay in place.</summary>
+        public static bool IsModularBody(string path) => path.StartsWith(Root) && System.IO.Path.GetFileName(path).Contains("_MOD_");
+
         void OnPreprocessAnimation()
         {
             if (!assetPath.StartsWith(Bodies) && !assetPath.StartsWith(U03Bodies) && !assetPath.StartsWith(U03FBodies)) return;
