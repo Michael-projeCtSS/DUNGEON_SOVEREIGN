@@ -12,6 +12,11 @@ namespace DungeonSovereign.Characters
     public sealed class FootPlant : MonoBehaviour
     {
         public List<string> states = new() { "Boss_ThroneSit" };
+        /// states in which the feet stay on the root's floor plane (no raycast) until a normalized time, e.g. the first
+        /// part of a stand-up whose clip lifts the feet onto a footrest the throne does not have
+        [System.Serializable]
+        public struct PlaneState { public string state; public float untilNormalized; }
+        public List<PlaneState> planeStates = new();
         public LayerMask mask = ~(1 << 2);
         public float maxReach = 0.45f;          // metres a foot may be pulled down or up
         public float soleClearance = 0.01f;
@@ -39,9 +44,14 @@ namespace DungeonSovereign.Characters
             foreach (var s in states) hashes.Add(Animator.StringToHash(s));
         }
 
+        bool plane;
+
         bool Active()
         {
             var st = an.IsInTransition(0) ? an.GetNextAnimatorStateInfo(0) : an.GetCurrentAnimatorStateInfo(0);
+            plane = false;
+            foreach (var p in planeStates)
+                if (Animator.StringToHash(p.state) == st.shortNameHash && st.normalizedTime < p.untilNormalized) { plane = true; return true; }
             return hashes.Contains(st.shortNameHash);
         }
 
@@ -57,9 +67,12 @@ namespace DungeonSovereign.Characters
         float Plant(Transform a, Transform b, Transform c)
         {
             var p = c.position;
-            if (!Physics.Raycast(p + Vector3.up * maxReach, Vector3.down, out var hit, maxReach * 2f + ankle, mask, QueryTriggerInteraction.Ignore)) return 0f;
-            float gap = p.y - (hit.point.y + ankle + soleClearance);
-            if (Mathf.Abs(gap) < 0.005f || Mathf.Abs(gap) > maxReach) return gap;
+            float floorY;
+            if (plane) floorY = transform.position.y;
+            else if (Physics.Raycast(p + Vector3.up * maxReach, Vector3.down, out var hit, maxReach * 2f + ankle, mask, QueryTriggerInteraction.Ignore)) floorY = hit.point.y;
+            else return 0f;
+            float gap = p.y - (floorY + ankle + soleClearance);
+            if (Mathf.Abs(gap) < 0.005f || Mathf.Abs(gap) > (plane ? maxReach * 2f : maxReach)) return gap;
             Solve(a, b, c, p - Vector3.up * gap * w);
             return gap;
         }

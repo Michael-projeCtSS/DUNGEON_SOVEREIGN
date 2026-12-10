@@ -15,6 +15,14 @@ namespace DungeonSovereign.Characters
         public SkinnedMeshRenderer cape;
         public float pinBand = 0.14f;          // metres below the top of the cape that stay on the shoulders
         public float maxDistance = 0.55f;      // free travel at the hem
+        public bool armColliders = true;       // cloak worn with an open front: arms push the front panels aside
+        public float upperArmRadius = 0.11f, foreArmRadius = 0.085f;
+        public bool fitLimbs = true;           // shrink limb capsules so the resting cloth is never inside one
+        public float limbClearance = 0.02f;
+        public bool pinFromVertexColor = true; // mesh colour R = freedom (0 pinned .. 1 hem), authored by the fitting tool
+        [HideInInspector] public float[] freedom; // the same values per cloth particle (welded unique positions, first-occurrence
+                                                  // order), baked in the editor: runtime meshes are not readable
+        [HideInInspector] public Vector3[] freedomPos; // mesh-space particle positions of the bake (order check)
         public float stretching = 0.95f, bending = 0.12f, damping = 0.12f, friction = 0.4f;
         public Vector3 wind = new(0.4f, 0f, -1.2f);
         public float randomWind = 0.6f;
@@ -32,6 +40,7 @@ namespace DungeonSovereign.Characters
         public System.Collections.Generic.List<CapsuleCollider> extraCapsules = new();
 
         public Cloth Cloth { get; private set; }
+        public float BakeOrderError { get; private set; } = -1f;   // max distance particle vs baked position at Setup
 
         static float SegDist(Vector3 p, Vector3 a, Vector3 b)
         {
@@ -61,8 +70,25 @@ namespace DungeonSovereign.Characters
             var wy = new float[verts.Length];
             for (int i = 0; i < verts.Length; i++) { wp[i] = to.TransformPoint(verts[i]); wy[i] = wp[i].y; top = Mathf.Max(top, wy[i]); bottom = Mathf.Min(bottom, wy[i]); }
             var co = new ClothSkinningCoefficient[verts.Length];
+            var fr0 = pinFromVertexColor ? freedom : null;
+            if (pinFromVertexColor && (fr0 == null || fr0.Length != verts.Length) && cape.sharedMesh.isReadable)
+                fr0 = System.Array.ConvertAll(cape.sharedMesh.colors, c => c.r);
+            bool useCol = fr0 != null && fr0.Length == verts.Length;
+            BakeOrderError = -1f;
+            if (useCol && freedomPos != null && freedomPos.Length == verts.Length)
+            {
+                BakeOrderError = 0f;
+                for (int i = 0; i < verts.Length; i++) BakeOrderError = Mathf.Max(BakeOrderError, (verts[i] - freedomPos[i]).magnitude);
+            }
             for (int i = 0; i < verts.Length; i++)
             {
+                if (useCol)
+                {
+                    float fr = Mathf.Clamp01(fr0[i]);
+                    co[i].maxDistance = fr < 0.005f ? 0f : Mathf.Lerp(0.03f, maxDistance, Mathf.Sqrt(fr));
+                    co[i].collisionSphereDistance = 0.02f;
+                    continue;
+                }
                 float below = top - wy[i];
                 float f = Mathf.Clamp01((below - pinBand) / Mathf.Max(0.01f, top - bottom - pinBand));
                 co[i].maxDistance = below <= pinBand ? 0f : Mathf.Lerp(0.04f, maxDistance, Mathf.Sqrt(f));
@@ -74,7 +100,15 @@ namespace DungeonSovereign.Characters
             if (an && an.isHuman)
             {
                 var list = new System.Collections.Generic.List<CapsuleCollider>();
-                foreach (var c in CapeChain.DefaultBody())
+                var caps = CapeChain.DefaultBody();
+                if (armColliders)
+                {
+                    caps.Add(new() { from = HumanBodyBones.LeftUpperArm, to = HumanBodyBones.LeftLowerArm, radius = upperArmRadius });
+                    caps.Add(new() { from = HumanBodyBones.RightUpperArm, to = HumanBodyBones.RightLowerArm, radius = upperArmRadius });
+                    caps.Add(new() { from = HumanBodyBones.LeftLowerArm, to = HumanBodyBones.LeftHand, radius = foreArmRadius });
+                    caps.Add(new() { from = HumanBodyBones.RightLowerArm, to = HumanBodyBones.RightHand, radius = foreArmRadius });
+                }
+                foreach (var c in caps)
                 {
                     var a = an.GetBoneTransform(c.from); var b = an.GetBoneTransform(c.to);
                     if (!a || !b) continue;
@@ -94,6 +128,15 @@ namespace DungeonSovereign.Characters
                         // grow or shrink: the capsule fills the armour volume under the cape (pushes cloth over bumps that
                         // move with the spine) but never reaches the resting cape
                         if (min < float.MaxValue) r = Mathf.Clamp(min - torsoClearance, 0.05f, maxTorsoRadius);
+                    }
+                    else if (fitLimbs)
+                    {
+                        // limb capsules may only shrink: a resting free particle inside a capsule is ejected every step
+                        // and the solver explodes (U09 cape refit: open-front cloak panels hang beside the thighs and arms)
+                        float min = float.MaxValue;
+                        for (int i = 0; i < wp.Length; i++)
+                            if (co[i].maxDistance > 0f) min = Mathf.Min(min, SegDist(wp[i], a.position, b.position));
+                        if (min < float.MaxValue) r = Mathf.Clamp(Mathf.Min(r, min - limbClearance), 0.03f, r);
                     }
                     cc.direction = 1; cc.radius = r / scale; cc.height = lb.magnitude + 2 * r / scale;
                     go.transform.localRotation = Quaternion.FromToRotation(Vector3.up, lb.normalized);

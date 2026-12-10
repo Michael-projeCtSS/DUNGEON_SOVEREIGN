@@ -112,7 +112,8 @@ namespace DungeonSovereign.Characters
                 if (boss != null && !string.IsNullOrEmpty(s.state))
                 {
                     boss.SetFloat("Speed", s.speed);
-                    if (s.fade > 0f) boss.CrossFadeInFixedTime(s.state, s.fade, 0, 0f); else boss.Play(s.state, 0, 0f);   // fade in seconds
+                    if (s.fade > 0f) boss.CrossFadeInFixedTime(s.state, s.fade, 0, 0f);   // fade in seconds
+                    else { boss.Play(s.state, 0, 0f); var g = boss.GetComponent<WeaponGrip>(); if (g) g.Snap(); }   // a cut: the weapon starts where the state holds it
                 }
                 var clip = polish && s.voicePL != null ? s.voicePL : s.voiceEN;
                 if (clip != null && voiceSource != null) { voiceSource.Stop(); voiceSource.clip = clip; voiceSource.Play(); }

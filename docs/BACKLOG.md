@@ -198,8 +198,15 @@ Do zrobienia:
    - puszczenie ostrza przy śmierci;
    - siatka sim peleryny i zapięcia, LOD1–3, testy B–G;
    - odbiór artystyczny właściciela;
-   - ewentualne przyciemnienie bazy peleryny;
-   - początek wstawania (kolana unoszą się ~0,5 s).
+   - ~~ewentualne przyciemnienie bazy peleryny~~ (granat v4, CP019);
+   - ~~początek wstawania~~ (CP020: Meshy Sit to Stand, kolana równoległe).
+
+   **CP020 (krytyczna poprawka GD, ART REVIEW REQUIRED):** peleryna dopasowana (refit r3, klamry, pod naramiennikami), bramka animacji g4, intro v5 PL/EN, reel przeglądu.
+   Zostaje po CP020:
+   - ACCEPT_ART właściciela: peleryna r3, lista ACCEPT/REJECT animacji, intro v5;
+   - decyzja GD o biegu (obecnie ciężki chód ×1,6) — ewentualnie dedykowany klip biegu z wielkim mieczem;
+   - metryka kolan w bramce (knee_over_feet myli stopy złączone z rozchodzeniem); reset harnessu na granicach segmentów;
+   - przejście wstanie→przemowa obniża biodra o ~7 cm (stopy klipu Speech niżej).
 6. [U09-NIGHT] Void Lord: szata jako osobna siatka Cloth i indywidualna broń (model jest w Unity, CRYPT-007). Widoki z tyłu CRYPT-005/006, pozostali lordowie z backlogu (Plague, Archlich, Soul, Beast).
 7. [U09-NIGHT] QA światła: rendery Unity są chłodniejsze niż miniatury Meshy (niebieski rim i wygładzenie). Zbrojownię renderujemy już z neutralnym rimem.
 8. [U09-NIGHT] Bramka geometrii A–D dla przywódców i bohaterów (CHARACTER_GEOMETRY_STANDARD).

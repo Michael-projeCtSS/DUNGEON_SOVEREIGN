@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace DungeonSovereign.Characters
 {
-    public enum WeaponGripMode { OneHand, TwoHand, Planted, Free, Curve, Rest }
+    public enum WeaponGripMode { OneHand, TwoHand, Planted, Free, Curve, Rest, PlantedOneHand }
 
     /// <summary>
     /// Holds a rigid weapon in a humanoid's hands (U09): the weapon hangs on a socket under the main hand bone and the
@@ -51,16 +51,32 @@ namespace DungeonSovereign.Characters
         public WeaponGripMode defaultMode = WeaponGripMode.OneHand;
         public List<StateGrip> states = new();
         public float blendSpeed = 8f;
+        [Tooltip("Planting / lifting speed (1/s). Lower than blendSpeed: the main hand carries the weapon to the anchor and back, " +
+                 "so a plant reads as a motion instead of a jump. 0 = blendSpeed.")]
+        public float plantBlendSpeed = 0f;
+        [Tooltip("While the weapon travels between the hand socket and the planted anchor the main hand stays on the grip " +
+                 "(the hand carries the weapon). Off: the hand IK weight follows the plant weight, the weapon slides out of the hand.")]
+        public bool plantHandLock = true;
         public bool floorGuard = true;
         [Tooltip("A planted weapon keeps its world pose while the character root moves (stepping off a throne).")]
         public bool plantWorldLock;
+        [Tooltip("The planted anchor follows the knees horizontally: it keeps its offset from the knees midpoint instead of the root " +
+                 "(seated on a throne the legs reach far in front of the root, the sword stands between the knees within reach).")]
+        public bool plantFollowKnees;
+        [Tooltip("Knees midpoint in the root's local space for the pose the anchor was placed in (standing).")]
+        public Vector3 plantKneeRef;
+        [Tooltip("Planted (both hands on the pommel): offset of the weapon in the root's local space.")]
+        public Vector3 plantOffset;
+        [Tooltip("PlantedOneHand: offset in the root's local space (beside the main hand, so the blade does not cover the face).")]
+        public Vector3 plantOneHandOffset;
 
         public WeaponGripMode Mode { get; private set; }
         public float OffWeight => wOff;
         public float RestWeight => wRest;
 
         Animator an;
-        Transform mU, mL, mH, oU, oL, oH;
+        Transform mU, mL, mH, oU, oL, oH, kL, kR;
+        Vector3 offNow; bool offInit;
         readonly Dictionary<int, WeaponGripMode> byHash = new();
         readonly Dictionary<int, AnimationCurve> curveByHash = new();
         float wOff, wPlant, wRest;
@@ -76,6 +92,7 @@ namespace DungeonSovereign.Characters
             oH = an.GetBoneTransform(offHand);
             mL = mH ? mH.parent : null; mU = mL ? mL.parent : null;
             oL = oH ? oH.parent : null; oU = oL ? oL.parent : null;
+            kL = an.GetBoneTransform(HumanBodyBones.LeftLowerLeg); kR = an.GetBoneTransform(HumanBodyBones.RightLowerLeg);
             foreach (var s in states)
             {
                 int h = Animator.StringToHash(s.state);
@@ -98,7 +115,11 @@ namespace DungeonSovereign.Characters
             return byHash.TryGetValue(st.shortNameHash, out var m) ? m : defaultMode;
         }
 
-        void LateUpdate() => Step(Time.deltaTime);
+        bool started;
+        // the first frame starts in the grip of the current state (a boss placed seated with a planted sword does not plant it on camera)
+        void LateUpdate() { Step(started ? Time.deltaTime : 10f); started = true; }
+        /// <summary>The next update snaps the grip to the current state (cuts, staged starts).</summary>
+        public void Snap() => started = false;
 
         /// <summary>One grip update after the Animator pose of this frame (editor tools call it after Animator.Update).
         /// A large <paramref name="dt"/> snaps the weights to the current state.</summary>
@@ -109,7 +130,9 @@ namespace DungeonSovereign.Characters
             Mode = StateMode();
             float k = 1f - Mathf.Exp(-blendSpeed * dt);
             float offT = Mode == WeaponGripMode.TwoHand || Mode == WeaponGripMode.Planted ? 1f : 0f;
-            float plantT = Mode == WeaponGripMode.Planted ? 1f : 0f;
+            // PlantedOneHand: weapon standing on the planted anchor, main hand resting on the grip, off hand free (speech, command)
+            float plantT = Mode == WeaponGripMode.Planted || Mode == WeaponGripMode.PlantedOneHand ? 1f : 0f;
+            float kPlant = plantBlendSpeed > 0f ? 1f - Mathf.Exp(-plantBlendSpeed * dt) : k;
             if (Mode == WeaponGripMode.Curve)
             {
                 // the clip curve is already blended by the Animator: follow it directly (no extra lag)
@@ -121,11 +144,16 @@ namespace DungeonSovereign.Characters
                 k = Mathf.Max(k, 0.5f);
             }
             wOff = Mathf.Lerp(wOff, offT, k);
-            wPlant = Mathf.Lerp(wPlant, plantedAnchor ? plantT : 0f, k);
+            wPlant = Mathf.Lerp(wPlant, plantedAnchor ? plantT : 0f, Mode == WeaponGripMode.Curve ? k : kPlant);
+            if (Mode == WeaponGripMode.Planted || Mode == WeaponGripMode.PlantedOneHand)
+            {
+                var want = Mode == WeaponGripMode.Planted ? plantOffset : plantOneHandOffset;
+                offNow = offInit && dt < 1f ? Vector3.Lerp(offNow, want, kPlant) : want; offInit = true;
+            }
             if (plantWorldLock && plantedAnchor)
             {
                 if (plantT < 0.5f) plantLocked = false;
-                else if (!plantLocked && wPlant > 0.95f) { plantLocked = true; plantPos = plantedAnchor.position; plantRot = plantedAnchor.rotation; }
+                else if (!plantLocked && wPlant > 0.95f) { plantLocked = true; plantPos = AnchorPos(); plantRot = plantedAnchor.rotation; }
             }
             wRest = Mathf.Lerp(wRest, restAnchor && Mode == WeaponGripMode.Rest ? 1f : 0f, k);
             Apply();
@@ -138,7 +166,7 @@ namespace DungeonSovereign.Characters
             Vector3 p = mainSocket.position; Quaternion r = mainSocket.rotation;
             if (wPlant > 0.001f)
             {
-                Vector3 ap = plantLocked ? plantPos : plantedAnchor.position; Quaternion ar = plantLocked ? plantRot : plantedAnchor.rotation;
+                Vector3 ap = plantLocked ? plantPos : AnchorPos(); Quaternion ar = plantLocked ? plantRot : plantedAnchor.rotation;
                 p = Vector3.Lerp(p, ap, wPlant); r = Quaternion.Slerp(r, ar, wPlant);
             }
             if (wRest > 0.001f) { p = Vector3.Lerp(p, restAnchor.position, wRest); r = Quaternion.Slerp(r, restAnchor.rotation, wRest); }
@@ -149,10 +177,20 @@ namespace DungeonSovereign.Characters
             {
                 // the weapon hangs under the main hand: the hand IK would drag it off the anchor, so restore its pose
                 Vector3 wp = weapon.position; Quaternion wr = weapon.rotation;
-                Reach(mU, mL, mH, mainGrip.position, wPlant);
+                // near the socket the grip is where the hand already is, so a full weight there is continuous
+                Reach(mU, mL, mH, mainGrip.position, plantHandLock ? Mathf.Clamp01(wPlant * 8f) : wPlant);
                 weapon.SetPositionAndRotation(wp, wr);
             }
             if (wOff > 0.001f && offGrip != null) Reach(oU, oL, oH, offGrip.position, wOff);
+        }
+
+        /// <summary>Planted anchor position: anchor + mode offset; with <see cref="plantFollowKnees"/> shifted horizontally with the knees.</summary>
+        public Vector3 AnchorPos()
+        {
+            var p = plantedAnchor.position + transform.TransformVector(offNow);
+            if (!plantFollowKnees || kL == null || kR == null) return p;
+            Vector3 d = (kL.position + kR.position) * 0.5f - transform.TransformPoint(plantKneeRef); d.y = 0f;
+            return p + d;
         }
 
         void GuardFloor()

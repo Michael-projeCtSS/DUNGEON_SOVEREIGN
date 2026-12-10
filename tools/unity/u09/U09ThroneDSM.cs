@@ -3,6 +3,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using DungeonSovereign.Characters;
 
 /// U09 continuation P0: the Meshy Death Sovereign (PF_U09_DSM_Armed) on the Throne of Eternal Winter: seated start,
@@ -94,14 +95,18 @@ public static class U09ThroneDSM
         go.transform.SetPositionAndRotation(new Vector3(0, y, z), Quaternion.Euler(0, 180, 0));
         var an = go.GetComponent<Animator>();
         var sb = new System.Text.StringBuilder($"apply root motion {an.applyRootMotion}\n");
-        foreach (var (st, t) in new[] { ("Boss_ThroneSit", 0.1f), ("Boss_ThroneStand", 0f), ("Boss_ThroneStand", 0.2f), ("Boss_ThroneStand", 0.35f), ("Boss_ThroneStand", 0.5f),
-                 ("Boss_ThroneStand", 0.65f), ("Boss_ThroneStand", 0.8f), ("Boss_ThroneStand", 1f), ("Boss_Speech", 0f), ("Boss_Idle", 0f) })
+        var probes = new List<(string, float)> { ("Boss_ThroneSit", 0.1f), ("Boss_ThroneSit", 0.5f) };
+        for (int i = 0; i <= 20; i++) probes.Add(("Boss_ThroneStand", i * 0.05f));
+        for (int i = 0; i <= 10; i++) probes.Add(("Boss_ThroneSitDown", i * 0.1f));
+        probes.Add(("Speech", 0f)); probes.Add(("Boss_Idle", 0f));
+        foreach (var (st, t) in probes)
         {
             go.transform.SetPositionAndRotation(new Vector3(0, y, z), Quaternion.Euler(0, 180, 0));
             Pose(go, st, t);
             var h = an.GetBoneTransform(HumanBodyBones.Hips).position; var l = an.GetBoneTransform(HumanBodyBones.LeftFoot).position; var r = an.GetBoneTransform(HumanBodyBones.RightFoot).position;
             BodyBounds(go, out float butt);
-            sb.Append($"{st} {t:0.00}: root {go.transform.position} hips {h} L {l} R {r} buttock {butt:0.00}\n");
+            var lk = an.GetBoneTransform(HumanBodyBones.LeftLowerLeg).position; var rk = an.GetBoneTransform(HumanBodyBones.RightLowerLeg).position;
+            sb.Append($"{st} {t:0.00}: hips {h.y:0.00}/{h.z:0.00} L {l.y:0.00}/{l.z:0.00} R {r.y:0.00}/{r.z:0.00} knees dx {Mathf.Abs(lk.x - rk.x):0.00} feet dx {Mathf.Abs(l.x - r.x):0.00} buttock {butt:0.00}\n");
         }
         var clip = an.runtimeAnimatorController.animationClips.FirstOrDefault(c => c.name.Contains("ThroneStand"));
         sb.Append($"stand clip {clip?.name} len {clip?.length:0.00}");
@@ -167,13 +172,15 @@ public static class U09ThroneDSM
             new() { state = "Boss_ThroneStand", height = seatLift, fadeFrom = standFadeFrom, fadeTo = standFadeTo, footLockAfter = true },
         };
         var wg = ds.GetComponent<WeaponGrip>();
-        wg.plantWorldLock = true;                                    // the sword stays where it stands while he steps off the seat
+        wg.plantWorldLock = false;                                   // the sword follows the knees (prefab), feet stay planted while he rises
         int si = wg.states.FindIndex(x => x.state == "Boss_ThroneStand");
         var sgp = si >= 0 ? wg.states[si] : new WeaponGrip.StateGrip { state = "Boss_ThroneStand" };
         sgp.mode = WeaponGripMode.Planted; sgp.offHand = null;
         if (si >= 0) wg.states[si] = sgp; else wg.states.Add(sgp);
         var fp = ds.GetComponent<FootPlant>(); if (fp == null) fp = ds.AddComponent<FootPlant>();
-        fp.states = new List<string> { "Boss_ThroneSit" }; fp.ankleHeight = 0.245f;
+        fp.states = new List<string> { "Boss_ThroneSit" };  // sit-down: plane states below fp.ankleHeight = 0.245f;
+        // first part of the stand-up: the clip lifts the feet onto a footrest; keep them on the step instead
+        fp.planeStates = new List<FootPlant.PlaneState> { new() { state = "Boss_ThroneStand", untilNormalized = standFadeTo + 0.05f } };
 
         var root = new GameObject("BossIntro");
         // throne colliders: physics for feet and summons (Default layer) + cloth capsules for the cape (Ignore Raycast)
@@ -226,8 +233,8 @@ public static class U09ThroneDSM
         {
             new() { time = 0f, state = "Boss_ThroneSit" },
             new() { time = 3.0f, state = "Boss_ThroneStand", fade = 0.5f },
-            new() { time = 3.6f, moveTo = to, moveTime = 1.8f },
-            new() { time = 6.2f, state = "Boss_Speech", fade = 0.3f },
+            new() { time = 4.05f, moveTo = to, moveTime = 1.55f },   // root comes over the feet while the clip tucks them (no foot slide)
+            new() { time = 6.2f, state = "Speech", fade = 0.4f },
             new() { time = 6.4f, voiceEN = V("DS2_INTRO_01", "EN_CINEMATIC"), voicePL = V("DS2_INTRO_01", "PL_CINEMATIC") },
             new() { time = 11.2f, state = "Boss_Locomotion", fade = 0.5f, speed = 0f },
             new() { time = 16.3f, state = "Boss_Aura", fade = 0.3f, activate = aura },
@@ -243,8 +250,9 @@ public static class U09ThroneDSM
         };
         an.Rebind(); an.Play("Boss_ThroneSit", 0, 0.1f); an.Update(0f);
         int voices = seq.steps.Count(s => s.voiceEN != null), pl = seq.steps.Count(s => s.voicePL != null);
+        string lit = Relight(ds.transform);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
-        return $"removed {removed} old DS; DSM seat z {seatZ} lift {seatLift}; voices EN {voices} PL {pl}; music {(seq.music != null)}; summons {sg.units.Count} at y {string.Join(",", sg.units.Select(u => u.transform.position.y.ToString("0.00")))}; cloth capsules {capsules.Count}";
+        return $"removed {removed} old DS; DSM seat z {seatZ} lift {seatLift}; voices EN {voices} PL {pl}; music {(seq.music != null)}; summons {sg.units.Count} at y {string.Join(",", sg.units.Select(u => u.transform.position.y.ToString("0.00")))}; cloth capsules {capsules.Count}; {lit}";
     }
 
     const string AnimDir = "Assets/DungeonSovereign/Animation/U09/";
@@ -348,5 +356,77 @@ public static class U09ThroneDSM
         burst.AddComponent<DungeonSovereign.Characters.LightFade>().duration = 1.2f;
         var burstPf = PrefabUtility.SaveAsPrefabAsset(burst, Vfx + "PF_VFX_U09_SUMMON.prefab"); Object.DestroyImmediate(burst);
         return $"aura {AssetDatabase.GetAssetPath(auraPf)}, summon {AssetDatabase.GetAssetPath(burstPf)}";
+    }
+
+    /// GD review CP19: the throne room read as one monochrome blue. Dark stone (lower, neutral ambient), warm fire in the hall
+    /// (braziers away from the dais, candles), cold magic kept at the throne (dais braziers, aura), a warm-neutral key on the
+    /// face and crown with a cold back rim, less reflection; post: neutral filter, slight contrast. DSM scene only.
+    static string Relight(Transform ds)
+    {
+        RenderSettings.ambientMode = AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor = new Color(0.26f, 0.29f, 0.36f);
+        RenderSettings.ambientEquatorColor = new Color(0.14f, 0.14f, 0.16f);
+        RenderSettings.ambientGroundColor = new Color(0.06f, 0.05f, 0.045f);
+        RenderSettings.fogColor = new Color(0.12f, 0.13f, 0.17f); RenderSettings.fogDensity = 0.006f;
+        RenderSettings.reflectionIntensity = 0.65f;
+        foreach (var rp in Object.FindObjectsByType<ReflectionProbe>(FindObjectsSortMode.None)) rp.intensity = 0.6f;
+        Color warm = new(1f, 0.56f, 0.26f), moon = new(0.80f, 0.85f, 0.95f), cold = new(0.40f, 0.72f, 1f);
+        int nWarm = 0, nCold = 0, fx = 0;
+        var fire = AssetDatabase.LoadAssetAtPath<GameObject>(Vfx + "PF_VFX_FIRE.prefab");
+        var soul = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(t => t.name.StartsWith("PF_VFX_SOULFIRE")).ToList();
+        foreach (var l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (l == null) continue;                               // soul fire lights destroyed by the swap below
+            string n = l.name;
+            if (n.StartsWith("Window_Shaft")) { l.color = moon; l.intensity = 260f; }
+            else if (n.StartsWith("Vault_Uplight")) { l.color = new Color(1f, 0.78f, 0.6f); l.intensity = 140f; }
+            else if (n.StartsWith("Dome_Uplight")) { l.color = new Color(0.78f, 0.80f, 0.88f); l.intensity = 120f; }
+            else if (n.StartsWith("Dome_Moon")) { l.color = moon; l.intensity = 700f; }
+            else if (n.StartsWith("Candles_Dais")) { l.color = warm; l.intensity = 22f; l.range = 11f; }
+            else if (n.StartsWith("Throne_Key")) { l.color = new Color(1f, 0.9f, 0.8f); l.intensity = 380f; }
+            else if (n == "Brazier" && l.gameObject.activeInHierarchy)
+            {
+                bool dais = l.transform.position.z > 47.5f;            // the two/four nearest the throne stay cold magic
+                if (dais) { l.color = cold; nCold++; continue; }
+                l.color = warm; l.intensity = 26f; l.range = 15f; nWarm++;
+                // swap the soul fire above this brazier for real fire
+                foreach (var sf in soul.Where(t => t && (t.position - l.transform.position).magnitude < 2.2f).ToList())
+                {
+                    var f = (GameObject)PrefabUtility.InstantiatePrefab(fire, sf.gameObject.scene);
+                    f.transform.SetParent(sf.parent, false); f.transform.SetPositionAndRotation(sf.position, sf.rotation); f.transform.localScale = sf.localScale;
+                    Object.DestroyImmediate(sf.gameObject); fx++;
+                }
+            }
+        }
+        // cold back rim on the boss (silhouette against the throne), placed behind and above the throne seat
+        var rim = new GameObject("DS_ColdRim").AddComponent<Light>(); rim.transform.SetParent(GameObject.Find("BossIntro").transform);
+        rim.type = LightType.Spot; rim.color = cold; rim.intensity = 260f; rim.range = 14f; rim.spotAngle = 40f; rim.shadows = LightShadows.None;
+        rim.transform.position = new Vector3(0f, 17.2f, 55.6f); rim.transform.LookAt(new Vector3(0f, 13.6f, 52.8f));
+        // post: own profile copy for this scene (neutral filter, cool shadows, warm highlights, more contrast)
+        var vol = Object.FindObjectsByType<Volume>(FindObjectsSortMode.None).FirstOrDefault(v => v.isGlobal);
+        string post = "no volume";
+        if (vol && vol.sharedProfile)
+        {
+            const string dir = "Assets/DungeonSovereign/Scenes/Dungeon/U09_ThroneOfEternalWinter_DSM";
+            if (!AssetDatabase.IsValidFolder(dir)) AssetDatabase.CreateFolder("Assets/DungeonSovereign/Scenes/Dungeon", "U09_ThroneOfEternalWinter_DSM");
+            string pp = dir + "/U09_Throne_DSM_Post.asset";
+            AssetDatabase.DeleteAsset(pp);
+            var prof = Object.Instantiate(vol.sharedProfile); AssetDatabase.CreateAsset(prof, pp);
+            if (prof.TryGet<UnityEngine.Rendering.Universal.ColorAdjustments>(out var ca))
+            {
+                ca.colorFilter.overrideState = true; ca.colorFilter.value = new Color(1f, 0.97f, 0.93f);
+                ca.contrast.overrideState = true; ca.contrast.value = 14f;
+                ca.saturation.overrideState = true; ca.saturation.value = -4f;
+            }
+            if (prof.TryGet<UnityEngine.Rendering.Universal.ShadowsMidtonesHighlights>(out var smh))
+            {
+                smh.shadows.overrideState = true; smh.shadows.value = new Vector4(0.94f, 0.98f, 1.06f, -0.04f);
+                smh.midtones.overrideState = true; smh.midtones.value = new Vector4(1f, 1f, 1f, 0f);
+                smh.highlights.overrideState = true; smh.highlights.value = new Vector4(1.05f, 1.0f, 0.95f, 0f);
+            }
+            EditorUtility.SetDirty(prof); AssetDatabase.SaveAssets();
+            vol.sharedProfile = prof; post = "post profile " + pp;
+        }
+        return $"relight: warm braziers {nWarm}, cold dais braziers {nCold}, soul fire -> fire {fx}, {post}";
     }
 }

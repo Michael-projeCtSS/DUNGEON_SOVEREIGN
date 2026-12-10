@@ -424,3 +424,27 @@ Zastępują wcześniejsze pytania o pelerynę i biblioteki.
   - Scena tronu z DSM jest osobna i lokalna. Śledzona scena zostaje z DS v2, bo asset Meshy jest poza publicznym repo.
   - DSM używa `AOC_U09_DSM` (autorskie wstanie zamiast statycznego klipu „Sitting”); wspólny kontroler AC_U09_DS_V2 bez zmian.
   - `BossIntroSequence` liczy crossfade w sekundach. Zmienia to też długość przejść w śledzonym demie DS v2 (wcześniej czas znormalizowany).
+- **[AGENT · techniczne · 10.12.2026] Krytyczna poprawka GD: dopasowanie peleryny DSM i bramka jakości animacji (CP020):**
+  - Peleryna DSM: lokalny refit w Blenderze ze źródła Meshy, bez generowania od nowa (`tools/blender/u09_dsm_cape_refit.py`).
+    - Kołnierz z klamrami opiera się na barkach i szyi. Peleryna schodzi pod naramienniki i jest odchylona do tyłu poniżej bioder.
+    - Mapa swobody Cloth jest zapisana w kolorze wierzchołków i wypiekana do prefabu.
+  - DSM dostaje własny kontroler `AC_U09_DSM`. Wspólny `AC_U09_DS_V2` (DS V4, DSN) zostaje bez zmian, a `AOC_U09_DSM` nie ma już nadpisań.
+  - **Bramka jakości animacji:** każdy klip DSM oceniamy artystycznie, technicznie i prezentacyjnie. Pomiary na klatkę: chwyt, poślizg miecza, kolana/stopy, poślizg stóp, skok bioder.
+    - **REJECT:**
+      - tryb Rest (teleport miecza);
+      - statyczny klip „Sitting” (kolana się rozchodzą);
+      - blocking (2) i (3);
+      - bieg z paczki magicznej;
+      - DrawSword (brak pochwy);
+      - PlantedOneHand w przywołaniu.
+    - **Zamiast tego:**
+      - Meshy Chair Sit Idle oraz Sit to Stand / Stand to Sit (Animation Library na rigu DSM, 9 kredytów);
+      - great sword blocking;
+      - chód ×1,6;
+      - przywołanie z mieczem w dłoni.
+  - `WeaponGrip`:
+    - `plantHandLock`: dłoń niesie miecz przy wbijaniu i podnoszeniu;
+    - `plantFollowKnees`: miecz wbity przy kolanach, osiągalny na siedząco;
+    - osobne przesunięcia dla trybów Planted i PlantedOneHand: przy przemowie miecz stoi obok dłoni głównej, a twarz pozostaje czytelna;
+    - `Snap()` przy cięciu.
+  - Status: IMPLEMENTED · ART REVIEW REQUIRED. Bieg zastąpiony ciężkim chodem to propozycja do decyzji GD.
