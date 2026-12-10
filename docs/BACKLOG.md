@@ -185,7 +185,7 @@ Zrobione (ART REVIEW REQUIRED):
 
 Do zrobienia:
 1. [U09-NIGHT] Właściciel potwierdza warunki licencji Meshy dla publicznego repo. Do tego czasu binaria są lokalne.
-2. [U09-NIGHT] NEEDS_CLOTH_SEPARATION: LDR-HELF, LDR-WELF, LDR-UNDEAD, CRYPT-002, CRYPT-004, ARM-SHOULDERS. Szaty bohaterów jako osobne siatki z Cloth.
+2. [U09-NIGHT] NEEDS_CLOTH_SEPARATION: LDR-HELF, LDR-WELF, LDR-UNDEAD, CRYPT-002, CRYPT-004, CRYPT-007 (długa szata z ref6), ARM-SHOULDERS. Szaty bohaterów jako osobne siatki z Cloth.
 3. [U09-NIGHT] Rig: upiór (lokalny rig w Blenderze), kości skrzydeł gargulca, palce przywódców niepełne (0–30 kości).
 4. [U09-NIGHT] Sockety broni zbrojowni na przywódcach i bohaterach: Grip, IK dwuręczny. Kontrolery per rasa.
 5. [U09-NIGHT] Death Sovereign: ostrze (prefab, sockety, chwyt, odkładanie i podnoszenie, puszczenie przy śmierci), siatka sim peleryny i zapięcia, LOD1–3, testy B–G, scena tronowa z dubbingiem B PL/EN, strojenie materiału DSM (zbyt srebrny).

@@ -19,9 +19,38 @@
 - `f141b52` (11: audyt animacji, AvatarTPose dla DS, decyzje właściciela);
 - `5184af7` (12: peleryna V3 A/B, usunięty blok między nogami, rig v3);
 - `7bcb92a` (13: Animation Factory, animacje DS V2, chwyt miecza ze szkieletu źródłowego);
-- checkpoint 14: korekta siatki DS, ciało v4 i peleryna V4 (hash w `git log`).
+- `663b327` (14: korekta siatki DS, ciało v4 i peleryna V4);
+- `e89d9fe` (15: Character Factory V2, DSN v1);
+- `028d7d3` (16: Meshy, przywódcy i Crypt Lords z rigiem, stwory);
+- `cc61a86` (17: zbrojownia i drużyna Meshy, neutralne światło);
+- checkpoint 18: Void Lord, raport nocny, hook paczki (hash w `git log`).
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
+
+## NOCNA PRODUKCJA MESHY (10.12.2026, checkpointy 16–18)
+- **Zakres:** Meshy Premium przez MCP w ramach kredytów subskrypcji (bez doładowań, bez płatnego API poza abonamentem). Każde zadanie trafia do `reports/U09/data/meshy/meshy_ledger.jsonl`.
+- **Wynik:** 55 assetów, wszystkie ART REVIEW REQUIRED, bez ACCEPT_ART.
+  - Przywódcy ras: 12 (`LDR-*`).
+  - Crypt Lords: CRYPT-002..007, w tym Void Lord z ref6.
+  - Stwory: 12 (`CRE-*`).
+  - Zbrojownia: 17 rekwizytów (`ARM-*`).
+  - Drużyna U08 jako bohaterowie Meshy: 5 (`HERO-*`).
+  - Stan w Unity: zobacz `reports/U09/data/night/NIGHT_PRODUCTION_RESULTS.json` i `ASSET_MANIFEST.csv`.
+- **Potoki:**
+  - Postacie: referencje nano-banana-pro (przód i tył, T-pose, bez broni i długiej tkaniny) → `multi_image_to_3d` meshy-7 PBR → `check_rigging` → `rig_model` (mixamo, palce) → `tools/blender/u09_meshy_rig_extract.py` → `tools/unity/u09/U09LDR.cs` (`ImportKind`).
+  - Rekwizyty: `image_to_3d` meshy-7.1 + tekstura meshy-7 → `tools/unity/u09/U09ARM.cs`.
+- **Licencja:** wyniki Meshy nie są CC0. Źródła są w `.local/meshy/`, a binaria w Unity są w gitignore (`Art|Prefabs/Characters/{Leaders,Creatures,Heroes}`, `Art|Prefabs/Equipment/U09`). Warunki komercyjne sprawdza właściciel.
+- **Raport nocny:**
+  - `python tools/meshy/night_production_data.py U09` tworzy `reports/U09/data/night/*`;
+  - `python tools/meshy/night_report.py U09` tworzy samodzielny HTML w `reports/U09/review/night/`;
+  - `report_intel` kopiuje oba wyniki do paczki REVIEW.
+- **Do zrobienia (backlog):**
+  - separacja szat i peleryn jako osobnych siatek Cloth (LDR-HELF/WELF/UNDEAD, CRYPT-002/004/007, ARM-SHOULDERS);
+  - sockety broni;
+  - integracja ostrza i peleryny DS z ciałem Meshy;
+  - rig wraitha;
+  - skrzydła gargulca;
+  - palce TANK (kości bez nazw).
 
 ## Zrobione w U09
 - **Necropolis Kit i biblioteka kamienia CC0:**
@@ -273,7 +302,10 @@
   - `art/manifest.json` (U08-DS-*, U08-ENV-*, U08-HERO-*: art_review_required);
   - ART, BACKLOG, DECISIONS, ART_PIPELINE_AUDIT_U08, RACE_AUDIT_U08, CHANGELOG.
 
-## Testy (rzeczywiste, 09.12.2026)
+## Testy (rzeczywiste, 09–10.12.2026)
+- Checkpoint 18 (`tools/test-unity.ps1`, 10.12 02:00 UTC, czysta scena): edytor, kompilacja i konsola PASS; **EditMode 98/98**; **PlayMode 7/7**; 0 błędów konsoli.
+- Nocna produkcja: import Meshy w Unity. Każdy Avatar Humanoid valid (wyniki w ledgerze). Nagrania Play Mode dla przywódców, stworów, drużyny i ciała DS. Odbiór artystyczny NOT RUN (właściciel).
+- Raport: `python tools/report_intel.py U09 --all` → REVIEW.zip 40,4 MB (404 pliki) i _VIDEOS.zip 494 MB (29 plików). Obie paczki PASS (CRC, SHA-256, odnośniki).
 - Checkpoint 14 (`tools/test-unity.ps1`, 18:57 UTC): edytor, kompilacja i konsola PASS; **EditMode 98/98**; **PlayMode 7/7**; 0 błędów konsoli.
 - Wcześniej (U08): EditMode 97/97; PlayMode 5/5.
 - Build gracza Windows dev, 2 sceny U08: Succeeded, 105 s, 699 MB, 0 błędów.

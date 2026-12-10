@@ -32,7 +32,7 @@ def group(a):
 UNITY = {  # final in-engine state after the night (verified by U09LDR import results / Play Mode recordings)
     **{a: 'UNITY_ANIMATED' for a in ['LDR-HUMAN', 'LDR-DWARF', 'LDR-GNOME', 'LDR-HELF', 'LDR-WELF', 'LDR-WEREWOLF', 'LDR-ORC', 'LDR-TROLL',
                                       'LDR-GOBLIN', 'LDR-OGRE', 'LDR-UNDEAD', 'CRYPT-003', 'CRYPT-004']},
-    **{a: 'UNITY_IMPORTED' for a in ['LDR-BULLKIN', 'CRYPT-002', 'CRYPT-005', 'CRYPT-006']},
+    **{a: 'UNITY_IMPORTED' for a in ['LDR-BULLKIN', 'CRYPT-002', 'CRYPT-005', 'CRYPT-006', 'CRYPT-007']},
     **{a: 'UNITY_ANIMATED' for a in ['CRE-SKEL-SWORD', 'CRE-SKEL-ARCHER', 'CRE-GHOUL', 'CRE-NECROMANCER', 'CRE-UNDEAD-GUARD', 'CRE-ARMORED-ELITE',
                                       'CRE-FROST-KNIGHT', 'CRE-GARGOYLE', 'CRE-STITCHED-BRUTE', 'CRE-ICE-CONSTRUCT']},
     **{a: 'UNITY_IMPORTED' for a in ['ARM-SWORD', 'ARM-AXE', 'ARM-HAMMER', 'ARM-DAGGER', 'ARM-BOW', 'ARM-ARCANE_STAFF', 'ARM-SHADOW_STAFF',
@@ -51,6 +51,7 @@ NOTES = {
     'ARM-CRYPT_SHIELD': 'ref retry (first ref was not a shield)', 'ARM-KINGDOM_SHIELD': 'heraldry adapted to griffin + crown, ivory/emerald/teal/gold',
     'HERO-TANK': 'U08 party tank re-coloured to Free Kingdoms (was blue/gold); ref v1 failed (4 arms); finger bones unnamed (not mapped)', 'HERO-HUNTER': 'skin changed from purple to natural (IP distance); rig without fingers',
     'HERO-MAGE': 'long robe removed; robe/cloth as separate mesh later', 'HERO-HEALER': 'tunic shortened', 'HERO-ROGUE': 'sash removed; hood lost in ref',
+    'CRYPT-007': 'Void Lord from GD ref6; long robe removed (robe = separate Cloth mesh later)',
     'LDR-BULLKIN': 'IP: use the name Bullkin only', 'LDR-WEREWOLF': 'IP: use the name Werewolf only',
 }
 rows = []

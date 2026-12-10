@@ -24,6 +24,8 @@ Jeden generator, jedne dane: `reports/<Uxx>/intel/*.json` oraz dane automatyczne
 - tworzy `exports/review/DUNGEON_SOVEREIGN_<Uxx>_REVIEW.zip` i go weryfikuje (CRC, SHA-256, odnośniki, prywatne dane);
 - aktualizuje `reports/history/` (migawka sprintu i statystyki kumulatywne).
 
+Raporty specjalne mają własne generatory: na przykład nocna produkcja Meshy przez `python tools/meshy/night_production_data.py <Uxx>` i `python tools/meshy/night_report.py <Uxx>`. Wynik w `reports/<Uxx>/review/night/*.html` i `data/night/` trafia do paczki przez `report_intel`. Generatory uruchom przed `report_intel`.
+
 Raport pośredni oznaczaj w `intel/summary.json` polem `"report_stage": "INTERIM / IN PROGRESS"` (albo `--stage`). Koszty odśwież przed raportem: `python tools/cost_tracking/cost_report.py --current <Uxx>`.
 
 ## 4. Zasady, których nie wolno pominąć

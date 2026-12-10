@@ -1,0 +1,248 @@
+{
+ "date": "10.12.2026 (noc 09→10.12)",
+ "head": "cc61a86 (checkpoint 17) + checkpoint 18",
+ "tokens_pln": "U09 (Claude Opus) ≈ 596 PLN hipotetycznie wg cennika API przed nocą; aktualna wartość w sekcji kosztów raportu U09 (cost_report.py --current U09); faktyczny dodatkowy koszt API 0 PLN",
+ "split_comment": "Rzeczywisty rozkład odbiega od orientacyjnego: zbroje i broń dostały więcej (17 rekwizytów w jakości premium), legendy mniej, bo ze 100 GD-referencji gotowe do produkcji były tylko te, które dało się wyciąć czytelnie. Pozostałe ~25% salda zostawiamy na poprawki po ocenie właściciela.",
+ "sections": [
+  {
+   "id": "night",
+   "title": "NIGHT PRODUCTION · podsumowanie",
+   "text": [
+    "Noc autonomicznej produkcji z Meshy Premium (multi-view, meshy-7/7.1 PBR, remesh, rig). Wszystko w jednym kierunku artystycznym (heroic dark fantasy) z referencjami właściciela jako konceptami, nie jako grafiką zatwierdzoną.",
+    "Wynik: 12 przywódców ras, 6 Lordów Krypty (002–007), 11 stworów nekropolii (+ upiór jako model bez rigu), 17 broni/tarcz/zbroi i 5 bohaterów drużyny w Unity URP z awatarami Humanoid; nagrania Play Mode; plansze GD ref | Meshy | Unity; ledger każdego zadania Meshy zgodny z saldem co do kredytu."
+   ],
+   "bullets": [
+    "Unity: prefaby w Prefabs/Characters/{Leaders,Creatures,Heroes} i Prefabs/Equipment/U09 (lokalnie; binaria Meshy w .gitignore do potwierdzenia licencji).",
+    "Testy techniczne: importy z rzeczywistymi wynikami (avatar valid/human, liczba kości palców, trójkąty); test-unity.ps1 — wynik w sekcji testów raportu U09.",
+    "Status artystyczny wszystkich assetów: ART REVIEW REQUIRED.",
+    "Nieaktualne blokery usunięte z raportu: brak biblioteki animacji, stary wybór peleryny, „rig DS nie rozpoczęty”."
+   ]
+  },
+  {
+   "id": "meshy",
+   "title": "MESHY FACTORY · potok i ledger",
+   "bullets": [
+    "Postaci: referencja przód + tył (nano-banana-pro, T-pose, bez broni/peleryny/długiej tkaniny) → multi_image_to_3d meshy-7 PBR → remesh 80–100k → check_rigging → rig_model (biped, Mixamo, palce) → Blender: ekstrakcja map 2K → Unity U09LDR (Humanoid, łańcuchy palców bez luk, URP Lit).",
+    "Rekwizyty: wycinek z biblioteki (×4) → image_to_image → image_to_3d meshy-7.1 + meshy-7 PBR, remesh 10–30k → Unity U09ARM (skala realna ESTIMATE, pivot u podstawy, punkt Grip ESTIMATE).",
+    "Ledger: reports/U09/data/meshy/meshy_ledger.jsonl (Asset ID, Task ID, referencja, model, parametry, koszt, status, QC); zestawienia: data/night/NIGHT_PRODUCTION_{QUEUE,RESULTS,COSTS}.json i ASSET_MANIFEST.csv.",
+    "Licencja: wyniki Meshy NIE są traktowane jako CC0; do potwierdzenia przez właściciela warunków komercyjnych i redystrybucji w publicznym repo binaria zostają lokalnie."
+   ]
+  },
+  {
+   "id": "ds",
+   "title": "DEATH SOVEREIGN · ciało Meshy w grze",
+   "text": [
+    "MESHY BODY / CAPE / FROSTBLADE = ACCEPT_ART_SOURCE (decyzja właściciela); nie generowano ich ponownie. Ciało Meshy (DSM) gra w Play Mode na kontrolerze AC_U09_DS_V2: idle, chód, bieg, ataki, czar, przywołanie, śmierć."
+   ],
+   "figures": [
+    {
+     "file": "reports/U09/review/meshy/ds/DSM_body_playmode_contact.jpg",
+     "caption": "DSM w Play Mode (arkusz kontaktowy). Uwaga QA: materiał zbyt srebrny/jasny – do strojenia."
+    },
+    {
+     "file": "reports/U09/review/meshy/ds/hp_vs_r150k_close.png",
+     "caption": "HP vs gameplay 150k – ta sama kamera i światło (zbliżenie)."
+    }
+   ],
+   "videos": [
+    {
+     "file": "reports/U09/review/meshy/ds/DSM_body_playmode.mp4",
+     "caption": "DSM_body_playmode.mp4"
+    }
+   ],
+   "bullets": [
+    "Otwarte: prefab ostrza (sockety, chwyt, odkładanie/podnoszenie, puszczenie przy śmierci), siatka sim peleryny + zapięcia, LOD1–3, testy B–G, scena tronowa z dubbingiem B PL/EN."
+   ]
+  },
+  {
+   "id": "leaders",
+   "title": "LEGENDARY LEADERS · przywódcy ras",
+   "assets_group": [
+    "LEGENDARY_LEADERS"
+   ],
+   "figures": [
+    {
+     "file": "reports/U09/review/meshy/leaders/lineup_v4_neutral_front.png",
+     "caption": "Lineup v4 (neutralne światło): baza U03F, 12 przywódców, Lordowie Krypty 002–006, DSM."
+    },
+    {
+     "file": "reports/U09/review/meshy/gd_compare/GD_COMPARE_LEADERS_A.png",
+     "caption": "GD ref | Meshy | Unity (A)"
+    },
+    {
+     "file": "reports/U09/review/meshy/gd_compare/GD_COMPARE_LEADERS_B.png",
+     "caption": "GD ref | Meshy | Unity (B)"
+    },
+    {
+     "file": "reports/U09/review/meshy/leaders/LEADERS_playmode_contact.jpg",
+     "caption": "Play Mode: idle → chód → bieg → atak → czar → trafienie → śmierć"
+    }
+   ],
+   "videos": [
+    {
+     "file": "reports/U09/review/meshy/leaders/LEADERS_playmode.mp4",
+     "caption": "LEADERS_playmode.mp4"
+    }
+   ]
+  },
+  {
+   "id": "crypt",
+   "title": "CRYPT LORDS",
+   "assets_group": [
+    "CRYPT_LORDS"
+   ],
+   "text": [
+    "CRYPT-002…007 w Unity. CRYPT-007 (Void Lord) powstał z konceptu ref6 (plansza GD przywódców): referencja przód i tył (nano-banana-pro), multi_image_to_3d meshy-7, rig mixamo z palcami (100k tri, 66 kości), Avatar Humanoid z 30 kośćmi palców, 54 kredyty. Długa szata z konceptu została zdjęta; wróci jako osobna siatka Cloth (backlog). CRYPT-005 wymagał ponownego rigu bez palców (rig z palcami zgubił kości ramion). Szaty CRYPT-002/004/007: NEEDS_CLOTH_SEPARATION."
+   ],
+   "figures": [
+    {
+     "file": "reports/U09/review/meshy/leaders/crypt_v2_neutral_front.png",
+     "caption": "Crypt Lords w Unity, neutralne światło: HumanMale, CRYPT-002…007, DS (Meshy)"
+    },
+    {
+     "file": "reports/U09/review/meshy/leaders/crypt_v2_neutral_06_PF_U09_CRYPT_007.png",
+     "caption": "CRYPT-007 Void Lord, zbliżenie w Unity"
+    },
+    {
+     "file": ".local/meshy/leaders/refs/_crypt007_pair.jpg",
+     "caption": "CRYPT-007: referencja produkcyjna przód/tył"
+    }
+   ]
+  },
+  {
+   "id": "heroes",
+   "title": "HERO FACTORY · drużyna",
+   "assets_group": [
+    "HERO_FACTORY"
+   ],
+   "text": [
+    "Drużyna U08 (PARTY-U08 ACCEPT_BASE) przerobiona na Meshy premium z zachowaniem tożsamości. Adaptacje: tank z niebiesko-złotego na paletę Wolnych Królestw (gryf), łowca z fioletowej skóry na naturalną (dystans IP), długie tkaniny usunięte z ciała (osobne siatki później). Ref tanka v1 odrzucony (cztery ręce)."
+   ],
+   "figures": [
+    {
+     "file": "reports/U09/review/meshy/leaders/heroes_v2_neutral_front.png",
+     "caption": "Drużyna w Unity, neutralne światło (z bazą U03F i DSM dla skali)."
+    },
+    {
+     "file": "reports/U09/review/meshy/gd_compare/GD_COMPARE_HEROES.png",
+     "caption": "U08 | ref U09 | Meshy | Unity",
+     "w": 1400
+    },
+    {
+     "file": "reports/U09/review/meshy/leaders/HEROES_playmode_contact.jpg",
+     "caption": "Play Mode drużyny"
+    }
+   ],
+   "videos": [
+    {
+     "file": "reports/U09/review/meshy/leaders/HEROES_playmode.mp4",
+     "caption": "HEROES_playmode.mp4"
+    }
+   ]
+  },
+  {
+   "id": "armory",
+   "title": "ARMOR AND WEAPONS · zbrojownia",
+   "assets_group": [
+    "ARMORY"
+   ],
+   "text": [
+    "17 przedmiotów z planszy B biblioteki (08_WEAPONS_AND_ARMOR). Tarcza Królestw: lew na niebiesko-złotym → gryf + korona (kość słoniowa/szmaragd/morski/złoto). Tarcza Krypty v1 odrzucona (nie była tarczą)."
+   ],
+   "figures": [
+    {
+     "file": "reports/U09/review/meshy/armory/armory_v1_front.png",
+     "caption": "Zbrojownia w Unity obok bazy U03F (skala realna, ESTIMATE)."
+    },
+    {
+     "file": "reports/U09/review/meshy/armory/armory_v1_closeups.jpg",
+     "caption": "Zbliżenia 3/4"
+    },
+    {
+     "file": ".local/meshy/refs/armory/_ref_board.jpg",
+     "caption": "Referencje produkcyjne (image_to_image)",
+     "w": 1400
+    }
+   ]
+  },
+  {
+   "id": "creatures",
+   "title": "CREATURE FACTORY · nekropolia",
+   "assets_group": [
+    "CREATURES"
+   ],
+   "figures": [
+    {
+     "file": "reports/U09/review/meshy/leaders/creatures_v2_neutral_front.png",
+     "caption": "11 stworów w Unity (neutralne światło)"
+    },
+    {
+     "file": "reports/U09/review/meshy/gd_compare/GD_COMPARE_CREATURES_A.png",
+     "caption": "biblioteka | ref | Meshy | Unity (A)"
+    },
+    {
+     "file": "reports/U09/review/meshy/gd_compare/GD_COMPARE_CREATURES_B.png",
+     "caption": "(B)"
+    },
+    {
+     "file": "reports/U09/review/meshy/leaders/CREATURES_playmode_contact.jpg",
+     "caption": "Play Mode stworów"
+    }
+   ],
+   "videos": [
+    {
+     "file": "reports/U09/review/meshy/leaders/CREATURES_playmode.mp4",
+     "caption": "CREATURES_playmode.mp4"
+    }
+   ],
+   "bullets": [
+    "Upiór: check_rigging = unsupported body → MODEL_READY, rig lokalny w backlogu.",
+    "Gargulec: skrzydła bez kości (rig biped).",
+    "Kamienny konstrukt: ponowny rig bez palców."
+   ]
+  },
+  {
+   "id": "arch",
+   "title": "ARCHITECTURE · monumenty",
+   "text": [
+    "W tej nocy nie generowano monumentów GD-ENV-001..004 w Meshy: istniejące moduły U08 (posąg króla, tron, brama, filary – TRELLIS) czekają na ocenę właściciela, a budżet poszedł w postaci i wyposażenie. Status: NOT STARTED (nocą)."
+   ]
+  },
+  {
+   "id": "qa",
+   "title": "QA · nieudane próby i znane problemy",
+   "bullets": [
+    "Światło: rim U08 (niebieski) zniekształcał kolory Meshy → opcja neutralnego światła w lineupach (przed/po poniżej). Materiały nie zmienione.",
+    "Ref tanka v1: cztery ręce → ponowienie z jawnym ograniczeniem anatomii.",
+    "Ref tarczy Krypty v1: czaszka na czarnej plamie → ponowienie z kształtu tarczy Królestw.",
+    "Rigi z palcami: CRYPT-005 i CRE-STONE-CONSTRUCT bez kości ramion → rig bez palców; tank: palce bez nazw (Bone_0xx), niezmapowane; łowca bez palców.",
+    "Zrośnięte tkaniny (NEEDS_CLOTH_SEPARATION): LDR-HELF, LDR-WELF, LDR-UNDEAD, CRYPT-002, CRYPT-004, ARM-SHOULDERS.",
+    "Ostatnie 6 błędów konsoli z nieudanego importu (CRYPT-005/STONE, „Required human bone LeftHand not found”) dotyczą starych FBX zastąpionych ponownym rigiem."
+   ],
+   "figures": [
+    {
+     "file": "reports/U09/review/meshy/leaders/heroes_light_before_after.jpg",
+     "caption": "Przed/po: zimny rim vs neutralny (ta sama kamera)"
+    },
+    {
+     "file": ".local/meshy/heroes/refs/HERO-TANK_front_v1_FAIL4ARMS.png",
+     "caption": "Nieudana próba: ref tanka v1",
+     "w": 600
+    },
+    {
+     "file": ".local/meshy/refs/armory/REF_crypt_shield.png",
+     "caption": "Nieudana próba: tarcza Krypty v1",
+     "w": 600
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "title": "DECYZJE I NASTĘPNE KROKI",
+   "bullets": [
+    "Do decyzji właściciela: (1) warunki licencji Meshy dla publicznego repo; (2) ocena artystyczna przywódców, Lordów, stworów, zbrojowni i drużyny (ACCEPT_ART / REVISE); (3) czy Void Lord ma długą szatę jako osobny element Cloth.",
+    "Następnie: oddzielenie tkanin (6), sockety broni na przywódcach/bohaterach, integracja ostrza i peleryny DS, scena tronowa, kontrolery per rasa, bramka geometrii A–D."
+   ]
+  }
+ ]
+}

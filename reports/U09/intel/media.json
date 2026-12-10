@@ -850,5 +850,17 @@
     "cat": "failed_attempts",
     "title": "NIGHT · nieudana próba: ref tarczy Krypty v1 (nie jest tarczą)",
     "note": "odrzucony, ponowiony z referencji tarczy Królestw"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/crypt_v2_neutral_front.png",
+    "cat": "characters",
+    "title": "NIGHT · Crypt Lords CRYPT-002…007 w Unity, neutralne światło",
+    "note": "Meshy multi-view + rig mixamo z palcami; ART REVIEW REQUIRED"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/crypt_v2_neutral_06_PF_U09_CRYPT_007.png",
+    "cat": "characters",
+    "title": "NIGHT · CRYPT-007 Void Lord w Unity (z ref6)",
+    "note": "Meshy multi-view + rig mixamo z palcami; ART REVIEW REQUIRED"
   }
 ]

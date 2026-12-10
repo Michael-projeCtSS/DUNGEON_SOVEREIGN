@@ -41,16 +41,24 @@
    "plan": "premium",
    "downloads": "unlimited",
    "note": "after hero factory (5 heroes); 3100-777=2323 = credits logged"
+  },
+  {
+   "utc": "2026-12-10T06:21:00Z",
+   "op": "balance",
+   "balance": 723,
+   "plan": "premium",
+   "downloads": "unlimited",
+   "note": "after CRYPT-007 Void Lord (54 credits); 3100-723=2377 = credits logged"
   }
  ],
- "credits_logged_total": 2323,
+ "credits_logged_total": 2377,
  "credits_by_operation": {
   "remesh_model": 160,
   "image_to_3d": 975,
-  "multi_image_to_3d": 600,
-  "check_rigging": 21,
-  "rig_model": 170,
-  "image_to_image": 369,
+  "multi_image_to_3d": 630,
+  "check_rigging": 22,
+  "rig_model": 175,
+  "image_to_image": 387,
   "text_to_image": 9,
   "qc_fail": 10,
   "qc": 9
@@ -58,14 +66,14 @@
  "credits_by_group": {
   "DEATH_SOVEREIGN": 21,
   "LEGENDARY_LEADERS": 526,
-  "CRYPT_LORDS": 230,
+  "CRYPT_LORDS": 284,
   "CREATURES": 585,
   "OTHER": 10,
   "ARMORY": 672,
   "HERO_FACTORY": 279
  },
  "balance_start": 3100,
- "balance_last": 777,
- "balance_delta": 2323,
+ "balance_last": 723,
+ "balance_delta": 2377,
  "note": "balance_delta can exceed credits_logged_total: early-night tasks (pilot, DS remeshes) logged before per-task cost fields; the Meshy balance is authoritative. Subscription price: NOT AVAILABLE (not invented). Actual extra API cost: 0 PLN."
 }

@@ -682,6 +682,13 @@ def main():
     for name in ('HANDOFF.md', 'SESSION_BOOTSTRAP.md'):
         if (ROOT / name).exists():
             (pkg / name).write_text(scrub((ROOT / name).read_text(encoding='utf-8')), encoding='utf-8')
+    # special standalone reports (e.g. night production) and their data, built by dedicated generators
+    for f in sorted((base / 'review' / 'night').glob('*.html')):
+        (pkg / f.name).write_text(scrub(f.read_text(encoding='utf-8')), encoding='utf-8')
+    for f in sorted((base / 'data' / 'night').glob('*')):
+        if f.is_file():
+            (D / 'night').mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, D / 'night' / f.name)
 
     # ---------- aggregates
     per_sprint = list((costs.get('per_sprint_pln') or {}).items())

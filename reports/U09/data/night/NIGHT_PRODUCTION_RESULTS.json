@@ -410,6 +410,18 @@
    "licence": "Meshy Premium output - commercial terms to be verified by owner; NOT assumed CC0; binaries local-only (gitignored)"
   },
   {
+   "asset_id": "CRYPT-007",
+   "group": "CRYPT_LORDS",
+   "status": "UNITY_IMPORTED",
+   "art_status": "ART REVIEW REQUIRED",
+   "credits": 54,
+   "tasks": 7,
+   "last_task": "01a25dae-209d-7676-8a01-2f657dc84d0e",
+   "note": "Void Lord from GD ref6; long robe removed (robe = separate Cloth mesh later)",
+   "unity_prefab": "Prefabs/Characters/Leaders/PF_U09_CRYPT_007.prefab",
+   "licence": "Meshy Premium output - commercial terms to be verified by owner; NOT assumed CC0; binaries local-only (gitignored)"
+  },
+  {
    "asset_id": "DS_BODY",
    "group": "DEATH_SOVEREIGN",
    "status": "SOURCE_ONLY",
@@ -652,7 +664,7 @@
  ],
  "counts": {
   "UNITY_ANIMATED": 23,
-  "UNITY_IMPORTED": 27,
+  "UNITY_IMPORTED": 28,
   "MODEL_READY": 1,
   "SOURCE_ONLY": 3
  }
