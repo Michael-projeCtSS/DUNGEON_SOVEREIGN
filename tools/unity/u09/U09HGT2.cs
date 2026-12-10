@@ -84,11 +84,12 @@ public static class U09HGT2
     foreach (var m in rows.Where(r => r.ok))
     {
       if (Bare(m) || m.headJoint <= 0) { m.anat = m.meshTop; m.method = m.headJoint <= 0 ? "MESH (no humanoid head)" : "MESH"; continue; }
-      var same = rows.Where(r => Bare(r) && r.c.race == m.c.race && m.c.race != "").Select(r => r.meshTop / r.headJoint).OrderBy(x => x).ToList();
+      string kr = string.IsNullOrEmpty(m.c.estimate_race) ? m.c.race : m.c.estimate_race;   // CP024: e.g. DS uses bare-headed humans
+      var same = rows.Where(r => Bare(r) && r.c.race == kr && kr != "").Select(r => r.meshTop / r.headJoint).OrderBy(x => x).ToList();
       m.k = same.Count > 0 ? same[same.Count / 2] : kAll;
       // CP023: an estimate can never exceed the measured top of the body mesh in the head column (BASE-Minotaur came out above its own visual height)
       m.anat = Mathf.Min(m.headJoint * m.k, m.meshTop);
-      m.method = $"ESTIMATE head joint x {m.k:0.000} ({(same.Count > 0 ? "race " + m.c.race + " n=" + same.Count : "all bare-headed n=" + all.Count)}); headgear {m.c.headgear}";
+      m.method = $"ESTIMATE head joint x {m.k:0.000} ({(same.Count > 0 ? "race " + kr + " n=" + same.Count : "all bare-headed n=" + all.Count)}); headgear {m.c.headgear}";
     }
     var log = new StringBuilder();
     foreach (var m in rows.Where(r => r.ok && r.anat > 0))
@@ -96,7 +97,7 @@ public static class U09HGT2
       m.newScale = m.scale * m.target / m.anat;
       bool need = Mathf.Abs(m.anat / m.target - 1) > tolerance;
       // CP023: no automatic rescale from a weak estimate (generic k over all races) or of the 3 m boss (scale approved with its cape and throne)
-      bool weak = m.method.Contains("all bare-headed"); bool boss = m.c.kind == "boss";
+      bool weak = m.method.Contains("all bare-headed"); bool boss = m.c.kind == "boss" && string.IsNullOrEmpty(m.c.estimate_race);  // CP024: GD fixed DS at 3,00 m anatomical
       if (apply && need && !m.c.locked && !weak && !boss)
       {
         var root = PrefabUtility.LoadPrefabContents(m.c.prefab);
@@ -109,13 +110,14 @@ public static class U09HGT2
       else if (need && weak) m.note += "ESTIMATE (generic k): not rescaled, needs a bare-head reference; ";
       else if (!need) m.newScale = m.scale;
     }
-    var csv = new StringBuilder("id,kind,race,sex,headgear,target_m,anatomical_m,dev_pct,visual_m,head_joint_m,method,scale_before,scale_after,locked,note\n");
+    var csv = new StringBuilder("id,kind,race,sex,headgear,target_m,anatomical_m,dev_pct,visual_m,head_joint_m,method,scale_before,scale_after,locked,status,note\n");
     var js = new List<string>();
     foreach (var m in rows)
     {
       float dev = m.anat > 0 ? (m.anat / m.target - 1) * 100 : 0;
-      csv.Append($"{m.c.id},{m.c.kind},{m.c.race},{m.c.sex},{m.c.headgear},{F(m.target)},{F(m.anat)},{dev.ToString("0.0", IC)},{F(m.visual)},{F(m.headJoint)},\"{m.method}\",{F(m.scale)},{F(m.newScale)},{m.c.locked},\"{m.note}\"\n");
-      js.Add($"{{\"id\":\"{m.c.id}\",\"kind\":\"{m.c.kind}\",\"race\":\"{m.c.race}\",\"sex\":\"{m.c.sex}\",\"headgear\":\"{m.c.headgear}\",\"target_m\":{F(m.target)},\"anatomical_m\":{F(m.anat)},\"dev_pct\":{dev.ToString("0.0", IC)},\"visual_m\":{F(m.visual)},\"head_joint_m\":{F(m.headJoint)},\"method\":\"{m.method}\",\"scale_before\":{F(m.scale)},\"scale_after\":{F(m.newScale)},\"locked\":{(m.c.locked ? "true" : "false")},\"note\":\"{m.note}\"}}");
+      string st = !m.ok ? "NOT AVAILABLE" : m.c.locked ? "LOCKED" : Mathf.Abs(dev) <= tolerance * 100 + 0.05f ? (m.method.StartsWith("ESTIMATE") ? "PASS (ESTIMATE)" : "PASS") : m.method.Contains("all bare-headed") ? "ESTIMATE (needs bare-head reference)" : "FAIL";
+      csv.Append($"{m.c.id},{m.c.kind},{m.c.race},{m.c.sex},{m.c.headgear},{F(m.target)},{F(m.anat)},{dev.ToString("0.0", IC)},{F(m.visual)},{F(m.headJoint)},\"{m.method}\",{F(m.scale)},{F(m.newScale)},{m.c.locked},{st},\"{m.note}\"\n");
+      js.Add($"{{\"id\":\"{m.c.id}\",\"kind\":\"{m.c.kind}\",\"race\":\"{m.c.race}\",\"sex\":\"{m.c.sex}\",\"headgear\":\"{m.c.headgear}\",\"target_m\":{F(m.target)},\"anatomical_m\":{F(m.anat)},\"dev_pct\":{dev.ToString("0.0", IC)},\"visual_m\":{F(m.visual)},\"head_joint_m\":{F(m.headJoint)},\"method\":\"{m.method}\",\"scale_before\":{F(m.scale)},\"scale_after\":{F(m.newScale)},\"locked\":{(m.c.locked ? "true" : "false")},\"status\":\"{st}\",\"note\":\"{m.note}\"}}");
       log.Append($"{m.c.id,-20} {m.c.headgear,-8} target {m.target:0.00} anat {m.anat:0.000} ({(m.anat > 0 ? (m.anat / m.target - 1) * 100 : 0):+0.0;-0.0}%) visual {m.visual:0.000} {m.method} {m.note}\n");
     }
     File.WriteAllText(outBase + ".csv", csv.ToString());

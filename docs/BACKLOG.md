@@ -264,3 +264,13 @@ Standard: `docs/CHARACTER_GEOMETRY_STANDARD.md` (sekcja EQ). Audyt: `tools/blend
 5. **P1 · audyt i przebudowa bazowych modeli ras (obie płcie)** do standardu produkcyjnego: najpierw kilka ras, potem skalowanie.
 6. **P2 · CRE-GARGOYLE:** fałszywe wykrycie „stawu przy szyi” w bramce po przeniesieniu stawu (do korekty heurystyki).
 
+
+### U09 CP024 · modularny bohater (GD REVIEW CP023)
+- [x] DS 3,00 m anatomicznie + weryfikacja tronu, IK, peleryny, miecza, intro (NavMesh nie dotyczy).
+- [x] Pomiar zapisanych prefabów, płeć przywódczyń, uczciwy audyt bramki v3.
+- [x] HERO-TANK-B MOD: ciało bazowe + 15 części, maska, `ModularOutfit`, Jaw/oczy, trzy stany, wideo ruchu z zamianą części.
+- [ ] HERO-TANK-B MOD: dopasowanie hełmu SM_HERO_TANK_HELM do nowej głowy (HeadgearMount), broda jako właściwa siatka (obecnie poszarpany brzeg), szczelina naramiennik–kołnierz przy opuszczonym ramieniu, nacięcie pod pachą (maska), cienkie płetwy na końcach kołnierza.
+- [ ] LOD dla postaci modularnej (116k trójkątów łącznie, ciało 60k) i atlas materiałów.
+- [ ] Chwyt broni przez `WeaponGrip` (obecnie dopasowanie statyczne w pozie T).
+- [ ] 13 odrzuconych głów (Blender), lip-sync na kościach Jaw, biblioteki animacji per archetyp.
+- [ ] Zastosować pipeline modularny do kolejnych bohaterów (9 klas) i przywódców.

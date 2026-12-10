@@ -13,7 +13,7 @@ namespace DungeonSovereign.Characters
     public class RaceHeightTable
     {
         [Serializable] public class Race { public string id, display, roster; public float male_m, female_m; }
-        [Serializable] public class Character { public string id, prefab, race, sex, kind, headgear, note; public float deviation_m, fixed_m; public bool locked; }
+        [Serializable] public class Character { public string id, prefab, race, sex, kind, headgear, note, estimate_race; public float deviation_m, fixed_m; public bool locked; }
 
         public string schema, unit, decided;
         public List<Race> races = new();

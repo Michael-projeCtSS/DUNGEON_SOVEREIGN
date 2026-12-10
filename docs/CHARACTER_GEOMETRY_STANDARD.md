@@ -256,6 +256,17 @@ Każda nowa postać mówiąca (bohaterowie, przywódcy, bossowie, NPC z dialogie
   - hełm z zasłoną twarzy wymaga wariantu bez zasłony do dialogów.
 - **Kontrola:** audyt `RigStrain` dla pasma twarzy, nagranie z bliska z otwieraniem szczęki i mrugnięciem, BEFORE/AFTER.
 
+### Modularny bohater: separacja wyposażenia (od U09 CP024, GD REVIEW CP023 P0)
+Wzorzec: HERO-TANK-B (`tools/blender/u09_modular_hero.py`, Unity `AgentScripts/U09MOD.cs` → kopia `tools/unity/u09/U09MOD.cs`, runtime `ModularOutfit`).
+- **Pełna anatomia pod pancerzem.** Osobne ciało bazowe (Meshy z tej samej referencji twarzy, bez zbroi: skóra, koszula, spodnie, buty) na tym samym szkielecie mixamo co strój. Strój nie jest „narzucany”: każda część jest osobną siatką z własnymi wagami.
+- **Segmentacja stroju (Blender).** Najpierw spaw szwów UV (`remove_doubles`, UV per pętla zostają), dopiero potem decymacja; decymacja rozciętej siatki rozrywa szwy w kolce. Etykieta wierzchołka z kości dominującej i odległości od skóry, wygładzanie większościowe na grafie krawędzi, scalanie małych wysp (< 250 wierzchołków). Naramiennik wyznacza geometria wokół stawu ramienia (kopuła, powłoka zewnętrzna > 5 cm od skóry), a granica napierśnik/naramiennik biegnie po złotym obszyciu (mapa metallic, region growing z barierą na obszyciu kołnierza). Wyspy ścian < 40 i odpryski < 12 ścian są scalane lub usuwane.
+- **Klasy wag.** RIGID: płyty jednolicie na 1–2 kości (napierśnik Spine1/Spine2, naramiennik Shoulder 0,55 / Arm 0,45, karwasz ForeArm); płyty zawiasowe (fartuch, nagolenniki z kolanem); SKINNED: kolczuga i nogawice przez transfer wag z ciała, rękawice i trzewiki z wagami źródła. Metal dostaje rant (Solidify 4 mm).
+- **Maska ciała.** Każda ściana ciała zakryta przez część (promień ≤ 6 cm na zewnątrz lub skóra wystająca ≤ 5 cm przez część) trafia do slotu `BODY__<część>`. Maska jest erodowana o 3 pierścienie ścian od widocznego ciała, bo w ruchu skóra przesuwa się pod sztywną płytą (maska równo z krawędzią płyty otwiera dziury). `ModularOutfit` przy każdej zmianie składa widoczne ciało w jeden submesh (jedno wywołanie rysowania) na własnej kopii siatki; asset źródłowy pozostaje nietknięty.
+- **Kolejność submeshy w Unity** wynika z pierwszego użycia materiału w FBX, nie z indeksu slotu. Import dopasowuje submesh do części po liczbie trójkątów (`parts.json → body_slots`) i stronie ciała; nie zakładamy kolejności.
+- **Postprocesor:** szkielet humanoidalny tylko dla nazw `*_Rig.fbx` w `Art/Characters/{Heroes,Leaders,Creatures,Unique}` (`CharacterArtPostprocessor`); inne nazwy importują się jako statyczne siatki.
+- **Twarz.** Kości `Jaw` (pivot 0,36 długości głowy nad stawem głowy) i `LeftEye`/`RightEye` (same kości; oczy malowane, bez gałek) zmapowane w awatarze Humanoid; dolna twarz ważona na Jaw. Broda to osobna siatka (Jaw 0,8 / Head 0,2).
+- **Dowody wymagane dla każdej postaci modularnej:** trzy stany (bez zbroi / częściowy / pełny) tą samą kamerą i światłem, zbliżenia barków w Play Mode (pozie animowanej, nie tylko w pozie bazowej, bo maska zawodzi dopiero w ruchu), wideo zakresu ruchu z zakładaniem, zdejmowaniem i zamianą części w trakcie gry.
+
 ### Narzędzia EQ
 | Narzędzie | Zastosowanie |
 |---|---|

@@ -202,12 +202,12 @@
    "id": "LDR-UNDEAD",
    "prefab": "Assets/DungeonSovereign/Prefabs/Characters/Leaders/PF_U09_LDR_UNDEAD.prefab",
    "race": "undead",
-   "sex": "m",
+   "sex": "f",
    "deviation_m": 0.0,
    "fixed_m": 0.0,
    "kind": "leader",
    "headgear": "metal",
-   "note": "przywódca rasy: wartość bazowa rasy (odchylenie indywidualne do decyzji GD)",
+   "note": "przywódca rasy: wartość bazowa rasy (odchylenie indywidualne do decyzji GD) · CP024: przywódczyni (płeć z referencji LDR-*_FRONT)",
    "locked": false
   },
   {
@@ -226,12 +226,12 @@
    "id": "LDR-TROLL",
    "prefab": "Assets/DungeonSovereign/Prefabs/Characters/Leaders/PF_U09_LDR_TROLL.prefab",
    "race": "troll",
-   "sex": "m",
+   "sex": "f",
    "deviation_m": 0.0,
    "fixed_m": 0.0,
    "kind": "leader",
    "headgear": "none",
-   "note": "przywódca rasy: wartość bazowa rasy (odchylenie indywidualne do decyzji GD)",
+   "note": "przywódca rasy: wartość bazowa rasy (odchylenie indywidualne do decyzji GD) · CP024: przywódczyni (płeć z referencji LDR-*_FRONT)",
    "locked": false
   },
   {
@@ -250,36 +250,36 @@
    "id": "LDR-HELF",
    "prefab": "Assets/DungeonSovereign/Prefabs/Characters/Leaders/PF_U09_LDR_HELF.prefab",
    "race": "high_elf",
-   "sex": "m",
+   "sex": "f",
    "deviation_m": 0.0,
    "fixed_m": 0.0,
    "kind": "leader",
    "headgear": "metal",
-   "note": "przywódca rasy: wartość bazowa rasy (odchylenie indywidualne do decyzji GD)",
+   "note": "przywódca rasy: wartość bazowa rasy (odchylenie indywidualne do decyzji GD) · CP024: przywódczyni (płeć z referencji LDR-*_FRONT)",
    "locked": false
   },
   {
    "id": "LDR-WELF",
    "prefab": "Assets/DungeonSovereign/Prefabs/Characters/Leaders/PF_U09_LDR_WELF.prefab",
    "race": "wood_elf",
-   "sex": "m",
+   "sex": "f",
    "deviation_m": 0.0,
    "fixed_m": 0.0,
    "kind": "leader",
    "headgear": "metal",
-   "note": "przywódca rasy: wartość bazowa rasy (odchylenie indywidualne do decyzji GD)",
+   "note": "przywódca rasy: wartość bazowa rasy (odchylenie indywidualne do decyzji GD) · CP024: przywódczyni (płeć z referencji LDR-*_FRONT)",
    "locked": false
   },
   {
    "id": "LDR-GOBLIN",
    "prefab": "Assets/DungeonSovereign/Prefabs/Characters/Leaders/PF_U09_LDR_GOBLIN.prefab",
    "race": "goblin",
-   "sex": "m",
+   "sex": "f",
    "deviation_m": 0.0,
    "fixed_m": 0.0,
    "kind": "leader",
    "headgear": "none",
-   "note": "przywódca rasy: wartość bazowa rasy; gogle leżą na czole, nie nad czaszką (pomiar MESH)",
+   "note": "przywódca rasy: wartość bazowa rasy; gogle leżą na czole, nie nad czaszką (pomiar MESH) · CP024: przywódczyni (płeć z referencji LDR-*_FRONT)",
    "locked": false
   },
   {
@@ -531,8 +531,9 @@
    "fixed_m": 3.0,
    "kind": "boss",
    "headgear": "metal",
-   "note": "Death Sovereign: 3-metrowy boss (GD)",
-   "locked": false
+   "note": "Death Sovereign: 3,00 m wzrostu anatomicznego bez korony (decyzja GD CP023); wysokość wizualna raportowana osobno; szacunek czubka czaszki ze stawu głowy wg proporcji ludzi bez nakrycia",
+   "locked": false,
+   "estimate_race": "human"
   },
   {
    "id": "BASE-DwarfFemale",

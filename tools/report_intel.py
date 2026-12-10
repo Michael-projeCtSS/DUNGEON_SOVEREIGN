@@ -854,7 +854,7 @@ def main():
         f'<div class="kpis">' + ''.join(f'<div class="kpi"><b>{v}</b><span>{html.escape(k)}</span></div>' for k, v in [
             ('checkpoint', esc(cpid or NA)), ('nowe materiały', len(newm)), ('koszt checkpointu', cp_cost_txt.split(' (')[0]),
             ('faktyczne API', f'{costs.get("actual_additional_api_pln", 0):,.2f} PLN')]) + '</div>'
-        + ''.join(f'<h3>{t}</h3>{lst(k)}' for k, t in [('done', 'Wykonano od poprzedniego checkpointu'), ('fixed', 'Naprawione błędy'),
+        + ''.join(f'<h3>{t}</h3>{lst(k)}' for k, t in [('done', 'Wykonano od poprzedniego checkpointu'), ('fixed', 'Naprawione błędy'), ('temporary', 'Tymczasowe (do wymiany)'),
                                                        ('new_problems', 'Nowo wykryte problemy'), ('regressions', 'Regresje i odrzucone próby'),
                                                        ('owner_decisions', 'Wymaga decyzji właściciela')])
         + f'<h3>Koszt ostatniego checkpointu</h3><p>{cp_cost_txt}. Sprint {S}: {f"{cur_cost:,.2f}" if isinstance(cur_cost, (int, float)) else NA} PLN, '
@@ -1039,7 +1039,7 @@ def main():
         v = latest.get(k)
         return md_list(v) if isinstance(v, list) else f'{v or NA}\n'
     doc('00_WHATS_NEW.md', f'Co nowego · {cpid or NA}', f'Aktualizacja {now}; poprzedni checkpoint {latest.get("previous") or NA}. LATEST ONLY: stan bieżący, historia w repozytorium raportów.\n\n'
-        + ''.join(f'## {t}\n{mlist(k)}\n' for k, t in [('done', 'Wykonano od poprzedniego checkpointu'), ('fixed', 'Naprawione błędy'), ('new_problems', 'Nowo wykryte problemy'),
+        + ''.join(f'## {t}\n{mlist(k)}\n' for k, t in [('done', 'Wykonano od poprzedniego checkpointu'), ('fixed', 'Naprawione błędy'), ('temporary', 'Tymczasowe (do wymiany)'), ('new_problems', 'Nowo wykryte problemy'),
                                                     ('regressions', 'Regresje i odrzucone próby'), ('owner_decisions', 'Wymaga decyzji właściciela')])
         + f'## Koszt ostatniego checkpointu\n{cp_cost_txt}. {latest.get("cost_note") or ""}\n\n## Następne zadania\n{mlist("next")}\n'
         + f'## Nowe modele, grafiki i nagrania ({len(newm)})\n' + ''.join(f'- [{m.get("title")}]({m.get("rel")}) — {m["cat"]}\n' for m in newm if m.get('rel')))
