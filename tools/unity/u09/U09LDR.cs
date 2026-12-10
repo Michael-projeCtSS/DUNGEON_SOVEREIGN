@@ -1,11 +1,11 @@
-using System.Collections.Generic; using System.IO; using System.Linq; using UnityEditor; using UnityEditor.SceneManagement; using UnityEngine; using UnityEngine.Rendering; using UnityEngine.Rendering.Universal;
+using System.Collections.Generic; using System.IO; using System.Linq; using UnityEditor; using UnityEditor.SceneManagement; using UnityEngine; using UnityEngine.Rendering; using UnityEngine.Rendering.Universal; using DungeonSovereign.Dev;
 /// U09 · Night production · Legendary Leaders / Crypt Lords (Meshy multi-view → remesh 100k → Meshy rig mixamo+fingers).
 /// Generic importer (same rules as U09DSM): Humanoid avatar with every finger bone the rig has, URP Lit material from the
 /// 2K baked PBR maps (metallic-smoothness converted from metal + roughness), prefab scaled to the race height, idle controller.
 /// ART REVIEW REQUIRED: these are working assets; ACCEPT_ART only by the owner.
 public static class U09LDR {
-  public const string Art = "Assets/DungeonSovereign/Art/Characters/Leaders/";
-  public const string Pf = "Assets/DungeonSovereign/Prefabs/Characters/Leaders/";
+  public static string Art = "Assets/DungeonSovereign/Art/Characters/Leaders/";
+  public static string Pf = "Assets/DungeonSovereign/Prefabs/Characters/Leaders/";
   const string P = "mixamorig:";
   static readonly string[] HF = { "Thumb", "Index", "Middle", "Ring", "Little" }, MF = { "Thumb", "Index", "Middle", "Ring", "Pinky" }, PH = { "Proximal", "Intermediate", "Distal" };
   static HumanBone HB(string h, string b) => new HumanBone { humanName = h, boneName = P + b, limit = new HumanLimit { useDefaultValues = true } };
@@ -23,12 +23,16 @@ public static class U09LDR {
   public static readonly Dictionary<string, float> H = new Dictionary<string, float> {
     {"LDR-HUMAN",1.85f},{"LDR-DWARF",1.35f},{"LDR-GNOME",1.05f},{"LDR-HELF",1.95f},{"LDR-ORC",2.2f},{"LDR-TROLL",2.4f},{"LDR-GOBLIN",1.15f},
     {"LDR-OGRE",2.9f},{"LDR-WELF",1.9f},{"LDR-UNDEAD",1.8f},{"LDR-WEREWOLF",2.35f},{"LDR-BULLKIN",2.5f},
-    {"CRYPT-002",2.0f},{"CRYPT-003",2.1f},{"CRYPT-004",2.0f},{"CRYPT-005",2.1f},{"CRYPT-006",1.95f} };
+    {"CRYPT-002",2.0f},{"HERO-TANK",1.35f},{"HERO-HEALER",1.3f},{"HERO-ROGUE",1.72f},{"HERO-MAGE",1.85f},{"HERO-HUNTER",1.9f},{"CRE-SKEL-SWORD",1.85f},{"CRE-SKEL-ARCHER",1.85f},{"CRE-ARMORED-ELITE",2.2f},{"CRE-GHOUL",1.7f},{"CRE-NECROMANCER",1.9f},{"CRE-UNDEAD-GUARD",2.0f},{"CRE-FROST-KNIGHT",2.1f},{"CRE-STITCHED-BRUTE",2.6f},{"CRE-ICE-CONSTRUCT",3.0f},{"CRE-STONE-CONSTRUCT",3.2f},{"CRE-GARGOYLE",2.2f},{"CRYPT-003",2.1f},{"CRYPT-004",2.0f},{"CRYPT-005",2.1f},{"CRYPT-006",1.95f} };
   static float Height(GameObject go) { var b = new Bounds(go.transform.position, Vector3.zero); bool first = true;
     foreach (var r in go.GetComponentsInChildren<Renderer>()) { if (first) { b = r.bounds; first = false; } else b.Encapsulate(r.bounds); } return b.size.y; }
   static string Safe(string id) => id.Replace("-", "_");
 
   /// rigDir: absolute folder with <ID>.fbx; texDir: absolute folder with <ID>/T_<ID>_{BaseColor,Normal,MetallicSmoothness}.png; ids: comma list or "" for all present
+  /// kind: "Leaders" or "Creatures" (art + prefab folder)
+  public static void Kind(string kind) { Art = $"Assets/DungeonSovereign/Art/Characters/{kind}/"; Pf = $"Assets/DungeonSovereign/Prefabs/Characters/{kind}/"; }
+  public static string ImportKind(string kind, string rigDir, string texDir, string ids) { Kind(kind); try { return ImportAll(rigDir, texDir, ids); } finally { Kind("Leaders"); } }
+  public static string LineupKind(string kind, string ids, string name) { Kind(kind); try { return Lineup(ids, name); } finally { Kind("Leaders"); } }
   public static string ImportAll(string rigDir, string texDir, string ids) {
     var list = string.IsNullOrEmpty(ids) ? Directory.GetFiles(rigDir, "*.fbx").Select(Path.GetFileNameWithoutExtension).OrderBy(s => s).ToList() : ids.Split(',').ToList();
     var res = new List<string>();
@@ -95,13 +99,17 @@ public static class U09LDR {
 
   /// all leader prefabs in one row with the human base body and the Death Sovereign (Meshy) for scale, same studio light as U08.
   /// ids: comma list (order) or "" for every prefab in Pf. name: output file prefix.
+  /// Neutral=true (default since night QA): near-neutral rim/fill/ambient; false = the original cold U08 studio light (blue rim) for before/after.
+  public static bool Neutral = true;
+  public static string LineupLight(string kind, string ids, string name, bool neutral) { Neutral = neutral; try { return LineupKind(kind, ids, name); } finally { Neutral = true; } }
   public static string Lineup(string ids, string name) {
     var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
     RenderSettings.ambientMode = AmbientMode.Trilight;
-    RenderSettings.ambientSkyColor = new Color(0.32f, 0.34f, 0.38f); RenderSettings.ambientEquatorColor = new Color(0.18f, 0.18f, 0.2f); RenderSettings.ambientGroundColor = new Color(0.06f, 0.06f, 0.065f);
+    if (Neutral) { RenderSettings.ambientSkyColor = new Color(0.34f, 0.34f, 0.35f); RenderSettings.ambientEquatorColor = new Color(0.2f, 0.2f, 0.2f); RenderSettings.ambientGroundColor = new Color(0.07f, 0.07f, 0.07f); }
+    else { RenderSettings.ambientSkyColor = new Color(0.32f, 0.34f, 0.38f); RenderSettings.ambientEquatorColor = new Color(0.18f, 0.18f, 0.2f); RenderSettings.ambientGroundColor = new Color(0.06f, 0.06f, 0.065f); }
     Sun("Key", new Vector3(38, -30, 0), 1.6f, new Color(1f, 0.95f, 0.88f));
-    Sun("Rim", new Vector3(20, 160, 0), 1.3f, new Color(0.65f, 0.8f, 1f)).shadows = LightShadows.None;
-    Sun("Fill", new Vector3(55, 120, 0), 0.35f, new Color(0.75f, 0.78f, 0.9f)).shadows = LightShadows.None;
+    Sun("Rim", new Vector3(20, 160, 0), Neutral ? 0.9f : 1.3f, Neutral ? new Color(0.92f, 0.93f, 1f) : new Color(0.65f, 0.8f, 1f)).shadows = LightShadows.None;
+    Sun("Fill", new Vector3(55, 120, 0), Neutral ? 0.4f : 0.35f, Neutral ? new Color(0.9f, 0.9f, 0.92f) : new Color(0.75f, 0.78f, 0.9f)).shadows = LightShadows.None;
     var ground = GameObject.CreatePrimitive(PrimitiveType.Plane); ground.transform.localScale = Vector3.one * 8;
     var gm = new Material(Shader.Find("Universal Render Pipeline/Lit")); gm.SetColor("_BaseColor", new Color(0.12f, 0.125f, 0.135f)); gm.SetFloat("_Smoothness", 0.2f);
     ground.GetComponent<Renderer>().sharedMaterial = gm;
@@ -132,4 +140,42 @@ public static class U09LDR {
     EditorSceneManager.SaveScene(scene, "Assets/DungeonSovereign/Scenes/Characters/U09_LeadersLineup.unity");
     return OutDir + " placed=" + placed.Count + " width=" + span.ToString("0.0");
   }
+
+  // ---------- Play Mode animation lineup (Animator on AC_DS_Humanoid_Test, in place) ----------
+  public static readonly (string st, float len, float speed)[] Seq = {
+    ("Locomotion", 2.0f, 0f), ("Locomotion", 3.0f, 1.6f), ("Locomotion", 2.0f, 4.5f), ("Locomotion", 1.0f, 0f), ("Attack", 2.0f, 0f), ("Cast", 2.4f, 0f), ("Hit", 1.4f, 0f), ("Death", 3.0f, 0f) };
+  /// edit mode: row of leaders (same light as Lineup), saved as U09_LeadersAnim.unity; then enter Play Mode and call RecordAnim
+  public static string AnimStageKind(string kind, string ids) { Kind(kind); try { return AnimStage(ids); } finally { Kind("Leaders"); } }
+  public static string AnimStage(string ids) {
+    var r = Lineup(ids, "anim_stage_tmp");
+    foreach (var c in Object.FindObjectsByType<Camera>()) Object.DestroyImmediate(c.gameObject);
+    foreach (var a in Object.FindObjectsByType<Animator>()) a.gameObject.name = "LDR_" + a.gameObject.name.Replace("(Clone)", "");
+    EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(), "Assets/DungeonSovereign/Scenes/Characters/U09_LeadersLineup.unity");
+    foreach (var f in Directory.GetFiles(OutDir, "anim_stage_tmp*")) File.Delete(f);
+    return r;
+  }
+  public static string RecordAnim(string outDir, int w, int h) {
+    if (!Application.isPlaying) return "not in Play Mode";
+    var ans = Object.FindObjectsByType<Animator>().Where(a => a.runtimeAnimatorController != null && a.runtimeAnimatorController.name == "AC_DS_Humanoid_Test").ToList();
+    foreach (var a in ans) { a.cullingMode = AnimatorCullingMode.AlwaysAnimate; foreach (var smr in a.GetComponentsInChildren<SkinnedMeshRenderer>()) smr.updateWhenOffscreen = true; a.Play(Seq[0].st, 0, 0f); }
+    float minX = ans.Min(a => a.transform.position.x), maxX = ans.Max(a => a.transform.position.x), mid = (minX + maxX) / 2, span = maxX - minX + 2f;
+    var cam = new GameObject("RecCam").AddComponent<Camera>(); cam.enabled = false; cam.fieldOfView = 20; cam.nearClipPlane = 0.1f; cam.farClipPlane = 200;
+    cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.08f, 0.09f, 0.11f);
+    cam.gameObject.AddComponent<UniversalAdditionalCameraData>().antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+    float dist = span * 0.5f / Mathf.Tan(Mathf.Deg2Rad * 20f * 0.5f * w / h) + 2f;
+    var from = new Vector3(mid + span * 0.08f, 1.8f, dist); cam.transform.SetPositionAndRotation(from, Quaternion.LookRotation(new Vector3(mid, 1.3f, 0) - from));
+    if (Directory.Exists(outDir)) Directory.Delete(outDir, true); Directory.CreateDirectory(outDir);
+    const int fps = 30; var starts = new List<int>(); int acc = 0;
+    foreach (var q in Seq) { starts.Add(acc); acc += Mathf.RoundToInt(q.len * fps); }
+    File.WriteAllLines(Path.Combine(outDir, "..", Path.GetFileName(outDir) + "_chapters.txt"), Seq.Select((b, i) => $"{starts[i] / (float)fps:0.00} {b.st}{(b.speed > 0 ? $" {b.speed:0.0} m/s (in place)" : "")}"));
+    float spd = 0;
+    FrameRecorder.Begin(new[] { cam }, outDir, acc, fps, w, h, i => {
+      int k = starts.FindLastIndex(x => x <= i);
+      if (k > 0 && i == starts[k] && Seq[k].st != Seq[k - 1].st) foreach (var a in ans) a.CrossFade(Seq[k].st, 0.25f, 0, 0f);
+      spd = Mathf.MoveTowards(spd, Seq[k].speed, 8f / fps); if (Seq[k].st != "Locomotion") spd = 0;
+      foreach (var a in ans) a.SetFloat("Speed", spd);
+    });
+    return $"recording {acc} frames, {ans.Count} animators -> {outDir}";
+  }
+  public static string Status() { var r = Object.FindAnyObjectByType<FrameRecorder>(); return r == null ? "done" : $"written {r.Written}"; }
 }

@@ -1,0 +1,12 @@
+{
+ "sprint": "U09",
+ "queues": {
+  "A_meshy": "DONE tonight: 17 leaders/Crypt Lords sources+remesh+rig, 12 creatures 3D+remesh, 11 creature rigs; 17 armory refs (nano-banana-pro) + 17 armory 3D (meshy-7.1 PBR, remesh 10-30k); NEXT: Void Lord (ref6), back views CRYPT-005/006, heroes party (5), armour tiers; DONE also: hero party 5 (10 refs + 1 retry, 5 multi-view, 5 rigs)",
+  "B_refs": "DONE: 15 GD leader crops, 2 Crypt Lord T-pose refs, 12 clean creature refs, 17 armory production refs (board B, heraldry adapted) from owner library; NEXT: hero class refs, armor tiers",
+  "C_blender": "DONE: rig extraction, texture PBR conversion; NEXT: wraith custom rig, gargoyle wing bones, cloth separation (5 robes), DS cape sim mesh, LOD1-3",
+  "D_unity": "DONE: U09LDR importer, 17+11 prefabs, 3 lineups, 2 Play Mode videos; U09ARM importer, 17 armory prefabs + display render; NEXT: per-race controllers, weapon sockets on leaders, DS blade/cape integration, throne scene",
+  "E_local": "NOT RUN tonight (no local GPU generation needed)",
+  "F_audio": "NOT RUN tonight",
+  "G_qa": "DONE: rig/avatar QA per asset; NEXT: geometry gate A-D for leaders"
+ }
+}

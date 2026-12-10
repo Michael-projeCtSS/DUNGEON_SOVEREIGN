@@ -384,3 +384,34 @@ Zastępują wcześniejsze pytania o pelerynę i biblioteki.
   - rozciąganie przy pachach w pozach powyżej ok. 110°; naramienniki jadą z tułowiem;
   - palce rękawic częściowo zrośnięte, więc artykulacja palców jest przybliżona;
   - krótki przedni płat pancerza.
+
+## U09 · NOCNA PRODUKCJA · MESHY PREMIUM (10.12.2026)
+Źródło: dyrektywa właściciela „U09 — AUTONOMOUS NIGHT PRODUCTION” i dopisek o bibliotece referencji. Decyzje właściciela są oznaczone **[WŁAŚCICIEL]**. Wybory techniczne agenta są oznaczone **[AGENT · techniczne]**; właściciel może je odwrócić.
+- **[WŁAŚCICIEL] Death Sovereign:** MESHY BODY, MESHY CAPE, MESHY FROSTBLADE = ACCEPT_ART_SOURCE (źródła, nie gotowe assety gry). Tych trzech assetów nie generujemy ponownie.
+- **[WŁAŚCICIEL] Archiwum:** DS V4 = ARCHIVE, DSN v1 = ARCHIVE. Animation Factory = RETAIN, Unity Cloth = RETAIN.
+- **[WŁAŚCICIEL] Biblioteka `.local/referencyjne_obrazy_utworzone`:** koncepty referencyjne, nie grafiki zatwierdzone. Wymagania:
+  - jeden kierunek artystyczny: heroic dark fantasy;
+  - własne referencje produkcyjne dla pojedynczych obiektów, bez podawania całych atlasów do 3D;
+  - adaptacja tego, co niezgodne z lore lub heraldyką.
+- **[WŁAŚCICIEL] Heraldyka:** Wolne Królestwa: kość słoniowa, szmaragd, morski, złoto; gryf + korona. Zjednoczone Plemiona: ciemna zieleń, ochra, brąz; rogata czaszka. Lordowie Krypty: fiolet, srebro, lodowy błękit.
+- **[AGENT · techniczne] Potok Meshy dla postaci:**
+  1. referencja przód + tył (nano-banana-pro, poza T, bez broni, peleryny i długiej tkaniny);
+  2. `multi_image_to_3d` (meshy-7, PBR, t-pose);
+  3. remesh 80–100k (trójkąty);
+  4. `check_rigging` → `rig_model` (biped, Mixamo, palce tam, gdzie Meshy je znajdzie);
+  5. import do Unity: `AgentScripts/U09LDR.cs` (Humanoid, łańcuchy palców bez luk, URP Lit z map PBR 2K).
+  - Gdy rig z palcami gubi kości ramion: ponowny rig bez palców (CRYPT-005, CRE-STONE-CONSTRUCT).
+- **[AGENT · techniczne] Potok Meshy dla rekwizytów:**
+  1. wycinek z planszy biblioteki → `image_to_image` (czysta referencja);
+  2. `image_to_3d` (meshy-7.1 + meshy-7 PBR), remesh 10–30k;
+  3. `AgentScripts/U09ARM.cs`: rozmiar realny (ESTIMATE), pivot u podstawy, punkt `Grip` (ESTIMATE).
+- **[AGENT · techniczne] Licencja:** binaria Meshy (FBX, tekstury, prefaby, sceny) zostają lokalnie i są w `.gitignore`, dopóki właściciel nie potwierdzi warunków komercyjnych i redystrybucji w publicznym repo. Nie zakładamy CC0. Do repo trafiają skrypty, ledger (`reports/U09/data/meshy/meshy_ledger.jsonl`) i dowody.
+- **[AGENT · techniczne] Adaptacje IP i heraldyki:**
+  - tarcza Królestw: lew na niebiesko-złotym polu → gryf + korona w palecie Królestw;
+  - tank drużyny U08: z niebiesko-złotego na paletę Królestw;
+  - łowca U08: skóra z fioletowej na naturalną;
+  - przywódcy: nazwy Bullkin i Werewolf; ork ma sylwetkę bliską znanemu wodzowi, więc emblemat trzeba zróżnicować.
+- **[AGENT · techniczne] Geometria (U09, obowiązkowe):** szaty i spódnice w siatkach Meshy są zrośnięte z ciałem, więc mają status NEEDS_CLOTH_SEPARATION:
+  - LDR-HELF, LDR-WELF, LDR-UNDEAD, CRYPT-002, CRYPT-004, ARM-SHOULDERS;
+  - bohaterowie mają referencje bez długiej tkaniny; tkanina zostanie dodana jako osobna siatka.
+- **Status wszystkich assetów nocy:** ART REVIEW REQUIRED. ACCEPT_ART nadaje wyłącznie właściciel.

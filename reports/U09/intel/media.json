@@ -664,5 +664,191 @@
     "cat": "concepts",
     "title": "DSN · 12 koncepcji peleryny (granat, grafit, fiolet), ID N0F–V1B",
     "note": "wybór: właściciel; siatka Cloth po wyborze"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/lineup_v3_front.png",
+    "cat": "legendary",
+    "title": "NIGHT · Przywódcy ras + Lordowie Krypty · lineup v3 (przód)",
+    "note": "Unity URP, 12 przywódców + CRYPT-002..006 w skali wysokości, HumanMale U03F jako miara, DSM na końcu; Meshy multi-view → remesh 100k → rig"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/lineup_v3_back.png",
+    "cat": "legendary",
+    "title": "NIGHT · lineup v3 (tył)",
+    "note": "ta sama kamera i światło, widok z tyłu"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/lineup_v1_portraits.jpg",
+    "cat": "legendary",
+    "title": "NIGHT · portrety lineup v1",
+    "note": "zbliżenia każdej postaci z lineupu v1"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/creatures_v1_front.png",
+    "cat": "creatures",
+    "title": "NIGHT · Creature Factory · nekropolia (przód)",
+    "note": "11 stworów Meshy (meshy-7.1 + PBR, remesh 40k, rig), Unity URP"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/creatures_v1_back.png",
+    "cat": "creatures",
+    "title": "NIGHT · Creature Factory · nekropolia (tył)",
+    "note": "ta sama kamera"
+  },
+  {
+    "file": "reports/U09/review/meshy/gd_compare/GD_COMPARE_LEADERS_A.png",
+    "cat": "comparisons",
+    "title": "NIGHT · GD ref | Meshy | Unity · przywódcy A",
+    "note": "plansza porównawcza Game Directora"
+  },
+  {
+    "file": "reports/U09/review/meshy/gd_compare/GD_COMPARE_LEADERS_B.png",
+    "cat": "comparisons",
+    "title": "NIGHT · GD ref | Meshy | Unity · przywódcy B",
+    "note": "plansza porównawcza Game Directora"
+  },
+  {
+    "file": "reports/U09/review/meshy/gd_compare/GD_COMPARE_CREATURES_A.png",
+    "cat": "comparisons",
+    "title": "NIGHT · biblioteka | ref produkcyjny | Meshy | Unity · stwory A",
+    "note": "plansza porównawcza"
+  },
+  {
+    "file": "reports/U09/review/meshy/gd_compare/GD_COMPARE_CREATURES_B.png",
+    "cat": "comparisons",
+    "title": "NIGHT · biblioteka | ref produkcyjny | Meshy | Unity · stwory B",
+    "note": "plansza porównawcza"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/LEADERS_playmode.mp4",
+    "cat": "videos",
+    "title": "NIGHT · Play Mode · przywódcy (idle/chód/bieg/atak/czar/trafienie/śmierć)",
+    "note": "klatki FrameRecorder z Play Mode, kontroler AC_DS_Humanoid_Test, 13 animatorów"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/LEADERS_playmode_contact.jpg",
+    "cat": "animations",
+    "title": "NIGHT · arkusz kontaktowy wideo przywódców",
+    "note": "klatki z Play Mode"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/CREATURES_playmode.mp4",
+    "cat": "videos",
+    "title": "NIGHT · Play Mode · stwory nekropolii",
+    "note": "klatki FrameRecorder z Play Mode"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/CREATURES_playmode_contact.jpg",
+    "cat": "animations",
+    "title": "NIGHT · arkusz kontaktowy wideo stworów",
+    "note": "klatki z Play Mode"
+  },
+  {
+    "file": "reports/U09/review/meshy/ds/DSM_body_playmode.mp4",
+    "cat": "videos",
+    "title": "NIGHT · Death Sovereign (ciało Meshy) · Play Mode na AC_U09_DS_V2",
+    "note": "idle, chód, bieg, ataki, czar, przywołanie, śmierć; materiał zbyt srebrzysty (do strojenia)"
+  },
+  {
+    "file": "reports/U09/review/meshy/ds/DSM_body_playmode_contact.jpg",
+    "cat": "animations",
+    "title": "NIGHT · arkusz kontaktowy Death Sovereign Meshy",
+    "note": "klatki z Play Mode"
+  },
+  {
+    "file": "reports/U09/review/meshy/ds/hp_vs_r150k_close.png",
+    "cat": "comparisons",
+    "title": "NIGHT · DS HP vs gameplay 150k (zbliżenie)",
+    "note": "ta sama kamera i światło"
+  },
+  {
+    "file": "reports/U09/review/meshy/ds/hp_vs_r150k_tex.png",
+    "cat": "comparisons",
+    "title": "NIGHT · DS HP vs gameplay 150k (tekstura)",
+    "note": "ta sama kamera i światło"
+  },
+  {
+    "file": "reports/U09/review/meshy/ds/pose_meshyrig_board.png",
+    "cat": "animations",
+    "title": "NIGHT · DS rig Meshy · pozy ekstremalne",
+    "note": "test B (pozy), Blender"
+  },
+  {
+    "file": "reports/U09/review/meshy/armory/armory_v1_front.png",
+    "cat": "armor",
+    "title": "NIGHT · Armory / Weapon Factory · 17 przedmiotów w Unity obok bazy człowieka",
+    "note": "Meshy: ref nano-banana-pro z planszy B biblioteki właściciela → meshy-7.1 + PBR, remesh 10–30k; U09ARM, rozmiary realne (ESTIMATE)"
+  },
+  {
+    "file": "reports/U09/review/meshy/armory/armory_v1_closeups.jpg",
+    "cat": "armor",
+    "title": "NIGHT · Armory · zbliżenia 3/4 (Unity URP)",
+    "note": "neutralne światło studyjne; uwagi QC: naramiennik z tkaniną (do separacji), duża głowica totemu, napierśnik ciemny"
+  },
+  {
+    "file": ".local/meshy/refs/armory/_ref_board.jpg",
+    "cat": "references",
+    "title": "NIGHT · Armory · referencje produkcyjne (17)",
+    "note": "image_to_image z wycinków planszy B; tarcza Królestw z nową heraldyką (gryf + korona, kość słoniowa/szmaragd/morski/złoto); tarcza Krypty: pierwsza próba odrzucona"
+  },
+  {
+    "file": ".local/meshy/refs/armory/REF_crypt_shield_v2.png",
+    "cat": "references",
+    "title": "NIGHT · Tarcza Lordów Krypty · ref v2 (po odrzuceniu v1)",
+    "note": "fiolet/srebro/lodowy błękit"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/heroes_v2_neutral_front.png",
+    "cat": "characters",
+    "title": "NIGHT · Hero Factory · drużyna Meshy premium (tank, healer, łotrzyk, mag, łowca)",
+    "note": "drużyna U08 przerobiona: referencje T-pose przód/tył (nano-banana-pro) → multi-view meshy-7 PBR, remesh 80k → rig Mixamo; neutralne światło"
+  },
+  {
+    "file": "reports/U09/review/meshy/gd_compare/GD_COMPARE_HEROES.png",
+    "cat": "comparisons",
+    "title": "NIGHT · U08 | ref U09 | Meshy | Unity · drużyna",
+    "note": "przed/po; adaptacje: tank w palecie Królestw, łowca z naturalną skórą, bez długich tkanin (osobne siatki później)"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/HEROES_playmode.mp4",
+    "cat": "videos",
+    "title": "NIGHT · Play Mode · drużyna (idle/chód/bieg/atak/czar/trafienie/śmierć)",
+    "note": "FrameRecorder, AC_DS_Humanoid_Test, 5 animatorów"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/HEROES_playmode_contact.jpg",
+    "cat": "animations",
+    "title": "NIGHT · arkusz kontaktowy wideo drużyny",
+    "note": "klatki z Play Mode"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/heroes_light_before_after.jpg",
+    "cat": "comparisons",
+    "title": "NIGHT · QA światła: zimny rim (przed) vs neutralny (po)",
+    "note": "ta sama kamera; niebieski rim U08 zniekształcał kolory assetów Meshy"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/lineup_v4_neutral_front.png",
+    "cat": "legendary",
+    "title": "NIGHT · Przywódcy + Lordowie Krypty · lineup v4 (neutralne światło)",
+    "note": "17 postaci, HumanMale U03F i DSM jako skala"
+  },
+  {
+    "file": "reports/U09/review/meshy/leaders/creatures_v2_neutral_front.png",
+    "cat": "creatures",
+    "title": "NIGHT · Stwory nekropolii · lineup v2 (neutralne światło)",
+    "note": "11 stworów"
+  },
+  {
+    "file": ".local/meshy/heroes/refs/HERO-TANK_front_v1_FAIL4ARMS.png",
+    "cat": "failed_attempts",
+    "title": "NIGHT · nieudana próba: ref tanka v1 (cztery ręce)",
+    "note": "odrzucony, ponowiony z jawnym ograniczeniem anatomii"
+  },
+  {
+    "file": ".local/meshy/refs/armory/REF_crypt_shield.png",
+    "cat": "failed_attempts",
+    "title": "NIGHT · nieudana próba: ref tarczy Krypty v1 (nie jest tarczą)",
+    "note": "odrzucony, ponowiony z referencji tarczy Królestw"
   }
 ]

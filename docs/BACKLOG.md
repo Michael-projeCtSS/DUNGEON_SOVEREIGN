@@ -174,3 +174,21 @@ Do zrobienia:
 - [U08F] Kopuła rotundy, sklepienie krypty i posadzki: moduły produkcyjne (referencje → TRELLIS) zamiast blockoutu. Ściany boczne Wielkiej Sali są już z przęseł; ściana szczytowa jeszcze nie.
 - [U08F] Pozostałe sale Nekropolii (most, dziedziniec) dopiero po ocenie rotundy i krypty przez właściciela.
 - [U08J] Głosy legend i ras: 8 tożsamości × calm/combat × EN/PL. Wybór seeda według niższej mediany F0 (`voices_pick.json`). Odsłuch NOT RUN, wymaga właściciela.
+
+### U09 · nocna produkcja Meshy (10.12.2026)
+Zrobione (ART REVIEW REQUIRED):
+- 12 przywódców ras i Lordowie Krypty 002–006 w Unity. Rig Meshy, awatary Humanoid, lineup v3, wideo z Play Mode.
+- 11 stworów nekropolii w Unity: lineup i wideo. Upiór (wraith) ma status MODEL_READY.
+- Zbrojownia: 17 broni, tarcz i zbroi w Unity (U09ARM), plansza armory_v1.
+- Bohaterowie: drużyna U08 (tank, healer, łotrzyk, mag, łowca) w wersji Meshy premium. Referencje przód i tył są gotowe; trwa generacja i rig.
+- Ledger Meshy oraz `reports/U09/data/night/` (QUEUE / RESULTS / COSTS / ASSET_MANIFEST).
+
+Do zrobienia:
+1. [U09-NIGHT] Właściciel potwierdza warunki licencji Meshy dla publicznego repo. Do tego czasu binaria są lokalne.
+2. [U09-NIGHT] NEEDS_CLOTH_SEPARATION: LDR-HELF, LDR-WELF, LDR-UNDEAD, CRYPT-002, CRYPT-004, ARM-SHOULDERS. Szaty bohaterów jako osobne siatki z Cloth.
+3. [U09-NIGHT] Rig: upiór (lokalny rig w Blenderze), kości skrzydeł gargulca, palce przywódców niepełne (0–30 kości).
+4. [U09-NIGHT] Sockety broni zbrojowni na przywódcach i bohaterach: Grip, IK dwuręczny. Kontrolery per rasa.
+5. [U09-NIGHT] Death Sovereign: ostrze (prefab, sockety, chwyt, odkładanie i podnoszenie, puszczenie przy śmierci), siatka sim peleryny i zapięcia, LOD1–3, testy B–G, scena tronowa z dubbingiem B PL/EN, strojenie materiału DSM (zbyt srebrny).
+6. [U09-NIGHT] Void Lord (ref6), widoki z tyłu CRYPT-005/006, pozostali lordowie z backlogu (Plague, Archlich, Soul, Beast).
+7. [U09-NIGHT] QA światła: rendery Unity są chłodniejsze niż miniatury Meshy (niebieski rim i wygładzenie). Zbrojownię renderujemy już z neutralnym rimem.
+8. [U09-NIGHT] Bramka geometrii A–D dla przywódców i bohaterów (CHARACTER_GEOMETRY_STANDARD).

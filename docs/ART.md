@@ -164,3 +164,43 @@ Modele U02 odrzucone jakościowo. U01 jest minimalnym punktem odniesienia, nie m
     - krypta, wejście → relikwiarz: 33,7 m.
   - Znaleziony błąd: spłaszczony prymityw `Cylinder` zachowuje `CapsuleCollider`, który staje się kulą o promieniu 18 m. Zastąpiony `MeshCollider`.
 - Wielka Sala: produkcyjne kosze z ogniem zamiast blockoutu oraz 2 × 4 przęsła ścian w skali 2 (24 m) przed blokami tła. Drużyna U08 stoi w sali na rigach Humanoid w idle, przez ścieżkę Animatora gry (`hall_hero_entrance`, `hall_party_front`). Sklepienie i posadzka to nadal BLOCKOUT.
+
+## U09 · Visual Style Guide · jeden świat, jeden język wizualny · 10.12.2026
+Status: przewodnik roboczy agenta oparty na dyrektywie nocnej i bibliotece właściciela. Właściciel może go zmienić. Nie oznacza akceptacji assetów (ART REVIEW REQUIRED).
+
+**Kierunek**
+- Heroic dark fantasy, premium MMORPG.
+- Ręcznie malowany realizm o czytelnych, nieco przerysowanych proporcjach: duże dłonie, naramienniki i broń.
+- Materiały PBR bez plastikowego połysku. Metal z wyraźnym zużyciem i złotym lub brązowym detalem.
+- Ciepłe światła lokalne, chłodne cienie.
+
+**Paleta frakcji (heraldyka obowiązkowa)**
+- **Wolne Królestwa:** kość słoniowa, szmaragd, morski, złoto; gryf i korona. Bez niebiesko-złotej heraldyki znanej marki.
+- **Zjednoczone Plemiona:** ciemna zieleń, ochra, brąz; rogata czaszka. Bez czerwono-czarnej heraldyki znanej marki.
+- **Lordowie Krypty / Nekropolia:** fiolet, srebro, lodowy błękit; czaszka, kolce, filigran, pęknięcia z lodową poświatą.
+
+**Sylwetka i skala**
+- Wysokości ras według danych U09LDR: człowiek 1,85; krasnolud 1,35; gnom 1,05; wysoki elf 1,95; ork 2,2; troll 2,4; ogr 2,9; Bullkin 2,5.
+- Broń i wyposażenie w realnej skali (U09ARM, ESTIMATE).
+- Przy porównaniach stawiamy w kadrze bazę U03F jako miarę.
+
+**Geometria**
+- Peleryny, szaty, spódnice i broń to osobne siatki (U09, `docs/CHARACTER_GEOMETRY_STANDARD.md`).
+- Referencje bohaterów i baz robimy bez długiej tkaniny.
+
+**Referencje**
+- Każdy obiekt dostaje własną referencję produkcyjną: przód, a dla postaci także tył; neutralne szare tło, równe światło, bez tekstu.
+- Całych atlasów nie podajemy do 3D.
+- Odrzucone modele i placeholdery nie wyznaczają stylu.
+
+**Weryfikacja**
+- Każdy asset sprawdzamy w Unity obok istniejących modeli, tą samą kamerą i światłem.
+- Plansze GD: referencja | Meshy | Unity (`reports/U09/review/meshy/gd_compare/`).
+
+**Biblioteka referencji właściciela (`.local/referencyjne_obrazy_utworzone`, tylko lokalnie)**
+- Pakiety: ENVIRONMENT_REFERENCE_ATLAS (domeny DS, Void, Crypt Empress, Iron Forge, Blood Court i inne), FAUNA_FLORA, FREE_KINGDOMS (rasy), UNITED_TRIBES (orkowie, trolle, Bullkin, gobliny, ogry, nieumarli), WORLD_REFERENCE_ATLAS (nekropolia, dzikie stwory, lochy, budynki, architektura modularna, rekwizyty, biomy, broń i zbroje).
+- Wykorzystane w U09:
+  - 08_WEAPONS_AND_ARMOR, plansza B: 17 referencji zbrojowni;
+  - 01_NECROPOLIS_CREATURES: 12 stworów;
+  - plansze GD przywódców.
+- Ograniczenia: wycinki mają ok. 90×120 px (CONCEPT_ONLY_NEEDS_HIRES), więc referencje produkcyjne generujemy od nowa i odnotowujemy w ledgerze.

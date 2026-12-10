@@ -46,7 +46,7 @@ namespace DungeonSovereign.EditorTools
                 importer.optimizeGameObjects = false;          // equipment attaches to named bones
                 importer.skinWeights = ModelImporterSkinWeights.Standard;   // 4 influences
             }
-            else if ((assetPath.StartsWith(Root + "Unique/") || assetPath.StartsWith(Root + "Leaders/") || assetPath.StartsWith(Root + "Creatures/"))
+            else if ((assetPath.StartsWith(Root + "Unique/") || assetPath.StartsWith(Root + "Leaders/") || assetPath.StartsWith(Root + "Creatures/") || assetPath.StartsWith(Root + "Heroes/"))
                      && assetPath.EndsWith("_Rig.fbx"))
             {
                 // U08I: complete dressed character skinned to a base-body Humanoid skeleton (tools/blender/u08_autoskin.py);

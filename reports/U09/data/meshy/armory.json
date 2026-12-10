@@ -1,0 +1,87 @@
+{
+ "sword": {
+  "ref_task": null,
+  "task_3d": "01a25d96-a5a2-7744-b8f5-5f6bafa208c4",
+  "poly": 20000
+ },
+ "axe": {
+  "ref_task": null,
+  "task_3d": "01a25d97-3c91-7670-b932-b014343ca63c",
+  "poly": 20000
+ },
+ "hammer": {
+  "ref_task": null,
+  "task_3d": "01a25d97-4382-71e1-bc73-f9e89fdfe7e9",
+  "poly": 20000
+ },
+ "dagger": {
+  "ref_task": null,
+  "task_3d": "01a25d97-4a28-737e-ad80-9fc7803de301",
+  "poly": 15000
+ },
+ "bow": {
+  "ref_task": null,
+  "task_3d": "01a25d97-5118-77b0-95af-d02de63afafd",
+  "poly": 20000
+ },
+ "arcane_staff": {
+  "ref_task": null,
+  "task_3d": "01a25d97-5872-76d5-9d78-24d5fc16ecd8",
+  "poly": 20000
+ },
+ "shadow_staff": {
+  "ref_task": null,
+  "task_3d": "01a25d97-5eaf-7122-a5c2-2fd6a5a25834",
+  "poly": 20000
+ },
+ "tribal_totem": {
+  "ref_task": null,
+  "task_3d": "01a25d97-6510-77c1-bc9f-a57d0e2933a0",
+  "poly": 20000
+ },
+ "kingdom_shield": {
+  "ref_task": null,
+  "task_3d": "01a25d97-6d66-730e-84d2-e2ffa3e03b78",
+  "poly": 15000
+ },
+ "tribal_shield": {
+  "ref_task": null,
+  "task_3d": "01a25d97-717e-727b-9f0c-75a3bc14b63d",
+  "poly": 15000
+ },
+ "rune_shield": {
+  "ref_task": null,
+  "task_3d": "01a25d97-782e-7405-bb5b-2b12fd3b6e93",
+  "poly": 15000
+ },
+ "helm_A": {
+  "ref_task": null,
+  "task_3d": "01a25d97-8007-7774-bf47-f5b61f22efdd",
+  "poly": 20000
+ },
+ "helm_B": {
+  "ref_task": null,
+  "task_3d": "01a25d97-88df-72c1-b84f-ad4b9741c457",
+  "poly": 20000
+ },
+ "shoulders": {
+  "ref_task": null,
+  "task_3d": "01a25d97-9040-7256-a004-ab5474e83811",
+  "poly": 20000
+ },
+ "chest_armor": {
+  "ref_task": null,
+  "task_3d": "01a25d97-97f3-7219-b010-c332cf8eb09f",
+  "poly": 30000
+ },
+ "spellbook": {
+  "ref_task": null,
+  "task_3d": "01a25d97-9f4b-76f2-86c8-bda644520617",
+  "poly": 10000
+ },
+ "crypt_shield": {
+  "ref_task": "01a25d96-8b8c-71ee-9fe6-1a93c0f33b00",
+  "task_3d": "01a25d98-6586-761c-872b-572964312d2e",
+  "poly": 15000
+ }
+}

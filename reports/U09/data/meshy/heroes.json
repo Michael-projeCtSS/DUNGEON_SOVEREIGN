@@ -1,0 +1,22 @@
+{
+ "HERO-HEALER": {
+  "task_3d": "01a25da0-f34e-756f-9204-9448bcffb165",
+  "rig": "01a25da3-5f02-703c-9ded-a1ba2ea16c1d"
+ },
+ "HERO-ROGUE": {
+  "task_3d": "01a25da0-fc1e-73b8-a888-a7e64809192c",
+  "rig": "01a25da4-0c26-7741-bcba-1e7ecd33a536"
+ },
+ "HERO-MAGE": {
+  "task_3d": "01a25da1-04c2-776e-9d7f-7f3d05973e30",
+  "rig": "01a25da3-7497-773a-9d26-85503fde2c7c"
+ },
+ "HERO-TANK": {
+  "task_3d": "01a25da1-493e-70d3-b2a4-6fc5550a0e70",
+  "rig": "01a25da3-714e-742c-84b5-3ce694cee250"
+ },
+ "HERO-HUNTER": {
+  "task_3d": "01a25da1-518c-7702-a750-8a0191d8f1ae",
+  "rig": "01a25da3-7f89-72e7-bda2-8ba9494a8226"
+ }
+}

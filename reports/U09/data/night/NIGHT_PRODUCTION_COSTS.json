@@ -1,0 +1,71 @@
+{
+ "sprint": "U09",
+ "unit": "Meshy credits (subscription), not PLN",
+ "plan": "premium",
+ "downloads": "unlimited",
+ "balance_events": [
+  {
+   "utc": "2026-12-10T02:55:00Z",
+   "op": "balance",
+   "balance": 1815,
+   "plan": "premium",
+   "downloads": "unlimited",
+   "note": "after leaders rigs + creatures 3D + remeshes"
+  },
+  {
+   "utc": "2026-12-10T03:30:00Z",
+   "op": "balance",
+   "balance": 1728,
+   "plan": "premium",
+   "downloads": "unlimited",
+   "note": "after creature/Crypt rigs + 2 retries"
+  },
+  {
+   "utc": "2026-12-10T03:52:30Z",
+   "op": "balance",
+   "balance": 1536,
+   "note": "after 18 armory refs (162) + first armory 3D (30)"
+  },
+  {
+   "utc": "2026-12-10T04:25:00Z",
+   "op": "balance",
+   "balance": 1056,
+   "plan": "premium",
+   "downloads": "unlimited",
+   "note": "after armory factory (17 refs + 1 retry, 17 3D); 3100-1056=2044 = credits logged"
+  },
+  {
+   "utc": "2026-12-10T05:32:00Z",
+   "op": "balance",
+   "balance": 777,
+   "plan": "premium",
+   "downloads": "unlimited",
+   "note": "after hero factory (5 heroes); 3100-777=2323 = credits logged"
+  }
+ ],
+ "credits_logged_total": 2323,
+ "credits_by_operation": {
+  "remesh_model": 160,
+  "image_to_3d": 975,
+  "multi_image_to_3d": 600,
+  "check_rigging": 21,
+  "rig_model": 170,
+  "image_to_image": 369,
+  "text_to_image": 9,
+  "qc_fail": 10,
+  "qc": 9
+ },
+ "credits_by_group": {
+  "DEATH_SOVEREIGN": 21,
+  "LEGENDARY_LEADERS": 526,
+  "CRYPT_LORDS": 230,
+  "CREATURES": 585,
+  "OTHER": 10,
+  "ARMORY": 672,
+  "HERO_FACTORY": 279
+ },
+ "balance_start": 3100,
+ "balance_last": 777,
+ "balance_delta": 2323,
+ "note": "balance_delta can exceed credits_logged_total: early-night tasks (pilot, DS remeshes) logged before per-task cost fields; the Meshy balance is authoritative. Subscription price: NOT AVAILABLE (not invented). Actual extra API cost: 0 PLN."
+}

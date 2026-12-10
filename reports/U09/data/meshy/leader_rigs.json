@@ -50,5 +50,21 @@
  "CRYPT-004": {
   "remesh": "01a25d72-07c3-70e5-861f-abde3aa17fa0",
   "rig": "01a25d7c-ff81-73c6-ba3b-f83551fcbb18"
+ },
+ "LDR-BULLKIN": {
+  "remesh": "01a25d7c-358f-71a8-b94c-37b70af02092",
+  "rig": "01a25d86-569c-75bf-9929-fd261e1ed089"
+ },
+ "CRYPT-002": {
+  "remesh": "01a25d7c-36c0-76c6-bec4-5c8f7e6693c5",
+  "rig": "01a25d86-5b79-75f5-8c01-039e23d5cff1"
+ },
+ "CRYPT-005": {
+  "remesh": "01a25d7c-37d8-76c4-943a-f242cdbb1e1d",
+  "rig": "01a25d86-6087-744b-ad80-28c6a05ea126"
+ },
+ "CRYPT-006": {
+  "remesh": "01a25d7d-beaa-7491-8ed0-8d6fc7278ec0",
+  "rig": "01a25d86-66e0-71fd-a34d-582cbb5c086d"
  }
 }

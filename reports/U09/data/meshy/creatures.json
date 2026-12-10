@@ -1,50 +1,62 @@
 {
  "CRE-SKEL-SWORD": {
   "source": "01a25d79-17ae-70bc-a6ba-16c11927fc0a",
-  "remesh": "01a25d7d-c010-7319-aa4f-301385cec544"
+  "remesh": "01a25d7d-c010-7319-aa4f-301385cec544",
+  "rig": "01a25d86-a357-7335-8eb0-6426ae020b79"
  },
  "CRE-SKEL-ARCHER": {
   "source": "01a25d79-20b7-736f-a38d-fededafcfa16",
-  "remesh": "01a25d7d-c135-73cc-8d0d-385315a21ec3"
+  "remesh": "01a25d7d-c135-73cc-8d0d-385315a21ec3",
+  "rig": "01a25d86-a7a4-77f7-bd96-84d86b096731"
  },
  "CRE-ARMORED-ELITE": {
   "source": "01a25d79-278d-70d0-919a-e9f79ad43d2f",
-  "remesh": "01a25d7d-c25b-7581-be61-95cc5d565d2b"
+  "remesh": "01a25d7d-c25b-7581-be61-95cc5d565d2b",
+  "rig": "01a25d86-ac3f-70a9-a965-bf040965e75d"
  },
  "CRE-GHOUL": {
   "source": "01a25d79-2e40-76b7-9b91-4d03789cfeee",
-  "remesh": "01a25d7d-c38f-76de-b9f5-9e0625a0fa0c"
+  "remesh": "01a25d7d-c38f-76de-b9f5-9e0625a0fa0c",
+  "rig": "01a25d86-b0d2-77b4-a2ba-a95edbd9546b"
  },
  "CRE-NECROMANCER": {
   "source": "01a25d79-35ca-7138-b351-e0d6a82861fb",
-  "remesh": "01a25d7d-c4cf-7112-9e4a-4f31d0f1d838"
+  "remesh": "01a25d7d-c4cf-7112-9e4a-4f31d0f1d838",
+  "rig": "01a25d86-b5a8-7775-aec1-1f1a15f8a762"
  },
  "CRE-WRAITH": {
   "source": "01a25d79-3c96-70a2-93bf-df7c5ac96b44",
-  "remesh": "01a25d7d-c602-71b9-bf8e-5c69ede66a03"
+  "remesh": "01a25d7d-c602-71b9-bf8e-5c69ede66a03",
+  "rig": "NOT_RIGGABLE_MESHY"
  },
  "CRE-UNDEAD-GUARD": {
   "source": "01a25d79-7722-70ca-ab21-81b594423ce4",
-  "remesh": "01a25d7e-2323-7668-81d4-47fff0326ecd"
+  "remesh": "01a25d7e-2323-7668-81d4-47fff0326ecd",
+  "rig": "01a25d86-bb22-7705-b517-820766251123"
  },
  "CRE-FROST-KNIGHT": {
   "source": "01a25d79-7e39-74db-acad-56c5a963896a",
-  "remesh": "01a25d7e-2484-7657-9c4d-58ecd10d62df"
+  "remesh": "01a25d7e-2484-7657-9c4d-58ecd10d62df",
+  "rig": "01a25d86-c02d-73ea-b528-e9b83b8057d6"
  },
  "CRE-GARGOYLE": {
   "source": "01a25d79-84e8-7242-b308-15349329d4fc",
-  "remesh": "01a25d7e-25cb-71c5-8f16-67f1d932d385"
+  "remesh": "01a25d7e-25cb-71c5-8f16-67f1d932d385",
+  "rig": "01a25d86-e188-74f0-bb93-8ef1aa60898c"
  },
  "CRE-STITCHED-BRUTE": {
   "source": "01a25d79-8cc9-7669-9d3d-6dcc445a4882",
-  "remesh": "01a25d7e-270a-7039-b9e2-be47862d872c"
+  "remesh": "01a25d7e-270a-7039-b9e2-be47862d872c",
+  "rig": "01a25d86-c594-75e2-aeb1-7719ad4424f4"
  },
  "CRE-ICE-CONSTRUCT": {
   "source": "01a25d79-952e-7655-bc93-c5c3166d0123",
-  "remesh": "01a25d7e-284b-7769-ae8f-3517f4ee0a7d"
+  "remesh": "01a25d7e-284b-7769-ae8f-3517f4ee0a7d",
+  "rig": "01a25d86-c9bd-7566-93b8-6753bd1192ed"
  },
  "CRE-STONE-CONSTRUCT": {
   "source": "01a25d79-9c80-73f8-a28c-68da89002526",
-  "remesh": "01a25d7e-29b0-74da-8faa-a979b21dbb26"
+  "remesh": "01a25d7e-29b0-74da-8faa-a979b21dbb26",
+  "rig": "01a25d86-cdfd-7729-9178-08c98979540d"
  }
 }
