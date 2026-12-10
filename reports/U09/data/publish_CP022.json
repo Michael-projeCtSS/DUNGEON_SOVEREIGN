@@ -1,0 +1,50 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP022",
+ "utc": "2026-12-10T15:10:02+00:00",
+ "repo": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS",
+ "visibility": "PRIVATE",
+ "reports_commit": "4de442b6df91013bfd12a08fdd76fc930334155b",
+ "production_commit": "e00a050d14392f030c42a8858239f252a51cf5f4",
+ "release": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/releases/tag/U09-CP022",
+ "assets": [
+  {
+   "name": "DUNGEON_SOVEREIGN_U09_REVIEW.zip",
+   "bytes": 43670018,
+   "sha256": "6df23022ea7da6ac589bd220984b3144a099e948714db0f4c55b880ab5b771ef"
+  },
+  {
+   "name": "DUNGEON_SOVEREIGN_U09_REVIEW_VIDEOS.zip",
+   "bytes": 699746703,
+   "sha256": "05ee345639ea0bcb6fff99d23133a2f419ba7fac553e8f3796825cc67185b404"
+  },
+  {
+   "name": "DUNGEON_SOVEREIGN_NIGHT_PRODUCTION_REPORT.html",
+   "bytes": 4256217,
+   "sha256": "4e49f4b150b451d885bf3fe4eb72f775bf35a62eb77f7e46a2fb9d77829bb636"
+  },
+  {
+   "name": "CP022_BEFORE_AFTER_rig_head_scale.mp4",
+   "bytes": 19936481,
+   "sha256": "b0e9e6f3694a0ee7d4abbd7ac9b9397b225679511b296dbe575e9ca8c005425b"
+  },
+  {
+   "name": "CP022_BEFORE_AFTER_rig_head_scale_480p.mp4",
+   "bytes": 1279063,
+   "sha256": "5157e2f0df58ab4db51f539221e8d3a230724eba3de961321195c7a0216e0b33"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "bytes": 536,
+   "sha256": "1ef9847f57bbd59d8d5db183c6a75dd5d9c478515d60f22d10f89282c0540f6e"
+  }
+ ],
+ "links": {
+  "latest_md": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/blob/main/LATEST.md",
+  "checkpoint": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/tree/main/checkpoints/U09/CP022",
+  "gallery": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/blob/main/galleries/U09/README.md",
+  "release": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/releases/tag/U09-CP022"
+ },
+ "verification": "PASS",
+ "problems": []
+}

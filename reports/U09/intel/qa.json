@@ -8,7 +8,7 @@
    "duration": "",
    "requirement": "U09-ENV-001",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "NavMesh Sala Tronowa",
@@ -18,7 +18,7 @@
    "duration": "",
    "requirement": "U09-ENV-002",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "NavMesh Most",
@@ -28,7 +28,7 @@
    "duration": "",
    "requirement": "U09-ENV-003",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "NavMesh Rotunda",
@@ -38,7 +38,7 @@
    "duration": "",
    "requirement": "U09-ENV-004",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "Bramka głębokości TRELLIS",
@@ -48,7 +48,7 @@
    "duration": "",
    "requirement": "U09-MON",
    "importance": "średnia",
-   "new": true
+   "new": false
   },
   {
    "name": "Bramka animacji DSM g4",
@@ -58,7 +58,7 @@
    "duration": "~90 s nagrania",
    "requirement": "U09-DSM-GATE",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "Sonda intro tronu DSM",
@@ -68,7 +68,7 @@
    "duration": "13 s",
    "requirement": "U09-DSM-GATE",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "Cloth DSM: kolejność cząstek mapy swobody",
@@ -78,7 +78,7 @@
    "duration": "",
    "requirement": "U09-DSM-GATE",
    "importance": "średnia",
-   "new": true
+   "new": false
   },
   {
    "name": "U09HeadgearTests (equip/unequip/swap, sztywność, odrzucenie skinned/cloth, przyłbica)",
@@ -88,7 +88,7 @@
    "duration": "",
    "requirement": "U09-EQ-STD",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "Audyt wyposażenia 35 rigów Meshy (korona/głowa/barki p95)",
@@ -98,7 +98,7 @@
    "duration": "",
    "requirement": "U09-EQ-STD",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "Dopasowanie hełmu HERO-TANK (przecięcia trójkątów hełm-ciało, osłonięcie korony)",
@@ -108,7 +108,7 @@
    "duration": "",
    "requirement": "U09-EQ-STD",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "EQ-GATE HERO-TANK w Unity (obrót głowy, zdjęcie/założenie, walka)",
@@ -118,7 +118,7 @@
    "duration": "21,4 s",
    "requirement": "U09-EQ-STD",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "U09HeadPostureTests (limit w dół/w górę, zakres nietknięty, yaw zachowany)",
@@ -128,7 +128,7 @@
    "duration": "",
    "requirement": "U09-HEAD-POSE",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "Audyt pozy 17 postaci × 5 klipów × 5 kontrolerów",
@@ -138,7 +138,7 @@
    "duration": "",
    "requirement": "U09-HEAD-POSE",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "Audyt wysokości (wypalona siatka) 35 Meshy + U03F + Bodies",
@@ -148,7 +148,7 @@
    "duration": "",
    "requirement": "U09-SCALE",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "RigStrain BEFORE/AFTER 35 modeli (korona/głowa/barki/płyty p95)",
@@ -158,7 +158,7 @@
    "duration": "",
    "requirement": "U09-RIG-REPAIR",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "Wideo Play Mode BEFORE/AFTER (8 postaci)",
@@ -168,7 +168,7 @@
    "duration": "16 s",
    "requirement": "U09-HEAD-POSE",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "Rozliczenie kredytów Meshy CP020/CP021",
@@ -178,6 +178,76 @@
    "duration": "",
    "requirement": "U09-CREDITS-9",
    "importance": "średnia",
+   "new": false
+  },
+  {
+   "name": "Bramka v3 sztywnych stref (35 modeli)",
+   "system": "rig",
+   "type": "metryka + wizualne QA",
+   "result": "PASS: 0/35 gorsza twarz/korona (CP022: 31/35)",
+   "duration": "",
+   "requirement": "U09-RIG-REPAIR",
+   "importance": "krytyczna",
+   "new": true
+  },
+  {
+   "name": "Przebicia hełmu HERO-TANK-B (4 pozy × 3 kamery)",
+   "system": "equipment",
+   "type": "metryka + stills",
+   "result": "PASS: 36/47/30/36 → 0; wada znana naramiennika",
+   "duration": "",
+   "requirement": "U09-HELM-TANKB",
+   "importance": "krytyczna",
+   "new": true
+  },
+  {
+   "name": "U09MultiHeadRigTests",
+   "system": "runtime",
+   "type": "EditMode",
+   "result": "PASS 1/1",
+   "duration": "",
+   "requirement": "U09-HEAD-JOINTS",
+   "importance": "średnia",
+   "new": true
+  },
+  {
+   "name": "U09HeadPostureProfileTests",
+   "system": "runtime",
+   "type": "EditMode",
+   "result": "PASS 3/3",
+   "duration": "",
+   "requirement": "U09-HEAD-POSE",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "U09RaceHeightTests",
+   "system": "data",
+   "type": "EditMode",
+   "result": "PASS",
+   "duration": "",
+   "requirement": "U09-HEIGHT-SSOT",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "Wysokości prefabów vs tabela GD",
+   "system": "scale",
+   "type": "pomiar wypalonej siatki",
+   "result": "PASS ±2 % (bez ESTIMATE/DS/BODY-Dwarf)",
+   "duration": "",
+   "requirement": "U09-HEIGHT-SSOT",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "test-unity.ps1 CP023",
+   "system": "unity",
+   "type": "kompilacja + EditMode + PlayMode + konsola",
+   "result": "PASS 5/5 (EditMode 125, PlayMode 7, konsola 0)",
+   "duration": "",
+   "requirement": "U09-QA",
+   "importance": "krytyczna",
    "new": true
   }
  ],
@@ -191,6 +261,7 @@
   "wydajność U09: NOT RUN"
  ],
  "regressions": [
-  "brak wykrytych; ujęcia Throne v1 nadpisane"
+  "brak wykrytych; ujęcia Throne v1 nadpisane",
+  "CP022: automatyczna naprawa głowy pogorszyła twarz w 31/35 modeli (metryka mierzyła tylko koronę i głowę). Wycofana w CP023; bramka v3 blokuje pogorszenie każdej strefy sztywnej."
  ]
 }

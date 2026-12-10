@@ -1,0 +1,41 @@
+{
+ "note": "LATEST ONLY (GD U09 CP023): wzorce materiałów historycznych. Nie są usuwane z dysku ani z historii GitHub, tylko pomijane w bieżącym raporcie.",
+ "legacy": [
+  {
+   "pattern": "reports/U09/unity/(ds_rig|ds_v2|ds_anim_v2|ds_mesh_fix|ds_boss_anim|ds_weapon|throne_demo|cape_v3|anim_audit|compare)/",
+   "reason": "DS V1–V4 (TRELLIS) zarchiwizowany decyzją właściciela; aktualny boss: DSM"
+  },
+  {
+   "pattern": "reports/U09/review/(DS_rig|DS_anim)/",
+   "reason": "DS V1–V4 zarchiwizowany decyzją właściciela"
+  },
+  {
+   "pattern": "reports/U09/review/dsn/",
+   "reason": "DSN v1 zarchiwizowany decyzją właściciela (checkpoint 16)"
+  },
+  {
+   "pattern": "reports/U09/unity/hm_play/",
+   "reason": "test HumanMale z U03: zastąpiony audytem pozy CP022"
+  },
+  {
+   "pattern": "DSM_throne_intro_(EN|PL)\\.mp4|DSM_throne_intro_v4_",
+   "reason": "intro DSM zastąpione przez v5"
+  },
+  {
+   "pattern": "DSM_v3_armed_playmode|DSM_body_playmode",
+   "reason": "zastąpione reelem przeglądu animacji DSM (CP020)"
+  },
+  {
+   "pattern": "review/meshy/leaders/(LEADERS|HEROES|CREATURES)_playmode",
+   "reason": "stary kontroler (klipy orka) i zła skala; zastąpione nagraniem CP022/CP023"
+  },
+  {
+   "pattern": "reports/U08/review/Hero(Tank|Guard|Healer|Hunter|Mage|Rogue)",
+   "reason": "drużyna U08 zastąpiona drużyną Meshy (U09)"
+  },
+  {
+   "pattern": "reports/U09/review/_failed/",
+   "reason": "nieudane próby wcześniejszych checkpointów"
+  }
+ ]
+}

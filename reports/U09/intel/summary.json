@@ -12,7 +12,7 @@
   "Prywatność repozytorium: usunięcie lokalnych ścieżek, audyt sekretów"
  ],
  "state_before": "U08: Wielka Sala, rotunda i krypta jako blockout; 10 rekwizytów TRELLIS; DS v1 bez riggingu; drużyna 5 bohaterów z rigiem Humanoid; dubbing DS EN/PL bez odsłuchu.",
- "state_after": "W toku (INTERIM, po checkpoint 22). Gotowe: kit NK_* (33 moduły), 9 monumentów TRELLIS z Mesh LOD, cztery sceny GD z NavMesh; Death Sovereign: rig, 24 stany animacji, wersja Meshy (DSM) z peleryną Cloth, mieczem WeaponGrip, śmiercią na podłodze i intro w Sali Tronowej (PL/EN, aura, przywołanie); produkcja Meshy: 12 przywódców ras, Crypt Lords 002–007 (w tym Void Lord), 11 stworów, 17 elementów zbrojowni, drużyna 5 bohaterów — w Unity z rigiem (ART REVIEW REQUIRED); Animation Factory (202 klipy). Nie rozpoczęte: MODULAR_HERO 9 klas, AI potworów, połączony loch, pomiary wydajności U09, build Windows U09.",
+ "state_after": "W toku (INTERIM, po checkpoint 23). Gotowe: kit NK_* (33 moduły), 9 monumentów TRELLIS z Mesh LOD, cztery sceny GD z NavMesh; Death Sovereign: rig, 24 stany animacji, wersja Meshy (DSM) z peleryną Cloth, mieczem WeaponGrip, śmiercią na podłodze i intro w Sali Tronowej (PL/EN, aura, przywołanie); produkcja Meshy: 12 przywódców ras, Crypt Lords 002–007 (w tym Void Lord), 11 stworów, 17 elementów zbrojowni, drużyna 5 bohaterów — w Unity z rigiem (ART REVIEW REQUIRED); Animation Factory (202 klipy). Nie rozpoczęte: MODULAR_HERO 9 klas, AI potworów, połączony loch, pomiary wydajności U09, build Windows U09.",
  "achievements": [
   "4 sceny GD (Brama, Sala Tronowa v2, Most, Rotunda) z pełnym NavMesh (PathComplete 113–174 m)",
   "11 zadań TRELLIS kolejki B wykonanych na pierwszym planie bez OOM (kontrola pamięci + zwalnianie modeli ComfyUI)",
@@ -29,21 +29,24 @@
   "DSM: bramka jakości animacji g1→g4 — wymienione wstawanie, siad, blok, bieg; miecz bez teleportów (dłoń niesie miecz przy wbijaniu i podnoszeniu)",
   "DSM: intro v5 PL/EN i reel przeglądu animacji",
   "GLOBAL EQUIPMENT STANDARD: audyt 35 modeli, HeadgearMount/VisorHinge, demo HERO-TANK z hełmem RIGID i bez hełmu (BEFORE/AFTER, wideo EQ-GATE)",
-  "CP022: wspólny kontroler bohaterów + HeadPosture (głowa Idle 38° → 12°), korekta skali 35 prefabów Meshy (błąd pomiaru bounds), automatyczna naprawa sztywnych stref 35 modeli (korona p95 0,10 → 0,00), wyjaśnienie 9 kredytów Meshy"
+  "CP022: wspólny kontroler bohaterów + HeadPosture (głowa Idle 38° → 12°), korekta skali 35 prefabów Meshy (błąd pomiaru bounds), automatyczna naprawa sztywnych stref 35 modeli (korona p95 0,10 → 0,00), wyjaśnienie 9 kredytów Meshy",
+  "CP023: wycofana wadliwa naprawa głowy CP022 i bramka v3 (0/35 gorsza twarz), hełm HERO-TANK-B bez przebić (36–47 → 0), przeniesione stawy głowy krasnoluda/gargulca/konstruktu, dwugłowy ogr z MultiHeadRig, jedna tabela wysokości GD, profile HeadPosture, raport LATEST ONLY"
  ],
  "failures": [
   "GD2-THRONE z TRELLIS: płaska karta (głębokość 0,001) — odrzucony, zastąpiony proceduralnym NK_ThroneScreen + tron U08",
   "GD1-CROWNBRAZIER z TRELLIS: wtopiona płaszczyzna tła — odrzucony, zastąpiony proceduralnym NK_CrownBrazier",
   "Żałobnik GD3: po wycięciu turkusowej smugi pozostały postrzępione krawędzie",
   "HERO-TANK: wycięcie hełmu w Blenderze zostawia pustą skorupę bez czaszki; ciało bez hełmu v1 (Meshy multi-image) miało skorupę hełmu z tyłu głowy",
-  "CP022: humanoid look-at IK pogorszyło pochylenie głowy (usunięte); naprawa czaszki odrzucona w QA dla HERO_TANK (broda) i LDR_DWARF (staw głowy przy szyi)"
+  "CP022: humanoid look-at IK pogorszyło pochylenie głowy (usunięte); naprawa czaszki odrzucona w QA dla HERO_TANK (broda) i LDR_DWARF (staw głowy przy szyi)",
+  "CP023: naprawa głowy krasnoluda nadal odrzucona (broda zrośnięta z twarzą); filtry maski twarzy w U09HELM rozrywały twarz – wycofane do pełnej maski"
  ],
  "solved": [
   "Bramka głębokości w łańcuchu u09_prop_chain.sh",
   "Automatyczne czyszczenie ścieżek w FBX (fbx_scrub)",
   "Odwrócony znak nachylenia łańcuchów (ChainBetween)",
   "Prześwietlony lód — ciemniejsza, półprzezroczysta baza",
-  "Opadające głowy postaci (klipy orka na ludzkich rigach); za niskie prefaby Meshy (pomiar z bounds renderera)"
+  "Opadające głowy postaci (klipy orka na ludzkich rigach); za niskie prefaby Meshy (pomiar z bounds renderera)",
+  "Regresja twarzy CP022 (31/35); dwie tabele wysokości; przebijanie hełmu TANK-B; dwie głowy ogra na jednej kości"
  ],
  "new_problems": [
   "Szkło lancetów w Sali Tronowej nadal zbyt jasne",
@@ -51,10 +54,12 @@
   "Brak klifów/wodospadów w przepaści, brak reliefu tympanonu i ornamentu łuku bramy",
   "Sceny ciemne w ujęciach strategicznych",
   "Wszystkie nakrycia głowy i naramienniki modeli Meshy deformują się w animacji (backlog napraw P2/P3)",
-  "Dwie niespójne tabele wysokości ras; 3 modele ze stawem głowy na wysokości szyi (re-rig Blender)"
+  "Dwie niespójne tabele wysokości ras; 3 modele ze stawem głowy na wysokości szyi (re-rig Blender)",
+  "Rąbek naramiennika i fałdy napierśnika TANK-B podążają za głową w skrajnych pozach (geometria zrośnięta)"
  ],
  "regressions": [
-  "Ujęcia Sali Tronowej v1 zostały nadpisane (brak wersjonowania); scena v1 jest w commicie dae784f — do odtworzenia na potrzeby przed/po"
+  "Ujęcia Sali Tronowej v1 zostały nadpisane (brak wersjonowania); scena v1 jest w commicie dae784f — do odtworzenia na potrzeby przed/po",
+  "CP022: naprawa głowy pogorszyła twarz w 31/35 modeli – wycofana w CP023"
  ],
  "not_done": [
   "Szaty i peleryny przywódców i Crypt Lords jako osobne siatki Cloth; indywidualne wyposażenie (Void Lord: szata + broń)",
@@ -71,13 +76,14 @@
   "ACCEPT_ART DSM: peleryna r3, zestaw animacji (lista ACCEPT/REJECT), intro v5",
   "Bieg DSM zastąpiony ciężkim chodem ×1,6 — czy GD chce osobnego klipu biegu z wielkim mieczem",
   "HERO-TANK: akceptacja głowy bez hełmu (fryzura, twarz - nowy element, ART-004) i hełmu RIGID; czy zastąpić stary model HERO-TANK nowym (HERO-TANK-B + hełm)",
-  "Kanoniczna tabela wysokości ras (dane ras vs tabela M/K z u03_produce)"
+  "DS 3 m: wzrost anatomiczny czy wizualny (z koroną)",
+  "Ocena bramki v3 i hełmu HERO-TANK-B (ART REVIEW REQUIRED); ACCEPT_ART należy do właściciela"
  ],
  "recommended_next": [
-  "Dokończyć U09: postacie, animacje, głosy, plansze porównawcze, wydajność",
-  "Następnie połączony vertical slice lochu z czterech lokacji",
-  "Naprawy P2 standardu wyposażenia: wagi koron/hełmów postaci niezdejmowalnych (Blender), sztywne naramienniki bohaterów",
-  "Blender: re-rig stawu głowy LDR_DWARF/CRE_GARGOYLE/CRE_ICE_CONSTRUCT, broda HERO_TANK jako osobna siatka; niezależne naramienniki bohaterów"
+  "P0-4: osobne siatki naramienników/napierśnika TANK-B, brody krasnoluda i HERO-TANK, koron LDR",
+  "13 głów odrzuconych przez bramkę: wagi żuchwy w Blenderze",
+  "Kontrolery animacji per archetyp (AnimatorOverrideController)",
+  "Audyt i przebudowa baz ras (obie płcie), potem 9 klas i drużyna 5"
  ],
  "vision_alignment": {
   "verdict": "Częściowo zgodny. Sprint buduje monumentalną skalę i tożsamość wizualną nekropolii (filar 3 GDD: czytelna, mroczna fantasy), ale nie posuwa mechaniki odwróconego MMORPG (filary 1–2). Ryzyko: rozrost scen pokazowych przed vertical slice (filar 4).",

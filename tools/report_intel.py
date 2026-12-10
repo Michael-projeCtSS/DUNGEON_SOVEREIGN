@@ -43,6 +43,7 @@ MATURITY = {0: 'NOT STARTED', 1: 'DESIGN ONLY', 2: 'PROTOTYPE', 3: 'FUNCTIONAL F
             6: 'FINAL POLISH / OWNER ACCEPTED'}
 MEDIA_CATS = ['concepts', 'references', 'comparisons', 'characters', 'armor', 'creatures', 'legendary', 'environments', 'monuments', 'unity',
               'animations', 'videos', 'audio', 'failed_attempts']
+CAT_ALIAS = {'video': 'videos', 'compare': 'comparisons', 'failed': 'failed_attempts', 'models': 'characters'}  # older intel/media.json spellings
 TABS = [('new', 'Co nowego'), ('exec', 'Aktualny stan projektu'), ('sprint', 'Sprint Progress'), ('global', 'Global Project Status'), ('roadmap', 'Roadmap'),
         ('gallery', 'Art Gallery'), ('env', 'Environment Review'), ('atlas', 'Character Atlas'), ('equip', 'Equipment'),
         ('anim', 'Animation'), ('audio', 'Voice & Audio'), ('gameplay', 'Gameplay'), ('perf', 'Performance'),
@@ -522,7 +523,8 @@ def media_state(e, cp, policy, newest):
         b, v = re.fullmatch(r'(.*?)(?:_v(\d+))?', m.group(2)).groups()
         if newest.get(b, 1) > int(v or 1):
             return f'zastąpione przez {b}_v{newest[b]}'
-    if e.get('cat') == 'failed_attempts' or (e.get('cat') in ('comparisons', 'videos', 'animations') and COMPARE_RX.search(text)):
+    c = CAT_ALIAS.get(e.get('cat'), e.get('cat'))
+    if c == 'failed_attempts' or (c in ('comparisons', 'videos', 'animations') and COMPARE_RX.search(text)):
         return 'current' if e.get('cp') == cp else f'porównanie / próba z {e.get("cp") or "wcześniejszego checkpointu"}'
     return 'current'
 
@@ -579,7 +581,8 @@ def build_media(sprint, pkg, intel, use_media):
         from PIL import Image
     for e in entries:
         src = ROOT / e['file']
-        cat = e.get('cat') if e.get('cat') in MEDIA_CATS else 'unity'
+        cat = CAT_ALIAS.get(e.get('cat'), e.get('cat'))
+        cat = cat if cat in MEDIA_CATS else 'unity'
         if not src.exists():
             out.append(dict(e, cat=cat, rel=None, missing=True))
             continue

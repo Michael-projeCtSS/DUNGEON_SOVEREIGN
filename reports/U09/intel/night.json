@@ -16,7 +16,8 @@
     "Testy techniczne: importy z rzeczywistymi wynikami (avatar valid/human, liczba kości palców, trójkąty); test-unity.ps1 — wynik w sekcji testów raportu U09.",
     "Status artystyczny wszystkich assetów: ART REVIEW REQUIRED.",
     "Nieaktualne blokery usunięte z raportu: brak biblioteki animacji, stary wybór peleryny, „rig DS nie rozpoczęty”."
-   ]
+   ],
+   "videos": []
   },
   {
    "id": "meshy",
@@ -26,7 +27,8 @@
     "Rekwizyty: wycinek z biblioteki (×4) → image_to_image → image_to_3d meshy-7.1 + meshy-7 PBR, remesh 10–30k → Unity U09ARM (skala realna ESTIMATE, pivot u podstawy, punkt Grip ESTIMATE).",
     "Ledger: reports/U09/data/meshy/meshy_ledger.jsonl (Asset ID, Task ID, referencja, model, parametry, koszt, status, QC); zestawienia: data/night/NIGHT_PRODUCTION_{QUEUE,RESULTS,COSTS}.json i ASSET_MANIFEST.csv.",
     "Licencja: wyniki Meshy NIE są traktowane jako CC0; do potwierdzenia przez właściciela warunków komercyjnych i redystrybucji w publicznym repo binaria zostają lokalnie."
-   ]
+   ],
+   "videos": []
   },
   {
    "id": "ds",
@@ -46,8 +48,8 @@
    ],
    "videos": [
     {
-     "file": "reports/U09/review/meshy/ds/DSM_body_playmode.mp4",
-     "caption": "DSM_body_playmode.mp4"
+     "file": "reports/U09/review/meshy/ds/DSM_anim_review_reel.mp4",
+     "caption": "DSM: aktualny reel przeglądu animacji (CP020; zastąpił nagranie nocne DSM_body_playmode)"
     }
    ],
    "bullets": [
@@ -80,8 +82,8 @@
    ],
    "videos": [
     {
-     "file": "reports/U09/review/meshy/leaders/LEADERS_playmode.mp4",
-     "caption": "LEADERS_playmode.mp4"
+     "file": "reports/U09/review/rigrepair/CP023_BEFORE_AFTER_helmet_heads_posture.mp4",
+     "caption": "Aktualne nagranie Play Mode (CP023): przywódcy, bohater i stwór na wspólnym kontrolerze, BEFORE/AFTER; nocne nagrania LEADERS/HEROES/CREATURES (stary kontroler, zła skala) są w historii GitHub"
     }
    ]
   },
@@ -107,7 +109,8 @@
      "file": ".local/meshy/leaders/refs/_crypt007_pair.jpg",
      "caption": "CRYPT-007: referencja produkcyjna przód/tył"
     }
-   ]
+   ],
+   "videos": []
   },
   {
    "id": "heroes",
@@ -133,12 +136,7 @@
      "caption": "Play Mode drużyny"
     }
    ],
-   "videos": [
-    {
-     "file": "reports/U09/review/meshy/leaders/HEROES_playmode.mp4",
-     "caption": "HEROES_playmode.mp4"
-    }
-   ]
+   "videos": []
   },
   {
    "id": "armory",
@@ -163,7 +161,8 @@
      "caption": "Referencje produkcyjne (image_to_image)",
      "w": 1400
     }
-   ]
+   ],
+   "videos": []
   },
   {
    "id": "creatures",
@@ -189,12 +188,7 @@
      "caption": "Play Mode stworów"
     }
    ],
-   "videos": [
-    {
-     "file": "reports/U09/review/meshy/leaders/CREATURES_playmode.mp4",
-     "caption": "CREATURES_playmode.mp4"
-    }
-   ],
+   "videos": [],
    "bullets": [
     "Upiór: check_rigging = unsupported body → MODEL_READY, rig lokalny w backlogu.",
     "Gargulec: skrzydła bez kości (rig biped).",
@@ -206,7 +200,8 @@
    "title": "ARCHITECTURE · monumenty",
    "text": [
     "W tej nocy nie generowano monumentów GD-ENV-001..004 w Meshy: istniejące moduły U08 (posąg króla, tron, brama, filary – TRELLIS) czekają na ocenę właściciela, a budżet poszedł w postaci i wyposażenie. Status: NOT STARTED (nocą)."
-   ]
+   ],
+   "videos": []
   },
   {
    "id": "qa",
@@ -234,7 +229,8 @@
      "caption": "Nieudana próba: tarcza Krypty v1",
      "w": 600
     }
-   ]
+   ],
+   "videos": []
   },
   {
    "id": "next",
@@ -242,7 +238,8 @@
    "bullets": [
     "Do decyzji właściciela: (1) warunki licencji Meshy dla publicznego repo; (2) ocena artystyczna przywódców, Lordów, stworów, zbrojowni i drużyny (ACCEPT_ART / REVISE); (3) czy Void Lord ma długą szatę jako osobny element Cloth.",
     "Następnie: oddzielenie tkanin (6), sockety broni na przywódcach/bohaterach, integracja ostrza i peleryny DS, scena tronowa, kontrolery per rasa, bramka geometrii A–D."
-   ]
+   ],
+   "videos": []
   }
  ]
 }

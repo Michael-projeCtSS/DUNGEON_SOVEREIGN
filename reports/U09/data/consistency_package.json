@@ -1,11 +1,4 @@
 {
  "sprint": "U09",
- "findings": [
-  {
-   "severity": "WARN",
-   "where": "DUNGEON_SOVEREIGN_U09_REVIEW.zip/documentation/ART_snapshot.md",
-   "message": "odnośnik do nieistniejącego pliku: ../reports/ART-005/index.html",
-   "fact": ""
-  }
- ]
+ "findings": []
 }

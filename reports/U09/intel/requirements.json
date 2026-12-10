@@ -423,23 +423,26 @@
   "scope": "pipeline Unity: sztywna czaszka i korona (wagi głowy), uśrednione wagi metalowych płyt barków z pasmem przejścia; metryki BEFORE/AFTER; wizualne QA per model; zachowanie źródeł",
   "priority": "P0",
   "status": "ART REVIEW REQUIRED",
-  "work": "RigidRegionRepair (Editor) + RigStrain; U09RIG wsadowo na 35 prefabach Meshy, wynik zapisany jako SK_<prefab>_EQR.asset obok FBX (źródłowe FBX nietknięte, idempotentne); wizualne QA: naprawa głowy odrzucona dla HERO_TANK (strzępi zrośniętą brodę) i LDR_DWARF (pęknięcie przez twarz, staw głowy na wysokości szyi) – oba zachowują naprawę barków",
+  "work": "RigidRegionRepair (Editor) + RigStrain; U09RIG wsadowo na 35 prefabach Meshy, wynik zapisany jako SK_<prefab>_EQR.asset obok FBX (źródłowe FBX nietknięte, idempotentne); wizualne QA: naprawa głowy odrzucona dla HERO_TANK (strzępi zrośniętą brodę) i LDR_DWARF (pęknięcie przez twarz, staw głowy na wysokości szyi) – oba zachowują naprawę barków | CP023: naprawa głowy CP022 WYCOFANA (twarz gorsza w 31/35). Przyczyny: przypinanie tylko korony w wygładzaniu, żuchwa ważona na obojczyki/Spine1, za mały promień. Poprawiony RigidRegionRepair + bramka v3: 0/35 z gorszą twarzą lub koroną; głowa 19 zastosowanych / 13 odrzuconych / 2 niepotrzebne / 1 pominięta; płyty 10.",
   "files": [
    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/RigidRegionRepair.cs",
    "tools/unity/u09/U09RIG.cs",
    "tools/unity/u09/U09RIGVIS.cs",
    "docs/CHARACTER_GEOMETRY_STANDARD.md"
   ],
-  "commits": [],
+  "commits": [
+   "f465b4f"
+  ],
   "evidence": [
-   "reports/U09/review/rigrepair/RIG_REPAIR_heads_1of3.jpg",
-   "reports/U09/review/rigrepair/RIG_REPAIR_shoulders_1of2.jpg",
-   "reports/U09/review/rigrepair/RIG_REPAIR_closeups_BEFORE_AFTER.jpg",
-   "reports/U09/data/pose/rig_repair.json"
+   "reports/U09/data/pose/rig_repair_v3.json",
+   "reports/U09/review/rigrepair/CP023_RIG_GATE_V3_headturn_1of3.jpg",
+   "reports/U09/review/rigrepair/CP023_RIG_GATE_V3_headturn_2of3.jpg",
+   "reports/U09/review/rigrepair/CP023_RIG_GATE_V3_headturn_3of3.jpg",
+   "reports/U09/review/rigrepair/CP023_BEFORE_AFTER_helmet_heads_posture.mp4"
   ],
   "tests": "korona p95 mediana 0,102 → 0,000 (modele z koroną <1 %: 2 → 28/35); głowa p95 0,302 → 0,224; płyty barków (18 modeli) p95 0,236 → 0,090; strefa barków p95 0,207 → 0,223 (odkształcenie przeniesione na krawędź płyty)",
   "limits": "to nadal naprawa wagami (TYMCZASOWA wg standardu) – docelowo niezależne siatki hełmów/koron/naramienników; staw głowy na wysokości szyi w LDR_DWARF, CRE_GARGOYLE, CRE_ICE_CONSTRUCT wymaga re-rigu w Blenderze; broda HERO_TANK jako osobna siatka",
-  "remaining": "Blender: re-rig stawu głowy (3 modele), broda HERO_TANK; niezależne naramienniki i hełmy dla bohaterów/legend/bossów",
+  "remaining": "13 głów odrzuconych przez bramkę → wagi w Blenderze; docelowo niezależne siatki (broda, korony, naramienniki)",
   "deps": "brak kredytów Meshy (0 zadań)",
   "gd_decision": "ACCEPT_ART tylko właściciel"
  },
@@ -449,7 +452,7 @@
   "scope": "audyt pozy 17 postaci × 5 klipów × 5 kontrolerów; wspólny kontroler bohaterów; ograniczenie pochylenia głowy",
   "priority": "P0",
   "status": "IMPLEMENTED · ART REVIEW REQUIRED",
-  "work": "przyczyna: AC_DS_Humanoid_Test odtwarzał klipy SK_OrcMale (przygarbiony ork) na wszystkich ludzkich postaciach (spojrzenie w dół śr. 38–47°); pozy bind poprawne (tułów −6…+3°). Nowy AC_U09_Hero_Shared (klipy Quaternius UAL CC0 z wypalonym rootem – oryginały mają obrót ciała ~180°) + HeadPosture (LateUpdate, zakres −20…+12°, 40 % korekty na szyję). Przypisany do 35 prefabów Meshy; HeadPosture także w DSM",
+  "work": "przyczyna: AC_DS_Humanoid_Test odtwarzał klipy SK_OrcMale (przygarbiony ork) na wszystkich ludzkich postaciach (spojrzenie w dół śr. 38–47°); pozy bind poprawne (tułów −6…+3°). Nowy AC_U09_Hero_Shared (klipy Quaternius UAL CC0 z wypalonym rootem – oryginały mają obrót ciała ~180°) + HeadPosture (LateUpdate, zakres −20…+12°, 40 % korekty na szyję). Przypisany do 35 prefabów Meshy; HeadPosture także w DSM | CP023: HeadPostureProfile (Humanoid/SmallFolk/Brute/Creature/Boss) na 36 prefabach; korekta wygasa w Attack/Cast/Hit/Death i tagu HeadFree; Hold/Release dla dialogu",
   "files": [
    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Characters/HeadPosture.cs",
    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U09/AC_U09_Hero_Shared.controller",
@@ -458,15 +461,17 @@
    "tools/unity/u09/U09POSE.cs",
    "tools/unity/u09/U09HERO.cs"
   ],
-  "commits": [],
+  "commits": [
+   "f465b4f"
+  ],
   "evidence": [
-   "reports/U09/review/rigrepair/CP022_BEFORE_AFTER_rig_head_scale.mp4",
+   "reports/U09/review/rigrepair/CP023_BEFORE_AFTER_helmet_heads_posture.mp4",
    "reports/U09/data/pose/pose_audit_before.json",
    "reports/U09/data/pose/pose_audit_posture.json"
   ],
   "tests": "U09HeadPostureTests 4/4 PASS; spojrzenie Idle 38,3° → 11,8° (max 12,0), Attack 47,2° → 9,9°; korpus Attack +27° (wypad klipu)",
   "limits": "DSM (Mixamo) zachowuje własny kontroler; jego spojrzenie w idle ~25° to postawa bojowa – do decyzji; AC_Library używa Swim_Idle_Loop jako idle (do poprawy)",
-  "remaining": "ocena właściciela na wideo; ewentualne dostrojenie limitów per postać",
+  "remaining": "kontrolery per archetyp (AnimatorOverrideController)",
   "deps": "",
   "gd_decision": "ocena ruchu: właściciel"
  },
@@ -475,26 +480,28 @@
   "goal": "GD REVIEW CP021: wysokości i proporcje wszystkich ras w finalnych prefabach Unity, wspólna plansza ze skalą metrową",
   "scope": "pomiar z wypalonej siatki (nie z bounds renderera), korekta skali roota, plansze BEFORE/AFTER",
   "priority": "P0",
-  "status": "COMPLETE (technicznie) · decyzja GD potrzebna",
-  "work": "błąd U09LDR: wysokość z Renderer.bounds (AABB importera ~1,2× za duży) → wszystkie 35 prefabów Meshy za niskie (bohaterowie −9…−23 %, przywódcy −6…−47 %, konstrukty −29…−43 %); U09HGT mierzy BakeMesh + TRS, FixScale koryguje root (odchyłka 0,0 %); U09LDR poprawiony na przyszłość",
+  "status": "COMPLETE (technicznie) · ART REVIEW REQUIRED",
+  "work": "błąd U09LDR: wysokość z Renderer.bounds (AABB importera ~1,2× za duży) → wszystkie 35 prefabów Meshy za niskie (bohaterowie −9…−23 %, przywódcy −6…−47 %, konstrukty −29…−43 %); U09HGT mierzy BakeMesh + TRS, FixScale koryguje root (odchyłka 0,0 %); U09LDR poprawiony na przyszłość | CP023: kanoniczna tabela GD w Data/Races/race_heights.json (jedno źródło prawdy: RaceHeightTable, RaceHeightSync, u03_produce.py, U09LDR, U09HGT2); prefaby ±2 %",
   "files": [
    "tools/unity/u09/U09HGT.cs",
    "tools/unity/u09/U09LDR.cs",
    "reports/U09/data/pose/heights_after.csv"
   ],
-  "commits": [],
+  "commits": [
+   "f465b4f"
+  ],
   "evidence": [
-   "reports/U09/review/scale/SCALE_races_BEFORE.jpg",
-   "reports/U09/review/scale/SCALE_races_AFTER.jpg",
-   "reports/U09/review/scale/SCALE_heroes_crypt_creatures_AFTER.jpg",
    "reports/U09/data/pose/heights_before.csv",
-   "reports/U09/data/pose/heights_after.csv"
+   "reports/U09/data/pose/heights_after.csv",
+   "reports/U09/review/scale/SCALE_races_CP023_BEFORE_AFTER.jpg",
+   "reports/U09/review/scale/SCALE_units_CP023_BEFORE_AFTER.jpg",
+   "reports/U09/data/pose/heights_ssot_cp023.csv"
   ],
   "tests": "audyt 35 + bazy U03F + Bodies: Meshy 0,0 % po korekcie; U03F/Bodies ±0,5 % (wyjątki TrollMale +4,5 %, Body Troll −2,4 %)",
   "limits": "dwie niespójne tabele wysokości (dane ras / U09LDR vs tools/local_ai/u03_produce.py M/K) – kanoniczna wymaga decyzji",
-  "remaining": "po decyzji: ujednolicenie danych ras i ponowne FixScale; audyt proporcji (nogi/barki/głowa) baz ras",
+  "remaining": "ESTIMATE: CRYPT-002…006, CRE-ARMORED-ELITE, CRE-UNDEAD-GUARD; DS 3 m – decyzja GD; BODY-Dwarf (praca innego agenta)",
   "deps": "",
-  "gd_decision": "wybór kanonicznej tabeli wysokości"
+  "gd_decision": "tabela GD CP022 (10.12.2026)"
  },
  {
   "id": "U09-CREDITS-9",
@@ -515,5 +522,102 @@
   "remaining": "",
   "deps": "",
   "gd_decision": ""
+ },
+ {
+  "id": "U09-HELM-TANKB",
+  "goal": "GD REVIEW CP022 P0-1: hełm HERO-TANK-B nie przebija się przy pochyleniu głowy",
+  "scope": "HERO-TANK-B",
+  "priority": "P0",
+  "status": "ART REVIEW REQUIRED",
+  "work": "U09HELM: pole odległości wnętrza hełmu (48×24 kierunki), maska podhełmowa + twarz sztywne z głową, pas przejściowy szyi 0,30 z ochroną barków i metalu; siatka SK_HERO_TANK_B_HLM",
+  "files": [
+   "tools/unity/u09/U09HELM.cs"
+  ],
+  "commits": [
+   "f465b4f"
+  ],
+  "evidence": [
+   "reports/U09/data/pose/helmet_tank_b.json",
+   "reports/U09/review/equipment/EQ_HERO-TANK-B_helmet_headmotion_BEFORE_AFTER.jpg"
+  ],
+  "tests": "przebicia widoczne obrót A/B, −35°, +30°: 36/47/30/36 → 0/0/0/0",
+  "limits": "naramiennik i napierśnik zrośnięte z ciałem: rąbek podąża za głową w skrajnych pozach",
+  "remaining": "osobne siatki naramienników i napierśnika (P0-4)",
+  "deps": "",
+  "gd_decision": ""
+ },
+ {
+  "id": "U09-HEAD-JOINTS",
+  "goal": "GD REVIEW CP022 P0-3: stawy głowy krasnoluda, gargulca, lodowego konstruktu; rig dwugłowego ogra",
+  "scope": "LDR-DWARF, CRE-GARGOYLE, CRE-ICE-CONSTRUCT, LDR-OGRE",
+  "priority": "P0",
+  "status": "ART REVIEW REQUIRED",
+  "work": "Blender u09_rig_head_fix.py (move/twin), ponowny import U09LDR (awatary poprawne); MultiHeadRig (runtime) dla ogra: HeadL_twin/HeadR_twin, 25 % ruchu na głowie głównej, rozsynchronizowanie",
+  "files": [
+   "tools/blender/u09_rig_head_fix.py",
+   "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Characters/MultiHeadRig.cs"
+  ],
+  "commits": [
+   "f465b4f"
+  ],
+  "evidence": [
+   "reports/U09/review/rigrepair/CP023_HEAD_JOINTS_BEFORE_AFTER.jpg",
+   "reports/U09/data/pose/rig_repair_v2_jointfix.json"
+  ],
+  "tests": "U09MultiHeadRigTests 1/1 PASS; awatary DWARF/OGRE/ICE valid",
+  "limits": "twarz krasnoluda: broda zrośnięta, naprawa głowy odrzucona przez bramkę",
+  "remaining": "broda krasnoluda jako osobna siatka",
+  "deps": "",
+  "gd_decision": ""
+ },
+ {
+  "id": "U09-HEIGHT-SSOT",
+  "goal": "GD REVIEW CP022: jedno źródło prawdy wysokości ras (M/K), anatomiczna i wizualna",
+  "scope": "Unity, Blender, generatory, raporty",
+  "priority": "P0",
+  "status": "COMPLETE (technicznie)",
+  "work": "race_heights.json + RaceHeightTable + RaceHeightSync.For (buildery); u03_produce.race_height; dane ras zsynchronizowane (bez Race_Dwarf – praca innego agenta); prefaby przeskalowane U09HGT2",
+  "files": [
+   "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Races/race_heights.json",
+   "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Characters/RaceHeightTable.cs",
+   "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/RaceHeightSync.cs",
+   "tools/local_ai/u03_produce.py"
+  ],
+  "commits": [
+   "f465b4f"
+  ],
+  "evidence": [
+   "reports/U09/data/pose/heights_ssot_cp023.csv",
+   "reports/U09/review/scale/SCALE_races_CP023_BEFORE_AFTER.jpg"
+  ],
+  "tests": "U09RaceHeightTests PASS (13 ras × M/K)",
+  "limits": "ESTIMATE dla postaci w hełmach bez referencji",
+  "remaining": "DS: decyzja GD",
+  "deps": "",
+  "gd_decision": "tabela GD 10.12.2026"
+ },
+ {
+  "id": "U09-REP-LATEST",
+  "goal": "MR. MAK: LATEST ONLY – jeden aktualny raport, Co nowego na górze, bez duplikatów i starych danych",
+  "scope": "report_intel, publish_review, standard",
+  "priority": "P0",
+  "status": "COMPLETE",
+  "work": "intel/latest.json, pola cp/status w media.json, media_policy.json, checkpoints.json; galerie tylko bieżące; naprawiony link ART-005; suma kosztów z total (różnica 0,02 PLN = zaokrąglenia wierszy)",
+  "files": [
+   "tools/report_intel.py",
+   "tools/publish_review.py",
+   "docs/REPORTING_STANDARD.md"
+  ],
+  "commits": [
+   "f465b4f"
+  ],
+  "evidence": [
+   "reports/U09/package/00_WHATS_NEW.md"
+  ],
+  "tests": "report_intel PACKAGE CONSISTENCY",
+  "limits": "",
+  "remaining": "",
+  "deps": "",
+  "gd_decision": "dyrektywa właściciela 10.12.2026"
  }
 ]

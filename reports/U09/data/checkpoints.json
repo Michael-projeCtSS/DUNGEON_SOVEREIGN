@@ -1,0 +1,19 @@
+[
+ {
+  "cp": "CP022",
+  "utc": "2026-12-10T15:06:14+00:00",
+  "sprint_pln": 969.92,
+  "total_pln": 2130.2,
+  "cp_pln": null,
+  "commit": "e00a050",
+  "note": "wpis początkowy (stan po CP022 z reports/costs/token_costs.json)"
+ },
+ {
+  "cp": "CP023",
+  "utc": "2026-12-10T19:27:44+00:00",
+  "sprint_pln": 1061.81,
+  "total_pln": 2222.09,
+  "cp_pln": 91.89,
+  "commit": "f465b4f\n"
+ }
+]

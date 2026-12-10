@@ -209,5 +209,38 @@
   "why": "Renderer.bounds nieanimowanego SMR jest ~1,2× za duży",
   "alternatives": "tabela M/K z u03_produce.py",
   "consequences": "po wyborze tabeli jedno ponowne FixScale"
+ },
+ {
+  "id": "U09-D-RIG-GATE-V3",
+  "date": "2026-12-10",
+  "sprint": "U09",
+  "desc": "Bramka v3 dla napraw wag: żadna strefa sztywna nie może się pogorszyć; szyja przejmuje zgięcie tylko bez wzrostu szczytu",
+  "author": "Claude Code (wykonawczo)",
+  "status": "IMPLEMENTED · ART REVIEW REQUIRED",
+  "why": "GD CP022: korona naprawiona kosztem twarzy",
+  "alternatives": "ręczne wagi w Blenderze dla każdego modelu",
+  "consequences": "13 głów zostaje na wagach źródłowych do naprawy w Blenderze"
+ },
+ {
+  "id": "U09-D-HEIGHT-SSOT",
+  "date": "2026-12-10",
+  "sprint": "U09",
+  "desc": "Kanoniczna tabela wysokości GD w Data/Races/race_heights.json jako jedyne źródło dla Unity, Blendera, generatorów i raportów",
+  "author": "GD (tabela) · Claude Code (wdrożenie)",
+  "status": "IMPLEMENTED",
+  "why": "dwie niespójne tabele w CP022",
+  "alternatives": "",
+  "consequences": "DS 3 m: do decyzji, czy anatomicznie czy wizualnie"
+ },
+ {
+  "id": "U09-D-LATEST-ONLY",
+  "date": "2026-12-10",
+  "sprint": "U09",
+  "desc": "Mr. Mak LATEST ONLY: jeden aktualny raport sprintu, historia wyłącznie na GitHubie",
+  "author": "Właściciel",
+  "status": "IMPLEMENTED",
+  "why": "duplikaty i nieaktualne dane w raportach",
+  "alternatives": "",
+  "consequences": "nowe media muszą mieć pole cp; zastąpione oznaczane status"
  }
 ]
