@@ -38,7 +38,9 @@ UNITY = {  # final in-engine state after the night (verified by U09LDR import re
     **{a: 'UNITY_IMPORTED' for a in ['ARM-SWORD', 'ARM-AXE', 'ARM-HAMMER', 'ARM-DAGGER', 'ARM-BOW', 'ARM-ARCANE_STAFF', 'ARM-SHADOW_STAFF',
                                       'ARM-TRIBAL_TOTEM', 'ARM-KINGDOM_SHIELD', 'ARM-TRIBAL_SHIELD', 'ARM-CRYPT_SHIELD', 'ARM-RUNE_SHIELD',
                                       'ARM-HELM_A', 'ARM-HELM_B', 'ARM-SHOULDERS', 'ARM-CHEST_ARMOR', 'ARM-SPELLBOOK']},
-    **{a: 'UNITY_IMPORTED' for a in ['HERO-TANK', 'HERO-HEALER', 'HERO-ROGUE', 'HERO-MAGE', 'HERO-HUNTER']},
+    **{a: 'UNITY_ANIMATED' for a in ['HERO-TANK', 'HERO-HEALER', 'HERO-ROGUE', 'HERO-MAGE', 'HERO-HUNTER']},   # HEROES_playmode.mp4
+    # Death Sovereign MESHY (owner ACCEPT_ART_SOURCE): one character PF_U09_DSM_Armed (body + cape on Unity Cloth + blade on WeaponGrip)
+    'DS_BODY': 'UNITY_ANIMATED', 'DS_CAPE': 'UNITY_ANIMATED', 'DS_FROSTBLADE': 'UNITY_IMPORTED',
     'CRE-STONE-CONSTRUCT': 'UNITY_IMPORTED', 'CRE-WRAITH': 'MODEL_READY (Meshy rig: unsupported body, local rig backlog)',
 }
 NOTES = {
@@ -52,16 +54,46 @@ NOTES = {
     'HERO-TANK': 'U08 party tank re-coloured to Free Kingdoms (was blue/gold); ref v1 failed (4 arms); finger bones unnamed (not mapped)', 'HERO-HUNTER': 'skin changed from purple to natural (IP distance); rig without fingers',
     'HERO-MAGE': 'long robe removed; robe/cloth as separate mesh later', 'HERO-HEALER': 'tunic shortened', 'HERO-ROGUE': 'sash removed; hood lost in ref',
     'CRYPT-007': 'Void Lord from GD ref6; long robe removed (robe = separate Cloth mesh later)',
+    'DS_BODY': 'material v2 (dark royal steel, silver filigree, ice emission); one prefab with cape + blade; Death grounded (GroundContact); throne intro scene (local)', 'DS_CAPE': 'HP cape decimated 14k (UVs/4K embroidery kept), Unity Cloth + floor collision',
+    'DS_FROSTBLADE': 'HP blade decimated 24k + LOD1 9.6k, WeaponGrip (grip solved from source clips); neutral name in repo',
     'LDR-BULLKIN': 'IP: use the name Bullkin only', 'LDR-WEREWOLF': 'IP: use the name Werewolf only',
 }
+# stage model (GD section 9): source -> optimized -> imported -> rigged -> animated -> tested -> art accepted (owner only)
+PROPS = ('ARM', 'DS_FROSTBLADE')
+TESTED = {  # Play Mode recordings that show the asset animating in Unity (file under reports/<S>/review/meshy/)
+    **{a: 'leaders/LEADERS_playmode.mp4' for a in ['LDR-HUMAN', 'LDR-DWARF', 'LDR-GNOME', 'LDR-HELF', 'LDR-WELF', 'LDR-WEREWOLF', 'LDR-ORC', 'LDR-TROLL',
+                                                    'LDR-GOBLIN', 'LDR-OGRE', 'LDR-UNDEAD', 'CRYPT-003', 'CRYPT-004']},
+    **{a: 'leaders/CREATURES_playmode.mp4' for a in ['CRE-SKEL-SWORD', 'CRE-SKEL-ARCHER', 'CRE-GHOUL', 'CRE-NECROMANCER', 'CRE-UNDEAD-GUARD',
+                                                      'CRE-ARMORED-ELITE', 'CRE-FROST-KNIGHT', 'CRE-GARGOYLE', 'CRE-STITCHED-BRUTE', 'CRE-ICE-CONSTRUCT']},
+    **{a: 'leaders/HEROES_playmode.mp4' for a in ['HERO-TANK', 'HERO-HEALER', 'HERO-ROGUE', 'HERO-MAGE', 'HERO-HUNTER']},
+    **{a: 'ds/DSM_v3_armed_playmode.mp4' for a in ['DS_BODY', 'DS_CAPE', 'DS_FROSTBLADE']},
+}
+DS_PREFAB = {'DS_BODY': 'PF_U09_DSM_Armed', 'DS_CAPE': 'PF_U09_DSM_Armed', 'DS_FROSTBLADE': 'PF_U09_DSM_Blade'}
+
+
+def stages(a, st, tasks):
+    ops = {t['op'] for t in tasks}
+    prop = a.startswith(PROPS)
+    return dict(
+        stage_source=True,
+        stage_optimized=bool(ops & {'remesh_model', 'multi_image_to_3d', 'image_to_3d'}) or a.startswith('DS'),   # generated with should_remesh / remeshed
+        stage_imported=st.startswith('UNITY'),
+        stage_rigged='N/A (prop)' if prop else 'skinned to the DSM skeleton (+ Unity Cloth)' if a == 'DS_CAPE' else ('rig_model' in ops and st.startswith('UNITY')),
+        stage_animated='N/A (prop)' if prop else st == 'UNITY_ANIMATED',
+        stage_tested=TESTED.get(a, False),
+        stage_art='ART REVIEW REQUIRED')
+
+
 rows = []
 for a in sorted(assets):
     e = assets[a]
     st = UNITY.get(a, 'SOURCE_ONLY')
     rows.append(dict(asset_id=a, group=group(a), status=st, art_status='ART REVIEW REQUIRED', credits=e['credits'], tasks=len(e['tasks']),
                      last_task=e['tasks'][-1]['task_id'], note=NOTES.get(a, ''),
-                     unity_prefab=('Prefabs/Characters/Leaders/PF_U09_' if a[:3] in ('LDR', 'CRY') else 'Prefabs/Equipment/U09/PF_U09_' if a[:3] == 'ARM' else 'Prefabs/Characters/Heroes/PF_U09_' if a[:4] == 'HERO' else 'Prefabs/Characters/Creatures/PF_U09_') + a.replace('-', '_') + '.prefab'
+                     unity_prefab=(f'Prefabs/Characters/Unique/{DS_PREFAB[a]}.prefab' if a in DS_PREFAB else
+                                   ('Prefabs/Characters/Leaders/PF_U09_' if a[:3] in ('LDR', 'CRY') else 'Prefabs/Equipment/U09/PF_U09_' if a[:3] == 'ARM' else 'Prefabs/Characters/Heroes/PF_U09_' if a[:4] == 'HERO' else 'Prefabs/Characters/Creatures/PF_U09_') + a.replace('-', '_') + '.prefab')
                      if st.startswith('UNITY') else '',
+                     **stages(a, st, e['tasks']),
                      licence='Meshy Premium output - commercial terms to be verified by owner; NOT assumed CC0; binaries local-only (gitignored)'))
 with open(out / 'ASSET_MANIFEST.csv', 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)

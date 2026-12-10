@@ -125,8 +125,8 @@
     "goal": "Rig i animacje Death Sovereign",
     "scope": "rig DS, klipy, scena tronu z głosem B",
     "priority": "P1",
-    "status": "PARTIAL",
-    "work": "Rig Humanoid DS (szkielet UndeadMale dopasowany do sylwetki 3,0 m, wagi kapsułowe + Laplace, reguły peleryny/tabardu), Avatar valid/human, wersja Armed z mieczem na LeftHand, DS animowany w scenie tronu (idle przez Animator). ADDENDUM: peleryna przebudowana jako osobna siatka (raycast, tekstura z oryginału, alpha-clip brzeg), stara skorupa zamknięta na kapsułach, tkanina zwisająca z ramion płynnie przepisana na biodra/uda, 7x5 kości Cape_C + CapeSpring (Verlet, kapsuły, podłoga); miecz v2 zbudowany od nowa (sztywny, pivot w chwycie, Grip_Main/Grip_Off/Tip), WeaponGrip (gniazdo, IK dwóch rąk, tryby per stan, ochrona podłogi). Brak jeszcze dedykowanych klipów bossa: tryb TwoHand/Planted czeka na nie. Dedykowane animacje bossa: 16 klipów Humanoid z póz kluczowych + Boss_Locomotion; chwyt oburącz / miecz oparty / zmiana chwytu sterowane krzywymi klipu (WeaponGrip Curve). Wideo Play Mode z etykietami. Test PlayMode DeathSovereign_BossMarchGuardAndPlantedSword (marsz, obie pięści na rękojeści, czubek opartego miecza na podłodze, sztywność ostrza) — PASS; wykrył i naprawiono błąd: IK ręki ciągnęła oparty miecz (0,35 m nad podłogą). KOREKTA KRYTYCZNA: audyt (przyczyna przykucnięcia = pusta referencja Avatara), AvatarTPose (kolana Idle 178/180°), peleryna V3 z porównaniem A (CapeChain) / B (Unity Cloth), usunięty blok między nogami.",
+    "status": "ART REVIEW REQUIRED",
+    "work": "DSM (Meshy, ACCEPT_ART_SOURCE): ciało 150k z rigiem mixamo z palcami, materiał v2 (ciemna królewska stal, granat, srebrny ornament, lodowa emisja), peleryna HP zdecymowana do 14k (UV i haft 4K zachowane) na Unity Cloth z kolizją ciała i podłogi, miecz Meshy 24k + LOD1 na WeaponGrip (chwyt z klipów źródłowych), 24 stany kontrolera AC_U09_DS_V2. Biblioteka animacji zainstalowana (Animation Factory). Death: GroundContact (CPU-skinning próbki ciała) kładzie ciało na podłodze (min y −0,04 m zamiast −0,30 m), peleryna ląduje na kolizji podłogi. Sala Tronowa (lokalna scena U09_ThroneOfEternalWinter_DSM): DSM siedzi na tronie (uniesienie bioder + IK stóp FootPlant), wstaje autorskim klipem przy wbitym mieczu (WeaponGrip.plantWorldLock), podnosi miecz, 3 kwestie PL/EN, muzyka OST-003 z duckingiem, aura lodu (proceduralne VFX), przywołanie 4 nieumarłych (SummonGroup), postawa bojowa.",
     "files": [
       "tools/blender/u09_ds_rig.py",
       "tools/unity/u09/U09DS.cs",
@@ -136,14 +136,27 @@
       "Scripts/Runtime/Characters/CapeSpring.cs",
       "Scripts/Runtime/Characters/WeaponGrip.cs",
       "tools/unity/u09/U09DSWeapon.cs",
-      "Prefabs/Characters/Unique/PF_U09_DeathSovereign_v2.prefab"
+      "Prefabs/Characters/Unique/PF_U09_DeathSovereign_v2.prefab",
+      "tools/blender/u09_dsm_assemble.py",
+      "tools/art/u09_dsm_textures.py",
+      "tools/blender/u09_decimate_prop.py",
+      "tools/unity/u09/U09DSMFull.cs",
+      "tools/unity/u09/U09ThroneDSM.cs",
+      "Scripts/Runtime/Characters/GroundContact.cs",
+      "Scripts/Runtime/Characters/FootPlant.cs",
+      "Scripts/Runtime/Characters/SummonGroup.cs",
+      "Scripts/Runtime/Characters/BossIntroSequence.cs",
+      "Scripts/Runtime/Characters/CapeClothRig.cs",
+      "Animation/U09/AOC_U09_DSM.overrideController",
+      "Prefabs/VFX/PF_VFX_U09_FROSTAURA.prefab",
+      "Prefabs/VFX/PF_VFX_U09_SUMMON.prefab"
     ],
     "commits": [],
-    "evidence": "reports/U09/unity/ds_rig/ds_rig_sheet_{q34,side}.png, ds_rig_v1_playmode_combat.mp4 (Play Mode, 12 s: chód, Attack, Cast, Hit), ds_playmode_contact.png, ds_rig_v1_anim.mp4 (kroki Animatora w edytorze), failed_side_cape_rule.png ; reports/U09/unity/ds_weapon/ds_weapon_{before,after}.png ; reports/U09/unity/ds_v2/ds_v2_playmode_combat.mp4 + ds_v2_playmode_contact.png ; reports/U09/review/DS_rig/layers_*.png ; reports/U09/unity/ds_boss_anim/ds_boss_reel_playmode.mp4 + ds_boss_reel_contact.png + Boss_*_sheet.png",
-    "tests": "Avatar valid=True human=True; wagi: 0 nieprzypisanych z 125661 wierzchołków; render 7 stanów × 4 fazy; wideo Play Mode 360 klatek (FrameRecorder)",
-    "limits": "Klipy bossa to pierwszy przebieg pozycji kluczowych (ART REVIEW REQUIRED); krawędź peleryny przy barku lekko unosi się z ramieniem w Cast (oryginalna geometria nad pięścią, celowo nietknięta); z przodu między nogami widoczny ciemny blok wsuniętej powłoki ciała.",
-    "remaining": "Animacje DS V2 z zapisu ruchu (Quaternius UAL / Mixamo, pobiera właściciel); wybór peleryny A/B przez właściciela; AvatarTPose dla ras; Quality Gate DS/Warrior/Mage.",
-    "deps": "kolejność sprintu",
+    "evidence": "reports/U09/review/meshy/ds/DSM_throne_intro_PL.mp4; reports/U09/review/meshy/ds/DSM_v3_armed_playmode.mp4",
+    "tests": "DSM: avatar valid, 52 kości, 30 palców; Play Mode: sonda Death (ciało min y −0,04 m, kolizja peleryny 1 sfera + 7 kapsuł), sonda tronu co 0,35 s (stopy w siadzie 12,15 m = cel, biodra po wstaniu 13,45 m = Idle, 4/4 przywołane); filmy v3 (1008 kl.) i intro 36 s ×2 języki",
+    "limits": "Autorski klip wstawania: na początku kolana unoszą się (stopy na krawędzi siedziska ~0,5 s); korzeń przesuwa się 0,31 m z tronu na stopień w trakcie wstawania; w szerokich ujęciach jasne światło sceny rozjaśnia zbroję; scena z DSM lokalna (asset Meshy poza publicznym repo).",
+    "remaining": "odbiór artystyczny właściciela (ACCEPT_ART) DSM i intro; ewentualne przyciemnienie bazy peleryny po ocenie w świetle tronu",
+    "deps": "",
     "gd_decision": "DS-CAPE-V2 REJECT_ART; DS-ANIMATION REJECT_ART; DS-SWORD REVISE; DS-RIG ACCEPT_TECH (09.12.2026)"
   },
   {
@@ -169,30 +182,30 @@
     "goal": "Postacie legendarne, moby, elity",
     "scope": "UNIQUE_FIXED, CREATURE_VARIANTS",
     "priority": "P1",
-    "status": "NOT STARTED",
-    "work": "",
+    "status": "IN PROGRESS",
+    "work": "Meshy: 12 przywódców ras, Crypt Lords CRYPT-002..007 (w tym Void Lord), 12 stworów nekropolii w Unity z awatarami Humanoid; nagrania Play Mode przywódców i stworów.",
     "files": [],
     "commits": [],
     "evidence": "",
     "tests": "",
     "limits": "",
-    "remaining": "całość",
-    "deps": "referencje, GPU"
+    "remaining": "indywidualne wyposażenie i bronie; szaty jako osobne siatki Cloth (LDR-HELF/WELF/UNDEAD, CRYPT-002/004/007); rig upiora (własny szkielet), skrzydła gargulca; animacje ceremonialne i społeczne; zachowania AI",
+    "deps": ""
   },
   {
     "id": "U09-EQ",
     "goal": "Modularny ekwipunek MMORPG",
     "scope": "MODULAR_HERO sloty",
     "priority": "P1",
-    "status": "NOT STARTED",
-    "work": "",
+    "status": "IN PROGRESS",
+    "work": "Zbrojownia Meshy: 17 broni, tarcz i elementów zbroi w Unity (prefaby z gripem); drużyna 5 bohaterów Meshy z rigiem.",
     "files": [],
     "commits": [],
     "evidence": "",
     "tests": "",
     "limits": "",
-    "remaining": "całość",
-    "deps": "rig bazowy ras"
+    "remaining": "MODULAR_HERO: sloty, sockety, zakładanie i zdejmowanie, poziomy Starter→Legendary, 9 klas",
+    "deps": ""
   },
   {
     "id": "U09-RACE",
@@ -259,7 +272,7 @@
     "evidence": "reports/U09/package/REPORT.html | exports/review/DUNGEON_SOVEREIGN_U09_REVIEW.zip; workspace/workspace.json (dungeon-sovereign-u09); reports/history/cumulative/",
     "tests": "generacja bez błędów",
     "limits": "Część sekcji NOT RUN do końca sprintu",
-    "remaining": "integracja z export-review, wideo, wydajność",
+    "remaining": "integracja z export-review, wideo, wydajność; automatyczna kontrola spójności statusów (tools/consistency_check.py) działa w report_intel",
     "deps": ""
   },
   {
@@ -297,7 +310,7 @@
     "goal": "Korekta krytyczna siatki DS: DS-CAPE-V3-B REJECT_ART, DS-CAPE-V4 REQUIRED",
     "scope": "izolacja (test A), audyt geometrii w Blenderze, czyste ciało, nowa niezależna peleryna V4 na Unity Cloth, testy A/B/C/D z bliska, BEFORE/AFTER, standard globalny",
     "priority": "P0",
-    "status": "ART REVIEW REQUIRED",
+    "status": "ARCHIVED",
     "work": "Test A wykazał przyczynę: ciało (nie peleryna) nosiło tkaninę obrazu 3D — płaty z ramion przewiązane w V2 do ud i łydek, stara skorupa peleryny dociągnięta w V2 do kapsuł nóg (ciemne „kapsuły”), zapadnięte płachty przy kostkach, boczne płaty i kolec przy bucie. V4: klasyfikacja wszystkich ścian (arm_cloth 6487, pulled_shell 26422, floor_shell 3311, side_flap 2582, warm_cloth 1213, hanging 366 usuniętych; stopy, dłonie, głowa chronione), lokalna rekonstrukcja tyłu nóg i pasa (lustro przedniego pancerza segmentu + gładka płyta stalowa, wagi tylko kości segmentu), nowa peleryna V4 (własna siatka 2235 wierzchołków, własne UV, proceduralna tkanina, nic z oryginału; wagi tylko Spine2 + łańcuchy peleryny), CapeClothRig: kapsuły tułowia dopasowane do spoczynkowej peleryny. Bieg: Pro Magic Standing Run Forward (pochylenie tułowia 17,7° zamiast 30,1°).",
     "files": [
       "tools/blender/u09_ds_cape.py",
@@ -311,16 +324,16 @@
     "commits": [],
     "evidence": "reports/U09/unity/ds_mesh_fix/CMP_A_no_cape_before_after.mp4; reports/U09/unity/ds_mesh_fix/CMP_B_cape_only_before_after.mp4; reports/U09/unity/ds_mesh_fix/CMP_CD_full_before_after.mp4",
     "tests": "tools/test-unity.ps1 09.12.2026: EditMode 98/98, PlayMode 7/7, konsola 0 błędów; Play Mode nagrania A/B/C+D (927 klatek każde)",
-    "limits": "Peleryna V4: kolor i krój proceduralne (bez konceptu); górny brzeg prosty (wygląda jak płat zawieszony na barkach); tył nóg to rekonstrukcja (lustro + gładka płyta), nie autorskie modelowanie; boczne nakładki na cholewce zostały; ciało nadal z jednej siatki image-to-3D.",
-    "remaining": "Odbiór artystyczny właściciela; odkładanie/podnoszenie miecza (brak klipu, przejście 0,3 s); miecz przy śmierci; dłonie (brak kości palców w DS rigu); scena tronu na V4.",
-    "deps": "U09-DS-ANIM-V2"
+    "limits": "Decyzja właściciela: DS V4 = ARCHIVE (zastąpiony przez DSM).",
+    "remaining": "",
+    "deps": ""
   },
   {
     "id": "U09-DSN",
     "goal": "Nowy Death Sovereign od podstaw (Character Factory V2)",
     "scope": "referencje bez wyposażenia → kandydaci 3D → bramka geometrii → rig z palcami → testy póz → animacje bez wyposażenia / z mieczem / z peleryną → porównanie V4 vs nowy",
     "priority": "P0",
-    "status": "IN PROGRESS",
+    "status": "ARCHIVED",
     "work": "Referencje (przewodnik pozy, szersza poza A), 12 kandydatów 3D, bramka geometrii z progami, rig 52 kości z palcami (wagi geodezyjne), test ekstremalnych póz, import Unity (Humanoid z palcami), test animacji bez wyposażenia, porównanie z V4, paleta B. Miecz v2 na nowym ciele (socket, chwyt ze szkieletu źródłowego, IK drugiej dłoni, miecz wbity w trybie Rest) i test z mieczem. 12 koncepcji peleryny.",
     "files": [
       "tools/blender/u09_dsn_guide.py",
@@ -335,8 +348,8 @@
     "commits": [],
     "evidence": "reports/U09/review/dsn/",
     "tests": "bramka geometrii DSN-I: PASS (auto) · awatar valid, 30 kości palców · nagranie Play Mode 786 klatek · test z mieczem 1008 klatek (16 stanów)",
-    "limits": "mniej detalu niż V4, rozciąganie przy pachach w pozach >110°, palce przybliżone",
-    "remaining": "akceptacja artystyczna ciała (ACCEPT_ART właściciel), wybór palety, wybór konceptu peleryny → siatka Cloth i dopasowanie, test z peleryną, kompletna postać, scena docelowa",
-    "deps": "U09-D-RESET"
+    "limits": "Decyzja właściciela: DSN v1 = ARCHIVE (zastąpiony przez DSM).",
+    "remaining": "",
+    "deps": ""
   }
 ]

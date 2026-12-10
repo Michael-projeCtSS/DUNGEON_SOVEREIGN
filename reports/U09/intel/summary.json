@@ -42,13 +42,13 @@
   "Ujęcia Sali Tronowej v1 zostały nadpisane (brak wersjonowania); scena v1 jest w commicie dae784f — do odtworzenia na potrzeby przed/po"
  ],
  "not_done": [
-  "Rig i animacje DS",
-  "Nowe postacie legendarne, moby, elity",
-  "Modularny ekwipunek MMORPG",
-  "Głosy i dialogi PL/EN U09",
-  "Połączony loch (RoomTemplateDefinition)",
-  "Pomiary wydajności scenariuszy standardu",
-  "Filmy z animacji i rozgrywki"
+  "Integracja DSM w Sali Tronowej (sekwencja wejścia bossa, dubbing PL/EN, VFX, przywołanie)",
+  "Szaty i peleryny przywódców jako osobne siatki Cloth; indywidualne wyposażenie przywódców i Crypt Lords",
+  "MODULAR_HERO: sloty i sockety wyposażenia, 9 klas, poziomy Starter→Legendary",
+  "Rig upiora (własny szkielet), skrzydła gargulca, zachowania AI potworów",
+  "Głosy i dialogi PL/EN U09 (odsłuch człowieka)",
+  "Połączony loch Plac→Brama→Wielka Hala→Most→Ossuarium→Krypta→Sala Tronowa",
+  "Pomiary wydajności 5/40 bohaterów; build Windows U09"
  ],
  "owner_decisions_needed": [
   "Ocena artystyczna czterech scen GD (ART REVIEW REQUIRED)",

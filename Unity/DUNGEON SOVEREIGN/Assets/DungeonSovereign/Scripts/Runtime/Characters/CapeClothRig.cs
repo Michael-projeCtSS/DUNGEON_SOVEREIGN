@@ -24,6 +24,13 @@ namespace DungeonSovereign.Characters
         public float torsoClearance = 0.03f;
         public float maxTorsoRadius = 0.7f;
 
+        [Tooltip("Floor collision: Unity Cloth has no plane collider, so a large sphere under the root stands in for the floor (cape lying on the ground at Death instead of sinking).")]
+        public bool groundCollision = true;
+        public float groundRadius = 50f;
+        public float groundOffset = 0.02f;     // metres above the root, so the hem rests on the floor, not in it
+        [Tooltip("Scene capsules the cape also collides with (throne seat, pillars).")]
+        public System.Collections.Generic.List<CapsuleCollider> extraCapsules = new();
+
         public Cloth Cloth { get; private set; }
 
         static float SegDist(Vector3 p, Vector3 a, Vector3 b)
@@ -94,7 +101,20 @@ namespace DungeonSovereign.Characters
                     go.layer = 2;                                          // Ignore Raycast: cloth only
                     list.Add(cc);
                 }
+                foreach (var e in extraCapsules) if (e) list.Add(e);
                 Cloth.capsuleColliders = list.ToArray();
+            }
+            if (groundCollision)
+            {
+                var gt = transform.Find("ClothGround");                           // Unity objects: no ?? / ?. (editor fake null)
+                var g = gt != null ? gt.gameObject : new GameObject("ClothGround");
+                g.transform.SetParent(transform, false);
+                float sc = Mathf.Max(1e-4f, transform.lossyScale.y);
+                g.transform.localPosition = Vector3.down * ((groundRadius - groundOffset) / sc);
+                g.layer = 2;
+                var sp = g.GetComponent<SphereCollider>(); if (sp == null) sp = g.AddComponent<SphereCollider>();
+                sp.radius = groundRadius / sc; sp.isTrigger = false;                 // Cloth ignores trigger colliders; Ignore Raycast layer
+                Cloth.sphereColliders = new[] { new ClothSphereColliderPair(sp) };
             }
         }
     }

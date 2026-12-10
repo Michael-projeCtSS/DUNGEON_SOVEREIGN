@@ -100,7 +100,7 @@ Modele U02 odrzucone jakościowo. U01 jest minimalnym punktem odniesienia, nie m
   - C Dread Sovereign `DS2-C-DREAD_s0_C`;
   - zbliżenia hełmów (crop + img2img 0,42), key arty, `DS2-A-POWER_s0_C` (aureola jako efekt), `DS2-A-TOPDOWN_s1`.
   - Status: ART REVIEW REQUIRED.
-- Ryzyko IP: archetyp świadomie bliski Lich Kinga (polecenie właściciela). Odrębność opiera się na hełmie (A ma metalową, czaszkopodobną zasłonę i koronę z kolców), mieczu (lodowy jelec, kula w głowicy, bez czaszki i skrzydeł Frostmourne) i symbolice Popielnego Dzwonu. Wymaga oceny człowieka.
+- Ryzyko IP: archetyp świadomie bliski Lich Kinga (polecenie właściciela). Odrębność opiera się na hełmie (A ma metalową, czaszkopodobną zasłonę i koronę z kolców), mieczu (lodowy jelec, kula w głowicy, bez czaszki i skrzydeł znanego runicznego miecza z istniejącej franczyzy) i symbolice Popielnego Dzwonu. Wymaga oceny człowieka.
 - Środowiska (`ENV_BOARD`): ENV-GATE_s0, ENV-THRONE_s1, ENV-BRIDGE_s1_C, ENV-BELL_s0, ENV-CRYPT-ISO_s1. Status: ART REVIEW REQUIRED.
 - Pseudo-podpisy (FLUX odtwarza znaki wodne z danych treningowych): wykluczam takie ujęcia albo je przycinam; inpainting wpisuje nowy tekst.
 

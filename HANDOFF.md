@@ -23,7 +23,8 @@
 - `e89d9fe` (15: Character Factory V2, DSN v1);
 - `028d7d3` (16: Meshy, przywódcy i Crypt Lords z rigiem, stwory);
 - `cc61a86` (17: zbrojownia i drużyna Meshy, neutralne światło);
-- checkpoint 18: Void Lord, raport nocny, hook paczki (hash w `git log`).
+- `d58e6f4` (18: Void Lord, raport nocny, hook paczki);
+- checkpoint 19: integracja DSM (Meshy DS) — materiał, peleryna Cloth, miecz, Death, Sala Tronowa (hash w `git log`).
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
@@ -47,10 +48,34 @@
 - **Do zrobienia (backlog):**
   - separacja szat i peleryn jako osobnych siatek Cloth (LDR-HELF/WELF/UNDEAD, CRYPT-002/004/007, ARM-SHOULDERS);
   - sockety broni;
-  - integracja ostrza i peleryny DS z ciałem Meshy;
   - rig wraitha;
   - skrzydła gargulca;
   - palce TANK (kości bez nazw).
+
+## KONTYNUACJA U09 · INTEGRACJA DSM (10.12.2026, checkpoint 19)
+- **Dyrektywa:** „U09 CONTINUATION: INTEGRATION, ART POLISH & LIVING WORLD” (P0 Death Sovereign Meshy). Bez regeneracji ciała, peleryny i ostrza DS (0 kredytów Meshy w tym etapie; saldo 723).
+- **DSM = jeden prefab `PF_U09_DSM_Armed`** (lokalny, gitignore):
+  - ciało Meshy 150k z rigiem mixamo i palcami;
+  - peleryna HP zdecymowana do 14k: UV i haft 4K zachowane, skin na szkielet DSM (`tools/blender/u09_dsm_assemble.py`), Unity Cloth (`CapeClothRig`) z kapsułami ciała i sferą podłogi;
+  - miecz Meshy 24k + LOD1 na `WeaponGrip` (chwyt z klipów źródłowych);
+  - materiał v2 (`tools/art/u09_dsm_textures.py`): ciemna królewska stal, granat, srebrny ornament, lodowa emisja.
+- **Death:** `GroundContact` (runtime) skinuje na CPU próbkę wierzchołków ciała tylko w stanie Death i podnosi biodra do podłogi. Pomiar: min y ciała −0,04 m (przed: −0,30 m). Peleryna ląduje na podłodze (wcześniej znikała: Cloth bez kolizji). Dowód: `reports/U09/review/meshy/ds/DSM_v3_*`.
+- **Sala Tronowa z DSM:** lokalna scena `Scenes/Dungeon/U09_ThroneOfEternalWinter_DSM.unity` (gitignore; śledzona scena tronu zostaje z DS v2). Buduje ją `tools/unity/u09/U09ThroneDSM.cs` (`Setup(0.29, 53.26, 52.85, 0.3, 0.62)`).
+  - Siad: `GroundContact.lifts` unosi biodra o 0,29 m (tron wyższy niż krzesło klipu); `FootPlant` (IK dwóch kości) stawia stopy na stopniu.
+  - Wstanie: autorski `Boss_ThroneStand.anim` przez `AOC_U09_DSM.overrideController` (klip biblioteczny „Sitting” był statyczny). Koniec wstawania przechodzi w blokadę stóp, biodra 13,45 m = Idle, bez skoku. Miecz zostaje wbity (`WeaponGrip.plantWorldLock`), a korzeń schodzi 0,31 m na stopień.
+  - `BossIntroSequence`: nowe pola kroków `activate`/`deactivate`/`summon`/`moveTo`; crossfade w sekundach (`CrossFadeInFixedTime`).
+  - Timeline 36 s: 3 kwestie PL/EN (INTRO, PHASE, SUMMON), muzyka OST-003 z duckingiem, aura lodu, przywołanie 4 nieumarłych (`SummonGroup`, wynurzenie + błysk), Command, CombatStance.
+  - VFX: `PF_VFX_U09_FROSTAURA`, `PF_VFX_U09_SUMMON` (proceduralne, `U09ThroneDSM.BuildFrostVfx`).
+  - Filmy: `reports/U09/review/meshy/ds/DSM_throne_intro_{PL,EN}.mp4` i plansza `DSM_throne_intro_board.jpg`.
+- **Raportowanie (sekcja 9):**
+  - `tools/consistency_check.py` wykrywa sprzeczności intel ↔ fakty; wynik trafia do `report_intel` (`data/consistency.json`, tabela w 14_OPEN_TASKS);
+  - etapy assetów: source/optimized/imported/rigged/animated/tested/art;
+  - nazwa znanego miecza zastąpiona neutralnym określeniem w aktualnych dokumentach (bez przepisywania historii Git).
+- **Znane ograniczenia DSM:**
+  - na początku wstawania kolana unoszą się (~0,5 s);
+  - w szerokich ujęciach jasne światło sceny rozjaśnia zbroję;
+  - peleryna na neutralnej scenie szaroniebieska; do decyzji przyciemnienie bazy.
+- **Status:** ART REVIEW REQUIRED. ACCEPT_ART nadaje właściciel.
 
 ## Zrobione w U09
 - **Necropolis Kit i biblioteka kamienia CC0:**

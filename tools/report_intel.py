@@ -741,11 +741,19 @@ def main():
         wjson(d0 / 'project_cumulative.json', ctot)
         wcsv(d0 / 'project_cumulative.csv', cumul, list(cumul[0]) if cumul else None)
     # open tasks and blockers (everything that is not finished), one list for HTML, MD and CSV
-    DONE = {'COMPLETE', 'ACCEPT_TECH', 'ACCEPT_ART'}
+    DONE = {'COMPLETE', 'ACCEPT_TECH', 'ACCEPT_ART', 'ARCHIVED'}
     open_rows = [dict(id=r.get('id'), goal=r.get('goal'), status=r.get('status'), remaining=r.get('remaining'), deps=r.get('deps'))
                  for r in (intel.get('requirements') or []) if r.get('status') not in DONE]
     blockers = list((intel.get('next_sprint') or {}).get('blockers') or [])
     wcsv(D / 'open_tasks.csv', open_rows or [dict(id=NA)], ['id', 'goal', 'status', 'remaining', 'deps'])
+    # status consistency (GD U09 section 9): manual intel vs measured facts (asset stages, animation library, prefabs, decisions)
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import consistency_check
+    incons = consistency_check.check(S, intel)
+    wjson(D / 'consistency.json', dict(sprint=S, findings=incons))
+    for f in incons:
+        print(f"CONSISTENCY {f['severity']} {f['where']}: {f['message']} -> {f['fact']}")
+    cons_cols = [('severity', 'Waga'), ('where', 'Źródło'), ('message', 'Sprzeczność'), ('fact', 'Fakt')]
 
     # ---------- sections (HTML)
     sec = {}
@@ -775,6 +783,8 @@ def main():
                      + '<h3>Niewykonane zadania i blockery</h3>' + table(open_rows, [('id', 'ID'), ('goal', 'Cel'), ('status', 'Status'), ('remaining', 'Pozostało'),
                                                                                   ('deps', 'Zależności / blockery')], 't_open')
                      + bullets(summ.get('not_done')) + '<h4>Blockery</h4>' + bullets(blockers)
+                     + '<h4>Kontrola spójności statusów (tools/consistency_check.py)</h4>'
+                     + (table(incons, cons_cols, 't_cons') if incons else '<p>Brak wykrytych sprzeczności między intel a stanem projektu.</p>')
                      + '<h3>Commity sprintu</h3>' + table(commits, [('hash', 'Hash'), ('date', 'Data'), ('subject', 'Opis')], 't_commits'))
     ps = intel.get('project_status') or []
     for r in ps:
@@ -952,7 +962,8 @@ def main():
         + '\n## Pytania do Game Directora\n' + ''.join(f'### {q.get("id")} · {q.get("problem")}\n' + md_table(q.get('options') or [], [('id', 'Wariant'), ('desc', 'Opis'), ('pros', 'Zalety'), ('cons', 'Wady')])
         + f'\nRekomendacja: {q.get("recommendation", NA)}\nOdłożenie: {q.get("defer_consequence", NA)}\n\n' for q in gq))
     doc('14_OPEN_TASKS.md', 'Open Tasks & Blockers', md_table(open_rows, [('id', 'ID'), ('goal', 'Cel'), ('status', 'Status'), ('remaining', 'Pozostało'),
-        ('deps', 'Zależności / blockery')]) + f'\n## Niewykonane (podsumowanie)\n{md_list(summ.get("not_done"))}\n## Blockery\n{md_list(blockers)}')
+        ('deps', 'Zależności / blockery')]) + f'\n## Niewykonane (podsumowanie)\n{md_list(summ.get("not_done"))}\n## Blockery\n{md_list(blockers)}'
+        + '\n## Kontrola spójności statusów\n' + (md_table(incons, cons_cols) if incons else 'Brak wykrytych sprzeczności (tools/consistency_check.py).\n'))
     doc('13_NEXT_SPRINT_PROPOSAL.md', 'Next Sprint Proposal', f'**{ns.get("id", NA)}** {ns.get("title", "")}\n\n' + ''.join(f'## {t}\n{md_list(ns.get(k))}\n' for k, t in [('priorities', 'Priorytety'),
         ('backlog', 'Zaległości'), ('blockers', 'Blockery'), ('fixes', 'Poprawki'), ('workflow', 'Workflow'), ('deps', 'Zależności'), ('deliverables', 'Deliverables'), ('acceptance', 'Kryteria odbioru'), ('risks', 'Ryzyka')]))
 

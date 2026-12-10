@@ -9,9 +9,7 @@
  "backlog": [
   "pozostałe punkty U09 NOT STARTED"
  ],
- "blockers": [
-  "rig DS"
- ],
+ "blockers": [],
  "fixes": [
   "szkło tronu",
   "emblematy GD3/GD4",
@@ -22,7 +20,7 @@
   "automatyczne wideo Play Mode w raporcie"
  ],
  "deps": [
-  "U09-CHR-DS"
+  "U09-CHR-DS (integracja DSM w sali tronowej)"
  ],
  "deliverables": [
   "scena vertical slice",

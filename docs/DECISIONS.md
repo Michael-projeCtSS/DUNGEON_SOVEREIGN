@@ -115,7 +115,7 @@ Decyzje właściciela (rzeczywiste odpowiedzi w sesji):
   - naturalna, dominująca postawa;
   - czytelność z kamery strategicznej.
   Inspiracja: monumentalność i militarna sylwetka Arthasa jako Lich Kinga (WotLK), przy własnym projekcie hełmu, miecza, ornamentów i symboliki. Warianty: A Frozen Death King, B Eternal Undead Emperor, C Dread Sovereign. **Produkcja modelu 3D wstrzymana do zatwierdzenia nowej planszy.**
-  - Uwaga: to polecenie zastępuje dla Króla Śmierci listę „unikamy” z docs/LEGENDS.md (mroźny motyw, kolczasty hełm, runiczny miecz). Nadal unikamy nazwy „Mroźny/Zimowy Tron”, Frostmourne, Helm of Domination i cytatów.
+  - Uwaga: to polecenie zastępuje dla Króla Śmierci listę „unikamy” z docs/LEGENDS.md (mroźny motyw, kolczasty hełm, runiczny miecz). Nadal unikamy nazwy „Mroźny/Zimowy Tron”, nazwy runicznego miecza z istniejącej franczyzy, Helm of Domination i cytatów.
 - **Chatterbox Multilingual: zatwierdzona lokalna instalacja i konfiguracja** po weryfikacji licencji i kompatybilności. Wynik: kod MIT, wagi modelu MIT (karta modelu ResembleAI/chatterbox). Osobny venv, torch 2.8 cu128 zamiast przypiętego 2.6, bez gradio (UI zbędne).
 - **Głos:** Qwen3-TTS (VoiceDesign 1.7B → Base 1.7B) dla EN, Chatterbox dla PL. Teksty pisze wykonawca, zgodnie z charakterem postaci. Ciężki TTS nigdy nie działa równolegle z grafiką ani 3D.
 
@@ -415,3 +415,12 @@ Zastępują wcześniejsze pytania o pelerynę i biblioteki.
   - LDR-HELF, LDR-WELF, LDR-UNDEAD, CRYPT-002, CRYPT-004, ARM-SHOULDERS;
   - bohaterowie mają referencje bez długiej tkaniny; tkanina zostanie dodana jako osobna siatka.
 - **Status wszystkich assetów nocy:** ART REVIEW REQUIRED. ACCEPT_ART nadaje wyłącznie właściciel.
+- **[AGENT · techniczne · 10.12.2026] Integracja DSM (checkpoint 19):**
+  - DS Meshy składany w Blenderze: peleryna HP zdecymowana (UV i haft zachowane) i skinowana na szkielet ciała. Ciało, peleryny ani ostrza nie regenerujemy.
+  - Kontakt z podłożem przez komponenty runtime zamiast edycji klipów:
+    - `GroundContact`: Death i uniesienie bioder per stan;
+    - `FootPlant`: IK stóp;
+    - `WeaponGrip.plantWorldLock`: miecz wbity w świecie.
+  - Scena tronu z DSM jest osobna i lokalna. Śledzona scena zostaje z DS v2, bo asset Meshy jest poza publicznym repo.
+  - DSM używa `AOC_U09_DSM` (autorskie wstanie zamiast statycznego klipu „Sitting”); wspólny kontroler AC_U09_DS_V2 bez zmian.
+  - `BossIntroSequence` liczy crossfade w sekundach. Zmienia to też długość przejść w śledzonym demie DS v2 (wcześniej czas znormalizowany).

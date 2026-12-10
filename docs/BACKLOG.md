@@ -188,7 +188,18 @@ Do zrobienia:
 2. [U09-NIGHT] NEEDS_CLOTH_SEPARATION: LDR-HELF, LDR-WELF, LDR-UNDEAD, CRYPT-002, CRYPT-004, CRYPT-007 (długa szata z ref6), ARM-SHOULDERS. Szaty bohaterów jako osobne siatki z Cloth.
 3. [U09-NIGHT] Rig: upiór (lokalny rig w Blenderze), kości skrzydeł gargulca, palce przywódców niepełne (0–30 kości).
 4. [U09-NIGHT] Sockety broni zbrojowni na przywódcach i bohaterach: Grip, IK dwuręczny. Kontrolery per rasa.
-5. [U09-NIGHT] Death Sovereign: ostrze (prefab, sockety, chwyt, odkładanie i podnoszenie, puszczenie przy śmierci), siatka sim peleryny i zapięcia, LOD1–3, testy B–G, scena tronowa z dubbingiem B PL/EN, strojenie materiału DSM (zbyt srebrny).
-6. [U09-NIGHT] Void Lord (ref6), widoki z tyłu CRYPT-005/006, pozostali lordowie z backlogu (Plague, Archlich, Soul, Beast).
+5. [U09-NIGHT] Death Sovereign (DSM). **Zrobione w checkpoint 19 (ART REVIEW REQUIRED):**
+   - prefab z peleryną Cloth i ostrzem;
+   - materiał v2 (ciemna stal);
+   - Death na podłodze;
+   - scena tronowa z intro PL/EN, aurą i przywołaniem.
+
+   Zostaje:
+   - puszczenie ostrza przy śmierci;
+   - siatka sim peleryny i zapięcia, LOD1–3, testy B–G;
+   - odbiór artystyczny właściciela;
+   - ewentualne przyciemnienie bazy peleryny;
+   - początek wstawania (kolana unoszą się ~0,5 s).
+6. [U09-NIGHT] Void Lord: szata jako osobna siatka Cloth i indywidualna broń (model jest w Unity, CRYPT-007). Widoki z tyłu CRYPT-005/006, pozostali lordowie z backlogu (Plague, Archlich, Soul, Beast).
 7. [U09-NIGHT] QA światła: rendery Unity są chłodniejsze niż miniatury Meshy (niebieski rim i wygładzenie). Zbrojownię renderujemy już z neutralnym rimem.
 8. [U09-NIGHT] Bramka geometrii A–D dla przywódców i bohaterów (CHARACTER_GEOMETRY_STANDARD).

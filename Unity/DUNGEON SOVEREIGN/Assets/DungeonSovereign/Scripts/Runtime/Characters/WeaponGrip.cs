@@ -52,6 +52,8 @@ namespace DungeonSovereign.Characters
         public List<StateGrip> states = new();
         public float blendSpeed = 8f;
         public bool floorGuard = true;
+        [Tooltip("A planted weapon keeps its world pose while the character root moves (stepping off a throne).")]
+        public bool plantWorldLock;
 
         public WeaponGripMode Mode { get; private set; }
         public float OffWeight => wOff;
@@ -62,6 +64,7 @@ namespace DungeonSovereign.Characters
         readonly Dictionary<int, WeaponGripMode> byHash = new();
         readonly Dictionary<int, AnimationCurve> curveByHash = new();
         float wOff, wPlant, wRest;
+        bool plantLocked; Vector3 plantPos; Quaternion plantRot;
         bool hasOff, hasPlant;
         static readonly int OffHandIK = Animator.StringToHash("OffHandIK");
         static readonly int WeaponPlant = Animator.StringToHash("WeaponPlant");
@@ -119,6 +122,11 @@ namespace DungeonSovereign.Characters
             }
             wOff = Mathf.Lerp(wOff, offT, k);
             wPlant = Mathf.Lerp(wPlant, plantedAnchor ? plantT : 0f, k);
+            if (plantWorldLock && plantedAnchor)
+            {
+                if (plantT < 0.5f) plantLocked = false;
+                else if (!plantLocked && wPlant > 0.95f) { plantLocked = true; plantPos = plantedAnchor.position; plantRot = plantedAnchor.rotation; }
+            }
             wRest = Mathf.Lerp(wRest, restAnchor && Mode == WeaponGripMode.Rest ? 1f : 0f, k);
             Apply();
         }
@@ -128,7 +136,11 @@ namespace DungeonSovereign.Characters
         {
             // weapon pose: main-hand socket, blended toward the planted anchor
             Vector3 p = mainSocket.position; Quaternion r = mainSocket.rotation;
-            if (wPlant > 0.001f) { p = Vector3.Lerp(p, plantedAnchor.position, wPlant); r = Quaternion.Slerp(r, plantedAnchor.rotation, wPlant); }
+            if (wPlant > 0.001f)
+            {
+                Vector3 ap = plantLocked ? plantPos : plantedAnchor.position; Quaternion ar = plantLocked ? plantRot : plantedAnchor.rotation;
+                p = Vector3.Lerp(p, ap, wPlant); r = Quaternion.Slerp(r, ar, wPlant);
+            }
             if (wRest > 0.001f) { p = Vector3.Lerp(p, restAnchor.position, wRest); r = Quaternion.Slerp(r, restAnchor.rotation, wRest); }
             weapon.SetPositionAndRotation(p, r);
             if (floorGuard && wPlant < 0.5f && wRest < 0.5f) GuardFloor();

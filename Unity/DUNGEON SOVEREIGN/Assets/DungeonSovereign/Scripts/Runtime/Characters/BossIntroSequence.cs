@@ -26,6 +26,15 @@ namespace DungeonSovereign.Characters
             public Light light;
             public float lightTarget;
             public float lightRamp;
+            [Tooltip("Object to switch on at this step (magic VFX).")]
+            public GameObject activate;
+            [Tooltip("Object to switch off at this step.")]
+            public GameObject deactivate;
+            [Tooltip("Summon to trigger at this step.")]
+            public SummonGroup summon;
+            [Tooltip("Move the boss root to this transform over moveTime (e.g. from the throne seat onto the step).")]
+            public Transform moveTo;
+            public float moveTime;
         }
 
         public Animator boss;
@@ -44,6 +53,8 @@ namespace DungeonSovereign.Characters
 
         int next;
         readonly List<(Light l, float from, float to, float t0, float dur)> ramps = new();
+        (Vector3 p0, Quaternion r0, Transform to, float t0, float dur)? move;
+        Vector3 homePos; Quaternion homeRot; bool home;
 
         void Start()
         {
@@ -52,7 +63,12 @@ namespace DungeonSovereign.Characters
 
         public void Play()
         {
-            Elapsed = 0f; next = 0; Running = true; ramps.Clear();
+            if (boss != null)
+            {
+                if (!home) { homePos = boss.transform.position; homeRot = boss.transform.rotation; home = true; }
+                else boss.transform.SetPositionAndRotation(homePos, homeRot);          // replay from the seat
+            }
+            Elapsed = 0f; next = 0; Running = true; ramps.Clear(); move = null;
             steps.Sort((a, b) => a.time.CompareTo(b.time));
             if (musicSource != null && music != null)
             {
@@ -79,7 +95,13 @@ namespace DungeonSovereign.Characters
                 r.l.intensity = Mathf.Lerp(r.from, r.to, k * k * (3 - 2 * k));
                 if (k >= 1f) ramps.RemoveAt(i);
             }
-            if (next >= steps.Count && ramps.Count == 0 && (voiceSource == null || !voiceSource.isPlaying)) Running = false;
+            if (move is { } m && boss != null)
+            {
+                float k = m.dur > 0 ? Mathf.Clamp01((Elapsed - m.t0) / m.dur) : 1f; k = k * k * (3 - 2 * k);
+                boss.transform.SetPositionAndRotation(Vector3.Lerp(m.p0, m.to.position, k), Quaternion.Slerp(m.r0, m.to.rotation, k));
+                if (k >= 1f) move = null;
+            }
+            if (next >= steps.Count && ramps.Count == 0 && move == null && (voiceSource == null || !voiceSource.isPlaying)) Running = false;
         }
 
         void Fire()
@@ -90,10 +112,14 @@ namespace DungeonSovereign.Characters
                 if (boss != null && !string.IsNullOrEmpty(s.state))
                 {
                     boss.SetFloat("Speed", s.speed);
-                    if (s.fade > 0f) boss.CrossFade(s.state, s.fade, 0, 0f); else boss.Play(s.state, 0, 0f);
+                    if (s.fade > 0f) boss.CrossFadeInFixedTime(s.state, s.fade, 0, 0f); else boss.Play(s.state, 0, 0f);   // fade in seconds
                 }
                 var clip = polish && s.voicePL != null ? s.voicePL : s.voiceEN;
                 if (clip != null && voiceSource != null) { voiceSource.Stop(); voiceSource.clip = clip; voiceSource.Play(); }
+                if (s.activate != null) s.activate.SetActive(true);
+                if (s.deactivate != null) s.deactivate.SetActive(false);
+                if (s.summon != null) s.summon.Summon();
+                if (s.moveTo != null && boss != null) move = (boss.transform.position, boss.transform.rotation, s.moveTo, Elapsed, s.moveTime);
                 if (s.light != null)
                 {
                     s.light.enabled = true;
