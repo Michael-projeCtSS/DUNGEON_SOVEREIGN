@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-10T08:33:13+00:00",
+ "generated_utc": "2026-12-10T08:57:35+00:00",
  "by_sprint": [
   {
    "sprint": "S00",
@@ -190,8 +190,8 @@
    "assets": 256,
    "gpu_jobs": 54,
    "media": 356,
-   "tracked_files": 5993,
-   "generated_utc": "2026-12-10T08:33:13+00:00"
+   "tracked_files": 6028,
+   "generated_utc": "2026-12-10T08:57:35+00:00"
   }
  ],
  "total_hypothetical_pln": 1904.55,
