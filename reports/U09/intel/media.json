@@ -898,5 +898,77 @@
   "cat": "video",
   "title": "DSM · boss intro in the Throne Room (EN dub)",
   "note": "to samo ujęcie co PL; odsłuch: człowiek"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_throne_intro_v4_PL.mp4",
+  "cat": "video",
+  "title": "DSM · intro v4 w Sali Tronowej (PL) · zastąpione przez v5",
+  "note": "Relight (ciemny kamień, ciepłe źródła, zimna magia), ujęcie twarz/korona/broń, peleryna navy v3. Wersja pośrednia przed refitem peleryny i animation quality gate (GD, 10.12). Odsłuch: człowiek"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_throne_intro_v4_EN.mp4",
+  "cat": "video",
+  "title": "DSM · throne intro v4 (EN) · zastąpione przez v5",
+  "note": "to samo co PL; odsłuch: człowiek"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_throne_v2_v4_AB.jpg",
+  "cat": "compare",
+  "title": "DSM intro BEFORE v2 / AFTER v4",
+  "note": "t=6,5 i 11 s: kamera celowo zmieniona (twarz/korona/broń wg GD); pozostałe ujęcia te same"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_cape_v2_v4_AB.jpg",
+  "cat": "compare",
+  "title": "DSM peleryna BEFORE v2 / AFTER v4 (kolor, tkanina)",
+  "note": "ta sama kamera i klipy; peleryna nadal NIE jest dopasowana do sylwetki: refit w toku"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_stand_v3_v4_AB.jpg",
+  "cat": "compare",
+  "title": "DSM wstawanie 2,9–3,9 s BEFORE v3 / AFTER v4",
+  "note": "FootPlant planeStates; GD: wstawanie nadal do wymiany w quality gate"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_throne_intro_v5_PL.mp4",
+  "cat": "video",
+  "title": "DSM · intro v5 w Sali Tronowej (PL)",
+  "note": "Bramka animacji: siad Meshy Chair Sit Idle (obie dłonie na głowicy wbitego miecza), wstawanie Meshy Sit-to-Stand (stopy stoją, kolana równoległe), przemowa z mieczem wbitym przy dłoni głównej, podniesienie miecza dłonią (bez teleportu), postawa bojowa"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_throne_intro_v5_EN.mp4",
+  "cat": "video",
+  "title": "DSM · intro v5 w Sali Tronowej (EN)",
+  "note": "jak wersja PL, ścieżka głosowa EN"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_anim_review_reel.mp4",
+  "cat": "video",
+  "title": "DSM · reel przeglądu wybranych animacji",
+  "note": "tron: siad, wstawanie, przemowa, podniesienie miecza; scena neutralna: idle z bronią, chód, atak (overhead, heavy strike, sweep), blok, śmierć; ścieżka gry Play Mode"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_cape_fit_AB.jpg",
+  "cat": "compare",
+  "title": "DSM peleryna BEFORE v4 / AFTER refit r3 (dopasowanie)",
+  "note": "ta sama kamera i klatka; refit lokalny w Blenderze ze źródła Meshy (bez generowania od nowa): kołnierz na barkach, peleryna pod naramiennikami, klamry z przodu, mapa swobody Cloth"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_cape_fit_closeups.jpg",
+  "cat": "characters",
+  "title": "DSM peleryna · zbliżenia przód / 3/4 / bok / tył + całe ujęcia",
+  "note": "Play Mode, Cloth ustabilizowany, poza Boss_Idle"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_beauty_seated_standing.jpg",
+  "cat": "characters",
+  "title": "DSM · ujęcia 3/4 na tronie: siedząc i stojąc",
+  "note": "światło sceny, post-processing sceny"
+ },
+ {
+  "file": "reports/U09/review/meshy/ds/DSM_stand_v4_v5_AB.jpg",
+  "cat": "compare",
+  "title": "DSM wstawanie BEFORE v4 / AFTER v5",
+  "note": "v4: kolana rozchodzą się, stopy suną; v5: kolana równoległe, stopy stoją, miecz wbity przy kolanach"
  }
 ]

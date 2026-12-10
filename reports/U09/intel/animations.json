@@ -159,5 +159,77 @@
   "unity": "AC_U09_DeathSovereign, WeaponGrip Curve (OffHandIK / WeaponPlant)",
   "issues": "porażka — TECHNICAL PLACEHOLDER jakości ruchu: pozy kluczowe bez mocapu, ART REVIEW REQUIRED; dłonie DS bez kości palców (pięści w siatce)",
   "video": "reports/U09/unity/ds_boss_anim/ds_boss_reel_playmode.mp4"
+ },
+ {
+  "clip": "DSM Boss_ThroneSit",
+  "source": "Meshy a33 Chair Sit Idle (DSM_ChairSitIdle_M_a33)",
+  "license": "Meshy Animation Library na rigu DSM (3 kredyty/akcja, plan właściciela); prawa wg ToS Meshy — nie zakładamy CC0; FBX lokalnie, poza publicznym repo",
+  "skeleton": "Humanoid (avatar SK_DSM_Full_Rig)",
+  "unity": "AC_U09_DSM + WeaponGrip (plantHandLock, plantFollowKnees)",
+  "issues": "ACCEPT_TECH · ART REVIEW REQUIRED — obie dłonie na głowicy wbitego miecza (chwyt śr. 0,055 m), kolana nad stopami (0,95); bramka g4 (AgentScripts/U09AnimGate.cs): Play Mode, 3 widoki, metryki na klatkę",
+  "video": "reports/U09/review/meshy/ds/DSM_anim_review_reel.mp4"
+ },
+ {
+  "clip": "DSM Boss_ThroneStand",
+  "source": "Meshy a53 Sit to Stand (DSM_SitToStand_M_a53, 6,17 s)",
+  "license": "Meshy Animation Library na rigu DSM (3 kredyty/akcja, plan właściciela); prawa wg ToS Meshy — nie zakładamy CC0; FBX lokalnie, poza publicznym repo",
+  "skeleton": "Humanoid (avatar SK_DSM_Full_Rig)",
+  "unity": "AC_U09_DSM + WeaponGrip (plantHandLock, plantFollowKnees)",
+  "issues": "ACCEPT_TECH · ART REVIEW REQUIRED — zastępuje statyczny klip Mixamo (REJECT: kolana rozchodziły się); w intro korzeń przechodzi nad stopami (stopy dryf <0,1 m), uniesienie bioder gaśnie 0,22–0,42; bramka g4 (AgentScripts/U09AnimGate.cs): Play Mode, 3 widoki, metryki na klatkę",
+  "video": "reports/U09/review/meshy/ds/DSM_anim_review_reel.mp4"
+ },
+ {
+  "clip": "DSM Boss_ThroneSitDown",
+  "source": "Meshy a57 Stand to Sit (DSM_StandToSit_M_a57)",
+  "license": "Meshy Animation Library na rigu DSM (3 kredyty/akcja, plan właściciela); prawa wg ToS Meshy — nie zakładamy CC0; FBX lokalnie, poza publicznym repo",
+  "skeleton": "Humanoid (avatar SK_DSM_Full_Rig)",
+  "unity": "AC_U09_DSM + WeaponGrip (plantHandLock, plantFollowKnees)",
+  "issues": "ACCEPT_TECH (biblioteka, poza intro) — skok na starcie tylko w harnessie (po stanie Death); bramka g4 (AgentScripts/U09AnimGate.cs): Play Mode, 3 widoki, metryki na klatkę",
+  "video": "reports/U09/review/meshy/ds/DSM_anim_review_reel.mp4"
+ },
+ {
+  "clip": "DSM Boss_Block",
+  "source": "Mixamo Great Sword Pack: great sword blocking (mirror)",
+  "license": "Mixamo (licencja Adobe, użycie w grze)",
+  "skeleton": "Humanoid (avatar SK_DSM_Full_Rig)",
+  "unity": "AC_U09_DSM + WeaponGrip (plantHandLock, plantFollowKnees)",
+  "issues": "ACCEPT_TECH — gardę poziomą czytelną z przodu; REJECT: blocking (2) (ostrze za głową, skok bioder), blocking (3) (ostrze schowane za ciałem); bramka g4 (AgentScripts/U09AnimGate.cs): Play Mode, 3 widoki, metryki na klatkę",
+  "video": "reports/U09/review/meshy/ds/DSM_anim_review_reel.mp4"
+ },
+ {
+  "clip": "DSM Boss_Locomotion (bieg)",
+  "source": "Mixamo great sword walk ×1,6 (próg 2,62 m/s)",
+  "license": "Mixamo",
+  "skeleton": "Humanoid (avatar SK_DSM_Full_Rig)",
+  "unity": "AC_U09_DSM + WeaponGrip (plantHandLock, plantFollowKnees)",
+  "issues": "ACCEPT_TECH — REJECT biegu z paczki magicznej (lekki sprint, miecz w jednej ręce lata); propozycja do decyzji GD; bramka g4 (AgentScripts/U09AnimGate.cs): Play Mode, 3 widoki, metryki na klatkę",
+  "video": "reports/U09/review/meshy/ds/DSM_anim_review_reel.mp4"
+ },
+ {
+  "clip": "DSM Boss_Summon",
+  "source": "bez zmiany klipu; chwyt OneHand",
+  "license": "—",
+  "skeleton": "Humanoid (avatar SK_DSM_Full_Rig)",
+  "unity": "AC_U09_DSM + WeaponGrip (plantHandLock, plantFollowKnees)",
+  "issues": "ACCEPT_TECH — REJECT trybu Rest (teleport miecza 36 m/s) i PlantedOneHand (ciało obraca się 90°, dłoń 0,48 m od rękojeści); przywołuje z mieczem w dłoni, poślizg 0; bramka g4 (AgentScripts/U09AnimGate.cs): Play Mode, 3 widoki, metryki na klatkę",
+  "video": "reports/U09/review/meshy/ds/DSM_anim_review_reel.mp4"
+ },
+ {
+  "clip": "DSM Speech / Boss_Command",
+  "source": "bez zmiany klipu; chwyt PlantedOneHand",
+  "license": "—",
+  "skeleton": "Humanoid (avatar SK_DSM_Full_Rig)",
+  "unity": "AC_U09_DSM + WeaponGrip (plantHandLock, plantFollowKnees)",
+  "issues": "ACCEPT_TECH — REJECT trybu Rest (teleport); miecz wbity obok dłoni głównej (twarz i korona czytelne), dłoń na rękojeści śr. 0,09 m; bramka g4 (AgentScripts/U09AnimGate.cs): Play Mode, 3 widoki, metryki na klatkę",
+  "video": "reports/U09/review/meshy/ds/DSM_anim_review_reel.mp4"
+ },
+ {
+  "clip": "DSM Boss_DrawSword",
+  "source": "RETIRED → great sword idle (2)",
+  "license": "—",
+  "skeleton": "Humanoid (avatar SK_DSM_Full_Rig)",
+  "unity": "AC_U09_DSM + WeaponGrip (plantHandLock, plantFollowKnees)",
+  "issues": "REJECT — DSM nie ma pochwy, klip wyciągał ostrze znikąd (obrót miecza); bramka g4 (AgentScripts/U09AnimGate.cs): Play Mode, 3 widoki, metryki na klatkę",
+  "video": "reports/U09/review/meshy/ds/DSM_anim_review_reel.mp4"
  }
 ]

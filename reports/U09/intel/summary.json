@@ -1,98 +1,102 @@
 {
-  "title": "U09 · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY",
-  "version": "0.9-U09 (w toku)",
-  "agent": "Claude Code (Opus 5.5)",
-  "goal": "Zbudować cztery lokacje nekropolii z plansz Game Directora (GD-ENV-001…004) jako połączone, monumentalne przestrzenie Unity URP oraz kontynuować produkcję postaci, animacji i głosów.",
-  "secondary_goals": [
-    "Unikalne monumenty z izolowanych referencji (TRELLIS.2) z pełną obróbką, LOD i kolizjami",
-    "Wspólny kit proceduralny nekropolii NK_*",
-    "Rig i animacje Death Sovereign, diagnostyka HumanMale",
-    "Legendy, moby, elity, modularny ekwipunek bohaterów, głosy PL/EN",
-    "Stały standard raportowania Production Intelligence",
-    "Prywatność repozytorium: usunięcie lokalnych ścieżek, audyt sekretów"
+ "title": "U09 · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY",
+ "version": "0.9-U09 (w toku)",
+ "agent": "Claude Code (Opus 5.5)",
+ "goal": "Zbudować cztery lokacje nekropolii z plansz Game Directora (GD-ENV-001…004) jako połączone, monumentalne przestrzenie Unity URP oraz kontynuować produkcję postaci, animacji i głosów.",
+ "secondary_goals": [
+  "Unikalne monumenty z izolowanych referencji (TRELLIS.2) z pełną obróbką, LOD i kolizjami",
+  "Wspólny kit proceduralny nekropolii NK_*",
+  "Rig i animacje Death Sovereign, diagnostyka HumanMale",
+  "Legendy, moby, elity, modularny ekwipunek bohaterów, głosy PL/EN",
+  "Stały standard raportowania Production Intelligence",
+  "Prywatność repozytorium: usunięcie lokalnych ścieżek, audyt sekretów"
+ ],
+ "state_before": "U08: Wielka Sala, rotunda i krypta jako blockout; 10 rekwizytów TRELLIS; DS v1 bez riggingu; drużyna 5 bohaterów z rigiem Humanoid; dubbing DS EN/PL bez odsłuchu.",
+ "state_after": "W toku (INTERIM, po checkpoint 19). Gotowe: kit NK_* (33 moduły), 9 monumentów TRELLIS z Mesh LOD, cztery sceny GD z NavMesh; Death Sovereign: rig, 24 stany animacji, wersja Meshy (DSM) z peleryną Cloth, mieczem WeaponGrip, śmiercią na podłodze i intro w Sali Tronowej (PL/EN, aura, przywołanie); produkcja Meshy: 12 przywódców ras, Crypt Lords 002–007 (w tym Void Lord), 11 stworów, 17 elementów zbrojowni, drużyna 5 bohaterów — w Unity z rigiem (ART REVIEW REQUIRED); Animation Factory (202 klipy). Nie rozpoczęte: MODULAR_HERO 9 klas, AI potworów, połączony loch, pomiary wydajności U09, build Windows U09.",
+ "achievements": [
+  "4 sceny GD (Brama, Sala Tronowa v2, Most, Rotunda) z pełnym NavMesh (PathComplete 113–174 m)",
+  "11 zadań TRELLIS kolejki B wykonanych na pierwszym planie bez OOM (kontrola pamięci + zwalnianie modeli ComfyUI)",
+  "Bramka płaskości siatki wykryła płaską kartę tronu; przegląd wizualny wykrył płaszczyznę tła w koszu-koronie",
+  "Kit NK_* rozszerzony o lód v2, sople, kosz-koronę i ekran tronu",
+  "Mesh LOD Unity 6 (13–14 poziomów) na 10 monumentach",
+  "Audyt historii Git: 0 kluczy/tokenów/haseł; ścieżki lokalne usunięte z bieżących plików",
+  "Death Sovereign Meshy (DSM): jeden prefab z peleryną Unity Cloth (haft 4K), mieczem 24k + LOD1 i materiałem ciemnej królewskiej stali",
+  "Intro bossa w Sali Tronowej z DSM: siad na tronie, wstanie przy wbitym mieczu, 3 kwestie PL/EN, aura lodu, przywołanie 4 nieumarłych",
+  "Śmierć DSM na podłodze (GroundContact), peleryna z kolizją podłogi",
+  "Nocna produkcja Meshy: 55 assetów z rigiem i importem do Unity, ledger kredytów zgodny z saldem",
+  "Consistency check raportu (sprzeczności intel ↔ fakty)",
+  "DSM: peleryna dopasowana do barków, szyi i pleców (refit lokalny, klamry, przejście zbroja→tkanina), plansza BEFORE/AFTER",
+  "DSM: bramka jakości animacji g1→g4 — wymienione wstawanie, siad, blok, bieg; miecz bez teleportów (dłoń niesie miecz przy wbijaniu i podnoszeniu)",
+  "DSM: intro v5 PL/EN i reel przeglądu animacji"
+ ],
+ "failures": [
+  "GD2-THRONE z TRELLIS: płaska karta (głębokość 0,001) — odrzucony, zastąpiony proceduralnym NK_ThroneScreen + tron U08",
+  "GD1-CROWNBRAZIER z TRELLIS: wtopiona płaszczyzna tła — odrzucony, zastąpiony proceduralnym NK_CrownBrazier",
+  "Żałobnik GD3: po wycięciu turkusowej smugi pozostały postrzępione krawędzie"
+ ],
+ "solved": [
+  "Bramka głębokości w łańcuchu u09_prop_chain.sh",
+  "Automatyczne czyszczenie ścieżek w FBX (fbx_scrub)",
+  "Odwrócony znak nachylenia łańcuchów (ChainBetween)",
+  "Prześwietlony lód — ciemniejsza, półprzezroczysta baza"
+ ],
+ "new_problems": [
+  "Szkło lancetów w Sali Tronowej nadal zbyt jasne",
+  "Godło posadzki (płatek DS) użyte w GD3 i GD4 zamiast emblematów z plansz",
+  "Brak klifów/wodospadów w przepaści, brak reliefu tympanonu i ornamentu łuku bramy",
+  "Sceny ciemne w ujęciach strategicznych"
+ ],
+ "regressions": [
+  "Ujęcia Sali Tronowej v1 zostały nadpisane (brak wersjonowania); scena v1 jest w commicie dae784f — do odtworzenia na potrzeby przed/po"
+ ],
+ "not_done": [
+  "Szaty i peleryny przywódców i Crypt Lords jako osobne siatki Cloth; indywidualne wyposażenie (Void Lord: szata + broń)",
+  "MODULAR_HERO: sloty i sockety wyposażenia, 9 klas, poziomy Starter→Legendary; drużyna 5 z umiejętnościami",
+  "Audyt i nowe bazowe modele ras (obie płcie) w standardzie Meshy (ONE ART STYLE)",
+  "Rig upiora (własny szkielet), skrzydła gargulca, zachowania AI potworów i elit",
+  "Połączony loch Plac→Brama→Wielka Hala→Most→Ossuarium→Krypta→Sala Tronowa",
+  "Pomiary wydajności 5/40 bohaterów; build Windows U09"
+ ],
+ "owner_decisions_needed": [
+  "Ocena artystyczna czterech scen GD (ART REVIEW REQUIRED)",
+  "Czy przepisać historię Git, aby usunąć lokalne ścieżki z 30 plików historycznych (obecnie: NIE zatwierdzone)",
+  "Emblematy posadzek GD3/GD4 — wierne planszy czy wspólny symbol DS",
+  "ACCEPT_ART DSM: peleryna r3, zestaw animacji (lista ACCEPT/REJECT), intro v5",
+  "Bieg DSM zastąpiony ciężkim chodem ×1,6 — czy GD chce osobnego klipu biegu z wielkim mieczem"
+ ],
+ "recommended_next": [
+  "Dokończyć U09: postacie, animacje, głosy, plansze porównawcze, wydajność",
+  "Następnie połączony vertical slice lochu z czterech lokacji"
+ ],
+ "vision_alignment": {
+  "verdict": "Częściowo zgodny. Sprint buduje monumentalną skalę i tożsamość wizualną nekropolii (filar 3 GDD: czytelna, mroczna fantasy), ale nie posuwa mechaniki odwróconego MMORPG (filary 1–2). Ryzyko: rozrost scen pokazowych przed vertical slice (filar 4).",
+  "aligned": [
+   "Skala instancji MMORPG (korytarze, areny 35–80 m) zgodna z decyzją U08",
+   "Oryginalne lokacje Crypt Lords, bez assetów Warcraft",
+   "Kamera strategiczna 2.5D: ujęcia strategy z 70/130/200 m",
+   "NavMesh dla raidu przez wszystkie lokacje"
   ],
-  "state_before": "U08: Wielka Sala, rotunda i krypta jako blockout; 10 rekwizytów TRELLIS; DS v1 bez riggingu; drużyna 5 bohaterów z rigiem Humanoid; dubbing DS EN/PL bez odsłuchu.",
-  "state_after": "W toku (INTERIM, po checkpoint 19). Gotowe: kit NK_* (33 moduły), 9 monumentów TRELLIS z Mesh LOD, cztery sceny GD z NavMesh; Death Sovereign: rig, 24 stany animacji, wersja Meshy (DSM) z peleryną Cloth, mieczem WeaponGrip, śmiercią na podłodze i intro w Sali Tronowej (PL/EN, aura, przywołanie); produkcja Meshy: 12 przywódców ras, Crypt Lords 002–007 (w tym Void Lord), 11 stworów, 17 elementów zbrojowni, drużyna 5 bohaterów — w Unity z rigiem (ART REVIEW REQUIRED); Animation Factory (202 klipy). Nie rozpoczęte: MODULAR_HERO 9 klas, AI potworów, połączony loch, pomiary wydajności U09, build Windows U09.",
-  "achievements": [
-    "4 sceny GD (Brama, Sala Tronowa v2, Most, Rotunda) z pełnym NavMesh (PathComplete 113–174 m)",
-    "11 zadań TRELLIS kolejki B wykonanych na pierwszym planie bez OOM (kontrola pamięci + zwalnianie modeli ComfyUI)",
-    "Bramka płaskości siatki wykryła płaską kartę tronu; przegląd wizualny wykrył płaszczyznę tła w koszu-koronie",
-    "Kit NK_* rozszerzony o lód v2, sople, kosz-koronę i ekran tronu",
-    "Mesh LOD Unity 6 (13–14 poziomów) na 10 monumentach",
-    "Audyt historii Git: 0 kluczy/tokenów/haseł; ścieżki lokalne usunięte z bieżących plików",
-    "Death Sovereign Meshy (DSM): jeden prefab z peleryną Unity Cloth (haft 4K), mieczem 24k + LOD1 i materiałem ciemnej królewskiej stali",
-    "Intro bossa w Sali Tronowej z DSM: siad na tronie, wstanie przy wbitym mieczu, 3 kwestie PL/EN, aura lodu, przywołanie 4 nieumarłych",
-    "Śmierć DSM na podłodze (GroundContact), peleryna z kolizją podłogi",
-    "Nocna produkcja Meshy: 55 assetów z rigiem i importem do Unity, ledger kredytów zgodny z saldem",
-    "Consistency check raportu (sprzeczności intel ↔ fakty)"
-  ],
-  "failures": [
-    "GD2-THRONE z TRELLIS: płaska karta (głębokość 0,001) — odrzucony, zastąpiony proceduralnym NK_ThroneScreen + tron U08",
-    "GD1-CROWNBRAZIER z TRELLIS: wtopiona płaszczyzna tła — odrzucony, zastąpiony proceduralnym NK_CrownBrazier",
-    "Żałobnik GD3: po wycięciu turkusowej smugi pozostały postrzępione krawędzie"
-  ],
-  "solved": [
-    "Bramka głębokości w łańcuchu u09_prop_chain.sh",
-    "Automatyczne czyszczenie ścieżek w FBX (fbx_scrub)",
-    "Odwrócony znak nachylenia łańcuchów (ChainBetween)",
-    "Prześwietlony lód — ciemniejsza, półprzezroczysta baza"
-  ],
-  "new_problems": [
-    "Szkło lancetów w Sali Tronowej nadal zbyt jasne",
-    "Godło posadzki (płatek DS) użyte w GD3 i GD4 zamiast emblematów z plansz",
-    "Brak klifów/wodospadów w przepaści, brak reliefu tympanonu i ornamentu łuku bramy",
-    "Sceny ciemne w ujęciach strategicznych"
-  ],
-  "regressions": [
-    "Ujęcia Sali Tronowej v1 zostały nadpisane (brak wersjonowania); scena v1 jest w commicie dae784f — do odtworzenia na potrzeby przed/po"
-  ],
-  "not_done": [
-    "Szaty i peleryny przywódców i Crypt Lords jako osobne siatki Cloth; indywidualne wyposażenie (Void Lord: szata + broń)",
-    "MODULAR_HERO: sloty i sockety wyposażenia, 9 klas, poziomy Starter→Legendary; drużyna 5 z umiejętnościami",
-    "Audyt i nowe bazowe modele ras (obie płcie) w standardzie Meshy (ONE ART STYLE)",
-    "Rig upiora (własny szkielet), skrzydła gargulca, zachowania AI potworów i elit",
-    "Połączony loch Plac→Brama→Wielka Hala→Most→Ossuarium→Krypta→Sala Tronowa",
-    "Pomiary wydajności 5/40 bohaterów; build Windows U09",
-    "Poprawki GD dla DSM: ciemniejsza peleryna, odbicia pancerza, światło sali tronowej, kadrowanie intro, początek wstawania"
-  ],
-  "owner_decisions_needed": [
-    "Ocena artystyczna czterech scen GD (ART REVIEW REQUIRED)",
-    "Czy przepisać historię Git, aby usunąć lokalne ścieżki z 30 plików historycznych (obecnie: NIE zatwierdzone)",
-    "Emblematy posadzek GD3/GD4 — wierne planszy czy wspólny symbol DS"
-  ],
-  "recommended_next": [
-    "Dokończyć U09: postacie, animacje, głosy, plansze porównawcze, wydajność",
-    "Następnie połączony vertical slice lochu z czterech lokacji"
-  ],
-  "vision_alignment": {
-    "verdict": "Częściowo zgodny. Sprint buduje monumentalną skalę i tożsamość wizualną nekropolii (filar 3 GDD: czytelna, mroczna fantasy), ale nie posuwa mechaniki odwróconego MMORPG (filary 1–2). Ryzyko: rozrost scen pokazowych przed vertical slice (filar 4).",
-    "aligned": [
-      "Skala instancji MMORPG (korytarze, areny 35–80 m) zgodna z decyzją U08",
-      "Oryginalne lokacje Crypt Lords, bez assetów Warcraft",
-      "Kamera strategiczna 2.5D: ujęcia strategy z 70/130/200 m",
-      "NavMesh dla raidu przez wszystkie lokacje"
-    ],
-    "gaps": [
-      "Brak rozgrywki w nowych scenach (bohaterowie nie wchodzą, brak spotkań)",
-      "Lokacje nie są jeszcze typami pomieszczeń Dungeon Architect",
-      "Postacie i animacje nie posunęły się w U09"
-    ]
-  },
-  "director_answers": {
-    "Co zostało wykonane?": "Kit NK_*, 9 monumentów, 4 sceny GD z NavMesh; rig i 24 stany DS; DSM (Meshy) w Unity z peleryną Cloth i mieczem; intro bossa w Sali Tronowej; 55 assetów Meshy w Unity; Animation Factory; generator raportów i consistency check.",
-    "Co zostało wykonane częściowo?": "Postacie Meshy: zrośnięte szaty (NEEDS_CLOTH_SEPARATION), brak socketów broni; polerowanie scen GD; dopracowanie DSM wg uwag GD.",
-    "Co nie zostało wykonane?": "MODULAR_HERO 9 klas, AI potworów, połączony loch, pomiary wydajności, build Windows U09.",
-    "Dlaczego?": "Priorytet: środowiska GD, potem P0 Death Sovereign i produkcja Meshy; rozgrywka i wydajność są następne w kolejce.",
-    "Jak zmienił się stan całego projektu?": "Środowiska: monumentalne sceny z NavMesh. Postacie: z pojedynczych baz do kilkudziesięciu postaci z rigiem i animacjami. Rozgrywka bez zmian.",
-    "Czy projekt zbliżył się do wizji gry?": "Wizualnie tak; mechanicznie nie.",
-    "Jakie są największe ryzyka?": "Brak vertical slice rozgrywki; jakość TRELLIS zmienna; wydajność ciężkich scen niezmierzona; ścieżki lokalne w historii Git.",
-    "Jakie decyzje są potrzebne?": "Ocena scen GD; historia Git; emblematy GD3/GD4.",
-    "Które elementy wymagają poprawy artystycznej?": "Szkło tronu, ornament bramy, klify przepaści, krawędzie żałobnika, jasność ujęć strategicznych.",
-    "Które elementy są technicznie gotowe?": "Kit NK_*, monumenty z LOD i kolizjami, NavMesh czterech scen, DSM z intro (ACCEPT_TECH do potwierdzenia), import Meshy → Humanoid.",
-    "Które elementy mają jedynie status placeholdera?": "Godła posadzek GD3/GD4, sztandary, mgła przepaści (płaszczyzny).",
-    "Co powinno być priorytetem kolejnego sprintu?": "Połączony vertical slice: loch z 2–3 lokacji, drużyna 5 bohaterów, boss, jedna pętla rozgrywki.",
-    "Czy obecny kierunek jest zgodny z wizją DUNGEON SOVEREIGN?": "Tak w warstwie wizualnej; wymaga powrotu do rozgrywki.",
-    "Jakie problemy mogą zagrozić dalszemu rozwojowi?": "Koszt czasu na sceny pokazowe, brak testów wydajności przy 40 bohaterach, ręczne kroki w łańcuchu assetów."
-  },
-  "report_stage": "INTERIM / IN PROGRESS"
+  "gaps": [
+   "Brak rozgrywki w nowych scenach (bohaterowie nie wchodzą, brak spotkań)",
+   "Lokacje nie są jeszcze typami pomieszczeń Dungeon Architect",
+   "Postacie i animacje nie posunęły się w U09"
+  ]
+ },
+ "director_answers": {
+  "Co zostało wykonane?": "Kit NK_*, 9 monumentów, 4 sceny GD z NavMesh; rig i 24 stany DS; DSM (Meshy) w Unity z peleryną Cloth i mieczem; intro bossa w Sali Tronowej; 55 assetów Meshy w Unity; Animation Factory; generator raportów i consistency check.",
+  "Co zostało wykonane częściowo?": "Postacie Meshy: zrośnięte szaty (NEEDS_CLOTH_SEPARATION), brak socketów broni; polerowanie scen GD; dopracowanie DSM wg uwag GD.",
+  "Co nie zostało wykonane?": "MODULAR_HERO 9 klas, AI potworów, połączony loch, pomiary wydajności, build Windows U09.",
+  "Dlaczego?": "Priorytet: środowiska GD, potem P0 Death Sovereign i produkcja Meshy; rozgrywka i wydajność są następne w kolejce.",
+  "Jak zmienił się stan całego projektu?": "Środowiska: monumentalne sceny z NavMesh. Postacie: z pojedynczych baz do kilkudziesięciu postaci z rigiem i animacjami. Rozgrywka bez zmian.",
+  "Czy projekt zbliżył się do wizji gry?": "Wizualnie tak; mechanicznie nie.",
+  "Jakie są największe ryzyka?": "Brak vertical slice rozgrywki; jakość TRELLIS zmienna; wydajność ciężkich scen niezmierzona; ścieżki lokalne w historii Git.",
+  "Jakie decyzje są potrzebne?": "Ocena scen GD; historia Git; emblematy GD3/GD4.",
+  "Które elementy wymagają poprawy artystycznej?": "Szkło tronu, ornament bramy, klify przepaści, krawędzie żałobnika, jasność ujęć strategicznych.",
+  "Które elementy są technicznie gotowe?": "Kit NK_*, monumenty z LOD i kolizjami, NavMesh czterech scen, DSM z intro (ACCEPT_TECH do potwierdzenia), import Meshy → Humanoid.",
+  "Które elementy mają jedynie status placeholdera?": "Godła posadzek GD3/GD4, sztandary, mgła przepaści (płaszczyzny).",
+  "Co powinno być priorytetem kolejnego sprintu?": "Połączony vertical slice: loch z 2–3 lokacji, drużyna 5 bohaterów, boss, jedna pętla rozgrywki.",
+  "Czy obecny kierunek jest zgodny z wizją DUNGEON SOVEREIGN?": "Tak w warstwie wizualnej; wymaga powrotu do rozgrywki.",
+  "Jakie problemy mogą zagrozić dalszemu rozwojowi?": "Koszt czasu na sceny pokazowe, brak testów wydajności przy 40 bohaterach, ręczne kroki w łańcuchu assetów."
+ },
+ "report_stage": "INTERIM / IN PROGRESS"
 }

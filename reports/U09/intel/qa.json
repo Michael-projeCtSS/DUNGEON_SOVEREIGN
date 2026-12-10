@@ -49,6 +49,36 @@
    "requirement": "U09-MON",
    "importance": "średnia",
    "new": true
+  },
+  {
+   "name": "Bramka animacji DSM g4",
+   "system": "animacja",
+   "type": "Play Mode, metryki na klatkę",
+   "result": "PASS dla stanów walki/ruchu (poślizg 0, chwyt ≤0,14 m); stany z wbitym mieczem chwyt śr. ≤0,094 m; 8 klipów/trybów odrzuconych i wymienionych",
+   "duration": "~90 s nagrania",
+   "requirement": "U09-DSM-GATE",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "Sonda intro tronu DSM",
+   "system": "animacja/IK",
+   "type": "Play Mode, próbki co 0,5 s",
+   "result": "PASS: dłoń główna 0,04–0,10 m od rękojeści, stopy dryf <0,1 m, biodra monotonicznie 13,19→13,45 m",
+   "duration": "13 s",
+   "requirement": "U09-DSM-GATE",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "Cloth DSM: kolejność cząstek mapy swobody",
+   "system": "cloth",
+   "type": "Play Mode sonda",
+   "result": "PASS: błąd 0,0000, 6798 cząstek, 1068 przypiętych",
+   "duration": "",
+   "requirement": "U09-DSM-GATE",
+   "importance": "średnia",
+   "new": true
   }
  ],
  "art_and_play": [
