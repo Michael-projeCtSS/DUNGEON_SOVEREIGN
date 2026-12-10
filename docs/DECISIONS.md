@@ -448,3 +448,22 @@ Zastępują wcześniejsze pytania o pelerynę i biblioteki.
     - osobne przesunięcia dla trybów Planted i PlantedOneHand: przy przemowie miecz stoi obok dłoni głównej, a twarz pozostaje czytelna;
     - `Snap()` przy cięciu.
   - Status: IMPLEMENTED · ART REVIEW REQUIRED. Bieg zastąpiony ciężkim chodem to propozycja do decyzji GD.
+- **[GD · dyrektywa · 10.12.2026] GLOBAL CHARACTER EQUIPMENT STANDARD: niezależna geometria wyposażenia.**
+  - Hełmy i nakrycia głowy są osobnymi siatkami RIGID na `Head` socket. Pod hełmem jest kompletna głowa. Obowiązuje equip / unequip / swap.
+  - Wyposażenie klasyfikujemy jako RIGID, SKINNED albo CLOTH; każda klasa ma własną integrację.
+  - Istniejące modele naprawiamy bez automatycznej regeneracji: najpierw Blender, a Meshy tylko wtedy, gdy hełmu nie da się wydzielić bez straty jakości.
+  - Podział na elementy planujemy już na etapie referencji Meshy.
+  - Przed dalszą produkcją postaci obowiązuje bramka EQ-GATE.
+  - „Metal ma zachowywać się jak metal, tkanina jak tkanina, a ciało jak ciało.”
+- **[AGENT · techniczne · 10.12.2026] Wdrożenie standardu wyposażenia (CP021):**
+  - Dokumentacja i komponenty:
+    - `docs/CHARACTER_GEOMETRY_STANDARD.md`, sekcja EQ: klasy, nakrycia głowy, progi EQ-GATE, kolejność napraw, produkcja Meshy;
+    - `HeadgearMount`, `VisorHinge`, `EquipmentRigidity`;
+    - QA: `HeadTurnProbe`.
+  - Audyt 35 modeli Meshy (`tools/blender/u09_equipment_audit.py`): żadne nakrycie RIGID nie przechodzi progu < 1 %. Najlepszy wynik ma CRYPT-006 (2,1 %), a naramienniki rozciągają się o 10–41 %.
+  - Demo HERO-TANK:
+    - Próba w Blenderze: wycięcie hełmu zostawia pustą skorupę bez czaszki (FAIL, dowód w raporcie). Dlatego przeszliśmy na niezależny hełm i głowę przez Meshy.
+    - Generacja ciała bez hełmu z dwóch widoków dała skorupę hełmu z tyłu czaszki (FAIL), więc powtórzyliśmy ją z jednego widoku.
+    - Hełm to izolowany rekwizyt meshy-7.1, dopasowany w Blenderze testem przecięć trójkątów (`tools/blender/u09_helmet_fit.py`).
+  - Status: IMPLEMENTED · ART REVIEW REQUIRED.
+  - Głowa bez hełmu (fryzura, twarz) to nowy element wizualny i wymaga akceptacji koncepcji przez właściciela (ART-004).

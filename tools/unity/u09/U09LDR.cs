@@ -23,7 +23,7 @@ public static class U09LDR {
   public static readonly Dictionary<string, float> H = new Dictionary<string, float> {
     {"LDR-HUMAN",1.85f},{"LDR-DWARF",1.35f},{"LDR-GNOME",1.05f},{"LDR-HELF",1.95f},{"LDR-ORC",2.2f},{"LDR-TROLL",2.4f},{"LDR-GOBLIN",1.15f},
     {"LDR-OGRE",2.9f},{"LDR-WELF",1.9f},{"LDR-UNDEAD",1.8f},{"LDR-WEREWOLF",2.35f},{"LDR-BULLKIN",2.5f},
-    {"CRYPT-002",2.0f},{"HERO-TANK",1.35f},{"HERO-HEALER",1.3f},{"HERO-ROGUE",1.72f},{"HERO-MAGE",1.85f},{"HERO-HUNTER",1.9f},{"CRE-SKEL-SWORD",1.85f},{"CRE-SKEL-ARCHER",1.85f},{"CRE-ARMORED-ELITE",2.2f},{"CRE-GHOUL",1.7f},{"CRE-NECROMANCER",1.9f},{"CRE-UNDEAD-GUARD",2.0f},{"CRE-FROST-KNIGHT",2.1f},{"CRE-STITCHED-BRUTE",2.6f},{"CRE-ICE-CONSTRUCT",3.0f},{"CRE-STONE-CONSTRUCT",3.2f},{"CRE-GARGOYLE",2.2f},{"CRYPT-003",2.1f},{"CRYPT-004",2.0f},{"CRYPT-005",2.1f},{"CRYPT-006",1.95f},{"CRYPT-007",2.0f} };
+    {"CRYPT-002",2.0f},{"HERO-TANK",1.35f},{"HERO-TANK-B",1.35f},{"HERO-HEALER",1.3f},{"HERO-ROGUE",1.72f},{"HERO-MAGE",1.85f},{"HERO-HUNTER",1.9f},{"CRE-SKEL-SWORD",1.85f},{"CRE-SKEL-ARCHER",1.85f},{"CRE-ARMORED-ELITE",2.2f},{"CRE-GHOUL",1.7f},{"CRE-NECROMANCER",1.9f},{"CRE-UNDEAD-GUARD",2.0f},{"CRE-FROST-KNIGHT",2.1f},{"CRE-STITCHED-BRUTE",2.6f},{"CRE-ICE-CONSTRUCT",3.0f},{"CRE-STONE-CONSTRUCT",3.2f},{"CRE-GARGOYLE",2.2f},{"CRYPT-003",2.1f},{"CRYPT-004",2.0f},{"CRYPT-005",2.1f},{"CRYPT-006",1.95f},{"CRYPT-007",2.0f} };
   static float Height(GameObject go) { var b = new Bounds(go.transform.position, Vector3.zero); bool first = true;
     foreach (var r in go.GetComponentsInChildren<Renderer>()) { if (first) { b = r.bounds; first = false; } else b.Encapsulate(r.bounds); } return b.size.y; }
   static string Safe(string id) => id.Replace("-", "_");

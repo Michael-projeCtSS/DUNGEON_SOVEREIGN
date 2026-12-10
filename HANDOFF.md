@@ -80,6 +80,42 @@
   - peleryna na neutralnej scenie szaroniebieska; do decyzji przyciemnienie bazy.
 - **Status:** ART REVIEW REQUIRED. ACCEPT_ART nadaje właściciel.
 
+## GLOBAL CHARACTER EQUIPMENT STANDARD · niezależna geometria wyposażenia (10.12.2026, checkpoint 21)
+- **Standard:** `docs/CHARACTER_GEOMETRY_STANDARD.md`, sekcja EQ.
+  - Klasy RIGID / SKINNED / CLOTH.
+  - Nakrycia głowy: osobna siatka na `Head` socket i kompletna głowa pod spodem.
+  - Progi EQ-GATE, kolejność napraw, podział elementów w produkcji Meshy, narzędzia.
+  - Wpisy także w ART.md, BACKLOG (lista napraw P1–P3) i DECISIONS.
+- **Runtime:**
+  - `HeadgearMount`: `Equip` / `Unequip` / `Swap`, `conflicts` (pełna część kontra wariant pod hełmem), `IsRigid`;
+  - `VisorHinge`;
+  - `EquipmentRigidity`;
+  - `Dev/HeadTurnProbe` (QA, opcja `restBase`).
+  - Testy `U09HeadgearTests` 4/4.
+- **Audyt (35 rigów Meshy):** `tools/blender/u09_equipment_audit.py` (Blender 5.3, `-- <out> <fbx...>`) i `tools/art/u09_equipment_classify.py`.
+  - Wynik: `reports/U09/data/equipment_audit.{csv,json}`, plansza `reports/U09/review/equipment/EQ_audit_head_board.jpg`.
+  - Nakrycia RIGID: 15 FAIL, 1 NEAR-RIGID (CRYPT-006 2,1 %), 0 PASS.
+  - Naramienniki: 17 FAIL (p95 10–41 %).
+- **Demo HERO-TANK:**
+  - **Próba w Blenderze** (FAIL): pod hełmem nie ma czaszki.
+  - **Ciało bez hełmu, v1** (multi-image): FAIL, skorupa hełmu z tyłu głowy. Plik v1 zachowany w `.local/meshy/equipment/HERO-TANK/`.
+  - **Ciało v2** (meshy-7.1, przód): referencja `.local/meshy/heroes/refs/HERO-TANK_nohelm_front.png`, rig `.local/meshy/heroes/rig/HERO-TANK-B.fbx`.
+  - **Hełm:** rekwizyt meshy-7.1 (`HELM_TANK_meshy.glb`), dopasowany przez `tools/blender/u09_helmet_fit.py` (0 przecięć, pitch 4°, mediana szczeliny 3,3 cm).
+  - **Unity:** `U09LDR.ImportKind("Heroes", …, "HERO-TANK-B")`, potem `U09EQ.Import`. Powstają `PF_U09_HERO_TANK_B` (z `HeadgearMount`) i `PF_U09_HELM_TANK`, wszystko w gitignore.
+  - **Scena:** `U09EQ.Stage`, następnie `Stills` i `Record`; `U09_EquipmentGate.unity` jest lokalna.
+  - **Koszt Meshy:** 3 × image-to-image, multi-image, 2 × image-to-3d, 2 × rig. Razem 127 kredytów z planu (saldo 714 → 587); nic nie dokupiono.
+- **Dowody** (`reports/U09/review/equipment/`):
+  - `EQ_HERO-TANK_BEFORE_AFTER_rest.jpg`, `EQ_HERO-TANK_BEFORE_AFTER_headturn.jpg`;
+  - `EQ_HERO-TANK_gate.mp4` i `_contact.png`;
+  - `attempts/` (2 × FAIL), `audit/` (rendery per model), `stills/`.
+- **Ograniczenia:**
+  - Mimika: NOT AVAILABLE (brak blendshape'ów i kości szczęki w modelach Meshy).
+  - HERO-TANK nie ma przyłbicy; `VisorHinge` sprawdzony tylko w teście.
+  - Naramienniki HERO-TANK-B nadal są wtopione (backlog P2).
+  - Wspólny `AC_DS_Humanoid_Test` na bohaterach Meshy mocno pochyla głowę w Idle / Attack / Cast. Błąd retargetu istniał wcześniej; segment obrotu głowy w wideo startuje dlatego z pozy spoczynkowej.
+  - Skala prefabów bohaterów z `U09LDR` liczona jest z bounds SkinnedMeshRenderer w edytorze (h0 2,0–2,25 zamiast 1,64), więc bohaterowie są niżsi niż `H`. Ten błąd też istniał wcześniej.
+- **Status:** ART REVIEW REQUIRED. Właściciel akceptuje głowę bez hełmu (nowy element, ART-004), hełm RIGID oraz decyzję o zastąpieniu starego HERO-TANK.
+
 ## KRYTYCZNA POPRAWKA GD · PELERYNA DSM + BRAMKA ANIMACJI (10.12.2026, checkpoint 20)
 - **Peleryna (bez regeneracji Meshy):** `tools/blender/u09_dsm_cape_refit.py` (Blender 5.3, `-- <body_rig.fbx> <cape_hp.fbx> <out> --theta_panel 104 --theta_hem 92`), wynik r3 → `Art/Characters/Unique/DeathSovereignM/SK_DSM_Full_Rig.fbx` (gitignore; poprzedni w `.local/u09/cape_refit/before/`).
   - Kołnierz z klamrami na barkach i szyi, peleryna pod naramiennikami, panele poniżej bioder odchylone do tyłu, 14k tri.
@@ -234,7 +270,12 @@
   - nic z tego nie jest jeszcze zacommitowane w Unity (prefaby i kontrolery QG).
 - **Historyczne (stan sprzed checkpointu 16):** DSN v1 i DS V4 zarchiwizowane decyzją właściciela; ich decyzje nie są już otwarte.
 
-## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 20, 10.12.2026)
+## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 21, 10.12.2026)
+0. **Standard wyposażenia (P2):**
+   - przepięcie wag hełmów i koron postaci niezdejmowalnych w Blenderze (15 modeli, cel: korona p95 < 1 %);
+   - sztywne naramienniki bohaterów;
+   - retarget głowy bohaterów Meshy na `AC_DS_Humanoid_Test`;
+   - skala prefabów `U09LDR` (bounds).
 1. **DSM:** czeka na ocenę właściciela/GD (peleryna r3, ACCEPT/REJECT animacji, intro v5, decyzja o biegu). Ewentualnie: rozkloszowanie peleryny po biegu/HeavyStrike, puszczenie ostrza przy śmierci, LOD1–3.
 2. **P1:**
    - Void Lord i Crypt Lords z indywidualnym wyposażeniem i szatami Cloth;

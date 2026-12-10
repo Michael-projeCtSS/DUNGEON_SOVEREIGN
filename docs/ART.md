@@ -230,3 +230,23 @@ Kategoria nie tworzy nowej tożsamości: jeden byt ma jedno ID. Crypt Lord pełn
 **Plansze porównawcze:**
 - każda postać ma podpis: ID, kategorię, wysokość i status;
 - stare modele tylko w jawnych porównaniach LEGACY vs NEW albo jako odniesienie skali.
+
+## GLOBAL CHARACTER EQUIPMENT STANDARD · niezależna geometria wyposażenia (GD, 10.12.2026)
+**Metal zachowuje się jak metal, tkanina jak tkanina, a ciało jak ciało.** Pełna specyfikacja: `docs/CHARACTER_GEOMETRY_STANDARD.md`, sekcja EQ.
+- **Klasy geometrii:**
+  - RIGID: hełmy, korony, maski, naramienniki, płyty, tarcze, broń, klamry; mocowanie w sockecie lub na jednej kości;
+  - SKINNED: ubrania i skórzany pancerz;
+  - CLOTH: peleryny, szaty, tabardy.
+- **Hełmy i nakrycia głowy:**
+  - zawsze osobna siatka na `Head` socket;
+  - pod spodem kompletna głowa z włosami przy skórze;
+  - wymiana przez `HeadgearMount`, przyłbica przez `VisorHinge`.
+- **Meshy:**
+  - Referencję ciała generujemy bez hełmu; hełm, naramienniki i broń dostają osobne referencje izolowanych rekwizytów.
+  - Koncept jest celem wizualnym, a nie jedną nierozdzielną siatką.
+  - Hełm z jednego obrazu (meshy-7.1) wychodzi czysty i pusty w środku.
+  - Ciało z dwóch widoków (multi-image) potrafi wygenerować skorupę hełmu z tyłu czaszki: każdą głowę sprawdzamy z tyłu, zanim trafi do riggingu.
+- **Audyt (10.12.2026, 35 modeli Meshy):**
+  - Wszystkie nakrycia głowy RIGID są wtopione w głowę i rozciągają się przy obrocie głowy: korona p95 od 2 do 43 %, przy progu PASS < 1 %.
+  - Wszystkie naramienniki rozciągają się przy ruchu ręki: p95 od 10 do 41 %.
+  - Lista napraw: `reports/U09/data/equipment_audit.csv`.

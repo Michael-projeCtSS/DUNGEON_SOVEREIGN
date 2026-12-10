@@ -210,3 +210,26 @@ Do zrobienia:
 6. [U09-NIGHT] Void Lord: szata jako osobna siatka Cloth i indywidualna broń (model jest w Unity, CRYPT-007). Widoki z tyłu CRYPT-005/006, pozostali lordowie z backlogu (Plague, Archlich, Soul, Beast).
 7. [U09-NIGHT] QA światła: rendery Unity są chłodniejsze niż miniatury Meshy (niebieski rim i wygładzenie). Zbrojownię renderujemy już z neutralnym rimem.
 8. [U09-NIGHT] Bramka geometrii A–D dla przywódców i bohaterów (CHARACTER_GEOMETRY_STANDARD).
+
+### U09 · GLOBAL CHARACTER EQUIPMENT STANDARD (GD, 10.12.2026)
+Standard: `docs/CHARACTER_GEOMETRY_STANDARD.md` (sekcja EQ). Audyt: `tools/blender/u09_equipment_audit.py` + `tools/art/u09_equipment_classify.py`, wynik w `reports/U09/data/equipment_audit.csv` (35 modeli).
+
+**Zrobione w CP021 (ART REVIEW REQUIRED):**
+- runtime: `HeadgearMount` (`Equip` / `Unequip` / `Swap`, konflikty włosów i uszu, kontrola RIGID), `VisorHinge`, `EquipmentRigidity`;
+- testy EditMode `U09HeadgearTests`;
+- demonstracja HERO-TANK z hełmem i bez, BEFORE/AFTER, wideo bramki EQ.
+
+**Naprawy istniejących modeli (bez automatycznej regeneracji, najpierw Blender):**
+1. **P1 · bohaterowie MMORPG z hełmem: niezależna głowa + hełm.**
+   - HERO-TANK: zrobione (demo).
+   - Kolejne hełmy bohaterów powstają już według nowego standardu Meshy.
+2. **P2 · nakrycia głowy postaci niezdejmowalnych: przepięcie wag hełmu lub korony na łańcuch Head w Blenderze**, ponowny audyt (< 1 %). Postaci:
+   - CRYPT-003, 004, 005, 006 (NEAR-RIGID 2,1 %);
+   - LDR-DWARF, LDR-GNOME (gogle), LDR-GOBLIN (gogle), LDR-HELF, LDR-HUMAN, LDR-UNDEAD, LDR-WELF;
+   - CRE-ARMORED-ELITE, CRE-FROST-KNIGHT, CRE-UNDEAD-GUARD;
+   - DSM (korona-hełm).
+3. **P2 · naramienniki (17 modeli, p95 10–41 %):** osobne sztywne naramienniki w socketach `ShoulderRight` / `ShoulderLeft` albo kość pomocnicza.
+   - Kolejność: bohaterowie MMORPG → bossowie / Crypt Lords → elity.
+4. **P3 · kaptury** (CRYPT-002, CRE-NECROMANCER, CRE-SKEL-ARCHER): kaptur SKINNED z miękkim przejściem na szyję, przegląd z bliska przy obrocie głowy.
+5. **P3 · deformacja czaszki u postaci bez nakrycia:** wagi czaszki nad żuchwą na łańcuch Head. Mimika NOT AVAILABLE: modele Meshy nie mają blendshape'ów ani kości szczęki.
+

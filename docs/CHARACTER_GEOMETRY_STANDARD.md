@@ -78,3 +78,105 @@ Kolejne etapy:
 10. **Końcowa bramka jakości:** testy A/B/C/D, zbliżenia, neutralne światło i docelowa scena.
 
 Obowiązuje legendarne postacie, bossów, humanoidalne stworzenia, modularnych bohaterów, Warriora, Maga oraz pozostałe klasy i rasy. Pełna modularność pancerza nie jest wymagana. Wymagane jest oddzielenie elementów, które poruszają się niezależnie.
+
+## EQ · Globalny standard wyposażenia: niezależna geometria (od 10.12.2026, obowiązkowy)
+Źródło: dyrektywa GD „GLOBAL CHARACTER EQUIPMENT STANDARD” z 10.12.2026. Zakres: bohaterowie MMORPG, przywódcy ras, Crypt Lords, bossowie, opancerzone jednostki. Zasada: **metal zachowuje się jak metal, tkanina jak tkanina, ciało jak ciało.**
+
+### Trzy klasy geometrii
+Każdy element wyposażenia ma przypisaną klasę (`EquipmentRigidity` w `HeadgearMount.cs`, kolumna `class` w audycie). Każda klasa ma osobną technikę integracji i animacji.
+
+| Klasa | Przykłady | Integracja | Animacja |
+|---|---|---|---|
+| **RIGID** | hełmy, korony, maski, sztywne naramienniki, płyty, tarcze, broń, klamry, sztywne ozdoby | osobna siatka w sockecie (`AttachmentSockets`), na kości pomocniczej lub z wagą 1.0 na jednej kości | wyłącznie transformacja kości; zero rozciągania krawędzi |
+| **SKINNED** | dopasowane ubrania, skórzany pancerz, elementy elastyczne | wagi na wspólnym szkielecie (`AttachmentMode.Skinned`) | deformacja przy stawach |
+| **CLOTH** | peleryny, szaty, tabardy, wiszące płaty | osobna siatka pod Unity Cloth / `CapeClothRig`, przypięta u nasady | symulacja z kolizjami |
+
+Element RIGID, który rozciąga się w animacji, nie przechodzi bramki. Tak samo traktujemy tkaninę sklejoną z kończyną.
+
+### Nakrycia głowy (hełmy, korony, maski, kaptury)
+1. Hełm to **osobna siatka**, niezależna od głowy i ciała.
+2. Sztywny hełm przypinamy do `HeadSocket` (`AttachmentPoint.Head`) albo do kości `Head`. Nie skórujemy go do twarzy ani szyi.
+   - Komponent: `HeadgearMount` z metodami `Equip` / `Unequip` / `Swap`.
+   - Kontrola sztywności prefabu: `HeadgearMount.IsRigid`.
+3. Pod hełmem musi być **kompletna, poprawnie wymodelowana głowa i twarz**: czaszka, uszy, włosy przy skórze. Pusta skorupa po wycięciu hełmu jest niedopuszczalna.
+4. Hełm jest dopasowany do rasy i postaci. Dopasowanie zapisujemy jako override socketu `Head` (pozycja, obrót, skala) per ciało lub per rodzina anatomiczna.
+5. Ruchoma przyłbica:
+   - osobna siatka z pivotem w nitach zawiasu;
+   - komponent `VisorHinge` z metodami `Open` / `Close` / `Toggle`.
+6. Włosy, broda, rogi i uszy nie mogą przenikać przez hełm. `HeadgearMount.conflicts` przełącza część pełną na wariant ściśnięty pod hełmem albo ją ukrywa, zgodnie z `BodyCoverage`.
+   - Rogi i długie uszy wymagają otworów w hełmie albo wariantu hełmu dla danej rasy.
+   - Ukrywanie rogów lub uszu wymagających otworów nie jest dozwolone.
+7. Korony i maski są RIGID. Kaptury zależą od materiału:
+   - kaptur miękki to CLOTH albo SKINNED na szyi i głowie;
+   - kaptur usztywniony (karbowany, skórzany) to RIGID na `Head`.
+
+### Pozostałe elementy RIGID
+- Naramienniki: osobne siatki w sockecie `ShoulderRight` / `ShoulderLeft` (kość ramienia), albo na kości pomocniczej, która uśrednia obrót obojczyka i ramienia.
+  - Nie mogą się zginać przy unoszeniu ręki.
+  - Lewy to lustrzany prefab `_L`.
+- Napierśnik monolityczny: sztywno na `Chest`/`UpperChest`. Segmenty kirysu i fartucha mogą być osobnymi płytami na kolejnych kościach kręgosłupa i miednicy.
+
+### Bramka jakości wyposażenia (EQ-GATE), przed dalszą produkcją postaci
+**Pomiar w Blenderze:** `tools/blender/u09_equipment_audit.py`.
+- Bierzemy krawędzie strefy głowy i korony.
+- Pozujemy głowę (yaw 40°, pitch 25°) i szyję (15°).
+- Liczymy rozciągnięcie krawędzi względem spoczynku.
+- To samo robimy dla barków (ręka w dół 50° i w górę 40°).
+
+| Pomiar | Próg PASS | Uwagi |
+|---|---|---|
+| korona p95 (hełm/korona) | < 1 % | 1–3 % = NEAR-RIGID do poprawy wag |
+| głowa p95 (bez szczęki i szyi) | twarz: wynik informacyjny | twarz może się deformować (mimika), metal nie |
+| barki p95 (strefa naramiennika) | < 1 % dla naramienników RIGID | tkanina i skóra pod naramiennikiem bez progu |
+| udział wag sztywnych hełmu | ≥ 98 % wierzchołków hełmu na łańcuchu `Head` | |
+
+**Testy w Unity (z bliska, przód | bok | ¾):**
+1. obrót i pochylenie głowy;
+2. animacja szyi i mimiki;
+3. hełm założony i zdjęty, swap;
+4. przyłbica otwarta i zamknięta;
+5. ruch ramion i naramienników;
+6. dynamiczne animacje walki.
+
+Wymagany brak deformacji metalu, brak kolizji wyposażenia i zachowane dopasowanie do sylwetki. BEFORE/AFTER robimy tą samą kamerą.
+
+### Naprawa istniejących modeli (kolejność)
+1. **Nie regenerujemy automatycznie** wszystkich postaci.
+2. Najpierw próbujemy Blendera:
+   - rozdzielenie geometrii, odbudowa brakującej głowy lub ciała;
+   - poprawa topologii, UV, materiałów i wag.
+   - Samo przepięcie wag hełmu na `Head` jest dozwolone tylko wtedy, gdy hełm nie musi być zdejmowany (postać legendarna lub boss) i pomiar korony przechodzi próg.
+3. Gdy hełmu nie da się wydzielić bez straty jakości (pod skorupą nie ma głowy), tworzymy **niezależny hełm i głowę**, w razie potrzeby przez Meshy w ramach dostępnych kredytów:
+   - ciało bez hełmu z edytowanej referencji;
+   - hełm jako osobny rekwizyt.
+
+   Wynik nieudanej próby w Blenderze zapisujemy jako dowód.
+4. Niedopuszczalne:
+   - prowizoryczne odcinanie geometrii;
+   - zostawianie dziur;
+   - utrata jakości tekstur.
+
+### Produkcja Meshy (od U09 CP021)
+Podział planujemy już na etapie referencji:
+- ciało z głową i włosami przy skórze;
+- hełm lub nakrycie głowy;
+- włosy i broda (jeśli mają być wymienne);
+- pancerz;
+- naramienniki;
+- broń i tarcza;
+- peleryna i szaty;
+- akcesoria.
+
+Koncept jest celem wizualnym, a nie jedną nierozdzielną siatką. Referencję ciała generujemy bez hełmu, broni i tkanin (Character Factory V2, etap 2). Każdy element wyposażenia dostaje własną referencję (izolowany rekwizyt) i własną generację.
+
+Postacie legendarne i bossowie nie potrzebują pełnej wymienności. Potrzebują niezależności geometrycznej tam, gdzie wymaga tego jakość animacji: hełm, korona, naramienniki, broń, peleryna.
+
+### Narzędzia EQ
+| Narzędzie | Zastosowanie |
+|---|---|
+| `tools/blender/u09_equipment_audit.py` | audyt rigów: rozciąganie korony, głowy i barków, rendery |
+| `tools/art/u09_equipment_classify.py` | klasyfikacja i lista napraw (`reports/<Uxx>/data/equipment_audit.csv`) |
+| `tools/blender/u09_helmet_fit.py` | dopasowanie niezależnego hełmu do głowy: test przecięć trójkątów, eksport znormalizowany do stawu głowy |
+| `tools/unity/u09/U09EQ.cs` | import hełmu do Unity, prefab z `HeadgearMount`, scena BEFORE/AFTER |
+
+Zdjęcia: `Stills`; wideo EQ-GATE: `Record`. W nagraniu `HeadTurnProbe` nakłada obrót głowy na animację. Opcja `restBase` zaczyna obrót od pozy spoczynkowej, wspólnej dla obu porównywanych postaci.
