@@ -1,4 +1,8 @@
-"""GitHub Reports · publish a checkpoint to the PRIVATE reports repository (standard since U09 CP019).
+"""GitHub Reports · publish a checkpoint to the reports repository (standard since U09 CP019).
+
+Visibility follows the owner's decision recorded in tools/reports_repo.json (PUBLIC since 10.12.2026); a mismatch stops publishing.
+LATEST ONLY (GD, U09 CP023): LATEST.md / LATEST.json / galleries/<S>/ show the current checkpoint only (the gallery folder is rebuilt
+from scratch, "Co nowego" first); history = checkpoints/<S>/<CP>/ + Releases + Git history.
 
 python tools/publish_review.py U09 CP019              # text reports + galleries -> repo, archives + films -> Release U09-CP019
 python tools/publish_review.py U09 CP019 --dry-run    # build the staging tree only, publish nothing
@@ -196,6 +200,8 @@ def build(S, CP, release_url, repo_url):
                 n_text += 1
     # 2. galleries/<S>/: JPEG previews of every package image (deterministic names: unchanged images add nothing to Git)
     gal = STAGE / 'galleries' / S
+    if gal.exists():                                  # LATEST ONLY: no stale previews; older galleries live in Git history and Releases
+        shutil.rmtree(gal)
     media = jload(ROOT / 'reports' / S / 'intel' / 'media.json', []) or []
     titles = {m.get('file'): m for m in media}
     rows, sheets = [], []
@@ -214,7 +220,8 @@ def build(S, CP, release_url, repo_url):
             dst = gal / 'video_sheets' / (Path(rel).stem + '.jpg')
             if video_sheet(src, dst):
                 sheets.append((dst.relative_to(gal).as_posix(), info.get('title') or Path(rel).stem, rel))
-    idx = [f'# Galeria {S} (aktualna po {CP})', '', f'Podglądy JPEG 1280 px z paczki REVIEW. Pełne pliki i filmy: [Release {S}-{CP}]({release_url}).', '',
+    idx = [f'# Galeria {S} · stan aktualny po {CP} (LATEST ONLY)', '', f'Tylko aktualne wersje i porównania z bieżącego checkpointu. Podglądy JPEG 1280 px z paczki REVIEW. '
+           f'Pełne pliki i filmy: [Release {S}-{CP}]({release_url}). Wcześniejsze galerie: historia Git i Releases poprzednich checkpointów.', '',
            '## Filmy: plansze klatek (6 klatek równo rozłożonych)', '']
     idx += [f'### {t}\n\n`{r}`\n\n![{t}]({p})\n' for p, t, r in sheets]
     idx += ['## Obrazy', '']
@@ -267,15 +274,20 @@ def build(S, CP, release_url, repo_url):
                                    intel_warn=sum(f['severity'] == 'WARN' for f in cons.get('findings', [])),
                                    package_errors=sum(f['severity'] == 'ERROR' for f in consp.get('findings', [])),
                                    package_warn=sum(f['severity'] == 'WARN' for f in consp.get('findings', []))),
-                  costs_pln=dict(hypothetical_api_value_sprint=per.get(S), hypothetical_api_value_total=round(sum(per.values()), 2) if per else None,
+                  whats_new=dict(jload(ROOT / 'reports' / S / 'intel' / 'latest.json', {}) or {},
+                                 checkpoint_cost_pln=next((x.get('cp_pln') for x in reversed(jload(ROOT / 'reports' / S / 'data' / 'checkpoints.json', []) or [])
+                                                           if x.get('cp') == CP), None)),
+                  # total from the cost report itself (sum of unrounded rows); summing the rounded per-sprint values drifted by 0.02 PLN
+                  costs_pln=dict(hypothetical_api_value_sprint=per.get(S), hypothetical_api_value_total=costs.get('total_hypothetical_pln'),
                                  actual_extra_api_cost=0.0, note='wartość hipotetyczna wg publicznego cennika API; faktyczny koszt: abonament, 0 PLN dodatkowo'),
                   meshy=dict(balance_credits=bal, assets=len(night.get('assets', [])) if night else None),
                   links=dict(latest_md=f'{base_url}/LATEST.md', checkpoint=f'{repo_url}/tree/main/checkpoints/{S}/{CP}',
                              gallery=f'{base_url}/galleries/{S}/README.md', release=release_url),
                   files_text=n_text, gallery_images=len(rows), video_sheets=len(sheets))
     (STAGE / 'LATEST.json').write_text(json.dumps(latest, ensure_ascii=False, indent=2), encoding='utf-8')
-    order = sorted(cpdir.glob('[01][0-9]_*.md'))
-    head = [f'# Dungeon Sovereign · {S} · {CP} · {man.get("stage")}', '',
+    order = sorted(cpdir.glob('[01][0-9]_*.md'), key=lambda p: (p.name != '00_WHATS_NEW.md', p.name))
+    head = [f'# Dungeon Sovereign · {S} · {CP} · {man.get("stage")} · LATEST', '',
+            f'_Stan bieżący (LATEST ONLY): najpierw „Co nowego”, potem aktualny stan. Historia: [checkpoints/{S}](checkpoints/{S}) i Releases._', '',
             f'- **Opublikowano:** {now}',
             f'- **Commit produkcyjny:** `{git.get("production_commit")}` — {git.get("production_commit_subject")}',
             f'- **Testy Unity:** {tests.get("utc")} — ' + ', '.join(f'{k} {v.get("status")}' for k, v in (tests.get('steps') or {}).items()),
@@ -293,16 +305,16 @@ def build(S, CP, release_url, repo_url):
         body.append(t.rstrip() + '\n\n---\n')
     (STAGE / 'LATEST.md').write_text('\n'.join(head) + '\n'.join(body), encoding='utf-8')
     hist = sorted({p.parent.name + '/' + p.name for p in (STAGE / 'checkpoints').glob('*/*') if p.is_dir()})
-    readme = [f'# DUNGEON SOVEREIGN · raporty produkcyjne (prywatne)', '',
+    readme = [f'# DUNGEON SOVEREIGN · raporty produkcyjne', '',
               'Repozytorium raportów dla właściciela i Game Directora. Kod gry: '
               '[Michael-projeCtSS/DUNGEON_SOVEREIGN](https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN).', '',
               f'**Najnowszy checkpoint:** {S} {CP} ({man.get("stage")}) — [LATEST.md](LATEST.md) · [LATEST.json](LATEST.json) · '
               f'[galeria](galleries/{S}/README.md) · [Release]({release_url})', '',
               '## Struktura', '',
-              '- `LATEST.md` — pełny najnowszy raport (sekcje 00–14); `LATEST.json` — stan maszynowy',
+              '- `LATEST.md` — najnowszy raport: „Co nowego”, potem stan aktualny (sekcje 00–14); `LATEST.json` — stan maszynowy',
               '- `HANDOFF.md` — bieżący kontekst projektu',
               '- `checkpoints/<sprint>/<CP>/` — raport checkpointu: MD, dane JSON/CSV, testy, spójność, GIT_INFO',
-              '- `galleries/<sprint>/` — podglądy JPEG i plansze klatek filmów (aktualne)',
+              '- `galleries/<sprint>/` — podglądy JPEG i plansze klatek filmów: wyłącznie stan aktualny (LATEST ONLY), przebudowywane przy każdej publikacji',
               '- `costs/` — koszty tokenów (bieżące i historia per checkpoint), Meshy',
               '- `manifests/` — manifesty assetów, statusy, kolejki, backlog i decyzje',
               '- Releases `<sprint>-<CP>` — REVIEW.zip, REVIEW_VIDEOS.zip, raport nocny HTML, filmy, podglądy 480p, SHA256SUMS.txt', '',
@@ -380,18 +392,20 @@ def main():
     errs = [f for f in ci + cp if f['severity'] == 'ERROR']
     if errs and not a.force:
         raise SystemExit(f'STOP: {len(errs)} ERROR spójności. Popraw źródła i uruchom report_intel --all ponownie (albo --force).')
-    # 2. repository: exists and private
+    # 2. repository: exists, visibility as decided by the owner (tools/reports_repo.json)
+    pol = jload(ROOT / 'tools' / 'reports_repo.json', {}) or {}
+    want = str(pol.get('expected_visibility', 'PRIVATE')).upper()
     vis = subprocess.run(['gh', 'repo', 'view', REPO, '--json', 'visibility,url'], text=True, capture_output=True)
     if vis.returncode:
         if a.dry_run:
-            vis_d = dict(visibility='PRIVATE', url=f'https://github.com/{REPO}')
+            vis_d = dict(visibility=want, url=f'https://github.com/{REPO}')
         else:
             run('gh', 'repo', 'create', REPO, '--private', '--description', 'Dungeon Sovereign - production reports (private)')
             vis_d = json.loads(run('gh', 'repo', 'view', REPO, '--json', 'visibility,url'))
     else:
         vis_d = json.loads(vis.stdout)
-    if vis_d['visibility'] != 'PRIVATE':
-        raise SystemExit(f'STOP: {REPO} nie jest prywatne ({vis_d["visibility"]}). Nic nie opublikowano.')
+    if vis_d['visibility'] != want:
+        raise SystemExit(f'STOP: {REPO} ma widoczność {vis_d["visibility"]}, decyzja właściciela: {want} (tools/reports_repo.json). Nic nie opublikowano.')
     repo_url = vis_d['url']
     release_url = f'{repo_url}/releases/tag/{tag}'
     # 3–4. staging
@@ -427,9 +441,9 @@ def main():
         assets = [dict(name=f.name, bytes=f.stat().st_size, sha256=sha(f)) for f in files]
     # 7. verification on GitHub
     problems = []
-    if json.loads(run('gh', 'repo', 'view', REPO, '--json', 'visibility'))['visibility'] != 'PRIVATE':
-        problems.append('repo nie jest PRIVATE')
-    for rel in ('LATEST.md', 'LATEST.json', 'README.md', 'HANDOFF.md', f'checkpoints/{S}/{CP}/00_EXECUTIVE_SUMMARY.md', f'galleries/{S}/README.md'):
+    if json.loads(run('gh', 'repo', 'view', REPO, '--json', 'visibility'))['visibility'] != want:
+        problems.append(f'widoczność repo ≠ {want}')
+    for rel in ('LATEST.md', 'LATEST.json', 'README.md', 'HANDOFF.md', f'checkpoints/{S}/{CP}/00_EXECUTIVE_SUMMARY.md', f'checkpoints/{S}/{CP}/00_WHATS_NEW.md', f'galleries/{S}/README.md'):
         r = subprocess.run(['gh', 'api', f'repos/{REPO}/contents/{rel}', '--jq', '.sha'], text=True, capture_output=True)
         local = run('git', 'hash-object', str(STAGE / rel))
         if r.returncode or r.stdout.strip() != local:
@@ -441,7 +455,7 @@ def main():
             if have.get(x['name']) != x['bytes']:
                 problems.append(f'asset {x["name"]}: {have.get(x["name"])} ≠ {x["bytes"]}')
         release_url = rel['url']
-    rec = dict(sprint=S, checkpoint=CP, utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), repo=repo_url, visibility='PRIVATE',
+    rec = dict(sprint=S, checkpoint=CP, utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), repo=repo_url, visibility=want,
                reports_commit=head, production_commit=latest['production_commit'], release=release_url, assets=assets,
                links=latest['links'], verification='PASS' if not problems else 'FAIL', problems=problems)
     (ROOT / 'reports' / S / 'data' / f'publish_{CP}.json').write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding='utf-8')

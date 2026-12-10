@@ -20,7 +20,11 @@ namespace DungeonSovereign.Characters
 
         public int assetVersion = 1;
 
+        [Tooltip("Adult male anatomical height (no helmet / horns). Synced from Data/Races/race_heights.json by RaceHeightSync; do not edit by hand.")]
         [Min(0.3f)] public float heightMeters = 1.85f;
+
+        [Tooltip("Adult female anatomical height. Synced from Data/Races/race_heights.json by RaceHeightSync; do not edit by hand.")]
+        [Min(0f)] public float heightFemaleMeters;
 
         public AnatomyFamily anatomyFamily = AnatomyFamily.Humanoid;
 

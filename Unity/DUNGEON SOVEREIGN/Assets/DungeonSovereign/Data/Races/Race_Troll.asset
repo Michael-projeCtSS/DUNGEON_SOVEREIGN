@@ -16,7 +16,8 @@ MonoBehaviour:
   displayNamePl: Troll
   assetId: U02-RACE-TROLL
   assetVersion: 1
-  heightMeters: 2.4
+  heightMeters: 2.35
+  heightFemaleMeters: 2.2
   anatomyFamily: 2
   restPose: 0
   basePrefab: {fileID: 0}

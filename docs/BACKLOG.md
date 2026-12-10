@@ -248,3 +248,19 @@ Standard: `docs/CHARACTER_GEOMETRY_STANDARD.md` (sekcja EQ). Audyt: `tools/blend
 6. **P3 · DSM (Mixamo):** spojrzenie w idle ~25° w dół (postawa bojowa); do decyzji GD.
 7. **P3 · mimika:** standard twarzy (Jaw, oczy, 15 wizemów, `face_rig` w manifeście) zapisany w `docs/CHARACTER_GEOMETRY_STANDARD.md`; wdrożenie przy nowych postaciach.
 
+**Zrobione w CP023 (GD REVIEW CP022, ART REVIEW REQUIRED):**
+- wycofanie wadliwej naprawy głowy CP022 i bramka v3 (0/35 z gorszą twarzą lub koroną; 19 napraw głowy, 10 napraw płyt); dane `reports/U09/data/pose/rig_repair_v3.json`;
+- HERO-TANK-B: hełm bez przebić w 4 pozach testowych (36/47/30/36 → 0), `helmet_tank_b.json`;
+- przeniesione stawy głowy LDR-DWARF, CRE-GARGOYLE, CRE-ICE-CONSTRUCT; dwugłowy ogr z `MultiHeadRig`;
+- `race_heights.json` jako jedno źródło prawdy wysokości (Unity, buildery, generator Blender, raporty);
+- profile `HeadPostureProfile` i swobodny ruch głowy w walce, dialogu i interakcji;
+- raportowanie LATEST ONLY (Mr. Mak, REPORT.html, LATEST.md, galeria), naprawiony link ART-005, wyjaśniona różnica 0,02 PLN.
+
+**Zostaje po CP023:**
+1. **P0-4 · osobne siatki:** naramienniki i napierśnik HERO-TANK-B (rąbek podąża za głową w skrajnych pozach), broda HERO-TANK i LDR-DWARF (twarz krasnoluda: bramka odrzuca naprawę głowy, szczyt szyi 0,46 > 0,38), korony LDR-*, hełmy elit.
+2. **P1 · głowy odrzucone przez bramkę v3** (HERO-HEALER, HERO-MAGE, HERO-ROGUE, HERO-TANK-B, LDR-DWARF, LDR-OGRE, LDR-ORC i inne): wagi w Blenderze (żuchwa z obojczyków na Head/Neck) zamiast automatu w Unity.
+3. **P1 · kontrolery per archetyp** (AnimatorOverrideController dla ras, klas, bossów, stworów) na bazie `AC_U09_Hero_Shared`; profile HeadPosture gotowe.
+4. **P1 · wysokości ESTIMATE:** CRYPT-002…006, CRE-ARMORED-ELITE, CRE-UNDEAD-GUARD wymagają pomiaru bez hełmu; DS 3 m – decyzja GD (anatomicznie czy wizualnie).
+5. **P1 · audyt i przebudowa bazowych modeli ras (obie płcie)** do standardu produkcyjnego: najpierw kilka ras, potem skalowanie.
+6. **P2 · CRE-GARGOYLE:** fałszywe wykrycie „stawu przy szyi” w bramce po przeniesieniu stawu (do korekty heurystyki).
+

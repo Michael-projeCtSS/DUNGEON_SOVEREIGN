@@ -35,6 +35,12 @@ public static class U09LDR {
     if (hi < lo) { var b = new Bounds(go.transform.position, Vector3.zero); bool first = true;
       foreach (var r in go.GetComponentsInChildren<Renderer>()) { if (first) { b = r.bounds; first = false; } else b.Encapsulate(r.bounds); } return b.size.y; }
     return hi - lo; }
+  // CP023: one source of truth for heights (Data/Races/race_heights.json, GD canonical table). The old H table is only a fallback.
+  // The import scales by visual height; U09HGT2 then corrects the anatomical height (helmets, horns and crowns excluded).
+  public static float TargetHeight(string id) {
+    var ta = AssetDatabase.LoadAssetAtPath<TextAsset>(DungeonSovereign.Characters.RaceHeightTable.AssetPath);
+    if (ta != null) { var t = DungeonSovereign.Characters.RaceHeightTable.Parse(ta.text); var c = t.FindCharacter(id); if (c != null) return t.Target(c); }
+    return H.TryGetValue(id, out var h) ? h : 1.9f; }
   static string Safe(string id) => id.Replace("-", "_");
 
   /// rigDir: absolute folder with <ID>.fbx; texDir: absolute folder with <ID>/T_<ID>_{BaseColor,Normal,MetallicSmoothness}.png; ids: comma list or "" for all present
@@ -45,7 +51,7 @@ public static class U09LDR {
   public static string ImportAll(string rigDir, string texDir, string ids) {
     var list = string.IsNullOrEmpty(ids) ? Directory.GetFiles(rigDir, "*.fbx").Select(Path.GetFileNameWithoutExtension).OrderBy(s => s).ToList() : ids.Split(',').ToList();
     var res = new List<string>();
-    foreach (var id in list) { try { res.Add(Import(id, Path.Combine(rigDir, id + ".fbx"), Path.Combine(texDir, id), H.TryGetValue(id, out var h) ? h : 1.9f)); } catch (System.Exception e) { res.Add(id + " FAIL " + e.Message); } }
+    foreach (var id in list) { try { res.Add(Import(id, Path.Combine(rigDir, id + ".fbx"), Path.Combine(texDir, id), TargetHeight(id))); } catch (System.Exception e) { res.Add(id + " FAIL " + e.Message); } }
     return string.Join("\n", res);
   }
 

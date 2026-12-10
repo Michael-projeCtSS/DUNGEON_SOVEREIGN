@@ -15,6 +15,12 @@ python tools/report_intel.py U09 --all --github CP020   # + private GitHub repor
 The same data feed the Mr. Mak tab, the standalone REPORT.html, the MD/JSON/CSV files, the ZIP and reports/history (cumulative stats):
 there is no second report. Any moment of a sprint can be exported; intel/summary.json "report_stage" (e.g. INTERIM / IN PROGRESS)
 or --stage marks an interim package.
+
+LATEST ONLY (GD, U09 CP023): the package shows the CURRENT state only. intel/latest.json names the checkpoint and says what is new
+(first tab "Co nowego"); media carry "cp" and an optional "status"; intel/media_policy.json lists legacy / superseded evidence.
+Superseded versions (folder X when X_v2 exists, archived models), BEFORE/AFTER boards and failed attempts of earlier checkpoints are
+left out of the package and listed in data/media_legacy.json; history stays in the reports repository (checkpoints/, Releases).
+reports/<S>/data/checkpoints.json records the sprint cost at each checkpoint, so the cost of the last checkpoint is measured.
 """
 import argparse
 import csv
@@ -37,7 +43,7 @@ MATURITY = {0: 'NOT STARTED', 1: 'DESIGN ONLY', 2: 'PROTOTYPE', 3: 'FUNCTIONAL F
             6: 'FINAL POLISH / OWNER ACCEPTED'}
 MEDIA_CATS = ['concepts', 'references', 'comparisons', 'characters', 'armor', 'creatures', 'legendary', 'environments', 'monuments', 'unity',
               'animations', 'videos', 'audio', 'failed_attempts']
-TABS = [('exec', 'Executive Summary'), ('sprint', 'Sprint Progress'), ('global', 'Global Project Status'), ('roadmap', 'Roadmap'),
+TABS = [('new', 'Co nowego'), ('exec', 'Aktualny stan projektu'), ('sprint', 'Sprint Progress'), ('global', 'Global Project Status'), ('roadmap', 'Roadmap'),
         ('gallery', 'Art Gallery'), ('env', 'Environment Review'), ('atlas', 'Character Atlas'), ('equip', 'Equipment'),
         ('anim', 'Animation'), ('audio', 'Voice & Audio'), ('gameplay', 'Gameplay'), ('perf', 'Performance'),
         ('prod', 'Production Analytics'), ('cost', 'Cost Tracking'), ('tech', 'Technical Architecture'), ('qa', 'QA'),
@@ -82,9 +88,9 @@ td.more .c{-webkit-mask-image:linear-gradient(#000 70%,transparent)}tbody tr{cur
 '''
 PAGE_JS = r'''
 const tabs=[...document.querySelectorAll('.tab')],links=[...document.querySelectorAll('nav a')];
-function show(id){if(!tabs.some(t=>t.id===id))id='exec';tabs.forEach(t=>t.classList.toggle('on',t.id===id));links.forEach(a=>a.classList.toggle('on',a.dataset.tab===id));window.scrollTo(0,0);}
+function show(id){if(!tabs.some(t=>t.id===id))id='new';tabs.forEach(t=>t.classList.toggle('on',t.id===id));links.forEach(a=>a.classList.toggle('on',a.dataset.tab===id));window.scrollTo(0,0);}
 links.forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.tab);history.replaceState(null,'','#'+a.dataset.tab);});
-window.addEventListener('hashchange',()=>show(location.hash.slice(1)));show((location.hash||'#exec').slice(1));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));show((location.hash||'#new').slice(1));
 // tables: column chooser, clamp + expand on click, paging over 50 rows, filter, sort
 const PAGE=50;
 document.querySelectorAll('table.sortable').forEach(t=>{
@@ -500,8 +506,30 @@ def md_list(items):
 
 
 # ------------------------------------------------------------------ media
+COMPARE_RX = re.compile(r'(?i)before|after|(^|[_/ ])ba[_ ]|\bA/B\b|_ab_|v\d+ */ *v\d+')
+
+
+def media_state(e, cp, policy, newest):
+    """LATEST ONLY: 'current' or a reason why the item is history (kept on GitHub, not in the current report)."""
+    f, text = e['file'], e['file'] + ' ' + str(e.get('title', ''))
+    if e.get('status') in ('superseded', 'rejected', 'legacy', 'archived'):
+        return f"status {e['status']}" + (f": {e['note']}" if e.get('note') and e.get('status') != 'current' else '')
+    for p in policy.get('legacy') or []:
+        if re.search(p['pattern'], f):
+            return p.get('reason', 'legacy')
+    m = re.search(r'/(unity|review)/([^/]+)/', f)
+    if m:
+        b, v = re.fullmatch(r'(.*?)(?:_v(\d+))?', m.group(2)).groups()
+        if newest.get(b, 1) > int(v or 1):
+            return f'zastąpione przez {b}_v{newest[b]}'
+    if e.get('cat') == 'failed_attempts' or (e.get('cat') in ('comparisons', 'videos', 'animations') and COMPARE_RX.search(text)):
+        return 'current' if e.get('cp') == cp else f'porównanie / próba z {e.get("cp") or "wcześniejszego checkpointu"}'
+    return 'current'
+
+
 def build_media(sprint, pkg, intel, use_media):
-    """Collect gallery entries: explicit intel/media.json + automatic (Unity shots, review sheets, failed attempts). WebP, max 1600 px."""
+    """Collect gallery entries: explicit intel/media.json + automatic (Unity shots, review sheets, failed attempts). WebP, max 1600 px.
+    LATEST ONLY: returns (current media, legacy list); only the current media are copied into the package."""
     entries = list(intel.get('media') or [])
     seen = {e['file'] for e in entries}
     base = ROOT / 'reports' / sprint
@@ -530,6 +558,22 @@ def build_media(sprint, pkg, intel, use_media):
     for f in sorted((base / 'review' / '_failed').rglob('sheet.png')):
         auto.append(dict(file=f.relative_to(ROOT).as_posix(), cat='failed_attempts', title=f'{f.parent.name} · odrzucona próba', note='zachowane do analizy'))
     entries += auto
+    cp = (intel.get('latest') or {}).get('checkpoint')
+    policy = intel.get('media_policy') or {}
+    newest = {}
+    for e in entries:
+        m = re.search(r'/(unity|review)/([^/]+)/', e['file'])
+        if m:
+            b, v = re.fullmatch(r'(.*?)(?:_v(\d+))?', m.group(2)).groups()
+            newest[b] = max(newest.get(b, 1), int(v or 1))
+    legacy, keep = [], []
+    for e in entries:
+        st = media_state(e, cp, policy, newest)
+        if st == 'current':
+            keep.append(e)
+        else:
+            legacy.append(dict(file=e['file'], title=e.get('title'), cp=e.get('cp'), reason=st))
+    entries = keep
     out = []
     if use_media:
         from PIL import Image
@@ -563,7 +607,7 @@ def build_media(sprint, pkg, intel, use_media):
                 else:
                     shutil.copy2(src, pkg / rel)
         out.append(dict(e, cat=cat, rel=rel, source=e['file']))
-    return out
+    return out, legacy
 
 
 def build_comparisons(sprint, pkg, intel, use_media):
@@ -656,7 +700,7 @@ def main():
     commits = collect_commits(S)
     tests = collect_tests(S)
     costs = collect_costs()
-    media = build_media(S, pkg, intel, not a.no_media)
+    media, media_legacy = build_media(S, pkg, intel, not a.no_media)
     comps = build_comparisons(S, pkg, intel, not a.no_media)
 
     # ---------- data/
@@ -679,6 +723,8 @@ def main():
     wjson(D / 'tests.json', tests)
     wjson(D / 'code_stats.json', code)
     wjson(D / 'commits.json', commits)
+    wjson(D / 'media_legacy.json', dict(note='LATEST ONLY: materiały historyczne poza bieżącym raportem; pełna historia w repozytorium raportów '
+                                             '(checkpoints/, Releases)', items=media_legacy))
 
     # ---------- tests/, documentation/
     tsrc = newest_test_file(S)
@@ -691,10 +737,15 @@ def main():
         shutil.copy2(f, pkg / 'tests' / 'profiling' / f.name)
     for f in (base / 'data').glob('build*.json'):
         shutil.copy2(f, pkg / 'tests' / 'standalone' / f.name)
+    # single source of truth for race and character heights (GD review CP022)
+    rh = ROOT / 'Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Races/race_heights.json'
+    if rh.exists():
+        shutil.copy2(rh, D / 'race_heights.json')
     for doc in ['GDD', 'TDD', 'ART', 'DECISIONS', 'BACKLOG', 'REPORTING_STANDARD', f'{S}_PRODUCTION_PLAN']:
         p = ROOT / 'docs' / f'{doc}.md'
         if p.exists():
-            (pkg / 'documentation' / f'{doc}_snapshot.md').write_text(scrub(p.read_text(encoding='utf-8')), encoding='utf-8')
+            t = re.sub(r'\[([^\]]+)\]\(\.\./([^)#]+)\)', r'\1 (`\2`, w repozytorium gry)', p.read_text(encoding='utf-8'))
+            (pkg / 'documentation' / f'{doc}_snapshot.md').write_text(scrub(t), encoding='utf-8')
     for name in ('HANDOFF.md', 'SESSION_BOOTSTRAP.md'):
         if (ROOT / name).exists():
             (pkg / name).write_text(scrub((ROOT / name).read_text(encoding='utf-8')), encoding='utf-8')
@@ -726,6 +777,19 @@ def main():
         gstat[(j['kind'], j['outcome'])] += 1
     gpu_kinds = sorted({k for v in gpu_by.values() for k in v})
     cur_cost = dict(per_sprint).get(S)
+    # ---------- checkpoint cost ledger (committed): sprint cost at every checkpoint -> cost of the latest checkpoint
+    latest = intel.get('latest') or {}
+    cpid = latest.get('checkpoint')
+    cpl_path = base / 'data' / 'checkpoints.json'
+    cpl = jload(cpl_path, []) or []
+    cp_cost = cp_prev = None
+    if cpid and isinstance(cur_cost, (int, float)):
+        prev = [x for x in cpl if x.get('cp') != cpid]
+        cp_prev = prev[-1] if prev else None
+        cp_cost = round(cur_cost - cp_prev['sprint_pln'], 2) if cp_prev else None
+        cpl = prev + [dict(cp=cpid, utc=now, sprint_pln=cur_cost, total_pln=costs.get('total_hypothetical_pln'), cp_pln=cp_cost,
+                           commit=git('rev-parse', '--short', 'HEAD'))]
+        wjson(cpl_path, cpl)
     history = sorted((ROOT / 'reports' / 'history').glob('*.json'))
 
     # ---------- history snapshot (committed)
@@ -775,23 +839,50 @@ def main():
     sec = {}
     req = intel.get('requirements') or []
     rc = Counter(r.get('status') for r in req)
-    sec['exec'] = (
-        f'<h2>{html.escape(summ.get("title", S))}</h2><p class="meta">Sprint {S} · wersja {esc(summ.get("version"))} · wygenerowano {now} · '
-        f'agent {esc(summ.get("agent"))}</p>'
+    def lst(k, src=None):
+        v = (src if src is not None else latest).get(k)
+        return bullets(v) if isinstance(v, list) else f'<p>{esc(v)}</p>'
+    newm = [m for m in media if m.get('cp') == cpid]
+    cp_cost_txt = (f'{cp_cost:,.2f} PLN (hipotetyczna wartość tokenów, od {cp_prev["cp"]})' if isinstance(cp_cost, (int, float))
+                   else f'{NA} (brak wpisu poprzedniego checkpointu w data/checkpoints.json)')
+    sec['new'] = (
+        f'<h2>Co nowego · {S} · {esc(cpid or NA)}</h2><p class="meta">Aktualizacja {now} · poprzedni checkpoint {esc(latest.get("previous") or NA)} · '
+        f'agent {esc(summ.get("agent"))} · LATEST ONLY: raport pokazuje stan bieżący, historia w repozytorium raportów</p>'
         f'<div class="kpis">' + ''.join(f'<div class="kpi"><b>{v}</b><span>{html.escape(k)}</span></div>' for k, v in [
-            ('wymagania', len(req)), ('COMPLETE', rc.get('COMPLETE', 0)), ('PARTIAL / IN PROGRESS', rc.get('PARTIAL', 0) + rc.get('IN PROGRESS', 0)),
-            ('ART REVIEW REQUIRED', rc.get('ART REVIEW REQUIRED', 0)), ('BLOCKED / FAILED', rc.get('BLOCKED', 0) + rc.get('FAILED', 0)),
+            ('checkpoint', esc(cpid or NA)), ('nowe materiały', len(newm)), ('koszt checkpointu', cp_cost_txt.split(' (')[0]),
+            ('faktyczne API', f'{costs.get("actual_additional_api_pln", 0):,.2f} PLN')]) + '</div>'
+        + ''.join(f'<h3>{t}</h3>{lst(k)}' for k, t in [('done', 'Wykonano od poprzedniego checkpointu'), ('fixed', 'Naprawione błędy'),
+                                                       ('new_problems', 'Nowo wykryte problemy'), ('regressions', 'Regresje i odrzucone próby'),
+                                                       ('owner_decisions', 'Wymaga decyzji właściciela')])
+        + f'<h3>Koszt ostatniego checkpointu</h3><p>{cp_cost_txt}. Sprint {S}: {f"{cur_cost:,.2f}" if isinstance(cur_cost, (int, float)) else NA} PLN, '
+          f'projekt: {costs.get("total_hypothetical_pln", 0):,.2f} PLN. {esc(latest.get("cost_note") or "")}</p>'
+        + '<h3>Następne zadania</h3>' + lst('next')
+        + f'<h3>Nowe modele, grafiki i nagrania ({len(newm)})</h3>' + (('<div class="grid">' + ''.join(card(m) for m in newm) + '</div>') if newm else f'<p class="na">{NA}</p>'))
+    chars = intel.get('characters') or []
+    DONE0 = {'COMPLETE', 'ACCEPT_TECH', 'ACCEPT_ART', 'ARCHIVED'}
+    open0 = [r for r in req if r.get('status') not in DONE0]
+    sec['exec'] = (
+        f'<h2>Aktualny stan projektu · {html.escape(summ.get("title", S))}</h2><p class="meta">Sprint {S} · {esc(cpid or "")} · wersja {esc(summ.get("version"))} · '
+        f'wygenerowano {now}</p>'
+        f'<div class="kpis">' + ''.join(f'<div class="kpi"><b>{v}</b><span>{html.escape(k)}</span></div>' for k, v in [
+            ('wymagania', len(req)), ('COMPLETE', rc.get('COMPLETE', 0)), ('otwarte', len(open0)),
+            ('ART REVIEW REQUIRED', sum(1 for r in req if 'ART REVIEW' in str(r.get('status')))), ('BLOCKED / FAILED', rc.get('BLOCKED', 0) + rc.get('FAILED', 0)),
             ('koszt sprintu (hipot.)', f'{cur_cost:,.2f} PLN' if isinstance(cur_cost, (int, float)) else NA),
             ('kumulatywnie (hipot.)', f'{costs.get("total_hypothetical_pln", 0):,.2f} PLN'), ('faktyczne API', f'{costs.get("actual_additional_api_pln", 0):,.2f} PLN')]) + '</div>'
-        + ''.join(f'<h3>{t}</h3>{bullets(summ.get(k)) if isinstance(summ.get(k), list) else "<p>" + esc(summ.get(k)) + "</p>"}' for k, t in [
-            ('goal', 'Główny cel'), ('secondary_goals', 'Cele dodatkowe'), ('state_before', 'Stan przed sprintem'), ('state_after', 'Stan po sprincie'),
-            ('achievements', 'Najważniejsze osiągnięcia'), ('failures', 'Najważniejsze niepowodzenia'), ('solved', 'Problemy rozwiązane'),
-            ('new_problems', 'Nowe problemy'), ('regressions', 'Regresje'), ('not_done', 'Niewykonane zadania'),
-            ('owner_decisions_needed', 'Decyzje wymagające akceptacji właściciela'), ('recommended_next', 'Rekomendowany kierunek kolejnego sprintu')])
-        + '<h3>Zgodność z wizją gry</h3>' + esc((summ.get('vision_alignment') or {}).get('verdict'))
-        + '<div class="two"><div><h4>Zgodne</h4>' + bullets((summ.get('vision_alignment') or {}).get('aligned')) + '</div><div><h4>Rozbieżności</h4>'
-        + bullets((summ.get('vision_alignment') or {}).get('gaps')) + '</div></div>'
-        + '<h3>Odpowiedzi dla niezależnego Game Directora (sekcja 25)</h3>' + table(
+        + f'<h3>Stan bieżący</h3><p>{esc(summ.get("state_after"))}</p>'
+        + '<h3>Wyniki testów (ostatni przebieg)</h3>' + table(tests['steps'], [('name', 'Krok'), ('status', 'Wynik'), ('evidence', 'Dowód'), ('utc', 'UTC')], 't_xtests')
+        + '<h3>Aktualne wersje postaci</h3>' + table(chars, [('id', 'ID'), ('name', 'Nazwa'), ('category', 'Kategoria'), ('status', 'Status'), ('versions', 'Wersja'),
+                                                            ('rig', 'Rig'), ('issues', 'Problemy')], 't_xchars')
+        + '<h3>Aktualne środowiska</h3>' + bullets([f'{c["board"]} · {c.get("title", "")}' for c in comps])
+        + '<h3>Aktualne wyposażenie</h3>' + bullets([f'{x["id"]} · {x["stage"]} · {x["status"]}' for x in assets if x['category'] == 'EQUIPMENT'])
+        + f'<h3>Aktualne animacje</h3><p>{len(intel.get("animations") or [])} klipów w rejestrze (zakładka Animation).</p>'
+        + '<h3>Otwarte zadania</h3>' + table([dict(id=r.get('id'), goal=r.get('goal'), status=r.get('status'), remaining=r.get('remaining')) for r in open0],
+                                            [('id', 'ID'), ('goal', 'Cel'), ('status', 'Status'), ('remaining', 'Pozostało')], 't_xopen')
+        + '<h3>Decyzje wymagające akceptacji właściciela</h3>' + bullets(latest.get('owner_decisions') or summ.get('owner_decisions_needed'))
+        + '<h3>Roadmapa</h3><div class="two"><div><h4>W toku</h4>' + bullets((intel.get('roadmap') or {}).get('current')) + '</div><div><h4>Najbliższe</h4>'
+        + bullets((intel.get('roadmap') or {}).get('next')) + '</div></div>'
+        + '<h3>Koszty kumulatywne (PLN, hipotetyczna wartość tokenów)</h3>' + svg_line(cum, 'Koszt kumulatywny [PLN]', 'PLN')
+        + '<h3>Odpowiedzi dla niezależnego Game Directora</h3>' + table(
             [dict(q=k, a=v) for k, v in (summ.get('director_answers') or {}).items()], [('q', 'Pytanie'), ('a', 'Odpowiedź')], 't_da'))
     sec['sprint'] = ('<h2>Rozliczenie wymagań sprintu</h2>' + table(req, [('id', 'ID'), ('goal', 'Cel'), ('scope', 'Zakres'), ('priority', 'Priorytet'),
                      ('status', 'Status'), ('work', 'Wykonane prace'), ('files', 'Pliki'), ('commits', 'Commity'), ('evidence', 'Dowody'), ('tests', 'Testy'),
@@ -941,11 +1032,19 @@ def main():
     def doc(name, title, content):
         (pkg / name).write_text(scrub(f'# {title} · {S}\n\n_Wygenerowano {now} przez tools/report_intel.py z danych projektu. Brak danych = {NA}, brak pomiaru = {NR}._\n\n' + content), encoding='utf-8')
     va = summ.get('vision_alignment') or {}
-    doc('00_EXECUTIVE_SUMMARY.md', 'Executive Summary', ''.join(f'## {t}\n' + (md_list(summ.get(k)) if isinstance(summ.get(k), list) else f'{summ.get(k) or NA}\n') + '\n' for k, t in [
-        ('goal', 'Główny cel'), ('secondary_goals', 'Cele dodatkowe'), ('state_before', 'Stan przed sprintem'), ('state_after', 'Stan po sprincie'),
-        ('achievements', 'Najważniejsze osiągnięcia'), ('failures', 'Najważniejsze niepowodzenia'), ('solved', 'Problemy rozwiązane'), ('new_problems', 'Nowe problemy'),
-        ('regressions', 'Regresje'), ('not_done', 'Niewykonane zadania'), ('owner_decisions_needed', 'Decyzje wymagające akceptacji właściciela'),
-        ('recommended_next', 'Rekomendowany kierunek kolejnego sprintu')]) + f'## Zgodność z wizją\n{va.get("verdict", NA)}\n\n'
+    def mlist(k):
+        v = latest.get(k)
+        return md_list(v) if isinstance(v, list) else f'{v or NA}\n'
+    doc('00_WHATS_NEW.md', f'Co nowego · {cpid or NA}', f'Aktualizacja {now}; poprzedni checkpoint {latest.get("previous") or NA}. LATEST ONLY: stan bieżący, historia w repozytorium raportów.\n\n'
+        + ''.join(f'## {t}\n{mlist(k)}\n' for k, t in [('done', 'Wykonano od poprzedniego checkpointu'), ('fixed', 'Naprawione błędy'), ('new_problems', 'Nowo wykryte problemy'),
+                                                    ('regressions', 'Regresje i odrzucone próby'), ('owner_decisions', 'Wymaga decyzji właściciela')])
+        + f'## Koszt ostatniego checkpointu\n{cp_cost_txt}. {latest.get("cost_note") or ""}\n\n## Następne zadania\n{mlist("next")}\n'
+        + f'## Nowe modele, grafiki i nagrania ({len(newm)})\n' + ''.join(f'- [{m.get("title")}]({m.get("rel")}) — {m["cat"]}\n' for m in newm if m.get('rel')))
+    doc('00_EXECUTIVE_SUMMARY.md', 'Aktualny stan projektu', f'## Stan bieżący\n{summ.get("state_after") or NA}\n\n## Wyniki testów\n'
+        + md_table(tests['steps'], [('name', 'Krok'), ('status', 'Wynik'), ('evidence', 'Dowód')])
+        + '\n## Otwarte zadania\n' + md_table([dict(id=r.get('id'), goal=r.get('goal'), status=r.get('status')) for r in open0], [('id', 'ID'), ('goal', 'Cel'), ('status', 'Status')])
+        + f'\n## Decyzje wymagające akceptacji właściciela\n{md_list(latest.get("owner_decisions") or summ.get("owner_decisions_needed"))}\n'
+        + f'## Zgodność z wizją\n{va.get("verdict", NA)}\n\n'
         + '## Odpowiedzi dla Game Directora\n' + md_table([dict(q=k, a=v) for k, v in (summ.get('director_answers') or {}).items()], [('q', 'Pytanie'), ('a', 'Odpowiedź')]))
     doc('01_SPRINT_REPORT.md', 'Sprint Requirements Traceability', md_table(req, [('id', 'ID'), ('goal', 'Cel'), ('priority', 'Priorytet'), ('status', 'Status'), ('work', 'Wykonane prace'),
         ('evidence', 'Dowody'), ('tests', 'Testy'), ('limits', 'Ograniczenia'), ('remaining', 'Pozostało'), ('deps', 'Zależności')]) + '\n## Commity\n' + md_table(commits, [('hash', 'Hash'), ('date', 'Data'), ('subject', 'Opis')]))

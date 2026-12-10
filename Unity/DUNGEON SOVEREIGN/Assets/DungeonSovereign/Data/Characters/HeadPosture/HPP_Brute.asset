@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdfb349823f10bb4ba8e6879df1d6ba1, type: 3}
+  m_Name: HPP_Brute
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Characters.HeadPostureProfile
+  id: Brute
+  weight: 1
+  maxDown: 20
+  maxUp: 15
+  neckShare: 0.55
+  freeStates:
+  - Attack
+  - Cast
+  - Hit
+  - Death
+  freeTag: HeadFree
+  fadeTime: 0.2

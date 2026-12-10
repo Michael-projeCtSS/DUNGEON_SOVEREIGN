@@ -1,4 +1,5 @@
-"""Publish canonical sprint reports into a local Mr. Mak card; no network."""
+"""Publish canonical sprint reports into a local Mr. Mak card; no network.
+LATEST ONLY: a Production Intelligence card is replaced as a whole (folder copy + steps) at every publication."""
 import argparse, json, shutil, re, subprocess, sys
 from pathlib import Path
 from datetime import date
@@ -69,10 +70,13 @@ for sprint,title,stage,sections in pi_cards:
         data['entities'].append(card)
     generated=[{'name':f'{sprint} · raport','path':'REPORT.html'}]+[{'name':f"{s['n']}. {s['title']}",'path':s['entry']} for s in sections]
     paths={x['path'] for x in generated}
-    card.update(title=f'{title} [{stage}]' if stage.upper()!='FINAL' else title,
-                description=f'Production Intelligence · {stage} · {len(sections)} sekcji, galeria z ocenami, decyzje właściciela',
+    lat=root/'reports'/sprint/'intel'/'latest.json'
+    cp=json.loads(lat.read_text(encoding='utf-8-sig')).get('checkpoint') if lat.is_file() else None
+    # LATEST ONLY (GD U09 CP023): one current report per sprint; the card's steps are replaced as a whole, nothing from earlier runs is kept
+    card.update(title=(f'{title} · {cp} · LATEST' if cp else title)+(f' [{stage}]' if stage.upper()!='FINAL' else ''),
+                description=f'Production Intelligence · LATEST ONLY · {cp or stage}: najpierw „Co nowego”, potem stan aktualny; historia w repozytorium raportów',
                 type='group',category='project',folder=folder+'/'+sprint,updated=date.today().isoformat(),status='active',sample=False,defaultStep=0,
-                steps=generated+[x for x in card.get('steps',[]) if x.get('path') not in paths and not str(x.get('path','')).startswith('sections/')])
+                steps=generated)
 tmp=registry.with_suffix('.tmp'); tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8'); tmp.replace(registry)
 print('Workspace card published:',registry)
 if args.finalize:

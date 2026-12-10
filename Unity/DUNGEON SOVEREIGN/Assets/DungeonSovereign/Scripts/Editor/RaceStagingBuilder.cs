@@ -94,7 +94,7 @@ namespace DungeonSovereign.EditorTools
                 definition.displayNamePl = spec.NamePl;
                 definition.assetId = "U01-RACE-" + spec.Key.ToUpperInvariant();
                 definition.assetVersion = 1;
-                definition.heightMeters = spec.Height;
+                definition.heightMeters = RaceHeightSync.For(spec.Key, false, spec.Height);   // race_heights.json (CP023)
                 definition.anatomyFamily = spec.Family;
                 definition.restPose = spec.Pose;
                 definition.basePrefab = prefab;

@@ -16,7 +16,8 @@ MonoBehaviour:
   displayNamePl: Ork
   assetId: U01-RACE-ORC
   assetVersion: 1
-  heightMeters: 2.2
+  heightMeters: 2.1
+  heightFemaleMeters: 1.95
   anatomyFamily: 1
   restPose: 0
   basePrefab: {fileID: 2156419103122856184, guid: 25762881106557c49901708ecb3d517b, type: 3}

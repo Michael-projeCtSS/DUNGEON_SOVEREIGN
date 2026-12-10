@@ -16,7 +16,8 @@ MonoBehaviour:
   displayNamePl: Wysoki elf
   assetId: U02-RACE-HIGHELF
   assetVersion: 1
-  heightMeters: 1.95
+  heightMeters: 1.92
+  heightFemaleMeters: 1.85
   anatomyFamily: 5
   restPose: 0
   basePrefab: {fileID: 0}

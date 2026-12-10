@@ -92,7 +92,7 @@ namespace DungeonSovereign.EditorTools
                 def.race = EnsureRace(spec);
                 def.sex = spec.Sex;
                 def.anatomyFamily = spec.Family;
-                def.heightMeters = spec.Height;
+                def.heightMeters = RaceHeightSync.For(spec.Race, spec.Sex == BodySex.Female, spec.Height);   // race_heights.json (CP023)
                 def.assetId = $"U02-BODY-{spec.Key.ToUpperInvariant()}";
                 def.riggedPrefab = prefab;
                 def.humanoid = avatar != null && avatar.isValid && avatar.isHuman;
@@ -195,7 +195,7 @@ namespace DungeonSovereign.EditorTools
             race.raceId = "race." + spec.Race.ToLowerInvariant();
             race.displayNamePl = RaceNamesPl.TryGetValue(spec.Race, out var pl) ? pl : spec.Race;
             race.assetId = $"U02-RACE-{spec.Race.ToUpperInvariant()}";
-            race.heightMeters = spec.Height;
+            race.heightMeters = RaceHeightSync.For(spec.Race, false, spec.Height);   // race_heights.json (CP023)
             race.anatomyFamily = spec.Family;
             race.productionNotes = "U02: created with the first neutral body; concept/reference approval pending.";
             EditorUtility.SetDirty(race);

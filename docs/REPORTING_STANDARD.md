@@ -21,7 +21,7 @@ Obowiązuje od U09 (decyzja właściciela z 09.12.2026), na stałe, dla Claude C
   - 5 PRODUCTION READY;
   - 6 FINAL POLISH / OWNER ACCEPTED.
 - **Odbiór artystyczny i rozgrywka są oceniane osobno od testów technicznych.** Głosy akceptuje człowiek po odsłuchu, nigdy same metryki.
-- **Nieudane próby zostają w raporcie** (`media/failed_attempts`). Porównania przed/po robimy tą samą kamerą.
+- **Nieudane próby bieżącego checkpointu są w raporcie** (`media/failed_attempts`); wcześniejsze zostają w historii GitHub. Porównania przed/po robimy tą samą kamerą.
 - **Koszty w PLN, osobno:**
   - hipotetyczna wartość tokenów;
   - faktyczny dodatkowy koszt API;
@@ -29,8 +29,31 @@ Obowiązuje od U09 (decyzja właściciela z 09.12.2026), na stałe, dla Claude C
   Zasady COST_TRACKING są w AGENTS.md.
 - **Prywatność.** Żadnych ścieżek lokalnych, adresów e-mail ani loginów. Materiały o nieustalonych prawach tylko lokalnie. Generator zamienia ścieżki profilu na `<LOCAL>`, a export-review odrzuca paczkę z danymi prywatnymi.
 
+## LATEST ONLY · jeden aktualny raport (od U09 CP023, obowiązkowe)
+Decyzja GD z 10.12.2026. Mr. Mak, `REPORT.html`, `LATEST.md`, `LATEST.json` i galeria w repozytorium raportów pokazują **wyłącznie stan bieżący**. Historia checkpointów zostaje w repozytorium raportów (`checkpoints/<Uxx>/CPnnn/`, Releases, historia Git). Nie usuwamy historii Git, źródłowych modeli, danych kosztowych ani archiwalnych dowodów produkcji.
+- **Jeden raport sprintu w Mr. Mak.** `publish-workspace.py` zastępuje kartę w całości (folder i kroki). Nic z poprzednich publikacji nie zostaje.
+- **Pierwsza zakładka „Co nowego”** (`00_WHATS_NEW.md`, pierwsza sekcja `LATEST.md`), z danych `reports/<Uxx>/intel/latest.json`:
+  - numer checkpointu, data i godzina aktualizacji;
+  - co wykonano od poprzedniego checkpointu;
+  - nowe modele, grafiki i nagrania (media z `"cp": "<CPnnn>"`);
+  - naprawione błędy, nowo wykryte problemy, regresje i odrzucone próby;
+  - decyzje właściciela;
+  - koszt ostatniego checkpointu (liczony automatycznie z `reports/<Uxx>/data/checkpoints.json`);
+  - następne zadania.
+- **Druga zakładka „Aktualny stan projektu”:** aktualne wersje postaci, środowisk, wyposażenia i animacji, otwarte zadania, wyniki testów, roadmapa, koszty kumulatywne.
+- **Każdy asset raz, w najnowszej wersji.** Generator pomija:
+  - folder `X`, gdy istnieje `X_v2` (i starsze `X_vN`);
+  - wzorce z `intel/media_policy.json` (zarchiwizowane modele, zastąpione wersje);
+  - wpisy `media.json` ze `"status": "superseded" | "rejected" | "legacy" | "archived"`;
+  - porównania BEFORE/AFTER i nieudane próby z wcześniejszych checkpointów.
+  Lista pominiętych materiałów z powodem trafia do `data/media_legacy.json`.
+- **Każdy nowy wpis w `media.json`** ma pole `cp`. Porównanie BEFORE/AFTER pokazuje tę samą pozę, kamerę, światło i porównywalną skalę. Pokazujemy także przypadki nieudane i regresje bieżącego checkpointu.
+- **Statusy muszą być aktualne:** problem rozwiązany nie może figurować jako otwarte zadanie, odrzucony model nie może wyglądać na aktualny. Listy `summary.json` opisują stan bieżący, a nie historię.
+- **Bramki QA:** metryka poprawiona kosztem innej (np. korona kosztem twarzy) to regresja, a nie sukces. Każda bramka raportuje wszystkie mierzone strefy razem z wynikiem BEFORE/AFTER.
+- **Widoczność repozytorium raportów** wynika z decyzji właściciela zapisanej w `tools/reports_repo.json` (od 10.12.2026: PUBLIC). Agent jej nie zmienia. Nie publikujemy surowych komercyjnych assetów, sekretów ani danych prywatnych.
+
 ## Jeden mechanizm dla obu agentów
-`python tools/report_intel.py <Uxx>` (opcja `--no-media` daje szybki podgląd danych). `--all` (= `--publish --zip`) z tych samych danych dodatkowo aktualizuje zakładkę sprintu i kartę z 21 sekcjami w Mr. Mak (`tools/publish-workspace.py`), tworzy i weryfikuje `exports/review/DUNGEON_SOVEREIGN_<Uxx>_REVIEW.zip` (`tools/export-review.py`). Zawsze aktualizuje też statystyki kumulatywne w `reports/history/cumulative/`. Etap raportu: `report_stage` w `intel/summary.json` albo `--stage` (np. `INTERIM / IN PROGRESS`), widoczny w banerze, tytule karty i danych.
+`python tools/report_intel.py <Uxx>` (opcja `--no-media` daje szybki podgląd danych). `--all` (= `--publish --zip`) z tych samych danych dodatkowo aktualizuje zakładkę sprintu i kartę z 22 sekcjami w Mr. Mak (LATEST ONLY: „Co nowego”, „Aktualny stan projektu”, …) (`tools/publish-workspace.py`), tworzy i weryfikuje `exports/review/DUNGEON_SOVEREIGN_<Uxx>_REVIEW.zip` (`tools/export-review.py`). Zawsze aktualizuje też statystyki kumulatywne w `reports/history/cumulative/`. Etap raportu: `report_stage` w `intel/summary.json` albo `--stage` (np. `INTERIM / IN PROGRESS`), widoczny w banerze, tytule karty i danych.
 
 **Interfejs REPORT.html:**
 - tabele z wyborem kolumn, rozwijaniem wierszy, filtrem, sortowaniem i stronicowaniem (bez zagnieżdżonego przewijania);
@@ -106,15 +129,15 @@ Ujęcia trafiają do paczki jako WebP o szerokości do 1600 px. Źródłowe PNG 
 Wideo (MP4 lub WebM) i audio (MP3) wpisujemy w `intel/media.json` (`file`, `cat`, `title`, `note`).
 
 ## GitHub Reports · publikacja checkpointu (od U09 CP019)
-Kanał przekazania raportów Game Directorowi to prywatne repozytorium `Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS`.
+Kanał przekazania raportów Game Directorowi to repozytorium `Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS` (widoczność według `tools/reports_repo.json`, decyzja właściciela).
 
 **Repozytorium:**
 - `README.md`;
-- `LATEST.md`: pełne sekcje 00–14 z nagłówkiem: commit, testy, spójność, koszty, saldo Meshy, linki;
+- `LATEST.md`: najpierw „Co nowego”, potem sekcje 00–14 stanu aktualnego, z nagłówkiem: commit, testy, spójność, koszty, saldo Meshy, linki;
 - `LATEST.json`: stan maszynowy;
 - `HANDOFF.md`;
 - `checkpoints/<Uxx>/CPnnn/`: MD/JSON/CSV paczki, testy, `GIT_INFO.md`, `VIDEO_COMPANION.json`, `consistency*.json`;
-- `galleries/<Uxx>/`: JPEG 1280 px oraz plansze 6 klatek każdego filmu;
+- `galleries/<Uxx>/`: wyłącznie stan aktualny (folder przebudowywany przy każdej publikacji), JPEG 1280 px oraz plansze 6 klatek każdego filmu;
 - `costs/` z historią per checkpoint;
 - `manifests/`.
 

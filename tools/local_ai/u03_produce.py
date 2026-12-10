@@ -32,6 +32,21 @@ RACES = {  # race key -> (Unity prefix, Polish name, palette names, height M, he
     'ogre': ('Ogre', 'Ogr', ['beżowa', 'piaskowa', 'szara', 'oliwkowa', 'brązowa', 'ciemna'], 2.60, 2.45),
 }
 
+# U09 CP023: heights come from the single source of truth (Unity/.../Data/Races/race_heights.json, GD canonical table).
+# The numbers above are only the fallback for a race missing from it. Minotaur bases belong to the bullkin race.
+HEIGHTS_JSON = ROOT / 'Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Races/race_heights.json'
+RACE_ALIAS = {'minotaur': 'bullkin'}
+
+
+def race_height(race, sex):
+    try:
+        table = json.loads(HEIGHTS_JSON.read_text(encoding='utf-8'))
+        r = next(x for x in table['races'] if x['id'] == RACE_ALIAS.get(race, race))
+        return r['male_m'] if sex == 'm' else r['female_m']
+    except (OSError, StopIteration, KeyError, ValueError):
+        hm, hf = RACES[race][3], RACES[race][4]
+        return hm if sex == 'm' else hf
+
 
 def split(base):
     race, sex = base.rsplit('_', 1)
@@ -59,7 +74,7 @@ def main():
     race, sex = split(a.base)
     prefix, name_pl, tones, hm, hf = RACES[race]
     key = prefix + ('Male' if sex == 'm' else 'Female')
-    height = hm if sex == 'm' else hf
+    height = race_height(race, sex)
     work = f'.local/u03/bases/{a.base}/{a.tag}'
     dest = f'{a.art}/{key}'
     cmd = [BLENDER, '-b', '--factory-startup', '--python', str(ROOT / 'tools/blender/u02_character.py'), '--',

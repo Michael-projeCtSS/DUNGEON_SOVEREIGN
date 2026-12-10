@@ -16,10 +16,14 @@ MonoBehaviour:
   displayNamePl: "Cz\u0142owiek"
   assetId: U01-RACE-HUMAN
   assetVersion: 1
-  heightMeters: 1.85
+  heightMeters: 1.82
+  heightFemaleMeters: 1.72
   anatomyFamily: 0
   restPose: 0
   basePrefab: {fileID: 2560518136266096201, guid: 8ca087181aff86741a9f9e1fa0754a1d, type: 3}
   rigReady: 0
   ownerApproved: 0
   productionNotes: U01 Pixal3D base from DS_RACE_REFERENCE_PACK/human.png. Hair, beard and loincloth fused to body mesh. Needs retopology, split hair/underlayer, skeleton and weights.
+  bodyVariants: []
+  hairColors: []
+  eyeColors: []

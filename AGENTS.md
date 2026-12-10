@@ -79,7 +79,10 @@ Każdy raport sprintu i korekty spełnia `docs/REPORTING_STANDARD.md`.
 ## GitHub Reports (od U09 CP019, obowiązkowe)
 Po każdym checkpoincie wykonaj: commit produkcyjny → `python tools/report_intel.py <Uxx> --all` (0 ERROR w `PACKAGE CONSISTENCY`) → commit danych raportu → `python tools/publish_review.py <Uxx> CPnnn`.
 
-- Teksty (MD/JSON/CSV), galerie JPEG, koszty i manifesty trafiają do PRYWATNEGO repo `Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS`.
+- Teksty (MD/JSON/CSV), galerie JPEG, koszty i manifesty trafiają do repo `Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS` (widoczność według decyzji właściciela w `tools/reports_repo.json`; agent jej nie zmienia).
 - Archiwa ZIP, filmy, raport nocny HTML, podglądy 480p i `SHA256SUMS.txt` trafiają do GitHub Release `<Uxx>-CPnnn`.
 - Skrypt weryfikuje publikację na GitHubie i podaje linki do LATEST.md, galerii i Release.
 - Nie publikuj surowych modeli Meshy/Mixamo ani danych prywatnych. Nie zmieniaj widoczności repo gry.
+
+## LATEST ONLY (od U09 CP023, obowiązkowe dla Claude Code i Codexa)
+Mr. Mak, REPORT.html, LATEST.md/LATEST.json i galeria pokazują tylko stan bieżący: jeden raport sprintu, zastępowany w całości przy każdej publikacji. Na górze „Co nowego” z `reports/<Uxx>/intel/latest.json` (checkpoint, data, wykonane prace, nowe materiały, naprawy, nowe problemy, decyzje właściciela, koszt checkpointu, następne zadania), potem „Aktualny stan projektu”. Każdy asset raz, w najnowszej wersji; nowe media mają pole `cp`; zastąpione wersje wpisuj do `intel/media_policy.json` albo `status` w `media.json`. BEFORE/AFTER tylko dla zmian bieżącego checkpointu. Historia wyłącznie na GitHubie (checkpoints/, Releases). Szczegóły: `docs/REPORTING_STANDARD.md`.

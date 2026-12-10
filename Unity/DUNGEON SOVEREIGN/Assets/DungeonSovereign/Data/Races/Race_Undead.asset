@@ -17,9 +17,13 @@ MonoBehaviour:
   assetId: U01-RACE-UNDEAD
   assetVersion: 1
   heightMeters: 1.8
+  heightFemaleMeters: 1.72
   anatomyFamily: 2
   restPose: 0
   basePrefab: {fileID: 6170134310368230151, guid: 30440311f60d65e40862a3b3fee73833, type: 3}
   rigReady: 0
   ownerApproved: 0
   productionNotes: U01 Pixal3D base from undead_dark.png. Gaunt family; ribcage and wounds are surface/texture detail; thin limbs need topology review.
+  bodyVariants: []
+  hairColors: []
+  eyeColors: []

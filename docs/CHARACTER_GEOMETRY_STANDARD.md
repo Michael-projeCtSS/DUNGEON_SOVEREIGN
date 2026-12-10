@@ -194,6 +194,35 @@ Celem jest naprawa istniejących modeli bez masowej regeneracji. Narzędzie: `Du
   - Na granicy płyty i w paśmie szyi odkształcenie się koncentruje.
   - Zrośnięte długie brody i źle osadzony staw głowy wymagają Blendera albo osobnej siatki.
 
+### Weryfikacja naprawy CP022 i bramka v3 (od U09 CP023, GD REVIEW CP022)
+- **Wynik weryfikacji:** naprawa głowy z CP022 była błędna i została wycofana (`reports/U09/data/pose/rig_repair_v2.json`, `rig_repair_v3.json`). Każde przeliczenie startuje od siatki źródłowej FBX; model bez zysku wraca do wag źródłowych, a asset `_EQR` jest usuwany.
+- **Przyczyny (zmierzone):**
+  1. Wygładzanie Laplace'a przypinało tylko koronę (y > staw + 0,2 długości głowy). Przez 20–150 przebiegów sztywny udział „wyciekał” z twarzy, więc „sztywna czaszka” odkształcała twarz.
+  2. Rigi Meshy ważą szczękę i dolną część twarzy do **obojczyków** (`LeftShoulder`/`RightShoulder`) i `Spine1` (HERO-HEALER: 881 + 818 + 376 wierzchołków w strefie dolnej twarzy). Ochrona wag „ramienia” liczyła obojczyki jako ramię, więc twarz nigdy nie stawała się sztywna, a obrót głowy ciągnął żuchwę do barków.
+  3. Promień sztywnej strefy (0,75 długości głowy od stawu) nie obejmował nosa i brody twarzy wysuniętej do przodu.
+- **Naprawa narzędzia:** przypinanie każdego w pełni sztywnego wierzchołka; tryb głowy 3 (cała twarz sztywna do linii żuchwy, promień 1,1 długości głowy, chroniona tylko prawdziwa ręka od UpperArm w dół); osobne kości głów wielogłowych rigów (`*_twin`) zachowują swoje wagi.
+- **Bramka v3 (bez ukrytych regresji):**
+  - strefy pomiaru: korona, górna twarz, dolna twarz, gardło, kark, głowa, barki poza płytą, płyta; dwie pozy głowy (szyja 15°, yaw 40°, pitch 25° w dół; szyja −10°, yaw −30°, pitch 20° w górę) i dwie pozy ramion;
+  - strefy sztywne (korona, twarz, głowa, barki) nie mogą się pogorszyć: `po > przed × 1,10 + 0,01` = odrzucenie;
+  - gardło i kark to strefy zgięcia: mogą przejąć odkształcenie, które rig źródłowy umieszczał w twarzy, ale **szczyt odkształcenia całego układu głowa–szyja nie może wzrosnąć** (`max(gardło, kark) po ≤ max(stref głowy i szyi) przed × 1,10 + 0,01`);
+  - wybór kandydata: najmniejsza suma korony i szczytu szyi; potem ponowna kontrola całego modelu (płyty odpadają pierwsze, potem głowa).
+- Modele odrzucone przez bramkę zostają na wagach źródłowych i trafiają do kolejki geometrii (osobna broda, włosy, naramienniki, korony); to nie jest usterka do ukrycia metryką.
+
+### Stawy głowy i rigi wielogłowe (od U09 CP023)
+- `tools/blender/u09_rig_head_fix.py`: tryb `move <dz>` przesuwa staw `Head` w górę (ogon szyi idzie za nim, dzieci zostają na miejscu), tryb `twin` dodaje kości `HeadL_twin`/`HeadR_twin` pod `Head` i przenosi wagi każdej głowy powyżej garbu.
+- Wykonane: LDR-DWARF +4 cm (staw głowy na wysokości brody), CRE-ICE-CONSTRUCT +12 cm (staw na wysokości piersi), LDR-OGRE: dwie głowy. CRE-GARGOYLE: staw jest poprawny, a „staw przy szyi” był fałszywym alarmem (długość głowy liczona razem ze skrzydłami).
+- `MultiHeadRig` (Runtime): wspólny `Head` zachowuje 25 % animowanego obrotu, każda głowa dostaje resztę wokół własnego pivotu i powolne, niezależne rozsynchronizowanie (yaw 10°, pitch 5°). Orientacja każdej głowy w świecie odpowiada animacji (test EditMode).
+- Przesunięcie stawu jest warunkiem koniecznym, ale nie wystarcza: granica wag Head/Neck u krasnoluda nadal przecina nos (BEFORE/AFTER w `reports/U09/review/rigrepair/jointfix/`).
+
+### Wysokości: jedno źródło prawdy (od U09 CP023)
+- `Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Races/race_heights.json` (schemat `ds.race_heights.v1`): rasy M/K według tabeli GD i każda postać (rasa, płeć, odchylenie albo wartość stała, rodzaj nakrycia głowy, blokada).
+- Czytają go: `RaceHeightTable` (Runtime), `RaceHeightSync` (Race_*.asset), `U09LDR.TargetHeight` (import Meshy), `U09HGT2` (pomiar i skalowanie), `tools/local_ai/u03_produce.py` (bazy Blendera), `report_intel` (kopia w `data/race_heights.json`). Test: `U09RaceHeightTests`.
+- Wzrost anatomiczny: podeszwa–szczyt czaszki. Dla `headgear` none/separate liczony z siatki (kolumna głowy), dla metal/hood/horns jako ESTIMATE ze stawu głowy × mediana k ras bez nakrycia, nigdy powyżej szczytu siatki. Wysokość wizualną raportujemy osobno.
+
+### Profile postawy głowy (od U09 CP023)
+- `HeadPostureProfile` (ScriptableObject, `Data/Characters/HeadPosture/HPP_*.asset`): Humanoid (−20…+12°), SmallFolk (−30…+10°), Brute (−15…+20°, 55 % na szyję), Creature i Boss (korekta wyłączona: własne klipy).
+- W stanach wolnych profilu (Attack, Cast, Hit, Death, tag `HeadFree`) i przy `Hold(true)` / `Release(s)` z dialogu lub interakcji korekta wygasa w 0,2 s i wraca po zakończeniu; ruch głowy z animacji nie jest blokowany.
+
 ### Rig, skala i animacja: kontrole obowiązkowe (od U09 CP022)
 1. **Wysokość mierzymy z wypieczonej siatki** (`BakeMesh`), nigdy z `Renderer.bounds`.
    - Bounds nieanimowanego `SkinnedMeshRenderer` to AABB importera, ok. 1,2 × za duży.

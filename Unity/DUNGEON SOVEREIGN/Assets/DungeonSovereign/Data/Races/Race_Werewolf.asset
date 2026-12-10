@@ -16,10 +16,14 @@ MonoBehaviour:
   displayNamePl: "Wilko\u0142ak"
   assetId: U01-RACE-WEREWOLF
   assetVersion: 1
-  heightMeters: 2.35
+  heightMeters: 2.2
+  heightFemaleMeters: 2.05
   anatomyFamily: 3
   restPose: 1
   basePrefab: {fileID: 2906757702216315297, guid: 205d762b60575114397db55ba0ea724b, type: 3}
   rigReady: 0
   ownerApproved: 0
   productionNotes: U01 Pixal3D base from werewolf.png. Arms lowered (A-pose like). Digitigrade legs, muzzle, mane and claws must survive retopology.
+  bodyVariants: []
+  hairColors: []
+  eyeColors: []

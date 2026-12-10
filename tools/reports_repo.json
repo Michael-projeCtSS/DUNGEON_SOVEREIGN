@@ -1,0 +1,8 @@
+{
+ "repo": "Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS",
+ "expected_visibility": "PUBLIC",
+ "decided_by": "owner",
+ "decision_date": "2026-12-10",
+ "source": "GAME DIRECTOR REVIEW CP022: repozytorium raportowe jest publiczne na decyzję właściciela",
+ "rules": "Agent nie zmienia widoczności. Publikacja zatrzymuje się, gdy widoczność różni się od tej wartości. Bez surowych komercyjnych assetów, sekretów i danych prywatnych (skan prywatności w tools/publish_review.py)."
+}
