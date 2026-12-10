@@ -24,7 +24,10 @@
 - `028d7d3` (16: Meshy, przywódcy i Crypt Lords z rigiem, stwory);
 - `cc61a86` (17: zbrojownia i drużyna Meshy, neutralne światło);
 - `d58e6f4` (18: Void Lord, raport nocny, hook paczki);
-- checkpoint 19: integracja DSM (Meshy DS) — materiał, peleryna Cloth, miecz, Death, Sala Tronowa (hash w `git log`).
+- `31da5fa` (19: integracja DSM — materiał, peleryna Cloth, miecz, Death, Sala Tronowa);
+- `ee241f4` (20: krytyczna poprawka GD — dopasowanie peleryny DSM i bramka jakości animacji) + `cbf511a` (dane raportu CP020).
+
+**Ostatnia publikacja:** GitHub Reports `U09-CP020` PASS (prywatne repo `DUNGEON_SOVEREIGN_REPORTS`, `LATEST.md`, Release `U09-CP020` z intro v5 PL/EN i reelem animacji + podglądy 480p). W Release zostały też filmy z pierwszego przebiegu publikacji (intro v1, v3 armed), spoza `SHA256SUMS.txt`.
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
@@ -76,6 +79,23 @@
   - w szerokich ujęciach jasne światło sceny rozjaśnia zbroję;
   - peleryna na neutralnej scenie szaroniebieska; do decyzji przyciemnienie bazy.
 - **Status:** ART REVIEW REQUIRED. ACCEPT_ART nadaje właściciel.
+
+## KRYTYCZNA POPRAWKA GD · PELERYNA DSM + BRAMKA ANIMACJI (10.12.2026, checkpoint 20)
+- **Peleryna (bez regeneracji Meshy):** `tools/blender/u09_dsm_cape_refit.py` (Blender 5.3, `-- <body_rig.fbx> <cape_hp.fbx> <out> --theta_panel 104 --theta_hem 92`), wynik r3 → `Art/Characters/Unique/DeathSovereignM/SK_DSM_Full_Rig.fbx` (gitignore; poprzedni w `.local/u09/cape_refit/before/`).
+  - Kołnierz z klamrami na barkach i szyi, peleryna pod naramiennikami, panele poniżej bioder odchylone do tyłu, 14k tri.
+  - Mapa swobody Cloth (kolor R wierzchołków) wypiekana per unikalna pozycja cząstki (`tools/unity/u09/U09CapeRefit.cs` Reimport → Apply): 6798 cząstek, 1068 przypiętych, błąd kolejności 0,0000 (`U09CapeProbe`).
+  - `CapeClothRig`: kapsuły ramion (`armColliders`), `fitLimbs` (kapsuły kończyn nie zawierają spoczynkowych cząstek), `freedom`/`freedomPos`.
+- **Animacje:** własny kontroler `Animation/U09/AC_U09_DSM.controller` (`tools/unity/u09/U09DSMAnim.cs`: `Build`, `ImportMeshy`, `Finalize`, `GripKnees(0.10, 0.18, 0.34, 0.05)`); `AC_U09_DS_V2` bez zmian; `AOC_U09_DSM` bez nadpisań.
+  - Meshy Animation Library na rigu DSM (zadanie rigu `01a25d70…`, akcje 53/57/33, 9 kredytów): `Art/Animation/Library/Meshy/DSM/` (gitignore), źródła `.local/meshy/Death_Sovereign/anim/`, strip `tools/blender/u09_anim_strip.py`.
+  - ACCEPT_TECH: ThroneSit = Chair Sit Idle, ThroneStand = Sit to Stand, ThroneSitDown = Stand to Sit, Block = great sword blocking, bieg = chód ×1,6, Summon = OneHand, Speech/Command = PlantedOneHand.
+  - REJECT (z powodami w intel `animations.json`): Rest (teleport), statyczny „Sitting” (kolana), blocking (2)/(3), bieg z paczki magicznej, DrawSword (brak pochwy), PlantedOneHand w Summon.
+  - `WeaponGrip`: `plantHandLock`, `plantFollowKnees` + `plantKneeRef`, `plantOffset` / `plantOneHandOffset`, `plantBlendSpeed` 2,4, `Snap()`; `BossIntroSequence` snap chwytu przy cięciu, stan przemowy to `Speech` (wcześniej błędne `Boss_Speech`).
+  - Sala Tronowa: `U09ThroneDSM.Setup(0.25, 53.45, 52.97, 0.22, 0.42)`; korzeń przechodzi nad stopy w 4,05–5,6 s (stopy dryf <0,1 m).
+- **Bramka:** `tools/unity/u09/U09AnimGate.cs` (scena `U09DSN.Stage` → Play → `Run` → `Status`), arkusze `python tools/anim_gate_sheet.py <dir>`; wyniki g1–g4 w `.local/u09/anim_gate/`.
+- **Dowody** (`reports/U09/review/meshy/ds/`): `DSM_cape_fit_AB.jpg`, `DSM_cape_fit_closeups.jpg`, `DSM_beauty_seated_standing.jpg`, `DSM_stand_v4_v5_AB.jpg`, `DSM_throne_intro_v5_{PL,EN}.mp4`, `DSM_anim_review_reel.mp4`. Skrypty ujęć: `U09DSMShots.cs`, `U09DSMReel.cs`.
+- **Testy CP020:** test-unity 5/5 PASS (editor, kompilacja, EditMode, PlayMode, konsola); `report_intel` 0 ERROR / 1 WARN (stary odnośnik ART-005 w migawce ART).
+- **Ograniczenia:** metryka `knee_over_feet` myli stopy złączone z rozchodzeniem kolan (ocena wzrokowa na planszy AB); skoki harnessu na granicach segmentów; przejście wstanie→przemowa obniża biodra ~7 cm.
+- **Status:** ART REVIEW REQUIRED (peleryna r3, lista animacji, intro v5). ACCEPT_ART nadaje właściciel.
 
 ## Zrobione w U09
 - **Necropolis Kit i biblioteka kamienia CC0:**
@@ -214,14 +234,8 @@
   - nic z tego nie jest jeszcze zacommitowane w Unity (prefaby i kontrolery QG).
 - **Historyczne (stan sprzed checkpointu 16):** DSN v1 i DS V4 zarchiwizowane decyzją właściciela; ich decyzje nie są już otwarte.
 
-## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 19 i review GD, 10.12.2026)
-1. **DSM, poprawki GD** (krótko, bez regeneracji ciała, miecza ani peleryny):
-   - ciemnogranatowa peleryna z zachowanym srebrnym haftem;
-   - fałdowanie i clipping przy atakach;
-   - pierwsze 0,5 s wstawania;
-   - mniej odbić na pancerzu i mieczu;
-   - kontrast światła w Sali Tronowej (ciemny kamień, ciepłe źródła, zimna magia);
-   - kadrowanie intro (twarz, korona, broń, tron).
+## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 20, 10.12.2026)
+1. **DSM:** czeka na ocenę właściciela/GD (peleryna r3, ACCEPT/REJECT animacji, intro v5, decyzja o biegu). Ewentualnie: rozkloszowanie peleryny po biegu/HeavyStrike, puszczenie ostrza przy śmierci, LOD1–3.
 2. **P1:**
    - Void Lord i Crypt Lords z indywidualnym wyposażeniem i szatami Cloth;
    - MODULAR_HERO z 9 klasami i drużyną 5;
