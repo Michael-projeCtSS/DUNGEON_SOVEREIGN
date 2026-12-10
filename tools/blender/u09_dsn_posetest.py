@@ -19,11 +19,28 @@ RES = int(opt.get('res', 640))
 STEPS = int(opt.get('steps', 10))
 out.mkdir(parents=True, exist_ok=True)
 (out / 'seq').mkdir(exist_ok=True)
-bpy.ops.wm.open_mainfile(filepath=blend)
+TPOSE = opt.get('tpose', '0') == '1'
+if blend.lower().endswith('.blend'):
+    bpy.ops.wm.open_mainfile(filepath=blend)
+else:  # Meshy rig (fbx/glb): mixamo skeleton, T-pose, bones prefixed 'mixamorig:'
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    if blend.lower().endswith('.fbx'):
+        bpy.ops.import_scene.fbx(filepath=blend)
+    else:
+        bpy.ops.import_scene.gltf(filepath=blend)
+    for ob_ in bpy.context.scene.objects:
+        if ob_.type == 'ARMATURE':
+            ob_.animation_data_clear()  # the Meshy rig ships a walk action that would overwrite every pose
+            for b_ in ob_.data.bones:
+                b_.name = b_.name.split(':')[-1]
 sc = bpy.context.scene
 arm = next(o for o in sc.objects if o.type == 'ARMATURE')
-body = next(o for o in sc.objects if o.type == 'MESH')
-H = max((body.matrix_world @ v.co).z for v in body.data.vertices)
+body = max((o for o in sc.objects if o.type == 'MESH'), key=lambda o: len(o.data.vertices))
+# normalise world placement: feet on z=0
+zs = [(body.matrix_world @ v.co).z for v in list(body.data.vertices)[::50]]
+arm.location.z -= min(zs)
+bpy.context.view_layer.update()
+H = max((body.matrix_world @ v.co).z for v in list(body.data.vertices)[::20])
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 
 
@@ -37,7 +54,7 @@ def curl(bone, deg):
     b = arm.data.bones[bone]
     u = (b.tail_local - b.head_local).normalized()
     side = 1 if bone.startswith('Left') else -1
-    palm = Vector((-side, 0, 0))                     # A-pose palms face the thighs
+    palm = Vector((0, 0, -1)) if TPOSE else Vector((-side, 0, 0))  # T-pose palms face down, A-pose the thighs
     ax = u.cross(palm).normalized()
     return world_rot(bone, ax, deg)
 
@@ -54,6 +71,12 @@ POSES = {
     'fists': {**{b: ('curl', 75) for b in FING}, **{b: ('curl', 40) for b in THUMB}, 'LeftForeArm': (X, -60), 'RightForeArm': (X, -60)},
 }
 DROP = {'squat': 0.27}
+if TPOSE:  # from a T-pose the arms start horizontal
+    POSES['arms_up'].update({'LeftArm': (Y, -70), 'RightArm': (Y, 70)})
+    POSES['arms_forward'].update({'LeftArm': (Z, 80), 'RightArm': (Z, -80)})
+    POSES['squat'].update({'LeftArm': (Y, 45), 'RightArm': (Y, -45)})
+    POSES['twist'].update({'LeftArm': (Y, 60), 'RightArm': (Y, -30)})
+    POSES['fists'].update({'LeftArm': (Y, 70), 'RightArm': (Y, -70), 'LeftForeArm': (Z, 60), 'RightForeArm': (Z, -60)})
 
 
 def q_of(bone, spec):

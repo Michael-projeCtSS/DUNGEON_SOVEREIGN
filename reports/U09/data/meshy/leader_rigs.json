@@ -1,0 +1,54 @@
+{
+ "LDR-HUMAN": {
+  "remesh": "01a25d71-db62-701a-8dff-f87c88e55ac5",
+  "rig": "01a25d7c-786e-75f2-be25-8476ff6ac8e9"
+ },
+ "LDR-DWARF": {
+  "remesh": "01a25d71-dcee-76e8-af2c-fbf3bb9a2eb8",
+  "rig": "01a25d7c-a9a4-76e0-97d0-d4194f017030"
+ },
+ "LDR-GNOME": {
+  "remesh": "01a25d71-de10-739e-87e4-3533b5013388",
+  "rig": "01a25d7c-af33-72e3-a83e-6552a1d3312f"
+ },
+ "LDR-HELF": {
+  "remesh": "01a25d71-df28-7610-a0f2-d5ce5f870845",
+  "rig": "01a25d7c-b487-75d0-855d-641ac480f724"
+ },
+ "LDR-ORC": {
+  "remesh": "01a25d71-e04c-759d-a72d-06058ced8af3",
+  "rig": "01a25d7c-b88f-7329-a744-0203d5497b28"
+ },
+ "LDR-TROLL": {
+  "remesh": "01a25d71-e178-706d-90b1-e760d0fe163d",
+  "rig": "01a25d7c-be05-75ae-9292-8c6405d284bc"
+ },
+ "LDR-GOBLIN": {
+  "remesh": "01a25d71-e2a6-71f7-ae4b-8adcb3b53c81",
+  "rig": "01a25d7c-c3e9-77ba-b7ee-c9c4d4b7cf7c"
+ },
+ "LDR-OGRE": {
+  "remesh": "01a25d72-0026-702e-a3d4-27e8bc2a0052",
+  "rig": "01a25d7c-e9a5-73e7-8b82-ced9aa073e05"
+ },
+ "LDR-WELF": {
+  "remesh": "01a25d72-01f8-729d-b0d2-ee62a87c7584",
+  "rig": "01a25d7c-edd2-7215-b097-d298d2182743"
+ },
+ "LDR-UNDEAD": {
+  "remesh": "01a25d72-038d-7063-be80-0a46f6a9cd6e",
+  "rig": "01a25d7c-f25c-73ae-a337-61f9625b9e90"
+ },
+ "LDR-WEREWOLF": {
+  "remesh": "01a25d72-04f1-76e9-a0b5-38fc023ac44c",
+  "rig": "01a25d7c-f702-72ea-b771-8ab96de1ed68"
+ },
+ "CRYPT-003": {
+  "remesh": "01a25d72-0628-7376-b4ee-f1e0cd2c526b",
+  "rig": "01a25d7c-fb5a-739c-addc-7734f84519e9"
+ },
+ "CRYPT-004": {
+  "remesh": "01a25d72-07c3-70e5-861f-abde3aa17fa0",
+  "rig": "01a25d7c-ff81-73c6-ba3b-f83551fcbb18"
+ }
+}

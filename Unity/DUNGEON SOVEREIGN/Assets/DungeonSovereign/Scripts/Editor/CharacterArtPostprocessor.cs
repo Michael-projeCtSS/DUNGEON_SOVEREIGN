@@ -46,10 +46,12 @@ namespace DungeonSovereign.EditorTools
                 importer.optimizeGameObjects = false;          // equipment attaches to named bones
                 importer.skinWeights = ModelImporterSkinWeights.Standard;   // 4 influences
             }
-            else if (assetPath.StartsWith(Root + "Unique/") && assetPath.EndsWith("_Rig.fbx"))
+            else if ((assetPath.StartsWith(Root + "Unique/") || assetPath.StartsWith(Root + "Leaders/") || assetPath.StartsWith(Root + "Creatures/"))
+                     && assetPath.EndsWith("_Rig.fbx"))
             {
                 // U08I: complete dressed character skinned to a base-body Humanoid skeleton (tools/blender/u08_autoskin.py);
                 // no clips of its own, it plays the race clips through the Humanoid avatar.
+                // U09: same contract for the Meshy-rigged leaders / Crypt Lords / creatures (mixamo skeleton, tools AgentScripts U09LDR).
                 importer.animationType = ModelImporterAnimationType.Human;
                 importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
                 importer.importAnimation = false;

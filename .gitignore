@@ -108,3 +108,18 @@ exports/
 
 # Production Intelligence: paczka generowana przez tools/report_intel.py (lokalnie, nie w repo)
 /reports/*/package/
+
+# U09 night production: Meshy-derived models/textures stay local until the owner confirms Meshy licence terms for a PUBLIC repo
+# (AGENTS/directive: do not auto-publish source models; Meshy assets are not assumed CC0). Scripts, ledgers and evidence are committed.
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Leaders/
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Leaders.meta
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Creatures/
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Creatures.meta
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereignM/
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereignM.meta
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Leaders/
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Leaders.meta
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Creatures/
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Creatures.meta
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U09_DSM_*
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U09_LeadersLineup.unity*

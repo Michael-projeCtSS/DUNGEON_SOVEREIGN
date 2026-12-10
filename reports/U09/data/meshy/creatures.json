@@ -1,0 +1,50 @@
+{
+ "CRE-SKEL-SWORD": {
+  "source": "01a25d79-17ae-70bc-a6ba-16c11927fc0a",
+  "remesh": "01a25d7d-c010-7319-aa4f-301385cec544"
+ },
+ "CRE-SKEL-ARCHER": {
+  "source": "01a25d79-20b7-736f-a38d-fededafcfa16",
+  "remesh": "01a25d7d-c135-73cc-8d0d-385315a21ec3"
+ },
+ "CRE-ARMORED-ELITE": {
+  "source": "01a25d79-278d-70d0-919a-e9f79ad43d2f",
+  "remesh": "01a25d7d-c25b-7581-be61-95cc5d565d2b"
+ },
+ "CRE-GHOUL": {
+  "source": "01a25d79-2e40-76b7-9b91-4d03789cfeee",
+  "remesh": "01a25d7d-c38f-76de-b9f5-9e0625a0fa0c"
+ },
+ "CRE-NECROMANCER": {
+  "source": "01a25d79-35ca-7138-b351-e0d6a82861fb",
+  "remesh": "01a25d7d-c4cf-7112-9e4a-4f31d0f1d838"
+ },
+ "CRE-WRAITH": {
+  "source": "01a25d79-3c96-70a2-93bf-df7c5ac96b44",
+  "remesh": "01a25d7d-c602-71b9-bf8e-5c69ede66a03"
+ },
+ "CRE-UNDEAD-GUARD": {
+  "source": "01a25d79-7722-70ca-ab21-81b594423ce4",
+  "remesh": "01a25d7e-2323-7668-81d4-47fff0326ecd"
+ },
+ "CRE-FROST-KNIGHT": {
+  "source": "01a25d79-7e39-74db-acad-56c5a963896a",
+  "remesh": "01a25d7e-2484-7657-9c4d-58ecd10d62df"
+ },
+ "CRE-GARGOYLE": {
+  "source": "01a25d79-84e8-7242-b308-15349329d4fc",
+  "remesh": "01a25d7e-25cb-71c5-8f16-67f1d932d385"
+ },
+ "CRE-STITCHED-BRUTE": {
+  "source": "01a25d79-8cc9-7669-9d3d-6dcc445a4882",
+  "remesh": "01a25d7e-270a-7039-b9e2-be47862d872c"
+ },
+ "CRE-ICE-CONSTRUCT": {
+  "source": "01a25d79-952e-7655-bc93-c5c3166d0123",
+  "remesh": "01a25d7e-284b-7769-ae8f-3517f4ee0a7d"
+ },
+ "CRE-STONE-CONSTRUCT": {
+  "source": "01a25d79-9c80-73f8-a28c-68da89002526",
+  "remesh": "01a25d7e-29b0-74da-8faa-a979b21dbb26"
+ }
+}

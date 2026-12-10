@@ -9,6 +9,7 @@ Methods available locally (ComfyUI, no paid nodes):
 Graph, decoded MASTER export and per-asset budgets: tools/local_ai/u08_mesh.py (build). One heavy job through gpu_guard.
 
 python tools/local_ai/u09_dsn_mesh.py --id DSN-A --sheet <sheet stem> --method mv|pixal|trellis [--fov 20] [--seed 42] [--views-from refined|sheet]
+       [--image <front png>] [--out <root>]   (DSB: full-resolution front, e.g. --out .local/u09/dsb/mesh)
 Outputs .local/u09/dsn/mesh/<ID>/{front.png,left.png,back.png,right.png,master.glb,game.glb,generation.json}
 """
 import argparse
@@ -51,7 +52,7 @@ def upload(img, tag):
 
 
 def main(a):
-    work = OUT / a.id
+    work = (Path(a.out) if a.out else OUT) / a.id
     if (work / 'generation.json').exists() and not a.force:
         print('skip (done)', work)
         return
@@ -59,7 +60,7 @@ def main(a):
     views = ['front', 'left', 'back', 'right'] if a.method == 'mv' else ['front']
     tokens = {}
     for v in views:
-        img = view(a.sheet, v, a.views_from)
+        img = Image.open(a.image).convert('RGB') if a.image and v == 'front' else view(a.sheet, v, a.views_from)
         img.save(work / f'{v}.png')
         tokens[v] = upload(img, v)
     prefix = f'DS_factory/U09/{a.id}_{uuid4().hex[:8]}'
@@ -102,7 +103,9 @@ def main(a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--id', required=True)
-    p.add_argument('--sheet', required=True)
+    p.add_argument('--sheet', default='')
+    p.add_argument('--image', default='', help='DSB (10.12.2026): a full-resolution front image instead of a sheet crop')
+    p.add_argument('--out', default='', help='output root (default .local/u09/dsn/mesh)')
     p.add_argument('--method', default='mv', choices=['mv', 'pixal', 'trellis'])
     p.add_argument('--views-from', default='refined', choices=['refined', 'sheet'])
     p.add_argument('--fov', type=float, default=20.0)

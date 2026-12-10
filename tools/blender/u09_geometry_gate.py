@@ -28,11 +28,15 @@ opt = {argv[i][2:]: argv[i + 1] for i in range(2, len(argv) - 1, 2) if argv[i].s
 HT = float(opt.get('height', '3.0'))
 YAW = float(opt.get('yaw', '0'))
 FR = int(opt.get('frames', '36'))
+NOWIRE = opt.get('wire', '1') == '0'
 RES = int(opt.get('res', '720'))
 out.mkdir(parents=True, exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=src)
+if src.lower().endswith('.fbx'):
+    bpy.ops.import_scene.fbx(filepath=src)
+else:
+    bpy.ops.import_scene.gltf(filepath=src)
 meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
 bpy.ops.object.select_all(action='DESELECT')
 for o in meshes:
@@ -240,6 +244,8 @@ for mode in ('tex', 'solid'):
         shot(out / f'still_{mode}_hand_{nm}.png', 0, Vector((sgn * hx, 0, hz)), 0.20 * H)
         shot(out / f'still_{mode}_hand_{nm}_side.png', -90 * sgn, Vector((sgn * hx, 0, hz)), 0.20 * H)
 # wireframe: a wireframe modifier on the evaluated copy, dark lines over the solid body
+if NOWIRE:
+    sys.exit(0)
 shade('solid')
 w = ob.copy()
 w.data = ob.data.copy()
