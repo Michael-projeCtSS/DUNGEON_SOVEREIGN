@@ -27,9 +27,9 @@
 - `31da5fa` (19: integracja DSM — materiał, peleryna Cloth, miecz, Death, Sala Tronowa);
 - `ee241f4` (20: krytyczna poprawka GD — dopasowanie peleryny DSM i bramka jakości animacji) + `cbf511a` (dane raportu CP020);
 - `973e0ab` (21: globalny standard wyposażenia — niezależna geometria, HeadgearMount, audyt 35 modeli, demo HERO-TANK) + `a9f9477` (dane raportu CP021).
-- `CP022_HASH` (22: GD REVIEW CP021 — wspólny kontroler bohaterów, HeadPosture, korekta skali 35 prefabów, automatyczna naprawa sztywnych stref).
+- `e00a050` (22: GD REVIEW CP021 — wspólny kontroler bohaterów, HeadPosture, korekta skali 35 prefabów, automatyczna naprawa sztywnych stref) + `eb90caf` (dane raportu CP022).
 
-**Ostatnia publikacja:** GitHub Reports `U09-CP021` PASS (prywatne repo `DUNGEON_SOVEREIGN_REPORTS`, `LATEST.md`, Release `U09-CP021` z wideo EQ-GATE HERO-TANK + podgląd 480p, REVIEW.zip 42,5 MB / 421 plików, VIDEOS.zip 679,8 MB). W Release `U09-CP020` zostały filmy z pierwszego przebiegu (intro v1, v3 armed), spoza `SHA256SUMS.txt`.
+**Ostatnia publikacja:** GitHub Reports `U09-CP022` PASS (prywatne repo `DUNGEON_SOVEREIGN_REPORTS`, `LATEST.md`, Release `U09-CP022` z wideo `CP022_BEFORE_AFTER_rig_head_scale.mp4` + podgląd 480p, REVIEW.zip 43,7 MB / 432 pliki, VIDEOS.zip 699,7 MB). `report_intel` 0 ERROR / 1 WARN (stary odnośnik ART-005).
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
