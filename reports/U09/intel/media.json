@@ -970,5 +970,47 @@
   "cat": "compare",
   "title": "DSM wstawanie BEFORE v4 / AFTER v5",
   "note": "v4: kolana rozchodzą się, stopy suną; v5: kolana równoległe, stopy stoją, miecz wbity przy kolanach"
+ },
+ {
+  "file": "reports/U09/review/equipment/EQ_HERO-TANK_BEFORE_AFTER_rest.jpg",
+  "cat": "comparisons",
+  "title": "HERO-TANK BEFORE/AFTER · spoczynek (hełm wtopiony | hełm RIGID | bez hełmu)",
+  "note": "ta sama kamera i światło, Unity"
+ },
+ {
+  "file": "reports/U09/review/equipment/EQ_HERO-TANK_BEFORE_AFTER_headturn.jpg",
+  "cat": "comparisons",
+  "title": "HERO-TANK BEFORE/AFTER · obrót głowy 40° / pochylenie 20° / przechył 10°",
+  "note": "BEFORE: metal hełmu gnie się z szyją; AFTER: hełm sztywny"
+ },
+ {
+  "file": "reports/U09/review/equipment/EQ_HERO-TANK_ref_meshy_unity.jpg",
+  "cat": "comparisons",
+  "title": "HERO-TANK referencja | Meshy | Unity (ciało bez hełmu + hełm jako rekwizyt)",
+  "note": "plansza GD; głowa bez hełmu to nowy element do akceptacji (ART-004)"
+ },
+ {
+  "file": "reports/U09/review/equipment/EQ_audit_head_board.jpg",
+  "cat": "comparisons",
+  "title": "Audyt wyposażenia: 35 modeli Meshy · rozciąganie przy obrocie głowy",
+  "note": "czerwony = krawędź rozciągnięta >10 %; korona p95 i barki p95 w podpisach"
+ },
+ {
+  "file": "reports/U09/review/equipment/attempts/HERO-TANK_blender_helmet_cut_FAIL.jpg",
+  "cat": "failed_attempts",
+  "title": "FAIL · wycięcie hełmu w Blenderze",
+  "note": "pod skorupą hełmu nie ma czaszki - pusta, postrzępiona głowa; dlatego niezależna głowa + hełm"
+ },
+ {
+  "file": "reports/U09/review/equipment/attempts/HERO-TANK-B_v1_back_shell_FAIL.jpg",
+  "cat": "failed_attempts",
+  "title": "FAIL · ciało bez hełmu v1 (multi-image)",
+  "note": "Meshy wygenerował skorupę hełmu z tyłu czaszki; powtórzone z jednego widoku (v2)"
+ },
+ {
+  "file": "reports/U09/review/equipment/EQ_HERO-TANK_gate.mp4",
+  "cat": "video",
+  "title": "EQ-GATE HERO-TANK · BEFORE (lewo) / AFTER (prawo)",
+  "note": "obroty głowy, zdjęcie i założenie hełmu, atak, zaklęcie, trafienie, chód; Play Mode 30 kl./s"
  }
 ]

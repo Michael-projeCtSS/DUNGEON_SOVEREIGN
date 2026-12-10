@@ -27,12 +27,14 @@
   "Consistency check raportu (sprzeczności intel ↔ fakty)",
   "DSM: peleryna dopasowana do barków, szyi i pleców (refit lokalny, klamry, przejście zbroja→tkanina), plansza BEFORE/AFTER",
   "DSM: bramka jakości animacji g1→g4 — wymienione wstawanie, siad, blok, bieg; miecz bez teleportów (dłoń niesie miecz przy wbijaniu i podnoszeniu)",
-  "DSM: intro v5 PL/EN i reel przeglądu animacji"
+  "DSM: intro v5 PL/EN i reel przeglądu animacji",
+  "GLOBAL EQUIPMENT STANDARD: audyt 35 modeli, HeadgearMount/VisorHinge, demo HERO-TANK z hełmem RIGID i bez hełmu (BEFORE/AFTER, wideo EQ-GATE)"
  ],
  "failures": [
   "GD2-THRONE z TRELLIS: płaska karta (głębokość 0,001) — odrzucony, zastąpiony proceduralnym NK_ThroneScreen + tron U08",
   "GD1-CROWNBRAZIER z TRELLIS: wtopiona płaszczyzna tła — odrzucony, zastąpiony proceduralnym NK_CrownBrazier",
-  "Żałobnik GD3: po wycięciu turkusowej smugi pozostały postrzępione krawędzie"
+  "Żałobnik GD3: po wycięciu turkusowej smugi pozostały postrzępione krawędzie",
+  "HERO-TANK: wycięcie hełmu w Blenderze zostawia pustą skorupę bez czaszki; ciało bez hełmu v1 (Meshy multi-image) miało skorupę hełmu z tyłu głowy"
  ],
  "solved": [
   "Bramka głębokości w łańcuchu u09_prop_chain.sh",
@@ -44,7 +46,8 @@
   "Szkło lancetów w Sali Tronowej nadal zbyt jasne",
   "Godło posadzki (płatek DS) użyte w GD3 i GD4 zamiast emblematów z plansz",
   "Brak klifów/wodospadów w przepaści, brak reliefu tympanonu i ornamentu łuku bramy",
-  "Sceny ciemne w ujęciach strategicznych"
+  "Sceny ciemne w ujęciach strategicznych",
+  "Wszystkie nakrycia głowy i naramienniki modeli Meshy deformują się w animacji (backlog napraw P2/P3)"
  ],
  "regressions": [
   "Ujęcia Sali Tronowej v1 zostały nadpisane (brak wersjonowania); scena v1 jest w commicie dae784f — do odtworzenia na potrzeby przed/po"
@@ -62,11 +65,13 @@
   "Czy przepisać historię Git, aby usunąć lokalne ścieżki z 30 plików historycznych (obecnie: NIE zatwierdzone)",
   "Emblematy posadzek GD3/GD4 — wierne planszy czy wspólny symbol DS",
   "ACCEPT_ART DSM: peleryna r3, zestaw animacji (lista ACCEPT/REJECT), intro v5",
-  "Bieg DSM zastąpiony ciężkim chodem ×1,6 — czy GD chce osobnego klipu biegu z wielkim mieczem"
+  "Bieg DSM zastąpiony ciężkim chodem ×1,6 — czy GD chce osobnego klipu biegu z wielkim mieczem",
+  "HERO-TANK: akceptacja głowy bez hełmu (fryzura, twarz - nowy element, ART-004) i hełmu RIGID; czy zastąpić stary model HERO-TANK nowym (HERO-TANK-B + hełm)"
  ],
  "recommended_next": [
   "Dokończyć U09: postacie, animacje, głosy, plansze porównawcze, wydajność",
-  "Następnie połączony vertical slice lochu z czterech lokacji"
+  "Następnie połączony vertical slice lochu z czterech lokacji",
+  "Naprawy P2 standardu wyposażenia: wagi koron/hełmów postaci niezdejmowalnych (Blender), sztywne naramienniki bohaterów"
  ],
  "vision_alignment": {
   "verdict": "Częściowo zgodny. Sprint buduje monumentalną skalę i tożsamość wizualną nekropolii (filar 3 GDD: czytelna, mroczna fantasy), ale nie posuwa mechaniki odwróconego MMORPG (filary 1–2). Ryzyko: rozrost scen pokazowych przed vertical slice (filar 4).",

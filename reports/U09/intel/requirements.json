@@ -380,5 +380,41 @@
   "remaining": "ACCEPT_ART właściciela: peleryna, wybrane animacje, intro v5",
   "deps": "U09-CHR-DS",
   "gd_decision": "oczekuje"
+ },
+ {
+  "id": "U09-EQ-STD",
+  "goal": "GLOBAL CHARACTER EQUIPMENT STANDARD: niezależna geometria wyposażenia (hełmy, klasy RIGID/SKINNED/CLOTH, EQ-GATE)",
+  "scope": "standard i dokumentacja; audyt wszystkich modeli Meshy; system nakryć głowy (equip/unequip/swap, przyłbica, konflikty włosów/uszu); demo postaci z hełmem i bez + BEFORE/AFTER; pipeline Meshy; backlog napraw",
+  "priority": "P0",
+  "status": "ART REVIEW REQUIRED",
+  "work": "docs/CHARACTER_GEOMETRY_STANDARD.md sekcja EQ; HeadgearMount, VisorHinge, EquipmentRigidity, HeadTurnProbe; audyt 35 rigów (u09_equipment_audit.py: rozciąganie krawędzi korony/głowy/barków przy obrocie głowy i ruchu ręki) + klasyfikacja (u09_equipment_classify.py); HERO-TANK: próba Blendera (FAIL: brak czaszki pod skorupą) → Meshy: ciało bez hełmu (v1 multi-image FAIL: skorupa z tyłu czaszki; v2 meshy-7.1 z przodu OK) + hełm jako izolowany rekwizyt, dopasowany testem przecięć trójkątów (u09_helmet_fit.py: 0 przecięć), RIGID na Head socket",
+  "files": [
+   "docs/CHARACTER_GEOMETRY_STANDARD.md",
+   "docs/ART.md",
+   "docs/BACKLOG.md",
+   "docs/DECISIONS.md",
+   "Assets/DungeonSovereign/Scripts/Runtime/Characters/HeadgearMount.cs",
+   "Assets/DungeonSovereign/Scripts/Runtime/Characters/VisorHinge.cs",
+   "Assets/DungeonSovereign/Scripts/Runtime/Dev/HeadTurnProbe.cs",
+   "Assets/DungeonSovereign/Tests/EditMode/U09HeadgearTests.cs",
+   "tools/blender/u09_equipment_audit.py",
+   "tools/blender/u09_helmet_fit.py",
+   "tools/art/u09_equipment_classify.py",
+   "tools/art/u09_meshy_ms.py",
+   "tools/unity/u09/U09EQ.cs"
+  ],
+  "commits": [],
+  "evidence": [
+   "reports/U09/review/equipment/EQ_audit_head_board.jpg",
+   "reports/U09/review/equipment/EQ_HERO-TANK_BEFORE_AFTER_rest.jpg",
+   "reports/U09/review/equipment/EQ_HERO-TANK_BEFORE_AFTER_headturn.jpg",
+   "reports/U09/review/equipment/EQ_HERO-TANK_gate.mp4",
+   "reports/U09/data/equipment_audit.csv"
+  ],
+  "tests": "U09HeadgearTests 4/4 PASS (equip/unequip/swap, sztywność względem kości Head, odrzucenie hełmu skinned/cloth, zawias przyłbicy); EditMode 99/99; audyt Blender 35/35 modeli",
+  "limits": "mimika NOT AVAILABLE (Meshy bez blendshape i kości szczęki); przyłbica przetestowana jednostkowo, HERO-TANK nie ma przyłbicy; naramienniki HERO-TANK-B nadal wtopione (P2); emblemat i detale pancerza nowego ciała różnią się od oryginału",
+  "remaining": "P2: wagi nakryć głowy postaci niezdejmowalnych (15 modeli), naramienniki RIGID (17 modeli); P3: kaptury, czaszki; kolejne hełmy bohaterów według nowego pipeline",
+  "deps": "Meshy (kredyty z planu: 2x image-to-image przód/tył + 1 hełm, 1 multi-image + 1 image-to-3d ciała, 1 hełm, 2 rigi)",
+  "gd_decision": "ACCEPT_ART tylko właściciel; koncept głowy bez hełmu (ART-004) do akceptacji"
  }
 ]

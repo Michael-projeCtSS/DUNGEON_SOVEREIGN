@@ -1,0 +1,70 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP020",
+ "utc": "2026-12-10T12:47:05+00:00",
+ "repo": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS",
+ "visibility": "PRIVATE",
+ "reports_commit": "fc92b6e8a460ef6f2657277e9531ec309a4bfc02",
+ "production_commit": "ee241f44b943971b60ae6ed1ec23cd3ae5e2f81d",
+ "release": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/releases/tag/U09-CP020",
+ "assets": [
+  {
+   "name": "DUNGEON_SOVEREIGN_U09_REVIEW.zip",
+   "bytes": 41762959,
+   "sha256": "9338694805909dbc3aae060582aea583d68c48096d91b255f7ed23f2926014b1"
+  },
+  {
+   "name": "DUNGEON_SOVEREIGN_U09_REVIEW_VIDEOS.zip",
+   "bytes": 669326308,
+   "sha256": "3c1285ccf77af55421921ee39b49acea8b753349e388654038c241b081f46235"
+  },
+  {
+   "name": "DUNGEON_SOVEREIGN_NIGHT_PRODUCTION_REPORT.html",
+   "bytes": 4256217,
+   "sha256": "4e49f4b150b451d885bf3fe4eb72f775bf35a62eb77f7e46a2fb9d77829bb636"
+  },
+  {
+   "name": "DSM_throne_intro_v5_PL.mp4",
+   "bytes": 20460710,
+   "sha256": "9f45c5036024e419080b92b2acd1a37beed17a31183c1cf37e1bc6886c9edad5"
+  },
+  {
+   "name": "DSM_throne_intro_v5_EN.mp4",
+   "bytes": 20460610,
+   "sha256": "ba0121794ff0f2dbd7e0e751cd3d82d50c8ae4e90cd782ab4c7eaa2f95991d88"
+  },
+  {
+   "name": "DSM_anim_review_reel.mp4",
+   "bytes": 21357947,
+   "sha256": "006fb3bc3f82823fbfa7b07400c8e6f4c4c562739d9dc00ac9c417c2e18ef423"
+  },
+  {
+   "name": "DSM_throne_intro_v5_PL_480p.mp4",
+   "bytes": 2675915,
+   "sha256": "0d35fd88add1182f4da055271eac87b07d2f2da68b9fb9374da22b3a46409dc9"
+  },
+  {
+   "name": "DSM_throne_intro_v5_EN_480p.mp4",
+   "bytes": 2675918,
+   "sha256": "ea5454e812126f1e2425ad0a6047a981bebde2bd82ec60d26608c4130b24a21f"
+  },
+  {
+   "name": "DSM_anim_review_reel_480p.mp4",
+   "bytes": 1524062,
+   "sha256": "23040420a0afb1b36750662ff7849cface16f33683f5d0cbcc4b8ef3e9412f0d"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "bytes": 896,
+   "sha256": "cdf3a5580f151e726fd449edd210fe95c22fd270a162aafbf14f718914e078c9"
+  }
+ ],
+ "links": {
+  "latest_md": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/blob/main/LATEST.md",
+  "checkpoint": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/tree/main/checkpoints/U09/CP020",
+  "gallery": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/blob/main/galleries/U09/README.md",
+  "release": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/releases/tag/U09-CP020"
+ },
+ "verification": "PASS",
+ "problems": []
+}

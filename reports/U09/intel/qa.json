@@ -79,6 +79,46 @@
    "requirement": "U09-DSM-GATE",
    "importance": "średnia",
    "new": true
+  },
+  {
+   "name": "U09HeadgearTests (equip/unequip/swap, sztywność, odrzucenie skinned/cloth, przyłbica)",
+   "system": "equipment",
+   "type": "EditMode",
+   "result": "PASS 4/4",
+   "duration": "",
+   "requirement": "U09-EQ-STD",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "Audyt wyposażenia 35 rigów Meshy (korona/głowa/barki p95)",
+   "system": "art",
+   "type": "Blender pomiar",
+   "result": "nakrycia RIGID: 0 PASS / 1 NEAR-RIGID / 15 FAIL; naramienniki: 17 FAIL",
+   "duration": "",
+   "requirement": "U09-EQ-STD",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "Dopasowanie hełmu HERO-TANK (przecięcia trójkątów hełm-ciało, osłonięcie korony)",
+   "system": "art",
+   "type": "Blender pomiar",
+   "result": "PASS: 0 przecięć, korona osłonięta 100 %, szczelina czaszka-hełm mediana 3,3 cm",
+   "duration": "",
+   "requirement": "U09-EQ-STD",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "EQ-GATE HERO-TANK w Unity (obrót głowy, zdjęcie/założenie, walka)",
+   "system": "equipment",
+   "type": "Play Mode nagranie",
+   "result": "PASS (wzrokowo): BEFORE - policzek i dzwon hełmu gną się z szyją i brodą; AFTER - hełm zachowuje kształt, zdjęcie/założenie bez artefaktów, głowa pod spodem kompletna; uwaga: w klipie Attack (silne pochylenie głowy) osłona karku może wchodzić w kołnierz - do oceny",
+   "duration": "21,4 s",
+   "requirement": "U09-EQ-STD",
+   "importance": "wysoka",
+   "new": true
   }
  ],
  "art_and_play": [

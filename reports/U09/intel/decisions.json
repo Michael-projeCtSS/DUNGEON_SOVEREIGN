@@ -165,5 +165,16 @@
   "why": "dyrektywa GD CP19 (animation quality gate); odrzucone klipy łamały chwyt, kolana lub czytelność",
   "alternatives": "Rest (teleport), statyczny Sitting (kolana), blocking (2)/(3), bieg z paczki magicznej",
   "consequences": "DS V4 i DSN zachowują AC_U09_DS_V2; Meshy FBX lokalne (nie w publicznym repo)"
+ },
+ {
+  "id": "U09-D-EQ-STD",
+  "date": "2026-12-10",
+  "sprint": "U09",
+  "desc": "Globalny standard wyposażenia: hełm RIGID na Head socket (HeadgearMount), klasy RIGID/SKINNED/CLOTH, EQ-GATE (korona p95 < 1 %), naprawy najpierw Blender, Meshy gdy pod skorupą nie ma głowy; referencje Meshy z podziałem na elementy",
+  "author": "Claude Code (wykonawczo, odwracalne) według dyrektywy GD",
+  "status": "IMPLEMENTED · ART REVIEW REQUIRED",
+  "why": "dyrektywa GD 10.12.2026: hełmy wtopione w geometrię deformowały się z głową; audyt potwierdził 2–43 % rozciągania korony na wszystkich 35 modelach",
+  "alternatives": "przepięcie wag hełmu na Head bez wydzielenia (dozwolone tylko dla postaci niezdejmowalnych); pełna regeneracja wszystkich postaci (odrzucone przez GD)",
+  "consequences": "HERO-TANK dostaje nowe ciało (bez hełmu) i osobny hełm; kolejne postacie z hełmami powstają w nowym pipeline; backlog napraw 35 modeli"
  }
 ]
