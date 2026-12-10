@@ -176,5 +176,38 @@
   "why": "dyrektywa GD 10.12.2026: hełmy wtopione w geometrię deformowały się z głową; audyt potwierdził 2–43 % rozciągania korony na wszystkich 35 modelach",
   "alternatives": "przepięcie wag hełmu na Head bez wydzielenia (dozwolone tylko dla postaci niezdejmowalnych); pełna regeneracja wszystkich postaci (odrzucone przez GD)",
   "consequences": "HERO-TANK dostaje nowe ciało (bez hełmu) i osobny hełm; kolejne postacie z hełmami powstają w nowym pipeline; backlog napraw 35 modeli"
+ },
+ {
+  "id": "U09-D-RIG-REPAIR",
+  "date": "2026-12-10",
+  "sprint": "U09",
+  "desc": "Automatyczna naprawa sztywnych stref wagami (czaszka/korona/płyty barków) jako krok TYMCZASOWY; wynik jako osobne assety _EQR, źródła nietknięte; wizualne QA per model ma pierwszeństwo nad metryką",
+  "author": "Claude Code (wykonawczo, odwracalne) według GD REVIEW CP021",
+  "status": "IMPLEMENTED · ART REVIEW REQUIRED",
+  "why": "GD: bez masowej regeneracji 35 modeli; Meshy tylko gdzie brakuje geometrii",
+  "alternatives": "regeneracja w Meshy (odrzucone przez GD), ręczne malowanie wag w Blenderze per model (wolniejsze)",
+  "consequences": "docelowo nadal niezależne siatki; lista Blender: re-rig głowy 3 modeli, broda HERO_TANK"
+ },
+ {
+  "id": "U09-D-HERO-CTRL",
+  "date": "2026-12-10",
+  "sprint": "U09",
+  "desc": "Wspólny kontroler bohaterów AC_U09_Hero_Shared (Quaternius UAL CC0, root wypalony) + HeadPosture zamiast kontrolera z animacjami orka",
+  "author": "Claude Code (wykonawczo, odwracalne)",
+  "status": "IMPLEMENTED",
+  "why": "klipy SK_OrcMale garbiły wszystkie ludzkie postacie (głowa 38–47° w dół)",
+  "alternatives": "humanoid look-at IK (testowane: pogorszyło do 30–46°, usunięte)",
+  "consequences": "nowe postacie z U09LDR dostają kontroler i HeadPosture automatycznie"
+ },
+ {
+  "id": "U09-D-HEIGHT-SRC",
+  "date": "2026-12-10",
+  "sprint": "U09",
+  "desc": "Wysokość postaci mierzona z wypalonej siatki (BakeMesh), nie z bounds renderera; korekta skali roota wszystkich 35 prefabów Meshy do tabeli danych ras",
+  "author": "Claude Code (wykonawczo, odwracalne)",
+  "status": "IMPLEMENTED · decyzja GD o tabeli kanonicznej",
+  "why": "Renderer.bounds nieanimowanego SMR jest ~1,2× za duży",
+  "alternatives": "tabela M/K z u03_produce.py",
+  "consequences": "po wyborze tabeli jedno ponowne FixScale"
  }
 ]

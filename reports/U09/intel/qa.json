@@ -119,6 +119,66 @@
    "requirement": "U09-EQ-STD",
    "importance": "wysoka",
    "new": true
+  },
+  {
+   "name": "U09HeadPostureTests (limit w dół/w górę, zakres nietknięty, yaw zachowany)",
+   "system": "animation",
+   "type": "EditMode",
+   "result": "PASS 4/4",
+   "duration": "",
+   "requirement": "U09-HEAD-POSE",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "Audyt pozy 17 postaci × 5 klipów × 5 kontrolerów",
+   "system": "animation",
+   "type": "Unity pomiar",
+   "result": "ORC Idle 38,3° → HERO_SHARED+HeadPosture 11,8°",
+   "duration": "",
+   "requirement": "U09-HEAD-POSE",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "Audyt wysokości (wypalona siatka) 35 Meshy + U03F + Bodies",
+   "system": "art",
+   "type": "Unity pomiar",
+   "result": "Meshy 0,0 % po FixScale; U03F/Bodies ±0,5 % (2 wyjątki trolla)",
+   "duration": "",
+   "requirement": "U09-SCALE",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "RigStrain BEFORE/AFTER 35 modeli (korona/głowa/barki/płyty p95)",
+   "system": "art",
+   "type": "Unity pomiar",
+   "result": "korona 0,102 → 0,000; płyty 0,236 → 0,090; 2 modele: naprawa głowy odrzucona w QA wizualnym",
+   "duration": "",
+   "requirement": "U09-RIG-REPAIR",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "Wideo Play Mode BEFORE/AFTER (8 postaci)",
+   "system": "animation",
+   "type": "Play Mode nagranie",
+   "result": "PASS (wzrokowo): AFTER przodem, wyprostowani, w skali; BEFORE głowy opadają",
+   "duration": "16 s",
+   "requirement": "U09-HEAD-POSE",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "Rozliczenie kredytów Meshy CP020/CP021",
+   "system": "cost",
+   "type": "rejestr",
+   "result": "PASS: 9 = 3 × animate_model DSM; CP021 127",
+   "duration": "",
+   "requirement": "U09-CREDITS-9",
+   "importance": "średnia",
+   "new": true
   }
  ],
  "art_and_play": [

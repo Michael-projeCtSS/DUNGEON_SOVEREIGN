@@ -1012,5 +1012,77 @@
   "cat": "video",
   "title": "EQ-GATE HERO-TANK · BEFORE (lewo) / AFTER (prawo)",
   "note": "obroty głowy, zdjęcie i założenie hełmu, atak, zaklęcie, trafienie, chód; Play Mode 30 kl./s"
+ },
+ {
+  "file": "reports/U09/review/rigrepair/CP022_BEFORE_AFTER_rig_head_scale.mp4",
+  "cat": "video",
+  "title": "CP022 · BEFORE (góra) / AFTER (dół): kontroler, postawa głowy, naprawa sztywnych stref, skala",
+  "note": "Play Mode, ta sama kamera; Idle, atak, zaklęcie, trafienie, chód"
+ },
+ {
+  "file": "reports/U09/review/rigrepair/RIG_REPAIR_closeups_BEFORE_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "Naprawa sztywnych stref · zbliżenia BEFORE/AFTER (ta sama poza i kamera)",
+  "note": "HERO_TANK i LDR_DWARF: naprawa głowy odrzucona w QA"
+ },
+ {
+  "file": "reports/U09/review/rigrepair/RIG_REPAIR_heads_1of3.jpg",
+  "cat": "comparisons",
+  "title": "Obrót głowy BEFORE/AFTER · 1/3",
+  "note": "głowa: yaw 40°, pochylenie 25°, szyja 15°"
+ },
+ {
+  "file": "reports/U09/review/rigrepair/RIG_REPAIR_heads_2of3.jpg",
+  "cat": "comparisons",
+  "title": "Obrót głowy BEFORE/AFTER · 2/3",
+  "note": ""
+ },
+ {
+  "file": "reports/U09/review/rigrepair/RIG_REPAIR_heads_3of3.jpg",
+  "cat": "comparisons",
+  "title": "Obrót głowy BEFORE/AFTER · 3/3",
+  "note": ""
+ },
+ {
+  "file": "reports/U09/review/rigrepair/RIG_REPAIR_shoulders_1of2.jpg",
+  "cat": "comparisons",
+  "title": "Płyty barków BEFORE/AFTER · 1/2",
+  "note": "ramię ±50°"
+ },
+ {
+  "file": "reports/U09/review/rigrepair/RIG_REPAIR_shoulders_2of2.jpg",
+  "cat": "comparisons",
+  "title": "Płyty barków BEFORE/AFTER · 2/2",
+  "note": ""
+ },
+ {
+  "file": "reports/U09/review/rigrepair/attempts/HERO-TANK_LDR-DWARF_head_repair_beard_FAIL.jpg",
+  "cat": "failed_attempts",
+  "title": "FAIL · sztywna czaszka przy zrośniętej brodzie (HERO_TANK) i stawie głowy na wysokości szyi (LDR_DWARF)",
+  "note": "naprawa głowy odrzucona; broda jako osobna siatka / re-rig w Blenderze"
+ },
+ {
+  "file": "reports/U09/review/scale/SCALE_races_BEFORE.jpg",
+  "cat": "comparisons",
+  "title": "Skala ras BEFORE (bounds renderera) · siatka metrowa",
+  "note": "przywódcy Meshy za niscy względem baz U03F"
+ },
+ {
+  "file": "reports/U09/review/scale/SCALE_races_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "Skala ras AFTER (wypalona siatka) · siatka metrowa",
+  "note": ""
+ },
+ {
+  "file": "reports/U09/review/scale/SCALE_heroes_crypt_creatures_BEFORE.jpg",
+  "cat": "comparisons",
+  "title": "Bohaterowie, Crypt Lords, stwory · skala BEFORE",
+  "note": ""
+ },
+ {
+  "file": "reports/U09/review/scale/SCALE_heroes_crypt_creatures_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "Bohaterowie, Crypt Lords, stwory · skala AFTER",
+  "note": ""
  }
 ]

@@ -1,8 +1,8 @@
 {
  "sprint": "U09",
- "generated_utc": "2026-12-10T14:11:06+00:00",
- "hypothetical_pln": 919.24,
- "cumulative_pln": 2079.53,
+ "generated_utc": "2026-12-10T15:06:14+00:00",
+ "hypothetical_pln": 969.92,
+ "cumulative_pln": 2130.2,
  "actual_api_pln": 0.0,
  "assets_by_category": {
   "OTHER": 93,
@@ -23,14 +23,16 @@
   "imported_unity": 86
  },
  "requirements_by_status": {
-  "ART REVIEW REQUIRED": 7,
+  "ART REVIEW REQUIRED": 8,
   "PARTIAL": 3,
   "ACCEPT_TECH": 1,
   "ACCEPT_TECH_PENDING_REVIEW": 1,
   "IN PROGRESS": 3,
   "NOT STARTED": 2,
-  "COMPLETE": 1,
-  "ARCHIVED": 2
+  "COMPLETE": 2,
+  "ARCHIVED": 2,
+  "IMPLEMENTED · ART REVIEW REQUIRED": 1,
+  "COMPLETE (technicznie) · decyzja GD potrzebna": 1
  },
  "maturity": {
   "Silnik i infrastruktura Unity 6 URP": 4,
@@ -76,9 +78,9 @@
   "Koszty i telemetria produkcji": 4,
   "Dokumentacja i decyzje": 4
  },
- "tracked_files": 6058,
+ "tracked_files": 6103,
  "gpu_jobs": 54,
  "stage": "INTERIM / IN PROGRESS",
- "media": 375,
- "commits": 31
+ "media": 387,
+ "commits": 34
 }
