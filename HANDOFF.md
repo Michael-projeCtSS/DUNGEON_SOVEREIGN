@@ -29,8 +29,9 @@
 - `973e0ab` (21: globalny standard wyposażenia — niezależna geometria, HeadgearMount, audyt 35 modeli, demo HERO-TANK) + `a9f9477` (dane raportu CP021).
 - `e00a050` (22: GD REVIEW CP021 — wspólny kontroler bohaterów, HeadPosture, korekta skali 35 prefabów, automatyczna naprawa sztywnych stref) + `eb90caf` (dane raportu CP022).
 - `f465b4f` (23: GD REVIEW CP022 — wycofanie wadliwej naprawy głowy i bramka v3, hełm HERO-TANK-B, stawy głowy, dwugłowy ogr, jedno źródło wysokości, profile HeadPosture, raporty LATEST ONLY) + `e774892` (dane raportu CP023).
+- `7f8d25b` (24: GD REVIEW CP023 — modularny wzorzec HERO-TANK-B, ModularOutfit, DS 3 m, ponowny pomiar wysokości, płeć przywódczyń, uczciwy audyt bramki v3) + `db7b9a4` (dane raportu CP024).
 
-**Ostatnia publikacja:** GitHub Reports `U09-CP023` PASS (repo `DUNGEON_SOVEREIGN_REPORTS` PUBLICZNE decyzją właściciela, `LATEST.md`, galeria tylko bieżąca, Release `U09-CP023` z wideo `CP023_BEFORE_AFTER_helmet_heads_posture.mp4` + podgląd 480p, REVIEW.zip 26,8 MB / 251 plików, VIDEOS.zip 80,5 MB / 4 filmy). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN.
+**Ostatnia publikacja:** GitHub Reports `U09-CP024` PASS (repo `DUNGEON_SOVEREIGN_REPORTS` PUBLICZNE decyzją właściciela, `LATEST.md`, galeria tylko bieżąca, Release `U09-CP024` z wideo `CP024_MODULAR_TANK_B_states.mp4` + podgląd 480p, REVIEW.zip 26,8 MB / 251 plików, VIDEOS.zip 68,4 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. Pierwsze wywołanie `publish_review` zgłosiło „release not found” przy uploadzie (opóźnienie GitHuba po utworzeniu release); ponowienie PASS.
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
@@ -82,6 +83,27 @@
   - w szerokich ujęciach jasne światło sceny rozjaśnia zbroję;
   - peleryna na neutralnej scenie szaroniebieska; do decyzji przyciemnienie bazy.
 - **Status:** ART REVIEW REQUIRED. ACCEPT_ART nadaje właściciel.
+
+## GD REVIEW CP023 · MODULARNY HERO-TANK-B, DS 3 m, WYSOKOŚCI (10.12.2026, checkpoint 24)
+- **Ocena GD CP023: 8/10.** Wpisy GD + AGENT CP024 w `docs/DECISIONS.md`, checklista w `docs/BACKLOG.md` („U09 CP024 · modularny bohater”), standard w `docs/CHARACTER_GEOMETRY_STANDARD.md` („Modularny bohater: separacja wyposażenia”).
+- **Wzorzec modularny HERO-TANK-B MOD** (`tools/blender/u09_modular_hero.py`, Blender CLI; wejście: rig HERO-TANK-B + ciało bazowe HERO-TANK-B-BASE z `.local/meshy/heroes/rig/`, wyjście `.local/u09/cp024/mod/`):
+  - kompletne ciało (skóra, koszula, spodnie, buty) + 15 osobnych części pancerza na wspólnym szkielecie: CUIRASS, PAULDRON_L/R, MAIL_L/R, BRACER_L/R, GAUNTLET_L/R, BELT_TASSETS, CUISSES, GREAVE_L/R, SABATON_L/R; broda jako osobna siatka;
+  - segmentacja: dominująca kość + kopuła naramiennika; cięcie naramiennik/napierśnik po złotym obszyciu (mapa metallic, region growing); scalanie wysp < 40 ścian, usuwanie odpadów < 12;
+  - spaw szwów UV przed decymacją 0,5 (inaczej kolce); naramienniki ważone Shoulder 0,55 / Arm 0,45 (sztywne);
+  - maska zakrytego ciała: promień 6 cm na zewnątrz / 5 cm wstecz, erozja 3 pierścienie względem ciała bazowego;
+  - `parts.json`: `body_slots` (dopasowanie submeshy po liczbie trójkątów), `left_x_sign`, tekstury BODY/ARMOR (BaseColor, Normal, MetallicSmoothness).
+- **Unity:** `Runtime/Characters/ModularOutfit.cs` (Equip/Unequip/Swap/SetSlot/SetLoadout; widoczne ciało jako jeden submesh); import `tools/unity/u09/U09MOD.cs` (`Import`, `Stage`, `Stills`, `Record`) → `PF_U09_HERO_TANK_B_MOD` (gitignore, Meshy). Awatar Humanoid 55 kości, Jaw + LeftEye/RightEye. Scena `U09_ModularGate.unity` (gitignore). Testy `U09ModularOutfitTests` 3/3.
+  - Trójkąty widocznego ciała: bez zbroi 60 000 / częściowy 41 307 / pełny 17 254; cała postać 115 614 (brak LOD).
+- **Dowody:** `reports/U09/review/modular/CP024_MODULAR_TANK_B_{three_states,closeups,segmentation}.jpg`, wideo `CP024_MODULAR_TANK_B_states.mp4` (ruch + zmiana części na żywo).
+- **Tymczasowe:** młot i tarcza osadzone statycznie (ESTIMATE, docelowo WeaponGrip); hełm `SM_HERO_TANK_HELM` niedopasowany do głowy MOD; brak LOD.
+- **Znane wady:** poszarpany brzeg brody (wycięta z ciała); szczelina naramiennik–kołnierz przy opuszczonym ramieniu; nacięcie maski pod pachą (stan częściowy); cienkie „płetwy” na końcach kołnierza.
+- **DS 3 m:** 3,000 m anatomicznie (wizualnie 3,027 m); tron, IK dłoni, peleryna, miecz, NavMesh, intro sprawdzone (`U09DS3M.cs`, plansza `reports/U09/review/ds3m/DS_3m_throne_BEFORE_AFTER.jpg`).
+- **Wysokości:** pomiar z zapisanych prefabów (`U09HGT2.cs`, `heights_ssot_cp024.*`): 31 PASS / 15 PASS (ESTIMATE) / 7 ESTIMATE / 4 LOCKED. Płeć `f` dla LDR-GOBLIN, HELF, TROLL, UNDEAD, WELF; DS `estimate_race: human`.
+- **Uczciwy audyt bramki v3** (`rig_repair_v3_audit.*`): 0/35 ponad tolerancję, ale surowy wzrost w strefie sztywnej 18/35 (maks. +0,036), szersza metryka twarzy wyższa w 9/35. Raport nie podaje już „0 regresji” bez zastrzeżenia.
+- **Testy CP024:** test-unity PASS (EditMode 128/128, PlayMode 7/7, konsola 0). Pierwszy pełny przebieg: FAIL flaky `U05ArchitectPlayTests.PartyClearsTheNecropolisThroughTheSecretPassage` (TIMEOUT) — przechodzi osobno i w ponownym pełnym przebiegu; zapis w `qa.json`, log `.local/u09/cp024/test-unity_run1_flaky.json`.
+- **Koszty:** CP024 ≈ 98,18 PLN (hipotetycznie wg cennika API); faktyczny dodatkowy koszt API 0 PLN; projekt kumulatywnie 2320,27 PLN. Meshy: 45 kredytów, saldo 542.
+- **Publikacja:** produkcja `7f8d25b`, dane raportu `db7b9a4`; `report_intel` 0 ERROR / 0 WARN (REVIEW.zip 26,8 MB / 251 plików, VIDEOS.zip 68,4 MB); GitHub Reports `U09-CP024` PASS (Release z REVIEW.zip, VIDEOS.zip, raportem nocnym, wideo CP024 + 480p, SHA256SUMS). Raport nocny bez filmu CP023 (LATEST ONLY).
+- **Status:** ART REVIEW REQUIRED. Właściciel ocenia kierunek podziału części i proporcje ciała bazowego przed powieleniem na 9 klas. ACCEPT_ART nadaje tylko właściciel.
 
 ## GD REVIEW CP022 · BRAMKA V3, HEŁM TANK-B, STAWY GŁOWY, WYSOKOŚCI, LATEST ONLY (10.12.2026, checkpoint 23)
 - **Ocena GD CP022: 7/10.** Wymagania P0 i tabela wysokości w `docs/DECISIONS.md` (wpis GD + wpis AGENT CP023).
@@ -318,12 +340,13 @@
   - nic z tego nie jest jeszcze zacommitowane w Unity (prefaby i kontrolery QG).
 - **Historyczne (stan sprzed checkpointu 16):** DSN v1 i DS V4 zarchiwizowane decyzją właściciela; ich decyzje nie są już otwarte.
 
-## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 23, 10.12.2026)
-0. **Po GD REVIEW CP022:**
-   - P0-4: osobne siatki naramienników i napierśnika HERO-TANK-B, brody HERO-TANK i LDR-DWARF, koron LDR-*, hełmów elit;
-   - 13 głów odrzuconych przez bramkę v3: wagi żuchwy (obojczyki → Head/Neck) w Blenderze;
-   - kontrolery animacji per archetyp (AnimatorOverrideController) na bazie `AC_U09_Hero_Shared`;
-   - decyzja GD: DS 3 m anatomicznie czy wizualnie; pomiar bez hełmu dla CRYPT i elit (ESTIMATE);
+## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 24, 10.12.2026)
+0. **Po GD REVIEW CP023 (P0 dalej):**
+   - HERO-TANK-B MOD: dopasowanie hełmu do głowy MOD, właściwa siatka brody, szczelina naramiennik–kołnierz, płetwy kołnierza, LOD; broń przez `WeaponGrip` zamiast osadzenia statycznego;
+   - 13 głów odrzuconych przez bramkę v3: wagi żuchwy (obojczyki → Head/Neck) w Blenderze; lip-sync na kości Jaw (wdrożenie, nie tylko standard);
+   - biblioteki animacji per archetyp/rasa/klasa/broń (AnimatorOverrideController na bazie `AC_U09_Hero_Shared`), tylko zweryfikowane klipy;
+   - pipeline modularny (`u09_modular_hero.py` + `U09MOD.cs`) dla kolejnych bohaterów i przywódców; brody LDR-DWARF, korony LDR-*, hełmy elit;
+   - pomiar bez hełmu dla CRYPT i elit (ESTIMATE);
    - audyt i przebudowa baz ras (obie płcie), najpierw kilka ras;
    - `AC_Library`: idle `Swim_Idle_Loop` do poprawy.
 1. **DSM:** czeka na ocenę właściciela/GD (peleryna r3, ACCEPT/REJECT animacji, intro v5, decyzja o biegu). Ewentualnie: rozkloszowanie peleryny po biegu/HeavyStrike, puszczenie ostrza przy śmierci, LOD1–3.
