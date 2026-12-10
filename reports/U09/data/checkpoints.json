@@ -15,5 +15,13 @@
   "total_pln": 2222.09,
   "cp_pln": 91.89,
   "commit": "f465b4f\n"
+ },
+ {
+  "cp": "CP024",
+  "utc": "2026-12-10T22:35:37+00:00",
+  "sprint_pln": 1159.98,
+  "total_pln": 2320.27,
+  "cp_pln": 98.17,
+  "commit": "7f8d25b\n"
  }
 ]

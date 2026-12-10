@@ -1,0 +1,36 @@
+id,head_gate,plate_gate,classification,rigid_raw_increase,rigid_improved,neck_peak_delta,face_cp022_delta,face_cp022_note
+HERO_HEALER,REJECTED_GATE,NO_PLATES,UNCHANGED (source weights),,,0.0,0.0,
+HERO_HUNTER,APPLIED,NO_PLATES,"IMPROVED, rigid zones not worse",,crown -0.087;face_upper -0.054;face_lower -0.046;head -0.040;shoulder_rest -0.003,0.087,0.067,"CP022 ""face"" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+HERO_MAGE,REJECTED_GATE,NO_PLATES,UNCHANGED (source weights),,,0.0,0.0,
+HERO_ROGUE,REJECTED_GATE,NO_PLATES,UNCHANGED (source weights),,,0.0,0.0,
+HERO_TANK,APPLIED,REJECTED_GATE,MIXED: rigid zone rose within tolerance,shoulder_rest +0.006,crown -0.096;face_upper -0.043;face_lower -0.041;head -0.008;plate -0.051,0.13,0.0319,"CP022 ""face"" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+HERO_TANK_B,REJECTED_GATE,REJECTED_GATE,UNCHANGED (source weights),,,0.0,0.0,
+CRYPT_002,APPLIED,NO_PLATES,MIXED: rigid zone rose within tolerance,shoulder_rest +0.004,crown -0.064;face_upper -0.086;face_lower -0.085;head -0.022,0.281,-0.037,
+CRYPT_003,APPLIED,APPLIED,MIXED: rigid zone rose within tolerance,face_upper +0.001,crown -0.013;face_lower -0.025;head -0.015;shoulder_rest -0.032;plate -0.033,-0.033,-0.0098,
+CRYPT_004,REJECTED_GATE,APPLIED,MIXED: rigid zone rose within tolerance,crown +0.011;head +0.031;shoulder_rest +0.028,face_lower -0.006;plate -0.145,0.008,0.0229,"CP022 ""face"" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+CRYPT_005,REJECTED_GATE,NO_PLATES,UNCHANGED (source weights),,,0.0,0.0,
+CRYPT_006,NOT_NEEDED,REJECTED_GATE,UNCHANGED (source weights),,,0.0,0.0,
+CRYPT_007,REJECTED_GATE,REJECTED_GATE,UNCHANGED (source weights),,,0.0,0.0,
+LDR_BULLKIN,APPLIED,NO_PLATES,"IMPROVED, rigid zones not worse",,crown -0.203;face_upper -0.108;face_lower -0.274;head -0.205;shoulder_rest -0.007,-0.073,-0.0778,
+LDR_DWARF,REJECTED_GATE,APPLIED,MIXED: rigid zone rose within tolerance,face_upper +0.004;head +0.002;shoulder_rest +0.011,crown -0.036;plate -0.081,0.001,-0.0009,
+LDR_GNOME,APPLIED,REJECTED_GATE,MIXED: rigid zone rose within tolerance,face_lower +0.010;shoulder_rest +0.003,crown -0.032;face_upper -0.158;head -0.105;plate -0.002,0.03,0.081,"CP022 ""face"" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+LDR_GOBLIN,REJECTED_GATE,NO_PLATES,UNCHANGED (source weights),,,0.0,0.0,
+LDR_HELF,APPLIED,NO_PLATES,MIXED: rigid zone rose within tolerance,face_lower +0.008,crown -0.081;face_upper -0.065;head -0.096;shoulder_rest -0.003,0.006,0.1116,"CP022 ""face"" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+LDR_HUMAN,APPLIED,REJECTED_GATE,MIXED: rigid zone rose within tolerance,shoulder_rest +0.005,crown -0.079;face_upper -0.131;face_lower -0.001;head -0.102;plate -0.002,0.069,0.0871,"CP022 ""face"" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+LDR_OGRE,REJECTED_GATE,APPLIED,"IMPROVED, rigid zones not worse",,face_lower -0.004;plate -0.111,0.0,-0.003,
+LDR_ORC,REJECTED_GATE,APPLIED,MIXED: rigid zone rose within tolerance,crown +0.020;face_lower +0.013,face_upper -0.001;head -0.002;shoulder_rest -0.001;plate -0.089,-0.006,0.0054,"CP022 ""face"" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+LDR_TROLL,NOT_NEEDED,NO_PLATES,UNCHANGED (source weights),,,0.0,0.0,
+LDR_UNDEAD,APPLIED,REJECTED_GATE,MIXED: rigid zone rose within tolerance,head +0.008,crown -0.024,0.0,0.0,
+LDR_WELF,APPLIED,NO_PLATES,MIXED: rigid zone rose within tolerance,head +0.009,crown -0.019,0.0,0.0,
+LDR_WEREWOLF,APPLIED,APPLIED,MIXED: rigid zone rose within tolerance,head +0.036;shoulder_rest +0.028,crown -0.099;face_upper -0.028;face_lower -0.048;plate -0.112,0.103,0.0376,"CP022 ""face"" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+CRE_ARMORED_ELITE,APPLIED,REJECTED_GATE,MIXED: rigid zone rose within tolerance,face_lower +0.029;plate +0.012,crown -0.065;face_upper -0.045;head -0.056;shoulder_rest -0.019,0.275,0.105,"CP022 ""face"" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+CRE_FROST_KNIGHT,APPLIED,APPLIED,"IMPROVED, rigid zones not worse",,crown -0.069;face_upper -0.445;face_lower -0.629;head -0.107;shoulder_rest -0.042;plate -0.039,0.133,-0.1398,
+CRE_GARGOYLE,SKIPPED_HEAD_JOINT_AT_NECK,NO_PLATES,UNCHANGED (source weights),,,0.0,0.0,
+CRE_GHOUL,APPLIED,NO_PLATES,MIXED: rigid zone rose within tolerance,head +0.001,crown -0.024;face_upper -0.001,0.0,0.0,
+CRE_ICE_CONSTRUCT,APPLIED,NO_PLATES,MIXED: rigid zone rose within tolerance,shoulder_rest +0.015,crown -0.266;face_upper -0.242;face_lower -0.172;head -0.273,-0.125,-0.1639,
+CRE_NECROMANCER,REJECTED_GATE,APPLIED,MIXED: rigid zone rose within tolerance,face_upper +0.002;face_lower +0.017;head +0.002,shoulder_rest -0.006;plate -0.106,0.028,-0.0049,
+CRE_SKEL_ARCHER,APPLIED,NO_PLATES,"IMPROVED, rigid zones not worse",,crown -0.061;face_upper -0.193;face_lower -0.365;head -0.163;shoulder_rest -0.107,-0.17,-0.2895,
+CRE_SKEL_SWORD,REJECTED_GATE,APPLIED,MIXED: rigid zone rose within tolerance,shoulder_rest +0.017,face_lower -0.001;plate -0.259,-0.0,0.0,
+CRE_STITCHED_BRUTE,APPLIED,NO_PLATES,"IMPROVED, rigid zones not worse",,crown -0.209;face_upper -0.173;face_lower -0.370;head -0.285;shoulder_rest -0.005,0.374,-0.0878,
+CRE_STONE_CONSTRUCT,APPLIED,NO_PLATES,"IMPROVED, rigid zones not worse",,crown -0.266;face_upper -0.345;face_lower -0.896;head -0.375;shoulder_rest -0.024,0.121,-0.5542,
+CRE_UNDEAD_GUARD,APPLIED,APPLIED,MIXED: rigid zone rose within tolerance,face_upper +0.030;head +0.003,crown -0.001;face_lower -0.045;shoulder_rest -0.070;plate -0.076,-0.03,-0.0261,

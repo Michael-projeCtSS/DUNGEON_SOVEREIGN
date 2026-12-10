@@ -126,7 +126,7 @@
   "scope": "rig DS, klipy, scena tronu z głosem B",
   "priority": "P1",
   "status": "ART REVIEW REQUIRED",
-  "work": "DSM (Meshy, ACCEPT_ART_SOURCE): ciało 150k z rigiem mixamo z palcami, materiał v2 (ciemna królewska stal, granat, srebrny ornament, lodowa emisja), peleryna HP zdecymowana do 14k (UV i haft 4K zachowane) na Unity Cloth z kolizją ciała i podłogi, miecz Meshy 24k + LOD1 na WeaponGrip (chwyt z klipów źródłowych), 24 stany kontrolera AC_U09_DS_V2. Biblioteka animacji zainstalowana (Animation Factory). Death: GroundContact (CPU-skinning próbki ciała) kładzie ciało na podłodze (min y −0,04 m zamiast −0,30 m), peleryna ląduje na kolizji podłogi. Sala Tronowa (lokalna scena U09_ThroneOfEternalWinter_DSM): DSM siedzi na tronie (uniesienie bioder + IK stóp FootPlant), wstaje autorskim klipem przy wbitym mieczu (WeaponGrip.plantWorldLock), podnosi miecz, 3 kwestie PL/EN, muzyka OST-003 z duckingiem, aura lodu (proceduralne VFX), przywołanie 4 nieumarłych (SummonGroup), postawa bojowa.",
+  "work": "DSM (Meshy, ACCEPT_ART_SOURCE): ciało 150k z rigiem mixamo z palcami, materiał v2 (ciemna królewska stal, granat, srebrny ornament, lodowa emisja), peleryna HP zdecymowana do 14k (UV i haft 4K zachowane) na Unity Cloth z kolizją ciała i podłogi, miecz Meshy 24k + LOD1 na WeaponGrip (chwyt z klipów źródłowych), 24 stany kontrolera AC_U09_DS_V2. Biblioteka animacji zainstalowana (Animation Factory). Death: GroundContact (CPU-skinning próbki ciała) kładzie ciało na podłodze (min y −0,04 m zamiast −0,30 m), peleryna ląduje na kolizji podłogi. Sala Tronowa (lokalna scena U09_ThroneOfEternalWinter_DSM): DSM siedzi na tronie (uniesienie bioder + IK stóp FootPlant), wstaje autorskim klipem przy wbitym mieczu (WeaponGrip.plantWorldLock), podnosi miecz, 3 kwestie PL/EN, muzyka OST-003 z duckingiem, aura lodu (proceduralne VFX), przywołanie 4 nieumarłych (SummonGroup), postawa bojowa. · CP024: skala 3,00 m anatomicznie; tron (stopy na stopniu), IK dłoń–ostrze, peleryna, intro sprawdzone; NavMesh nie dotyczy (boss statyczny)",
   "files": [
    "tools/blender/u09_ds_rig.py",
    "tools/unity/u09/U09DS.cs",
@@ -151,7 +151,9 @@
    "Prefabs/VFX/PF_VFX_U09_FROSTAURA.prefab",
    "Prefabs/VFX/PF_VFX_U09_SUMMON.prefab"
   ],
-  "commits": [],
+  "commits": [
+   "7f8d25b"
+  ],
   "evidence": "reports/U09/review/meshy/ds/DSM_throne_intro_PL.mp4; reports/U09/review/meshy/ds/DSM_v3_armed_playmode.mp4",
   "tests": "DSM: avatar valid, 52 kości, 30 palców; Play Mode: sonda Death (ciało min y −0,04 m, kolizja peleryny 1 sfera + 7 kapsuł), sonda tronu co 0,35 s (stopy w siadzie 12,15 m = cel, biodra po wstaniu 13,45 m = Idle, 4/4 przywołane); filmy v3 (1008 kl.) i intro 36 s ×2 języki",
   "limits": "Autorski klip wstawania: na początku kolana unoszą się (stopy na krawędzi siedziska ~0,5 s); korzeń przesuwa się 0,31 m z tronu na stopień w trakcie wstawania; w szerokich ujęciach jasne światło sceny rozjaśnia zbroję; scena z DSM lokalna (asset Meshy poza publicznym repo).",
@@ -441,7 +443,7 @@
    "reports/U09/review/rigrepair/CP023_BEFORE_AFTER_helmet_heads_posture.mp4"
   ],
   "tests": "korona p95 mediana 0,102 → 0,000 (modele z koroną <1 %: 2 → 28/35); głowa p95 0,302 → 0,224; płyty barków (18 modeli) p95 0,236 → 0,090; strefa barków p95 0,207 → 0,223 (odkształcenie przeniesione na krawędź płyty)",
-  "limits": "to nadal naprawa wagami (TYMCZASOWA wg standardu) – docelowo niezależne siatki hełmów/koron/naramienników; staw głowy na wysokości szyi w LDR_DWARF, CRE_GARGOYLE, CRE_ICE_CONSTRUCT wymaga re-rigu w Blenderze; broda HERO_TANK jako osobna siatka",
+  "limits": "to nadal naprawa wagami (TYMCZASOWA wg standardu) – docelowo niezależne siatki hełmów/koron/naramienników; staw głowy na wysokości szyi w LDR_DWARF, CRE_GARGOYLE, CRE_ICE_CONSTRUCT wymaga re-rigu w Blenderze; broda HERO_TANK jako osobna siatka · CP024 audyt (rig_repair_v3_audit): 0/35 ponad tolerancję, ale surowy wzrost w strefie sztywnej w 18/35 (maks. +0,036), metryka face CP022 wyższa w 9/35, szyja przejęła zgięcie w 15/35; „0 regresji” CP023 bez zastrzeżenia tolerancji było błędne",
   "remaining": "13 głów odrzuconych przez bramkę → wagi w Blenderze; docelowo niezależne siatki (broda, korony, naramienniki)",
   "deps": "brak kredytów Meshy (0 zadań)",
   "gd_decision": "ACCEPT_ART tylko właściciel"
@@ -576,7 +578,7 @@
   "scope": "Unity, Blender, generatory, raporty",
   "priority": "P0",
   "status": "COMPLETE (technicznie)",
-  "work": "race_heights.json + RaceHeightTable + RaceHeightSync.For (buildery); u03_produce.race_height; dane ras zsynchronizowane (bez Race_Dwarf – praca innego agenta); prefaby przeskalowane U09HGT2",
+  "work": "race_heights.json + RaceHeightTable + RaceHeightSync.For (buildery); u03_produce.race_height; dane ras zsynchronizowane (bez Race_Dwarf – praca innego agenta); prefaby przeskalowane U09HGT2 · CP024: pomiar zapisanych prefabów po zastosowaniu skali (heights_ssot_cp024: 31 PASS, 15 PASS ESTIMATE, 7 ESTIMATE, 4 LOCKED); płeć 5 przywódczyń; DS 3,00 m anatomicznie (estimate_race human), wizualnie 3,027 m",
   "files": [
    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Races/race_heights.json",
    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Characters/RaceHeightTable.cs",
@@ -584,12 +586,10 @@
    "tools/local_ai/u03_produce.py"
   ],
   "commits": [
-   "f465b4f"
+   "f465b4f",
+   "7f8d25b"
   ],
-  "evidence": [
-   "reports/U09/data/pose/heights_ssot_cp023.csv",
-   "reports/U09/review/scale/SCALE_races_CP023_BEFORE_AFTER.jpg"
-  ],
+  "evidence": "reports/U09/data/pose/heights_ssot_cp024.csv",
   "tests": "U09RaceHeightTests PASS (13 ras × M/K)",
   "limits": "ESTIMATE dla postaci w hełmach bez referencji",
   "remaining": "DS: decyzja GD",
@@ -619,5 +619,31 @@
   "remaining": "",
   "deps": "",
   "gd_decision": "dyrektywa właściciela 10.12.2026"
+ },
+ {
+  "id": "U09-MOD-TANKB",
+  "goal": "GD REVIEW CP023 P0: rzeczywista separacja wyposażenia – HERO-TANK-B jako wzorzec modularnego bohatera",
+  "scope": "ciało bazowe z pełną anatomią, 15 części pancerza, broda, Jaw/oczy, ModularOutfit, trzy stany, broń i tarcza",
+  "priority": "P0",
+  "status": "ART REVIEW REQUIRED",
+  "work": "Blender: spaw szwów i decymacja, segmentacja (kość dominująca + odległość od skóry, kopuła naramiennika po złotym obszyciu), klasy wag RIGID/zawiasowe/SKINNED, maska ciała per część erodowana o 3 pierścienie; Unity: awatar Humanoid z Jaw i oczami, prefab z ModularOutfit, scena U09_ModularGate, wideo zakresu ruchu z zamianą części",
+  "files": [
+   "tools/blender/u09_modular_hero.py",
+   "Scripts/Runtime/Characters/ModularOutfit.cs",
+   "Tests/EditMode/U09ModularOutfitTests.cs",
+   "tools/unity/u09/U09MOD.cs"
+  ],
+  "commits": [
+   "7f8d25b"
+  ],
+  "evidence": [
+   "reports/U09/review/modular/CP024_MODULAR_TANK_B_three_states.jpg",
+   "reports/U09/review/modular/CP024_MODULAR_TANK_B_states.mp4"
+  ],
+  "tests": "EditMode U09ModularOutfitTests 3/3; Play Mode: trzy stany + Equip/Unequip/Swap w nagraniu",
+  "limits": "hełm nie dopasowany do nowej głowy; broda o poszarpanym brzegu; szczelina naramiennik–kołnierz przy opuszczonym ramieniu; nacięcie maski pod pachą; broń dopasowana statycznie; 116k trójkątów bez LOD",
+  "remaining": "hełm, broda, LOD, WeaponGrip, powielenie na 9 klas",
+  "deps": "Meshy HERO-TANK-B-BASE (45 kredytów)",
+  "gd_decision": "GD REVIEW CP023"
  }
 ]

@@ -1168,13 +1168,50 @@
   "cat": "comparisons",
   "title": "Skala ras BEFORE/AFTER · kanoniczna tabela GD (race_heights.json)",
   "note": "Wzrost anatomiczny bez hełmów i rogów; wysokość wizualna w heights_ssot_cp023.csv",
-  "cp": "CP023"
+  "cp": "CP023",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/scale/SCALE_units_CP023_BEFORE_AFTER.jpg",
   "cat": "comparisons",
   "title": "Bohaterowie, przywódcy, stwory · skala BEFORE/AFTER (CP023)",
   "note": "ESTIMATE: CRYPT, elity w hełmach; DS – decyzja GD",
-  "cp": "CP023"
+  "cp": "CP023",
+  "status": "superseded"
+ },
+ {
+  "file": "reports/U09/review/modular/CP024_MODULAR_TANK_B_states.mp4",
+  "cat": "videos",
+  "title": "CP024 · HERO-TANK-B MOD w Play Mode: pełny | częściowy | bez zbroi",
+  "note": "Chód, bieg, atak, czar, trafienie, śmierć; środkowy zmienia części na żywo (częściowy, + naramienniki, − napierśnik, karwasz → rękawica, pełny)",
+  "cp": "CP024"
+ },
+ {
+  "file": "reports/U09/review/modular/CP024_MODULAR_TANK_B_three_states.jpg",
+  "cat": "comparisons",
+  "title": "HERO-TANK-B MOD · trzy stany (przód, 3/4, tył), ta sama kamera i światło",
+  "note": "ART REVIEW REQUIRED; hełm jeszcze nie dopasowany do nowej głowy",
+  "cp": "CP024"
+ },
+ {
+  "file": "reports/U09/review/modular/CP024_MODULAR_TANK_B_closeups.jpg",
+  "cat": "comparisons",
+  "title": "HERO-TANK-B MOD · zbliżenia w animacji Idle",
+  "note": "Znane: szczelina naramiennik–kołnierz, nacięcie pod pachą, brzeg brody, płetwy na końcach kołnierza",
+  "cp": "CP024"
+ },
+ {
+  "file": "reports/U09/review/modular/CP024_MODULAR_TANK_B_segmentation.jpg",
+  "cat": "comparisons",
+  "title": "Segmentacja pancerza w Blenderze (15 części)",
+  "note": "Kopuła naramiennika odcięta po złotym obszyciu (mapa metallic)",
+  "cp": "CP024"
+ },
+ {
+  "file": "reports/U09/review/ds3m/DS_3m_throne_BEFORE_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "Death Sovereign 3,00 m na tronie BEFORE/AFTER",
+  "note": "Anatomicznie 3,000 m (ESTIMATE), wizualnie 3,027 m; stopy na stopniu, dłoń na rękojeści",
+  "cp": "CP024"
  }
 ]

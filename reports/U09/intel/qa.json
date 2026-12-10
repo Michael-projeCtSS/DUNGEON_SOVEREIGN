@@ -188,7 +188,7 @@
    "duration": "",
    "requirement": "U09-RIG-REPAIR",
    "importance": "krytyczna",
-   "new": true
+   "new": false
   },
   {
    "name": "Przebicia hełmu HERO-TANK-B (4 pozy × 3 kamery)",
@@ -198,7 +198,7 @@
    "duration": "",
    "requirement": "U09-HELM-TANKB",
    "importance": "krytyczna",
-   "new": true
+   "new": false
   },
   {
    "name": "U09MultiHeadRigTests",
@@ -208,7 +208,7 @@
    "duration": "",
    "requirement": "U09-HEAD-JOINTS",
    "importance": "średnia",
-   "new": true
+   "new": false
   },
   {
    "name": "U09HeadPostureProfileTests",
@@ -218,7 +218,7 @@
    "duration": "",
    "requirement": "U09-HEAD-POSE",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "U09RaceHeightTests",
@@ -228,7 +228,7 @@
    "duration": "",
    "requirement": "U09-HEIGHT-SSOT",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "Wysokości prefabów vs tabela GD",
@@ -238,7 +238,7 @@
    "duration": "",
    "requirement": "U09-HEIGHT-SSOT",
    "importance": "wysoka",
-   "new": true
+   "new": false
   },
   {
    "name": "test-unity.ps1 CP023",
@@ -248,6 +248,66 @@
    "duration": "",
    "requirement": "U09-QA",
    "importance": "krytyczna",
+   "new": false
+  },
+  {
+   "name": "CP024 test-unity.ps1",
+   "system": "całość",
+   "type": "Unity CLI",
+   "result": "PASS (kompilacja, EditMode 128/128, PlayMode 7/7, konsola 0 błędów) – drugi przebieg",
+   "duration": "",
+   "requirement": "U09-QA",
+   "importance": "krytyczna",
+   "new": true
+  },
+  {
+   "name": "CP024 niestabilny test PartyClearsTheNecropolisThroughTheSecretPassage",
+   "system": "Architect / symulacja drużyny",
+   "type": "PlayMode",
+   "result": "FAIL w 1. przebiegu (TIMEOUT drużyny w drodze do bossa), PASS osobno i w 2. pełnym przebiegu – test niestabilny, niezwiązany ze zmianami CP024",
+   "duration": "",
+   "requirement": "U05",
+   "importance": "średnia",
+   "new": true
+  },
+  {
+   "name": "CP024 U09ModularOutfitTests",
+   "system": "postacie modularne",
+   "type": "EditMode",
+   "result": "PASS 3/3 (widoczne submeshe, Equip/Unequip/Swap/SetSlot/SetLoadout, prefab wzorcowy)",
+   "duration": "",
+   "requirement": "U09-MOD-TANKB",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "CP024 trzy stany TANK-B MOD w Play Mode",
+   "system": "postacie modularne",
+   "type": "wizualny",
+   "result": "PASS techniczny: bez zbroi 60 000 trójkątów ciała, częściowy 41 307, pełny 17 254; ART REVIEW REQUIRED",
+   "duration": "",
+   "requirement": "U09-MOD-TANKB",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "CP024 DS 3 m na tronie",
+   "system": "boss",
+   "type": "Play Mode sampler",
+   "result": "PASS: stopy na stopniu, dłoń–ostrze 0,22–0,36 m, intro wszystkie stany",
+   "duration": "",
+   "requirement": "U09-CHR-DS",
+   "importance": "wysoka",
+   "new": true
+  },
+  {
+   "name": "CP024 wysokości zapisanych prefabów",
+   "system": "skala",
+   "type": "skrypt Unity",
+   "result": "31 PASS · 15 PASS ESTIMATE · 7 ESTIMATE · 4 LOCKED · 0 FAIL",
+   "duration": "",
+   "requirement": "U09-HEIGHT-SSOT",
+   "importance": "wysoka",
    "new": true
   }
  ],
@@ -256,9 +316,9 @@
   "Rozgrywka w scenach U09: NOT RUN"
  ],
  "not_covered": [
-  "test-unity.ps1 dla U09: NOT RUN (na zamknięciu)",
   "build gracza U09: NOT RUN",
-  "wydajność U09: NOT RUN"
+  "wydajność postaci modularnej (116k trójkątów): NOT RUN",
+  "odsłuch: nie dotyczy CP024"
  ],
  "regressions": [
   "brak wykrytych; ujęcia Throne v1 nadpisane",

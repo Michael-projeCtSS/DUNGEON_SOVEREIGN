@@ -1,0 +1,409 @@
+{
+ "summary": {
+  "models": 35,
+  "rigid_any_raw_increase": 18,
+  "rigid_beyond_tolerance": 0,
+  "face_cp022_increase": 9,
+  "neck_absorbed": 15,
+  "unchanged": 10,
+  "max_raw_rigid_increase": {
+   "delta": 0.0364,
+   "id": "PF_U09_LDR_WEREWOLF",
+   "zone": "head"
+  },
+  "tolerance": "strefa sztywna gorsza, gdy after > before × 1,10 + 0,01 (bramka v3)",
+  "statement": "Regresje ponad tolerancję: 0/35. Drobny wzrost w co najmniej jednej strefie sztywnej (w tolerancji): 18/35, maks. +0.036 (PF_U09_LDR_WEREWOLF, head). Zbiorcza metryka face z CP022 (obejmuje gardło) wyższa u 9/35; szyja przejęła zgięcie u 15/35. CP023 błędnie raportował to jako „0 regresji” bez dopisku o tolerancji.",
+  "by_class": {
+   "UNCHANGED (source weights)": 10,
+   "IMPROVED, rigid zones not worse": 7,
+   "MIXED: rigid zone rose within tolerance": 18
+  }
+ },
+ "models": [
+  {
+   "id": "HERO_HEALER",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "NO_PLATES",
+   "classification": "UNCHANGED (source weights)",
+   "rigid_raw_increase": "",
+   "rigid_improved": "",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "HERO_HUNTER",
+   "head_gate": "APPLIED",
+   "plate_gate": "NO_PLATES",
+   "classification": "IMPROVED, rigid zones not worse",
+   "rigid_raw_increase": "",
+   "rigid_improved": "crown -0.087;face_upper -0.054;face_lower -0.046;head -0.040;shoulder_rest -0.003",
+   "neck_peak_delta": 0.087,
+   "face_cp022_delta": 0.067,
+   "face_cp022_note": "CP022 \"face\" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+  },
+  {
+   "id": "HERO_MAGE",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "NO_PLATES",
+   "classification": "UNCHANGED (source weights)",
+   "rigid_raw_increase": "",
+   "rigid_improved": "",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "HERO_ROGUE",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "NO_PLATES",
+   "classification": "UNCHANGED (source weights)",
+   "rigid_raw_increase": "",
+   "rigid_improved": "",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "HERO_TANK",
+   "head_gate": "APPLIED",
+   "plate_gate": "REJECTED_GATE",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "shoulder_rest +0.006",
+   "rigid_improved": "crown -0.096;face_upper -0.043;face_lower -0.041;head -0.008;plate -0.051",
+   "neck_peak_delta": 0.13,
+   "face_cp022_delta": 0.0319,
+   "face_cp022_note": "CP022 \"face\" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+  },
+  {
+   "id": "HERO_TANK_B",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "REJECTED_GATE",
+   "classification": "UNCHANGED (source weights)",
+   "rigid_raw_increase": "",
+   "rigid_improved": "",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRYPT_002",
+   "head_gate": "APPLIED",
+   "plate_gate": "NO_PLATES",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "shoulder_rest +0.004",
+   "rigid_improved": "crown -0.064;face_upper -0.086;face_lower -0.085;head -0.022",
+   "neck_peak_delta": 0.281,
+   "face_cp022_delta": -0.037,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRYPT_003",
+   "head_gate": "APPLIED",
+   "plate_gate": "APPLIED",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "face_upper +0.001",
+   "rigid_improved": "crown -0.013;face_lower -0.025;head -0.015;shoulder_rest -0.032;plate -0.033",
+   "neck_peak_delta": -0.033,
+   "face_cp022_delta": -0.0098,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRYPT_004",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "APPLIED",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "crown +0.011;head +0.031;shoulder_rest +0.028",
+   "rigid_improved": "face_lower -0.006;plate -0.145",
+   "neck_peak_delta": 0.008,
+   "face_cp022_delta": 0.0229,
+   "face_cp022_note": "CP022 \"face\" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+  },
+  {
+   "id": "CRYPT_005",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "NO_PLATES",
+   "classification": "UNCHANGED (source weights)",
+   "rigid_raw_increase": "",
+   "rigid_improved": "",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRYPT_006",
+   "head_gate": "NOT_NEEDED",
+   "plate_gate": "REJECTED_GATE",
+   "classification": "UNCHANGED (source weights)",
+   "rigid_raw_increase": "",
+   "rigid_improved": "",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRYPT_007",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "REJECTED_GATE",
+   "classification": "UNCHANGED (source weights)",
+   "rigid_raw_increase": "",
+   "rigid_improved": "",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "LDR_BULLKIN",
+   "head_gate": "APPLIED",
+   "plate_gate": "NO_PLATES",
+   "classification": "IMPROVED, rigid zones not worse",
+   "rigid_raw_increase": "",
+   "rigid_improved": "crown -0.203;face_upper -0.108;face_lower -0.274;head -0.205;shoulder_rest -0.007",
+   "neck_peak_delta": -0.073,
+   "face_cp022_delta": -0.0778,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "LDR_DWARF",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "APPLIED",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "face_upper +0.004;head +0.002;shoulder_rest +0.011",
+   "rigid_improved": "crown -0.036;plate -0.081",
+   "neck_peak_delta": 0.001,
+   "face_cp022_delta": -0.0009,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "LDR_GNOME",
+   "head_gate": "APPLIED",
+   "plate_gate": "REJECTED_GATE",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "face_lower +0.010;shoulder_rest +0.003",
+   "rigid_improved": "crown -0.032;face_upper -0.158;head -0.105;plate -0.002",
+   "neck_peak_delta": 0.03,
+   "face_cp022_delta": 0.081,
+   "face_cp022_note": "CP022 \"face\" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+  },
+  {
+   "id": "LDR_GOBLIN",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "NO_PLATES",
+   "classification": "UNCHANGED (source weights)",
+   "rigid_raw_increase": "",
+   "rigid_improved": "",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "LDR_HELF",
+   "head_gate": "APPLIED",
+   "plate_gate": "NO_PLATES",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "face_lower +0.008",
+   "rigid_improved": "crown -0.081;face_upper -0.065;head -0.096;shoulder_rest -0.003",
+   "neck_peak_delta": 0.006,
+   "face_cp022_delta": 0.1116,
+   "face_cp022_note": "CP022 \"face\" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+  },
+  {
+   "id": "LDR_HUMAN",
+   "head_gate": "APPLIED",
+   "plate_gate": "REJECTED_GATE",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "shoulder_rest +0.005",
+   "rigid_improved": "crown -0.079;face_upper -0.131;face_lower -0.001;head -0.102;plate -0.002",
+   "neck_peak_delta": 0.069,
+   "face_cp022_delta": 0.0871,
+   "face_cp022_note": "CP022 \"face\" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+  },
+  {
+   "id": "LDR_OGRE",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "APPLIED",
+   "classification": "IMPROVED, rigid zones not worse",
+   "rigid_raw_increase": "",
+   "rigid_improved": "face_lower -0.004;plate -0.111",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": -0.003,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "LDR_ORC",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "APPLIED",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "crown +0.020;face_lower +0.013",
+   "rigid_improved": "face_upper -0.001;head -0.002;shoulder_rest -0.001;plate -0.089",
+   "neck_peak_delta": -0.006,
+   "face_cp022_delta": 0.0054,
+   "face_cp022_note": "CP022 \"face\" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+  },
+  {
+   "id": "LDR_TROLL",
+   "head_gate": "NOT_NEEDED",
+   "plate_gate": "NO_PLATES",
+   "classification": "UNCHANGED (source weights)",
+   "rigid_raw_increase": "",
+   "rigid_improved": "",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "LDR_UNDEAD",
+   "head_gate": "APPLIED",
+   "plate_gate": "REJECTED_GATE",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "head +0.008",
+   "rigid_improved": "crown -0.024",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "LDR_WELF",
+   "head_gate": "APPLIED",
+   "plate_gate": "NO_PLATES",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "head +0.009",
+   "rigid_improved": "crown -0.019",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "LDR_WEREWOLF",
+   "head_gate": "APPLIED",
+   "plate_gate": "APPLIED",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "head +0.036;shoulder_rest +0.028",
+   "rigid_improved": "crown -0.099;face_upper -0.028;face_lower -0.048;plate -0.112",
+   "neck_peak_delta": 0.103,
+   "face_cp022_delta": 0.0376,
+   "face_cp022_note": "CP022 \"face\" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+  },
+  {
+   "id": "CRE_ARMORED_ELITE",
+   "head_gate": "APPLIED",
+   "plate_gate": "REJECTED_GATE",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "face_lower +0.029;plate +0.012",
+   "rigid_improved": "crown -0.065;face_upper -0.045;head -0.056;shoulder_rest -0.019",
+   "neck_peak_delta": 0.275,
+   "face_cp022_delta": 0.105,
+   "face_cp022_note": "CP022 \"face\" = twarz + gardło (−1,0…+0,1 dł. głowy); wzrost z gardła"
+  },
+  {
+   "id": "CRE_FROST_KNIGHT",
+   "head_gate": "APPLIED",
+   "plate_gate": "APPLIED",
+   "classification": "IMPROVED, rigid zones not worse",
+   "rigid_raw_increase": "",
+   "rigid_improved": "crown -0.069;face_upper -0.445;face_lower -0.629;head -0.107;shoulder_rest -0.042;plate -0.039",
+   "neck_peak_delta": 0.133,
+   "face_cp022_delta": -0.1398,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRE_GARGOYLE",
+   "head_gate": "SKIPPED_HEAD_JOINT_AT_NECK",
+   "plate_gate": "NO_PLATES",
+   "classification": "UNCHANGED (source weights)",
+   "rigid_raw_increase": "",
+   "rigid_improved": "",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRE_GHOUL",
+   "head_gate": "APPLIED",
+   "plate_gate": "NO_PLATES",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "head +0.001",
+   "rigid_improved": "crown -0.024;face_upper -0.001",
+   "neck_peak_delta": 0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRE_ICE_CONSTRUCT",
+   "head_gate": "APPLIED",
+   "plate_gate": "NO_PLATES",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "shoulder_rest +0.015",
+   "rigid_improved": "crown -0.266;face_upper -0.242;face_lower -0.172;head -0.273",
+   "neck_peak_delta": -0.125,
+   "face_cp022_delta": -0.1639,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRE_NECROMANCER",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "APPLIED",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "face_upper +0.002;face_lower +0.017;head +0.002",
+   "rigid_improved": "shoulder_rest -0.006;plate -0.106",
+   "neck_peak_delta": 0.028,
+   "face_cp022_delta": -0.0049,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRE_SKEL_ARCHER",
+   "head_gate": "APPLIED",
+   "plate_gate": "NO_PLATES",
+   "classification": "IMPROVED, rigid zones not worse",
+   "rigid_raw_increase": "",
+   "rigid_improved": "crown -0.061;face_upper -0.193;face_lower -0.365;head -0.163;shoulder_rest -0.107",
+   "neck_peak_delta": -0.17,
+   "face_cp022_delta": -0.2895,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRE_SKEL_SWORD",
+   "head_gate": "REJECTED_GATE",
+   "plate_gate": "APPLIED",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "shoulder_rest +0.017",
+   "rigid_improved": "face_lower -0.001;plate -0.259",
+   "neck_peak_delta": -0.0,
+   "face_cp022_delta": 0.0,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRE_STITCHED_BRUTE",
+   "head_gate": "APPLIED",
+   "plate_gate": "NO_PLATES",
+   "classification": "IMPROVED, rigid zones not worse",
+   "rigid_raw_increase": "",
+   "rigid_improved": "crown -0.209;face_upper -0.173;face_lower -0.370;head -0.285;shoulder_rest -0.005",
+   "neck_peak_delta": 0.374,
+   "face_cp022_delta": -0.0878,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRE_STONE_CONSTRUCT",
+   "head_gate": "APPLIED",
+   "plate_gate": "NO_PLATES",
+   "classification": "IMPROVED, rigid zones not worse",
+   "rigid_raw_increase": "",
+   "rigid_improved": "crown -0.266;face_upper -0.345;face_lower -0.896;head -0.375;shoulder_rest -0.024",
+   "neck_peak_delta": 0.121,
+   "face_cp022_delta": -0.5542,
+   "face_cp022_note": ""
+  },
+  {
+   "id": "CRE_UNDEAD_GUARD",
+   "head_gate": "APPLIED",
+   "plate_gate": "APPLIED",
+   "classification": "MIXED: rigid zone rose within tolerance",
+   "rigid_raw_increase": "face_upper +0.030;head +0.003",
+   "rigid_improved": "crown -0.001;face_lower -0.045;shoulder_rest -0.070;plate -0.076",
+   "neck_peak_delta": -0.03,
+   "face_cp022_delta": -0.0261,
+   "face_cp022_note": ""
+  }
+ ]
+}

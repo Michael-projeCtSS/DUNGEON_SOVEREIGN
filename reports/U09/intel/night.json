@@ -80,11 +80,9 @@
      "caption": "Play Mode: idle → chód → bieg → atak → czar → trafienie → śmierć"
     }
    ],
-   "videos": [
-    {
-     "file": "reports/U09/review/rigrepair/CP023_BEFORE_AFTER_helmet_heads_posture.mp4",
-     "caption": "Aktualne nagranie Play Mode (CP023): przywódcy, bohater i stwór na wspólnym kontrolerze, BEFORE/AFTER; nocne nagrania LEADERS/HEROES/CREATURES (stary kontroler, zła skala) są w historii GitHub"
-    }
+   "videos": [],
+   "text": [
+    "Nagrania Play Mode z poprzednich checkpointów są w historii GitHub (LATEST ONLY); aktualne nagranie: CP024_MODULAR_TANK_B_states.mp4 w raporcie sprintu."
    ]
   },
   {

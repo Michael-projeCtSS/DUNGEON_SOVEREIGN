@@ -242,5 +242,29 @@
   "why": "duplikaty i nieaktualne dane w raportach",
   "alternatives": "",
   "consequences": "nowe media muszą mieć pole cp; zastąpione oznaczane status"
+ },
+ {
+  "id": "U09-D-CP023-GD",
+  "date": "2026-12-10",
+  "sprint": "U09",
+  "desc": "GD REVIEW CP023: DS 3,00 m anatomicznie; HERO-TANK-B preferowany; P0 rzeczywista separacja wyposażenia; uczciwe raportowanie metryk",
+  "author": "Game Director",
+  "status": "zatwierdzona",
+  "why": "ocena CP023 8/10",
+  "alternatives": "",
+  "consequences": "wzorzec modularny TANK-B, ponowny pomiar wysokości",
+  "systems": "postacie"
+ },
+ {
+  "id": "U09-D-MOD",
+  "date": "2026-12-10",
+  "sprint": "U09",
+  "desc": "Bohater modularny: pełne ciało bazowe + osobne części na wspólnym szkielecie, maska ciała per część, ModularOutfit",
+  "author": "Claude Code (wdrożenie dyrektywy GD)",
+  "status": "IMPLEMENTED · ART REVIEW REQUIRED",
+  "why": "GD: nie narzucać osobnego modelu na bohatera",
+  "alternatives": "Meshy osobno per część (droższe, bez wspólnego dopasowania)",
+  "consequences": "pipeline do powielenia na 9 klas",
+  "systems": "postacie, wyposażenie"
  }
 ]
