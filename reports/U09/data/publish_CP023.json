@@ -1,0 +1,50 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP023",
+ "utc": "2026-12-10T19:34:11+00:00",
+ "repo": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS",
+ "visibility": "PUBLIC",
+ "reports_commit": "43f3e06bf1af136f7226353061ef7763dfeb1fc4",
+ "production_commit": "f465b4f91828bc2a028bec52c10e139b959653cc",
+ "release": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/releases/tag/U09-CP023",
+ "assets": [
+  {
+   "name": "DUNGEON_SOVEREIGN_U09_REVIEW.zip",
+   "bytes": 26835225,
+   "sha256": "1e8c3e3ce9d9f2e514743e54f51fea409b101904f63724c42b8288a69d303164"
+  },
+  {
+   "name": "DUNGEON_SOVEREIGN_U09_REVIEW_VIDEOS.zip",
+   "bytes": 80515889,
+   "sha256": "a81f1c816d3abd33c2c39dc22a90dd2bdbc983d9c57b6c6dbb3180b16f39cadb"
+  },
+  {
+   "name": "DUNGEON_SOVEREIGN_NIGHT_PRODUCTION_REPORT.html",
+   "bytes": 4256226,
+   "sha256": "48a8f40184ca4a91b423d1cc2bd465cf5f37083678e4ee72bdc2d14e193ed9c5"
+  },
+  {
+   "name": "CP023_BEFORE_AFTER_helmet_heads_posture.mp4",
+   "bytes": 18273966,
+   "sha256": "6b4db612cb92de2fb82a4ed6e085c6ae0e0ca3f3fdf94f6dbe16e050a88e2812"
+  },
+  {
+   "name": "CP023_BEFORE_AFTER_helmet_heads_posture_480p.mp4",
+   "bytes": 1460514,
+   "sha256": "680ecf1eab2fab38b471a20cab77229d1669c43ab6f7feccf829ca84d884af04"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "bytes": 548,
+   "sha256": "fd26e5829a7c933ec1150bdefd4c8dbf3968a840b10760d2f19bc92fb6b43ef8"
+  }
+ ],
+ "links": {
+  "latest_md": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/blob/main/LATEST.md",
+  "checkpoint": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/tree/main/checkpoints/U09/CP023",
+  "gallery": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/blob/main/galleries/U09/README.md",
+  "release": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/releases/tag/U09-CP023"
+ },
+ "verification": "PASS",
+ "problems": []
+}

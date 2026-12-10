@@ -28,8 +28,9 @@
 - `ee241f4` (20: krytyczna poprawka GD — dopasowanie peleryny DSM i bramka jakości animacji) + `cbf511a` (dane raportu CP020);
 - `973e0ab` (21: globalny standard wyposażenia — niezależna geometria, HeadgearMount, audyt 35 modeli, demo HERO-TANK) + `a9f9477` (dane raportu CP021).
 - `e00a050` (22: GD REVIEW CP021 — wspólny kontroler bohaterów, HeadPosture, korekta skali 35 prefabów, automatyczna naprawa sztywnych stref) + `eb90caf` (dane raportu CP022).
+- `f465b4f` (23: GD REVIEW CP022 — wycofanie wadliwej naprawy głowy i bramka v3, hełm HERO-TANK-B, stawy głowy, dwugłowy ogr, jedno źródło wysokości, profile HeadPosture, raporty LATEST ONLY) + `e774892` (dane raportu CP023).
 
-**Ostatnia publikacja:** GitHub Reports `U09-CP022` PASS (prywatne repo `DUNGEON_SOVEREIGN_REPORTS`, `LATEST.md`, Release `U09-CP022` z wideo `CP022_BEFORE_AFTER_rig_head_scale.mp4` + podgląd 480p, REVIEW.zip 43,7 MB / 432 pliki, VIDEOS.zip 699,7 MB). `report_intel` 0 ERROR / 1 WARN (stary odnośnik ART-005).
+**Ostatnia publikacja:** GitHub Reports `U09-CP023` PASS (repo `DUNGEON_SOVEREIGN_REPORTS` PUBLICZNE decyzją właściciela, `LATEST.md`, galeria tylko bieżąca, Release `U09-CP023` z wideo `CP023_BEFORE_AFTER_helmet_heads_posture.mp4` + podgląd 480p, REVIEW.zip 26,8 MB / 251 plików, VIDEOS.zip 80,5 MB / 4 filmy). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN.
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
@@ -81,6 +82,31 @@
   - w szerokich ujęciach jasne światło sceny rozjaśnia zbroję;
   - peleryna na neutralnej scenie szaroniebieska; do decyzji przyciemnienie bazy.
 - **Status:** ART REVIEW REQUIRED. ACCEPT_ART nadaje właściciel.
+
+## GD REVIEW CP022 · BRAMKA V3, HEŁM TANK-B, STAWY GŁOWY, WYSOKOŚCI, LATEST ONLY (10.12.2026, checkpoint 23)
+- **Ocena GD CP022: 7/10.** Wymagania P0 i tabela wysokości w `docs/DECISIONS.md` (wpis GD + wpis AGENT CP023).
+- **Wycofanie wadliwej naprawy głowy CP022.** Twarz była gorsza w 31/35 modeli. Trzy przyczyny w `Editor/RigidRegionRepair.cs`:
+  - wygładzanie przypinało tylko koronę;
+  - żuchwa i dolna twarz Meshy są ważone na obojczyki i Spine1 (chronione regułą barków);
+  - promień 0,75 długości głowy był za mały.
+  Poprawki: przypięcie wszystkich sztywnych wierzchołków, tryb 3 (R 1,1), ochrona tylko łańcucha ramienia, bez kości `*_twin`.
+- **Bramka v3** (`tools/unity/u09/U09RIG2.cs`): żadna strefa sztywna nie może się pogorszyć (> przed × 1,10 + 0,01); szyja przejmuje zgięcie tylko bez wzrostu szczytu.
+  - Wynik: 0/35 gorsza twarz lub korona. Głowa: 19 zastosowanych, 13 odrzuconych (wagi źródłowe), 2 niepotrzebne, 1 pominięta (GARGOYLE – fałszywe wykrycie). Płyty: 10.
+  - Mediany: korona 0,088 → 0,047, górna twarz 0,260 → 0,218, dolna 0,297 → 0,232.
+  - Dane `reports/U09/data/pose/rig_repair_v3.json`; plansze `CP023_RIG_GATE_V3_headturn_{1,2,3}of3.jpg` (źródło | CP022 | CP023).
+- **HERO-TANK-B hełm** (`tools/unity/u09/U09HELM.cs`, siatka `SK_HERO_TANK_B_HLM`, gitignore): maska podhełmowa + twarz sztywne z głową, pas szyi 0,30, ochrona barków i metalu.
+  - Przebicia widoczne (obrót A/B, −35°, +30°): 36/47/30/36 → 0. Dane `helmet_tank_b.json`.
+  - **Wada znana:** rąbek naramiennika i fałdy napierśnika podążają za głową w skrajnych pozach (zrośnięta geometria → osobne siatki, P0-4).
+- **Stawy głowy:** `tools/blender/u09_rig_head_fix.py` (move/twin) dla LDR-DWARF, CRE-GARGOYLE, CRE-ICE-CONSTRUCT; kopie oryginałów w `.local/u09/rigfix/backup/`. Twarz krasnoluda nadal pęka na nosie (broda zrośnięta; naprawa głowy odrzucona przez bramkę).
+  - LDR-OGRE: kości `HeadL_twin`/`HeadR_twin` + `Runtime/Characters/MultiHeadRig.cs` (25 % ruchu na głowie głównej, rozsynchronizowanie); test `U09MultiHeadRigTests`.
+- **Wysokości – jedno źródło prawdy:** `Data/Races/race_heights.json` → `RaceHeightTable` (runtime), `RaceHeightSync` (`Sync`, `For`; buildery `RaceStagingBuilder`, `U02CharacterBuilder`), `tools/local_ai/u03_produce.py`, `U09LDR`, `U09HGT2`.
+  - Dane ras zsynchronizowane (bez `Race_Dwarf` – praca innego agenta). Prefaby ±2 %; ESTIMATE: CRYPT-002…006, CRE-ARMORED-ELITE, CRE-UNDEAD-GUARD; DS bez zmian (decyzja GD); BODY-Dwarf nietknięty.
+  - Dane `heights_ssot_cp023.{csv,json}`; plansze `SCALE_{races,units}_CP023_BEFORE_AFTER.jpg`.
+- **HeadPosture:** `HeadPostureProfile` (Humanoid, SmallFolk, Brute, Creature, Boss) w `Data/Characters/HeadPosture/`, przypisane do 36 prefabów (`U09HPP.cs`). Korekta wygasa w Attack/Cast/Hit/Death i tagu `HeadFree`; `Hold`/`Release` dla dialogu. Testy `U09HeadPostureProfileTests` 3/3.
+- **Raporty LATEST ONLY:** `intel/latest.json`, pola `cp`/`status` w `media.json`, `intel/media_policy.json`, `data/checkpoints.json`; aliasy kategorii mediów; raport nocny wskazuje bieżące filmy. Link ART-005 naprawiony; różnica 0,02 PLN = suma zaokrąglonych wierszy (2130,22) vs total (2130,20), teraz brana z total.
+- **Wideo:** `reports/U09/review/rigrepair/CP023_BEFORE_AFTER_helmet_heads_posture.mp4` (Play Mode, BEFORE góra / AFTER dół; TANK-B, LDR-OGRE, LDR-HUMAN, CRE-FROST-KNIGHT; `U09CP23VID.cs`).
+- **Testy CP023:** test-unity 5/5 PASS (EditMode 125, PlayMode 7, konsola 0). Koszty: U09 1061,79 PLN (Opus) + 0,02 PLN (Haiku); CP023 ≈ 91,89 PLN; projekt 2222,09 PLN; faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (saldo 587).
+- **Status:** ART REVIEW REQUIRED. ACCEPT_ART należy do właściciela.
 
 ## GD REVIEW CP021 · RIG, POSTAWA GŁOWY, SKALA, SZTYWNE STREFY (10.12.2026, checkpoint 22)
 - **Kredyty Meshy (9):** saldo końcowe CP020 (723) odczytano o 09:38:12Z, 2 s przed trzema zadaniami `animate_model` DSM (Sit to Stand, Stand to Sit, Chair Sit Idle, 3 × 3 kredyty). Rejestr `reports/U09/data/meshy/meshy_ledger.jsonl` kończył się na CP019; uzupełniony o CP020 i CP021 (CP021 127 kredytów, saldo 587). CP022 nie użył Meshy.
@@ -292,12 +318,13 @@
   - nic z tego nie jest jeszcze zacommitowane w Unity (prefaby i kontrolery QG).
 - **Historyczne (stan sprzed checkpointu 16):** DSN v1 i DS V4 zarchiwizowane decyzją właściciela; ich decyzje nie są już otwarte.
 
-## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 22, 10.12.2026)
-0. **Po GD REVIEW CP021:**
-   - decyzja GD: kanoniczna tabela wysokości ras → jedno `U09HGT.FixScale`;
-   - Blender: re-rig stawu głowy LDR-DWARF / CRE-GARGOYLE / CRE-ICE-CONSTRUCT, broda HERO-TANK jako osobna siatka;
-   - docelowo niezależne hełmy, korony i naramienniki (bohaterowie → legendy/bossowie → elity);
-   - audyt proporcji i spójności baz ras (obie płcie) z Meshy;
+## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 23, 10.12.2026)
+0. **Po GD REVIEW CP022:**
+   - P0-4: osobne siatki naramienników i napierśnika HERO-TANK-B, brody HERO-TANK i LDR-DWARF, koron LDR-*, hełmów elit;
+   - 13 głów odrzuconych przez bramkę v3: wagi żuchwy (obojczyki → Head/Neck) w Blenderze;
+   - kontrolery animacji per archetyp (AnimatorOverrideController) na bazie `AC_U09_Hero_Shared`;
+   - decyzja GD: DS 3 m anatomicznie czy wizualnie; pomiar bez hełmu dla CRYPT i elit (ESTIMATE);
+   - audyt i przebudowa baz ras (obie płcie), najpierw kilka ras;
    - `AC_Library`: idle `Swim_Idle_Loop` do poprawy.
 1. **DSM:** czeka na ocenę właściciela/GD (peleryna r3, ACCEPT/REJECT animacji, intro v5, decyzja o biegu). Ewentualnie: rozkloszowanie peleryny po biegu/HeavyStrike, puszczenie ostrza przy śmierci, LOD1–3.
 2. **P1:**
