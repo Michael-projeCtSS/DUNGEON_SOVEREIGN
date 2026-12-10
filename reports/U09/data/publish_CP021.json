@@ -1,0 +1,50 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP021",
+ "utc": "2026-12-10T14:15:00+00:00",
+ "repo": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS",
+ "visibility": "PRIVATE",
+ "reports_commit": "9fdbe8d7322a852532417e436fbafc233c1475d4",
+ "production_commit": "973e0ab7acdc26b869f30837d1becd3bf09e3379",
+ "release": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/releases/tag/U09-CP021",
+ "assets": [
+  {
+   "name": "DUNGEON_SOVEREIGN_U09_REVIEW.zip",
+   "bytes": 42522429,
+   "sha256": "d9fce7cf6dfad9794c5d31da51d924a4586fd25f50979f066ea949d7ea2bc216"
+  },
+  {
+   "name": "DUNGEON_SOVEREIGN_U09_REVIEW_VIDEOS.zip",
+   "bytes": 679808398,
+   "sha256": "314877875a26e74cb02d01ecf95e28ea3643f12a8b5c8cf42f3c6ea16492a52f"
+  },
+  {
+   "name": "DUNGEON_SOVEREIGN_NIGHT_PRODUCTION_REPORT.html",
+   "bytes": 4256217,
+   "sha256": "4e49f4b150b451d885bf3fe4eb72f775bf35a62eb77f7e46a2fb9d77829bb636"
+  },
+  {
+   "name": "EQ_HERO-TANK_gate.mp4",
+   "bytes": 10484699,
+   "sha256": "498a7dd2acbda847e85bc90b0b8c262ac98dee9d891bd34e01526288ca845fb0"
+  },
+  {
+   "name": "EQ_HERO-TANK_gate_480p.mp4",
+   "bytes": 815213,
+   "sha256": "1129bba98746d76ae6c5b3213101b95f235c714d90f6320d1132c7c826391b88"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "bytes": 504,
+   "sha256": "1828ea6dbed6e5f866548a24a89c3a6540cfa0e59014b787c8a87aa36e8167eb"
+  }
+ ],
+ "links": {
+  "latest_md": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/blob/main/LATEST.md",
+  "checkpoint": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/tree/main/checkpoints/U09/CP021",
+  "gallery": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/blob/main/galleries/U09/README.md",
+  "release": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/releases/tag/U09-CP021"
+ },
+ "verification": "PASS",
+ "problems": []
+}

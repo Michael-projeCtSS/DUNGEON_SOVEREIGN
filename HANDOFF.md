@@ -25,9 +25,10 @@
 - `cc61a86` (17: zbrojownia i drużyna Meshy, neutralne światło);
 - `d58e6f4` (18: Void Lord, raport nocny, hook paczki);
 - `31da5fa` (19: integracja DSM — materiał, peleryna Cloth, miecz, Death, Sala Tronowa);
-- `ee241f4` (20: krytyczna poprawka GD — dopasowanie peleryny DSM i bramka jakości animacji) + `cbf511a` (dane raportu CP020).
+- `ee241f4` (20: krytyczna poprawka GD — dopasowanie peleryny DSM i bramka jakości animacji) + `cbf511a` (dane raportu CP020);
+- `973e0ab` (21: globalny standard wyposażenia — niezależna geometria, HeadgearMount, audyt 35 modeli, demo HERO-TANK) + `a9f9477` (dane raportu CP021).
 
-**Ostatnia publikacja:** GitHub Reports `U09-CP020` PASS (prywatne repo `DUNGEON_SOVEREIGN_REPORTS`, `LATEST.md`, Release `U09-CP020` z intro v5 PL/EN i reelem animacji + podglądy 480p). W Release zostały też filmy z pierwszego przebiegu publikacji (intro v1, v3 armed), spoza `SHA256SUMS.txt`.
+**Ostatnia publikacja:** GitHub Reports `U09-CP021` PASS (prywatne repo `DUNGEON_SOVEREIGN_REPORTS`, `LATEST.md`, Release `U09-CP021` z wideo EQ-GATE HERO-TANK + podgląd 480p, REVIEW.zip 42,5 MB / 421 plików, VIDEOS.zip 679,8 MB). W Release `U09-CP020` zostały filmy z pierwszego przebiegu (intro v1, v3 armed), spoza `SHA256SUMS.txt`.
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
@@ -114,6 +115,7 @@
   - Naramienniki HERO-TANK-B nadal są wtopione (backlog P2).
   - Wspólny `AC_DS_Humanoid_Test` na bohaterach Meshy mocno pochyla głowę w Idle / Attack / Cast. Błąd retargetu istniał wcześniej; segment obrotu głowy w wideo startuje dlatego z pozy spoczynkowej.
   - Skala prefabów bohaterów z `U09LDR` liczona jest z bounds SkinnedMeshRenderer w edytorze (h0 2,0–2,25 zamiast 1,64), więc bohaterowie są niżsi niż `H`. Ten błąd też istniał wcześniej.
+- **Testy CP021:** test-unity 5/5 PASS (EditMode 102, PlayMode 7, konsola 0); `report_intel` 0 ERROR / 1 WARN (stary odnośnik ART-005); koszty U09 919,22 PLN (Opus) + 0,02 PLN (Haiku), łącznie projekt 2079,53 PLN, faktyczny dodatkowy koszt API 0 PLN.
 - **Status:** ART REVIEW REQUIRED. Właściciel akceptuje głowę bez hełmu (nowy element, ART-004), hełm RIGID oraz decyzję o zastąpieniu starego HERO-TANK.
 
 ## KRYTYCZNA POPRAWKA GD · PELERYNA DSM + BRAMKA ANIMACJI (10.12.2026, checkpoint 20)
