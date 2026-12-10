@@ -233,3 +233,18 @@ Standard: `docs/CHARACTER_GEOMETRY_STANDARD.md` (sekcja EQ). Audyt: `tools/blend
 4. **P3 · kaptury** (CRYPT-002, CRE-NECROMANCER, CRE-SKEL-ARCHER): kaptur SKINNED z miękkim przejściem na szyję, przegląd z bliska przy obrocie głowy.
 5. **P3 · deformacja czaszki u postaci bez nakrycia:** wagi czaszki nad żuchwą na łańcuch Head. Mimika NOT AVAILABLE: modele Meshy nie mają blendshape'ów ani kości szczęki.
 
+**Zrobione w CP022 (GD REVIEW CP021, ART REVIEW REQUIRED):**
+- automatyczna naprawa sztywnych stref (`RigidRegionRepair` + `tools/unity/u09/U09RIG.cs`) na 35 prefabach Meshy: sztywna czaszka i korona, uśrednione wagi metalowych płyt barków. Wynik w `SK_<prefab>_EQR.asset`, źródłowe FBX nietknięte. Korona p95 mediana 0,102 → 0,000 (28/35 < 1 %), płyty barków 0,236 → 0,090. To naprawa TYMCZASOWA wagami; cel pozostaje: niezależne siatki;
+- wspólny kontroler bohaterów `AC_U09_Hero_Shared` (Quaternius UAL CC0, root wypalony) i `HeadPosture` (−20…+12°): pochylenie głowy w Idle 38° → 12°;
+- skala: 35 prefabów Meshy poprawionych o −6…−47 % (pomiar z wypalonej siatki, nie z bounds renderera); `U09LDR` naprawiony;
+- rejestr kredytów Meshy uzupełniony (CP020 9 kredytów = 3 × animate_model DSM).
+
+**Zostaje po CP022:**
+1. **P1 · Blender re-rig stawu głowy:** LDR-DWARF, CRE-GARGOYLE, CRE-ICE-CONSTRUCT (staw Head na wysokości szyi).
+2. **P1 · HERO-TANK:** broda jako osobna siatka (sztywna czaszka strzępi zrośniętą brodę; naprawa głowy odrzucona w QA).
+3. **P2 · decyzja GD:** kanoniczna tabela wysokości ras (dane ras / `U09LDR` kontra tabela M/K w `tools/local_ai/u03_produce.py`), potem jedno `U09HGT.FixScale`.
+4. **P2 · audyt proporcji baz ras** (nogi, barki, głowa: `reports/U09/data/pose/heights_after.csv`) i spójność wizualna z Meshy, obie płcie.
+5. **P2 · `AC_Library`:** idle to `Swim_Idle_Loop` (błąd mapowania).
+6. **P3 · DSM (Mixamo):** spojrzenie w idle ~25° w dół (postawa bojowa); do decyzji GD.
+7. **P3 · mimika:** standard twarzy (Jaw, oczy, 15 wizemów, `face_rig` w manifeście) zapisany w `docs/CHARACTER_GEOMETRY_STANDARD.md`; wdrożenie przy nowych postaciach.
+

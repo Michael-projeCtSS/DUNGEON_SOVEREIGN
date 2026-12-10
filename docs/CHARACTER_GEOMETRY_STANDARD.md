@@ -145,7 +145,8 @@ Wymagany brak deformacji metalu, brak kolizji wyposażenia i zachowane dopasowan
 2. Najpierw próbujemy Blendera:
    - rozdzielenie geometrii, odbudowa brakującej głowy lub ciała;
    - poprawa topologii, UV, materiałów i wag.
-   - Samo przepięcie wag hełmu na `Head` jest dozwolone tylko wtedy, gdy hełm nie musi być zdejmowany (postać legendarna lub boss) i pomiar korony przechodzi próg.
+   - Samo przepięcie wag (hełm, korona, czaszka, naramienniki) to **rozwiązanie tymczasowe** (decyzja GD, przegląd CP021). Wolno je stosować, dopóki nie powstanie niezależna geometria, i tylko wtedy, gdy pomiar przechodzi próg, a porównanie wizualne nie wykazuje pogorszenia. Automat: `RigidRegionRepair` (sekcja „Naprawa automatyczna sztywnych stref”).
+   - **Cel docelowy dla wszystkich postaci, także legendarnych i bossów:** niezależna geometria hełmów, koron, naramienników i sztywnych płyt.
 3. Gdy hełmu nie da się wydzielić bez straty jakości (pod skorupą nie ma głowy), tworzymy **niezależny hełm i głowę**, w razie potrzeby przez Meshy w ramach dostępnych kredytów:
    - ciało bez hełmu z edytowanej referencji;
    - hełm jako osobny rekwizyt.
@@ -169,7 +170,62 @@ Podział planujemy już na etapie referencji:
 
 Koncept jest celem wizualnym, a nie jedną nierozdzielną siatką. Referencję ciała generujemy bez hełmu, broni i tkanin (Character Factory V2, etap 2). Każdy element wyposażenia dostaje własną referencję (izolowany rekwizyt) i własną generację.
 
-Postacie legendarne i bossowie nie potrzebują pełnej wymienności. Potrzebują niezależności geometrycznej tam, gdzie wymaga tego jakość animacji: hełm, korona, naramienniki, broń, peleryna.
+Postacie legendarne i bossowie nie muszą mieć wymiennego wyposażenia. **Niezależna geometria hełmów i koron jest jednak także dla nich standardem docelowym** (GD, przegląd CP021). Dotyczy to również naramienników, sztywnych płyt, broni i peleryn. Przepięcie wag jest tylko etapem przejściowym.
+
+
+### Naprawa automatyczna sztywnych stref (od U09 CP022)
+Celem jest naprawa istniejących modeli bez masowej regeneracji. Narzędzie: `DungeonSovereign.EditorTools.RigidRegionRepair` (Editor), sterowane skryptem `tools/unity/u09/U09RIG.cs`.
+- **Zasada:** zmieniamy wyłącznie wagi skóry. FBX źródłowy, kości, bind pose i awatar zostają nietknięte.
+  - Wynikiem jest kopia siatki `SK_<prefab>_EQR.asset` przypisana do prefabu.
+  - Przywrócenie oryginału to ponowne przypisanie siatki z FBX.
+- **Czaszka, twarz, hełm i korona:** strefa nad linią szczęki staje się sztywna na kości `Head`.
+  - Z przodu linia sztywności schodzi niżej (podbródek), a pasmo przejścia jest dłuższe (broda).
+  - Pasmo przejścia do szyi jest płynne.
+  - Pomijamy wierzchołki sterowane głównie barkami lub ramionami.
+- **Naramienniki:** maska metalu z tekstury MetallicSmoothness (R = metallic) w strefie nad stawem ramienia.
+  - Każda spójna płyta dostaje jedną uśrednioną wagę: porusza się sztywnie, jak kość pomocnicza w ok. 50 %.
+  - Pasmo przejścia ma 7 cm mierzone po powierzchni (Dijkstra), a nie liczbę pierścieni.
+- **Pomiar:** `RigStrain` mierzy w Unity te same pozy co audyt w Blenderze: koronę, głowę, pasmo twarzy i brody, barki oraz same płyty.
+- **Bramka wizualna (obowiązkowa):**
+  - BEFORE/AFTER tą samą kamerą i w tej samej pozie (`tools/unity/u09/U09RIGVIS.cs`);
+  - model, którego twarz lub broda wygląda gorzej, dostaje tylko naprawę naramienników (`REJECTED_VISUAL_QA`) i trafia na listę Blendera.
+  - Pasmo twarzy w skrajnej pozie (40°/25°) nie nadaje się na automatyczną bramkę: przy sztywnej czaszce podbródek musi przejść nad klatką, więc odkształcenie przenosi się na szyję.
+- **Ograniczenie:** to rozwiązanie przejściowe.
+  - Na granicy płyty i w paśmie szyi odkształcenie się koncentruje.
+  - Zrośnięte długie brody i źle osadzony staw głowy wymagają Blendera albo osobnej siatki.
+
+### Rig, skala i animacja: kontrole obowiązkowe (od U09 CP022)
+1. **Wysokość mierzymy z wypieczonej siatki** (`BakeMesh`), nigdy z `Renderer.bounds`.
+   - Bounds nieanimowanego `SkinnedMeshRenderer` to AABB importera, ok. 1,2 × za duży.
+   - Przez ten błąd 35 prefabów Meshy było o 10–43 % za niskich; naprawione w CP022.
+   - Unity 6000.6: `BakeMesh(m, false)` zwraca wierzchołki już w skali renderera (sprawdzone wysokością kości głowy), więc mnożymy je tylko przez TRS bez skali.
+   - Tolerancja wysokości względem tabeli rasy: ±3 %.
+2. **Staw głowy** musi leżeć u podstawy czaszki, nad stawem szyi.
+   - Rig, w którym `Head` pokrywa się z `Neck` (wykryte: LDR-DWARF, CRE-GARGOYLE, CRE-ICE-CONSTRUCT), obraca twarz wokół podstawy szyi.
+   - Naprawa w Blenderze: przesunięcie stawu i ponowne ważenie głowy.
+3. **Wspólny kontroler bohaterów:** `AC_U09_Hero_Shared` (Quaternius UAL, CC0, te same stany i parametry co `AC_DS_Humanoid_Test`).
+   - Kontroler testowy z klipami orka obniżał głowę każdej postaci o ok. 39° w Idle i 47–52° w Attack i Cast; nie przypisujemy go postaciom gry.
+4. **`HeadPosture`** (Runtime) na każdej postaci humanoidalnej z klipami współdzielonymi.
+   - Ogranicza nadmiarowe pochylenie głowy względem bind pose do 12° w dół i 20° w górę.
+   - Korekta jest dzielona między szyję i głowę; ruch w tym zakresie zostaje zachowany.
+   - Pomiar: `tools/unity/u09/U09POSE.cs`.
+
+### Twarz: mimika, szczęka i lip-sync (wymagania produkcyjne od U09 CP022)
+Każda nowa postać mówiąca (bohaterowie, przywódcy, bossowie, NPC z dialogiem) musi już na etapie modelu umożliwiać przyszłą mimikę.
+- **Topologia twarzy:** pętle wokół oczu i ust; usta i powieki otwierane (szczelina, nie zrośnięta powierzchnia); wnętrze ust, zęby i język jako osobne elementy lub wycięte wnętrze.
+  - Siatki Meshy z jedną zrośniętą powierzchnią twarzy nie spełniają tego wymagania. Dla postaci mówiących planujemy retopologię głowy w Blenderze albo osobną głowę.
+- **Kość `Jaw`** (Humanoid opcjonalna: Jaw), z pivotem przy stawie skroniowo-żuchwowym.
+  - Szczęka, broda i dolne zęby ważone do `Jaw`.
+  - Test: otwarcie 0–20° bez rozerwania policzków.
+- **Kości oczu** `LeftEye` / `RightEye` (Humanoid: oczy), gałki oczne jako osobne siatki.
+- **Blendshapes:**
+  - minimalny zestaw wizemów do lip-sync: `viseme_sil, PP, FF, TH, DD, kk, CH, SS, nn, RR, aa, E, I, O, U` (15, konwencja wizemów Oculus);
+  - podstawowa mimika: `blink_L/R, brow_up_L/R, brow_down, smile, frown, jaw_open`.
+  - Nazwy wpisujemy w `art/manifest.json` (pole `face_rig`).
+- **Włosy, broda i hełm a twarz:**
+  - broda ważona do `Jaw` i `Head`, z przejściem na szyję, albo jako osobna siatka;
+  - hełm z zasłoną twarzy wymaga wariantu bez zasłony do dialogów.
+- **Kontrola:** audyt `RigStrain` dla pasma twarzy, nagranie z bliska z otwieraniem szczęki i mrugnięciem, BEFORE/AFTER.
 
 ### Narzędzia EQ
 | Narzędzie | Zastosowanie |
@@ -178,5 +234,9 @@ Postacie legendarne i bossowie nie potrzebują pełnej wymienności. Potrzebują
 | `tools/art/u09_equipment_classify.py` | klasyfikacja i lista napraw (`reports/<Uxx>/data/equipment_audit.csv`) |
 | `tools/blender/u09_helmet_fit.py` | dopasowanie niezależnego hełmu do głowy: test przecięć trójkątów, eksport znormalizowany do stawu głowy |
 | `tools/unity/u09/U09EQ.cs` | import hełmu do Unity, prefab z `HeadgearMount`, scena BEFORE/AFTER |
+| `Scripts/Editor/RigidRegionRepair.cs` + `tools/unity/u09/U09RIG.cs` | automatyczna naprawa wag czaszki i naramienników, pomiar `RigStrain` przed i po |
+| `tools/unity/u09/U09RIGVIS.cs`, `U09CP22VID.cs` | zdjęcia i wideo z Play Mode BEFORE/AFTER |
+| `tools/unity/u09/U09HGT.cs` | audyt wysokości i proporcji (siatka wypieczona), plansza ze skalą metrową, korekta skali prefabów |
+| `tools/unity/u09/U09POSE.cs`, `U09HERO.cs` | pomiar pochylenia głowy dla kontrolerów, budowa `AC_U09_Hero_Shared`, przypisanie z `HeadPosture` |
 
 Zdjęcia: `Stills`; wideo EQ-GATE: `Record`. W nagraniu `HeadTurnProbe` nakłada obrót głowy na animację. Opcja `restBase` zaczyna obrót od pozy spoczynkowej, wspólnej dla obu porównywanych postaci.

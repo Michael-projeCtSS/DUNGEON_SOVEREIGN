@@ -467,3 +467,17 @@ Zastępują wcześniejsze pytania o pelerynę i biblioteki.
     - Hełm to izolowany rekwizyt meshy-7.1, dopasowany w Blenderze testem przecięć trójkątów (`tools/blender/u09_helmet_fit.py`).
   - Status: IMPLEMENTED · ART REVIEW REQUIRED.
   - Głowa bez hełmu (fryzura, twarz) to nowy element wizualny i wymaga akceptacji koncepcji przez właściciela (ART-004).
+- **[GD · review · 10.12.2026] GAME DIRECTOR REVIEW – CP021.**
+  - HERO-TANK-B pozostaje kandydatem do oceny artystycznej.
+  - Niezależna geometria hełmów, koron i naramienników jest standardem docelowym, także dla legend i bossów; naprawy samymi wagami są tymczasowe.
+  - Naprawić globalną deformację czaszki i twarzy przy ruchu głowy; zweryfikować wspólny kontroler, retargeting, pozy spoczynkowe i pochylenie głowy.
+  - Zweryfikować wysokości i proporcje wszystkich ras w finalnych prefabach (wspólna plansza, skala metrowa).
+  - Mimika, szczęka i lip-sync wchodzą do standardu produkcji modeli.
+  - Bez masowej regeneracji 35 modeli; zautomatyzowany pipeline w Blenderze i Unity; Meshy tylko tam, gdzie brakuje geometrii.
+- **[AGENT · techniczne · 10.12.2026] Wdrożenie GD REVIEW CP021 (CP022):**
+  - `AC_U09_Hero_Shared` zamiast `AC_DS_Humanoid_Test` na prefabach Meshy: stary kontroler odtwarzał klipy orka (głowa 38–47° w dół). Klipy UAL mają obrót ciała ~180°, więc kontroler używa kopii `.anim` z wypalonym rootem.
+  - `HeadPosture` (LateUpdate, −20…+12°, 40 % na szyję). Humanoid look-at IK testowane i odrzucone (pogorszyło do 30–46°).
+  - Wysokość mierzona z wypalonej siatki; korekta skali 35 prefabów do tabeli danych ras.
+  - `RigidRegionRepair`: naprawa wagami jako krok tymczasowy, assety `_EQR` obok źródeł, wizualne QA ma pierwszeństwo przed metryką (HERO-TANK i LDR-DWARF: naprawa głowy odrzucona).
+  - Status: IMPLEMENTED · ART REVIEW REQUIRED.
+  - **Decyzja potrzebna (GD/właściciel):** która tabela wysokości ras jest kanoniczna.

@@ -1,4 +1,4 @@
-# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 09.12.2026
+# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 10.12.2026
 
 **Agent:** Claude Code (Opus 5.5).
 
@@ -27,6 +27,7 @@
 - `31da5fa` (19: integracja DSM — materiał, peleryna Cloth, miecz, Death, Sala Tronowa);
 - `ee241f4` (20: krytyczna poprawka GD — dopasowanie peleryny DSM i bramka jakości animacji) + `cbf511a` (dane raportu CP020);
 - `973e0ab` (21: globalny standard wyposażenia — niezależna geometria, HeadgearMount, audyt 35 modeli, demo HERO-TANK) + `a9f9477` (dane raportu CP021).
+- `CP022_HASH` (22: GD REVIEW CP021 — wspólny kontroler bohaterów, HeadPosture, korekta skali 35 prefabów, automatyczna naprawa sztywnych stref).
 
 **Ostatnia publikacja:** GitHub Reports `U09-CP021` PASS (prywatne repo `DUNGEON_SOVEREIGN_REPORTS`, `LATEST.md`, Release `U09-CP021` z wideo EQ-GATE HERO-TANK + podgląd 480p, REVIEW.zip 42,5 MB / 421 plików, VIDEOS.zip 679,8 MB). W Release `U09-CP020` zostały filmy z pierwszego przebiegu (intro v1, v3 armed), spoza `SHA256SUMS.txt`.
 
@@ -80,6 +81,25 @@
   - w szerokich ujęciach jasne światło sceny rozjaśnia zbroję;
   - peleryna na neutralnej scenie szaroniebieska; do decyzji przyciemnienie bazy.
 - **Status:** ART REVIEW REQUIRED. ACCEPT_ART nadaje właściciel.
+
+## GD REVIEW CP021 · RIG, POSTAWA GŁOWY, SKALA, SZTYWNE STREFY (10.12.2026, checkpoint 22)
+- **Kredyty Meshy (9):** saldo końcowe CP020 (723) odczytano o 09:38:12Z, 2 s przed trzema zadaniami `animate_model` DSM (Sit to Stand, Stand to Sit, Chair Sit Idle, 3 × 3 kredyty). Rejestr `reports/U09/data/meshy/meshy_ledger.jsonl` kończył się na CP019; uzupełniony o CP020 i CP021 (CP021 127 kredytów, saldo 587). CP022 nie użył Meshy.
+- **Pochylenie głowy:**
+  - Przyczyna: `AC_DS_Humanoid_Test` odtwarzał klipy `SK_OrcMale` na wszystkich ludzkich postaciach (głowa 38–47° w dół). Pozy bind są poprawne.
+  - Nowy `Animation/U09/AC_U09_Hero_Shared.controller` (te same stany i parametry) z kopiami klipów Quaternius UAL (CC0) w `Animation/U09/HeroShared/` z wypalonym rootem (oryginały obracają ciało o ~180°).
+  - `Runtime/Characters/HeadPosture.cs`: LateUpdate, zakres −20…+12°, 40 % korekty na szyję; testy `U09HeadPostureTests` 4/4.
+  - Wynik (17 postaci): Idle 38,3° → 11,8°, Attack 47,2° → 9,9°. Audyt: `tools/unity/u09/U09POSE.cs`, dane `reports/U09/data/pose/pose_audit_*.json`.
+  - Kontroler i `HeadPosture` przypisane do 35 prefabów Meshy (gitignore); `HeadPosture` także w DSM (kontroler DSM bez zmian). `U09LDR` robi to automatycznie przy imporcie.
+- **Skala:** `U09LDR` liczył wysokość z `Renderer.bounds` (AABB importera ~1,2× za duży), więc prefaby Meshy były za niskie o 6–47 %. `tools/unity/u09/U09HGT.cs` mierzy wypaloną siatkę (`Audit`, `FixScale`, `Board`); po korekcie odchyłka 0,0 %. Plansze `reports/U09/review/scale/SCALE_*_{BEFORE,AFTER}.jpg`.
+  - **Do decyzji:** dwie tabele wysokości (dane ras / `U09LDR` kontra M/K w `tools/local_ai/u03_produce.py`).
+- **Sztywne strefy:** `Editor/RigidRegionRepair.cs` + `tools/unity/u09/U09RIG.cs` (`Run`, `RunGate`, `RunHeadOff`), stills `U09RIGVIS.cs`.
+  - Wynik w `SK_<prefab>_EQR.asset` obok FBX; FBX nietknięte; idempotentne.
+  - Korona p95 mediana 0,102 → 0,000 (28/35 < 1 %); głowa 0,302 → 0,224; płyty barków (18 modeli) 0,236 → 0,090.
+  - Wizualne QA: naprawa głowy odrzucona dla HERO-TANK (broda) i LDR-DWARF (staw głowy przy szyi); oba mają naprawę barków. Dane `reports/U09/data/pose/rig_repair.json`.
+- **Dowody** (`reports/U09/review/rigrepair/`, gitignore): `CP022_BEFORE_AFTER_rig_head_scale.mp4` + `_contact.png` (Play Mode, BEFORE góra / AFTER dół), `RIG_REPAIR_heads_{1,2,3}of3.jpg`, `RIG_REPAIR_shoulders_{1,2}of2.jpg`, `RIG_REPAIR_closeups_BEFORE_AFTER.jpg`, `attempts/` (FAIL brody). Scena wideo `U09_RigRepairGate.unity` jest lokalna (`U09CP22VID.Stage/Record`).
+- **Standard:** `docs/CHARACTER_GEOMETRY_STANDARD.md`: naprawy wagami TYMCZASOWE; sekcje: naprawa sztywnych stref, kontrole rigu/skali/animacji, twarz (Jaw, oczy, 15 wizemów, `face_rig`).
+- **Testy CP022:** test-unity 5/5 PASS (EditMode 106, PlayMode 7, konsola 0). Koszty U09 969,90 PLN (Opus) + 0,02 PLN (Haiku); CP022 ≈ 50,7 PLN; projekt łącznie 2130,20 PLN; faktyczny dodatkowy koszt API 0 PLN.
+- **Status:** ART REVIEW REQUIRED (ruch, naprawy, skala); HERO-TANK-B nadal kandydat.
 
 ## GLOBAL CHARACTER EQUIPMENT STANDARD · niezależna geometria wyposażenia (10.12.2026, checkpoint 21)
 - **Standard:** `docs/CHARACTER_GEOMETRY_STANDARD.md`, sekcja EQ.
@@ -272,12 +292,13 @@
   - nic z tego nie jest jeszcze zacommitowane w Unity (prefaby i kontrolery QG).
 - **Historyczne (stan sprzed checkpointu 16):** DSN v1 i DS V4 zarchiwizowane decyzją właściciela; ich decyzje nie są już otwarte.
 
-## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 21, 10.12.2026)
-0. **Standard wyposażenia (P2):**
-   - przepięcie wag hełmów i koron postaci niezdejmowalnych w Blenderze (15 modeli, cel: korona p95 < 1 %);
-   - sztywne naramienniki bohaterów;
-   - retarget głowy bohaterów Meshy na `AC_DS_Humanoid_Test`;
-   - skala prefabów `U09LDR` (bounds).
+## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 22, 10.12.2026)
+0. **Po GD REVIEW CP021:**
+   - decyzja GD: kanoniczna tabela wysokości ras → jedno `U09HGT.FixScale`;
+   - Blender: re-rig stawu głowy LDR-DWARF / CRE-GARGOYLE / CRE-ICE-CONSTRUCT, broda HERO-TANK jako osobna siatka;
+   - docelowo niezależne hełmy, korony i naramienniki (bohaterowie → legendy/bossowie → elity);
+   - audyt proporcji i spójności baz ras (obie płcie) z Meshy;
+   - `AC_Library`: idle `Swim_Idle_Loop` do poprawy.
 1. **DSM:** czeka na ocenę właściciela/GD (peleryna r3, ACCEPT/REJECT animacji, intro v5, decyzja o biegu). Ewentualnie: rozkloszowanie peleryny po biegu/HeavyStrike, puszczenie ostrza przy śmierci, LOD1–3.
 2. **P1:**
    - Void Lord i Crypt Lords z indywidualnym wyposażeniem i szatami Cloth;

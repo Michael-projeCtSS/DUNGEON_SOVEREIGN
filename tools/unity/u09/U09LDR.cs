@@ -18,14 +18,23 @@ public static class U09LDR {
     }
     return m.ToArray();
   }
-  const string Ctrl = "Assets/DungeonSovereign/Animation/AC_DS_Humanoid_Test.controller";
+  // CP022: upright shared hero clips (the orc test controller drooped every head ~39 deg)
+  const string Ctrl = "Assets/DungeonSovereign/Animation/U09/AC_U09_Hero_Shared.controller";
   /// height in metres per asset (race data where it exists: Human 1.85, Dwarf 1.35, HighElf 1.95, Orc 2.2, Troll 2.4, Undead 1.8, Werewolf 2.35)
   public static readonly Dictionary<string, float> H = new Dictionary<string, float> {
     {"LDR-HUMAN",1.85f},{"LDR-DWARF",1.35f},{"LDR-GNOME",1.05f},{"LDR-HELF",1.95f},{"LDR-ORC",2.2f},{"LDR-TROLL",2.4f},{"LDR-GOBLIN",1.15f},
     {"LDR-OGRE",2.9f},{"LDR-WELF",1.9f},{"LDR-UNDEAD",1.8f},{"LDR-WEREWOLF",2.35f},{"LDR-BULLKIN",2.5f},
     {"CRYPT-002",2.0f},{"HERO-TANK",1.35f},{"HERO-TANK-B",1.35f},{"HERO-HEALER",1.3f},{"HERO-ROGUE",1.72f},{"HERO-MAGE",1.85f},{"HERO-HUNTER",1.9f},{"CRE-SKEL-SWORD",1.85f},{"CRE-SKEL-ARCHER",1.85f},{"CRE-ARMORED-ELITE",2.2f},{"CRE-GHOUL",1.7f},{"CRE-NECROMANCER",1.9f},{"CRE-UNDEAD-GUARD",2.0f},{"CRE-FROST-KNIGHT",2.1f},{"CRE-STITCHED-BRUTE",2.6f},{"CRE-ICE-CONSTRUCT",3.0f},{"CRE-STONE-CONSTRUCT",3.2f},{"CRE-GARGOYLE",2.2f},{"CRYPT-003",2.1f},{"CRYPT-004",2.0f},{"CRYPT-005",2.1f},{"CRYPT-006",1.95f},{"CRYPT-007",2.0f} };
-  static float Height(GameObject go) { var b = new Bounds(go.transform.position, Vector3.zero); bool first = true;
-    foreach (var r in go.GetComponentsInChildren<Renderer>()) { if (first) { b = r.bounds; first = false; } else b.Encapsulate(r.bounds); } return b.size.y; }
+  // CP022: height from the baked skinned mesh. Renderer.bounds of an unanimated SkinnedMeshRenderer is the importer's padded AABB
+  // (~1.2x the body), which made every Meshy prefab 10-23 % too short. On Unity 6000.6 BakeMesh(m, false) returns vertices in the
+  // renderer's world scale (verified against the head bone height), so they only need the unscaled renderer TRS.
+  static float Height(GameObject go) { float lo = float.MaxValue, hi = float.MinValue;
+    foreach (var s in go.GetComponentsInChildren<SkinnedMeshRenderer>()) { var m = new Mesh(); s.BakeMesh(m, false);
+      var tr = Matrix4x4.TRS(s.transform.position, s.transform.rotation, Vector3.one);
+      foreach (var v in m.vertices) { float y = tr.MultiplyPoint3x4(v).y; lo = Mathf.Min(lo, y); hi = Mathf.Max(hi, y); } Object.DestroyImmediate(m); }
+    if (hi < lo) { var b = new Bounds(go.transform.position, Vector3.zero); bool first = true;
+      foreach (var r in go.GetComponentsInChildren<Renderer>()) { if (first) { b = r.bounds; first = false; } else b.Encapsulate(r.bounds); } return b.size.y; }
+    return hi - lo; }
   static string Safe(string id) => id.Replace("-", "_");
 
   /// rigDir: absolute folder with <ID>.fbx; texDir: absolute folder with <ID>/T_<ID>_{BaseColor,Normal,MetallicSmoothness}.png; ids: comma list or "" for all present
@@ -82,6 +91,7 @@ public static class U09LDR {
     float h0 = Height(go); go.transform.localScale = Vector3.one * (height / h0);
     var an = go.GetComponent<Animator>(); if (!an) an = go.AddComponent<Animator>();
     an.avatar = avatar; an.applyRootMotion = false; an.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(Ctrl);
+    if (!go.GetComponent<DungeonSovereign.Characters.HeadPosture>()) go.AddComponent<DungeonSovereign.Characters.HeadPosture>();
     string prefab = Pf + go.name + ".prefab";
     PrefabUtility.SaveAsPrefabAsset(go, prefab); Object.DestroyImmediate(go); AssetDatabase.SaveAssets();
     int fingers = map.Count(h => h.humanName.Contains("Proximal") || h.humanName.Contains("Intermediate") || h.humanName.Contains("Distal"));

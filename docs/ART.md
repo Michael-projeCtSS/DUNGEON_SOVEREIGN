@@ -250,3 +250,9 @@ Kategoria nie tworzy nowej tożsamości: jeden byt ma jedno ID. Crypt Lord pełn
   - Wszystkie nakrycia głowy RIGID są wtopione w głowę i rozciągają się przy obrocie głowy: korona p95 od 2 do 43 %, przy progu PASS < 1 %.
   - Wszystkie naramienniki rozciągają się przy ruchu ręki: p95 od 10 do 41 %.
   - Lista napraw: `reports/U09/data/equipment_audit.csv`.
+
+## Rig, skala i postawa głowy (GD REVIEW CP021, CP022 · 10.12.2026)
+- **Postawa:** postacie humanoidalne używają `AC_U09_Hero_Shared` i `HeadPosture` (głowa −20…+12°). Klipy orka tylko dla orków.
+- **Skala:** wysokość mierzymy z wypalonej siatki (`tools/unity/u09/U09HGT.cs`), tolerancja ±3 %; plansze `reports/U09/review/scale/`.
+- **Sztywne strefy:** czaszka, korona i metalowe płyty barków nie mogą się rozciągać. Naprawa wagami (`RigidRegionRepair`) jest tymczasowa; docelowo osobne siatki.
+- **Twarz:** nowe postacie przygotowujemy pod mimikę (kość Jaw, kości oczu, 15 wizemów, podstawowe emocje). Szczegóły w `docs/CHARACTER_GEOMETRY_STANDARD.md`.
