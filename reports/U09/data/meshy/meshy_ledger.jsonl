@@ -205,3 +205,4 @@
 {"utc": "2026-12-10T06:02:00Z", "op": "rig_model", "asset_id": "CRYPT-007", "task_id": "01a25dae-209d-7676-8a01-2f657dc84d0e", "params": {"animation_type": "biped", "skeleton_template": "mixamo", "include_fingers": true}, "cost": 5, "status": "CREATED"}
 {"utc": "2026-12-10T06:20:00Z", "op": "qc", "asset_id": "CRYPT-007", "task_id": "01a25dae-209d-7676-8a01-2f657dc84d0e", "status": "UNITY_IMPORTED", "qc": "rig 100k tris, 66 bones, 40 finger bones; Unity avatar valid+human, 52 mapped, 30 fingers; height 2.0 m; neutral-light lineup crypt_v2_neutral"}
 {"utc": "2026-12-10T06:21:00Z", "op": "balance", "balance": 723, "plan": "premium", "downloads": "unlimited", "note": "after CRYPT-007 Void Lord (54 credits); 3100-723=2377 = credits logged"}
+{"utc": "2026-12-10T08:35:00Z", "op": "balance", "balance": 723, "plan": "premium", "downloads": "unlimited", "note": "checkpoint 19 (DSM integration): 0 credits spent; balance verified with get_balance"}

@@ -11,6 +11,7 @@ Missing data is written as NOT AVAILABLE; a measurement not performed as NOT RUN
 python tools/report_intel.py U09            # build the package
 python tools/report_intel.py U09 --no-media # data + documents only (fast)
 python tools/report_intel.py U09 --all      # package + Mr. Mak tab (publish-workspace) + DUNGEON_SOVEREIGN_U09_REVIEW.zip (export-review)
+python tools/report_intel.py U09 --all --github CP020   # + private GitHub reports repo and Release U09-CP020 (tools/publish_review.py)
 The same data feed the Mr. Mak tab, the standalone REPORT.html, the MD/JSON/CSV files, the ZIP and reports/history (cumulative stats):
 there is no second report. Any moment of a sprint can be exported; intel/summary.json "report_stage" (e.g. INTERIM / IN PROGRESS)
 or --stage marks an interim package.
@@ -321,8 +322,21 @@ def collect_commits(sprint):
     return rows
 
 
+def newest_test_file(sprint):
+    """The most recent tools/test-unity.ps1 result of the sprint (data/test-unity.json or tests/*.json), by its utc stamp."""
+    b = ROOT / 'reports' / sprint
+    cands = [p for p in [b / 'data' / 'test-unity.json', *sorted((b / 'tests').glob('*.json'))] if p.exists()]
+    best, stamp = None, ''
+    for p in cands:
+        u = str((jload(p) or {}).get('utc') or '')
+        if u > stamp:
+            best, stamp = p, u
+    return best
+
+
 def collect_tests(sprint):
-    t = jload(ROOT / 'reports' / sprint / 'data' / 'test-unity.json')
+    src = newest_test_file(sprint)
+    t = jload(src) if src else None
     steps = []
     if t:
         for name, v in (t.get('steps') or {}).items():
@@ -619,6 +633,7 @@ def main():
     ap.add_argument('--publish', action='store_true', help='po zbudowaniu zaktualizuj zakładkę w Mr. Mak (tools/publish-workspace.py)')
     ap.add_argument('--zip', action='store_true', help='po zbudowaniu wyeksportuj i sprawdź DUNGEON_SOVEREIGN_<S>_REVIEW.zip')
     ap.add_argument('--all', action='store_true', help='--publish i --zip')
+    ap.add_argument('--github', metavar='CPxxx', help='po --zip opublikuj checkpoint w prywatnym repo raportów i GitHub Release (tools/publish_review.py)')
     a = ap.parse_args()
     S = a.sprint.upper()
     base = ROOT / 'reports' / S
@@ -666,8 +681,9 @@ def main():
     wjson(D / 'commits.json', commits)
 
     # ---------- tests/, documentation/
-    if (base / 'data' / 'test-unity.json').exists():
-        shutil.copy2(base / 'data' / 'test-unity.json', pkg / 'tests' / 'test-unity.json')
+    tsrc = newest_test_file(S)
+    if tsrc:
+        shutil.copy2(tsrc, pkg / 'tests' / 'test-unity.json')
     for name, data in tests['raw'].items():
         sub = 'playmode' if 'play' in name else 'editmode'
         wjson(pkg / 'tests' / sub / f'{name}.json', data)
@@ -984,7 +1000,17 @@ def main():
             top = rel.split('/')[0]
             src = next((m.get('source') for m in media if m.get('rel') == rel), None)
             files.append(dict(path=rel, bytes=f.stat().st_size, purpose=purpose.get(top, 'raport / dokument'), source=src or 'tools/report_intel.py'))
-    wjson(pkg / 'PACKAGE_MANIFEST.json', dict(sprint=S, stage=stage, generated_utc=now, generator='tools/report_intel.py',
+    def _git(*a):
+        try:
+            return subprocess.check_output(['git', *a], cwd=ROOT, timeout=30, stderr=subprocess.DEVNULL).decode().strip()
+        except Exception:
+            return NA
+    dirty = [l[3:] for l in _git('status', '--porcelain').splitlines() if l.strip()] if _git('rev-parse', 'HEAD') != NA else []
+    git_meta = dict(production_commit=_git('rev-parse', 'HEAD'), production_commit_date=_git('log', '-1', '--format=%cI'),
+                    production_commit_subject=_git('log', '-1', '--format=%s'), uncommitted_files=len(dirty),
+                    note='raport zbudowany z tego commitu produkcyjnego; niezatwierdzone pliki to dane raportu albo cudze zmiany lokalne')
+    wjson(pkg / 'PACKAGE_MANIFEST.json', dict(sprint=S, stage=stage, generated_utc=now, generator='tools/report_intel.py', git=git_meta,
+                                              tests_source=(tsrc.relative_to(ROOT).as_posix() if tsrc else NR),
                                               sections=[dict(n=i + 1, id=k, title=t, entry=f'sections/{i + 1:02d}_{k}.html') for i, (k, t) in enumerate(TABS)],
                                               files=files))
     total = sum(x['bytes'] for x in files)
@@ -994,6 +1020,19 @@ def main():
         subprocess.run([sys.executable, str(ROOT / 'tools' / 'publish-workspace.py')], check=True)
     if a.zip or a.all:
         subprocess.run([sys.executable, str(ROOT / 'tools' / 'export-review.py'), S], check=True)
+        # archive-level consistency (real ZIP contents, companion films, test age, commit id, links)
+        try:
+            sys.path.insert(0, str(ROOT / 'tools'))
+            import consistency_check as cc
+            pk = cc.check_package(S)
+            (base / 'data' / 'consistency_package.json').write_text(json.dumps(dict(sprint=S, findings=pk), ensure_ascii=False, indent=1), encoding='utf-8')
+            for f in pk:
+                print(f"PACKAGE {f['severity']:5} {f['where']}: {f['message']} -> {f['fact']}")
+            print(f'PACKAGE CONSISTENCY {S}: {sum(f["severity"] == "ERROR" for f in pk)} ERROR, {sum(f["severity"] == "WARN" for f in pk)} WARN')
+        except Exception as e:
+            print('WARN package consistency check failed:', e)
+    if a.github:
+        subprocess.run([sys.executable, str(ROOT / 'tools' / 'publish_review.py'), S, a.github], check=True)
 
 
 if __name__ == '__main__':

@@ -75,3 +75,11 @@ Każdy raport sprintu i korekty spełnia `docs/REPORTING_STANDARD.md`.
   - przed/po tą samą kamerą;
   - wideo z Play Mode i buildu.
 - Odbiór artystyczny i odsłuch oceniamy osobno od testów technicznych.
+
+## GitHub Reports (od U09 CP019, obowiązkowe)
+Po każdym checkpoincie wykonaj: commit produkcyjny → `python tools/report_intel.py <Uxx> --all` (0 ERROR w `PACKAGE CONSISTENCY`) → commit danych raportu → `python tools/publish_review.py <Uxx> CPnnn`.
+
+- Teksty (MD/JSON/CSV), galerie JPEG, koszty i manifesty trafiają do PRYWATNEGO repo `Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS`.
+- Archiwa ZIP, filmy, raport nocny HTML, podglądy 480p i `SHA256SUMS.txt` trafiają do GitHub Release `<Uxx>-CPnnn`.
+- Skrypt weryfikuje publikację na GitHubie i podaje linki do LATEST.md, galerii i Release.
+- Nie publikuj surowych modeli Meshy/Mixamo ani danych prywatnych. Nie zmieniaj widoczności repo gry.

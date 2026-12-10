@@ -204,3 +204,29 @@ Status: przewodnik roboczy agenta oparty na dyrektywie nocnej i bibliotece wła�
   - 01_NECROPOLIS_CREATURES: 12 stworów;
   - plansze GD przywódców.
 - Ograniczenia: wycinki mają ok. 90×120 px (CONCEPT_ONLY_NEEDS_HIRES), więc referencje produkcyjne generujemy od nowa i odnotowujemy w ledgerze.
+
+## ONE GAME · ONE ART STYLE · ONE QUALITY STANDARD (GD, 10.12.2026)
+**Kategorie postaci.** Te same nazwy w katalogach, galeriach, nagraniach, prefabach i raportach:
+- RACIAL_LEADERS;
+- CRYPT_LORDS;
+- LEGENDARY_CHARACTERS;
+- MMORPG_HEROES;
+- BASE_RACES (obie płcie);
+- CREATURES;
+- ELITES;
+- BOSSES;
+- FAUNA;
+- EQUIPMENT.
+
+Kategoria nie tworzy nowej tożsamości: jeden byt ma jedno ID. Crypt Lord pełniący rolę bossa ma w BOSSES tylko odwołanie do swojego ID z CRYPT_LORDS. Dotychczasowe etykiety `leaders_CREATURES` / `leaders_HEROES` / `leaders_LEADERS` są wycofane.
+
+**Bazowe modele ras:**
+- Stare bazy (m.in. HumanMale U03) odstają od Meshy: twarz, anatomia, skóra, proporcje. Pozostają LEGACY / TECHNICAL PLACEHOLDER (skala, testy rigu) i nie definiują stylu.
+- Audyt obejmuje wszystkie rasy i obie płcie.
+- Nowe bazy powstają pod modularne wyposażenie, fryzury i warianty twarzy, w standardzie jakości przywódców ras.
+
+**Jakość:** zwykły bohater w legendarnym wyposażeniu ma wyglądać jak przywódca. Różnicę tworzą wyposażenie, sylwetka i tożsamość, a nie inny standard grafiki.
+
+**Plansze porównawcze:**
+- każda postać ma podpis: ID, kategorię, wysokość i status;
+- stare modele tylko w jawnych porównaniach LEGACY vs NEW albo jako odniesienie skali.

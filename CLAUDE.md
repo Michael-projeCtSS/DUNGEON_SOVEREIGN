@@ -14,3 +14,11 @@ Przy zamknięciu każdej sesji i sprintu uruchom `python tools/cost_tracking/cos
 
 ## Production Intelligence (od U09)
 Raport sprintu buduj wyłącznie według `docs/REPORTING_STANDARD.md`, wspólnym generatorem `python tools/report_intel.py <Uxx> --all` (Mr. Mak + REPORT.html + MD/JSON/CSV + REVIEW.zip + statystyki kumulatywne z tych samych danych). Każdy sprint i istotny checkpoint musi dać się wyeksportować; formalne zamknięcie wymaga aktualnego raportu w Mr. Mak, samodzielnego HTML, kompletnego REVIEW.zip, rozliczenia wymagań, tokenów w PLN, wyników testów i handoffu. Dane, których nie da się zmierzyć, uzupełniaj w `reports/<Uxx>/intel/*.json`. Braki oznaczaj NOT AVAILABLE / NOT RUN / ESTIMATE. Nie przerywaj produkcji z powodu raportu.
+
+## GitHub Reports (od U09 CP019, obowiązkowe)
+Po każdym checkpoincie wykonaj: commit produkcyjny → `python tools/report_intel.py <Uxx> --all` (0 ERROR w `PACKAGE CONSISTENCY`) → commit danych raportu → `python tools/publish_review.py <Uxx> CPnnn`.
+
+- Teksty (MD/JSON/CSV), galerie JPEG, koszty i manifesty trafiają do PRYWATNEGO repo `Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS`.
+- Archiwa ZIP, filmy, raport nocny HTML, podglądy 480p i `SHA256SUMS.txt` trafiają do GitHub Release `<Uxx>-CPnnn`.
+- Skrypt weryfikuje publikację na GitHubie i podaje linki do LATEST.md, galerii i Release.
+- Nie publikuj surowych modeli Meshy/Mixamo ani danych prywatnych. Nie zmieniaj widoczności repo gry.

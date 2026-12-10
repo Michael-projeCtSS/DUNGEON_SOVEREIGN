@@ -104,3 +104,50 @@ Ujęcia trafiają do paczki jako WebP o szerokości do 1600 px. Źródłowe PNG 
 - listy „zgodne” i „brakuje”.
 
 Wideo (MP4 lub WebM) i audio (MP3) wpisujemy w `intel/media.json` (`file`, `cat`, `title`, `note`).
+
+## GitHub Reports · publikacja checkpointu (od U09 CP019)
+Kanał przekazania raportów Game Directorowi to prywatne repozytorium `Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS`.
+
+**Repozytorium:**
+- `README.md`;
+- `LATEST.md`: pełne sekcje 00–14 z nagłówkiem: commit, testy, spójność, koszty, saldo Meshy, linki;
+- `LATEST.json`: stan maszynowy;
+- `HANDOFF.md`;
+- `checkpoints/<Uxx>/CPnnn/`: MD/JSON/CSV paczki, testy, `GIT_INFO.md`, `VIDEO_COMPANION.json`, `consistency*.json`;
+- `galleries/<Uxx>/`: JPEG 1280 px oraz plansze 6 klatek każdego filmu;
+- `costs/` z historią per checkpoint;
+- `manifests/`.
+
+**Release `<Uxx>-CPnnn`:**
+- `REVIEW.zip` i `REVIEW_VIDEOS.zip`;
+- raport nocny HTML;
+- filmy kluczowe z `reports/<Uxx>/intel/publish.json`;
+- podglądy 480p;
+- `SHA256SUMS.txt`.
+
+Pliki powyżej 1,9 GB są dzielone na części.
+
+**Procedura:**
+1. Testy: `tools/test-unity.ps1 -Out reports/<Uxx>/data/test-unity.json`.
+2. Koszty.
+3. Commit produkcyjny.
+4. `report_intel <Uxx> --all`. Paczka zapisuje `git.production_commit`, GIT_INFO podaje ten sam commit. Kontrola archiwów (`consistency_check.check_package`) sprawdza:
+   - testy nowsze niż ostatnia zmiana C#;
+   - ten sam commit w manifeście i w ZIP;
+   - VIDEO_COMPANION = zawartość REVIEW_VIDEOS.zip (lista i SHA-256);
+   - odnośniki w MD.
+5. Commit danych raportu.
+6. `publish_review.py <Uxx> CPnnn` albo `report_intel <Uxx> --all --github CPnnn`.
+
+**Zasady `publish_review.py`:**
+- Każdy ERROR spójności zatrzymuje publikację; `--force` oznacza wynik w LATEST.
+- Skanuje prywatność: ścieżki użytkownika, e-mail, podpisy URL, tokeny, id konta Meshy.
+- Odrzuca surowe modele.
+- Weryfikuje widoczność PRIVATE oraz SHA plików i rozmiary assetów Release na GitHubie.
+- Zapisuje `reports/<Uxx>/data/publish_CPnnn.json`.
+
+Działa tak samo w sesjach Codexa (wymaga `gh auth`, git, ffmpeg, Pillow).
+
+**Kontrola treści (consistency_check):**
+- sprzeczności intel ↔ fakty, także w polach opisowych (`state_after`, `director_answers`; zdania „nie rozpoczęte / brak / do zrobienia”);
+- sekcje historycznych sprintów w HANDOFF.md (archiwum: `docs/handoff/`).

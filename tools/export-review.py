@@ -81,8 +81,14 @@ def git_info():
         sync = 'Zgodny ze zdalną gałęzią' if remote == head else 'Lokalny i zdalny commit są różne'
     except (subprocess.SubprocessError,OSError):
         remote, sync = 'nieustalony', 'NOT RUN · odczyt zdalnej gałęzi niedostępny'
-    dirty = bool(git('status','--porcelain'))
-    return f'# Git\n\nRepozytorium: {url}\n\nGałąź: {branch}\n\nHEAD: {head}\n\nZdalny HEAD: {remote}\n\nSynchronizacja: {sync}\n\nDrzewo robocze: {"zmienione" if dirty else "czyste"}\n'.encode()
+    dirty = [l for l in git('status','--porcelain').splitlines() if l.strip()]
+    subject = git('log','-1','--format=%s')
+    date = git('log','-1','--format=%cI')
+    return (f'# Git\n\nRepozytorium: {url}\n\nGałąź: {branch}\n\nCommit produkcyjny raportu (HEAD przy eksporcie): {head}\n\n'
+            f'Temat: {subject}\n\nData commitu: {date}\n\nZdalny HEAD: {remote}\n\nSynchronizacja: {sync}\n\n'
+            f'Drzewo robocze: {"zmienione (" + str(len(dirty)) + " plików: dane raportu lub cudze zmiany lokalne)" if dirty else "czyste"}\n\n'
+            'Procedura: commit produkcyjny → report_intel --all → (commit danych raportu) → publish_review. '
+            'Commit z danymi raportu jest potomkiem commitu produkcyjnego.\n').encode()
 
 def classify(path):
     if path.suffix.lower() in IMAGE:
@@ -262,14 +268,27 @@ def main():
                 portable=json.loads(payload['report.json'])
                 portable['video_companion']={'archive':companion.name,'files':list(movies)}
                 payload['report.json']=dump(portable)
-            payload['VIDEO_COMPANION.json']=dump({'archive':companion.name,'files':list(movies)})
+            payload['VIDEO_COMPANION.json']=dump({'archive':companion.name,'files':list(movies),'count':len(movies),
+                                                  'archive_sha256':hashlib.sha256(companion.read_bytes()).hexdigest(),'archive_bytes':companion.stat().st_size})
             build(base,payload,tag)
             archives=[companion,base]
+        # verify everything inside the temp folder first, then move both files: a failed run never leaves a mixed pair
+        counts={a.name:verify(a) for a in archives}
+        if len(archives)==2:
+            comp,main_=archives
+            with zipfile.ZipFile(main_) as z: want=set(json.loads(z.read('VIDEO_COMPANION.json'))['files'])
+            with zipfile.ZipFile(comp) as z: have={n for n in z.namelist() if n!='MANIFEST.json'}
+            if want!=have:
+                raise ValueError(f'VIDEO_COMPANION niezgodny z {comp.name}: brak {sorted(want-have)[:5]}, nadmiar {sorted(have-want)[:5]}')
+        elif (out/(name+'_VIDEOS.zip')).exists():
+            os.replace(out/(name+'_VIDEOS.zip'), out/(name+'_VIDEOS.stale.zip'))   # never ship an old companion with a new report
+            print(f'WARN | stare {name}_VIDEOS.zip przeniesione do .stale.zip (raport nie ma już filmów zewnętrznych)')
         for archive in archives:
             final=out/archive.name
             os.replace(archive,final)
-            count=verify(final)
-            print(f'PASS | {final} | {final.stat().st_size} B | {count} plików | CRC, SHA-256, manifest i odnośniki')
+            print(f'PASS | {final} | {final.stat().st_size} B | {counts[archive.name]} plików | CRC, SHA-256, manifest i odnośniki')
+        if len(archives)==2:
+            print(f'PASS | para archiwów | {len(want)} filmów w {archives[0].name} = VIDEO_COMPANION.json')
 
 if __name__=='__main__':
     main()

@@ -1,39 +1,39 @@
 {
- "id": "U10 (propozycja)",
- "title": "Connected Necropolis Vertical Slice",
- "priorities": [
-  "Połączyć 2–3 lokacje GD w loch z grafem progresji",
-  "Drużyna 5 bohaterów przechodzi loch (NavMesh, walka podstawowa)",
-  "DS jako boss w Sali Tronowej z rigiem i fazami"
- ],
- "backlog": [
-  "pozostałe punkty U09 NOT STARTED"
- ],
- "blockers": [],
- "fixes": [
-  "szkło tronu",
-  "emblematy GD3/GD4",
-  "ornament bramy"
- ],
- "workflow": [
-  "buildery scen do Editor/",
-  "automatyczne wideo Play Mode w raporcie"
- ],
- "deps": [
-  "U09-CHR-DS (integracja DSM w sali tronowej)"
- ],
- "deliverables": [
-  "scena vertical slice",
-  "wideo przejścia",
-  "pomiary wydajności 5 i 40 bohaterów"
- ],
- "acceptance": [
-  "przejście bez błędów",
-  "FPS zmierzony",
-  "raport wg standardu"
- ],
- "risks": [
-  "R-01",
-  "R-03"
- ]
+  "id": "U10 (propozycja)",
+  "title": "Connected Necropolis Vertical Slice",
+  "priorities": [
+    "Połączyć 2–3 lokacje GD w loch z grafem progresji",
+    "Drużyna 5 bohaterów przechodzi loch (NavMesh, walka podstawowa)",
+    "DS jako boss w Sali Tronowej z rigiem i fazami"
+  ],
+  "backlog": [
+    "pozostałe punkty U09 NOT STARTED"
+  ],
+  "blockers": [],
+  "fixes": [
+    "szkło tronu",
+    "emblematy GD3/GD4",
+    "ornament bramy"
+  ],
+  "workflow": [
+    "buildery scen do Editor/",
+    "automatyczne wideo Play Mode w raporcie"
+  ],
+  "deps": [
+    "U09-CHR-DS: odbiór artystyczny DSM i intro (ACCEPT_ART właściciela) oraz poprawki GD po checkpoint 19"
+  ],
+  "deliverables": [
+    "scena vertical slice",
+    "wideo przejścia",
+    "pomiary wydajności 5 i 40 bohaterów"
+  ],
+  "acceptance": [
+    "przejście bez błędów",
+    "FPS zmierzony",
+    "raport wg standardu"
+  ],
+  "risks": [
+    "R-01",
+    "R-03"
+  ]
 }
