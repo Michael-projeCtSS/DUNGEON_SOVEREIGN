@@ -1,4 +1,4 @@
-# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 10.12.2026
+# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 11.12.2026
 
 **Agent:** Claude Code (Opus 5.5).
 
@@ -30,10 +30,31 @@
 - `e00a050` (22: GD REVIEW CP021 — wspólny kontroler bohaterów, HeadPosture, korekta skali 35 prefabów, automatyczna naprawa sztywnych stref) + `eb90caf` (dane raportu CP022).
 - `f465b4f` (23: GD REVIEW CP022 — wycofanie wadliwej naprawy głowy i bramka v3, hełm HERO-TANK-B, stawy głowy, dwugłowy ogr, jedno źródło wysokości, profile HeadPosture, raporty LATEST ONLY) + `e774892` (dane raportu CP023).
 - `7f8d25b` (24: GD REVIEW CP023 — modularny wzorzec HERO-TANK-B, ModularOutfit, DS 3 m, ponowny pomiar wysokości, płeć przywódczyń, uczciwy audyt bramki v3) + `db7b9a4` (dane raportu CP024).
+- `f5a230b` (25 cz. 1: przebudowa Mr. Mak — jeden checkpoint = jedna zakładka, panel projektu, biblioteka modeli) + `1c7af69` (25: modularny HERO-TANK-C z niezależnymi częściami, broda i włosy Meshy, hełm chowa włosy, żuchwa LowerFace, LOD, AOC bojowy tanka, audyt 312 klipów, naprawa U05) + `88a98cd`/`9c0e39f` (dane raportu CP025).
 
-**Ostatnia publikacja:** GitHub Reports `U09-CP024` PASS (repo `DUNGEON_SOVEREIGN_REPORTS` PUBLICZNE decyzją właściciela, `LATEST.md`, galeria tylko bieżąca, Release `U09-CP024` z wideo `CP024_MODULAR_TANK_B_states.mp4` + podgląd 480p, REVIEW.zip 26,8 MB / 251 plików, VIDEOS.zip 68,4 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. Pierwsze wywołanie `publish_review` zgłosiło „release not found” przy uploadzie (opóźnienie GitHuba po utworzeniu release); ponowienie PASS.
+**Ostatnia publikacja:** GitHub Reports `U09-CP025` PASS (`LATEST.md`, galeria tylko bieżąca, Release `U09-CP025` z wideo `CP025_MODULAR_TANK_C_states.mp4` + podgląd 480p, REVIEW.zip 26,8 MB / 252 pliki, VIDEOS.zip 71,1 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. Pierwszy przebieg wysłał film CP024 (stare `intel/publish.json` → `key_videos`); poprawione, a dwa zasoby CP024 usunięte z Release CP025 (zostają w Release CP024). **Przy każdym CP aktualizuj `reports/U09/intel/publish.json` (key_videos) i `intel/media.json` (nowe wpisy z `cp`, stare `status: superseded`).**
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
+
+## GD REVIEW CP024 · MODULARNY HERO-TANK-C, ANIMATION FACTORY, MR. MAK (11.12.2026, checkpoint 25)
+- **Dyrektywa:** GD REVIEW CP024 (7,5/10): ModularOutfit przyjęty technicznie, cięty pancerz i broda nie są wzorcem. Nowa kolejność: koncept → niezależne referencje → ciało bazowe → niezależne części → dopasowanie w Blenderze → rig/skin/sockety → animacje → LOD → art review.
+- **HERO-TANK-C MOD** (ART REVIEW REQUIRED; prefab `Prefabs/Characters/Heroes/PF_U09_HERO_TANK_C_MOD`, scena `Scenes/Characters/U09_ModularGate_C.unity` – obie lokalne):
+  - ciało bazowe Meshy (przeszywanica, spodnie, buty) z rigiem: `.local/meshy/heroes/rig/HERO-TANK-C-BASE.fbx`;
+  - części Meshy (napierśnik, taszki, naramienniki, karwasze, rękawice, nagolenniki, trzewiki, broda, włosy) w `.local/u08/mesh/TANKC-*`; hełm z CP023 w `.local/u09/cp025/helm`;
+  - asembler `tools/blender/u09_tankc_assemble.py ... fit|build [ONLY] [SKIP]` (wynik `.local/u09/cp025/tankc`, logi fit/build.log); import i stany `tools/unity/u09/U09MODC.cs` (Import, Lod, Anim, Stills);
+  - broda: skala 1,25 × szerokość żuchwy, otwór ust na Hd.z + 0,23·hl, `drop_light` usuwa szare płaty; włosy: skala per oś, warkocz obrócony do tyłu, `hair_cap` (czepiec skóry);
+  - `ModularOutfit.Piece.hides` – hełm chowa włosy (test EditMode);
+  - **żuchwa = `mixamorig:LowerFace`**: importer Humanoid automatycznie mapował kość „Jaw” i klipy bez krzywych szczęki opuszczały podbródek o 10,29°; po zmianie nazwy 0,00°. Lip-sync budować na LowerFace bez mapowania Humanoid;
+  - włosy/broda bez mapy normalnych (plamy w Unity), Metallic 0, Smoothness 0,22;
+  - LOD: Unity Mesh LOD z importera (LOD0 137 318 → 1 045); ciało pod ModularOutfit traci LOD (jedna podsiatka z LOD0) – do poprawy;
+  - AOC `Animation/U09/AOC_U09_HeroTank_SS.overrideController` (idle, chód, bieg, cios, czar, trafienie, śmierć; klipy miecz+tarcza dla młota – tymczasowo).
+  - **Znane problemy:** sylwetka mniej masywna niż B i inna twarz (decyzja właściciela), ząbki czepca przy uszach, szczelina bokobrodów.
+- **Animation Factory:** `tools/unity/u09/U09AnimQA.cs` + `tools/anim_factory/qa_report.py` → `reports/U09/data/anim_qa/` – 312 klipów: PASS 274 / WARN 36 / FAIL 2.
+- **U05 flaky naprawiony:** `PartyRunner` ustawia `Time.maximumDeltaTime = 0,1 / timeScale` w trakcie wyprawy (limit dotyczy czasu nieskalowanego); test nekropolii 180 s; diagnoza `reports/U09/data/qa/U05_flaky_diagnosis.json`.
+- **Mr. Mak:** jedna zakładka na checkpoint, panel projektu `reports/overview`, biblioteka modeli (`reports/catalog`, rendery `U09CAT.cs`; z argumentem `only` zapisuje `tech_partial.json` – scal ręcznie do `tech.json`, format jedna linia na model).
+- **Meshy:** CP025 180 kredytów, saldo 362 (get_balance 11.12.2026), rejestr zgodny.
+- **Testy:** EditMode 128/128, PlayMode 7/7, konsola 0 błędów.
+- **Koszt:** CP025 ≈ 172,83 PLN hipotetycznej wartości tokenów; faktyczny dodatkowy koszt API 0 PLN; kumulatywnie 2493,10 PLN.
 
 ## NOCNA PRODUKCJA MESHY (10.12.2026, checkpointy 16–18)
 - **Zakres:** Meshy Premium przez MCP w ramach kredytów subskrypcji (bez doładowań, bez płatnego API poza abonamentem). Każde zadanie trafia do `reports/U09/data/meshy/meshy_ledger.jsonl`.
@@ -340,15 +361,14 @@
   - nic z tego nie jest jeszcze zacommitowane w Unity (prefaby i kontrolery QG).
 - **Historyczne (stan sprzed checkpointu 16):** DSN v1 i DS V4 zarchiwizowane decyzją właściciela; ich decyzje nie są już otwarte.
 
-## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 24, 10.12.2026)
-0. **Po GD REVIEW CP023 (P0 dalej):**
-   - HERO-TANK-B MOD: dopasowanie hełmu do głowy MOD, właściwa siatka brody, szczelina naramiennik–kołnierz, płetwy kołnierza, LOD; broń przez `WeaponGrip` zamiast osadzenia statycznego;
-   - 13 głów odrzuconych przez bramkę v3: wagi żuchwy (obojczyki → Head/Neck) w Blenderze; lip-sync na kości Jaw (wdrożenie, nie tylko standard);
-   - biblioteki animacji per archetyp/rasa/klasa/broń (AnimatorOverrideController na bazie `AC_U09_Hero_Shared`), tylko zweryfikowane klipy;
-   - pipeline modularny (`u09_modular_hero.py` + `U09MOD.cs`) dla kolejnych bohaterów i przywódców; brody LDR-DWARF, korony LDR-*, hełmy elit;
-   - pomiar bez hełmu dla CRYPT i elit (ESTIMATE);
-   - audyt i przebudowa baz ras (obie płcie), najpierw kilka ras;
-   - `AC_Library`: idle `Swim_Idle_Loop` do poprawy.
+## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 25, 11.12.2026)
+0. **Po GD REVIEW CP024 (P0 dalej):**
+   - HERO-TANK-C MOD po ocenie właściciela: masa sylwetki i twarz B (ew. przeniesienie części na ciało B), krawędzie czepca włosów, bokobrody, LOD ciała w ModularOutfit, biblioteka animacji młota;
+   - 13 głów odrzuconych przez bramkę v3 + lip-sync na kości LowerFace (nie „Jaw” – auto-mapowanie Humanoid);
+   - naprawa klipów WARN/FAIL z audytu (`reports/U09/data/anim_qa/anim_qa.csv`), biblioteki per archetyp/broń;
+   - pipeline `u09_tankc_assemble.py` + `U09MODC.cs` dla kolejnych klas, ras i przywódców; korony, hełmy, szaty i peleryny jako osobne siatki;
+   - połączona nekropolia (Plac → Brama → Wielka Hala → Most → Ossuarium → Krypta → Sala Tronowa) wg `.local/referencyjne_obrazy_utworzone`;
+   - vertical slice: 5 autonomicznych bohaterów, aggro, leczenie, cooldowny, elity i boss, śmierć i retry, łup.
 1. **DSM:** czeka na ocenę właściciela/GD (peleryna r3, ACCEPT/REJECT animacji, intro v5, decyzja o biegu). Ewentualnie: rozkloszowanie peleryny po biegu/HeavyStrike, puszczenie ostrza przy śmierci, LOD1–3.
 2. **P1:**
    - Void Lord i Crypt Lords z indywidualnym wyposażeniem i szatami Cloth;
