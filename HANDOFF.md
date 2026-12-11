@@ -31,10 +31,32 @@
 - `f465b4f` (23: GD REVIEW CP022 — wycofanie wadliwej naprawy głowy i bramka v3, hełm HERO-TANK-B, stawy głowy, dwugłowy ogr, jedno źródło wysokości, profile HeadPosture, raporty LATEST ONLY) + `e774892` (dane raportu CP023).
 - `7f8d25b` (24: GD REVIEW CP023 — modularny wzorzec HERO-TANK-B, ModularOutfit, DS 3 m, ponowny pomiar wysokości, płeć przywódczyń, uczciwy audyt bramki v3) + `db7b9a4` (dane raportu CP024).
 - `f5a230b` (25 cz. 1: przebudowa Mr. Mak — jeden checkpoint = jedna zakładka, panel projektu, biblioteka modeli) + `1c7af69` (25: modularny HERO-TANK-C z niezależnymi częściami, broda i włosy Meshy, hełm chowa włosy, żuchwa LowerFace, LOD, AOC bojowy tanka, audyt 312 klipów, naprawa U05) + `88a98cd`/`9c0e39f` (dane raportu CP025).
+- `1239128` (26: GD REVIEW CP025 — pierwszy vertical slice: 5 autonomicznych bohaterów w połączonej nekropolii, zagrożenie/leczenie/przerwania, fazy bossów, wola Władcy, łup; krasnolud C z masą B, metal, LOD ciała w ModularOutfit, profil młota, strażnik klipów) + `36400f6` (dane raportu CP026).
 
-**Ostatnia publikacja:** GitHub Reports `U09-CP025` PASS (`LATEST.md`, galeria tylko bieżąca, Release `U09-CP025` z wideo `CP025_MODULAR_TANK_C_states.mp4` + podgląd 480p, REVIEW.zip 26,8 MB / 252 pliki, VIDEOS.zip 71,1 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. Pierwszy przebieg wysłał film CP024 (stare `intel/publish.json` → `key_videos`); poprawione, a dwa zasoby CP024 usunięte z Release CP025 (zostają w Release CP024). **Przy każdym CP aktualizuj `reports/U09/intel/publish.json` (key_videos) i `intel/media.json` (nowe wpisy z `cp`, stare `status: superseded`).**
+**Ostatnia publikacja:** GitHub Reports `U09-CP026` PASS (`LATEST.md`, galeria bieżąca, Release `U09-CP026` z filmami `CP026_VERTICAL_SLICE_x3.mp4` i `CP026_TANK_C_STATES.mp4` + podglądy 480p, REVIEW.zip 27,3 MB / 251 plików, VIDEOS.zip 115,9 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. **Przy każdym CP aktualizuj `reports/U09/intel/publish.json` (key_videos) i `intel/media.json` (nowe wpisy z `cp`, stare `status: superseded`); slice i mechaniki idą do pola `gameplay` w `latest.json` (sekcja Gameplay w Mr. Mak).**
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
+
+## GD REVIEW CP025 · VERTICAL SLICE, KRASNOLUD C → B, MATERIAŁY, ANIMATION FACTORY (11.12.2026, checkpoint 26)
+- **Dyrektywa:** GD REVIEW CP025 (7/10): produkcja równoległa (CHARACTER / WORLD / GAMEPLAY), pierwszy reprezentatywny vertical slice, krasnolud C bliżej masy i twarzy B bez nowego „D”, mniej wydatków Meshy (CP026: 0 kredytów, saldo 362), bez dokupowania kredytów.
+- **Vertical slice „Nekropolia”** (Architekt → przycisk „Vertical slice”, scena `U05_DungeonArchitect`):
+  - układ `ArchitectDemoLayouts.VerticalSlice` – 10 połączonych pomieszczeń, blokady: dźwignia `gate_open`, Ossuarium, pieczęć, pokonanie Pana Kości;
+  - `Scripts/Runtime/Combat/CombatSim.cs` (deterministyczny, Dt 0,1 s): zagrożenie (mnożnik tanka 4,5, prowokacja), mana uzdrowicielki, przerwania, uniki przed telegrafami, fazy, wściekłość po 150 s, przywołania, wola Władcy (budżet wyprawy 3: posiłki / wzmocnienie / pułapka);
+  - `PartyExpedition.cs`: drużyna 5 (Borin, Alda, Kesh, Sylwen, Ilmar), łup need-before-greed (moc +1,2 %, HP +1 % na ilvl), porażka → odpoczynek → powtórka (maks. 3, reakcje +0,14);
+  - `Architect/View/EncounterView.cs` – walka w Play Mode, telegrafy półprzezroczyste, HUD (boss z paskiem rzucania, drużyna z maną, panel Władcy, dziennik); `PartyRunner.simulateCombat`, bohaterowie slice = prefaby U09 (TANK_C_MOD, HEALER, ROGUE, HUNTER, MAGE);
+  - nagranie: `tools/unity/u09/U09SlicePlay.cs` (`Open`, `Record(outDir, timeScale)`), wynik Cleared 211,7 s, deterministyczne;
+  - testy: `Tests/EditMode/U09CombatTests.cs` (6).
+- **Krasnolud C:**
+  - masa B: `u09_tankc_assemble.py` krok `apply_mass` (zmienna `MASS`, użyto 1,5 → maks. 4,2 cm; głowa/dłonie/stopy bez zmian); wynik `.local/u09/cp026/tankc`, `U09MODC.Src` wskazuje cp026;
+  - metal: `tools/art/u09_metal_wear.py <dir> T_HERO_TANK_C_` (idempotentny, oryginały `*_orig.png`; dla hełmu/naramienników szacowana maska metalu) – uruchamiać po każdym buildzie asemblera, przed `U09MODC.Import`;
+  - `ModularOutfit` zachowuje wszystkie poziomy Mesh LOD ciała (`BodyLodCount`, test EditMode);
+  - atak młotem: `U09HammerProfile.cs` → `reports/U09/data/anim_qa/profile_hammer_shield.json` (wybrany „sword and shield slash (4)”, OVERHEAD, PASS; combo unosi tarczę – do oceny);
+  - wspólny kontroler: bieg `UAL_Jog_Fwd_Loop` (WARN) → `Jog_Fwd_Loop` z UAL1_Standard (PASS); osierocony override tanka naprawiony (`U09AocJogFix.cs`), mapowanie w `U09MODC.TankClips`;
+  - strażnik klipów `U09AnimGuard.cs` → `controller_guard.json`: 51 kontrolerów, 0 FAIL, 8 WARN (DS/DSM/QG – cudze lub do naprawy klipów).
+- **Koszt renderowania:** `U09Perf.cs` → `reports/U09/data/perf/CP026_tank_c_crowd.json` (ok. 70 draw calli i 0,77 mln trójkątów z cieniami na postać; 40 postaci 25,6 ms w edytorze) → potrzebny atlas materiałów.
+- **Standard:** `docs/HAIR_BEARD_FITTING_STANDARD.md` (punkty charakterystyczne, procedura, progi odbioru; stan wdrożenia).
+- **Testy:** EditMode 135/135, PlayMode 7/7, konsola 0 błędów.
+- **Koszt:** CP026 ≈ 68,87 PLN hipotetycznej wartości tokenów; faktyczny dodatkowy koszt API 0 PLN; kumulatywnie 2561,97 PLN; Meshy 0 kredytów (saldo 362).
 
 ## GD REVIEW CP024 · MODULARNY HERO-TANK-C, ANIMATION FACTORY, MR. MAK (11.12.2026, checkpoint 25)
 - **Dyrektywa:** GD REVIEW CP024 (7,5/10): ModularOutfit przyjęty technicznie, cięty pancerz i broda nie są wzorcem. Nowa kolejność: koncept → niezależne referencje → ciało bazowe → niezależne części → dopasowanie w Blenderze → rig/skin/sockety → animacje → LOD → art review.
@@ -361,14 +383,13 @@
   - nic z tego nie jest jeszcze zacommitowane w Unity (prefaby i kontrolery QG).
 - **Historyczne (stan sprzed checkpointu 16):** DSN v1 i DS V4 zarchiwizowane decyzją właściciela; ich decyzje nie są już otwarte.
 
-## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 25, 11.12.2026)
-0. **Po GD REVIEW CP024 (P0 dalej):**
-   - HERO-TANK-C MOD po ocenie właściciela: masa sylwetki i twarz B (ew. przeniesienie części na ciało B), krawędzie czepca włosów, bokobrody, LOD ciała w ModularOutfit, biblioteka animacji młota;
-   - 13 głów odrzuconych przez bramkę v3 + lip-sync na kości LowerFace (nie „Jaw” – auto-mapowanie Humanoid);
-   - naprawa klipów WARN/FAIL z audytu (`reports/U09/data/anim_qa/anim_qa.csv`), biblioteki per archetyp/broń;
-   - pipeline `u09_tankc_assemble.py` + `U09MODC.cs` dla kolejnych klas, ras i przywódców; korony, hełmy, szaty i peleryny jako osobne siatki;
-   - połączona nekropolia (Plac → Brama → Wielka Hala → Most → Ossuarium → Krypta → Sala Tronowa) wg `.local/referencyjne_obrazy_utworzone`;
-   - vertical slice: 5 autonomicznych bohaterów, aggro, leczenie, cooldowny, elity i boss, śmierć i retry, łup.
+## BIEŻĄCE NASTĘPNE KROKI (po checkpoint 26, 11.12.2026)
+0. **Po GD REVIEW CP025 (każdy CP: postać + świat + rozgrywka równolegle):**
+   - slice: dedykowani przeciwnicy nekropolii (moby, elity, bossowie z biblioteki), ręczne decyzje Władcy w nagraniu, dźwięk walki, kamera reżyserowana; pomiar w buildzie;
+   - krasnolud C: twarz B i krótsze nogi lokalnie (Blender), czepiec/ucho/bokobrody wg `docs/HAIR_BEARD_FITTING_STANDARD.md` z pomiarami do `fit.json`, atlas materiałów 17 → 3 i LOD cieni;
+   - klipy młota (Blender) i profile animacji per rasa/klasa/broń; naprawa 8 użyć klipów WARN;
+   - 13 głów odrzuconych przez bramkę v3 + lip-sync na kości LowerFace; mimika i oczy;
+   - świat: monumentalna architektura nekropolii, posągi, ornamenty, flora/fauna z atlasów; bazy ras obu płci, 9 klas, Crypt Lords, przywódcy.
 1. **DSM:** czeka na ocenę właściciela/GD (peleryna r3, ACCEPT/REJECT animacji, intro v5, decyzja o biegu). Ewentualnie: rozkloszowanie peleryny po biegu/HeavyStrike, puszczenie ostrza przy śmierci, LOD1–3.
 2. **P1:**
    - Void Lord i Crypt Lords z indywidualnym wyposażeniem i szatami Cloth;
