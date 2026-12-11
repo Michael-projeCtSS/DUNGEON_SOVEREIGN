@@ -1,0 +1,186 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP025",
+ "generated_utc": "2026-12-11T14:37:38+00:00",
+ "title": "Krasnolud modularny C: niezależne części, broda i włosy",
+ "date": "2026-12-11",
+ "goal": "Zastosować nowy pipeline GD CP024 do wzorcowego krasnoluda: czyste ciało bazowe, każda część zbroi, broda i włosy jako niezależne modele dopasowane w Blenderze, hełm zgodny z nową głową, LOD, animacje bojowe; przegląd biblioteki animacji; przebudowa Mr. Mak.",
+ "sections": [
+  "overview",
+  "content",
+  "improvements",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 128/128 · PlayMode 7/7",
+ "cp_cost_pln": 172.83,
+ "commits": [
+  {
+   "hash": "1c7af69",
+   "subject": "U09 checkpoint 25: modular HERO-TANK-C pipeline (independent Meshy parts, beard, hair), helmet hides hair, LowerFace jaw fix, LOD, tank combat AOC, Animation Factory QA of 312 clips, U05 flaky fix"
+  },
+  {
+   "hash": "f5a230b",
+   "subject": "U09 CP025 (part 1): Mr. Mak redesign - one checkpoint = one tab, project overview, visual model catalogue; ModularOutfit readable-body fix"
+  },
+  {
+   "hash": "591d56b",
+   "subject": "U09 CP024: handoff and publication record"
+  },
+  {
+   "hash": "db7b9a4",
+   "subject": "U09 CP024: report data (modular HERO-TANK-B, three states, DS 3 m, heights SSOT re-measure, gate v3 audit, tests, costs, history)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP025",
+  "previous": "CP024",
+  "date": "2026-12-11",
+  "title": "Krasnolud modularny C: niezależne części, broda i włosy",
+  "goal": "Zastosować nowy pipeline GD CP024 do wzorcowego krasnoluda: czyste ciało bazowe, każda część zbroi, broda i włosy jako niezależne modele dopasowane w Blenderze, hełm zgodny z nową głową, LOD, animacje bojowe; przegląd biblioteki animacji; przebudowa Mr. Mak.",
+  "highlights": [
+   "HERO-TANK-C MOD: nowe ciało bazowe (przeszywanica, spodnie, buty) i 13 niezależnych części zbroi, każda wygenerowana osobno i dopasowana w Blenderze",
+   "Prawdziwa broda (wąs, warkocz, otwór ust) i włosy z warkoczem jako osobne siatki; hełm dopasowany do nowej głowy i chowa włosy",
+   "Kość żuchwy przemianowana na LowerFace: importer Humanoid sam mapował „Jaw” i opuszczał podbródek o 10,29° – teraz 0,00°",
+   "Unity Mesh LOD na częściach i hełmie (LOD0 137 318 → najniższy 1 045 trójkątów); kontroler bojowy tanka: idle, chód, bieg, cios, czar, trafienie, śmierć",
+   "Animation Factory: audyt 312 klipów Humanoid – PASS 274 / WARN 36 / FAIL 2",
+   "Niestabilny test U05 zdiagnozowany i naprawiony (krok symulacji zależny od FPS przy przyspieszeniu ×5)",
+   "Mr. Mak: jeden checkpoint = jedna zakładka, panel projektu i wizualna biblioteka modeli"
+  ],
+  "done": [
+   "Nowe ciało bazowe HERO-TANK-C (Meshy obraz → model → rig) w średniowiecznej odzieży bazowej: przeszywanica, spodnie, buty",
+   "Niezależne części: napierśnik, taszki, 2 naramienniki, 2 karwasze, 2 rękawice, 2 nagolenniki, 2 trzewiki – osobne referencje i modele, dopasowanie w Blenderze (tools/blender/u09_tankc_assemble.py)",
+   "Broda Meshy z wąsem, warkoczem i otworem ust osadzona na zmierzonej linii ust; usunięto 433 szare płaty boczne i ściany wewnątrz głowy",
+   "Włosy Meshy z warkoczem z tyłu, dopasowane per oś do czaszki, z czepcem skóry pod spodem (bez łysych plam)",
+   "Hełm dopasowany do nowej głowy; ModularOutfit.hides – włosy chowane, gdy hełm jest założony (test EditMode)",
+   "Rękawice sztywne na dłoni, mankiet łączony z przedramieniem; maska ciała nie ukrywa palców",
+   "Kość żuchwy LowerFace (0,00° odchyłki w klipach bez krzywych szczęki); kości oczu bez automatycznego mapowania",
+   "Unity Mesh LOD dla wszystkich części i hełmu; pomiar trójkątów ciała widocznego: bez zbroi 62 128 / częściowy 45 444 / pełny 37 134",
+   "Kontroler AOC_U09_HeroTank_SS: 7 stanów bojowych, wszystkie PASS w audycie animacji",
+   "Animation Factory: U09AnimQA.cs + qa_report.py – klasyfikacja 312 klipów (rasa/anatomia, klasa, broń, lokomocja, walka, społeczne) i kontrola stóp, kolan, bioder, głowy, chwytu, pętli",
+   "U05 flaky: sonda przy 60/12/6 FPS, przyczyna i poprawka w PartyRunner (limit kroku czasu gry), 3/3 Cleared",
+   "Mr. Mak przebudowany: zakładka na checkpoint (≤ 6 sekcji), panel projektu, biblioteka modeli z renderami Unity przód/bok/tył/3/4",
+   "Rozbieżność salda Meshy wyjaśniona: rejestr zgodny z get_balance (542 → 362)"
+  ],
+  "new_media": [
+   "CP025_MODULAR_TANK_C_states.mp4 – Play Mode: chód, bieg, cios, czar, trafienie, zmiana części na żywo, śmierć",
+   "HERO-TANK-C MOD: trzy stany wyposażenia (przód, tył, 3/4) i zbliżenia głowy",
+   "BEFORE/AFTER: HERO-TANK-B MOD (CP024) vs HERO-TANK-C MOD (CP025)",
+   "Blender: stany i pozy akcji wzorca C",
+   "Biblioteka modeli: rendery 1200×1600 przód/bok/tył/3/4 ustawione względem twarzy"
+  ],
+  "fixed": [
+   "Broda i włosy wycinane z siatki ciała (CP024) → niezależne siatki",
+   "Opadający podbródek i broda w animacjach (automatyczne mapowanie Jaw przez importer Humanoid)",
+   "Włosy przebijające hełm",
+   "Rękawica szarpana przez zaciśniętą pięść (wagi palców) i dziury maski na palcach",
+   "Szara broda w Unity (płaty boczne źródła) i plamista fryzura (mapa normalnych obrazu)",
+   "Maski ciała nie działały dla części z sufiksem Blendera „.001”",
+   "Niestabilny test PlayMode U05 (TIMEOUT przy niskim FPS)",
+   "Saldo Meshy w raporcie niezgodne z kontem"
+  ],
+  "temporary": [
+   "Klipy Mixamo „miecz i tarcza” użyte dla młota – docelowo biblioteka animacji młota",
+   "Ciało pod ModularOutfit bez LOD (przebudowa jednej podsiatki z LOD0); części i hełm mają LOD",
+   "Scena U09_ModularGate_C i prefab tylko lokalnie (assety Meshy poza repozytorium publicznym)"
+  ],
+  "new_problems": [
+   "Sylwetka C mniej masywna niż HERO-TANK-B, twarz inna (nowe ciało bazowe) – wymaga decyzji właściciela",
+   "Drobne ząbki krawędzi czepca włosów przy uszach i skroniach",
+   "Szczelina między bokobrodem a policzkiem",
+   "Audyt animacji: 31 klipów ze stopą pod podłogą, 7 z odwróconym kolanem, 6 z problemem chwytu, 2 FAIL (lokomocja)"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Ocena HERO-TANK-C MOD (ART REVIEW REQUIRED): czy nowe ciało bazowe może zastąpić twarz i proporcje HERO-TANK-B, czy przenieść części na masywniejsze ciało B",
+   "Akceptacja kierunku brody i włosów jako niezależnych siatek przed powieleniem na inne rasy",
+   "ACCEPT_ART należy wyłącznie do właściciela"
+  ],
+  "next": [
+   "Poprawki wzorca C po ocenie: masa sylwetki/twarz B, krawędzie czepca, bokobrody, LOD ciała w ModularOutfit",
+   "13 odrzuconych głów i lip-sync na kości LowerFace",
+   "Biblioteki animacji młota i naprawa klipów WARN/FAIL z audytu",
+   "Nekropolia połączona (Plac → Brama → Wielka Hala → Most → Ossuarium → Krypta → Sala Tronowa) i vertical slice drużyny 5 bohaterów"
+  ],
+  "cost_note": "CP025 ≈ 172,83 PLN hipotetycznej wartości tokenów (2493,10 − 2320,27); faktyczny dodatkowy koszt API 0 PLN; Meshy: 180 kredytów (referencje części 9×9, ciało bazowe 30 + rig 6, naramiennik 15, broda 15, włosy 2×9 + 15), saldo 362 (zweryfikowane get_balance 11.12.2026)",
+  "meshy": "180 kredytów · saldo 362",
+  "content": [
+   {
+    "title": "HERO-TANK-C MOD · trzy stany wyposażenia",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "To samo ciało i szkielet: bez zbroi | część zbroi | pełny zestaw z hełmem, młotem i tarczą. Ta sama kamera i światło. Wszystkie części, broda i włosy to niezależne siatki.",
+    "issues": "Sylwetka mniej masywna niż B i inna twarz; ząbki czepca włosów przy uszach; szczelina bokobrodów; klipy miecza dla młota.",
+    "images": [
+     "reports/U09/review/modular_c/CP025_MODULAR_TANK_C_three_states.jpg",
+     "reports/U09/review/modular_c/states_front.png",
+     "reports/U09/review/modular_c/states_back.png",
+     "reports/U09/review/modular_c/states_q3.png"
+    ],
+    "video": "reports/U09/review/modular_c/CP025_MODULAR_TANK_C_states.mp4",
+    "video_title": "Play Mode: chód, bieg, cios, czar, trafienie, zmiana części na żywo, śmierć"
+   },
+   {
+    "title": "Głowa: broda, włosy, hełm",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Zbliżenia przód, 3/4 i bok w trzech stanach. Broda z wąsem, warkoczem i otworem ust; włosy z warkoczem; hełm chowa włosy.",
+    "images": [
+     "reports/U09/review/modular_c/CP025_TANK_C_head_closeups.jpg"
+    ]
+   },
+   {
+    "title": "Blender: stany i pozy akcji",
+    "status": "WORK IN PROGRESS",
+    "desc": "Dopasowanie części w Blenderze przed eksportem do Unity.",
+    "images": [
+     "reports/U09/review/modular_c/CP025_TANK_C_blender_states.jpg",
+     "reports/U09/review/modular_c/CP025_TANK_C_blender_action.jpg"
+    ]
+   }
+  ],
+  "improvements": [
+   {
+    "title": "HERO-TANK-B MOD → HERO-TANK-C MOD",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "BEFORE: pancerz i broda wycięte z modelu zrośniętego (CP024). AFTER: niezależne części, broda i włosy (CP025).",
+    "images": [
+     "reports/U09/review/modular_c/CP025_TANK_B_vs_C_BEFORE_AFTER.jpg"
+    ]
+   }
+  ],
+  "progress": [
+   {
+    "task": "Wzorcowy krasnolud modularny (P0)",
+    "pct": 65,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "Separacja wyposażenia pozostałych postaci",
+    "pct": 10,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "13 odrzuconych głów + lip-sync",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "Animation Factory (audyt i biblioteki per archetyp)",
+    "pct": 35,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "Vertical slice rozgrywki (drużyna 5)",
+    "pct": 10,
+    "status": "NOT STARTED"
+   }
+  ],
+  "tests_note": "Pełny test-unity: EditMode 128/128, PlayMode 7/7, konsola 0 błędów, kompilacja PASS. Niestabilny test U05 naprawiony (przyczyna zmierzona przy 60/12/6 FPS).",
+  "tech": [
+   "HERO-TANK-C MOD: 140 662 trójkątów, 69 kości, 17 materiałów, 13 części; LOD0 137 318 → najniższy 1 045",
+   "Awatar Humanoid 52 kości; żuchwa LowerFace poza mapowaniem (0,00°)",
+   "Pipeline: tools/blender/u09_tankc_assemble.py → AgentScripts U09MODC.cs (kopia tools/unity/u09/U09MODC.cs)",
+   "Audyt animacji: reports/U09/data/anim_qa/anim_qa.csv (tools/unity/u09/U09AnimQA.cs, tools/anim_factory/qa_report.py)",
+   "U05: Time.maximumDeltaTime = 0,1 s / timeScale w trakcie wyprawy (reports/U09/data/qa/U05_flaky_diagnosis.json)"
+  ]
+ }
+}

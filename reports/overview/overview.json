@@ -1,23 +1,24 @@
 {
- "generated_utc": "2026-12-10T23:44:18+00:00",
+ "generated_utc": "2026-12-11T14:37:38+00:00",
  "sprint": "U09",
- "checkpoint": "CP024",
+ "checkpoint": "CP025",
  "kpis": {
   "Sprint": "U09 · w toku",
-  "Checkpoint": "CP024",
+  "Checkpoint": "CP025",
   "Testy": "EditMode 128/128 · PlayMode 7/7",
-  "Koszt projektu (hipotetyczny)": "2 320.27 PLN",
+  "Koszt projektu (hipotetyczny)": "2 493.10 PLN",
   "Faktyczny koszt API": "0.00 PLN",
-  "Meshy · saldo kredytów": 542,
-  "Modele w bibliotece": 37
+  "Meshy · saldo kredytów": 362,
+  "Modele w bibliotece": 38
  },
  "status_counts": {
-  "WORK IN PROGRESS": 3,
-  "LEGACY": 2,
+  "ART REVIEW REQUIRED": 29,
+  "LEGACY": 3,
   "PLACEHOLDER": 4,
-  "ART REVIEW REQUIRED": 28
+  "WORK IN PROGRESS": 2
  },
  "items": [
+  "HERO-TANK-C-MOD",
   "HERO-TANK-B-MOD",
   "HERO-TANK-B",
   "HERO-TANK",
