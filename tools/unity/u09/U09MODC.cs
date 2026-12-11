@@ -11,7 +11,7 @@ public static class U09MODC {
   const string Out = Pf + "PF_U09_HERO_TANK_C_MOD.prefab", Ref = Pf + "PF_U09_HERO_TANK_B.prefab";
   const string Ctrl = "Assets/DungeonSovereign/Animation/U09/AC_U09_Hero_Shared.controller";
   static string Root => Path.GetFullPath(Path.Combine(Application.dataPath, "../../.."));
-  static string Src => Root + "/.local/u09/cp025/tankc/";
+  static string Src => Root + "/.local/u09/cp026/tankc/";
   static readonly string[] HF = { "Thumb", "Index", "Middle", "Ring", "Little" }, MF = { "Thumb", "Index", "Middle", "Ring", "Pinky" }, PH = { "Proximal", "Intermediate", "Distal" };
   static HumanBone HB(string h, string b) => new HumanBone { humanName = h, boneName = P + b, limit = new HumanLimit { useDefaultValues = true } };
   static List<HumanBone> Map() {
@@ -210,8 +210,8 @@ public static class U09MODC {
   const string Aoc = "Assets/DungeonSovereign/Animation/U09/AOC_U09_HeroTank_SS.overrideController";
   const string SS = "Assets/DungeonSovereign/Art/Animation/Library/Mixamo/Pro Sword and Shield Pack/";
   public static readonly Dictionary<string, string> TankClips = new() {
-    {"UAL_Idle_Loop", "sword and shield idle"}, {"UAL_Walk_Loop", "sword and shield walk"}, {"UAL_Jog_Fwd_Loop", "sword and shield run (2)"},
-    {"UAL_Sword_Regular_A", "sword and shield slash"}, {"UAL_Spell_Simple_Shoot", "sword and shield casting"},
+    {"UAL_Idle_Loop", "sword and shield idle"}, {"UAL_Walk_Loop", "sword and shield walk"}, {"UAL_Jog_Fwd_Loop", "sword and shield run (2)"}, {"Armature|Jog_Fwd_Loop", "sword and shield run (2)"},
+    {"UAL_Sword_Regular_A", "sword and shield slash (4)"}, {"UAL_Spell_Simple_Shoot", "sword and shield casting"},
     {"UAL_Hit_Chest", "sword and shield impact"}, {"UAL_Death01", "sword and shield death"} };
   public static string Anim() {
     var baseC = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(Ctrl);
@@ -286,7 +286,7 @@ public static class U09MODC {
     return ReviewDir + "\n" + string.Join("\n", info);
   }
   public static readonly (string st, float len, float speed)[] Seq = {
-    ("Locomotion", 2.0f, 0f), ("Locomotion", 3.0f, 1.6f), ("Locomotion", 2.0f, 4.5f), ("Locomotion", 1.0f, 0f), ("Attack", 2.2f, 0f), ("Cast", 2.4f, 0f), ("Hit", 1.4f, 0f), ("Locomotion", 4.0f, 0f), ("Death", 3.0f, 0f) };
+    ("Locomotion", 2.0f, 0f), ("Locomotion", 3.0f, 1.6f), ("Locomotion", 2.0f, 4.5f), ("Locomotion", 1.0f, 0f), ("Attack", 2.6f, 0f), ("Cast", 2.4f, 0f), ("Hit", 1.4f, 0f), ("Locomotion", 4.0f, 0f), ("Death", 3.0f, 0f) };
   public static string Record(string outDir, int w, int h) {
     if (!Application.isPlaying) return "not in Play Mode";
     var os = Object.FindObjectsByType<ModularOutfit>().OrderBy(o => o.transform.position.x).ToList();

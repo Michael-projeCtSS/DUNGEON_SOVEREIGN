@@ -1,6 +1,6 @@
 {
  "schema": "ds.costs.v1",
- "generated_utc": "2026-12-11T01:13:19+00:00",
+ "generated_utc": "2026-12-11T16:15:08+00:00",
  "definitions": {
   "total_tokens": "input_uncached + cache_write_5m + cache_write_1h + cache_read + output (reasoning is inside output)",
   "hypothetical": "value of the logged tokens at public list API prices; NOT money paid",
@@ -42,9 +42,9 @@
    "source": "NBP tabela A, https://api.nbp.pl/api/exchangerates/rates/a/usd/",
    "rule": "kurs średni z dnia żądania lub ostatniej publikacji przed nim",
    "latest": {
-    "date": "2026-12-10",
-    "mid": 4.0965,
-    "table": "240/A/NBP/2026"
+    "date": "2026-12-11",
+    "mid": 4.1325,
+    "table": "241/A/NBP/2026"
    }
   }
  },
@@ -473,22 +473,22 @@
    "sprint": "U09",
    "agent": "claude-code",
    "model": "claude-opus-5-5",
-   "requests": 3650,
+   "requests": 3843,
    "sessions": 1,
-   "input_uncached": 7498,
+   "input_uncached": 7886,
    "cache_write_5m": 0,
-   "cache_write_1h": 10475537,
-   "cache_read": 842981252,
-   "output": 3647030,
-   "of_which_reasoning": 1116135,
-   "total_tokens": 857111317,
+   "cache_write_1h": 11031414,
+   "cache_read": 883981224,
+   "output": 3836797,
+   "of_which_reasoning": 1164244,
+   "total_tokens": 898857321,
    "web_searches": 0,
-   "hypothetical_usd": 325.37,
-   "hypothetical_pln": 1332.79,
-   "cumulative_project_pln": 2493.1,
+   "hypothetical_usd": 341.82,
+   "hypothetical_pln": 1401.67,
+   "cumulative_project_pln": 2561.97,
    "unpriced_requests": 0,
    "first_utc": "2026-12-09T09:40:00+00:00",
-   "last_utc": "2026-12-11T01:13:12+00:00"
+   "last_utc": "2026-12-11T16:13:57+00:00"
   }
  ],
  "per_sprint_pln": {
@@ -507,9 +507,9 @@
   "U06": 46.42,
   "U07": 118.56,
   "U08": 171.91,
-  "U09": 1332.81
+  "U09": 1401.69
  },
- "total_hypothetical_pln": 2493.1,
+ "total_hypothetical_pln": 2561.97,
  "actual_additional_api_pln": 0.0,
  "subscriptions": "NOT PROVIDED (właściciel nie podał kosztów abonamentów). Plan Codex odczytany z logu: plus",
  "generations": {

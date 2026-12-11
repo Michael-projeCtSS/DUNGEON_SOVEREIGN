@@ -1,0 +1,77 @@
+{
+ "tool": "tools/art/u09_metal_wear.py",
+ "parts": [
+  {
+   "part": "BRACER",
+   "estimated_metal_mask": false,
+   "metal_fraction": 0.238,
+   "smoothness_metal_before": 0.641,
+   "smoothness_metal_after": 0.376,
+   "smoothness_other_before": 0.642,
+   "smoothness_other_after": 0.286
+  },
+  {
+   "part": "CUIRASS",
+   "estimated_metal_mask": false,
+   "metal_fraction": 0.298,
+   "smoothness_metal_before": 0.597,
+   "smoothness_metal_after": 0.346,
+   "smoothness_other_before": 0.595,
+   "smoothness_other_after": 0.293
+  },
+  {
+   "part": "FAULD",
+   "estimated_metal_mask": false,
+   "metal_fraction": 0.538,
+   "smoothness_metal_before": 0.616,
+   "smoothness_metal_after": 0.368,
+   "smoothness_other_before": 0.539,
+   "smoothness_other_after": 0.303
+  },
+  {
+   "part": "GAUNTLET",
+   "estimated_metal_mask": false,
+   "metal_fraction": 0.223,
+   "smoothness_metal_before": 0.524,
+   "smoothness_metal_after": 0.355,
+   "smoothness_other_before": 0.532,
+   "smoothness_other_after": 0.307
+  },
+  {
+   "part": "GREAVE",
+   "estimated_metal_mask": false,
+   "metal_fraction": 0.473,
+   "smoothness_metal_before": 0.741,
+   "smoothness_metal_after": 0.356,
+   "smoothness_other_before": 0.662,
+   "smoothness_other_after": 0.315
+  },
+  {
+   "part": "HELM",
+   "estimated_metal_mask": true,
+   "metal_fraction": 0.454,
+   "smoothness_metal_before": null,
+   "smoothness_metal_after": 0.336,
+   "smoothness_other_before": null,
+   "smoothness_other_after": 0.292
+  },
+  {
+   "part": "PAULDRON",
+   "estimated_metal_mask": true,
+   "metal_fraction": 0.28,
+   "smoothness_metal_before": null,
+   "smoothness_metal_after": 0.317,
+   "smoothness_other_before": null,
+   "smoothness_other_after": 0.287
+  },
+  {
+   "part": "SABATON",
+   "estimated_metal_mask": false,
+   "metal_fraction": 0.317,
+   "smoothness_metal_before": 0.653,
+   "smoothness_metal_after": 0.398,
+   "smoothness_other_before": 0.573,
+   "smoothness_other_after": 0.29
+  }
+ ]
+}

@@ -52,6 +52,68 @@ namespace DungeonSovereign.Architect
         }
 
         /// <summary>
+        /// CP026 vertical slice (GD CP024/CP025): one connected necropolis walked by the autonomous party, with real
+        /// fights: Plac → Brama → Wielka Hala → Most → Ossuarium → Krypta → Sala Tronowa. The gate opens from a lever on
+        /// the square, the bridge onward opens after the ossuary's necromancer circle, the crypt after its seal, the
+        /// throne after the crypt's boss. Room positions reuse the necropolis spine (validated doorways).
+        /// </summary>
+        public static DungeonLayout VerticalSlice(ArchitectCatalog cat)
+        {
+            var l = new DungeonLayout { id = "demo_vertical_slice", displayName = "Nekropolia – vertical slice", threatBudget = 140, synergyLimit = 8 };
+            var plac = Must(ArchitectOps.PlaceRoom(l, cat, "entrance", new Vector2Int(0, 0), 0, "Plac nekropolii"), "plac");
+            var brama = Must(ArchitectOps.PlaceRoom(l, cat, "corridor", Vector2Int.zero, 0, "Brama nekropolii", Cells(0, 3, 0, 4)), "brama");
+            var hala = Must(ArchitectOps.PlaceRoom(l, cat, "guard_hall", new Vector2Int(0, 5), 0, "Wielka Hala"), "hala");
+            var schody = Must(ArchitectOps.PlaceRoom(l, cat, "corridor", Vector2Int.zero, 0, "Schody w głąb", Cells(1, 8, 1, 9)), "schody");
+            var most = Must(ArchitectOps.PlaceRoom(l, cat, "bridge_hall", new Vector2Int(1, 10), 0, "Most nad otchłanią"), "most");
+            var oss = Must(ArchitectOps.PlaceRoom(l, cat, "crypt", new Vector2Int(-5, 9), 0, "Ossuarium"), "ossuarium");
+            var przed = Must(ArchitectOps.PlaceRoom(l, cat, "corridor", Vector2Int.zero, 0, "Przedsionek krypty", Cells(1, 14, 1, 15)), "przedsionek");
+            var piecz = Must(ArchitectOps.PlaceRoom(l, cat, "sanctuary", new Vector2Int(1, 16), 0, "Sanktuarium pieczęci"), "sanktuarium");
+            var krypta = Must(ArchitectOps.PlaceRoom(l, cat, "boss_arena", new Vector2Int(1, 19), 0, "Krypta Pana Kości"), "krypta");
+            var tron = Must(ArchitectOps.PlaceRoom(l, cat, "throne_room", new Vector2Int(1, 24), 0, "Sala Tronowa"), "tron");
+
+            Must(ArchitectOps.UpgradeRoom(l, cat, hala), "hala up");
+            Must(ArchitectOps.UpgradeRoom(l, cat, oss), "oss up"); Must(ArchitectOps.Specialize(l, cat, oss, "necromancy"), "oss spec");
+            Must(ArchitectOps.UpgradeRoom(l, cat, krypta), "krypta up");
+
+            Must(ArchitectOps.Place(l, cat, plac, "lever_altar", new Vector2(-2.4f, 2.6f), 90, "gate_open"), "dźwignia");
+            Must(ArchitectOps.Place(l, cat, brama, "spike_trap", new Vector2(0, 6)), "pułapka");
+            Must(ArchitectOps.Place(l, cat, hala, "brazier", new Vector2(3.6f, 0.6f)), "koksownik");
+            Must(ArchitectOps.Place(l, cat, hala, "banner", new Vector2(3.2f, 4.4f)), "sztandar");
+            Must(ArchitectOps.Place(l, cat, oss, "sarcophagus", new Vector2(-2f, 3.6f), 90), "sarkofag");
+            Must(ArchitectOps.Place(l, cat, oss, "sarcophagus", new Vector2(2f, 3.6f), 90), "sarkofag");
+            Must(ArchitectOps.Place(l, cat, oss, "ritual_circle", new Vector2(0, 0.8f)), "krąg");
+            Must(ArchitectOps.Place(l, cat, piecz, "ritual_circle", new Vector2(0, 2)), "krąg");
+            Must(ArchitectOps.Place(l, cat, krypta, "rune_trap", new Vector2(-2.4f, 2.4f)), "runa");
+            Must(ArchitectOps.Place(l, cat, krypta, "brazier", new Vector2(-3.4f, 7.4f)), "koksownik");
+            Must(ArchitectOps.Place(l, cat, krypta, "brazier", new Vector2(3.4f, 7.4f)), "koksownik");
+            Must(ArchitectOps.Place(l, cat, tron, "brazier", new Vector2(-3.4f, 4.2f)), "koksownik");
+            Must(ArchitectOps.Place(l, cat, tron, "brazier", new Vector2(3.4f, 4.2f)), "koksownik");
+            Must(ArchitectOps.Place(l, cat, tron, "banner", new Vector2(-1.6f, 6.4f)), "sztandar");
+            Must(ArchitectOps.Place(l, cat, tron, "banner", new Vector2(1.6f, 6.4f)), "sztandar");
+
+            var gHala = Must(ArchitectOps.AddGroup(l, cat, hala, new Vector2(1, 2.2f), Formation.Line, "Straż Wielkiej Hali", "skeleton_warrior", "skeleton_warrior", "skeleton_warrior", "shade_assassin"), "straż");
+            var gOss = Must(ArchitectOps.AddGroup(l, cat, oss, new Vector2(0, 2), Formation.Wedge, "Krąg nekromanty", "necromancer", "skeleton_warrior", "skeleton_warrior"), "krąg");
+            var bBone = Must(ArchitectOps.AddBoss(l, cat, krypta, "bone_lord", new Vector2(0, 5), "bone_cone", "curse_frailty", "shadow_volley", "death_nova"), "pan kości");
+            var bKing = Must(ArchitectOps.AddBoss(l, cat, tron, "death_king", new Vector2(0, 6.2f)), "król");
+
+            ArchitectOps.AddNode(l, NodeKind.Entrance, plac, "Plac", required: false);
+            var nLever = ArchitectOps.AddNode(l, NodeKind.Mechanism, plac, "Dźwignia bramy"); nLever.activates.Add("gate_open");
+            var nHala = ArchitectOps.AddNode(l, NodeKind.MobGroups, hala, "Straż Wielkiej Hali"); nHala.groupIds.Add(gHala);
+            var nOss = ArchitectOps.AddNode(l, NodeKind.Elite, oss, "Krąg nekromanty"); nOss.groupIds.Add(gOss);
+            var nSeal = ArchitectOps.AddNode(l, NodeKind.Event, piecz, "Złamanie pieczęci krypty", unlock: new Condition(ConditionKind.NodeDone, nOss.id));
+            var nBone = ArchitectOps.AddNode(l, NodeKind.Boss, krypta, "Pan Kości"); nBone.bossIds.Add(bBone);
+            var nKing = ArchitectOps.AddNode(l, NodeKind.Boss, tron, "Król Śmierci"); nKing.bossIds.Add(bKing);
+            ArchitectOps.AddNode(l, NodeKind.End, tron, "Upadek nekropolii", unlock: new Condition(ConditionKind.NodeDone, nKing.id));
+
+            ArchitectOps.Lock(l, brama, hala, new Condition(ConditionKind.MechanismActive, "gate_open"), DoorwayKind.Door);
+            ArchitectOps.Lock(l, most, przed, new Condition(ConditionKind.NodeDone, nOss.id));
+            ArchitectOps.Lock(l, piecz, krypta, new Condition(ConditionKind.NodeDone, nSeal.id), DoorwayKind.Door);
+            ArchitectOps.Lock(l, krypta, tron, new Condition(ConditionKind.NodeDone, nBone.id));
+            _ = schody; _ = nHala;
+            return l;
+        }
+
+        /// <summary>
         /// Necropolis of a death lord: branches, a secret passage opened by a puzzle, an optional hidden vault with a
         /// mimic ambush, an optional laboratory miniboss, a bridge over a chasm, three connected crypts (necropolis
         /// complex), a sanctuary, a boss arena with reinforcements from the crypts, a throne room final boss and

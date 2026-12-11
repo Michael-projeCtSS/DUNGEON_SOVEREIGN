@@ -65,6 +65,65 @@ fwd = -1.0 if (J['headfront'].y if 'headfront' in J else J['Head'].y - 0.1) < J[
 print('BODY', BM.name, len(BM.data.vertices), 'LS', LS, 'fwd', fwd)
 
 
+# ------------------------------------------------------------------ CP026: B mass (GD CP025 §1)
+# C keeps its architecture but takes the heavier HERO-TANK-B build: the body grows about its bone axes (torso wider
+# than deeper, thick neck, heavy upper arms and thighs). Joints, head, hands and feet stay where they are, so the
+# skeleton, the helmet fit and the gauntlet/sabaton fit remain valid; the armour is re-registered and pushed out of
+# the new skin by the normal fit (steps 2-3). MASS=0 in the environment turns it off (CP025 body).
+import os
+MASS = float(os.environ.get('MASS', '1'))
+MASS_TABLE = {  # bone: (sideways, front-back) growth of the distance from the bone axis
+    'Hips': (1.10, 1.06), 'Spine': (1.12, 1.07), 'Spine1': (1.13, 1.08), 'Spine2': (1.13, 1.08),
+    'Neck': (1.14, 1.10), 'LeftShoulder': (1.10, 1.10), 'RightShoulder': (1.10, 1.10),
+    'LeftArm': (1.13, 1.13), 'RightArm': (1.13, 1.13), 'LeftForeArm': (1.10, 1.10), 'RightForeArm': (1.10, 1.10),
+    'LeftUpLeg': (1.12, 1.12), 'RightUpLeg': (1.12, 1.12), 'LeftLeg': (1.08, 1.08), 'RightLeg': (1.08, 1.08),
+}
+
+
+def apply_mass(ob, arm, k):
+    if k <= 0:
+        return 0.0
+    mw, mi = ob.matrix_world, ob.matrix_world.inverted()
+    segs = {}
+    for b in arm.data.bones:
+        n = b.name.replace(R, '')
+        if n in MASS_TABLE:
+            h, tl = arm.matrix_world @ b.head_local, arm.matrix_world @ b.tail_local
+            fx, fy = MASS_TABLE[n]
+            segs[b.name] = (h, tl, 1 + (fx - 1) * k, 1 + (fy - 1) * k)
+    gi = {g.index: g.name for g in ob.vertex_groups}
+    deltas = []
+    for v in ob.data.vertices:
+        p = mw @ v.co
+        d = Vector((0, 0, 0)); wsum = 0.0
+        for g in v.groups:
+            s = segs.get(gi.get(g.group))
+            wsum += g.weight
+            if s is None or g.weight <= 0:
+                continue
+            h, tl, fx, fy = s
+            ax = tl - h; L2 = ax.length_squared
+            u = 0.0 if L2 < 1e-9 else max(0.0, min(1.0, (p - h).dot(ax) / L2))
+            off = p - (h + ax * u)
+            # sideways = world X, front-back = world Y (T-pose, Z up): limbs along X grow evenly (fx == fy)
+            grow = Vector((off.x * (fx - 1), off.y * (fy - 1), off.z * (fx - 1 if abs(ax.normalized().z) < 0.7 else 0.0)))
+            d += grow * g.weight
+        if wsum > 0:
+            d /= wsum
+        deltas.append(mi.to_3x3() @ d)
+    keys = ob.data.shape_keys.key_blocks if ob.data.shape_keys else []
+    for i, v in enumerate(ob.data.vertices):
+        v.co += deltas[i]
+    for kb in keys:
+        for i, pt in enumerate(kb.data):
+            pt.co += deltas[i]
+    ob.data.update()
+    return max(dd.length for dd in deltas)
+
+
+print('MASS', MASS, 'max displacement %.3f m' % apply_mass(BM, BA, MASS))
+
+
 def bone_map(name):
     th, tt = JG[name]; bh, bt = JB[name]
     dt, db = (tt - th), (bt - bh)

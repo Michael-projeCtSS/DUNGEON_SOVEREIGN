@@ -1,0 +1,12 @@
+{
+ "prefab": "Assets/DungeonSovereign/Prefabs/Characters/Heroes/PF_U09_HERO_TANK_C_MOD.prefab",
+ "note": "Editor Play Mode, Game view 1600x900, URP; ESTIMATE for a player build",
+ "runs": [
+  {"count": 0, "frame_ms": 13.4, "setpass": 26, "draw_calls": 26, "triangles": 4332, "vertices": 11172},
+  {"count": 1, "frame_ms": 11.6, "setpass": 17, "draw_calls": 101, "triangles": 771868, "vertices": 911065},
+  {"count": 5, "frame_ms": 14.6, "setpass": 23, "draw_calls": 460, "triangles": 3232666, "vertices": 4468982},
+  {"count": 10, "frame_ms": 15.9, "setpass": 17, "draw_calls": 825, "triangles": 5761888, "vertices": 8215812},
+  {"count": 20, "frame_ms": 21.6, "setpass": 19, "draw_calls": 1458, "triangles": 9670678, "vertices": 14092873},
+  {"count": 40, "frame_ms": 25.6, "setpass": 27, "draw_calls": 2807, "triangles": 17423622, "vertices": 26093030}
+ ]
+}

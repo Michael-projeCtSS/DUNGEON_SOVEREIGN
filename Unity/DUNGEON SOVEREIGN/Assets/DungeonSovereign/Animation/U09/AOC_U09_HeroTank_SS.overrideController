@@ -9,10 +9,8 @@ AnimatorOverrideController:
   m_Name: AOC_U09_HeroTank_SS
   m_Controller: {fileID: 9100000, guid: 35db59ae44141834980c4a08412555b7, type: 2}
   m_Clips:
-  - m_OriginalClip: {fileID: 7400000, guid: e46e470ab941523428712ba3cf2079ab, type: 2}
-    m_OverrideClip: {fileID: -203655887218126122, guid: 9d3c99b2afd43264e9e9761adb4eef21, type: 3}
   - m_OriginalClip: {fileID: 7400000, guid: 785defcc12d6a5f46815197bb101a667, type: 2}
-    m_OverrideClip: {fileID: -203655887218126122, guid: b259540039356ab4b8b629c86de2168d, type: 3}
+    m_OverrideClip: {fileID: -203655887218126122, guid: 22f558ad9c9a0574785736e1d4a5092e, type: 3}
   - m_OriginalClip: {fileID: 7400000, guid: b089f545e4ba6f14580938ade65cf0ea, type: 2}
     m_OverrideClip: {fileID: -203655887218126122, guid: 7561841bcd452714ab36862b4cc8820f, type: 3}
   - m_OriginalClip: {fileID: 7400000, guid: 39946585984fb894e904760a27b2d5b2, type: 2}
@@ -23,3 +21,5 @@ AnimatorOverrideController:
     m_OverrideClip: {fileID: -203655887218126122, guid: 4c9eab715e7657f448ea81071116f78b, type: 3}
   - m_OriginalClip: {fileID: 7400000, guid: 3b83e4f737ddd914ab961125a07e9d5e, type: 2}
     m_OverrideClip: {fileID: -203655887218126122, guid: 1c5a12f91349b63469abc1ed41e7a083, type: 3}
+  - m_OriginalClip: {fileID: -8815886378510225334, guid: f068fb9ece07fd5479826b2f76fff4fa, type: 3}
+    m_OverrideClip: {fileID: -203655887218126122, guid: 9d3c99b2afd43264e9e9761adb4eef21, type: 3}

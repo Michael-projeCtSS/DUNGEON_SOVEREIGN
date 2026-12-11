@@ -41,7 +41,8 @@ namespace DungeonSovereign.Characters
         public event Action<ModularOutfit> Changed;
 
         Mesh _source, _instance;
-        int[][] _sourceTriangles;
+        int[][][] _sourceTriangles;          // [submesh][lod] → triangles (Unity Mesh LOD, CP026)
+        int _lods = 1;
 
         void Awake() => Apply();
 
@@ -110,7 +111,9 @@ namespace DungeonSovereign.Characters
             return vis;
         }
 
-        public int VisibleBodyTriangles => _instance != null ? (int)(_instance.GetIndexCount(0) / 3) : -1;
+        public int VisibleBodyTriangles => _instance != null ? (int)((_lods > 1 ? _instance.GetLod(0, 0).indexCount : _instance.GetIndexCount(0)) / 3) : -1;
+        /// <summary>Mesh LOD levels kept by the rebuilt body (1 = no LOD).</summary>
+        public int BodyLodCount => _instance != null ? Mathf.Max(1, _instance.lodCount) : 0;
         public int SourceSubmeshCount => _source != null ? _source.subMeshCount : body != null && body.sharedMesh != null ? body.sharedMesh.subMeshCount : 0;
 
         /// <summary>Show worn pieces, hide the others and rebuild the visible body.</summary>
@@ -136,16 +139,31 @@ namespace DungeonSovereign.Characters
                     Changed?.Invoke(this);
                     return;
                 }
-                _sourceTriangles = new int[_source.subMeshCount][];
-                for (int s = 0; s < _source.subMeshCount; s++) _sourceTriangles[s] = _source.GetTriangles(s);
+                // keep every Mesh LOD level: the rebuilt body is one submesh whose index buffer holds LOD0..LODn one after
+                // another, with one MeshLodRange per level (CP025 lost the body LODs here - GD CP025 §3)
+                _lods = Mathf.Max(1, _source.lodCount);
+                _sourceTriangles = new int[_source.subMeshCount][][];
+                for (int s = 0; s < _source.subMeshCount; s++)
+                {
+                    _sourceTriangles[s] = new int[_lods][];
+                    for (int l = 0; l < _lods; l++) _sourceTriangles[s][l] = _lods > 1 ? _source.GetTriangles(s, l, true) : _source.GetTriangles(s);
+                }
                 if (bodyMaterial == null && body.sharedMaterials.Length > 0) bodyMaterial = body.sharedMaterials[0];
                 _instance = Instantiate(_source);
                 _instance.name = _source.name + " (outfit)";
             }
+            var visible = VisibleSubmeshes(_sourceTriangles.Length, pieces);
             var tris = new List<int>();
-            foreach (var s in VisibleSubmeshes(_sourceTriangles.Length, pieces)) tris.AddRange(_sourceTriangles[s]);
+            var ranges = new MeshLodRange[_lods];
+            for (int l = 0; l < _lods; l++)
+            {
+                int start = tris.Count;
+                foreach (var s in visible) tris.AddRange(_sourceTriangles[s][l]);
+                ranges[l] = new MeshLodRange((uint)start, (uint)(tris.Count - start));
+            }
             _instance.subMeshCount = 1;
-            _instance.SetTriangles(tris, 0, false);
+            _instance.SetIndices(tris, MeshTopology.Triangles, 0, false, 0);
+            if (_lods > 1) { _instance.lodCount = _lods; _instance.SetLods(ranges, 0, UnityEngine.Rendering.MeshUpdateFlags.Default); }
             body.sharedMesh = _instance;
             if (bodyMaterial != null) body.sharedMaterials = new[] { bodyMaterial };
             Changed?.Invoke(this);

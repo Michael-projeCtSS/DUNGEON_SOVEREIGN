@@ -51,6 +51,31 @@ namespace DungeonSovereign.Tests.EditMode
         }
 
         [Test]
+        public void RebuiltBodyKeepsItsMeshLods()
+        {
+            var (o, src, root) = Rig();
+            // LOD1 of every submesh = its first quad only (a cheaper level), stored after LOD0 in the same submesh buffer
+            var lod = new List<int[]>();
+            for (int s = 0; s < src.subMeshCount; s++)
+            {
+                var l0 = src.GetTriangles(s); var l1 = l0.Take(6).ToArray();
+                src.SetTriangles(l0.Concat(l1).ToArray(), s);
+                lod.Add(new[] { l0.Length, l1.Length });
+            }
+            src.lodCount = 2;
+            for (int s = 0; s < src.subMeshCount; s++)
+                src.SetLods(new[] { new MeshLodRange(0, (uint)lod[s][0]), new MeshLodRange((uint)lod[s][0], (uint)lod[s][1]) }, s, UnityEngine.Rendering.MeshUpdateFlags.Default);
+            o.Apply();
+            var m = o.body.sharedMesh;
+            Assert.AreEqual(2, o.BodyLodCount, "body keeps both LOD levels after the rebuild");
+            Assert.AreEqual(2 * (1 + 2 + 3 + 4) - 2 * (2 + 3 + 4), o.VisibleBodyTriangles, "LOD0: only the uncovered submesh (all pieces worn)");
+            Assert.AreEqual(2, m.GetTriangles(0, 1, true).Length / 3, "LOD1: one quad of the visible submesh");
+            o.Unequip("CUIRASS");
+            Assert.AreEqual(4, m.GetTriangles(0, 1, true).Length / 3, "LOD1 shows the uncovered chest too");
+            Object.DestroyImmediate(root);
+        }
+
+        [Test]
         public void VisibleSubmeshesHideOnlyRegionsUnderWornPieces()
         {
             var pieces = new[]

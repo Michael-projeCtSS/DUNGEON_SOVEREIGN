@@ -34,6 +34,41 @@ namespace DungeonSovereign.Dev
             return r;
         }
 
+        /// <summary>The whole screen (Game view) including IMGUI overlays such as the combat HUD, as JPEG frames
+        /// (long gameplay recordings). Stops early when <paramref name="stop"/> returns true.</summary>
+        public static FrameRecorder BeginScreen(string directory, int frames, int fps = 30, Action<int> onFrame = null, Func<bool> stop = null)
+        {
+            var go = new GameObject("FrameRecorder");
+            var r = go.AddComponent<FrameRecorder>();
+            r.StartCoroutine(r.RunScreen(directory, frames, fps, onFrame, stop));
+            return r;
+        }
+
+        IEnumerator RunScreen(string directory, int frames, int fps, Action<int> onFrame, Func<bool> stop)
+        {
+            Directory.CreateDirectory(directory);
+            int previous = Time.captureFramerate;
+            Time.captureFramerate = fps;
+            try
+            {
+                for (int i = 0; i < frames && !(stop?.Invoke() ?? false); i++)
+                {
+                    onFrame?.Invoke(i);
+                    yield return new WaitForEndOfFrame();
+                    var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                    File.WriteAllBytes(Path.Combine(directory, $"f_{i:D4}.jpg"), tex.EncodeToJPG(88));
+                    Destroy(tex);
+                    Written = i + 1;
+                }
+            }
+            finally
+            {
+                Time.captureFramerate = previous;
+                Done = true;
+            }
+            Destroy(gameObject);
+        }
+
         IEnumerator Run(Camera[] cameras, string directory, int frames, int fps, int width, int height, Action<int> onFrame)
         {
             Directory.CreateDirectory(directory);

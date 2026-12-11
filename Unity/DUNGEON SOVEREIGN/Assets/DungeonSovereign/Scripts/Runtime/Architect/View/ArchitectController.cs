@@ -58,8 +58,14 @@ namespace DungeonSovereign.Architect.View
             {
                 "linear" => ArchitectDemoLayouts.Linear(catalog),
                 "necropolis" => ArchitectDemoLayouts.Necropolis(catalog),
+                "slice" => ArchitectDemoLayouts.VerticalSlice(catalog),
                 _ => Empty(),
             };
+            if (party)      // CP026: the vertical slice is fought for real with the production heroes; other demos stay fast
+            {
+                party.simulateCombat = name == "slice";
+                party.heroPrefabs = (string[])(name == "slice" ? PartyRunner.SliceHeroes : PartyRunner.DefaultHeroes).Clone();
+            }
             SetLayout(l);
         }
 
@@ -307,6 +313,7 @@ namespace DungeonSovereign.Architect.View
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Mały liniowy")) LoadDemo("linear");
             if (GUILayout.Button("Nekropolia")) LoadDemo("necropolis");
+            if (GUILayout.Button("Vertical slice")) LoadDemo("slice");
             if (GUILayout.Button("Pusty")) LoadDemo("empty");
             GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal();
