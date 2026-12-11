@@ -1,0 +1,172 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP026",
+ "generated_utc": "2026-12-11T16:17:32+00:00",
+ "title": "Pierwszy vertical slice: drużyna 5 bohaterów w połączonej nekropolii",
+ "date": "2026-12-11",
+ "goal": "GD CP025: równoległa produkcja – pierwszy reprezentatywny vertical slice (autonomiczna drużyna, połączone lokacje, walka z zagrożeniem/aggro/leczeniem/umiejętnościami, mechaniki bossów, łup i zmiana ekwipunku, decyzje Władcy lochu) oraz poprawki krasnoluda C bez nowych generacji Meshy: masa B, materiały metalu, LOD ciała, animacje młota, strażnik klipów.",
+ "sections": [
+  "overview",
+  "content",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 135/135 · PlayMode 7/7",
+ "cp_cost_pln": 68.88,
+ "commits": [
+  {
+   "hash": "1239128",
+   "subject": "U09 checkpoint 26: first vertical slice (5 autonomous heroes, connected necropolis, threat/heal/interrupts, boss phases, lord will, loot), dwarf C with B mass, armour metal wear, body LOD in ModularOutfit, hammer profile, clip guard"
+  },
+  {
+   "hash": "9390f9d",
+   "subject": "U09 CP025: handoff and publication record"
+  },
+  {
+   "hash": "9c0e39f",
+   "subject": "U09 CP025: register CP025 media (key video, comparisons), supersede CP024 modular media"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP026",
+  "previous": "CP025",
+  "date": "2026-12-11",
+  "title": "Pierwszy vertical slice: drużyna 5 bohaterów w połączonej nekropolii",
+  "goal": "GD CP025: równoległa produkcja – pierwszy reprezentatywny vertical slice (autonomiczna drużyna, połączone lokacje, walka z zagrożeniem/aggro/leczeniem/umiejętnościami, mechaniki bossów, łup i zmiana ekwipunku, decyzje Władcy lochu) oraz poprawki krasnoluda C bez nowych generacji Meshy: masa B, materiały metalu, LOD ciała, animacje młota, strażnik klipów.",
+  "highlights": [
+   "Vertical slice „Nekropolia”: 10 połączonych lokacji (Plac → Brama z dźwignią → Wielka Hala → Schody → Most nad otchłanią → Ossuarium → Przedsionek → Sanktuarium pieczęci → Krypta Pana Kości → Sala Tronowa), przejścia otwierane mechanizmem, pieczęcią i pokonaniem bossa",
+   "Autonomiczna drużyna 5 bohaterów (Wojownik, Kapłanka, Łotrzyk, Łowczyni, Mag): tabela zagrożenia, prowokacja, leczenie z maną, przerywanie czarów, uniki przed telegrafami, wskrzeszenie i powtórka po porażce",
+   "Bossowie z fazami: Pan Kości (stożek kości, klątwa, salwa cienia do przerwania, nowa faza i pierścień śmierci) i Król Śmierci (unieruchomienie, przywołania, rozpłatanie, wściekłość po 150 s)",
+   "Władca lochu: budżet woli na wyprawę – posiłki, wzmocnienie obrońców, pułapka runiczna (ręcznie lub automatycznie)",
+   "Łup need-before-greed z nazwami broni wg roli; założenie przedmiotu zmienia moc i zdrowie oraz widoczny ekwipunek (ModularOutfit)",
+   "Krasnolud C: masa B (+4,2 cm tułów i kończyny, ponowne dopasowanie zbroi), metal bez lustrzanych odbić, LOD ciała w ModularOutfit (12 poziomów), atak młotem z profilu broni"
+  ],
+  "done": [
+   "CombatSim (deterministyczny, krok 0,1 s): zagrożenie, prowokacja, leczenie z maną, przerwania, uniki, fazy bossów, wściekłość, przywołania, interwencje Władcy; PartyExpedition: wyprawa, łup, porażka → odpoczynek → powtórka (maks. 3), nauka reakcji",
+   "EncounterView: walka w Play Mode na NavMesh, animacje Attack/Cast/Hit/Death, dyski telegrafów (półprzezroczyste), paski HP, ramka bossa z paskiem rzucania, ramki drużyny z maną, panel Władcy z 3 decyzjami, dziennik walki",
+   "Układ demo_vertical_slice w Architekcie (przycisk „Vertical slice”), walidacja układu bez błędów",
+   "6 testów EditMode walki (deterministyczność, tank trzyma bossa, leczenie, przerwania, interwencje Władcy, porażka i powtórka, cała wyprawa z łupem)",
+   "ModularOutfit: przebudowa ciała zachowuje wszystkie poziomy Mesh LOD (wcześniej tylko LOD0) + test EditMode",
+   "Masa B dla krasnoluda C w asemblerze (tools/blender/u09_tankc_assemble.py, MASS): wzrost wokół osi kości tułowia, szyi, ramion i ud; głowa, dłonie, stopy bez zmian; zbroja ponownie zarejestrowana i odsunięta od skóry",
+   "Materiały zbroi bez nowych generacji: tools/art/u09_metal_wear.py – gładkość metalu 0,52–0,74 → 0,32–0,40, polerowane krawędzie i ornamenty, brud we wgłębieniach, skóra/tkanina ≤ 0,30; maska metalu dla hełmu i naramienników",
+   "Profil broni „młot + tarcza”: 22 klipy ataku sklasyfikowane po torze dłoni na awatarze krasnoluda (8 z góry, 2 przekątne, 8 poziomych, 4 pchnięcia); atak tanka = najlepszy klip PASS z góry",
+   "Strażnik Animation Factory: 51 kontrolerów i override'ów porównanych z audytem – 0 użyć klipów FAIL; bieg wspólnego kontrolera zamieniony z WARN na PASS; naprawiony osierocony override biegu tanka",
+   "Pomiar kosztu renderowania 0/1/5/10/20/40 krasnoludów (draw calle, SetPass, trójkąty, czas klatki)",
+   "Standard dopasowania włosów, brody i hełmu do różnych głów (docs/HAIR_BEARD_FITTING_STANDARD.md)"
+  ],
+  "new_media": [
+   "CP026_VERTICAL_SLICE_x3.mp4 – cała wyprawa w Play Mode (×3): eksploracja, dźwignia, 4 walki, telegrafy, przerwania, porażka i powtórka, łup, Sala Tronowa",
+   "CP026_TANK_C_STATES.mp4 – krasnolud C w Play Mode po poprawkach (masa B, metal, atak młotem, zmiana części)",
+   "Kadry vertical slice: walki, telegraf bossa, panel Władcy",
+   "HERO-TANK-C: BEFORE/AFTER CP025 → CP026 (przód, 3/4, bok, tył) i zbliżenie materiałów metalu",
+   "Biblioteka modeli: nowe rendery HERO-TANK-C MOD"
+  ],
+  "fixed": [
+   "Ciało pod ModularOutfit bez LOD → zachowane 12 poziomów LOD (62 128 → 64 trójkątów)",
+   "Lustrzane odbicia zbroi (gładkość Meshy 0,6–0,74 na całej powierzchni)",
+   "Klip miecza jako atak młota → klip uderzenia z góry wybrany pomiarem",
+   "Bieg wspólnego kontrolera z oceną WARN (stopa 5–6 cm pod podłogą) → klip PASS",
+   "Panel Władcy pokazywał „wola 0” poza bossami → budżet wyprawy i dopisek „tylko bossowie”"
+  ],
+  "temporary": [
+   "Bohaterowie slice poza tankiem to istniejące modele U09 (HEALER, ROGUE, HUNTER, MAG) ze wspólnym kontrolerem",
+   "Moby i bossowie slice to istniejące modele roboczych archetypów",
+   "Animacje młota: najlepsze klipy z biblioteki (miecz i tarcza, uderzenie z góry); dedykowane klipy młota jeszcze nie powstały",
+   "Wpływ Władcy w walce automatyczny w nagraniu (tryb demo); ręczne przyciski działają w Play Mode"
+  ],
+  "new_problems": [
+   "Koszt renderowania: ok. 70 draw calli na krasnoluda (17 materiałów × przebiegi cieni); 40 postaci = 2807 draw calli – potrzebny atlas materiałów",
+   "Zmiana masy krasnoluda umiarkowana; twarz B nie została przeniesiona – wymaga decyzji właściciela",
+   "8 użyć klipów WARN w kontrolerach (DS, QG – praca innych agentów nie zmieniona)",
+   "Wydajność slice w edytorze przy ×6 niska (≈4 FPS skalowane) – pomiar buildu NOT RUN"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Ocena vertical slice (rytm, czytelność walki, rola Władcy)",
+   "HERO-TANK-C po masie B (ART REVIEW REQUIRED): czy dalej zbliżać do B (twarz, krótsze nogi) lokalnym modelowaniem",
+   "ACCEPT_ART należy wyłącznie do właściciela"
+  ],
+  "next": [
+   "Atlas materiałów krasnoluda (17 → 3) i LOD cieni; pomiar buildu",
+   "Twarz i proporcje B lokalnie (Blender), krawędź czepca, kapsuła ucha, bokobrody wg standardu włosów",
+   "Slice: dedykowani przeciwnicy nekropolii, ręczne sterowanie Władcy w nagraniu, dźwięk walki",
+   "13 odrzuconych głów + lip-sync na LowerFace; klipy młota (Blender) dla tanka"
+  ],
+  "cost_note": "CP026 ≈ 68,87 PLN hipotetycznej wartości tokenów (2561,97 − 2493,10); faktyczny dodatkowy koszt API 0 PLN; Meshy: 0 kredytów (bez nowych generacji – Blender i narzędzia lokalne), saldo 362",
+  "meshy": "0 kredytów · saldo 362",
+  "content": [
+   {
+    "title": "HERO-TANK-C MOD · Play Mode po poprawkach",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Pełny | częściowy | bez zbroi, ta sama kamera: chód, bieg z tarczą, atak młotem z góry (profil broni), czar, trafienie, zmiana części na żywo, śmierć.",
+    "issues": "Masa bliżej B, ale twarz B nie przeniesiona; combo ataku unosi tarczę nad głowę; czepiec i bokobrody wg nowego standardu w CP027.",
+    "images": [
+     "reports/catalog/renders/HERO-TANK-C-MOD/q3.png"
+    ],
+    "video": "reports/U09/review/cp026/CP026_TANK_C_STATES.mp4",
+    "video_title": "Play Mode: masa B, matowy metal, atak młotem"
+   }
+  ],
+  "improvements": [
+   {
+    "title": "HERO-TANK-C · masa B, metal, młot",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "BEFORE: CP025 (ciało C, gładkość Meshy). AFTER: CP026 – szerszy tułów i kończyny, zbroja ponownie dopasowana, matowy metal z polerowanymi krawędziami, atak młotem z góry.",
+    "images": [
+     "reports/U09/review/cp026/CP026_TANK_C_BEFORE_AFTER.jpg",
+     "reports/U09/review/cp026/CP026_TANK_C_METAL_BEFORE_AFTER.jpg"
+    ]
+   }
+  ],
+  "progress": [
+   {
+    "task": "Vertical slice rozgrywki (drużyna 5)",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "Wzorcowy krasnolud modularny (P0)",
+    "pct": 72,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "Animation Factory (profile, strażnik klipów)",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "Separacja wyposażenia pozostałych postaci",
+    "pct": 10,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "13 odrzuconych głów + lip-sync",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tests_note": "Pełny test-unity: EditMode 135/135 (w tym 6 nowych testów walki i test LOD ciała), PlayMode 7/7, konsola 0 błędów, kompilacja PASS. Play Mode: cała wyprawa slice ukończona (Cleared 211,7 s czasu gry), dwa nagrania deterministycznie identyczne.",
+  "tech": [
+   "Walka: Scripts/Runtime/Combat/CombatSim.cs, PartyExpedition.cs; widok Architect/View/EncounterView.cs, PartyRunner.cs; układ ArchitectDemoLayouts.VerticalSlice",
+   "Symulacja bez interfejsu, 5 ziaren: wyprawa ukończona z 0–2 porażkami przy Królu Śmierci; Play Mode: ukończona w 211,8 s czasu gry",
+   "HERO-TANK-C MOD: 136 327 trójkątów, 69 kości, 17 materiałów; ciało LOD 62 128 → 64 (12 poziomów)",
+   "Koszt renderowania (edytor, 1600×900, ESTIMATE): 1 postać 101 draw calli / 0,77 mln trójkątów; 40 postaci 2807 / 17,4 mln, 25,6 ms – reports/U09/data/perf/CP026_tank_c_crowd.json",
+   "Animation Factory: reports/U09/data/anim_qa/controller_guard.json (0 FAIL, 8 WARN), profile_hammer_shield.json",
+   "Materiały: reports/U09/data/materials/CP026_tank_c_metal_wear.json",
+   "Skrypty: tools/unity/u09/U09SlicePlay.cs, U09Perf.cs, U09AnimGuard.cs, U09HammerProfile.cs, U09MatUpdate.cs, U09LodProbe.cs"
+  ],
+  "gameplay": [
+   {
+    "title": "Vertical slice · Nekropolia – cała wyprawa",
+    "status": "TECHNICAL PLACEHOLDER",
+    "desc": "Play Mode ×3, bez cięć. Drużyna 5 autonomicznych bohaterów (Borin – Wojownik/tank, Alda – Kapłanka, Kesh – Łotrzyk, Sylwen – Łowczyni, Ilmar – Mag) przechodzi 10 połączonych lokacji. Dźwignia otwiera bramę; Straż Wielkiej Hali i Krąg nekromanty (wskrzeszanie do przerwania); Pan Kości: stożek kości (telegraf, uniki), klątwa, salwa cienia przerywana przez Łotrzyka, faza „Ostatni oddech” z pierścieniem śmierci; pieczęć sanktuarium; Król Śmierci: unieruchomienie, przywołania, rozpłatanie, wściekłość – po porażce drużyna odpoczywa, uczy się reakcji i wygrywa; łup need-before-greed zmienia moc i widoczny ekwipunek; Sala Tronowa. Władca lochu wydaje wolę (posiłki, wzmocnienie obrońców, pułapka runiczna) – w nagraniu automatycznie, w grze przyciskami.",
+    "video": "reports/U09/review/slice/CP026_VERTICAL_SLICE_x3.mp4",
+    "images": [
+     "reports/U09/review/cp026/CP026_SLICE_FRAMES.jpg"
+    ]
+   }
+  ]
+ }
+}

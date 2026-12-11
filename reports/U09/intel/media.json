@@ -1223,21 +1223,24 @@
   "cat": "videos",
   "title": "CP025 · HERO-TANK-C MOD w Play Mode: chód, bieg, cios, czar, trafienie, zmiana części, śmierć",
   "note": "Niezależne części, broda i włosy; hełm chowa włosy; środkowy zmienia części na żywo (częściowy, + naramiennik, + hełm, − napierśnik, pełny)",
-  "cp": "CP025"
+  "cp": "CP025",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/modular_c/CP025_MODULAR_TANK_C_three_states.jpg",
   "cat": "comparisons",
   "title": "HERO-TANK-C MOD · trzy stany (bez zbroi | częściowy | pełny), ta sama kamera i światło",
   "note": "ART REVIEW REQUIRED",
-  "cp": "CP025"
+  "cp": "CP025",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/modular_c/CP025_TANK_B_vs_C_BEFORE_AFTER.jpg",
   "cat": "comparisons",
   "title": "BEFORE/AFTER: HERO-TANK-B MOD (CP024) → HERO-TANK-C MOD (CP025)",
   "note": "Sylwetka C mniej masywna, inna twarz – decyzja właściciela",
-  "cp": "CP025"
+  "cp": "CP025",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/modular_c/CP025_TANK_C_head_closeups.jpg",
@@ -1251,13 +1254,50 @@
   "cat": "comparisons",
   "title": "Blender: dopasowanie części HERO-TANK-C (stany)",
   "note": "Przed eksportem do Unity",
-  "cp": "CP025"
+  "cp": "CP025",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/modular_c/CP025_TANK_C_blender_action.jpg",
   "cat": "comparisons",
   "title": "Blender: pozy akcji HERO-TANK-C",
   "note": "Kontrola deformacji części w ruchu",
-  "cp": "CP025"
+  "cp": "CP025",
+  "status": "superseded"
+ },
+ {
+  "file": "reports/U09/review/slice/CP026_VERTICAL_SLICE_x3.mp4",
+  "cat": "videos",
+  "title": "CP026 · Vertical slice „Nekropolia” w Play Mode (×3)",
+  "note": "Drużyna 5 autonomicznych bohaterów: dźwignia, Straż Wielkiej Hali, Krąg nekromanty, Pan Kości (telegrafy, przerwania, faza), pieczęć, Król Śmierci (porażka → powtórka), łup, Sala Tronowa; decyzje Władcy w trybie automatycznym",
+  "cp": "CP026"
+ },
+ {
+  "file": "reports/U09/review/cp026/CP026_SLICE_FRAMES.jpg",
+  "cat": "comparisons",
+  "title": "CP026 · Kadry vertical slice",
+  "note": "Krąg nekromanty, Pan Kości (telegraf, przerwanie, faza), Król Śmierci, Sala Tronowa",
+  "cp": "CP026"
+ },
+ {
+  "file": "reports/U09/review/cp026/CP026_TANK_C_STATES.mp4",
+  "cat": "videos",
+  "title": "CP026 · HERO-TANK-C MOD w Play Mode: masa B, matowy metal, atak młotem z góry",
+  "note": "Pełny | częściowy | bez zbroi; chód, bieg z tarczą, atak młotem, czar, trafienie, zmiana części na żywo, śmierć",
+  "cp": "CP026"
+ },
+ {
+  "file": "reports/U09/review/cp026/CP026_TANK_C_BEFORE_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "BEFORE/AFTER · HERO-TANK-C CP025 → CP026 (przód, 3/4, bok, tył)",
+  "note": "Masa B (+4,2 cm tułów i kończyny), zbroja ponownie dopasowana, metal bez lustrzanych odbić",
+  "cp": "CP026"
+ },
+ {
+  "file": "reports/U09/review/cp026/CP026_TANK_C_METAL_BEFORE_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "BEFORE/AFTER · materiały metalu HERO-TANK-C",
+  "note": "Gładkość metalu 0,52–0,74 → 0,32–0,40; polerowane krawędzie i ornamenty, brud we wgłębieniach",
+  "cp": "CP026"
  }
 ]

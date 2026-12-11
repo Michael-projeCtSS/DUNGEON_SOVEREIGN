@@ -9,10 +9,10 @@
    "category": "Bohater MMORPG",
    "function": "Tank – Warrior (młot + tarcza)",
    "status": "ART REVIEW REQUIRED",
-   "version": "MOD C v1 (CP025)",
-   "desc": "Nowy pipeline GD CP024: czyste ciało bazowe (przeszywanica, spodnie, buty), osobno wygenerowane części – napierśnik, taszki, naramienniki, karwasze, rękawice, nagolenniki, trzewiki – oraz niezależne siatki brody (z wąsem, warkoczem i otworem ust) i włosów (z warkoczem i czepcem skóry). Dopasowanie w Blenderze, wspólny szkielet Humanoid, kość żuchwy LowerFace (0,00° odchyłki), hełm ukrywa włosy, młot WeaponGrip, tarcza na przedramieniu, LOD na częściach, kontroler bojowy (idle, chód, bieg, cios, czar, trafienie, śmierć).",
-   "issues": "ART REVIEW REQUIRED: sylwetka mniej masywna niż HERO-TANK-B i inna twarz (nowe ciało bazowe); drobne ząbki krawędzi czepca włosów przy uszach i skroniach; szczelina między bokobrodem a policzkiem; ciało traci LOD przy ModularOutfit (przebudowa jednej podsiatki z LOD0; części i hełm zachowują LOD); klipy Mixamo „miecz i tarcza” użyte do młota – docelowo biblioteka młota.",
-   "video": "reports/U09/review/modular_c/CP025_MODULAR_TANK_C_states.mp4"
+   "version": "MOD C v2 (CP026)",
+   "desc": "Pipeline GD CP024: czyste ciało bazowe (przeszywanica, spodnie, buty), osobno wygenerowane części – napierśnik, taszki, naramienniki, karwasze, rękawice, nagolenniki, trzewiki – oraz niezależne siatki brody i włosów. CP026: masa sylwetki B (tułów, szyja, ramiona, uda; zbroja ponownie dopasowana), matowy metal z polerowanymi krawędziami i brudem we wgłębieniach, ciało z 12 poziomami LOD pod ModularOutfit, atak młotem z góry wybrany pomiarem toru dłoni, bieg z tarczą. Tank drużyny w vertical slice.",
+   "issues": "ART REVIEW REQUIRED: twarz B nie przeniesiona (decyzja właściciela); krawędź czepca przy uszach i szczelina bokobrodów – poprawki wg docs/HAIR_BEARD_FITTING_STANDARD.md; combo ataku unosi tarczę nad głowę; ok. 70 draw calli na postać (17 materiałów) – potrzebny atlas.",
+   "video": "reports/U09/review/cp026/CP026_TANK_C_STATES.mp4"
   },
   {
    "id": "HERO-TANK-B-MOD",
