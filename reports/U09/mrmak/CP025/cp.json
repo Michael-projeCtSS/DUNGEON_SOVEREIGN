@@ -1,7 +1,7 @@
 {
  "sprint": "U09",
  "checkpoint": "CP025",
- "generated_utc": "2026-12-11T14:37:38+00:00",
+ "generated_utc": "2026-12-11T14:39:57+00:00",
  "title": "Krasnolud modularny C: niezależne części, broda i włosy",
  "date": "2026-12-11",
  "goal": "Zastosować nowy pipeline GD CP024 do wzorcowego krasnoluda: czyste ciało bazowe, każda część zbroi, broda i włosy jako niezależne modele dopasowane w Blenderze, hełm zgodny z nową głową, LOD, animacje bojowe; przegląd biblioteki animacji; przebudowa Mr. Mak.",
@@ -15,6 +15,10 @@
  "tests": "EditMode 128/128 · PlayMode 7/7",
  "cp_cost_pln": 172.83,
  "commits": [
+  {
+   "hash": "88a98cd",
+   "subject": "U09 CP025: report data (latest CP025, Mr. Mak tab U09-CP025, project overview, costs, history)"
+  },
   {
    "hash": "1c7af69",
    "subject": "U09 checkpoint 25: modular HERO-TANK-C pipeline (independent Meshy parts, beard, hair), helmet hides hair, LowerFace jaw fix, LOD, tank combat AOC, Animation Factory QA of 312 clips, U05 flaky fix"

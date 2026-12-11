@@ -1,0 +1,50 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP025",
+ "utc": "2026-12-11T14:39:26+00:00",
+ "repo": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS",
+ "visibility": "PUBLIC",
+ "reports_commit": "aa00f892c159f1546728b024debc4f6d40ed2fd8",
+ "production_commit": "1c7af69141a7a840764e08dd94386cd1ad8d0eb9",
+ "release": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/releases/tag/U09-CP025",
+ "assets": [
+  {
+   "name": "DUNGEON_SOVEREIGN_U09_REVIEW.zip",
+   "bytes": 26645199,
+   "sha256": "53e25fe73758aa774621e76cd8e964ee5e168e1ddc604f4cb59c01f0020505ae"
+  },
+  {
+   "name": "DUNGEON_SOVEREIGN_U09_REVIEW_VIDEOS.zip",
+   "bytes": 68428428,
+   "sha256": "6c32facc4f212e59d78899cb8db4ecb99376d562b3c42b725a8dd31c50c0623d"
+  },
+  {
+   "name": "DUNGEON_SOVEREIGN_NIGHT_PRODUCTION_REPORT.html",
+   "bytes": 4256053,
+   "sha256": "4bfd8894e7acd935c324f3615af68f5d643fb6915c392550d710b1bc36c99c0a"
+  },
+  {
+   "name": "CP024_MODULAR_TANK_B_states.mp4",
+   "bytes": 6194611,
+   "sha256": "111fd5521c2b7b389863fd5591ee5aae0a9cb74cdf9d36e96ff7091266a89479"
+  },
+  {
+   "name": "CP024_MODULAR_TANK_B_states_480p.mp4",
+   "bytes": 611399,
+   "sha256": "fa0ff64ed4cccfc5cd877c80c6e1d7bc6663eb9c569be84239dc3de0acf98560"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "bytes": 524,
+   "sha256": "1eb81e2995ced3c87cedee8c1c29a836b731c732ad4a77bcb7b46aabadac4331"
+  }
+ ],
+ "links": {
+  "latest_md": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/blob/main/LATEST.md",
+  "checkpoint": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/tree/main/checkpoints/U09/CP025",
+  "gallery": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/blob/main/galleries/U09/README.md",
+  "release": "https://github.com/Michael-projeCtSS/DUNGEON_SOVEREIGN_REPORTS/releases/tag/U09-CP025"
+ },
+ "verification": "PASS",
+ "problems": []
+}

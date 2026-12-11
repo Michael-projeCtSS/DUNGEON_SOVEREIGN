@@ -1184,28 +1184,32 @@
   "cat": "videos",
   "title": "CP024 · HERO-TANK-B MOD w Play Mode: pełny | częściowy | bez zbroi",
   "note": "Chód, bieg, atak, czar, trafienie, śmierć; środkowy zmienia części na żywo (częściowy, + naramienniki, − napierśnik, karwasz → rękawica, pełny)",
-  "cp": "CP024"
+  "cp": "CP024",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/modular/CP024_MODULAR_TANK_B_three_states.jpg",
   "cat": "comparisons",
   "title": "HERO-TANK-B MOD · trzy stany (przód, 3/4, tył), ta sama kamera i światło",
   "note": "ART REVIEW REQUIRED; hełm jeszcze nie dopasowany do nowej głowy",
-  "cp": "CP024"
+  "cp": "CP024",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/modular/CP024_MODULAR_TANK_B_closeups.jpg",
   "cat": "comparisons",
   "title": "HERO-TANK-B MOD · zbliżenia w animacji Idle",
   "note": "Znane: szczelina naramiennik–kołnierz, nacięcie pod pachą, brzeg brody, płetwy na końcach kołnierza",
-  "cp": "CP024"
+  "cp": "CP024",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/modular/CP024_MODULAR_TANK_B_segmentation.jpg",
   "cat": "comparisons",
   "title": "Segmentacja pancerza w Blenderze (15 części)",
   "note": "Kopuła naramiennika odcięta po złotym obszyciu (mapa metallic)",
-  "cp": "CP024"
+  "cp": "CP024",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/ds3m/DS_3m_throne_BEFORE_AFTER.jpg",
@@ -1213,5 +1217,47 @@
   "title": "Death Sovereign 3,00 m na tronie BEFORE/AFTER",
   "note": "Anatomicznie 3,000 m (ESTIMATE), wizualnie 3,027 m; stopy na stopniu, dłoń na rękojeści",
   "cp": "CP024"
+ },
+ {
+  "file": "reports/U09/review/modular_c/CP025_MODULAR_TANK_C_states.mp4",
+  "cat": "videos",
+  "title": "CP025 · HERO-TANK-C MOD w Play Mode: chód, bieg, cios, czar, trafienie, zmiana części, śmierć",
+  "note": "Niezależne części, broda i włosy; hełm chowa włosy; środkowy zmienia części na żywo (częściowy, + naramiennik, + hełm, − napierśnik, pełny)",
+  "cp": "CP025"
+ },
+ {
+  "file": "reports/U09/review/modular_c/CP025_MODULAR_TANK_C_three_states.jpg",
+  "cat": "comparisons",
+  "title": "HERO-TANK-C MOD · trzy stany (bez zbroi | częściowy | pełny), ta sama kamera i światło",
+  "note": "ART REVIEW REQUIRED",
+  "cp": "CP025"
+ },
+ {
+  "file": "reports/U09/review/modular_c/CP025_TANK_B_vs_C_BEFORE_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "BEFORE/AFTER: HERO-TANK-B MOD (CP024) → HERO-TANK-C MOD (CP025)",
+  "note": "Sylwetka C mniej masywna, inna twarz – decyzja właściciela",
+  "cp": "CP025"
+ },
+ {
+  "file": "reports/U09/review/modular_c/CP025_TANK_C_head_closeups.jpg",
+  "cat": "comparisons",
+  "title": "HERO-TANK-C MOD · głowa: broda, włosy, hełm (przód, 3/4, bok)",
+  "note": "Znane: ząbki czepca przy uszach, szczelina bokobrodów",
+  "cp": "CP025"
+ },
+ {
+  "file": "reports/U09/review/modular_c/CP025_TANK_C_blender_states.jpg",
+  "cat": "comparisons",
+  "title": "Blender: dopasowanie części HERO-TANK-C (stany)",
+  "note": "Przed eksportem do Unity",
+  "cp": "CP025"
+ },
+ {
+  "file": "reports/U09/review/modular_c/CP025_TANK_C_blender_action.jpg",
+  "cat": "comparisons",
+  "title": "Blender: pozy akcji HERO-TANK-C",
+  "note": "Kontrola deformacji części w ruchu",
+  "cp": "CP025"
  }
 ]
