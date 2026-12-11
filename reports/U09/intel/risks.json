@@ -125,10 +125,10 @@
   "area": "QA",
   "prob": "średnie",
   "impact": "średni",
-  "priority": "P1",
-  "status": "otwarte",
+  "priority": "P2",
+  "status": "zamknięte (CP025: zdiagnozowane i naprawione; potwierdzać w kolejnych pełnych przebiegach)",
   "consequences": "fałszywe FAIL lub ukryty błąd AI drużyny",
-  "mitigation": "diagnostyka przyczyny (losowość ścieżki, czas symulacji, kolejność walki) w CP025",
+  "mitigation": "CP025: przyczyna = krok symulacji zależny od FPS przy przyspieszeniu x5; poprawka PartyRunner maxStep/timeScale; sonda 60/12/6 fps: 3/3 Cleared (reports/U09/data/qa/U05_flaky_diagnosis.json)",
   "deps": "U05 AI drużyny"
  }
 ]

@@ -1,0 +1,75 @@
+{
+ "clips": 312,
+ "anatomies": {
+  "human_male": "człowiek M (U03F HumanMale)",
+  "dwarf_female": "krasnoludka K (U03F DwarfFemale)"
+ },
+ "ground_baseline_m": {
+  "human_male": -0.048,
+  "dwarf_female": -0.037
+ },
+ "verdict": {
+  "PASS": 274,
+  "WARN": 36,
+  "FAIL": 2
+ },
+ "by_library": {
+  "Własne (U09)": 23,
+  "Meshy": 3,
+  "Mixamo": 200,
+  "Quaternius UAL": 86
+ },
+ "by_category": {
+  "Two-handed weapon": 40,
+  "Locomotion": 59,
+  "Spellcasting": 27,
+  "Combat locomotion": 36,
+  "Death": 12,
+  "One-handed weapon": 21,
+  "Summoning": 1,
+  "Social": 23,
+  "Hit reactions": 20,
+  "Stealth": 25,
+  "Healing": 2,
+  "Sword and shield": 39,
+  "Bow": 3,
+  "Knockback": 1,
+  "Creature movement": 3
+ },
+ "by_weapon": {
+  "none": 102,
+  "magic": 65,
+  "sword": 14,
+  "greatsword": 54,
+  "bow": 17,
+  "sword_shield": 56,
+  "unarmed": 4
+ },
+ "fail_by_category": {
+  "Combat locomotion": 1,
+  "Locomotion": 1
+ },
+ "issue_types": {
+  "stopa pod podłogą": 31,
+  "odwrócone kolano": 7,
+  "chwyt": 6,
+  "głowa/kręgosłup": 1,
+  "poślizg stóp": 2,
+  "pętla niedomknięta": 2
+ },
+ "classes": {
+  "all": 102,
+  "Mage": 65,
+  "Warlock": 65,
+  "Priest": 65,
+  "Shaman": 65,
+  "Druid": 65,
+  "Warrior": 124,
+  "Rogue": 18,
+  "Paladin": 124,
+  "Death Sovereign": 54,
+  "Hunter": 17,
+  "Monk (proposal)": 4
+ },
+ "note": "Pomiary automatyczne (Unity PlayableGraph, Foot IK, 25 próbek na klip, dwie anatomie). Odbiór ruchu przez człowieka: ART REVIEW REQUIRED."
+}

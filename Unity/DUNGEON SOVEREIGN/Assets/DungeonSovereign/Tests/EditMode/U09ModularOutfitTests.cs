@@ -83,6 +83,11 @@ namespace DungeonSovereign.Tests.EditMode
                 o.SetLoadout(new[] { "PAULDRON_R" });
                 Assert.AreEqual(12, o.VisibleBodyTriangles);
                 Assert.IsFalse(o.Equip("UNKNOWN"));
+                // CP025: a worn piece hides other renderers (hair under a helmet) and shows them again when removed
+                var hair = new GameObject("hair").AddComponent<MeshRenderer>(); hair.transform.SetParent(root.transform);
+                o.Find("PAULDRON_R").hides = new Renderer[] { hair }; o.Apply();
+                Assert.IsFalse(hair.enabled);
+                o.Unequip("PAULDRON_R"); Assert.IsTrue(hair.enabled);
                 // the imported mesh asset is never modified: the outfit works on its own instance
                 Assert.AreEqual(4, src.subMeshCount);
                 Assert.AreNotSame(src, o.body.sharedMesh);

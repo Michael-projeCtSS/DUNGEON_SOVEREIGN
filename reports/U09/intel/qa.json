@@ -309,6 +309,16 @@
    "requirement": "U09-HEIGHT-SSOT",
    "importance": "wysoka",
    "new": true
+  },
+  {
+   "name": "CP025 diagnoza niestabilnego testu U05 (sonda 60/12/6 fps, timeScale 5)",
+   "system": "Architect / symulacja drużyny",
+   "type": "PlayMode (sonda tymczasowa, usunięta)",
+   "result": "PRZED: 60 fps Cleared, 12 fps TIMEOUT, 6 fps TIMEOUT. Przyczyna: krok symulacji zależny od liczby klatek (agenci NavMesh przy x5 i wolnej klatce robią kroki 0,4–0,5 s i blokują się w przejściach). Pomiar: Time.maximumDeltaTime ogranicza czas NIEskalowany. Poprawka PartyRunner: limit maxStep/timeScale. PO: 60/12/6 fps Cleared (62,8/65,4/65,1 s gry, trasa 162 m). Dowód: reports/U09/data/qa/U05_flaky_diagnosis.json",
+   "duration": "180 s",
+   "requirement": "U05",
+   "importance": "średnia",
+   "new": true
   }
  ],
  "art_and_play": [

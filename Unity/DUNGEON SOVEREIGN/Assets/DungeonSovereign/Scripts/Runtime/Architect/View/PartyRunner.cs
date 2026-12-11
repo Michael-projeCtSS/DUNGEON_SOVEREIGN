@@ -23,6 +23,13 @@ namespace DungeonSovereign.Architect.View
         public float encounterPause = 0.8f;
         public float legTimeout = 45f;
         public float timeScale = 1f;
+        [Tooltip("Largest game-time step per frame during an expedition (s). NavMesh agents integrate once per frame: with time " +
+                 "acceleration on a slow frame rate (x5 at 12 fps = 0.42 s a step) they overshoot corners and jam in doorways, and a leg " +
+                 "times out (U05 necropolis test, CP024/CP025 diagnosis). The cap keeps the simulation the same at any frame rate; " +
+                 "a slow machine plays the acceleration slower instead of differently. Unity caps the UNSCALED frame time, so the cap is " +
+                 "maxStep / Time.timeScale, refreshed every frame (measured CP025: cap 0.1 at x5 still gave 0.5 s steps).")]
+        public float maxStep = 0.1f;
+        float savedMaxDelta = -1;
         public string[] heroPrefabs = (string[])DefaultHeroes.Clone();
         public static readonly string[] DefaultHeroes =
         {
@@ -45,9 +52,23 @@ namespace DungeonSovereign.Architect.View
         DungeonLayout layout;
         Transform partyRoot, blockers;
 
+        void CapStep(bool on)
+        {
+            if (on) { if (savedMaxDelta < 0) savedMaxDelta = Time.maximumDeltaTime; Recap(); }
+            else if (savedMaxDelta >= 0) { Time.maximumDeltaTime = savedMaxDelta; savedMaxDelta = -1; }
+        }
+
+        // maximumDeltaTime limits the unscaled frame time; the game-time step is that times timeScale.
+        void Recap() { if (savedMaxDelta >= 0) Time.maximumDeltaTime = Mathf.Min(savedMaxDelta, maxStep / Mathf.Max(Time.timeScale, 0.01f)); }
+
+        void Update() { if (outcome == Outcome.Running) Recap(); }
+
+        void OnDisable() => CapStep(false);
+
         public void Stop()
         {
             StopAllCoroutines();
+            CapStep(false);
             if (partyRoot) Destroy(partyRoot.gameObject);
             if (blockers) Destroy(blockers.gameObject);
             heroes.Clear();
@@ -131,6 +152,7 @@ namespace DungeonSovereign.Architect.View
         IEnumerator Expedition()
         {
             outcome = Outcome.Running; log.Clear(); visitedNodes.Clear(); PathLength = 0;
+            CapStep(true);
             State = new ExpeditionState();
             float t0 = startTime = Time.time; endTime = -1;
             view.Build(layout, State);
@@ -157,7 +179,7 @@ namespace DungeonSovereign.Architect.View
                 while (!NavMesh.CalculatePath(Sample(here), target, filter, path) || path.status != NavMeshPathStatus.PathComplete)
                 {
                     wait += Time.unscaledDeltaTime;
-                    if (wait > 3f) { log.Add($"STUCK: brak ścieżki NavMesh do {next.label ?? next.id} ({next.roomId})"); outcome = Outcome.Stuck; endTime = Time.time; yield break; }
+                    if (wait > 3f) { log.Add($"STUCK: brak ścieżki NavMesh do {next.label ?? next.id} ({next.roomId})"); outcome = Outcome.Stuck; endTime = Time.time; CapStep(false); yield break; }
                     yield return null;
                 }
                 for (int i = 1; i < path.corners.Length; i++) PathLength += Vector3.Distance(path.corners[i - 1], path.corners[i]);
@@ -166,7 +188,7 @@ namespace DungeonSovereign.Architect.View
                 while (heroes.Any(a => a.pathPending || a.remainingDistance > 1.6f))
                 {
                     leg += Time.deltaTime;
-                    if (leg > legTimeout) { log.Add($"TIMEOUT w drodze do {next.label ?? next.id}"); outcome = Outcome.Timeout; endTime = Time.time; yield break; }
+                    if (leg > legTimeout) { log.Add($"TIMEOUT w drodze do {next.label ?? next.id}"); outcome = Outcome.Timeout; endTime = Time.time; CapStep(false); yield break; }
                     yield return null;
                 }
                 // resolve the encounter (no combat simulation yet)
@@ -180,6 +202,7 @@ namespace DungeonSovereign.Architect.View
                 yield return null;
             }
             endTime = Time.time;
+            CapStep(false);
             CurrentNode = null;
             outcome = ExpeditionRules.Cleared(layout, State) ? Outcome.Cleared : Outcome.Stuck;
             log.Add(outcome == Outcome.Cleared ? $"UKOŃCZONO w {Elapsed:0.0}s, droga {PathLength:0} m" : "Drużyna utknęła: brak dostępnych węzłów, loch nieukończony");

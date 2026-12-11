@@ -1,0 +1,21 @@
+{
+  "test": "DungeonSovereign.Tests.PlayMode.U05ArchitectPlayTests (necropolis expedition)",
+  "checkpoint": "CP025",
+  "symptom": "intermittent TIMEOUT of one expedition leg (CP022-CP024 runs); previously reported as unrelated",
+  "probe": "temporary PlayMode probe (removed): necropolis expedition at timeScale 5 with Application.targetFrameRate 60 / 12 / 6",
+  "before_fix": [
+    {"fps": 60, "outcome": "Cleared", "game_s": 63.7, "real_s": 13.1},
+    {"fps": 12, "outcome": "Timeout", "where": "leg to 'Krag nekromanty'", "real_s": 10.6},
+    {"fps": 6, "outcome": "Timeout", "where": "leg to 'Spiacy straznicy'", "real_s": 36.1}
+  ],
+  "cause": "frame-rate dependent simulation: NavMeshAgents integrate once per frame; with time acceleration x5 a slow frame (editor under load) gives 0.4-0.5 s game-time steps, the 5 agents overshoot the corners and jam in the doorways, the arrival check (all agents within 1.6 m) never passes and the 45 s leg timeout fires",
+  "measurement": "Time.maximumDeltaTime caps the UNSCALED frame time: cap 0.1 at timeScale 5 and 6 fps still gave deltaTime 0.500; cap 0.02 gave 0.100",
+  "first_fix_attempt": "maxStep cap without timeScale (Time.maximumDeltaTime = 0.1): NO EFFECT, 12 and 6 fps still Timeout",
+  "fix": "PartyRunner: during an expedition Time.maximumDeltaTime = maxStep / Time.timeScale (maxStep 0.1 s of game time), refreshed every frame and restored on end/stop/disable; necropolis test real-time limit 90 -> 180 s (a slow machine plays the acceleration slower instead of differently)",
+  "after_fix": [
+    {"fps": 60, "outcome": "Cleared", "game_s": 62.8, "real_s": 13.7, "path_m": 162},
+    {"fps": 12, "outcome": "Cleared", "game_s": 65.4, "real_s": 54.8, "path_m": 162},
+    {"fps": 6, "outcome": "Cleared", "game_s": 65.1, "real_s": 109.6, "path_m": 162}
+  ],
+  "status": "FIXED (diagnosed); confirm over repeated full suite runs"
+}

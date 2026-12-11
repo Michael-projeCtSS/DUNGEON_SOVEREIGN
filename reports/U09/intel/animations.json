@@ -1,5 +1,16 @@
 [
  {
+  "clip": "Animation Factory — audyt 312 klipów Humanoid (CP025)",
+  "source": "Mixamo 200, Quaternius UAL 86, własne U09 23, Meshy 3",
+  "license": "zob. art/animation_catalog.json",
+  "skeleton": "Humanoid; próbkowane na dwóch anatomiach: człowiek M i krasnoludka K",
+  "unity": "PlayableGraph + foot IK, 24 próbki na klip (AgentScripts/U09AnimQA.cs, tools/anim_factory/qa_report.py)",
+  "issues": "PASS 274 · WARN 36 · FAIL 2. Typy: stopa pod podłogą 31, odwrócone kolano 7, chwyt broni dwuręcznej 6, poślizg stóp 2, pętla niedomknięta 2, głowa 1. Klasyfikacja: kategoria, broń, klasy, biblioteka, szkielet. Zestaw tanka (miecz/młot + tarcza): 7 klipów PASS w AOC_U09_HeroTank_SS.",
+  "video": "",
+  "cp": "CP025",
+  "data": "reports/U09/data/anim_qa/anim_qa.csv"
+ },
+ {
   "clip": "AC_U03F_HumanMale (zestaw)",
   "source": "biblioteka U04 / U03F",
   "license": "zob. art/manifest.json",

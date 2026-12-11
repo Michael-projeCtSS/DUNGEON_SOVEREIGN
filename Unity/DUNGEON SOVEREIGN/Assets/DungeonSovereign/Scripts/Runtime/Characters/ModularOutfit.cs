@@ -27,6 +27,8 @@ namespace DungeonSovereign.Characters
             public Renderer renderer;
             [Tooltip("Body submeshes hidden while this piece is worn.")]
             public int[] coveredSubmeshes = Array.Empty<int>();
+            [Tooltip("Other renderers hidden while this piece is worn (e.g. the hair under a helmet). CP025.")]
+            public Renderer[] hides = Array.Empty<Renderer>();
             public bool equipped = true;
         }
 
@@ -51,6 +53,7 @@ namespace DungeonSovereign.Characters
         }
 
         public Piece Find(string id) => pieces.Find(p => p.id == id);
+        Piece Find(Renderer r) => pieces.Find(p => p.renderer == r);
         public bool IsEquipped(string id) => Find(id)?.equipped ?? false;
         public IEnumerable<Piece> InSlot(EquipmentSlot slot) => pieces.FindAll(p => p.slot == slot);
 
@@ -115,6 +118,11 @@ namespace DungeonSovereign.Characters
         {
             foreach (var p in pieces)
                 if (p.renderer != null) p.renderer.enabled = p.equipped;
+            var hidden = new HashSet<Renderer>();
+            foreach (var p in pieces)
+                if (p.equipped && p.hides != null) foreach (var r in p.hides) if (r != null) hidden.Add(r);
+            foreach (var p in pieces)
+                if (p.hides != null) foreach (var r in p.hides) if (r != null) r.enabled = !hidden.Contains(r) && (Find(r) is not { } owner || owner.equipped);
             if (body == null) { Changed?.Invoke(this); return; }
             if (_source == null)
             {

@@ -176,7 +176,7 @@ namespace DungeonSovereign.Tests.PlayMode
             c.LoadDemo("necropolis");
             Assert.IsTrue(c.Report.CanOpen);
             Assert.GreaterOrEqual(c.Layout.bosses.Count, 3);
-            yield return Expedition(5f, 90f);
+            yield return Expedition(5f, 180f);   // real-time guard only: PartyRunner caps the game step, a slow frame rate runs slower, not differently
             Assert.AreEqual(PartyRunner.Outcome.Cleared, c.party.outcome, string.Join("\n", c.party.log));
             var puzzle = c.Layout.progression.nodes.First(n => n.kind == NodeKind.Puzzle);
             var vault = c.Layout.progression.nodes.First(n => n.kind == NodeKind.Treasure && !n.required);

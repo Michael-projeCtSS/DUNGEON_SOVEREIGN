@@ -5,7 +5,7 @@ using DungeonSovereign.Characters; using System.Threading.Tasks; using System.Gl
 public static class U09CAT {
   const string P = "Assets/DungeonSovereign/Prefabs/Characters/";
   static readonly string[,] List = {
-    {"HERO-TANK-B-MOD", "Heroes/PF_U09_HERO_TANK_B_MOD"}, {"HERO-TANK-B", "Heroes/PF_U09_HERO_TANK_B"}, {"HERO-TANK", "Heroes/PF_U09_HERO_TANK"},
+    {"HERO-TANK-C-MOD", "Heroes/PF_U09_HERO_TANK_C_MOD"}, {"HERO-TANK-B-MOD", "Heroes/PF_U09_HERO_TANK_B_MOD"}, {"HERO-TANK-B", "Heroes/PF_U09_HERO_TANK_B"}, {"HERO-TANK", "Heroes/PF_U09_HERO_TANK"},
     {"HERO-HEALER", "Heroes/PF_U09_HERO_HEALER"}, {"HERO-HUNTER", "Heroes/PF_U09_HERO_HUNTER"}, {"HERO-MAGE", "Heroes/PF_U09_HERO_MAGE"}, {"HERO-ROGUE", "Heroes/PF_U09_HERO_ROGUE"},
     {"DSM", "Unique/PF_U09_DSM_Armed"},
     {"LDR-BULLKIN", "Leaders/PF_U09_LDR_BULLKIN"}, {"LDR-DWARF", "Leaders/PF_U09_LDR_DWARF"}, {"LDR-GNOME", "Leaders/PF_U09_LDR_GNOME"}, {"LDR-GOBLIN", "Leaders/PF_U09_LDR_GOBLIN"},
@@ -52,8 +52,13 @@ public static class U09CAT {
       float dist = fit * 0.5f / Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) + Mathf.Max(b.extents.x, b.extents.z);
       var aim = new Vector3(b.center.x, Mathf.Max(hgt * 0.5f, b.center.y), b.center.z);
       string dir = Path.Combine(Out, id); Directory.CreateDirectory(dir);
+      // CP025: views follow where the upper body faces in the idle (combat stances turn the torso; HERO-TANK-C's
+      // sword-and-shield idle by ~60 deg): facing = shoulder line x up, used when it differs from the root by > 20 deg
+      float face = 0f;
+      if (an != null && an.isHuman) { var la = an.GetBoneTransform(HumanBodyBones.LeftUpperArm); var ra = an.GetBoneTransform(HumanBodyBones.RightUpperArm);
+        if (la && ra) { var f = Vector3.Cross(ra.position - la.position, Vector3.up); f.y = 0; if (f.sqrMagnitude > 1e-4) { float a = Mathf.Atan2(f.x, f.z) * Mathf.Rad2Deg; if (Mathf.Abs(Mathf.DeltaAngle(0, a)) > 20f) face = a; } } }
       foreach (var (name, yaw) in new[] { ("front", 0f), ("q3", 35f), ("side", 90f), ("back", 180f) }) {
-        var off = Quaternion.Euler(0, yaw, 0) * new Vector3(0, 0, dist);
+        var off = Quaternion.Euler(0, face + yaw, 0) * new Vector3(0, 0, dist);
         cam.transform.position = aim + off + Vector3.up * hgt * 0.04f; cam.transform.rotation = Quaternion.LookRotation(aim - cam.transform.position);
         var rt = new RenderTexture(w, h, 24) { antiAliasing = 8 }; cam.targetTexture = rt; cam.Render(); RenderTexture.active = rt;
         var t = new Texture2D(w, h, TextureFormat.RGB24, false); t.ReadPixels(new Rect(0, 0, w, h), 0, 0); t.Apply();

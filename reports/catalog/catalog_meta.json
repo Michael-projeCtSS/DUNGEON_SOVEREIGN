@@ -4,14 +4,25 @@
  "legacy_note": "Bazy ras U01–U03 (BASE-*, BODY-*) to modele LEGACY: nie są pokazywane jako aktualne postacie produkcyjne.",
  "items": [
   {
+   "id": "HERO-TANK-C-MOD",
+   "name": "Krasnoludzki obrońca (wzorzec modularny C)",
+   "category": "Bohater MMORPG",
+   "function": "Tank – Warrior (młot + tarcza)",
+   "status": "ART REVIEW REQUIRED",
+   "version": "MOD C v1 (CP025)",
+   "desc": "Nowy pipeline GD CP024: czyste ciało bazowe (przeszywanica, spodnie, buty), osobno wygenerowane części – napierśnik, taszki, naramienniki, karwasze, rękawice, nagolenniki, trzewiki – oraz niezależne siatki brody (z wąsem, warkoczem i otworem ust) i włosów (z warkoczem i czepcem skóry). Dopasowanie w Blenderze, wspólny szkielet Humanoid, kość żuchwy LowerFace (0,00° odchyłki), hełm ukrywa włosy, młot WeaponGrip, tarcza na przedramieniu, LOD na częściach, kontroler bojowy (idle, chód, bieg, cios, czar, trafienie, śmierć).",
+   "issues": "ART REVIEW REQUIRED: sylwetka mniej masywna niż HERO-TANK-B i inna twarz (nowe ciało bazowe); drobne ząbki krawędzi czepca włosów przy uszach i skroniach; szczelina między bokobrodem a policzkiem; ciało traci LOD przy ModularOutfit (przebudowa jednej podsiatki z LOD0; części i hełm zachowują LOD); klipy Mixamo „miecz i tarcza” użyte do młota – docelowo biblioteka młota.",
+   "video": "reports/U09/review/modular_c/CP025_MODULAR_TANK_C_states.mp4"
+  },
+  {
    "id": "HERO-TANK-B-MOD",
    "name": "Krasnoludzki obrońca (wzorzec modularny)",
    "category": "Bohater MMORPG",
    "function": "Tank · Warrior",
-   "status": "WORK IN PROGRESS",
+   "status": "LEGACY",
    "version": "MOD v1 (CP024)",
    "desc": "Pierwszy bohater z osobnym ciałem i 15 wymiennymi częściami pancerza (ModularOutfit). Twarz i proporcje HERO-TANK-B.",
-   "issues": "Pancerz wycięty z modelu zrośniętego: poszarpane krawędzie, płetwy kołnierza, broda wycięta z twarzy, nowoczesna koszula – przebudowa w toku (GD CP024).",
+   "issues": "Zastąpiony przez HERO-TANK-C-MOD (CP025): pancerz wycięty z modelu zrośniętego nie jest wzorcem produkcji (GD CP024).",
    "video": "reports/U09/review/modular/CP024_MODULAR_TANK_B_states.mp4"
   },
   {

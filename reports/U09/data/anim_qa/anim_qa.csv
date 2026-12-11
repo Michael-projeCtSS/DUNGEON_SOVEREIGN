@@ -1,0 +1,313 @@
+clip;library;pack;category;weapon;classes;skeleton;locomotion;loop;length_s;speed_m_s;human_male;dwarf_female;verdict;issues
+Boss_Attack2H_Overhead;Własne (U09);Boss;Two-handed weapon;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.2;0;PASS;PASS;PASS;
+Boss_Attack2H_Sweep;Własne (U09);Boss;Two-handed weapon;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.2;0;PASS;PASS;PASS;
+Boss_Aura;Własne (U09);Boss;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3;0;PASS;PASS;PASS;
+Boss_CastIce;Własne (U09);Boss;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.4;0;PASS;PASS;PASS;
+Boss_CastSoul;Własne (U09);Boss;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.6;0;PASS;PASS;PASS;
+Boss_CombatStance;Własne (U09);Boss;Combat locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.6;0;PASS;PASS;PASS;
+Boss_Defeat;Własne (U09);Boss;Death;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.6;0;PASS;PASS;PASS;
+Boss_Idle;Własne (U09);Boss;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;4;0;PASS;PASS;PASS;
+Boss_March;Własne (U09);Boss;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.8;0;PASS;PASS;PASS;
+Boss_RaiseSword;Własne (U09);Boss;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3;0;PASS;PASS;PASS;
+Boss_RestSword;Własne (U09);Boss;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;4;0;PASS;PASS;PASS;
+Boss_Speech;Własne (U09);Boss;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;5;0;PASS;PASS;PASS;
+Boss_Summon;Własne (U09);Boss;Summoning;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.2;0;PASS;PASS;PASS;
+Boss_ThroneSit;Własne (U09);Boss;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;5;0;PASS;PASS;PASS;
+Boss_ThroneStand;Własne (U09);Boss;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.2;0;PASS;PASS;PASS;
+Boss_Victory;Własne (U09);Boss;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3;0;PASS;PASS;PASS;
+UAL_Death01;Własne (U09);HeroShared;Death;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.4;0;PASS;PASS;PASS;
+UAL_Hit_Chest;Własne (U09);HeroShared;Hit reactions;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.333;0;PASS;PASS;PASS;
+UAL_Idle_Loop;Własne (U09);HeroShared;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.5;0;PASS;PASS;PASS;
+UAL_Jog_Fwd_Loop;Własne (U09);HeroShared;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;0.933;0;WARN;WARN;WARN;human_male: stopa pod podłogą -6 cm | dwarf_female: stopa pod podłogą -5 cm
+UAL_Spell_Simple_Shoot;Własne (U09);HeroShared;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.5;0;PASS;PASS;PASS;
+UAL_Sword_Regular_A;Własne (U09);HeroShared;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.433;0;PASS;PASS;PASS;
+UAL_Walk_Loop;Własne (U09);HeroShared;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.333;0;PASS;PASS;PASS;
+DSM_ChairSitIdle_M_a33;Meshy;DSM;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;10.667;0.001;PASS;PASS;PASS;
+DSM_SitToStand_M_a53;Meshy;DSM;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;6.167;0.057;PASS;PASS;PASS;
+DSM_StandToSit_M_a57;Meshy;DSM;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;4.733;0.069;PASS;PASS;PASS;
+draw a great sword 1;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.5;0.148;WARN;PASS;WARN;human_male: odwrócone kolano (7 próbek)
+draw a great sword 2;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.783;0.247;WARN;PASS;WARN;human_male: odwrócone kolano (4 próbek)
+great sword 180 turn (2);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.55;0.804;PASS;PASS;PASS;
+great sword 180 turn;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.783;0.424;PASS;PASS;PASS;
+great sword attack;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.183;0.046;PASS;PASS;PASS;
+great sword blocking (2);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.95;0;PASS;PASS;PASS;
+great sword blocking (3);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.5;0.172;PASS;PASS;PASS;
+great sword blocking;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.5;0.117;PASS;PASS;PASS;
+great sword casting;Mixamo;Great Sword Pack;Spellcasting;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;4.783;0.004;PASS;PASS;PASS;
+great sword crouching (2);Mixamo;Great Sword Pack;Stealth;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.7;0.573;PASS;PASS;PASS;
+great sword crouching (3);Mixamo;Great Sword Pack;Stealth;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.833;0;PASS;PASS;PASS;
+great sword crouching (4);Mixamo;Great Sword Pack;Stealth;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.367;0.188;PASS;PASS;PASS;
+great sword crouching (5);Mixamo;Great Sword Pack;Stealth;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.4;0;WARN;PASS;WARN;human_male: stopa pod podłogą -4 cm
+great sword crouching (6);Mixamo;Great Sword Pack;Stealth;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.467;0.149;WARN;PASS;WARN;human_male: stopa pod podłogą -5 cm
+great sword crouching;Mixamo;Great Sword Pack;Stealth;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.667;0.692;PASS;PASS;PASS;
+great sword high spin attack;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.867;0.43;PASS;PASS;PASS;
+great sword idle (2);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;3.7;0.004;PASS;PASS;PASS;
+great sword idle (3);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;3.65;0.004;WARN;WARN;WARN;human_male: chwyt 2H: dłonie 0.53 m | dwarf_female: chwyt 2H: dłonie 0.46 m
+great sword idle (4);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;3.75;0.003;WARN;PASS;WARN;human_male: chwyt 2H: dłonie 0.46 m
+great sword idle (5);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;7.55;0.011;WARN;WARN;WARN;human_male: chwyt 2H: dłonie 0.58 m | dwarf_female: chwyt 2H: dłonie 0.50 m
+great sword idle;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2;0;PASS;PASS;PASS;
+great sword impact (2);Mixamo;Great Sword Pack;Hit reactions;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.183;0.01;PASS;PASS;PASS;
+great sword impact (3);Mixamo;Great Sword Pack;Hit reactions;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.25;0.007;PASS;PASS;PASS;
+great sword impact (4);Mixamo;Great Sword Pack;Hit reactions;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.65;0.001;WARN;PASS;WARN;human_male: stopa pod podłogą -5 cm
+great sword impact (5);Mixamo;Great Sword Pack;Hit reactions;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.95;0.012;PASS;PASS;PASS;
+great sword impact;Mixamo;Great Sword Pack;Hit reactions;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.85;0.003;PASS;PASS;PASS;
+great sword jump (2);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.9;0.006;PASS;PASS;PASS;
+great sword jump attack;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.167;0.111;PASS;PASS;PASS;
+great sword jump;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.633;2.36;PASS;PASS;PASS;
+great sword kick (2);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.733;0.062;PASS;PASS;PASS;
+great sword kick;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.5;0.204;PASS;PASS;PASS;
+great sword power up;Mixamo;Great Sword Pack;Healing;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.5;0.003;PASS;PASS;PASS;
+great sword run (2);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.6;3.799;WARN;PASS;WARN;human_male: stopa pod podłogą -4 cm
+great sword run;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.717;2.315;PASS;PASS;PASS;
+great sword slash (2);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.517;0.2;PASS;PASS;PASS;
+great sword slash (3);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.817;0.223;PASS;PASS;PASS;
+great sword slash (4);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.783;0.247;PASS;PASS;PASS;
+great sword slash (5);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.433;0.032;PASS;PASS;PASS;
+great sword slash;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.267;0.285;PASS;PASS;PASS;
+great sword slide attack;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;2.117;1.11;PASS;PASS;PASS;
+great sword strafe (2);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.15;1.359;PASS;PASS;PASS;
+great sword strafe (3);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.567;2.454;WARN;WARN;WARN;human_male: stopa pod podłogą -5 cm | dwarf_female: stopa pod podłogą -4 cm
+great sword strafe (4);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.633;3.207;WARN;WARN;WARN;human_male: stopa pod podłogą -5 cm | dwarf_female: stopa pod podłogą -4 cm
+great sword strafe;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.083;1.26;PASS;PASS;PASS;
+great sword turn (2);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.817;0.186;PASS;PASS;PASS;
+great sword turn;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.717;0.285;PASS;PASS;PASS;
+great sword walk (2);Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.283;0.987;PASS;PASS;PASS;
+great sword walk;Mixamo;Great Sword Pack;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.35;1.066;PASS;PASS;PASS;
+spell cast;Mixamo;Great Sword Pack;Spellcasting;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.117;0.043;PASS;PASS;PASS;
+two handed sword death (2);Mixamo;Great Sword Pack;Death;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.583;0.19;PASS;PASS;PASS;
+two handed sword death;Mixamo;Great Sword Pack;Death;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;2.4;0.532;PASS;PASS;PASS;
+Standing Jump Running Landing;Mixamo;Magic Locomotion Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.367;2.923;PASS;PASS;PASS;
+Standing Jump Running;Mixamo;Magic Locomotion Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.05;3.978;WARN;PASS;WARN;human_male: stopa pod podłogą -5 cm
+Standing Jump;Mixamo;Magic Locomotion Pack;Locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.35;0.001;PASS;PASS;PASS;
+Standing Land To Standing Idle;Mixamo;Magic Locomotion Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.1;0.724;WARN;PASS;WARN;human_male: stopa pod podłogą -4 cm
+Standing Run Back;Mixamo;Magic Locomotion Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.617;3.261;PASS;PASS;PASS;
+Standing Run Forward;Mixamo;Magic Locomotion Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.733;3.72;WARN;PASS;WARN;human_male: stopa pod podłogą -5 cm
+Standing Run Left;Mixamo;Magic Locomotion Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.75;3.526;PASS;PASS;PASS;
+Standing Run Right;Mixamo;Magic Locomotion Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.767;3.914;PASS;PASS;PASS;
+Standing Sprint Forward;Mixamo;Magic Locomotion Pack;Locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.567;4.866;PASS;PASS;PASS;
+Standing Turn Left 90;Mixamo;Magic Locomotion Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.867;0.026;PASS;PASS;PASS;
+Standing Turn Right 90;Mixamo;Magic Locomotion Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.633;0.068;PASS;PASS;PASS;
+Standing Walk Back;Mixamo;Magic Locomotion Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.2;1.187;PASS;PASS;PASS;
+Standing Walk Forward;Mixamo;Magic Locomotion Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.133;1.643;PASS;PASS;PASS;
+Standing Walk Left;Mixamo;Magic Locomotion Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.15;1.351;PASS;PASS;PASS;
+Standing Walk Right;Mixamo;Magic Locomotion Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.183;1.436;PASS;PASS;PASS;
+standing idle;Mixamo;Magic Locomotion Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.867;0.001;PASS;PASS;PASS;
+idle;Mixamo;Male Locomotion Pack;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;8.333;0;PASS;PASS;PASS;
+jump;Mixamo;Male Locomotion Pack;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.167;0.028;PASS;PASS;PASS;
+left strafe walking;Mixamo;Male Locomotion Pack;Combat locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.033;1.702;PASS;WARN;WARN;dwarf_female: odwrócone kolano (4 próbek)
+left strafe;Mixamo;Male Locomotion Pack;Combat locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.667;4.472;FAIL;WARN;FAIL;human_male: stopa pod podłogą -8 cm | dwarf_female: stopa pod podłogą -7 cm
+left turn 90;Mixamo;Male Locomotion Pack;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.933;0.096;WARN;PASS;WARN;human_male: odwrócone kolano (7 próbek)
+right strafe walking;Mixamo;Male Locomotion Pack;Combat locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.033;1.708;PASS;PASS;PASS;
+right strafe;Mixamo;Male Locomotion Pack;Combat locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.667;4.489;PASS;PASS;PASS;
+right turn 90;Mixamo;Male Locomotion Pack;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.933;0.143;PASS;PASS;PASS;
+standard run;Mixamo;Male Locomotion Pack;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.717;4.068;WARN;PASS;WARN;human_male: stopa pod podłogą -5 cm
+walking;Mixamo;Male Locomotion Pack;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.033;1.624;PASS;PASS;PASS;
+Crouch Idle;Mixamo;Pro Magic Pack;Stealth;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.35;0;PASS;PASS;PASS;
+Crouch To Standing Idle;Mixamo;Pro Magic Pack;Stealth;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1;0.031;PASS;PASS;PASS;
+Crouch Turn Left 90;Mixamo;Pro Magic Pack;Stealth;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.833;0.091;PASS;PASS;PASS;
+Crouch Turn Right 90;Mixamo;Pro Magic Pack;Stealth;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.633;0.115;PASS;PASS;PASS;
+Crouch Walk Back;Mixamo;Pro Magic Pack;Stealth;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.217;1.107;PASS;PASS;PASS;
+Crouch Walk Forward;Mixamo;Pro Magic Pack;Stealth;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.133;1.496;PASS;PASS;PASS;
+Crouch Walk Left;Mixamo;Pro Magic Pack;Stealth;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.15;1.492;PASS;PASS;PASS;
+Crouch Walk Right;Mixamo;Pro Magic Pack;Stealth;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.25;1.275;PASS;PASS;PASS;
+Standing 1H Magic Attack 01;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.283;0.022;PASS;PASS;PASS;
+Standing 1H Magic Attack 02;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.2;0.01;PASS;PASS;PASS;
+Standing 1H Magic Attack 03;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.283;0.055;PASS;PASS;PASS;
+Standing 2H Cast Spell 01;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.167;0.014;PASS;PASS;PASS;
+Standing 2H Magic Area Attack 01;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.95;0.072;PASS;PASS;PASS;
+Standing 2H Magic Area Attack 02;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.25;0.015;WARN;PASS;WARN;human_male: głowa/kręgosłup 83°
+Standing 2H Magic Attack 01;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.7;0.01;PASS;PASS;PASS;
+Standing 2H Magic Attack 02;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.633;0.039;PASS;PASS;PASS;
+Standing 2H Magic Attack 03;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;4.3;0.021;PASS;PASS;PASS;
+Standing 2H Magic Attack 04;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.317;0.023;PASS;PASS;PASS;
+Standing 2H Magic Attack 05;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.533;0.014;PASS;PASS;PASS;
+Standing Block End;Mixamo;Pro Magic Pack;Sword and shield;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.283;0.093;PASS;PASS;PASS;
+Standing Block Idle;Mixamo;Pro Magic Pack;Sword and shield;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.75;0;PASS;PASS;PASS;
+Standing Block React Large;Mixamo;Pro Magic Pack;Hit reactions;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.333;0.01;PASS;PASS;PASS;
+Standing Block Start;Mixamo;Pro Magic Pack;Sword and shield;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.5;0.215;PASS;PASS;PASS;
+Standing Idle 03;Mixamo;Pro Magic Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;11.4;0.002;PASS;PASS;PASS;
+Standing Idle 04;Mixamo;Pro Magic Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;7.45;0.076;PASS;PASS;PASS;
+Standing Idle To Crouch;Mixamo;Pro Magic Pack;Stealth;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1;0.052;PASS;PASS;PASS;
+Standing Jump Running Landing;Mixamo;Pro Magic Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.367;2.923;PASS;PASS;PASS;
+Standing Jump Running;Mixamo;Pro Magic Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.05;3.978;WARN;PASS;WARN;human_male: stopa pod podłogą -5 cm
+Standing Jump;Mixamo;Pro Magic Pack;Locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.35;0.001;PASS;PASS;PASS;
+Standing Land To Standing Idle;Mixamo;Pro Magic Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.1;0.724;WARN;PASS;WARN;human_male: stopa pod podłogą -4 cm
+Standing React Death Backward;Mixamo;Pro Magic Pack;Death;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.617;0.278;PASS;PASS;PASS;
+Standing React Death Forward;Mixamo;Pro Magic Pack;Death;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;3.667;0.322;PASS;PASS;PASS;
+Standing React Death Left;Mixamo;Pro Magic Pack;Death;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;3.6;0.308;PASS;PASS;PASS;
+Standing React Death Right;Mixamo;Pro Magic Pack;Death;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;3.5;0.364;PASS;PASS;PASS;
+Standing React Large From Back;Mixamo;Pro Magic Pack;Hit reactions;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.667;0.992;PASS;PASS;PASS;
+Standing React Large From Front;Mixamo;Pro Magic Pack;Hit reactions;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.367;0.826;PASS;PASS;PASS;
+Standing React Large From Left;Mixamo;Pro Magic Pack;Hit reactions;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.55;0.823;PASS;PASS;PASS;
+Standing React Large From Right;Mixamo;Pro Magic Pack;Hit reactions;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.633;0.713;PASS;PASS;PASS;
+Standing React Small From Back;Mixamo;Pro Magic Pack;Hit reactions;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.25;0.004;PASS;PASS;PASS;
+Standing React Small From Front;Mixamo;Pro Magic Pack;Hit reactions;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.183;0.006;PASS;PASS;PASS;
+Standing React Small From Left;Mixamo;Pro Magic Pack;Hit reactions;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.183;0.001;PASS;PASS;PASS;
+Standing React Small From Right;Mixamo;Pro Magic Pack;Hit reactions;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.983;0.001;PASS;PASS;PASS;
+Standing Run Back;Mixamo;Pro Magic Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.617;3.261;PASS;PASS;PASS;
+Standing Run Forward;Mixamo;Pro Magic Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.733;3.72;WARN;PASS;WARN;human_male: stopa pod podłogą -5 cm
+Standing Run Left;Mixamo;Pro Magic Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.75;3.526;PASS;PASS;PASS;
+Standing Run Right;Mixamo;Pro Magic Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.767;3.914;PASS;PASS;PASS;
+Standing Sprint Forward;Mixamo;Pro Magic Pack;Locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.567;4.866;PASS;PASS;PASS;
+Standing Turn Left 90;Mixamo;Pro Magic Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.867;0.026;PASS;PASS;PASS;
+Standing Turn Right 90;Mixamo;Pro Magic Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.633;0.068;PASS;PASS;PASS;
+Standing Walk Back;Mixamo;Pro Magic Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.2;1.187;PASS;PASS;PASS;
+Standing Walk Forward;Mixamo;Pro Magic Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.133;1.643;PASS;PASS;PASS;
+Standing Walk Left;Mixamo;Pro Magic Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.15;1.351;PASS;PASS;PASS;
+Standing Walk Right;Mixamo;Pro Magic Pack;Combat locomotion;bow;Hunter;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.183;1.436;PASS;PASS;PASS;
+standing 1H cast spell 01;Mixamo;Pro Magic Pack;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.267;0.008;PASS;PASS;PASS;
+standing idle 02;Mixamo;Pro Magic Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;5.183;0.012;PASS;PASS;PASS;
+standing idle;Mixamo;Pro Magic Pack;Combat locomotion;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.867;0.001;PASS;PASS;PASS;
+draw sword 1;Mixamo;Pro Sword and Shield Pack;One-handed weapon;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.483;0.114;PASS;PASS;PASS;
+draw sword 2;Mixamo;Pro Sword and Shield Pack;One-handed weapon;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.75;0.16;WARN;PASS;WARN;human_male: odwrócone kolano (5 próbek)
+sheath sword 1;Mixamo;Pro Sword and Shield Pack;One-handed weapon;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.267;0.051;PASS;PASS;PASS;
+sheath sword 2;Mixamo;Pro Sword and Shield Pack;One-handed weapon;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.833;0.067;PASS;PASS;PASS;
+sword and shield 180 turn (2);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.817;0.426;PASS;PASS;PASS;
+sword and shield 180 turn;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.783;0.749;PASS;PASS;PASS;
+sword and shield attack (2);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.3;0.418;PASS;PASS;PASS;
+sword and shield attack (3);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;1.733;0.353;WARN;PASS;WARN;human_male: stopa pod podłogą -5 cm
+sword and shield attack (4);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1;0.088;PASS;PASS;PASS;
+sword and shield attack;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;2.317;1.342;WARN;PASS;WARN;human_male: stopa pod podłogą -4 cm
+sword and shield block (2);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.667;0.338;PASS;PASS;PASS;
+sword and shield block idle;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.383;0;PASS;PASS;PASS;
+sword and shield block;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.567;0.453;PASS;PASS;PASS;
+sword and shield casting (2);Mixamo;Pro Sword and Shield Pack;Spellcasting;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.017;0.001;PASS;PASS;PASS;
+sword and shield casting;Mixamo;Pro Sword and Shield Pack;Spellcasting;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.95;0.013;PASS;PASS;PASS;
+sword and shield crouch block (2);Mixamo;Pro Sword and Shield Pack;Stealth;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.8;0.002;PASS;PASS;PASS;
+sword and shield crouch block idle;Mixamo;Pro Sword and Shield Pack;Stealth;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;0.5;0;PASS;PASS;PASS;
+sword and shield crouch block;Mixamo;Pro Sword and Shield Pack;Stealth;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.5;0.569;WARN;PASS;WARN;human_male: stopa pod podłogą -4 cm
+sword and shield crouch idle;Mixamo;Pro Sword and Shield Pack;Stealth;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.417;0;WARN;PASS;WARN;human_male: stopa pod podłogą -4 cm
+sword and shield crouch;Mixamo;Pro Sword and Shield Pack;Stealth;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.55;0.453;PASS;PASS;PASS;
+sword and shield crouching (2);Mixamo;Pro Sword and Shield Pack;Stealth;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.6;0.467;PASS;PASS;PASS;
+sword and shield crouching (3);Mixamo;Pro Sword and Shield Pack;Stealth;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.633;0.001;WARN;PASS;WARN;human_male: stopa pod podłogą -4 cm
+sword and shield crouching;Mixamo;Pro Sword and Shield Pack;Stealth;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.483;0.678;WARN;PASS;WARN;human_male: stopa pod podłogą -4 cm
+sword and shield death (2);Mixamo;Pro Sword and Shield Pack;Death;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.9;0.239;PASS;PASS;PASS;
+sword and shield death;Mixamo;Pro Sword and Shield Pack;Death;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;2.283;0.577;PASS;PASS;PASS;
+sword and shield idle (2);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;7.517;0.009;PASS;PASS;PASS;
+sword and shield idle (3);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;8.667;0.001;PASS;PASS;PASS;
+sword and shield idle (4);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.533;0;PASS;PASS;PASS;
+sword and shield idle;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;3.667;0.001;PASS;PASS;PASS;
+sword and shield impact (2);Mixamo;Pro Sword and Shield Pack;Hit reactions;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.95;0.002;PASS;PASS;PASS;
+sword and shield impact (3);Mixamo;Pro Sword and Shield Pack;Hit reactions;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.7;0.006;PASS;PASS;PASS;
+sword and shield impact;Mixamo;Pro Sword and Shield Pack;Hit reactions;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.767;0.007;PASS;PASS;PASS;
+sword and shield jump (2);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.967;0.004;PASS;PASS;PASS;
+sword and shield jump;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.833;2.686;PASS;PASS;PASS;
+sword and shield kick;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.183;0.128;PASS;PASS;PASS;
+sword and shield power up;Mixamo;Pro Sword and Shield Pack;Healing;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.367;0.003;PASS;PASS;PASS;
+sword and shield run (2);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.533;4.293;PASS;PASS;PASS;
+sword and shield run;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.7;3.567;WARN;PASS;WARN;human_male: stopa pod podłogą -5 cm
+sword and shield slash (2);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.533;0.179;PASS;PASS;PASS;
+sword and shield slash (3);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.667;0.142;PASS;PASS;PASS;
+sword and shield slash (4);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.433;0.156;PASS;PASS;PASS;
+sword and shield slash (5);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.367;0.03;WARN;PASS;WARN;human_male: stopa pod podłogą -4 cm
+sword and shield slash;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.5;0.078;PASS;PASS;PASS;
+sword and shield strafe (2);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.3;1.084;PASS;PASS;PASS;
+sword and shield strafe (3);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.65;3.492;PASS;PASS;PASS;
+sword and shield strafe (4);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;0.7;3.325;PASS;PASS;PASS;
+sword and shield strafe;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.133;1.24;PASS;PASS;PASS;
+sword and shield turn (2);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.917;0.133;PASS;PASS;PASS;
+sword and shield turn;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.917;0.201;PASS;PASS;PASS;
+sword and shield walk (2);Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.25;1.172;PASS;PASS;PASS;
+sword and shield walk;Mixamo;Pro Sword and Shield Pack;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.083;1.561;PASS;PASS;PASS;
+Death;Mixamo;Singles;Death;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;3.017;0.392;PASS;PASS;PASS;
+Great Sword Idle (1);Mixamo;Singles;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;3.75;0.003;WARN;PASS;WARN;human_male: chwyt 2H: dłonie 0.46 m
+Great Sword Idle (2);Mixamo;Singles;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;3.7;0.004;PASS;PASS;PASS;
+Great Sword Idle;Mixamo;Singles;Two-handed weapon;greatsword;Warrior,Paladin,Death Sovereign;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2;0;PASS;PASS;PASS;
+Magic Spell Casting;Mixamo;Singles;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;4.267;0.062;PASS;PASS;PASS;
+Sitting Idle;Mixamo;Singles;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;4.283;0;PASS;PASS;PASS;
+Sitting;Mixamo;Singles;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.983;0;PASS;PASS;PASS;
+Spell Casting;Mixamo;Singles;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;4.183;0.034;PASS;PASS;PASS;
+Sword And Shield Casting;Mixamo;Singles;Spellcasting;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.95;0.013;PASS;PASS;PASS;
+Talking (1);Mixamo;Singles;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.75;0;PASS;PASS;PASS;
+Talking (2);Mixamo;Singles;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;5.15;0;PASS;PASS;PASS;
+Talking (3);Mixamo;Singles;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;10.25;0;PASS;PASS;PASS;
+Talking (4);Mixamo;Singles;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;5;0;PASS;PASS;PASS;
+Talking (5);Mixamo;Singles;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;5.917;0.001;PASS;PASS;PASS;
+Talking;Mixamo;Singles;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.933;0.001;PASS;PASS;PASS;
+Wide Arm Spell Casting;Mixamo;Singles;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.533;0.015;PASS;PASS;PASS;
+A_TPose;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.5;0;PASS;PASS;PASS;
+Crouch_Fwd_Loop;Quaternius UAL;UAL1_Standard;Stealth;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2;0;PASS;PASS;PASS;
+Crouch_Idle_Loop;Quaternius UAL;UAL1_Standard;Stealth;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.933;0;PASS;PASS;PASS;
+Dance_Loop;Quaternius UAL;UAL1_Standard;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1;0.016;PASS;PASS;PASS;
+Death01;Quaternius UAL;UAL1_Standard;Death;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;2.4;0.301;PASS;PASS;PASS;
+Driving_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.667;0;PASS;PASS;PASS;
+Fixing_Kneeling;Quaternius UAL;UAL1_Standard;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;5.2;0.002;PASS;PASS;PASS;
+Hit_Chest;Quaternius UAL;UAL1_Standard;Hit reactions;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.333;0.099;PASS;PASS;PASS;
+Hit_Head;Quaternius UAL;UAL1_Standard;Hit reactions;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.433;0.02;PASS;PASS;PASS;
+Idle_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.5;0;PASS;PASS;PASS;
+Idle_Talking_Loop;Quaternius UAL;UAL1_Standard;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.933;0;PASS;PASS;PASS;
+Idle_Torch_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.267;0;PASS;PASS;PASS;
+Interact;Quaternius UAL;UAL1_Standard;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2;0;PASS;PASS;PASS;
+Jog_Fwd_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;0.933;0.02;PASS;PASS;PASS;
+Jump_Land;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.267;0.032;PASS;PASS;PASS;
+Jump_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.5;0;WARN;WARN;WARN;human_male: stopa pod podłogą -5 cm | dwarf_female: stopa pod podłogą -5 cm
+Jump_Start;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.333;0.139;WARN;WARN;WARN;human_male: stopa pod podłogą -5 cm | dwarf_female: stopa pod podłogą -5 cm
+PickUp_Table;Quaternius UAL;UAL1_Standard;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.833;0.026;PASS;PASS;PASS;
+Pistol_Aim_Down;Quaternius UAL;UAL1_Standard;Bow;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.167;0;PASS;PASS;PASS;
+Pistol_Aim_Neutral;Quaternius UAL;UAL1_Standard;Bow;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.167;0;PASS;PASS;PASS;
+Pistol_Aim_Up;Quaternius UAL;UAL1_Standard;Bow;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.167;0;PASS;PASS;PASS;
+Pistol_Idle_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.667;0;PASS;PASS;PASS;
+Pistol_Reload;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.667;0.001;PASS;PASS;PASS;
+Pistol_Shoot;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.633;0;PASS;PASS;PASS;
+Punch_Cross;Quaternius UAL;UAL1_Standard;One-handed weapon;unarmed;Rogue,Monk (proposal);humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1;0.014;PASS;PASS;PASS;
+Punch_Jab;Quaternius UAL;UAL1_Standard;One-handed weapon;unarmed;Rogue,Monk (proposal);humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.867;0.036;PASS;PASS;PASS;
+Push_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.667;0;PASS;PASS;PASS;
+Roll;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.467;0.086;PASS;PASS;PASS;
+Sitting_Enter;Quaternius UAL;UAL1_Standard;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.3;0.118;PASS;PASS;PASS;
+Sitting_Exit;Quaternius UAL;UAL1_Standard;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.033;0.127;PASS;PASS;PASS;
+Sitting_Idle_Loop;Quaternius UAL;UAL1_Standard;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.667;0;PASS;PASS;PASS;
+Sitting_Talking_Loop;Quaternius UAL;UAL1_Standard;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.933;0;PASS;PASS;PASS;
+Spell_Simple_Enter;Quaternius UAL;UAL1_Standard;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.533;0.014;PASS;PASS;PASS;
+Spell_Simple_Exit;Quaternius UAL;UAL1_Standard;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.433;0.017;PASS;PASS;PASS;
+Spell_Simple_Idle_Loop;Quaternius UAL;UAL1_Standard;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.1;0;PASS;PASS;PASS;
+Spell_Simple_Shoot;Quaternius UAL;UAL1_Standard;Spellcasting;magic;Mage,Warlock,Priest,Shaman,Druid;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.5;0.001;PASS;PASS;PASS;
+Sprint_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;0.667;0.03;WARN;PASS;WARN;human_male: odwrócone kolano (4 próbek)
+Swim_Fwd_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.333;0;PASS;PASS;PASS;
+Swim_Idle_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;3.333;0.001;PASS;PASS;PASS;
+Sword_Attack;Quaternius UAL;UAL1_Standard;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.533;0.056;PASS;PASS;PASS;
+Sword_Idle;Quaternius UAL;UAL1_Standard;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.667;0;PASS;PASS;PASS;
+Walk_Formal_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.333;0.003;PASS;PASS;PASS;
+Walk_Loop;Quaternius UAL;UAL1_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.333;0.008;PASS;PASS;PASS;
+A_TPose;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.5;0;PASS;PASS;PASS;
+Chest_Open;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.367;0;PASS;PASS;PASS;
+ClimbUp_1m;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.667;0.007;PASS;PASS;PASS;
+Consume;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.333;0.001;PASS;PASS;PASS;
+Farm_Harvest;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.5;0.006;PASS;PASS;PASS;
+Farm_PlantSeed;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.767;0.003;PASS;PASS;PASS;
+Farm_Watering;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3.8;0.002;PASS;PASS;PASS;
+Hit_Knockback;Quaternius UAL;UAL2_Standard;Knockback;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.833;0.267;PASS;PASS;PASS;
+Idle_FoldArms_Loop;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.5;0;PASS;PASS;PASS;
+Idle_Lantern_Loop;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.5;0;PASS;PASS;PASS;
+Idle_No_Loop;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.5;0;PASS;PASS;PASS;
+Idle_Rail_Call;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.5;0;PASS;PASS;PASS;
+Idle_Rail_Loop;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.5;0;PASS;PASS;PASS;
+Idle_Shield_Break;Quaternius UAL;UAL2_Standard;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.067;0.082;PASS;PASS;PASS;
+Idle_Shield_Loop;Quaternius UAL;UAL2_Standard;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.5;0;PASS;PASS;PASS;
+Idle_TalkingPhone_Loop;Quaternius UAL;UAL2_Standard;Social;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2.933;0;PASS;PASS;PASS;
+LayToIdle;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;True;1.533;0.517;FAIL;FAIL;FAIL;human_male: poślizg stóp 1.31× prędkości | human_male: pętla niedomknięta 72 cm | dwarf_female: poślizg stóp 1.30× prędkości | dwarf_female: pętla niedomknięta 55 cm
+Melee_Hook;Quaternius UAL;UAL2_Standard;One-handed weapon;unarmed;Rogue,Monk (proposal);humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.467;0.792;PASS;PASS;PASS;
+Melee_Hook_Rec;Quaternius UAL;UAL2_Standard;One-handed weapon;unarmed;Rogue,Monk (proposal);humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.6;0.927;PASS;PASS;PASS;
+NinjaJump_Idle_Loop;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2;0;PASS;PASS;PASS;
+NinjaJump_Land;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.267;0.062;PASS;PASS;PASS;
+NinjaJump_Start;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.967;0.165;PASS;PASS;PASS;
+OverhandThrow;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.333;0.253;PASS;PASS;PASS;
+Shield_Dash;Quaternius UAL;UAL2_Standard;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.1;0.138;PASS;PASS;PASS;
+Shield_OneShot;Quaternius UAL;UAL2_Standard;Sword and shield;sword_shield;Warrior,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.833;0.006;PASS;PASS;PASS;
+Slide_Exit;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.5;1.323;PASS;PASS;PASS;
+Slide_Loop;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2;0;PASS;PASS;PASS;
+Slide_Start;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.833;0.132;PASS;PASS;PASS;
+Sword_Block;Quaternius UAL;UAL2_Standard;Sword and shield;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.233;0.005;PASS;PASS;PASS;
+Sword_Dash;Quaternius UAL;UAL2_Standard;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.567;0.147;PASS;PASS;PASS;
+Sword_Heavy_Combo;Quaternius UAL;UAL2_Standard;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;4.333;0.343;PASS;PASS;PASS;
+Sword_Regular_A;Quaternius UAL;UAL2_Standard;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.433;0.629;PASS;PASS;PASS;
+Sword_Regular_A_Rec;Quaternius UAL;UAL2_Standard;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;0.967;0.232;PASS;PASS;PASS;
+Sword_Regular_B;Quaternius UAL;UAL2_Standard;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;0.533;0.59;PASS;PASS;PASS;
+Sword_Regular_B_Rec;Quaternius UAL;UAL2_Standard;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.033;0.284;PASS;PASS;PASS;
+Sword_Regular_C;Quaternius UAL;UAL2_Standard;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);True;False;2;0.455;PASS;PASS;PASS;
+Sword_Regular_Combo;Quaternius UAL;UAL2_Standard;One-handed weapon;sword;Warrior,Rogue,Paladin;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;3;0.206;PASS;PASS;PASS;
+TreeChopping_Loop;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;0.967;0.016;PASS;PASS;PASS;
+Walk_Carry_Loop;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;2;0.003;PASS;PASS;PASS;
+Yes;Quaternius UAL;UAL2_Standard;Locomotion;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;2.5;0;WARN;PASS;WARN;human_male: odwrócone kolano (5 próbek)
+Zombie_Idle_Loop;Quaternius UAL;UAL2_Standard;Creature movement;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.333;0;PASS;PASS;PASS;
+Zombie_Scratch;Quaternius UAL;UAL2_Standard;Creature movement;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;False;1.8;0.078;PASS;PASS;PASS;
+Zombie_Walk_Fwd_Loop;Quaternius UAL;UAL2_Standard;Creature movement;none;all;humanoid (Mecanim retarget: wszystkie rasy dwunożne);False;True;1.333;0.009;PASS;PASS;PASS;
