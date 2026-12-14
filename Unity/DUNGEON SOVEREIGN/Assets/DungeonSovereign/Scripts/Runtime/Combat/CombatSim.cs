@@ -3,12 +3,23 @@ using System.Collections.Generic;
 using System.Linq;
 using DungeonSovereign.Architect;
 using DungeonSovereign.Characters;
+using Mathf = UnityEngine.Mathf;
+using Vector2 = UnityEngine.Vector2;
 
 namespace DungeonSovereign.Combat
 {
     // CP026 vertical slice: deterministic MMORPG party combat, independent of the view. Fixed 0.1 s ticks and a seeded
     // random, so the same encounter with the same seed always produces the same log (tests and replays). Numbers are
     // working balance values (ESTIMATE), not design commitments.
+    //
+    // CP027 two simulation levels with one rule set:
+    //  * Detailed (an ArenaGrid is set: observed fights): every fighter has a position, facing and speed; attacks need
+    //    range and line of sight; telegraphs are real circles and cones; a hero leaves an area only by walking out of it,
+    //    after a decision delay (reaction, boss knowledge) and with a chance of error (skill, boss knowledge); tanks turn
+    //    the boss away from the group, rogues strike from behind, ranged and casters keep distance and line of sight,
+    //    heals need range and sight; blocked paths make fighters reposition or change targets.
+    //  * Simplified (no arena: distant, unobserved expeditions): the same decision delay, error chance, travel time and
+    //    exposure rules evaluated as probabilities, without positions.
 
     public enum Side { Party, Dungeon }
     public enum HeroRole { Tank, Healer, Melee, Ranged, Caster }
@@ -19,6 +30,7 @@ namespace DungeonSovereign.Combat
     {
         Attack, Ability, Heal, Taunt, Telegraph, Dodge, MechanicHit, Interrupt, Cast, Death, Phase, Summon, Lord,
         Victory, Wipe, Dispel, Defensive, Enrage,
+        Mistake, Blocked, Retarget, Resource,
     }
 
     public struct CombatEvent
@@ -28,10 +40,13 @@ namespace DungeonSovereign.Combat
         public int source, target;
         public float amount;
         public string text;
+        /// <summary>Telegraph area (detailed level): centre, direction, radius, cone half angle (180 = circle).</summary>
+        public Vector2 at, dir;
+        public float radius, angle;
         public override string ToString() => $"{t,5:0.0}s {kind} {text}";
     }
 
-    /// <summary>One fighter. Heroes keep their object between encounters (health, gear, learned reactions).</summary>
+    /// <summary>One fighter. Heroes keep their object between encounters (health, gear, knowledge, level).</summary>
     public sealed class Combatant
     {
         public int id;
@@ -44,10 +59,12 @@ namespace DungeonSovereign.Combat
         public float maxHp, hp, power, armor, attackInterval = 1.5f, range = 2f;
         [NonSerialized] public float swing, stunnedUntil, dodgingUntil, cursedUntil, wallUntil, empoweredUntil;
         public float threatMul = 1f;
-        /// <summary>Healer mana: long fights drain it (out-of-mana is a classic wipe cause).</summary>
+        /// <summary>Mana (healer, caster) or energy (rogue): spending it is part of every rotation.</summary>
         public float mana = 100, maxMana = 100;
-        /// <summary>Chance to step out of a telegraphed area (heroes learn the boss across attempts).</summary>
+        /// <summary>Speed of noticing a telegraph (0..1): shortens the decision delay before stepping out.</summary>
         public float reaction = 0.6f;
+        /// <summary>Execution (0..1): fewer mistakes (not reacting to a telegraph, standing in it).</summary>
+        public float skill = 0.6f;
         public readonly Dictionary<string, float> cooldowns = new();
         public readonly Dictionary<int, float> threat = new();       // dungeon side: hero id → threat
         public string casting; public float castLeft; public bool castInterruptible; public int castTarget = -1;
@@ -58,8 +75,21 @@ namespace DungeonSovereign.Combat
         public BossDefinition boss;
         public int phase;
         public float fightStart;
-        // hero gear: slot → item level
+        // hero data: gear (slot → item level), learned encounters (boss key → 0..1), progression
         public readonly Dictionary<string, int> gear = new();
+        public readonly Dictionary<string, float> knowledge = new();
+        public int level = 10; public float xp;
+        public HeroProfile profile;
+        // detailed level: position on the arena (world XZ), facing, movement
+        public Vector2 pos, facing = new(0, 1);
+        public float moveSpeed = 6f, bodyRadius = 0.45f;
+        public bool placed;
+        [NonSerialized] public Vector2 goal, pathGoal, lastProgressPos, velocity;
+        [NonSerialized] public List<Vector2> path;
+        [NonSerialized] public int pathAt, blocked, areaFor = -1, forcedTarget = -1;
+        [NonSerialized] public float repathAt, progressAt, decideAt = -1, offsetAngle, blockedNoteAt, forcedUntil, rangeNoteAt;
+        [NonSerialized] public bool escaping, mistake;
+        [NonSerialized] public readonly HashSet<int> pendingHits = new();      // simplified level: heroes a cast will hit
         public bool Alive => hp > 0;
         public float Pct => maxHp > 0 ? hp / maxHp : 0;
         public bool Ready(string key, float now) => !cooldowns.TryGetValue(key, out var t) || now >= t;
@@ -78,6 +108,13 @@ namespace DungeonSovereign.Combat
         public int lordWill;                       // interventions the dungeon lord may still spend in this fight
         public int lordWillStart;
         public string encounterName;
+        /// <summary>Key of what the party learns in this fight (boss or encounter id).</summary>
+        public string bossKey;
+        /// <summary>Detailed level when set (observed fight); simplified level otherwise.</summary>
+        public ArenaGrid arena;
+        public bool Spatial => arena != null;
+        public readonly List<AreaEffect> areas = new();
+        int nextArea;
         DeterministicRandom rng;
         int nextId;
         readonly ArchitectCatalog cat;
@@ -102,13 +139,18 @@ namespace DungeonSovereign.Combat
             c.id = nextId++; all.Add(c);
             c.swing = c.attackInterval * (0.3f + 0.5f * rng.Value());   // stagger the first swings
             c.fightStart = time; c.target = -1; c.casting = null; c.threat.Clear();
-            if (time == 0) { c.mana = c.maxMana; c.cooldowns.Clear(); c.stunnedUntil = c.dodgingUntil = c.cursedUntil = c.wallUntil = c.empoweredUntil = 0; }
+            c.path = null; c.escaping = false; c.mistake = false; c.areaFor = -1; c.blocked = 0; c.forcedTarget = -1; c.offsetAngle = 0;
+            c.pendingHits.Clear();
+            if (time == 0) { c.cooldowns.Clear(); c.stunnedUntil = c.dodgingUntil = c.cursedUntil = c.wallUntil = c.empoweredUntil = 0; if (c.side == Side.Party) c.mana = c.maxMana; }
+            if (c.side == Side.Dungeon) c.moveSpeed = c.isBoss ? 4f : 4.6f;
+            if (c.isBoss) c.bodyRadius = 1.1f; else if (c.isElite) c.bodyRadius = 0.6f;
             return c;
         }
 
-        void Emit(CombatEventKind k, Combatant s, Combatant t, float amount, string text)
+        void Emit(CombatEventKind k, Combatant s, Combatant t, float amount, string text, AreaEffect area = null)
         {
             var e = new CombatEvent { t = time, kind = k, source = s?.id ?? -1, target = t?.id ?? -1, amount = amount, text = text };
+            if (area != null) { e.at = area.center; e.dir = area.dir; e.radius = area.radius; e.angle = area.cone ? area.halfAngle : 180f; }
             events.Add(e);
             OnEvent?.Invoke(e);
         }
@@ -176,10 +218,12 @@ namespace DungeonSovereign.Combat
             {
                 case LordAction.Reinforce:
                     var u = cat ? cat.Unit("skeleton_warrior") : null;
+                    var anchor = LiveEnemies.FirstOrDefault(x => x.isBoss) ?? LiveEnemies.FirstOrDefault();
                     for (int i = 0; i < 2; i++)
                     {
                         var c = u ? Unit(u, 1, true) : new Combatant { name = "Szkielet", side = Side.Dungeon, maxHp = 200, power = 22, attackInterval = 1.7f, range = 2 }.Full();
                         c.isAdd = true; Add(c);
+                        PlaceNear(c, anchor, i);
                         Emit(CombatEventKind.Summon, null, c, 0, $"Władca lochu: posiłki – {c.name}");
                     }
                     break;
@@ -188,17 +232,36 @@ namespace DungeonSovereign.Combat
                     Emit(CombatEventKind.Lord, null, null, 0, "Władca lochu: wzmocnienie obrońców (+30% obrażeń, 12 s)");
                     break;
                 case LordAction.Trap:
-                    Emit(CombatEventKind.Lord, null, null, 0, "Władca lochu: uruchomiona pułapka runiczna");
-                    foreach (var h in LiveParty.ToList())
-                    {
-                        if (Roll(h.reaction * 0.8f)) { Emit(CombatEventKind.Dodge, h, null, 0, $"{h} unika pułapki"); continue; }
-                        Damage(null, h, 160, "pułapka runiczna");
-                    }
+                    Trap("Władca lochu: uruchomiona pułapka runiczna");
                     break;
             }
             Emit(CombatEventKind.Lord, null, null, lordWill, $"wola Władcy: zostało {lordWill}");
             return true;
         }
+
+        /// <summary>Rune trap: on the detailed level runes flare under the two most exposed heroes, who must walk out
+        /// before they burst; on the simplified level each hero dodges with the shared dodge chance.</summary>
+        void Trap(string why)
+        {
+            Emit(CombatEventKind.Lord, null, null, 0, why);
+            if (Spatial)
+            {
+                foreach (var h in LiveParty.OrderBy(h => h.role == HeroRole.Tank ? 1 : 0).ThenBy(h => h.hp).Take(2).ToList())
+                {
+                    var ar = NewArea("rune_trap", -1, false, h.pos, h.facing, 3.2f, 180f, 1.8f, 160f);
+                    Emit(CombatEventKind.Telegraph, null, h, 1.8f, $"Pułapka runiczna pod {h.name}", ar);
+                }
+                return;
+            }
+            foreach (var h in LiveParty.ToList())
+            {
+                if (Roll(DodgeChance(h, "rune_trap", 1.8f))) { Emit(CombatEventKind.Dodge, h, null, 0, $"{h} unika pułapki"); continue; }
+                Damage(null, h, 160, "pułapka runiczna");
+            }
+        }
+
+        /// <summary>A trap the lord armed before the expedition fires at this fight time (no will spent).</summary>
+        public float armedTrapAt = -1f;
 
         // ------------------------------------------------------------------ loop
         public CombatOutcome Run()
@@ -211,13 +274,28 @@ namespace DungeonSovereign.Combat
         {
             if (outcome != CombatOutcome.Running) return;
             time += Dt;
+            if (armedTrapAt > 0 && time >= armedTrapAt) { armedTrapAt = -1f; Trap("Uzbrojona pułapka Władcy wybucha"); }
+            if (Spatial) React();
             foreach (var c in all.ToList()) if (c.Alive) { if (c.side == Side.Dungeon) EnemyTick(c); else HeroTick(c); }
+            if (Spatial) { Move(); ResolveAreas(); }
             if (!LiveEnemies.Any()) { outcome = CombatOutcome.Victory; Emit(CombatEventKind.Victory, null, null, time, $"Zwycięstwo: {encounterName} ({time:0.0} s)"); }
             else if (!LiveParty.Any()) { outcome = CombatOutcome.Wipe; Emit(CombatEventKind.Wipe, null, null, time, $"Drużyna poległa: {encounterName} ({time:0.0} s)"); }
             else if (time >= maxTime) { outcome = CombatOutcome.Timeout; Emit(CombatEventKind.Wipe, null, null, time, "Limit czasu walki"); }
         }
 
         bool Roll(float p) => rng.Value() < p;
+
+        // ------------------------------------------------------------------ shared reaction rules (both levels)
+        public float Knowledge(Combatant h) => bossKey != null && h.knowledge.TryGetValue(bossKey, out var k) ? k : 0f;
+        /// <summary>Seconds between a telegraph appearing and the hero deciding to move.</summary>
+        public float DecisionDelay(Combatant h) => Mathf.Lerp(1.15f, 0.2f, h.reaction) * (1f - 0.45f * Knowledge(h));
+        /// <summary>Chance that the hero misreads the telegraph and stays in it.</summary>
+        public float ErrorChance(Combatant h) => (1f - h.skill) * 0.4f * (1f - 0.6f * Knowledge(h));
+        static float Travel(string ability) => ability switch { "death_nova" => 1.1f, "bone_cone" => 0.7f, "ground_slam" => 0.8f, _ => 0.6f };
+        /// <summary>Simplified level: probability that a hero exposed to an area leaves it in time.</summary>
+        public float DodgeChance(Combatant h, string ability, float cast)
+            => (1f - ErrorChance(h)) * Mathf.Clamp01(0.5f + (cast - DecisionDelay(h) - Travel(ability)) / 0.8f);
+        static bool IsArea(string a) => a is "bone_cone" or "death_nova" or "ground_slam" or "arcane_barrage";
 
         // ------------------------------------------------------------------ damage, healing, threat
         float Mitigate(Combatant t, float raw)
@@ -251,7 +329,7 @@ namespace DungeonSovereign.Combat
 
         void Die(Combatant c)
         {
-            c.hp = 0; c.casting = null;
+            c.hp = 0; c.casting = null; c.escaping = false; c.velocity = default;
             Emit(CombatEventKind.Death, null, c, 0, $"{c.name} ginie");
             foreach (var e in Enemies) e.threat.Remove(c.id);
         }
@@ -261,6 +339,30 @@ namespace DungeonSovereign.Combat
             Combatant best = null; float bv = -1;
             foreach (var kv in e.threat) { var h = Get(kv.Key); if (h != null && h.Alive && kv.Value > bv) { bv = kv.Value; best = h; } }
             return best;
+        }
+
+        // ------------------------------------------------------------------ range, sight, facing (detailed level)
+        float Gap(Combatant a, Combatant b) => Vector2.Distance(a.pos, b.pos) - a.bodyRadius - b.bodyRadius;
+
+        /// <summary>Within reach and (for ranged reach) with line of sight. Always true on the simplified level.</summary>
+        public bool CanHit(Combatant s, Combatant t, float reach = -1f)
+        {
+            if (!Spatial || t == null) return true;
+            float r = reach < 0 ? s.range : reach;
+            if (Gap(s, t) > r + 0.35f) return false;
+            return r <= 4f || arena.LineOfSight(s.pos, t.pos);
+        }
+
+        bool Behind(Combatant s, Combatant t) => Vector2.Angle(t.facing, s.pos - t.pos) > 110f;
+        bool InFront(Combatant boss, Combatant h, float reach, float half) => Gap(boss, h) <= reach && Vector2.Angle(boss.facing, h.pos - boss.pos) <= half;
+
+        IEnumerable<Combatant> Near(IEnumerable<Combatant> who, Vector2 p, float r) => Spatial ? who.Where(c => (c.pos - p).sqrMagnitude <= r * r) : who;
+
+        void NoteRange(Combatant h, Combatant t)
+        {
+            if (time < h.rangeNoteAt) return;
+            h.rangeNoteAt = time + 5f;
+            Emit(CombatEventKind.Blocked, h, t, 0, $"{h.name}: {t.name} poza zasięgiem lub zasłonięty – zmienia pozycję");
         }
 
         // ------------------------------------------------------------------ dungeon side
@@ -290,23 +392,71 @@ namespace DungeonSovereign.Combat
             }
             e.swing -= Dt;
             if (e.swing > 0) return;
-            e.swing = e.attackInterval;
             var t = PickTarget(e);
             if (t == null) return;
             e.target = t.id;
+            if (!CanHit(e, t)) { e.swing = 0; return; }        // walking up to the target (Move)
+            e.swing = e.attackInterval;
             float p = e.power * (e.enraged ? 1.5f : 1f);
             Damage(e, t, p, e.range > 4 ? "pocisk" : "cios");
+        }
+
+        AreaEffect NewArea(string ability, int source, bool cone, Vector2 center, Vector2 dir, float radius, float half, float cast, float power)
+        {
+            var a = new AreaEffect
+            {
+                id = nextArea++, ability = ability, source = source, cone = cone, center = center, dir = dir.sqrMagnitude > 1e-4f ? dir.normalized : Vector2.up,
+                radius = radius, halfAngle = half, start = time, resolveAt = time + cast, power = power,
+            };
+            foreach (var h in LiveParty) if (a.Contains(h.pos, h.bodyRadius)) a.threatened.Add(h.id);
+            areas.Add(a);
+            return a;
         }
 
         void Begin(Combatant e, string ability, float cast, bool interruptible, int target, string text)
         {
             e.casting = ability; e.castLeft = cast; e.castInterruptible = interruptible; e.castTarget = target;
             var def = cat ? cat.Ability(ability) : null;
-            Emit(CombatEventKind.Telegraph, e, Get(target), cast, $"{text}{(def != null && !string.IsNullOrEmpty(def.telegraph) ? $" – {def.telegraph}" : "")}{(interruptible ? " (do przerwania)" : "")}");
-            // heroes react to the telegraph: step out of area effects
-            if (!interruptible && ability is "bone_cone" or "death_nova" or "ground_slam" or "arcane_barrage")
-                foreach (var h in LiveParty)
-                    if (time >= h.stunnedUntil && Roll(h.reaction)) { h.dodgingUntil = time + cast + 0.2f; Emit(CombatEventKind.Dodge, h, e, 0, $"{h.name} schodzi z obszaru"); }
+            string line = $"{text}{(def != null && !string.IsNullOrEmpty(def.telegraph) ? $" – {def.telegraph}" : "")}{(interruptible ? " (do przerwania)" : "")}";
+            AreaEffect first = null;
+            if (!interruptible && IsArea(ability))
+            {
+                float p = e.power * (e.enraged ? 1.5f : 1f) * 3f;
+                var tgt = Get(target);
+                if (Spatial)
+                {
+                    var toT = tgt != null ? tgt.pos - e.pos : e.facing;
+                    switch (ability)
+                    {
+                        case "bone_cone": first = NewArea(ability, e.id, true, e.pos, toT, 13f, 32f, cast, p); break;
+                        case "death_nova": first = NewArea(ability, e.id, false, e.pos, e.facing, 8.5f, 180f, cast, p); break;
+                        case "ground_slam": first = NewArea(ability, e.id, false, tgt != null ? tgt.pos : e.pos + e.facing * 4f, toT, 5f, 180f, cast, p); break;
+                        case "arcane_barrage":
+                            foreach (var h in LiveParty.OrderBy(_ => rng.Value()).Take(3).ToList())
+                            { var a = NewArea(ability, e.id, false, h.pos, h.facing, 3.5f, 180f, cast, p); first ??= a; }
+                            break;
+                    }
+                }
+                else
+                {
+                    // simplified level: who is exposed follows the positioning rules (tank in front, rogue behind, ranged far)
+                    var party = LiveParty.ToList();
+                    IEnumerable<Combatant> exposed = ability switch
+                    {
+                        "death_nova" => party.Where(h => h.range < 4),
+                        "bone_cone" => party.Where(h => h.role == HeroRole.Tank || h.id == target),
+                        "ground_slam" => party.Where(h => h.id == (tgt?.id ?? party.FirstOrDefault(x => x.role == HeroRole.Tank)?.id ?? -1)),
+                        _ => party.OrderBy(_ => rng.Value()).Take(3),
+                    };
+                    e.pendingHits.Clear();
+                    foreach (var h in exposed.ToList())
+                    {
+                        if (time >= h.stunnedUntil && Roll(DodgeChance(h, ability, cast))) { h.dodgingUntil = time + cast + 0.2f; Emit(CombatEventKind.Dodge, h, e, 0, $"{h.name} schodzi z obszaru"); }
+                        else e.pendingHits.Add(h.id);
+                    }
+                }
+            }
+            Emit(CombatEventKind.Telegraph, e, Get(target), cast, line, first);
         }
 
         void CastTick(Combatant e)
@@ -318,9 +468,15 @@ namespace DungeonSovereign.Combat
             switch (a)
             {
                 case "bone_cone": case "death_nova": case "ground_slam": case "arcane_barrage":
-                    foreach (var h in LiveParty.ToList())
+                    if (Spatial) break;                                 // the area resolves on its own (ResolveAreas)
+                    foreach (var id in e.pendingHits.ToList())
+                    {
+                        var h = Get(id);
+                        if (h == null || !h.Alive) continue;
                         if (time < h.dodgingUntil) Emit(CombatEventKind.Dodge, h, e, 0, $"{h.name} unika: {Name(a)}");
                         else Damage(null, h, p * 3f, Name(a));
+                    }
+                    e.pendingHits.Clear();
                     break;
                 case "shadow_volley":
                     foreach (var h in LiveParty.ToList()) Damage(null, h, p * 1.3f, Name(a));
@@ -345,11 +501,22 @@ namespace DungeonSovereign.Combat
             {
                 var c = u ? Unit(u, 1, true) : new Combatant { name = "Szkielet", side = Side.Dungeon, maxHp = 180, power = 22, attackInterval = 1.7f, range = 2 }.Full();
                 Add(c);
+                PlaceNear(c, e, i);
                 Emit(CombatEventKind.Summon, e, c, 0, $"{e.name} przyzywa: {c.name}");
             }
         }
 
-        string Name(string ability) => (cat ? cat.Ability(ability)?.displayName : null) ?? ability;
+        void PlaceNear(Combatant c, Combatant anchor, int i)
+        {
+            if (!Spatial) return;
+            var at = anchor != null ? anchor.pos : arena.Center(arena.w / 2, arena.h / 2);
+            var dir = anchor != null ? anchor.facing : Vector2.up;
+            var p = at + Rot(dir, 140f + 80f * i) * 2.6f;
+            if (!arena.NearestWalkable(p, 4f, out p)) p = at;
+            c.pos = p; c.facing = dir; c.placed = true;
+        }
+
+        string Name(string ability) => ability == "rune_trap" ? "pułapka runiczna" : (cat ? cat.Ability(ability)?.displayName : null) ?? ability;
 
         void BossPhases(Combatant e)
         {
@@ -383,10 +550,13 @@ namespace DungeonSovereign.Combat
                 switch (a)
                 {
                     case "cleave": case "runeblade_strike":
-                        if (tgt == null) return false;
+                        if (tgt == null || !CanHit(e, tgt, 4f)) return false;
                         e.Use(a, time, 9f);
                         Emit(CombatEventKind.Ability, e, tgt, 0, $"{e.name}: {Name(a)}");
-                        foreach (var h in LiveParty.Where(h => h.range < 4).ToList()) Damage(e, h, e.power * (e.enraged ? 1.8f : 1.2f), Name(a));
+                        // a frontal swing: the tank in front takes it, a rogue behind does not
+                        var cleaved = Spatial ? LiveParty.Where(h => InFront(e, h, 3.6f, 65f)).ToList()
+                                              : LiveParty.Where(h => h.range < 4 && (h.role != HeroRole.Melee || !Roll(0.6f + 0.35f * h.skill))).ToList();
+                        foreach (var h in cleaved) Damage(e, h, e.power * (e.enraged ? 1.8f : 1.2f), Name(a));
                         return true;
                     case "bone_cone": e.Use(a, time, 13f); Begin(e, a, 1.5f, false, tgt?.id ?? -1, $"{e.name}: {Name(a)}"); return true;
                     case "death_nova": e.Use(a, time, 18f); Begin(e, a, 2.0f, false, -1, $"{e.name}: {Name(a)}"); return true;
@@ -410,6 +580,12 @@ namespace DungeonSovereign.Combat
                         if (tgt == null) break;
                         e.Use(a, time, 20f);
                         foreach (var k in e.threat.Keys.ToList()) e.threat[k] *= 0.4f;
+                        if (Spatial)
+                        {
+                            // the boss vanishes and reappears behind the group: the tank has to pick it up again
+                            var far = LiveParty.Where(h => h.role != HeroRole.Tank).OrderByDescending(h => (h.pos - e.pos).sqrMagnitude).FirstOrDefault();
+                            if (far != null && arena.NearestWalkable(far.pos + Rot(far.facing, 180f) * 2.5f, 3f, out var bp)) { e.pos = bp; e.path = null; }
+                        }
                         Emit(CombatEventKind.Ability, e, null, 0, $"{e.name}: {Name(a)} – zagrożenie zresetowane"); return true;
                     case "soul_empower":
                         e.Use(a, time, 25f); e.empoweredUntil = time + 8f;
@@ -437,6 +613,7 @@ namespace DungeonSovereign.Combat
         {
             var live = LiveEnemies.ToList();
             if (live.Count == 0) return null;
+            if (h.forcedTarget >= 0 && time < h.forcedUntil && Get(h.forcedTarget) is { Alive: true } f) return f;
             // MMORPG kill order: casters that raise/heal, then adds, then the lowest elite, boss last (tank holds the boss)
             return live.OrderBy(e => e.unitRole is UnitRole.Summoner or UnitRole.Healer ? 0 : e.isAdd ? 1 : e.isBoss ? 3 : 2)
                        .ThenBy(e => e.hp).First();
@@ -445,6 +622,9 @@ namespace DungeonSovereign.Combat
         void HeroTick(Combatant h)
         {
             if (time < h.stunnedUntil || time < h.dodgingUntil) return;
+            if (h.role is HeroRole.Healer or HeroRole.Caster) h.mana = Math.Min(h.maxMana, h.mana + (h.role == HeroRole.Healer ? 0.11f : 0.15f));
+            else if (h.role == HeroRole.Melee) h.mana = Math.Min(h.maxMana, h.mana + 1.0f);          // rogue energy
+            if (Spatial && h.escaping) return;                                                       // running out of an area
             switch (h.role)
             {
                 case HeroRole.Tank: TankTick(h); break;
@@ -456,8 +636,9 @@ namespace DungeonSovereign.Combat
         void TankTick(Combatant h)
         {
             if (h.Pct < 0.35f && h.Ready("wall", time)) { h.Use("wall", time, 30f); h.wallUntil = time + 8f; Emit(CombatEventKind.Defensive, h, h, 0, $"{h.name}: Mur tarcz (−50% obrażeń, 8 s)"); return; }
-            // an enemy attacking someone else: taunt it back
-            var loose = LiveEnemies.Where(e => TopThreat(e) is { } t && t != h && (e.isBoss || e.isElite || e.unitRole != UnitRole.Assassin)).OrderByDescending(e => e.isBoss).FirstOrDefault();
+            // an enemy attacking someone else: taunt it back (ranged taunt, needs sight)
+            var loose = LiveEnemies.Where(e => TopThreat(e) is { } t && t != h && (e.isBoss || e.isElite || e.unitRole != UnitRole.Assassin) && CanHit(h, e, 30f))
+                                   .OrderByDescending(e => e.isBoss).FirstOrDefault();
             if (loose != null && h.Ready("taunt", time))
             {
                 h.Use("taunt", time, 8f);
@@ -470,23 +651,28 @@ namespace DungeonSovereign.Combat
             var tgt = LiveEnemies.OrderByDescending(e => e.isBoss).ThenByDescending(e => TopThreat(e) == h ? 0 : 1).ThenBy(e => e.hp).FirstOrDefault();
             if (tgt == null) return;
             h.target = tgt.id;
+            if (!CanHit(h, tgt)) return;
             if (h.Ready("slam", time)) { h.Use("slam", time, 6f); Damage(h, tgt, h.power * 2f, "Uderzenie tarczą", 1.6f); return; }
-            if (h.Ready("thunder", time) && LiveEnemies.Count() >= 3)
+            var around = Near(LiveEnemies, h.pos, 8f).ToList();
+            if (h.Ready("thunder", time) && around.Count >= 3)
             {
                 h.Use("thunder", time, 10f);
-                foreach (var e in LiveEnemies.ToList()) Damage(h, e, h.power * 0.9f, "Grzmot młota", 1.5f);
+                foreach (var e in around) Damage(h, e, h.power * 0.9f, "Grzmot młota", 1.5f);
                 return;
             }
             Swing(h, tgt, "Cios młotem");
         }
 
+        bool CanHeal(Combatant h, Combatant t) => !Spatial || t == h || Gap(h, t) <= 30f && arena.LineOfSight(h.pos, t.pos);
+
         void HealerTick(Combatant h)
         {
-            h.mana = Math.Min(h.maxMana, h.mana + 0.11f);
             if (h.casting != null) { h.castLeft -= Dt; if (h.castLeft > 0) return; FinishHeal(h); return; }
-            var cursed = LiveParty.FirstOrDefault(x => time < x.cursedUntil);
+            var cursed = LiveParty.FirstOrDefault(x => time < x.cursedUntil && CanHeal(h, x));
             if (cursed != null && h.Ready("dispel", time)) { h.Use("dispel", time, 8f); cursed.cursedUntil = 0; Emit(CombatEventKind.Dispel, h, cursed, 0, $"{h.name}: Oczyszczenie z {cursed.name}"); return; }
-            var hurt = LiveParty.Where(x => x.Pct < 0.92f).OrderBy(x => x.Pct).ToList();
+            var hurtAll = LiveParty.Where(x => x.Pct < 0.92f).OrderBy(x => x.Pct).ToList();
+            var hurt = hurtAll.Where(x => CanHeal(h, x)).ToList();
+            if (hurtAll.Count > 0 && hurt.Count == 0) NoteRange(h, hurtAll[0]);
             if (hurt.Count(x => x.Pct < 0.75f) >= 3 && h.Ready("group", time) && h.mana >= 14) { h.mana -= 14; h.Use("group", time, 10f); h.casting = "group"; h.castLeft = 1.8f; Emit(CombatEventKind.Cast, h, null, 1.8f, $"{h.name}: Modlitwa uzdrowienia"); return; }
             if (hurt.Count > 0 && h.mana >= 5) { h.mana -= hurt[0].Pct < 0.4f ? 7 : 5; h.casting = "heal"; h.castLeft = hurt[0].Pct < 0.4f ? 0.8f : 1.4f; h.castTarget = hurt[0].id; return; }
             var tgt = Focus(h);
@@ -496,16 +682,17 @@ namespace DungeonSovereign.Combat
         void FinishHeal(Combatant h)
         {
             var mode = h.casting; h.casting = null;
-            if (mode == "group") { foreach (var x in LiveParty.ToList()) Heal(h, x, 210, "Modlitwa uzdrowienia"); return; }
+            if (mode == "group") { foreach (var x in LiveParty.Where(x => CanHeal(h, x)).ToList()) Heal(h, x, 210, "Modlitwa uzdrowienia"); return; }
             var t = Get(h.castTarget);
-            if (t != null) Heal(h, t, t.Pct < 0.4f ? 260 : 330, t.Pct < 0.4f ? "Szybkie leczenie" : "Leczenie");
+            if (t != null && CanHeal(h, t)) Heal(h, t, t.Pct < 0.4f ? 260 : 330, t.Pct < 0.4f ? "Szybkie leczenie" : "Leczenie");
         }
 
         void DpsTick(Combatant h)
         {
             // interrupt duty: caster first, then melee (kick), then ranged
-            var caster = LiveEnemies.FirstOrDefault(e => e.casting != null && e.castInterruptible && e.castLeft < 2.0f);
             string key = h.role == HeroRole.Caster ? "counterspell" : h.role == HeroRole.Melee ? "kick" : "silence";
+            float reach = h.role == HeroRole.Melee ? 2.6f : 30f;
+            var caster = LiveEnemies.FirstOrDefault(e => e.casting != null && e.castInterruptible && e.castLeft < 2.0f && CanHit(h, e, reach));
             if (caster != null && h.Ready(key, time) && Roll(0.5f + h.reaction * 0.5f))
             {
                 h.Use(key, time, h.role == HeroRole.Caster ? 20f : 12f);
@@ -516,25 +703,30 @@ namespace DungeonSovereign.Combat
             if (h.casting != null)
             {
                 h.castLeft -= Dt; if (h.castLeft > 0) return;
-                h.casting = null;
+                var done = h.casting; h.casting = null;
+                if (done == "evocation") { h.mana = Math.Min(h.maxMana, h.mana + 60f); Emit(CombatEventKind.Resource, h, h, 60, $"{h.name}: Przywołanie many (+60)"); return; }
                 var t = Get(h.castTarget);
-                if (t != null && t.Alive) Damage(h, t, h.power, "Lodowy pocisk");
+                if (t != null && t.Alive && CanHit(h, t)) Damage(h, t, h.power, "Lodowy pocisk");
                 return;
             }
             var tgt = Focus(h);
             if (tgt == null) return;
             h.target = tgt.id;
-            int n = LiveEnemies.Count();
+            if (!CanHit(h, tgt)) { if (h.range > 4) NoteRange(h, tgt); return; }
+            var around = Near(LiveEnemies, tgt.pos, 8f).ToList();
             switch (h.role)
             {
-                case HeroRole.Melee when h.Ready("backstab", time):
-                    h.Use("backstab", time, 5f); Damage(h, tgt, h.power * 2.2f, "Cios w plecy"); return;
-                case HeroRole.Ranged when n >= 3 && h.Ready("volley", time):
-                    h.Use("volley", time, 10f); foreach (var e in LiveEnemies.ToList()) Damage(h, e, h.power * 0.9f, "Salwa"); return;
-                case HeroRole.Caster when n >= 3 && h.Ready("blizzard", time):
-                    h.Use("blizzard", time, 15f); foreach (var e in LiveEnemies.ToList()) Damage(h, e, h.power * 0.6f, "Zamieć"); return;
+                case HeroRole.Melee when h.Ready("backstab", time) && h.mana >= 40 && (Spatial ? Behind(h, tgt) : Roll(0.6f + 0.35f * h.skill)):
+                    h.mana -= 40; h.Use("backstab", time, 5f); Damage(h, tgt, h.power * 2.2f, "Cios w plecy"); return;
+                case HeroRole.Ranged when around.Count >= 3 && h.Ready("volley", time):
+                    h.Use("volley", time, 10f); foreach (var e in around) Damage(h, e, h.power * 0.9f, "Salwa"); return;
+                case HeroRole.Caster when around.Count >= 3 && h.Ready("blizzard", time) && h.mana >= 14:
+                    h.mana -= 14; h.Use("blizzard", time, 15f); foreach (var e in around) Damage(h, e, h.power * 0.6f, "Zamieć"); return;
+                case HeroRole.Caster when h.mana < 4:
+                    if (h.Ready("evocation", time)) { h.Use("evocation", time, 60f); h.casting = "evocation"; h.castLeft = 3f; Emit(CombatEventKind.Cast, h, h, 3f, $"{h.name}: Przywołanie many"); }
+                    return;
                 case HeroRole.Caster:
-                    h.casting = "bolt"; h.castLeft = h.attackInterval; h.castTarget = tgt.id; return;
+                    h.mana -= 4; h.casting = "bolt"; h.castLeft = h.attackInterval; h.castTarget = tgt.id; return;
             }
             Swing(h, tgt, h.role == HeroRole.Ranged ? "Strzał" : "Cios");
         }
@@ -543,8 +735,242 @@ namespace DungeonSovereign.Combat
         {
             h.swing -= Dt;
             if (h.swing > 0) return;
+            if (!CanHit(h, tgt)) { h.swing = 0; return; }
             h.swing = h.attackInterval;
             Damage(h, tgt, h.power, what);
+        }
+
+        // ------------------------------------------------------------------ detailed level: arena, reactions, movement
+        /// <summary>Switches the fight to the detailed level. Fighters without a position are lined up at partyAt/enemyAt.</summary>
+        public void UseArena(ArenaGrid g, Vector2 partyAt, Vector2 enemyAt)
+        {
+            arena = g;
+            int pi = 0, ei = 0;
+            foreach (var c in all)
+            {
+                var face = (c.side == Side.Party ? enemyAt - partyAt : partyAt - enemyAt).normalized;
+                if (face.sqrMagnitude < 0.5f) face = Vector2.up;
+                if (c.placed) { if (!g.NearestWalkable(c.pos, 4f, out var q)) q = c.pos; c.pos = q; continue; }
+                var side = new Vector2(face.y, -face.x);
+                int k = c.side == Side.Party ? pi++ : ei++;
+                var p = (c.side == Side.Party ? partyAt : enemyAt) + side * ((k % 5) - 2) * 1.6f - face * (k / 5) * 1.6f;
+                if (!g.NearestWalkable(p, 4f, out p)) p = c.side == Side.Party ? partyAt : enemyAt;
+                c.pos = p; c.facing = face; c.placed = true;
+            }
+        }
+
+        static Vector2 Rot(Vector2 v, float deg)
+        {
+            float r = deg * Mathf.Deg2Rad, c = Mathf.Cos(r), s = Mathf.Sin(r);
+            return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
+        }
+
+        static Vector2 Dir(Vector2 from, Vector2 to) { var d = to - from; return d.sqrMagnitude > 1e-4f ? d.normalized : Vector2.up; }
+
+        /// <summary>Heroes notice areas they stand in, decide after a delay, sometimes err, and walk out.</summary>
+        void React()
+        {
+            foreach (var h in LiveParty)
+            {
+                if (time < h.stunnedUntil) continue;
+                AreaEffect threat = null;
+                foreach (var a in areas) if (time < a.resolveAt && a.Contains(h.pos, h.bodyRadius + 0.3f)) { threat = a; break; }
+                if (threat == null)
+                {
+                    if (h.escaping && !areas.Any(a => a.id == h.areaFor)) h.escaping = false;
+                    if (!h.escaping) { h.areaFor = -1; h.mistake = false; }
+                    continue;
+                }
+                if (h.areaFor != threat.id) { h.areaFor = threat.id; h.decideAt = time + DecisionDelay(h); h.mistake = false; h.escaping = false; threat.threatened.Add(h.id); continue; }
+                if (h.escaping || h.mistake || time < h.decideAt) continue;
+                if (Roll(ErrorChance(h)))
+                {
+                    h.mistake = true;
+                    Emit(CombatEventKind.Mistake, h, Get(threat.source), 0, $"{h.name}: błąd – zostaje w obszarze ({Name(threat.ability)})");
+                    continue;
+                }
+                h.goal = SafeSpot(h, threat);
+                h.escaping = true; h.path = null; h.casting = null;
+            }
+        }
+
+        Vector2 SafeSpot(Combatant h, AreaEffect a)
+        {
+            var exit = a.Exit(h.pos, h.bodyRadius + 1.0f);
+            for (int k = 0; k < 11; k++)
+            {
+                var cand = k == 0 ? exit : a.center + Rot(exit - a.center, (k % 2 == 1 ? 1 : -1) * 25f * ((k + 1) / 2));
+                if (arena.NearestWalkable(cand, 2f, out var q) && !areas.Any(o => time < o.resolveAt && o.Contains(q, h.bodyRadius))) return q;
+            }
+            return exit;
+        }
+
+        void ResolveAreas()
+        {
+            for (int i = areas.Count - 1; i >= 0; i--)
+            {
+                var a = areas[i];
+                if (time + 1e-4f < a.resolveAt) continue;
+                areas.RemoveAt(i);
+                var src = Get(a.source);
+                if (a.source >= 0 && (src == null || !src.Alive)) continue;
+                foreach (var h in LiveParty.ToList())
+                {
+                    if (a.Contains(h.pos, h.bodyRadius * 0.5f)) Damage(null, h, a.power, Name(a.ability));
+                    else if (a.threatened.Contains(h.id)) Emit(CombatEventKind.Dodge, h, src, 0, $"{h.name} unika: {Name(a.ability)}");
+                }
+                foreach (var h in Party) if (h.areaFor == a.id) { h.areaFor = -1; h.escaping = false; h.mistake = false; }
+            }
+        }
+
+        Vector2? Centroid(IEnumerable<Combatant> who)
+        {
+            var list = who.ToList();
+            if (list.Count == 0) return null;
+            var s = Vector2.zero; foreach (var c in list) s += c.pos;
+            return s / list.Count;
+        }
+
+        /// <summary>A spot at distance d from the target with line of sight, as close as possible to the preferred direction.</summary>
+        Vector2 RangedSpot(Combatant c, Combatant t, float d, Vector2 dir)
+        {
+            foreach (float f in new[] { 1f, 0.75f, 0.5f })
+                for (int k = 0; k < 9; k++)
+                {
+                    var cand = t.pos + Rot(dir, (k % 2 == 1 ? 1 : -1) * 20f * ((k + 1) / 2) + c.offsetAngle) * (d * f);
+                    if (arena.Walkable(cand) && arena.LineOfSight(cand, t.pos)) return cand;
+                }
+            return t.pos + dir * (t.bodyRadius + c.bodyRadius + 1f);
+        }
+
+        Vector2 Desired(Combatant c)
+        {
+            var t = Get(c.target);
+            if (c.side == Side.Dungeon)
+            {
+                if (t == null || !t.Alive) return c.pos;
+                if (c.range > 4) return RangedSpot(c, t, Mathf.Min(c.range - 3f, 12f), Dir(t.pos, c.pos));
+                return t.pos + Rot(Dir(t.pos, c.pos), c.offsetAngle) * (t.bodyRadius + c.bodyRadius + 0.5f);
+            }
+            var tank = LiveParty.FirstOrDefault(h => h.role == HeroRole.Tank);
+            if (c.role is HeroRole.Ranged or HeroRole.Caster or HeroRole.Healer)
+            {
+                // kite melee that chase this hero
+                var chaser = LiveEnemies.FirstOrDefault(e => e.target == c.id && e.range <= 4 && Gap(e, c) < 4f);
+                if (chaser != null && arena.NearestWalkable(c.pos + Dir(chaser.pos, c.pos) * 6f, 2f, out var kite)) return kite;
+            }
+            switch (c.role)
+            {
+                case HeroRole.Tank:
+                {
+                    if (t == null || !t.Alive) return c.pos;
+                    // stand so the target faces away from the group
+                    var group = Centroid(LiveParty.Where(h => h.role != HeroRole.Tank));
+                    var away = group.HasValue ? Dir(group.Value, t.pos) : Dir(c.pos, t.pos);
+                    return t.pos + Rot(away, c.offsetAngle) * (t.bodyRadius + c.bodyRadius + 0.7f);
+                }
+                case HeroRole.Melee:
+                    if (t == null || !t.Alive) return c.pos;
+                    return t.pos + Rot(-t.facing, 15f + c.offsetAngle) * (t.bodyRadius + c.bodyRadius + 0.6f);   // behind the target
+                case HeroRole.Healer:
+                {
+                    var boss = tank != null ? Get(tank.target) : t;
+                    if (tank == null || boss == null || !boss.Alive) return tank != null ? tank.pos + Dir(tank.pos, c.pos) * 6f : c.pos;
+                    var spot = RangedSpot(c, boss, 10f, Rot(Dir(tank.pos, boss.pos), -25f));
+                    return arena.LineOfSight(spot, tank.pos) ? spot : RangedSpot(c, tank, 9f, Dir(tank.pos, c.pos));
+                }
+                default:
+                {
+                    if (t == null || !t.Alive) return c.pos;
+                    var baseDir = tank != null && tank.target == t.id ? Dir(tank.pos, t.pos) : Dir(t.pos, c.pos);
+                    return RangedSpot(c, t, c.role == HeroRole.Ranged ? 15f : 13f, Rot(baseDir, c.role == HeroRole.Ranged ? 25f : -25f));
+                }
+            }
+        }
+
+        void Move()
+        {
+            foreach (var c in all)
+            {
+                if (!c.Alive || time < c.stunnedUntil) { c.velocity = default; continue; }
+                var t = Get(c.target);
+                bool hold = c.casting != null && !c.escaping;                 // casters plant their feet while casting
+                var goal = c.escaping ? c.goal : Desired(c);
+                if (!c.escaping && t != null && t.Alive)
+                {
+                    float off = (goal - c.pos).magnitude;
+                    bool precise = c.side == Side.Party && c.role is HeroRole.Tank or HeroRole.Melee;
+                    if (CanHit(c, t) && (precise ? off < 0.8f : off < 4f)) hold = true;
+                }
+                if (hold) c.velocity = default; else StepTowards(c, goal);
+                if (t != null && t.Alive && (c.velocity.sqrMagnitude < 0.01f || CanHit(c, t))) c.facing = Dir(c.pos, t.pos);
+                else if (c.velocity.sqrMagnitude > 0.01f) c.facing = c.velocity.normalized;
+            }
+            Separate();
+        }
+
+        void StepTowards(Combatant c, Vector2 goal)
+        {
+            if ((goal - c.pos).sqrMagnitude < 0.04f) { c.velocity = default; return; }
+            if (c.path == null || time >= c.repathAt || (c.pathGoal - goal).sqrMagnitude > 1f)
+            {
+                c.path = arena.Path(c.pos, goal); c.pathAt = 0; c.pathGoal = goal; c.repathAt = time + 1f + 0.1f * (c.id % 5);
+                if (c.path == null) { Blocked(c, "brak przejścia"); return; }
+            }
+            var before = c.pos;
+            float step = c.moveSpeed * Dt * (time < c.cursedUntil ? 0.85f : 1f);
+            while (step > 0 && c.pathAt < c.path.Count)
+            {
+                var wp = c.path[c.pathAt]; var d = wp - c.pos; float m = d.magnitude;
+                if (m <= step) { c.pos = wp; step -= m; c.pathAt++; } else { c.pos += d / m * step; step = 0; }
+            }
+            // a hero does not walk into a telegraphed area it is not already standing in
+            if (c.side == Side.Party && !c.escaping && areas.Any(a => time < a.resolveAt && a.Contains(c.pos, c.bodyRadius) && !a.Contains(before, c.bodyRadius))) c.pos = before;
+            c.velocity = (c.pos - before) / Dt;
+            if (time >= c.progressAt)
+            {
+                if ((c.pos - c.lastProgressPos).magnitude < 0.25f && (goal - c.pos).magnitude > 1.2f) Blocked(c, "utknął w drodze");
+                else if (c.blocked > 0 && (c.pos - c.lastProgressPos).magnitude > 1f) c.blocked--;
+                c.lastProgressPos = c.pos; c.progressAt = time + 1.5f;
+            }
+        }
+
+        /// <summary>A failed approach: try another angle; after three failures a damage dealer changes target.</summary>
+        void Blocked(Combatant c, string why)
+        {
+            c.blocked++; c.path = null; c.repathAt = time + 0.5f;
+            c.offsetAngle += 55f;
+            if (c.side == Side.Party && time >= c.blockedNoteAt)
+            {
+                c.blockedNoteAt = time + 4f;
+                Emit(CombatEventKind.Blocked, c, Get(c.target), c.blocked, $"{c.name}: {why} – szuka innej pozycji");
+            }
+            if (c.blocked < 3) return;
+            c.blocked = 0;
+            if (c.side != Side.Party || c.role is HeroRole.Tank or HeroRole.Healer) return;
+            var alt = LiveEnemies.Where(e => e.id != c.target).OrderBy(e => (e.pos - c.pos).sqrMagnitude).FirstOrDefault(e => arena.Path(c.pos, e.pos) != null);
+            if (alt == null) return;
+            c.forcedTarget = alt.id; c.forcedUntil = time + 6f;
+            Emit(CombatEventKind.Retarget, c, alt, 0, $"{c.name}: nie może dojść do celu – atakuje {alt.name}");
+        }
+
+        void Separate()
+        {
+            var live = all.Where(c => c.Alive).ToList();
+            for (int i = 0; i < live.Count; i++)
+                for (int j = i + 1; j < live.Count; j++)
+                {
+                    var a = live[i]; var b = live[j];
+                    float min = a.bodyRadius + b.bodyRadius + (a.side == b.side ? 0.25f : 0f);
+                    var d = b.pos - a.pos; float m = d.magnitude;
+                    if (m >= min) continue;
+                    var n = m > 1e-3f ? d / m : Rot(Vector2.up, 37f * (a.id + b.id));
+                    float push = (min - m) * 0.5f;
+                    var pa = a.pos - n * push; var pb = b.pos + n * push;
+                    bool fixA = a.isBoss || a.casting != null, fixB = b.isBoss || b.casting != null;
+                    if (!fixA && arena.Walkable(pa)) a.pos = fixB ? a.pos - n * push * 2f : pa;
+                    if (!fixB && arena.Walkable(pb)) b.pos = fixA ? b.pos + n * push * 2f : pb;
+                }
         }
     }
 

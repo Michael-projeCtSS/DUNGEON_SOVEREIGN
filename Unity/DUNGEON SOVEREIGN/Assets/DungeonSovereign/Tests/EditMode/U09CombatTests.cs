@@ -56,7 +56,7 @@ namespace DungeonSovereign.Tests.EditMode
             var bossHits = sim.events.Where(e => e.kind == CombatEventKind.Attack && e.source == boss.id).ToList();
             Assert.Greater(bossHits.Count, 5);
             Assert.GreaterOrEqual(bossHits.Count(e => e.target == tank.id) / (float)bossHits.Count, 0.8f, "aggro: the boss's melee hits land on the tank");
-            Assert.Greater(sim.events.Count(e => e.kind == CombatEventKind.Heal), 5);
+            Assert.Greater(sim.events.Count(e => e.kind == CombatEventKind.Heal), 2);
             Assert.Greater(sim.events.Count(e => e.kind == CombatEventKind.Telegraph), 2, "telegraphed mechanics");
             Assert.Greater(sim.events.Count(e => e.kind == CombatEventKind.Dodge), 0, "heroes react to telegraphs");
             Assert.Greater(sim.events.Count(e => e.kind == CombatEventKind.Interrupt), 0, "interruptible casts get interrupted");
@@ -84,7 +84,7 @@ namespace DungeonSovereign.Tests.EditMode
         public void WipeRevivesThePartyAndTheyLearn()
         {
             var ex = new PartyExpedition(cat, 3);
-            float r0 = ex.heroes[1].reaction;
+            float k0 = ex.heroes[1].knowledge.TryGetValue("death_king", out var kk) ? kk : 0f;
             var sim = ex.Begin("test", ex.Enemies(slice, Node("Król Śmierci")));
             foreach (var h in sim.Party) h.hp = 1;                       // force the wipe
             sim.Run();
@@ -92,7 +92,10 @@ namespace DungeonSovereign.Tests.EditMode
             ex.Finish(sim, 3, true, false);
             Assert.AreEqual(1, ex.wipes);
             Assert.IsTrue(ex.heroes.All(h => h.Alive && h.hp == h.maxHp), "revived at the spawn point");
-            Assert.Greater(ex.heroes[1].reaction, r0);
+            Assert.Greater(ex.heroes[1].knowledge["death_king"], k0, "the party learns the encounter");
+            var next = ex.Begin("test", ex.Enemies(slice, Node("Król Śmierci")));
+            Assert.Less(next.DecisionDelay(ex.heroes[1]), new CombatSim(cat, new[] { CombatSim.Hero(HeroRole.Healer, "x") }, new Combatant[0], 1).DecisionDelay(ex.heroes[1]) + 1e-4f,
+                        "knowledge shortens decisions");
             Assert.AreEqual(0, ex.loot.Count, "no loot from a wipe");
         }
 

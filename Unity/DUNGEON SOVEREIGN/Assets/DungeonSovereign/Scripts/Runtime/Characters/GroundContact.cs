@@ -65,7 +65,8 @@ namespace DungeonSovereign.Characters
                 lf = an.GetBoneTransform(HumanBodyBones.LeftFoot); rf = an.GetBoneTransform(HumanBodyBones.RightFoot);
                 if (lf && rf) ankle = ankleHeight >= 0f ? ankleHeight : Mathf.Clamp(Mathf.Min(lf.position.y, rf.position.y) - transform.position.y, 0.02f, 0.4f);
             }
-            if (body && body.sharedMesh) Sample();
+            // runtime instances of non-readable meshes (DSM body) cannot be sampled: the contact falls back to the feet
+            if (body && body.sharedMesh && body.sharedMesh.isReadable) Sample();
         }
 
         void Sample()
@@ -88,6 +89,7 @@ namespace DungeonSovereign.Characters
         /// lowest skinned sample (world y) for the current pose
         public float Lowest()
         {
+            if (pts == null) return transform.position.y;
             for (int b = 0; b < bones.Length; b++) if (bones[b]) skin[b] = bones[b].localToWorldMatrix * bind[b];
             float low = float.MaxValue;
             for (int i = 0; i < pts.Length; i++)

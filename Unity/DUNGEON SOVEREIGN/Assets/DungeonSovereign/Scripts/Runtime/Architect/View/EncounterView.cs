@@ -21,6 +21,14 @@ namespace DungeonSovereign.Architect.View
         [Tooltip("Demo policy: the lord spends will at boss health thresholds (the player can also press the buttons).")]
         public bool lordAuto = true;
         public float heroSpeed = 4.5f, enemySpeed = 3.2f;
+        [Header("CP027 detailed level")]
+        [Tooltip("Play fights on the detailed (spatial) simulation level: positions, ranges, sight and areas come from the sim.")]
+        public bool spatial = true;
+        [Tooltip("Arena radius sampled around the fight (metres).")]
+        public float arenaRadius = 22f;
+        public ArenaGrid Arena { get; private set; }
+        /// <summary>Called when a fight starts, after the arena exists (world mode: atmosphere, camera).</summary>
+        public Action<CombatSim> onFightStart;
 
         public CombatSim Sim { get; private set; }
         public int Attempt { get; private set; }
@@ -40,6 +48,7 @@ namespace DungeonSovereign.Architect.View
             public bool fallen;
             public float nextRepath, nextHit;
             public Vector3 lastDest;
+            public Vector2 prev, cur;            // sim positions of the last two steps (interpolation)
         }
 
         static readonly int SpeedId = Animator.StringToHash("Speed");
@@ -59,21 +68,183 @@ namespace DungeonSovereign.Architect.View
             Sim = sim; Attempt = attempt; spawnAdd = addSpawner; lordUsed = 0;
             actors.Clear();
             foreach (var (c, t) in map) Register(c, t);
+            if (spatial) BeginSpatial(sim);
+            onFightStart?.Invoke(sim);
             sim.OnEvent += OnEvent;
             Note($"— {sim.encounterName}{(attempt > 1 ? $" (próba {attempt})" : "")} —");
             float acc = 0;
             while (sim.outcome == CombatOutcome.Running)
             {
                 acc += Time.deltaTime;
-                while (acc >= CombatSim.Dt && sim.outcome == CombatOutcome.Running) { sim.Step(); acc -= CombatSim.Dt; }
+                while (acc >= CombatSim.Dt && sim.outcome == CombatOutcome.Running)
+                {
+                    if (spatial) foreach (var a in actors.Values) a.prev = a.c.pos;
+                    sim.Step(); acc -= CombatSim.Dt;
+                    if (spatial) foreach (var a in actors.Values) a.cur = a.c.pos;
+                }
                 if (lordAuto) LordPolicy();
-                foreach (var c in sim.all) if (!actors.ContainsKey(c.id)) Register(c, spawnAdd?.Invoke(c));
-                Move();
+                foreach (var c in sim.all) if (!actors.ContainsKey(c.id)) { var a = Register(c, spawnAdd?.Invoke(c)); a.prev = a.cur = c.pos; if (spatial && a.t) a.t.position = World(c.pos); }
+                if (spatial) { SpatialMove(acc / CombatSim.Dt); DrawAreas(); } else Move();
                 yield return null;
             }
             sim.OnEvent -= OnEvent;
-            foreach (var a in actors.Values) if (a.agent && a.agent.isOnNavMesh && a.c.Alive) a.agent.ResetPath();
+            ClearAreas();
+            if (spatial) EndSpatial();
+            foreach (var a in actors.Values) if (a.agent && a.agent.enabled && a.agent.isOnNavMesh && a.c.Alive) a.agent.ResetPath();
             yield return new WaitForSeconds(1.5f);
+        }
+
+        // ------------------------------------------------------------------ detailed level: arena from the scene, sim-driven actors
+        /// <summary>Samples the scene around the fight into an ArenaGrid: NavMesh = walkable; colliders at chest
+        /// height = blocks sight (pillars, walls); an abyss is neither walkable nor blocking.</summary>
+        public static ArenaGrid SampleArena(Vector3 center, float radius, float floorY, float cell = 0.5f)
+        {
+            int n = Mathf.CeilToInt(radius * 2 / cell);
+            var g = new ArenaGrid(new Vector2(center.x - n * cell / 2, center.z - n * cell / 2), cell, n, n);
+            var filter = new NavMeshQueryFilter { agentTypeID = 0, areaMask = NavMesh.AllAreas };
+            int mask = Physics.DefaultRaycastLayers;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    var c = g.Center(x, y);
+                    if ((c - new Vector2(center.x, center.z)).sqrMagnitude > radius * radius) continue;
+                    var p = new Vector3(c.x, floorY, c.y);
+                    int i = x + y * n;
+                    if (NavMesh.SamplePosition(p, out var hit, 2.6f, filter) && new Vector2(hit.position.x - c.x, hit.position.z - c.y).sqrMagnitude < 0.3f * 0.3f && Mathf.Abs(hit.position.y - floorY) < 2.5f)
+                    { g.flags[i] |= ArenaGrid.Walk; g.height[i] = hit.position.y; }
+                    else g.height[i] = floorY;
+                    if (Physics.CheckBox(new Vector3(c.x, floorY + 1.3f, c.y), new Vector3(cell * 0.45f, 0.5f, cell * 0.45f), Quaternion.identity, mask, QueryTriggerInteraction.Ignore))
+                    { g.flags[i] |= ArenaGrid.Block; g.flags[i] &= unchecked((byte)~ArenaGrid.Walk); }
+                }
+            return g;
+        }
+
+        void BeginSpatial(CombatSim sim)
+        {
+            var party = actors.Values.Where(a => a.c.side == Side.Party && a.t).ToList();
+            var foes = actors.Values.Where(a => a.c.side == Side.Dungeon && a.t).ToList();
+            var pc = party.Count > 0 ? party.Aggregate(Vector3.zero, (s, a) => s + a.t.position) / party.Count : Vector3.zero;
+            var ec = foes.Count > 0 ? foes.Aggregate(Vector3.zero, (s, a) => s + a.t.position) / foes.Count : pc + Vector3.forward * 10;
+            var center = Vector3.Lerp(pc, ec, 0.6f);
+            Arena = SampleArena(center, arenaRadius, ec.y);
+            foreach (var a in actors.Values)
+            {
+                if (!a.t) continue;
+                if (a.agent) { if (a.agent.isOnNavMesh) a.agent.ResetPath(); a.agent.enabled = false; }
+                a.c.pos = new Vector2(a.t.position.x, a.t.position.z);
+                var f = a.t.forward; a.c.facing = new Vector2(f.x, f.z).normalized;
+                a.c.placed = true;
+                a.prev = a.cur = a.c.pos;
+            }
+            sim.UseArena(Arena, new Vector2(pc.x, pc.z), new Vector2(ec.x, ec.z));
+            foreach (var a in actors.Values) { a.prev = a.cur = a.c.pos; if (a.t) a.t.position = World(a.c.pos); }
+        }
+
+        void EndSpatial()
+        {
+            foreach (var a in actors.Values)
+            {
+                if (!a.agent || !a.t) continue;
+                a.agent.enabled = true;
+                if (NavMesh.SamplePosition(a.t.position, out var hit, 3f, NavMesh.AllAreas)) a.agent.Warp(hit.position);
+            }
+        }
+
+        Vector3 World(Vector2 p)
+        {
+            float y = Arena != null ? Arena.Height(p) : 0f;
+            return new Vector3(p.x, y, p.y);
+        }
+
+        void SpatialMove(float k)
+        {
+            foreach (var a in actors.Values)
+            {
+                if (!a.t || a.fallen) continue;
+                var p = Vector2.Lerp(a.prev, a.cur, Mathf.Clamp01(k));
+                a.t.position = World(p);
+                var f = a.c.facing;
+                if (f.sqrMagnitude > 0.01f) a.t.rotation = Quaternion.RotateTowards(a.t.rotation, Quaternion.LookRotation(new Vector3(f.x, 0, f.y)), 540f * Time.deltaTime);
+                if (a.anim && a.anim.isActiveAndEnabled && HasParam(a.anim, SpeedId))
+                    a.anim.SetFloat(SpeedId, a.c.Alive ? a.c.velocity.magnitude : 0f, 0.1f, Time.deltaTime);
+            }
+        }
+
+        // ------------------------------------------------------------------ telegraphed areas (real shapes from the sim)
+        readonly Dictionary<int, (Transform root, Transform fill)> areaViews = new();
+        static Material areaEdge, areaFill;
+
+        void DrawAreas()
+        {
+            if (Sim == null) return;
+            EnsureAreaMats();
+            var live = new HashSet<int>();
+            foreach (var a in Sim.areas)
+            {
+                live.Add(a.id);
+                if (!areaViews.TryGetValue(a.id, out var v))
+                {
+                    var root = new GameObject($"Area {a.ability}").transform;
+                    var mesh = a.cone ? Fan(a.halfAngle, 1f) : Fan(180f, 1f);
+                    var edge = Shape("Edge", mesh, areaEdge, root); var fill = Shape("Fill", mesh, areaFill, root);
+                    edge.localScale = new Vector3(a.radius, 1, a.radius);
+                    root.position = World(a.center) + Vector3.up * 0.06f;
+                    root.rotation = Quaternion.LookRotation(new Vector3(a.dir.x, 0, a.dir.y));
+                    fill.localPosition = Vector3.up * 0.01f;
+                    v = areaViews[a.id] = (root, fill);
+                }
+                float k = Mathf.Clamp01((Sim.time - a.start) / Mathf.Max(0.1f, a.resolveAt - a.start));
+                v.fill.localScale = new Vector3(a.radius * k, 1, a.radius * k);
+            }
+            foreach (var id in areaViews.Keys.Where(id => !live.Contains(id)).ToList()) { if (areaViews[id].root) Destroy(areaViews[id].root.gameObject); areaViews.Remove(id); }
+        }
+
+        void ClearAreas() { foreach (var v in areaViews.Values) if (v.root) Destroy(v.root.gameObject); areaViews.Clear(); }
+
+        static Transform Shape(string n, Mesh m, Material mat, Transform parent)
+        {
+            var go = new GameObject(n); go.transform.SetParent(parent, false);
+            go.AddComponent<MeshFilter>().sharedMesh = m;
+            var r = go.AddComponent<MeshRenderer>(); r.sharedMaterial = mat; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; r.receiveShadows = false;
+            return go.transform;
+        }
+
+        static readonly Dictionary<int, Mesh> fans = new();
+        /// <summary>Unit fan in XZ (+Z forward): a full disc for 180°, a cone wedge otherwise.</summary>
+        static Mesh Fan(float halfAngle, float r)
+        {
+            int key = Mathf.RoundToInt(halfAngle);
+            if (fans.TryGetValue(key, out var m) && m) return m;
+            int seg = Mathf.Max(8, Mathf.CeilToInt(halfAngle / 4f));
+            var v = new List<Vector3> { Vector3.zero }; var t = new List<int>();
+            for (int i = 0; i <= seg * 2; i++)
+            {
+                float a = Mathf.Deg2Rad * (-halfAngle + halfAngle * i / seg);
+                v.Add(new Vector3(Mathf.Sin(a) * r, 0, Mathf.Cos(a) * r));
+                if (i > 0) { t.Add(0); t.Add(i); t.Add(i + 1); }
+            }
+            m = new Mesh { name = $"Fan{key}" }; m.SetVertices(v); m.SetTriangles(t, 0); m.RecalculateNormals(); m.RecalculateBounds();
+            return fans[key] = m;
+        }
+
+        static void EnsureAreaMats()
+        {
+            if (areaEdge != null) return;
+            areaEdge = Transparent(new Color(0.95f, 0.18f, 0.08f, 0.22f));
+            areaFill = Transparent(new Color(1f, 0.32f, 0.1f, 0.38f));
+        }
+
+        static Material Transparent(Color c)
+        {
+            var m = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+            m.SetColor("_BaseColor", c);
+            m.SetFloat("_Surface", 1); m.SetFloat("_Blend", 0); m.SetFloat("_Cull", 0);
+            m.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            m.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            m.SetFloat("_ZWrite", 0);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+            return m;
         }
 
         void LordPolicy()
@@ -102,7 +273,7 @@ namespace DungeonSovereign.Architect.View
                     if (s != null) Play(s, "Cast");
                     break;
                 case CombatEventKind.Telegraph:
-                    if (s != null) { Play(s, "Cast"); if (s.t && e.text.Contains("do przerwania") == false) Telegraph(s.t.position, e.amount); }
+                    if (s != null) { Play(s, "Cast"); if (!spatial && s.t && e.text.Contains("do przerwania") == false) Telegraph(s.t.position, e.amount); }
                     Note(e.text); break;
                 case CombatEventKind.Death:
                     if (t != null) Fall(t);
@@ -110,8 +281,9 @@ namespace DungeonSovereign.Architect.View
                 case CombatEventKind.Interrupt: case CombatEventKind.Phase: case CombatEventKind.Taunt: case CombatEventKind.Summon:
                 case CombatEventKind.Lord: case CombatEventKind.Victory: case CombatEventKind.Wipe: case CombatEventKind.Enrage:
                 case CombatEventKind.Defensive: case CombatEventKind.Ability:
+                case CombatEventKind.Mistake: case CombatEventKind.Blocked: case CombatEventKind.Retarget: case CombatEventKind.Resource:
                     if (s != null && e.kind is CombatEventKind.Ability or CombatEventKind.Taunt or CombatEventKind.Defensive) Play(s, e.kind == CombatEventKind.Ability ? "Attack" : "Cast");
-                    if (e.kind == CombatEventKind.Lord && e.text.Contains("pułapka")) foreach (var h in actors.Values.Where(a => a.c.side == Side.Party && a.t)) Telegraph(h.t.position, 0.6f, 1.6f);
+                    if (!spatial && e.kind == CombatEventKind.Lord && e.text.Contains("pułapka")) foreach (var h in actors.Values.Where(a => a.c.side == Side.Party && a.t)) Telegraph(h.t.position, 0.6f, 1.6f);
                     Note(e.text); break;
             }
         }

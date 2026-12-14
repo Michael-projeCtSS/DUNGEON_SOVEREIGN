@@ -23,6 +23,17 @@ namespace DungeonSovereign.Architect.View
         public enum Role { Tank, Healer, Melee, Ranged, Caster }
 
         public ArchitectView view;
+        [Header("CP027 world mode (monumental necropolis instead of the grid view)")]
+        [Tooltip("When set, the expedition runs in this hand-built world: rooms by layout display names, real gates, a pre-baked NavMesh.")]
+        public NecropolisWorld world;
+        public ArchitectCatalog catalog;
+        public ArchitectPrefabs prefabs;
+        [Tooltip("Dungeon lord plan preset (LordPlan.Presets).")]
+        public string lordPlan = "balanced";
+        ArchitectCatalog Catalog => view ? view.catalog : catalog;
+        ArchitectPrefabs Prefabs => view ? view.prefabs : prefabs;
+        LayoutGeometry geo;
+        readonly Dictionary<string, List<Transform>> worldEnemies = new();
         public float speed = 4.5f;
         public float encounterPause = 0.8f;
         public float legTimeout = 45f;
@@ -87,6 +98,8 @@ namespace DungeonSovereign.Architect.View
             CapStep(false);
             if (partyRoot) Destroy(partyRoot.gameObject);
             if (blockers) Destroy(blockers.gameObject);
+            foreach (var l in worldEnemies.Values) foreach (var t in l) if (t) Destroy(t.gameObject);
+            worldEnemies.Clear();
             heroes.Clear();
             if (outcome == Outcome.Running) outcome = Outcome.NotRun;
         }
@@ -128,10 +141,10 @@ namespace DungeonSovereign.Architect.View
 
         void SpawnParty()
         {
-            partyRoot = new GameObject("Party (test)").transform; partyRoot.SetParent(view.Root, false);
+            partyRoot = new GameObject("Party").transform;
+            if (view) partyRoot.SetParent(view.Root, false);
             partyRoot.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild = true;
-            var entrance = view.Geometry.rooms.Values.First(r => r.def.isEntrance);
-            var start = RoomPoint(entrance);
+            var start = world ? Sample(world.heroStart.position) : RoomPoint(geo.rooms.Values.First(r => r.def.isEntrance));
             for (int i = 0; i < 5; i++)
             {
                 var role = (Role)i;
@@ -140,6 +153,7 @@ namespace DungeonSovereign.Architect.View
                 if (prefab != null) go = Instantiate(prefab, partyRoot);
                 else { go = GameObject.CreatePrimitive(PrimitiveType.Capsule); go.transform.SetParent(partyRoot); Destroy(go.GetComponent<Collider>()); }
                 go.name = simulateCombat ? $"Hero {role} · {PartyExpedition.DefaultParty[i].name}" : $"Hero {role}";
+                if (world) foreach (var an in go.GetComponentsInChildren<Animator>()) an.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
                 foreach (var c in go.GetComponentsInChildren<Collider>()) c.enabled = false;
                 var p = Sample(start + Offset(i));
                 go.transform.position = p;
@@ -154,7 +168,7 @@ namespace DungeonSovereign.Architect.View
 
         GameObject Prefab(string key)
         {
-            var p = view.prefabs.Get(key);
+            var p = Prefabs ? Prefabs.Get(key) : null;
 #if UNITY_EDITOR
             if (!p && !string.IsNullOrEmpty(key)) p = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/DungeonSovereign/Prefabs/{key}.prefab");
 #endif
@@ -203,8 +217,13 @@ namespace DungeonSovereign.Architect.View
                 var map = new List<(Combatant, Transform)>();
                 for (int i = 0; i < heroes.Count && i < PartyState.heroes.Count; i++) map.Add((PartyState.heroes[i], heroes[i].transform));
                 var objs = new List<Transform>();
-                foreach (var gid in next.groupIds) if (view.groupObjects.TryGetValue(gid, out var gs)) objs.AddRange(gs);
-                foreach (var bid in next.bossIds) if (view.bossObjects.TryGetValue(bid, out var b)) objs.Add(b);
+                if (world) objs.AddRange(WorldEnemies(next, enemies));
+                else
+                {
+                    foreach (var gid in next.groupIds) if (view.groupObjects.TryGetValue(gid, out var gs)) objs.AddRange(gs);
+                    foreach (var bid in next.bossIds) if (view.bossObjects.TryGetValue(bid, out var b)) objs.Add(b);
+                }
+                if (world && world.Find(layout.Room(next.roomId)?.displayName) is { } wr) encounter.arenaRadius = wr.arena;
                 for (int i = 0; i < enemies.Count; i++) map.Add((enemies[i], i < objs.Count ? objs[i] : null));
                 int j0 = PartyState.journal.Count, l0 = PartyState.loot.Count;
                 yield return encounter.Fight(sim, map, SpawnAdd, attempt);
@@ -217,7 +236,7 @@ namespace DungeonSovereign.Architect.View
                 for (int i = 0; i < heroes.Count; i++) heroes[i].Warp(Sample(safe + Offset(i)));
                 encounter.Note("Drużyna odradza się i wraca do walki");
                 yield return new WaitForSeconds(1.5f);
-                var target = Sample(RoomPoint(view.Geometry.rooms[next.roomId]));
+                var target = NodePoint(next, safe);
                 for (int i = 0; i < heroes.Count; i++) heroes[i].SetDestination(Sample(target + Offset(i)));
                 float leg = 0;
                 while (heroes.Any(a => a.pathPending || a.remainingDistance > 1.6f) && leg < legTimeout) { leg += Time.deltaTime; yield return null; }
@@ -242,6 +261,65 @@ namespace DungeonSovereign.Architect.View
 
         Vector3 lastSafe;
 
+        /// <summary>Where the party goes for a node: in the world, an approach point short of the encounter (the enemies
+        /// stand at the encounter point) or the room's anchor; on the grid, the room's free cell.</summary>
+        Vector3 NodePoint(ProgressionNode n, Vector3 from)
+        {
+            if (!world) return Sample(RoomPoint(geo.rooms[n.roomId]));
+            var r = world.Find(layout.Room(n.roomId)?.displayName);
+            if (r == null) { Debug.LogWarning($"PartyRunner: world has no room '{layout.Room(n.roomId)?.displayName}'"); return Sample(from); }
+            if (n.groupIds.Count + n.bossIds.Count == 0) return world.AnchorPoint(r);
+            var ep = world.EncounterPoint(r);
+            var d = from - ep; d.y = 0;
+            var approach = ep + (d.sqrMagnitude > 1 ? d.normalized : Vector3.back) * Mathf.Min(10f, r.arena * 0.55f);
+            var path = new NavMeshPath();
+            // prefer the approach along the walked route; fall back to the encounter point itself
+            return NavMesh.CalculatePath(Sample(from), Sample(approach), NavMesh.AllAreas, path) && path.status == NavMeshPathStatus.PathComplete ? Sample(approach) : ep;
+        }
+
+        /// <summary>World mode: the node's defenders as production models (Meshy skins, local prefabs) at the encounter
+        /// point in a formation facing the way the party comes from; spawned once, reused on retries.</summary>
+        List<Transform> WorldEnemies(ProgressionNode n, List<Combatant> enemies)
+        {
+            if (worldEnemies.TryGetValue(n.id, out var list) && list.Count == enemies.Count) return list;
+            if (list != null) foreach (var t in list) if (t) Destroy(t.gameObject);
+            list = new List<Transform>();
+            var r = world.Find(layout.Room(n.roomId)?.displayName);
+            var ep = r != null ? world.EncounterPoint(r) : heroes[0].transform.position;
+            var toParty = heroes.Count > 0 ? heroes[0].transform.position - ep : Vector3.back; toParty.y = 0;
+            var face = Quaternion.LookRotation(toParty.sqrMagnitude > 1 ? toParty.normalized : Vector3.back);
+            int minions = enemies.Count(e => !e.isBoss), k = 0;
+            foreach (var c in enemies)
+            {
+                Vector3 local = c.isBoss ? new Vector3(0, 0, -2.5f) : new Vector3((k - (minions - 1) / 2f) * 2.4f, 0, 1.8f + (k % 2) * 1.6f);
+                if (!c.isBoss) k++;
+                var at = Sample(ep + face * local);
+                var skin = world.SkinFor(c.unitId);
+                var prefab = skin != null && skin.asset ? skin.asset : Prefab(c.prefabPath);
+                GameObject go = prefab ? Instantiate(prefab, at, face, partyRoot) : GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                if (!prefab) { go.transform.SetParent(partyRoot); go.transform.SetPositionAndRotation(at + Vector3.up, face); }
+                if (skin != null && skin.asset) go.transform.localScale *= skin.scale;
+                go.name = $"Enemy · {c.name}";
+                foreach (var col in go.GetComponentsInChildren<Collider>()) col.enabled = false;
+                foreach (var an in go.GetComponentsInChildren<Animator>()) an.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+                list.Add(go.transform);
+            }
+            worldEnemies[n.id] = list;
+            return list;
+        }
+
+        /// <summary>World mode: defenders of the next encounters stand in their rooms before the party arrives.</summary>
+        void SpawnWorldDefenders()
+        {
+            foreach (var n in layout.progression.nodes.Where(n => n.groupIds.Count + n.bossIds.Count > 0))
+                WorldEnemies(n, PartyState != null ? PartyState.Enemies(layout, n) : new List<Combatant>());
+        }
+
+        void RefreshLocks()
+        {
+            if (world) world.RefreshLocks(layout, State); else view.RefreshLocks(layout, State);
+        }
+
         IEnumerator Expedition()
         {
             lastSafe = Vector3.zero;
@@ -249,16 +327,30 @@ namespace DungeonSovereign.Architect.View
             CapStep(true);
             State = new ExpeditionState();
             float t0 = startTime = Time.time; endTime = -1;
-            view.Build(layout, State);
-            yield return null;
-            Bake();
-            BlockBackstage();
+            if (world)
+            {
+                geo = new LayoutGeometry(layout, Catalog);
+                world.CloseAll();
+                RefreshLocks();
+                yield return null;
+            }
+            else
+            {
+                view.Build(layout, State);
+                yield return null;
+                geo = view.Geometry;
+                Bake();
+                BlockBackstage();
+            }
             SpawnParty();
             if (simulateCombat)
             {
-                PartyState = new PartyExpedition(view.catalog, combatSeed);
+                var plan = LordPlan.Preset(lordPlan);
+                PartyState = new PartyExpedition(Catalog, combatSeed, plan);
+                if (world) SpawnWorldDefenders();
                 if (!encounter) encounter = GetComponent<EncounterView>() ?? gameObject.AddComponent<EncounterView>();
                 encounter.expedition = PartyState;
+                encounter.lordAuto = plan.autoWill;
                 encounter.feed.Clear();
                 // the tank starts without helmet and pauldrons: loot shows the gear change on the modular hero
                 var outfit = heroes.Count > 0 ? heroes[0].GetComponentInChildren<ModularOutfit>() : null;
@@ -269,14 +361,14 @@ namespace DungeonSovereign.Architect.View
             { ExpeditionRules.Complete(layout, State, e.id); visitedNodes.Add(e.id); log.Add($"0,0s · wejście „{e.label ?? e.id}”"); }
             while (true)
             {
-                var avail = ExpeditionRules.Available(layout, view.Geometry, State);
+                var avail = ExpeditionRules.Available(layout, geo, State);
                 if (avail.Count == 0) break;
                 // required nodes first, then optional; nearest first
                 var here = heroes[0].transform.position;
                 var next = avail.OrderBy(n => n.required ? 0 : 1)
-                                .ThenBy(n => (RoomPoint(view.Geometry.rooms[n.roomId]) - here).sqrMagnitude).First();
+                                .ThenBy(n => (NodePoint(n, here) - here).sqrMagnitude).First();
                 CurrentNode = next.id;
-                var target = Sample(RoomPoint(view.Geometry.rooms[next.roomId]));
+                var target = NodePoint(next, here);
                 if (lastSafe == Vector3.zero) lastSafe = Sample(here);
                 var path = new NavMeshPath();
                 var filter = new NavMeshQueryFilter { agentTypeID = AgentType, areaMask = NavMesh.AllAreas };
@@ -308,14 +400,17 @@ namespace DungeonSovereign.Architect.View
                 else
                 {
                 // resolve the encounter (no combat simulation yet)
-                foreach (var gid in next.groupIds) if (view.groupObjects.TryGetValue(gid, out var gs)) foreach (var g in gs) if (g) g.gameObject.SetActive(false);
-                foreach (var bid in next.bossIds) if (view.bossObjects.TryGetValue(bid, out var b) && b) b.gameObject.SetActive(false);
+                if (view)
+                {
+                    foreach (var gid in next.groupIds) if (view.groupObjects.TryGetValue(gid, out var gs)) foreach (var g in gs) if (g) g.gameObject.SetActive(false);
+                    foreach (var bid in next.bossIds) if (view.bossObjects.TryGetValue(bid, out var b) && b) b.gameObject.SetActive(false);
+                }
                 yield return new WaitForSeconds(next.groupIds.Count + next.bossIds.Count > 0 ? encounterPause : encounterPause * 0.4f);
                 }
                 lastSafe = target;
                 ExpeditionRules.Complete(layout, State, next.id);
                 visitedNodes.Add(next.id);
-                view.RefreshLocks(layout, State);
+                RefreshLocks();
                 log.Add($"{Time.time - t0:0.0}s · {next.kind} „{next.label ?? next.id}” w {next.roomId}" + (next.activates.Count > 0 ? $" → mechanizm {string.Join(", ", next.activates)}" : ""));
                 yield return null;
             }
