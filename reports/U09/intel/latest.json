@@ -1,140 +1,137 @@
 {
-  "checkpoint": "CP026",
-  "previous": "CP025",
-  "date": "2026-12-11",
-  "title": "Pierwszy vertical slice: drużyna 5 bohaterów w połączonej nekropolii",
-  "goal": "GD CP025: równoległa produkcja – pierwszy reprezentatywny vertical slice (autonomiczna drużyna, połączone lokacje, walka z zagrożeniem/aggro/leczeniem/umiejętnościami, mechaniki bossów, łup i zmiana ekwipunku, decyzje Władcy lochu) oraz poprawki krasnoluda C bez nowych generacji Meshy: masa B, materiały metalu, LOD ciała, animacje młota, strażnik klipów.",
+  "checkpoint": "CP027",
+  "previous": "CP026",
+  "date": "2026-12-14",
+  "title": "Monumentalna połączona nekropolia i przestrzenne AI walki",
+  "goal": "GD CP026 / dyrektywa 14.12: BUILD THE GAME FIRST. Claude = Gameplay & World Factory (rozgrywka, świat, Władca, symulacja), Codex = Character & Graphics Factory (modele, Meshy, tekstury) w osobnym klonie.",
   "highlights": [
-    "Vertical slice „Nekropolia”: 10 połączonych lokacji (Plac → Brama z dźwignią → Wielka Hala → Schody → Most nad otchłanią → Ossuarium → Przedsionek → Sanktuarium pieczęci → Krypta Pana Kości → Sala Tronowa), przejścia otwierane mechanizmem, pieczęcią i pokonaniem bossa",
-    "Autonomiczna drużyna 5 bohaterów (Wojownik, Kapłanka, Łotrzyk, Łowczyni, Mag): tabela zagrożenia, prowokacja, leczenie z maną, przerywanie czarów, uniki przed telegrafami, wskrzeszenie i powtórka po porażce",
-    "Bossowie z fazami: Pan Kości (stożek kości, klątwa, salwa cienia do przerwania, nowa faza i pierścień śmierci) i Król Śmierci (unieruchomienie, przywołania, rozpłatanie, wściekłość po 150 s)",
-    "Władca lochu: budżet woli na wyprawę – posiłki, wzmocnienie obrońców, pułapka runiczna (ręcznie lub automatycznie)",
-    "Łup need-before-greed z nazwami broni wg roli; założenie przedmiotu zmienia moc i zdrowie oraz widoczny ekwipunek (ModularOutfit)",
-    "Krasnolud C: masa B (+4,2 cm tułów i kończyny, ponowne dopasowanie zbroi), metal bez lustrzanych odbić, LOD ciała w ModularOutfit (12 poziomów), atak młotem z profilu broni"
+    "[Claude] U09_Necropolis_World: jedna przechodnia nekropolia złożona z 4 lokacji U09 i nowych sal. Trasa: Plac → Brama → Wielka Hala → Ossuarium → Most nad otchłanią → Przedsionek → Sanktuarium → Krypta Pana Kości → Sala Tronowa. NavMesh łączy całość (568 m).",
+    "[Claude] Cała wyprawa rozegrana w nowym świecie (Cleared, 640 m, 4 walki). Przeciwnicy to modele Meshy (szkielety, nekromanta, Frost Knight jako Pan Kości), a w Sali Tronowej walczy DSM jako Król Śmierci.",
+    "[Claude] Przestrzenna walka: pozycje, zasięgi, LOS, realne strefy (krąg/stożek), unik przez fizyczne wyjście ze strefy, tank obraca bossa, łotrzyk z tyłu, dystans dla strzelców, leczenie wymaga zasięgu i LOS",
+    "[Claude] 9 klas i 23 specjalizacje, profile bohaterów, poziomy, łup z kwalifikacją i BiS, plany Władcy z poziomami Normal/Heroic/Mythic. Porównano 5 planów × 3 trudności, po 40 wypraw na wariant.",
+    "[Codex] U09-CF CP001 (klon DS_CF_U09, gałąź codex/u09-character-factory): transfer liderów orka i trolla z Meshy z zachowaniem geometrii źródłowej, dokumentacja pochodzenia – nie scalone z main (osobny przegląd)"
   ],
   "done": [
-    "CombatSim (deterministyczny, krok 0,1 s): zagrożenie, prowokacja, leczenie z maną, przerwania, uniki, fazy bossów, wściekłość, przywołania, interwencje Władcy; PartyExpedition: wyprawa, łup, porażka → odpoczynek → powtórka (maks. 3), nauka reakcji",
-    "EncounterView: walka w Play Mode na NavMesh, animacje Attack/Cast/Hit/Death, dyski telegrafów (półprzezroczyste), paski HP, ramka bossa z paskiem rzucania, ramki drużyny z maną, panel Władcy z 3 decyzjami, dziennik walki",
-    "Układ demo_vertical_slice w Architekcie (przycisk „Vertical slice”), walidacja układu bez błędów",
-    "6 testów EditMode walki (deterministyczność, tank trzyma bossa, leczenie, przerwania, interwencje Władcy, porażka i powtórka, cała wyprawa z łupem)",
-    "ModularOutfit: przebudowa ciała zachowuje wszystkie poziomy Mesh LOD (wcześniej tylko LOD0) + test EditMode",
-    "Masa B dla krasnoluda C w asemblerze (tools/blender/u09_tankc_assemble.py, MASS): wzrost wokół osi kości tułowia, szyi, ramion i ud; głowa, dłonie, stopy bez zmian; zbroja ponownie zarejestrowana i odsunięta od skóry",
-    "Materiały zbroi bez nowych generacji: tools/art/u09_metal_wear.py – gładkość metalu 0,52–0,74 → 0,32–0,40, polerowane krawędzie i ornamenty, brud we wgłębieniach, skóra/tkanina ≤ 0,30; maska metalu dla hełmu i naramienników",
-    "Profil broni „młot + tarcza”: 22 klipy ataku sklasyfikowane po torze dłoni na awatarze krasnoluda (8 z góry, 2 przekątne, 8 poziomych, 4 pchnięcia); atak tanka = najlepszy klip PASS z góry",
-    "Strażnik Animation Factory: 51 kontrolerów i override'ów porównanych z audytem – 0 użyć klipów FAIL; bieg wspólnego kontrolera zamieniony z WARN na PASS; naprawiony osierocony override biegu tanka",
-    "Pomiar kosztu renderowania 0/1/5/10/20/40 krasnoludów (draw calle, SetPass, trójkąty, czas klatki)",
-    "Standard dopasowania włosów, brody i hełmu do różnych głów (docs/HAIR_BEARD_FITTING_STANDARD.md)"
+    "[Claude] ArenaGrid: siatka 0,5 m z NavMesh i kolizji, A* 8-kierunkowy, line of sight, AreaEffect (krąg, stożek, wyjście ze strefy)",
+    "[Claude] CombatSim ma dwa poziomy: szczegółowy (przestrzenny) i uproszczony (odległe wyprawy). Wspólne reguły: opóźnienie decyzji zależy od refleksu i wiedzy, szansa błędu od umiejętności i wiedzy, a unik od czasu reakcji wobec rzutu.",
+    "[Claude] Zachowania: tank staje naprzeciw drużyny, łotrzyk wchodzi za plecy celu (cios w plecy tylko od tyłu), strzelcy trzymają 13–15 m z LOS, kapłan stoi 10 m od bossa z LOS do tanka. Zablokowana ścieżka zmienia pozycję, a po 3 próbach DPS zmienia cel. Bohaterowie pilnują many, energii i ewokacji.",
+    "[Claude] Nauka: po porażce wiedza o walce rośnie o 0,3 + 0,1·umiejętność. Skraca to decyzje i zmniejsza błędy (Heroic: xxW – wygrana w 3. podejściu).",
+    "[Claude] HeroClasses: 9 klas i 23 specjalizacje z oryginalnymi nazwami. Każda ma zasób, typ pancerza i broni, główną statystykę, wagi statystyk, talenty oraz umiejętności sygnaturowe, obszarowe, przerywające i obronne.",
+    "[Claude] Loot: 165 przedmiotów w 3 tierach. Kwalifikacja według klasy, specjalizacji, pancerza, broni i statystyki; cel BiS na każdy slot. Rozdział need-before-greed z chciwością bohatera, przeliczanie mocy i HP z ekwipunku, XP i poziomy.",
+    "[Claude] LordPlan: obrońcy dodatkowi, elitarne grupy, uzbrojone pułapki, zestawy mechanik bossów, hojność łupu, faworyzowana klasa, trudność, budżet woli. LordReport: reputacja, dusze, koszt.",
+    "[Claude] PartyRunner w trybie świata: pokoje według nazw z layoutu, prawdziwe bramy otwierane przez warunki (dźwignia, pokonanie Ossuarium, pieczęć, Pan Kości), obrońcy jako modele Meshy. Kamera 2.5D z zoomem i obrotem, wygaszanie ścian i sufitów, atmosfera per sala, streaming sal."
   ],
   "new_media": [
-    "CP026_VERTICAL_SLICE_x3.mp4 – cała wyprawa w Play Mode (×3): eksploracja, dźwignia, 4 walki, telegrafy, przerwania, porażka i powtórka, łup, Sala Tronowa",
-    "CP026_TANK_C_STATES.mp4 – krasnolud C w Play Mode po poprawkach (masa B, metal, atak młotem, zmiana części)",
-    "Kadry vertical slice: walki, telegraf bossa, panel Władcy",
-    "HERO-TANK-C: BEFORE/AFTER CP025 → CP026 (przód, 3/4, bok, tył) i zbliżenie materiałów metalu",
-    "Biblioteka modeli: nowe rendery HERO-TANK-C MOD"
+    "CP027_NECROPOLIS_EXPEDITION_1080p.mp4 – cała wyprawa w nowej nekropolii, 1920×1080, 149 s (eksploracja ×4, walki ×1,5)",
+    "Kadry wyprawy (6 lokacji) i rendery 2560×1440: przegląd z góry, Wielka Hala, Ossuarium, Sanktuarium, Krypta→Tron",
+    "Wykres porównania planów Władcy × trudność"
   ],
   "fixed": [
-    "Ciało pod ModularOutfit bez LOD → zachowane 12 poziomów LOD (62 128 → 64 trójkątów)",
-    "Lustrzane odbicia zbroi (gładkość Meshy 0,6–0,74 na całej powierzchni)",
-    "Klip miecza jako atak młota → klip uderzenia z góry wybrany pomiarem",
-    "Bieg wspólnego kontrolera z oceną WARN (stopa 5–6 cm pod podłogą) → klip PASS",
-    "Panel Władcy pokazywał „wola 0” poza bossami → budżet wyprawy i dopisek „tylko bossowie”"
+    "Brama: kolizja otwartych wrót miała próg 1,9 m blokujący przejście → przejście z niewidocznymi ościeżami",
+    "Most: brama na końcu stała przed masą miasta-tła → usunięta sylweta w miejscu nowych sal, próg łączący taras",
+    "GroundContact (DSM) rzucał błąd przy instancji w runtime (siatka bez Read/Write) → bezpieczny powrót do stóp",
+    "Test nauki po porażce sprawdza teraz wiedzę o walce zamiast samego refleksu"
   ],
   "temporary": [
-    "Bohaterowie slice poza tankiem to istniejące modele U09 (HEALER, ROGUE, HUNTER, MAG) ze wspólnym kontrolerem",
-    "Moby i bossowie slice to istniejące modele roboczych archetypów",
-    "Animacje młota: najlepsze klipy z biblioteki (miecz i tarcza, uderzenie z góry); dedykowane klipy młota jeszcze nie powstały",
-    "Wpływ Władcy w walce automatyczny w nagraniu (tryb demo); ręczne przyciski działają w Play Mode"
+    "HUD to nadal OnGUI (TECHNICAL PLACEHOLDER) – fantasy HUD w kolejnym CP",
+    "Pan Kości: model FROST_KNIGHT ×1,45 jako zastępstwo (brak dedykowanego modelu kościanego władcy)",
+    "Wnętrza nowych sal z modułów NecroKit; podłogi Ossuarium płaskie, a masy fasady to proste bloki (pod sufitami, wygaszane w kamerze 2.5D)",
+    "Władca w nagraniu: plan „Zrównoważony” z automatyczną polityką woli; nagranie ręcznych decyzji jeszcze nie powstało"
   ],
   "new_problems": [
-    "Koszt renderowania: ok. 70 draw calli na krasnoluda (17 materiałów × przebiegi cieni); 40 postaci = 2807 draw calli – potrzebny atlas materiałów",
-    "Zmiana masy krasnoluda umiarkowana; twarz B nie została przeniesiona – wymaga decyzji właściciela",
-    "8 użyć klipów WARN w kontrolerach (DS, QG – praca innych agentów nie zmieniona)",
-    "Wydajność slice w edytorze przy ×6 niska (≈4 FPS skalowane) – pomiar buildu NOT RUN"
+    "Balans: na Normal plan Władcy nie zmienia wyniku (0 porażek), Mythic: Król Śmierci nie do pokonania; ekonomia dusz faworyzuje plan bierny – strojenie w CP028",
+    "Wydajność w nowym świecie niezmierzona w buildzie (Play Mode w edytorze ~40–75 FPS przy ×5); test 5/20/40 bohaterów w buildzie: NOT RUN",
+    "Modele Meshy (skórki przeciwników, bohaterowie) są lokalne (gitignore) – na innej kopii repo scena użyje modeli zastępczych"
   ],
   "regressions": [],
   "owner_decisions": [
-    "Ocena vertical slice (rytm, czytelność walki, rola Władcy)",
-    "HERO-TANK-C po masie B (ART REVIEW REQUIRED): czy dalej zbliżać do B (twarz, krótsze nogi) lokalnym modelowaniem",
+    "Ocena nekropolii (skala, tożsamość sal, rytm trasy) i przestrzennej walki",
+    "Czy Pan Kości ma dostać dedykowany model (Codex/Meshy – wspólny budżet 362 kredyty)",
+    "Kierunek balansu Normal/Heroic/Mythic i roli Władcy",
     "ACCEPT_ART należy wyłącznie do właściciela"
   ],
   "next": [
-    "Atlas materiałów krasnoluda (17 → 3) i LOD cieni; pomiar buildu",
-    "Twarz i proporcje B lokalnie (Blender), krawędź czepca, kapsuła ucha, bokobrody wg standardu włosów",
-    "Slice: dedykowani przeciwnicy nekropolii, ręczne sterowanie Władcy w nagraniu, dźwięk walki",
-    "13 odrzuconych głów + lip-sync na LowerFace; klipy młota (Blender) dla tanka"
+    "[Claude] Balans trudności i ekonomii Władcy + nagranie ręcznych decyzji Władcy",
+    "[Claude] Build Windows: 5/20/40 bohaterów w nekropolii (FPS, frametime, CPU/GPU, RAM/VRAM, draw calls, tris)",
+    "[Claude] Fantasy HUD (portrety, ikony klas, paski zasobów, castbar bossa, efekty) i dźwięk z istniejących assetów",
+    "[Claude] Symulacja świata MMORPG: roster bohaterów 9 klas, gildie, tworzenie drużyn, wybór lochu według reputacji",
+    "[Codex] Kontynuacja Character Factory w klonie; integracja z main po jego checkpoincie"
   ],
-  "cost_note": "CP026 ≈ 68,87 PLN hipotetycznej wartości tokenów (2561,97 − 2493,10); faktyczny dodatkowy koszt API 0 PLN; Meshy: 0 kredytów (bez nowych generacji – Blender i narzędzia lokalne), saldo 362",
+  "cost_note": "CP027 ≈ 109,52 PLN hipotetycznej wartości tokenów Claude (2671,49 − 2561,97); faktyczny dodatkowy koszt API 0 PLN; Codex: 191 żądań, cennik gpt-6.3-astra NOT AVAILABLE; Meshy: 0 kredytów w CP027 (Claude), saldo 362",
   "meshy": "0 kredytów · saldo 362",
-  "content": [
+  "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 143/143 (8 nowych testów walki przestrzennej, klas i łupu, planu Władcy), PlayMode PASS, konsola 0 błędów. Play Mode w nowym świecie: wyprawa Cleared (324 s czasu gry, 640 m). NavMesh: 10/10 sal osiągalnych.",
+  "gameplay": [
     {
-      "title": "HERO-TANK-C MOD · Play Mode po poprawkach",
-      "status": "ART REVIEW REQUIRED",
-      "desc": "Pełny | częściowy | bez zbroi, ta sama kamera: chód, bieg z tarczą, atak młotem z góry (profil broni), czar, trafienie, zmiana części na żywo, śmierć.",
-      "issues": "Masa bliżej B, ale twarz B nie przeniesiona; combo ataku unosi tarczę nad głowę; czepiec i bokobrody wg nowego standardu w CP027.",
+      "title": "[Claude] Wyprawa przez monumentalną nekropolię",
+      "status": "TECHNICAL PLACEHOLDER",
+      "desc": "Play Mode, 1920×1080, bez cięć; eksploracja ×4, walki ×1,5. Pięciu autonomicznych bohaterów przechodzi wszystkie sale. Kolejno: dźwignia otwiera bramę, walka ze Strażą Wielkiej Hali, Krąg nekromanty w Ossuarium (otwiera bramę mostu), pieczęć w Sanktuarium. Pan Kości walczy w rotundzie krypty: stożek kości to prawdziwy klin, z którego bohaterowie wychodzą. Na końcu Król Śmierci (DSM) w Sali Tronowej. Kamera 2.5D, a ściany i sufity są wygaszane nad walką.",
+      "video": "reports/U09/review/cp027/CP027_NECROPOLIS_EXPEDITION_1080p.mp4",
       "images": [
-        "reports/catalog/renders/HERO-TANK-C-MOD/q3.png"
-      ],
-      "video": "reports/U09/review/cp026/CP026_TANK_C_STATES.mp4",
-      "video_title": "Play Mode: masa B, matowy metal, atak młotem"
-    }
-  ],
-  "improvements": [
+        "reports/U09/review/cp027/CP027_EXPEDITION_FRAMES.jpg"
+      ]
+    },
     {
-      "title": "HERO-TANK-C · masa B, metal, młot",
-      "status": "ART REVIEW REQUIRED",
-      "desc": "BEFORE: CP025 (ciało C, gładkość Meshy). AFTER: CP026 – szerszy tułów i kończyny, zbroja ponownie dopasowana, matowy metal z polerowanymi krawędziami, atak młotem z góry.",
+      "title": "[Claude] Władca Lochu: 5 planów × 3 trudności",
+      "status": "IN PROGRESS",
+      "desc": "Porównano 600 wypraw bez interfejsu na poziomie uproszczonym, a po 8 na wariant także na przestrzennym. Wynik: Normal jest za łatwy. Heroic pokazuje naukę po porażkach (xxW) i różnice reputacji. Hojny łup daje najwyższą reputację. Mythic jest dziś nie do przejścia. Dane: reports/U09/data/lord_strategies_cp027.json.",
       "images": [
-        "reports/U09/review/cp026/CP026_TANK_C_BEFORE_AFTER.jpg",
-        "reports/U09/review/cp026/CP026_TANK_C_METAL_BEFORE_AFTER.jpg"
+        "reports/U09/review/cp027/CP027_LORD_STRATEGIES.png"
       ]
     }
   ],
+  "content": [
+    {
+      "title": "[Claude] U09_Necropolis_World",
+      "status": "ART REVIEW REQUIRED",
+      "desc": "Sale zachowują własną tożsamość: plac z posągami królów, Wielka Hala z nawą filarów, sklepieniami, balkonami i posągami, Ossuarium z kręgiem nekromanty i sarkofagami, most nad otchłanią, Sanktuarium pod żebrową kopułą z kryształem dusz, rotunda krypty i katedralna Sala Tronowa. Każda sala ma własną mgłę, światło i lokalny post-processing.",
+      "issues": "Proste bloki mas fasady i płaskie podłogi nowych sal; brak tekstur kości/czaszek w Ossuarium; podmiana Pana Kości.",
+      "images": [
+        "reports/U09/review/cp027/overview_top.jpg",
+        "reports/U09/review/cp027/hall_from_gate.jpg",
+        "reports/U09/review/cp027/sanktuarium_top.jpg",
+        "reports/U09/review/cp027/ossuarium_top.jpg",
+        "reports/U09/review/cp027/route_krypta_throne.jpg"
+      ]
+    }
+  ],
+  "improvements": [],
   "progress": [
     {
-      "task": "Vertical slice rozgrywki (drużyna 5)",
-      "pct": 45,
+      "task": "[Claude] Vertical slice rozgrywki (drużyna 5)",
+      "pct": 62,
       "status": "IN PROGRESS"
     },
     {
-      "task": "Wzorcowy krasnolud modularny (P0)",
-      "pct": 72,
+      "task": "[Claude] Świat: połączona nekropolia",
+      "pct": 55,
       "status": "IN PROGRESS"
     },
     {
-      "task": "Animation Factory (profile, strażnik klipów)",
-      "pct": 45,
+      "task": "[Claude] Przestrzenne AI walki",
+      "pct": 55,
       "status": "IN PROGRESS"
     },
     {
-      "task": "Separacja wyposażenia pozostałych postaci",
-      "pct": 10,
+      "task": "[Claude] Władca Lochu jako rola gracza",
+      "pct": 30,
       "status": "IN PROGRESS"
     },
     {
-      "task": "13 odrzuconych głów + lip-sync",
+      "task": "[Claude] Wydajność buildu 5/20/40",
+      "pct": 5,
+      "status": "NOT STARTED"
+    },
+    {
+      "task": "[Codex] Character Factory U09-CF",
       "pct": 15,
       "status": "IN PROGRESS"
     }
   ],
-  "tests_note": "Pełny test-unity: EditMode 135/135 (w tym 6 nowych testów walki i test LOD ciała), PlayMode 7/7, konsola 0 błędów, kompilacja PASS. Play Mode: cała wyprawa slice ukończona (Cleared 211,7 s czasu gry), dwa nagrania deterministycznie identyczne.",
   "tech": [
-    "Walka: Scripts/Runtime/Combat/CombatSim.cs, PartyExpedition.cs; widok Architect/View/EncounterView.cs, PartyRunner.cs; układ ArchitectDemoLayouts.VerticalSlice",
-    "Symulacja bez interfejsu, 5 ziaren: wyprawa ukończona z 0–2 porażkami przy Królu Śmierci; Play Mode: ukończona w 211,8 s czasu gry",
-    "HERO-TANK-C MOD: 136 327 trójkątów, 69 kości, 17 materiałów; ciało LOD 62 128 → 64 (12 poziomów)",
-    "Koszt renderowania (edytor, 1600×900, ESTIMATE): 1 postać 101 draw calli / 0,77 mln trójkątów; 40 postaci 2807 / 17,4 mln, 25,6 ms – reports/U09/data/perf/CP026_tank_c_crowd.json",
-    "Animation Factory: reports/U09/data/anim_qa/controller_guard.json (0 FAIL, 8 WARN), profile_hammer_shield.json",
-    "Materiały: reports/U09/data/materials/CP026_tank_c_metal_wear.json",
-    "Skrypty: tools/unity/u09/U09SlicePlay.cs, U09Perf.cs, U09AnimGuard.cs, U09HammerProfile.cs, U09MatUpdate.cs, U09LodProbe.cs"
-  ],
-  "gameplay": [
-    {
-      "title": "Vertical slice · Nekropolia – cała wyprawa",
-      "status": "TECHNICAL PLACEHOLDER",
-      "desc": "Play Mode ×3, bez cięć. Drużyna 5 autonomicznych bohaterów (Borin – Wojownik/tank, Alda – Kapłanka, Kesh – Łotrzyk, Sylwen – Łowczyni, Ilmar – Mag) przechodzi 10 połączonych lokacji. Dźwignia otwiera bramę; Straż Wielkiej Hali i Krąg nekromanty (wskrzeszanie do przerwania); Pan Kości: stożek kości (telegraf, uniki), klątwa, salwa cienia przerywana przez Łotrzyka, faza „Ostatni oddech” z pierścieniem śmierci; pieczęć sanktuarium; Król Śmierci: unieruchomienie, przywołania, rozpłatanie, wściekłość – po porażce drużyna odpoczywa, uczy się reakcji i wygrywa; łup need-before-greed zmienia moc i widoczny ekwipunek; Sala Tronowa. Władca lochu wydaje wolę (posiłki, wzmocnienie obrońców, pułapka runiczna) – w nagraniu automatycznie, w grze przyciskami.",
-      "video": "reports/U09/review/slice/CP026_VERTICAL_SLICE_x3.mp4",
-      "images": [
-        "reports/U09/review/cp026/CP026_SLICE_FRAMES.jpg"
-      ]
-    }
+    "Combat: ArenaGrid.cs, CombatSim.cs (poziom szczegółowy/uproszczony), HeroClasses.cs, Loot.cs, LordPlan.cs, PartyExpedition.cs",
+    "Świat: NecropolisWorld.cs, NecropolisDirector.cs, OcclusionFader.cs; builder tools/unity/u09/U09Necropolis.cs; scena Scenes/Dungeon/U09_Necropolis_World.unity + NavMesh",
+    "Wyprawa Play Mode: Cleared 324 s czasu gry, 640 m; NavMesh plac→tron 568 m; bake 0,44 s",
+    "Porównanie Władcy: 600 wypraw uproszczonych + 120 przestrzennych w 29 s (U09LordCompare.cs)",
+    "Commit produkcyjny 4ea0ca6"
   ]
 }

@@ -1,0 +1,169 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP027",
+ "generated_utc": "2026-12-14T18:49:54+00:00",
+ "title": "Monumentalna połączona nekropolia i przestrzenne AI walki",
+ "date": "2026-12-14",
+ "goal": "GD CP026 / dyrektywa 14.12: BUILD THE GAME FIRST. Claude = Gameplay & World Factory (rozgrywka, świat, Władca, symulacja), Codex = Character & Graphics Factory (modele, Meshy, tekstury) w osobnym klonie.",
+ "sections": [
+  "overview",
+  "content",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 143/143 · PlayMode 7/7",
+ "cp_cost_pln": 109.51,
+ "commits": [
+  {
+   "hash": "4ea0ca6",
+   "subject": "U09 checkpoint 27: monumental connected necropolis + spatial combat AI"
+  },
+  {
+   "hash": "b945a79",
+   "subject": "U09 CP026: handoff and publication record"
+  },
+  {
+   "hash": "36400f6",
+   "subject": "U09 CP026: report data (latest CP026, Mr. Mak tab U09-CP026 with Gameplay, media, key videos, catalog, overview, history)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP027",
+  "previous": "CP026",
+  "date": "2026-12-14",
+  "title": "Monumentalna połączona nekropolia i przestrzenne AI walki",
+  "goal": "GD CP026 / dyrektywa 14.12: BUILD THE GAME FIRST. Claude = Gameplay & World Factory (rozgrywka, świat, Władca, symulacja), Codex = Character & Graphics Factory (modele, Meshy, tekstury) w osobnym klonie.",
+  "highlights": [
+   "[Claude] U09_Necropolis_World: jedna przechodnia nekropolia złożona z 4 lokacji U09 i nowych sal. Trasa: Plac → Brama → Wielka Hala → Ossuarium → Most nad otchłanią → Przedsionek → Sanktuarium → Krypta Pana Kości → Sala Tronowa. NavMesh łączy całość (568 m).",
+   "[Claude] Cała wyprawa rozegrana w nowym świecie (Cleared, 640 m, 4 walki). Przeciwnicy to modele Meshy (szkielety, nekromanta, Frost Knight jako Pan Kości), a w Sali Tronowej walczy DSM jako Król Śmierci.",
+   "[Claude] Przestrzenna walka: pozycje, zasięgi, LOS, realne strefy (krąg/stożek), unik przez fizyczne wyjście ze strefy, tank obraca bossa, łotrzyk z tyłu, dystans dla strzelców, leczenie wymaga zasięgu i LOS",
+   "[Claude] 9 klas i 23 specjalizacje, profile bohaterów, poziomy, łup z kwalifikacją i BiS, plany Władcy z poziomami Normal/Heroic/Mythic. Porównano 5 planów × 3 trudności, po 40 wypraw na wariant.",
+   "[Codex] U09-CF CP001 (klon DS_CF_U09, gałąź codex/u09-character-factory): transfer liderów orka i trolla z Meshy z zachowaniem geometrii źródłowej, dokumentacja pochodzenia – nie scalone z main (osobny przegląd)"
+  ],
+  "done": [
+   "[Claude] ArenaGrid: siatka 0,5 m z NavMesh i kolizji, A* 8-kierunkowy, line of sight, AreaEffect (krąg, stożek, wyjście ze strefy)",
+   "[Claude] CombatSim ma dwa poziomy: szczegółowy (przestrzenny) i uproszczony (odległe wyprawy). Wspólne reguły: opóźnienie decyzji zależy od refleksu i wiedzy, szansa błędu od umiejętności i wiedzy, a unik od czasu reakcji wobec rzutu.",
+   "[Claude] Zachowania: tank staje naprzeciw drużyny, łotrzyk wchodzi za plecy celu (cios w plecy tylko od tyłu), strzelcy trzymają 13–15 m z LOS, kapłan stoi 10 m od bossa z LOS do tanka. Zablokowana ścieżka zmienia pozycję, a po 3 próbach DPS zmienia cel. Bohaterowie pilnują many, energii i ewokacji.",
+   "[Claude] Nauka: po porażce wiedza o walce rośnie o 0,3 + 0,1·umiejętność. Skraca to decyzje i zmniejsza błędy (Heroic: xxW – wygrana w 3. podejściu).",
+   "[Claude] HeroClasses: 9 klas i 23 specjalizacje z oryginalnymi nazwami. Każda ma zasób, typ pancerza i broni, główną statystykę, wagi statystyk, talenty oraz umiejętności sygnaturowe, obszarowe, przerywające i obronne.",
+   "[Claude] Loot: 165 przedmiotów w 3 tierach. Kwalifikacja według klasy, specjalizacji, pancerza, broni i statystyki; cel BiS na każdy slot. Rozdział need-before-greed z chciwością bohatera, przeliczanie mocy i HP z ekwipunku, XP i poziomy.",
+   "[Claude] LordPlan: obrońcy dodatkowi, elitarne grupy, uzbrojone pułapki, zestawy mechanik bossów, hojność łupu, faworyzowana klasa, trudność, budżet woli. LordReport: reputacja, dusze, koszt.",
+   "[Claude] PartyRunner w trybie świata: pokoje według nazw z layoutu, prawdziwe bramy otwierane przez warunki (dźwignia, pokonanie Ossuarium, pieczęć, Pan Kości), obrońcy jako modele Meshy. Kamera 2.5D z zoomem i obrotem, wygaszanie ścian i sufitów, atmosfera per sala, streaming sal."
+  ],
+  "new_media": [
+   "CP027_NECROPOLIS_EXPEDITION_1080p.mp4 – cała wyprawa w nowej nekropolii, 1920×1080, 149 s (eksploracja ×4, walki ×1,5)",
+   "Kadry wyprawy (6 lokacji) i rendery 2560×1440: przegląd z góry, Wielka Hala, Ossuarium, Sanktuarium, Krypta→Tron",
+   "Wykres porównania planów Władcy × trudność"
+  ],
+  "fixed": [
+   "Brama: kolizja otwartych wrót miała próg 1,9 m blokujący przejście → przejście z niewidocznymi ościeżami",
+   "Most: brama na końcu stała przed masą miasta-tła → usunięta sylweta w miejscu nowych sal, próg łączący taras",
+   "GroundContact (DSM) rzucał błąd przy instancji w runtime (siatka bez Read/Write) → bezpieczny powrót do stóp",
+   "Test nauki po porażce sprawdza teraz wiedzę o walce zamiast samego refleksu"
+  ],
+  "temporary": [
+   "HUD to nadal OnGUI (TECHNICAL PLACEHOLDER) – fantasy HUD w kolejnym CP",
+   "Pan Kości: model FROST_KNIGHT ×1,45 jako zastępstwo (brak dedykowanego modelu kościanego władcy)",
+   "Wnętrza nowych sal z modułów NecroKit; podłogi Ossuarium płaskie, a masy fasady to proste bloki (pod sufitami, wygaszane w kamerze 2.5D)",
+   "Władca w nagraniu: plan „Zrównoważony” z automatyczną polityką woli; nagranie ręcznych decyzji jeszcze nie powstało"
+  ],
+  "new_problems": [
+   "Balans: na Normal plan Władcy nie zmienia wyniku (0 porażek), Mythic: Król Śmierci nie do pokonania; ekonomia dusz faworyzuje plan bierny – strojenie w CP028",
+   "Wydajność w nowym świecie niezmierzona w buildzie (Play Mode w edytorze ~40–75 FPS przy ×5); test 5/20/40 bohaterów w buildzie: NOT RUN",
+   "Modele Meshy (skórki przeciwników, bohaterowie) są lokalne (gitignore) – na innej kopii repo scena użyje modeli zastępczych"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Ocena nekropolii (skala, tożsamość sal, rytm trasy) i przestrzennej walki",
+   "Czy Pan Kości ma dostać dedykowany model (Codex/Meshy – wspólny budżet 362 kredyty)",
+   "Kierunek balansu Normal/Heroic/Mythic i roli Władcy",
+   "ACCEPT_ART należy wyłącznie do właściciela"
+  ],
+  "next": [
+   "[Claude] Balans trudności i ekonomii Władcy + nagranie ręcznych decyzji Władcy",
+   "[Claude] Build Windows: 5/20/40 bohaterów w nekropolii (FPS, frametime, CPU/GPU, RAM/VRAM, draw calls, tris)",
+   "[Claude] Fantasy HUD (portrety, ikony klas, paski zasobów, castbar bossa, efekty) i dźwięk z istniejących assetów",
+   "[Claude] Symulacja świata MMORPG: roster bohaterów 9 klas, gildie, tworzenie drużyn, wybór lochu według reputacji",
+   "[Codex] Kontynuacja Character Factory w klonie; integracja z main po jego checkpoincie"
+  ],
+  "cost_note": "CP027 ≈ 109,52 PLN hipotetycznej wartości tokenów Claude (2671,49 − 2561,97); faktyczny dodatkowy koszt API 0 PLN; Codex: 191 żądań, cennik gpt-6.3-astra NOT AVAILABLE; Meshy: 0 kredytów w CP027 (Claude), saldo 362",
+  "meshy": "0 kredytów · saldo 362",
+  "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 143/143 (8 nowych testów walki przestrzennej, klas i łupu, planu Władcy), PlayMode PASS, konsola 0 błędów. Play Mode w nowym świecie: wyprawa Cleared (324 s czasu gry, 640 m). NavMesh: 10/10 sal osiągalnych.",
+  "gameplay": [
+   {
+    "title": "[Claude] Wyprawa przez monumentalną nekropolię",
+    "status": "TECHNICAL PLACEHOLDER",
+    "desc": "Play Mode, 1920×1080, bez cięć; eksploracja ×4, walki ×1,5. Pięciu autonomicznych bohaterów przechodzi wszystkie sale. Kolejno: dźwignia otwiera bramę, walka ze Strażą Wielkiej Hali, Krąg nekromanty w Ossuarium (otwiera bramę mostu), pieczęć w Sanktuarium. Pan Kości walczy w rotundzie krypty: stożek kości to prawdziwy klin, z którego bohaterowie wychodzą. Na końcu Król Śmierci (DSM) w Sali Tronowej. Kamera 2.5D, a ściany i sufity są wygaszane nad walką.",
+    "video": "reports/U09/review/cp027/CP027_NECROPOLIS_EXPEDITION_1080p.mp4",
+    "images": [
+     "reports/U09/review/cp027/CP027_EXPEDITION_FRAMES.jpg"
+    ]
+   },
+   {
+    "title": "[Claude] Władca Lochu: 5 planów × 3 trudności",
+    "status": "IN PROGRESS",
+    "desc": "Porównano 600 wypraw bez interfejsu na poziomie uproszczonym, a po 8 na wariant także na przestrzennym. Wynik: Normal jest za łatwy. Heroic pokazuje naukę po porażkach (xxW) i różnice reputacji. Hojny łup daje najwyższą reputację. Mythic jest dziś nie do przejścia. Dane: reports/U09/data/lord_strategies_cp027.json.",
+    "images": [
+     "reports/U09/review/cp027/CP027_LORD_STRATEGIES.png"
+    ]
+   }
+  ],
+  "content": [
+   {
+    "title": "[Claude] U09_Necropolis_World",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Sale zachowują własną tożsamość: plac z posągami królów, Wielka Hala z nawą filarów, sklepieniami, balkonami i posągami, Ossuarium z kręgiem nekromanty i sarkofagami, most nad otchłanią, Sanktuarium pod żebrową kopułą z kryształem dusz, rotunda krypty i katedralna Sala Tronowa. Każda sala ma własną mgłę, światło i lokalny post-processing.",
+    "issues": "Proste bloki mas fasady i płaskie podłogi nowych sal; brak tekstur kości/czaszek w Ossuarium; podmiana Pana Kości.",
+    "images": [
+     "reports/U09/review/cp027/overview_top.jpg",
+     "reports/U09/review/cp027/hall_from_gate.jpg",
+     "reports/U09/review/cp027/sanktuarium_top.jpg",
+     "reports/U09/review/cp027/ossuarium_top.jpg",
+     "reports/U09/review/cp027/route_krypta_throne.jpg"
+    ]
+   }
+  ],
+  "improvements": [],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (drużyna 5)",
+    "pct": 62,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Świat: połączona nekropolia",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Przestrzenne AI walki",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Władca Lochu jako rola gracza",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Wydajność buildu 5/20/40",
+    "pct": 5,
+    "status": "NOT STARTED"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Combat: ArenaGrid.cs, CombatSim.cs (poziom szczegółowy/uproszczony), HeroClasses.cs, Loot.cs, LordPlan.cs, PartyExpedition.cs",
+   "Świat: NecropolisWorld.cs, NecropolisDirector.cs, OcclusionFader.cs; builder tools/unity/u09/U09Necropolis.cs; scena Scenes/Dungeon/U09_Necropolis_World.unity + NavMesh",
+   "Wyprawa Play Mode: Cleared 324 s czasu gry, 640 m; NavMesh plac→tron 568 m; bake 0,44 s",
+   "Porównanie Władcy: 600 wypraw uproszczonych + 120 przestrzennych w 29 s (U09LordCompare.cs)",
+   "Commit produkcyjny 4ea0ca6"
+  ]
+ }
+}

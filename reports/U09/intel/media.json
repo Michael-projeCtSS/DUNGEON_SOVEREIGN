@@ -1270,14 +1270,16 @@
   "cat": "videos",
   "title": "CP026 · Vertical slice „Nekropolia” w Play Mode (×3)",
   "note": "Drużyna 5 autonomicznych bohaterów: dźwignia, Straż Wielkiej Hali, Krąg nekromanty, Pan Kości (telegrafy, przerwania, faza), pieczęć, Król Śmierci (porażka → powtórka), łup, Sala Tronowa; decyzje Władcy w trybie automatycznym",
-  "cp": "CP026"
+  "cp": "CP026",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/cp026/CP026_SLICE_FRAMES.jpg",
   "cat": "comparisons",
   "title": "CP026 · Kadry vertical slice",
   "note": "Krąg nekromanty, Pan Kości (telegraf, przerwanie, faza), Król Śmierci, Sala Tronowa",
-  "cp": "CP026"
+  "cp": "CP026",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/cp026/CP026_TANK_C_STATES.mp4",
@@ -1299,5 +1301,61 @@
   "title": "BEFORE/AFTER · materiały metalu HERO-TANK-C",
   "note": "Gładkość metalu 0,52–0,74 → 0,32–0,40; polerowane krawędzie i ornamenty, brud we wgłębieniach",
   "cp": "CP026"
+ },
+ {
+  "file": "reports/U09/review/cp027/CP027_NECROPOLIS_EXPEDITION_1080p.mp4",
+  "cat": "videos",
+  "title": "CP027 · Wyprawa przez monumentalną nekropolię (1080p)",
+  "note": "[Claude] Play Mode, cała trasa i 4 walki, przestrzenne telegrafy",
+  "cp": "CP027"
+ },
+ {
+  "file": "reports/U09/review/cp027/CP027_EXPEDITION_FRAMES.jpg",
+  "cat": "gameplay",
+  "title": "CP027 · Kadry wyprawy",
+  "note": "[Claude] Brama, Hala, Ossuarium, Most, Krypta, Sala Tronowa",
+  "cp": "CP027"
+ },
+ {
+  "file": "reports/U09/review/cp027/CP027_LORD_STRATEGIES.png",
+  "cat": "gameplay",
+  "title": "CP027 · Plany Władcy × trudność",
+  "note": "[Claude] 40 wypraw na wariant",
+  "cp": "CP027"
+ },
+ {
+  "file": "reports/U09/review/cp027/overview_top.jpg",
+  "cat": "environment",
+  "title": "CP027 · Nekropolia: Przegląd z góry (bez mgły, bez dachów)",
+  "note": "[Claude] render Unity 2560×1440",
+  "cp": "CP027"
+ },
+ {
+  "file": "reports/U09/review/cp027/hall_from_gate.jpg",
+  "cat": "environment",
+  "title": "CP027 · Nekropolia: Wielka Hala od bramy",
+  "note": "[Claude] render Unity 2560×1440",
+  "cp": "CP027"
+ },
+ {
+  "file": "reports/U09/review/cp027/sanktuarium_top.jpg",
+  "cat": "environment",
+  "title": "CP027 · Nekropolia: Sanktuarium pieczęci",
+  "note": "[Claude] render Unity 2560×1440",
+  "cp": "CP027"
+ },
+ {
+  "file": "reports/U09/review/cp027/ossuarium_top.jpg",
+  "cat": "environment",
+  "title": "CP027 · Nekropolia: Ossuarium",
+  "note": "[Claude] render Unity 2560×1440",
+  "cp": "CP027"
+ },
+ {
+  "file": "reports/U09/review/cp027/route_krypta_throne.jpg",
+  "cat": "environment",
+  "title": "CP027 · Nekropolia: Krypta → Sala Tronowa",
+  "note": "[Claude] render Unity 2560×1440",
+  "cp": "CP027"
  }
 ]

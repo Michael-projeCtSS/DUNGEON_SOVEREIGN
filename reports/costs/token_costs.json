@@ -1,6 +1,6 @@
 {
  "schema": "ds.costs.v1",
- "generated_utc": "2026-12-11T16:15:08+00:00",
+ "generated_utc": "2026-12-14T18:48:43+00:00",
  "definitions": {
   "total_tokens": "input_uncached + cache_write_5m + cache_write_1h + cache_read + output (reasoning is inside output)",
   "hypothetical": "value of the logged tokens at public list API prices; NOT money paid",
@@ -12,8 +12,8 @@
   "codex_checks": [
    {
     "session": "rollout-2026-12-05T21-44-04-01a247f3-1d6a-7693-a196-bf8a04377860",
-    "sum_of_requests": 62180944,
-    "logged_total": 62180944
+    "sum_of_requests": 90513038,
+    "logged_total": 90513038
    }
   ],
   "pricing": {
@@ -42,9 +42,9 @@
    "source": "NBP tabela A, https://api.nbp.pl/api/exchangerates/rates/a/usd/",
    "rule": "kurs średni z dnia żądania lub ostatniej publikacji przed nim",
    "latest": {
-    "date": "2026-12-11",
-    "mid": 4.1325,
-    "table": "241/A/NBP/2026"
+    "date": "2026-12-14",
+    "mid": 4.1458,
+    "table": "242/A/NBP/2026"
    }
   }
  },
@@ -473,22 +473,43 @@
    "sprint": "U09",
    "agent": "claude-code",
    "model": "claude-opus-5-5",
-   "requests": 3843,
+   "requests": 4055,
    "sessions": 1,
-   "input_uncached": 7886,
+   "input_uncached": 8316,
    "cache_write_5m": 0,
-   "cache_write_1h": 11031414,
-   "cache_read": 883981224,
-   "output": 3836797,
-   "of_which_reasoning": 1164244,
-   "total_tokens": 898857321,
+   "cache_write_1h": 12266408,
+   "cache_read": 936035183,
+   "output": 4144365,
+   "of_which_reasoning": 1289634,
+   "total_tokens": 952454272,
    "web_searches": 0,
-   "hypothetical_usd": 341.82,
-   "hypothetical_pln": 1401.67,
-   "cumulative_project_pln": 2561.97,
+   "hypothetical_usd": 368.26,
+   "hypothetical_pln": 1511.18,
+   "cumulative_project_pln": 2671.49,
    "unpriced_requests": 0,
    "first_utc": "2026-12-09T09:40:00+00:00",
-   "last_utc": "2026-12-11T16:13:57+00:00"
+   "last_utc": "2026-12-14T18:48:33+00:00"
+  },
+  {
+   "sprint": "U09",
+   "agent": "codex",
+   "model": "gpt-6.3-astra",
+   "requests": 191,
+   "sessions": 1,
+   "input_uncached": 562572,
+   "cache_write_5m": 0,
+   "cache_write_1h": 0,
+   "cache_read": 27692288,
+   "output": 77234,
+   "of_which_reasoning": 4909,
+   "total_tokens": 28332094,
+   "web_searches": 0,
+   "hypothetical_usd": 0.0,
+   "hypothetical_pln": 0.0,
+   "cumulative_project_pln": 2671.49,
+   "unpriced_requests": 191,
+   "first_utc": "2026-12-14T14:44:42+00:00",
+   "last_utc": "2026-12-14T15:35:36+00:00"
   }
  ],
  "per_sprint_pln": {
@@ -507,9 +528,9 @@
   "U06": 46.42,
   "U07": 118.56,
   "U08": 171.91,
-  "U09": 1401.69
+  "U09": 1511.2
  },
- "total_hypothetical_pln": 2561.97,
+ "total_hypothetical_pln": 2671.49,
  "actual_additional_api_pln": 0.0,
  "subscriptions": "NOT PROVIDED (właściciel nie podał kosztów abonamentów). Plan Codex odczytany z logu: plus",
  "generations": {
