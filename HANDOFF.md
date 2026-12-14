@@ -1,4 +1,4 @@
-# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 11.12.2026
+# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 14.12.2026
 
 **Agent:** Claude Code (Opus 5.5).
 
@@ -32,10 +32,28 @@
 - `7f8d25b` (24: GD REVIEW CP023 — modularny wzorzec HERO-TANK-B, ModularOutfit, DS 3 m, ponowny pomiar wysokości, płeć przywódczyń, uczciwy audyt bramki v3) + `db7b9a4` (dane raportu CP024).
 - `f5a230b` (25 cz. 1: przebudowa Mr. Mak — jeden checkpoint = jedna zakładka, panel projektu, biblioteka modeli) + `1c7af69` (25: modularny HERO-TANK-C z niezależnymi częściami, broda i włosy Meshy, hełm chowa włosy, żuchwa LowerFace, LOD, AOC bojowy tanka, audyt 312 klipów, naprawa U05) + `88a98cd`/`9c0e39f` (dane raportu CP025).
 - `1239128` (26: GD REVIEW CP025 — pierwszy vertical slice: 5 autonomicznych bohaterów w połączonej nekropolii, zagrożenie/leczenie/przerwania, fazy bossów, wola Władcy, łup; krasnolud C z masą B, metal, LOD ciała w ModularOutfit, profil młota, strażnik klipów) + `36400f6` (dane raportu CP026).
+- `4ea0ca6` (27: monumentalna połączona nekropolia `U09_Necropolis_World`, przestrzenne AI walki — ArenaGrid/LOS/strefy, dwa poziomy symulacji, 9 klas / 23 specjalizacje, łup z BiS, LordPlan z trudnością, PartyRunner w trybie świata) + `41985db` (dane raportu CP027).
 
-**Ostatnia publikacja:** GitHub Reports `U09-CP026` PASS (`LATEST.md`, galeria bieżąca, Release `U09-CP026` z filmami `CP026_VERTICAL_SLICE_x3.mp4` i `CP026_TANK_C_STATES.mp4` + podglądy 480p, REVIEW.zip 27,3 MB / 251 plików, VIDEOS.zip 115,9 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. **Przy każdym CP aktualizuj `reports/U09/intel/publish.json` (key_videos) i `intel/media.json` (nowe wpisy z `cp`, stare `status: superseded`); slice i mechaniki idą do pola `gameplay` w `latest.json` (sekcja Gameplay w Mr. Mak).**
+**Ostatnia publikacja:** GitHub Reports `U09-CP027` PASS (`LATEST.md`, galeria bieżąca, Release `U09-CP027` z filmem `CP027_NECROPOLIS_EXPEDITION_1080p.mp4` + podgląd 480p, REVIEW.zip 27,2 MB / 255 plików, VIDEOS.zip 125,8 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. **Przy każdym CP aktualizuj `reports/U09/intel/publish.json` (key_videos) i `intel/media.json` (nowe wpisy z `cp`, stare `status: superseded`); slice i mechaniki idą do pola `gameplay` w `latest.json` (sekcja Gameplay w Mr. Mak).**
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
+
+## PODZIAŁ PRACY CLAUDE / CODEX (dyrektywa właściciela 14.12.2026) — CZYTAJ NAJPIERW
+- **Claude = Gameplay & World Factory** na `main` (rozgrywka, AI bohaterów, walka, Architekt, Władca, świat i architektura, klasy, łup, ekonomia, symulacja MMORPG, integracja modeli Codexa, testy i wydajność całej gry, ustawienia grafiki).
+- **Codex (GPT-6.3 Astra) = Character & Graphics Factory** w klonie `../DS_CF_U09`, gałąź `codex/u09-character-factory` (sprint U09-CF). Nie nadpisuj, nie usuwaj jego plików ani blokad. Integracja z main dopiero po jego checkpoincie (merge/cherry-pick z możliwością cofnięcia).
+- Zasady: `docs/AGENT_COORDINATION.md`. Wspólny budżet Meshy (saldo 362 na 14.12): przed generacją `get_balance` + oba dzienniki (`reports/U09/data/meshy/meshy_ledger.jsonl` i `reports/U09-CF/data/meshy/meshy_ledger.jsonl` w klonie).
+- Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
+- Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
+
+## CP027 · MONUMENTALNA NEKROPOLIA + PRZESTRZENNE AI (14.12.2026, Claude)
+- **Świat:** `Scenes/Dungeon/U09_Necropolis_World.unity` (+ `_NavMesh.asset`), budowany skryptem `tools/unity/u09/U09Necropolis.cs` (`U09Necropolis.Build(render)`). Scala 4 sceny U09 (Brama na początku układu; Most (0, 4.8, 140); Rotunda (0, 4.8, 426.7); Tron (102, 4.8, 426.7) obrót 90°) oraz nowe sale: Wielka Hala (y 9.6, z 35–111), skrzydło Ossuarium (x −74..−34), Przedsionek, Sanktuarium (kopuła żebrowa) i łączniki. NavMesh: wszystkie 10 sal osiągalne, plac→tron 568 m. Bramy w `NecropolisWorld.gates` (zamknięte obiekty i przeszkody wycinające NavMesh).
+- **Runtime:** `NecropolisWorld` (sale z nazwami z layoutu, bramy z blokad, skórki przeciwników Meshy, mgła i światło per sala, streaming), `NecropolisDirector` (start wyprawy, kamera 2.5D, zoom kółkiem, Q/E obrót, Spacja pauza, 1/2/4 tempo, Tab HUD), `Cameras/OcclusionFader`, `PartyRunner` w trybie świata (`world`, `catalog`, `prefabs`, `lordPlan`).
+- **Walka:** `Combat/ArenaGrid.cs` (siatka z NavMesh i kolizji, A*, LOS, strefy), `CombatSim` z poziomem szczegółowym (`UseArena`) i uproszczonym (wspólne reguły `DecisionDelay`, `ErrorChance`, `DodgeChance`), `EncounterView.spatial` (ruch postaci z pozycji symulacji, kształty telegrafów), `HeroClasses.cs` (9 klas, 23 specjalizacje), `Loot.cs` (165 przedmiotów, BiS, need/greed), `LordPlan.cs` (plany, trudność, LordReport).
+- **Wyniki:** Play Mode — wyprawa Cleared (324 s czasu gry, 640 m). Porównanie Władcy `reports/U09/data/lord_strategies_cp027.json`: Normal za łatwy (0 porażek przy każdym planie), Heroic pokazuje naukę (xxW), na Mythic Król Śmierci jest nie do pokonania. Ekonomia dusz faworyzuje plan bierny → do strojenia.
+- **Testy:** EditMode 143/143 (nowe `U09SpatialCombatTests`, 8 testów), PlayMode PASS, konsola 0 błędów.
+- **Zastępcze / znane braki:** HUD OnGUI (TECHNICAL PLACEHOLDER); Pan Kości = FROST_KNIGHT ×1,45; skórki Meshy lokalne (gitignore) → na innej kopii modele zastępcze; build Windows 5/20/40 NOT RUN; brak nagrania ręcznych decyzji Władcy.
+- **Następne kroki (Claude):** (1) balans trudności i ekonomii Władcy + nagranie ręcznych decyzji; (2) build Windows 5/20/40 w nekropolii z pomiarami; (3) fantasy HUD i dźwięk; potem symulacja świata MMORPG (roster, gildie, wybór lochu według reputacji) i audyt ustawień grafiki uzgodniony z Codexem.
+- **Koszty CP027:** ≈ 109,52 PLN hipotetycznej wartości tokenów (kumulatywnie 2671,49 PLN), faktyczny dodatkowy koszt API 0 PLN, Meshy 0 kredytów (saldo 362).
 
 ## GD REVIEW CP025 · VERTICAL SLICE, KRASNOLUD C → B, MATERIAŁY, ANIMATION FACTORY (11.12.2026, checkpoint 26)
 - **Dyrektywa:** GD REVIEW CP025 (7/10): produkcja równoległa (CHARACTER / WORLD / GAMEPLAY), pierwszy reprezentatywny vertical slice, krasnolud C bliżej masy i twarzy B bez nowego „D”, mniej wydatków Meshy (CP026: 0 kredytów, saldo 362), bez dokupowania kredytów.
