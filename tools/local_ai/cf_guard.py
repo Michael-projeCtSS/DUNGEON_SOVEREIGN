@@ -10,6 +10,6 @@ def run():
         if not any(p.exists() for p in g.LOCKS) and g.snapshot(job,False).get('gpu_util',100)<65:break
         time.sleep(2)
     else: raise RuntimeError('Shared GPU busy')
-    with g.heavy_job('CF003',job,min_ram_gb=1.5,min_vram_gb=2,min_commit_gb=6,timeout=60):
+    with g.heavy_job('CF004' if job.startswith('CP004') else 'CF003',job,min_ram_gb=1.5,min_vram_gb=2,min_commit_gb=6,timeout=60):
         subprocess.run(sys.argv[2:],cwd=g.ROOT,check=True)
 if __name__=='__main__':run()

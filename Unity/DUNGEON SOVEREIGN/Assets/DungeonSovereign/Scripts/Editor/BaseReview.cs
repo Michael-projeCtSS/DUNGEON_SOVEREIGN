@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 using DungeonSovereign.Characters;
 using Object=UnityEngine.Object;
 namespace DungeonSovereign.EditorTools {
-public static class BaseReview {
+public static partial class BaseReview {
  const string DS="Assets/DungeonSovereign/";
  const string Root=DS+"Art/CFMesh/Bases/";
  static string D;
@@ -81,20 +81,24 @@ public static class BaseReview {
   for(int i=4;i<=8;i++){var t=st[i].AddTransition(st[0]);t.hasExitTime=true;t.exitTime=.93f;t.duration=.12f;}
   return ctl;
  }
- static GameObject Make(string key){
+ static GameObject Make(string key,bool atlas=false){
   bool big=key=="Orc";D=Root+key+"/";
-  var o=Spawn(D+"Body0.fbx");o.name=key;
+  string model=atlas?Atlas+key+"/":D;
+  var o=Spawn(model+"Body0.fbx");o.name=key;
   var a=o.GetComponent<Animator>();if(!a.avatar.isValid||!a.isHuman)throw new InvalidOperationException("avatar");
   var body=o.GetComponentInChildren<SkinnedMeshRenderer>();
   var perf=o.AddComponent<BasePerformance>();perf.body=body;perf.height=big?2.2f:2.4f;
   var outfit=o.AddComponent<ModularOutfit>();outfit.body=body;
   o.AddComponent<HeadPosture>().maxDown=big?11:8;
-  var mat=Surface("Skin",Load<Texture2D>(D+"BaseColor.png"),1,.58f);
+  var mat=atlas?Load<Material>(model+"Skin.mat"):Surface("Skin",Load<Texture2D>(D+"BaseColor.png"),1,.58f);
+  if(!atlas){
   mat.SetTexture("_BumpMap",Load<Texture2D>(D+"Normal.png"));mat.SetTexture("_MetallicGlossMap",Load<Texture2D>(D+"MetallicSmoothness.png"));
-  mat.EnableKeyword("_NORMALMAP");mat.EnableKeyword("_METALLICSPECGLOSSMAP");mat.SetFloat("_BumpScale",.87f);mat.SetFloat("_Cull",2);outfit.bodyMaterial=mat;
+  mat.EnableKeyword("_NORMALMAP");mat.EnableKeyword("_METALLICSPECGLOSSMAP");mat.SetFloat("_BumpScale",.87f);mat.SetFloat("_Cull",2);}
+  outfit.bodyMaterial=mat;
   var root=a.GetBoneTransform(HumanBodyBones.Head);
-  var eyes=new List<Transform>();var eyeMat=Surface("Eyes",Load<Texture2D>(D+"Iris.png"),0,.64f);
-  var armorMat=Surface("Bronze",Load<Texture2D>(D+"Ridge.png"),.48f,.44f);
+  var eyes=new List<Transform>();var saved=D;D=model;
+  var eyeMat=Surface("Eyes",Load<Texture2D>(D+"Iris.png"),0,atlas?.46f:.64f);D=saved;
+  var armorMat=atlas?Load<Material>(D+"Bronze.mat"):Surface("Bronze",Load<Texture2D>(D+"Ridge.png"),.48f,.44f);
   foreach(bool left in new[]{true,false}){
    var eye=Spawn(D+"Eye.fbx");eye.name=left?"Eye_L":"Eye_R";
    eye.transform.position=new Vector3((left?-1:1)*(big?.051f:.049f),big?2.05f:2.243f,big?.0977f:.0005f);
@@ -116,7 +120,7 @@ public static class BaseReview {
   for(int i=0;i<3;i++){
    var rr=body;
    if(i>0){
-    var src=Load<GameObject>(D+"Body"+i+".fbx").GetComponentInChildren<SkinnedMeshRenderer>();
+    var src=Load<GameObject>(model+"Body"+i+".fbx").GetComponentInChildren<SkinnedMeshRenderer>();
     rr=new GameObject("Body"+i).AddComponent<SkinnedMeshRenderer>();
     rr.transform.SetParent(body.transform,false);rr.sharedMesh=src.sharedMesh;rr.bones=src.bones.Select(b=>bones[b.name]).ToArray();
     rr.rootBone=body.rootBone;rr.localBounds=body.localBounds;

@@ -15,6 +15,7 @@ public sealed class BasePerformance : MonoBehaviour {
  Transform hips;
  Quaternion[] forward;
  int blink;
+ public bool portraitMotion;
  int[] hashes;
  void Awake(){
   actor=GetComponent<Animator>();
@@ -39,6 +40,15 @@ public sealed class BasePerformance : MonoBehaviour {
   if(actor.IsInTransition(0))offset=Mathf.Lerp(offset,Floor(actor.GetNextAnimatorStateInfo(0)),actor.GetAnimatorTransitionInfo(0).normalizedTime);
   hips.position+=Vector3.up*offset;
   float time=Time.time+height;
+  if(portraitMotion){
+   float phase=Mathf.Repeat(time,3.55f);
+   float horizontal=phase<1.6f?Mathf.SmoothStep(-1,3,Mathf.InverseLerp(.50f,.63f,phase)):
+    Mathf.SmoothStep(3,-1,Mathf.InverseLerp(1.6f,1.76f,phase));
+   for(int i=0;i<eyes.Length;i++)
+    eyes[i].localRotation=forward[i]*Quaternion.Euler(0,0,horizontal+(i==0?1f:-1f));
+   if(blink>=0&&body.isVisible)body.SetBlendShapeWeight(blink,PortraitBlink.Weight(time));
+   return;
+  }
   float look=Mathf.SmoothStep(-5,5,.5f+Mathf.Sin(time*1.65f)*.5f);
   for(int i=0;i<eyes.Length;i++)eyes[i].localRotation=forward[i]*Quaternion.Euler(0,look,0);
   if(blink>=0&&body.isVisible)body.SetBlendShapeWeight(blink,100*Mathf.Clamp01(1-Mathf.Abs(Mathf.Repeat(time,4.7f)-.15f)/.09f));
