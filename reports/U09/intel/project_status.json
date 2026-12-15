@@ -22,12 +22,12 @@
  {
   "area": "Kamera strategiczna 2.5D",
   "maturity": 3,
-  "works": "NecropolisDirector: podążanie za drużyną, zoom 12–60 m, obrót; OcclusionFader",
+  "works": "NecropolisDirector: podążanie, zoom 12–60 m, obrót; OcclusionFader semantyczny (klasy, histereza, schody zawsze widoczne), GraphicsProfile SMAA ×1,5",
   "placeholder": "",
-  "improve": "parametry finalne",
+  "improve": "płynne zanikanie (dithering)",
   "missing": "tryb cinematic",
   "deps": "",
-  "next": "płynny zoom/obrót, śledzenie bossa, większe postacie (CP029)"
+  "next": "dithering okluzji, śledzenie bossa"
  },
  {
   "area": "Dungeon Architect (budowanie)",
@@ -272,12 +272,12 @@
  {
   "area": "Kit środowiska nekropolii",
   "maturity": 4,
-  "works": "NK_* 33 moduły, materiały URP",
+  "works": "moduły NK_*, kontrakt importu (normalne liniowe, aniso 16), geometria bez z-fightingu na posadzkach/schodach/mostach (CP029)",
   "placeholder": "",
-  "improve": "Vault8x8R ostrzeżenie",
+  "improve": "przenikające się segmenty sklepień; brak trim sheets i ornamentów",
   "missing": "trim/decale ornamentu",
   "deps": "",
-  "next": "polerowanie"
+  "next": "nowe moduły Vault/Floor, trim sheets (sala modelowa)"
  },
  {
   "area": "Monumenty unikalne",
@@ -302,12 +302,12 @@
  {
   "area": "Oświetlenie i post-process",
   "maturity": 3,
-  "works": "profile Volume, sonda odbić, warianty A/B/C",
+  "works": "światło na pomieszczenie, ekspozycja −0,25 EV, bloom ×0,55, odbarwione światła; Wielka Hala prześwietlona od nowa (CP029)",
   "placeholder": "",
-  "improve": "jasność strategiczna",
+  "improve": "pozostałe sale do prześwietlenia pod poprawne normalne",
   "missing": "bake/GI",
   "deps": "",
-  "next": "—"
+  "next": "prześwietlenie Ossuarium, Krypty, Sanktuarium"
  },
  {
   "area": "VFX",
@@ -361,13 +361,13 @@
  },
  {
   "area": "Wydajność",
-  "maturity": 2,
-  "works": "PerfProbe; CP028 PerfHarness w buildzie (-dsPerf 5/20/40)",
+  "maturity": 3,
+  "works": "build Windows zmierzony 5/20/40 w 1080p i 1440p z SMAA ×1,5 (CP029)",
   "placeholder": "",
   "improve": "",
   "missing": "scenariusze 40 bohaterów, build",
   "deps": "postacie w scenach",
-  "next": "optymalizacja wg pomiarów (LOD, cienie, animacje)"
+  "next": "cienie/LOD/instancing wg pomiaru"
  },
  {
   "area": "Build gracza",

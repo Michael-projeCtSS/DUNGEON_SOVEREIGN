@@ -1335,7 +1335,8 @@
   "cat": "environment",
   "title": "CP027 · Nekropolia: Wielka Hala od bramy",
   "note": "[Claude] render Unity 2560×1440",
-  "cp": "CP027"
+  "cp": "CP027",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/cp027/sanktuarium_top.jpg",
@@ -1399,5 +1400,110 @@
   "title": "CP028 · Wydajność buildu Windows",
   "note": "[Claude] 5/20/40 bohaterów, 1920×1080",
   "cp": "CP028"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_FLICKER_BEFORE_AFTER_3840x1080.mp4",
+  "cat": "comparisons",
+  "title": "CP029 · Migotanie BEFORE CP028 | AFTER CP029",
+  "note": "[Claude] identyczne ścieżki kamery: posadzka Wielkiej Hali, schody bramy w górę i w dół, schody sali tronowej; 3840×1080, 30 fps, tempo 1×",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_STAIRS_UP_DOWN_1080p.mp4",
+  "cat": "gameplay",
+  "title": "CP029 · Schody w górę i w dół z okluzją semantyczną",
+  "note": "[Claude] Play Mode 1920×1080, tempo 1×; biegi, podesty i mosty zawsze widoczne",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_FLOOR_CAMERA_1080p.mp4",
+  "cat": "environment",
+  "title": "CP029 · Kamera nad posadzką i zoom",
+  "note": "[Claude] przejazd wzdłuż nawy, zoom 20 → 38 m, 1920×1080",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_HALL_FIGHT_1x_1080p.mp4",
+  "cat": "gameplay",
+  "title": "CP029 · Walka w Wielkiej Hali (1×)",
+  "note": "[Claude] Play Mode 1920×1080, tempo 1×, bez cięć, nowe światło i profil SMAA ×1,5",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_HALL_FIGHT_FRAMES.jpg",
+  "cat": "gameplay",
+  "title": "CP029 · Kadry walki w Wielkiej Hali",
+  "note": "[Claude] kadry z nagrania 1920×1080",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_BA_FLOOR.jpg",
+  "cat": "comparisons",
+  "title": "CP029 · BEFORE/AFTER: posadzka Wielkiej Hali",
+  "note": "[Claude] te same klatki ścieżki kamery: CP028 (lewo) | CP029 (prawo)",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_BA_STAIRS.jpg",
+  "cat": "comparisons",
+  "title": "CP029 · BEFORE/AFTER: schody bramy",
+  "note": "[Claude] CP028 fader chował biegi schodów; CP029 schody widoczne",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_BA_THRONE.jpg",
+  "cat": "comparisons",
+  "title": "CP029 · BEFORE/AFTER: schody sali tronowej",
+  "note": "[Claude] te same klatki ścieżki kamery",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_AA_COMPARE_1440p.jpg",
+  "cat": "comparisons",
+  "title": "CP029 · Porównanie AA i Render Scale (1440p)",
+  "note": "[Claude] Off, SMAA ×1/×1,25/×1,5, TAA ×1/×1,25; ta sama kamera, cienkie inkrustacje posadzki",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_AA_COMPARE_1080p.jpg",
+  "cat": "comparisons",
+  "title": "CP029 · Porównanie AA i Render Scale (1080p)",
+  "note": "[Claude] Off, FXAA, SMAA, MSAA 4×, TAA, SMAA ×1,25/×1,5, TAA ×1,25",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_HALL_1_1440p.jpg",
+  "cat": "environment",
+  "title": "CP029 · Sala modelowa – Wielka Hala, ujęcie 1 (1440p)",
+  "note": "[Claude] kamera rozgrywki, SMAA ×1,5, poprawione normalne i światło; ART REVIEW REQUIRED",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_HALL_2_1440p.jpg",
+  "cat": "environment",
+  "title": "CP029 · Sala modelowa – Wielka Hala, ujęcie 2 (1440p)",
+  "note": "[Claude] kamera rozgrywki, SMAA ×1,5, poprawione normalne i światło; ART REVIEW REQUIRED",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_HALL_3_1440p.jpg",
+  "cat": "environment",
+  "title": "CP029 · Sala modelowa – Wielka Hala, ujęcie 3 (1440p)",
+  "note": "[Claude] kamera rozgrywki, SMAA ×1,5, poprawione normalne i światło; ART REVIEW REQUIRED",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_HALL_4_1440p.jpg",
+  "cat": "environment",
+  "title": "CP029 · Sala modelowa – Wielka Hala, ujęcie 4 (1440p)",
+  "note": "[Claude] kamera rozgrywki, SMAA ×1,5, poprawione normalne i światło; ART REVIEW REQUIRED",
+  "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp029/CP029_HALL_5_1440p.jpg",
+  "cat": "environment",
+  "title": "CP029 · Sala modelowa – Wielka Hala, ujęcie 5 (1440p)",
+  "note": "[Claude] kamera rozgrywki, SMAA ×1,5, poprawione normalne i światło; ART REVIEW REQUIRED",
+  "cp": "CP029"
  }
 ]

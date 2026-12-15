@@ -130,5 +130,17 @@
   "consequences": "fałszywe FAIL lub ukryty błąd AI drużyny",
   "mitigation": "CP025: przyczyna = krok symulacji zależny od FPS przy przyspieszeniu x5; poprawka PartyRunner maxStep/timeScale; sonda 60/12/6 fps: 3/3 Cleared (reports/U09/data/qa/U05_flaky_diagnosis.json)",
   "deps": "U05 AI drużyny"
+ },
+ {
+  "id": "R-12",
+  "desc": "Migotanie świata (z-fighting) i znikające schody przy ruchu kamery",
+  "area": "grafika",
+  "prob": "wysokie",
+  "impact": "wysoki",
+  "priority": "P0",
+  "status": "ograniczone",
+  "consequences": "nieprofesjonalny odbiór, nieczytelna walka na schodach",
+  "mitigation": "CP029: audyt trójkątów, deterministyczna naprawa geometrii (−98%), kontrakt importu tekstur, fader semantyczny z histerezą + 5 testów",
+  "deps": "kit NK (sklepienia do przebudowy)"
  }
 ]

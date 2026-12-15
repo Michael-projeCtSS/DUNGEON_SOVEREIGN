@@ -1,0 +1,41 @@
+{
+ "generated": "CP029 tools/unity/u09/U09RenderAudit.cs + U09WorldFix.cs (U09_Necropolis_World)",
+ "metric": "pary powierzchni różnych rendererów o tym samym zwrocie, nakładające się trójkątami (próbkowanie 12×12), odległość płaszczyzn < 12 mm; bez ścian skierowanych w dół (niewidoczne z kamery 2.5D)",
+ "before": {
+  "pairs": 2171,
+  "area_m2": 3366,
+  "up_facing_pairs_lt20mm": 498,
+  "up_facing_area_m2": 1399,
+  "exact_duplicates": 1
+ },
+ "after": {
+  "pairs": 98,
+  "area_m2": 61,
+  "up_facing_pairs": 11,
+  "up_facing_area_m2": 4,
+  "remaining": "przenikające się segmenty sklepień (ukrywane nad drużyną przez fader) i kilka ścian z oknami"
+ },
+ "fix": {
+  "duplicate_removed": "PF_NK_Chain20 (most)",
+  "renderers_moved": 298,
+  "max_shift_cm": 11.6,
+  "method": "graf konfliktów + kolorowanie (poziom L → L×1,3 cm), kierunek zwiększający separację, schody nieruchome; przejście Separate do 2 cm"
+ },
+ "textures": {
+  "root_cause": "EnvironmentArtPostprocessor rozpoznawał mapy normalnych tylko jako *_Normal.png; NecroKit ma .jpg → sRGB Default; mapy MS sRGB; aniso wymuszone 4",
+  "fixed": "218 tekstur środowiska reimportowanych, 84 mapy normalnych, dane liniowe, aniso 16 (posadzki/kamień/trim/marmur) i 8"
+ },
+ "camera": {
+  "near_before": 0.3,
+  "near_after": 1.0,
+  "far": 1200,
+  "depth": "reversed-Z float (D3D)"
+ },
+ "lighting": {
+  "exposure_ev": "-0.25 we wszystkich wolumenach",
+  "bloom": "×0.55, próg 1.1",
+  "lights_desaturated": 63,
+  "vfx_lights_desaturated": 47,
+  "hall": "Wielka Hala prześwietlona od nowa: neutralny wypełniacz 170, ciepłe płomienie 14, światło dusz 28, ambient neutralny"
+ }
+}

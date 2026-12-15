@@ -12,7 +12,7 @@
   "Prywatność repozytorium: usunięcie lokalnych ścieżek, audyt sekretów"
  ],
  "state_before": "U08: Wielka Sala, rotunda i krypta jako blockout; 10 rekwizytów TRELLIS; DS v1 bez riggingu; drużyna 5 bohaterów z rigiem Humanoid; dubbing DS EN/PL bez odsłuchu.",
- "state_after": "W toku (INTERIM, po checkpoint 28). Gotowe: połączona monumentalna nekropolia (CP027) z walką przestrzenną (zasięgi, LOS, kolizje, telegrafy), 5-osobowa drużyna i bossowie DSM/Kościany Władca; CP028: żywy świat 120 bohaterów (frakcje, gildie, relacje, cele, wiedza), automatyczne drużyny i kolejki, trudności Normal/Heroic/Mythic + Mythic+ z bramkami, ekonomia lorda (dusze, utrzymanie, koszt łupu, reputacja), zgodność dwóch poziomów symulacji, build Windows z pomiarem 5/20/40 bohaterów. Kit NK_*, monumenty TRELLIS, DSM, Animation Factory. Postacie: fabryka Codexa (U09-CF). Nie rozpoczęte / w toku: jakość świata CP029 (sala modelowa), Architekt CP030, raidy 40, produkcyjny HUD.",
+ "state_after": "Po CP029: nekropolia bez z-fightingu na posadzkach, schodach i mostach (−98% powierzchni konfliktów), poprawne mapy normalnych, fader semantyczny z histerezą, profil SMAA ×1,5, stonowane światło; pętla rozgrywki z CP028 (żywy świat, trudności, ekonomia Władcy, HUD). Sala modelowa w wysokim standardzie – w toku.",
  "achievements": [
   "4 sceny GD (Brama, Sala Tronowa v2, Most, Rotunda) z pełnym NavMesh (PathComplete 113–174 m)",
   "11 zadań TRELLIS kolejki B wykonanych na pierwszym planie bez OOM (kontrola pamięci + zwalnianie modeli ComfyUI)",

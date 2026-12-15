@@ -1,6 +1,6 @@
 {
  "schema": "ds.costs.v1",
- "generated_utc": "2026-12-15T11:04:29+00:00",
+ "generated_utc": "2026-12-15T12:47:03+00:00",
  "definitions": {
   "total_tokens": "input_uncached + cache_write_5m + cache_write_1h + cache_read + output (reasoning is inside output)",
   "hypothetical": "value of the logged tokens at public list API prices; NOT money paid",
@@ -473,22 +473,22 @@
    "sprint": "U09",
    "agent": "claude-code",
    "model": "claude-opus-5-5",
-   "requests": 4242,
+   "requests": 4400,
    "sessions": 1,
-   "input_uncached": 8692,
+   "input_uncached": 9016,
    "cache_write_5m": 0,
-   "cache_write_1h": 12884462,
-   "cache_read": 982618356,
-   "output": 4346986,
-   "of_which_reasoning": 1342642,
-   "total_tokens": 999858496,
+   "cache_write_1h": 13302875,
+   "cache_read": 1025155385,
+   "output": 4516259,
+   "of_which_reasoning": 1393920,
+   "total_tokens": 1042983535,
    "web_searches": 0,
-   "hypothetical_usd": 386.57,
-   "hypothetical_pln": 1587.21,
-   "cumulative_project_pln": 2747.51,
+   "hypothetical_usd": 401.82,
+   "hypothetical_pln": 1650.48,
+   "cumulative_project_pln": 2810.79,
    "unpriced_requests": 0,
    "first_utc": "2026-12-09T09:40:00+00:00",
-   "last_utc": "2026-12-15T11:04:25+00:00"
+   "last_utc": "2026-12-15T12:45:22+00:00"
   },
   {
    "sprint": "U09",
@@ -506,7 +506,7 @@
    "web_searches": 0,
    "hypothetical_usd": 0.0,
    "hypothetical_pln": 0.0,
-   "cumulative_project_pln": 2747.51,
+   "cumulative_project_pln": 2810.79,
    "unpriced_requests": 621,
    "first_utc": "2026-12-14T14:44:42+00:00",
    "last_utc": "2026-12-15T10:10:10+00:00"
@@ -528,9 +528,9 @@
   "U06": 46.42,
   "U07": 118.56,
   "U08": 171.91,
-  "U09": 1587.23
+  "U09": 1650.5
  },
- "total_hypothetical_pln": 2747.51,
+ "total_hypothetical_pln": 2810.79,
  "actual_additional_api_pln": 0.0,
  "subscriptions": "NOT PROVIDED (właściciel nie podał kosztów abonamentów). Plan Codex odczytany z logu: plus",
  "generations": {
@@ -583,13 +583,13 @@
   "U09": {
    "flux_jobs": 28,
    "flux_gpu_seconds": 2767.6,
-   "energy_wh_measured": 533.58,
+   "energy_wh_measured": 576.62,
    "trellis_jobs": 21,
    "trellis_gpu_seconds": 3859.0,
    "pixal3d_jobs": 5,
    "pixal3d_gpu_seconds": 454.6,
-   "unity-build-perf_jobs": 3,
-   "unity-build-perf_gpu_seconds": 1951.4
+   "unity-build-perf_jobs": 4,
+   "unity-build-perf_gpu_seconds": 2501.9
   }
  },
  "energy": "NOT AVAILABLE dla historii; od U07 gpu_guard zapisuje pobór mocy GPU (power.draw) i energia zadań GPU jest liczona w gpu_jobs.jsonl"

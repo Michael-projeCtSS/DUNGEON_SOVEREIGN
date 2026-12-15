@@ -1,0 +1,3759 @@
+{
+ "generated": "CP029 tools/perf/build_perf.py",
+ "build": ".local/builds/U09_CP029/DungeonSovereign.exe",
+ "runs": {
+  "5": {
+   "heroes": 5,
+   "groups": 1,
+   "enemies": 4,
+   "resolution": "1920x1080",
+   "fullscreen": false,
+   "gpu": "NVIDIA GeForce RTX 5080",
+   "gpu_api": "Direct3D12",
+   "vram_mb": 15977,
+   "cpu": "AMD Ryzen 7 9850X3D 8-Core Processor",
+   "cores": 16,
+   "ram_mb": 31891,
+   "unity": "6000.6.12f1",
+   "development": true,
+   "quality": "PC",
+   "fights": 4,
+   "wins": 4,
+   "sim_ms_per_frame": 0.038,
+   "sim_steps": 84932,
+   "sim_ms_per_step": 0.013,
+   "phases": {
+    "gameplay": {
+     "frames": 23090,
+     "frametime_ms": 2.079,
+     "fps": 481.011,
+     "fps_1pct_low": 217.985,
+     "frametime_p99_ms": 4.587,
+     "cpu_main_ms": 1.588,
+     "cpu_render_ms": 0.64,
+     "gpu_ms": 1.695,
+     "timing_samples_valid": 20775,
+     "draw_calls": 1178.03,
+     "setpass": 184.604,
+     "batches": 0,
+     "triangles": 7121801.436,
+     "shadow_casters": 822.25,
+     "mem_total": 2887.459,
+     "mem_system": 1295.301,
+     "mem_gfx": 2218.444,
+     "mem_gc": 35.688,
+     "anim_ms": 0.143,
+     "anim_begin_ms": 0.084,
+     "render_ms": 0.966
+    },
+    "strategic": {
+     "frames": 5892,
+     "frametime_ms": 2.036,
+     "fps": 491.047,
+     "fps_1pct_low": 208.327,
+     "frametime_p99_ms": 4.8,
+     "cpu_main_ms": 1.665,
+     "cpu_render_ms": 0.693,
+     "gpu_ms": 1.562,
+     "timing_samples_valid": 4786,
+     "draw_calls": 1192.139,
+     "setpass": 190.595,
+     "batches": 0,
+     "triangles": 5888131.733,
+     "shadow_casters": 448.951,
+     "mem_total": 2900.313,
+     "mem_system": 1308.43,
+     "mem_gfx": 2214.647,
+     "mem_gc": 44.055,
+     "anim_ms": 0.131,
+     "anim_begin_ms": 0.08,
+     "render_ms": 1.071
+    },
+    "no_shadows": {
+     "frames": 9367,
+     "frametime_ms": 1.602,
+     "fps": 624.386,
+     "fps_1pct_low": 197.155,
+     "frametime_p99_ms": 5.072,
+     "cpu_main_ms": 1.396,
+     "cpu_render_ms": 0.532,
+     "gpu_ms": 1.13,
+     "timing_samples_valid": 7089,
+     "draw_calls": 361.867,
+     "setpass": 185.822,
+     "batches": 0,
+     "triangles": 1855459.349,
+     "shadow_casters": 0.048,
+     "mem_total": 2893.755,
+     "mem_system": 1333.609,
+     "mem_gfx": 2214.446,
+     "mem_gc": 50.98,
+     "anim_ms": 0.127,
+     "anim_begin_ms": 0.074,
+     "render_ms": 0.848
+    }
+   },
+   "wall_s": 75.002,
+   "external": {
+    "gpu_util_avg": 88.6,
+    "vram_used_mb_max": 7833.0,
+    "vram_idle_mb": 5668.0,
+    "vram_game_mb": 2165.0,
+    "working_set_mb_max": 1323.0,
+    "private_mb_start": 3533.0,
+    "private_mb_end": 3582.0,
+    "cpu_cores_busy": 3.39,
+    "note": "nvidia-smi (cała karta, VRAM gry = maks. podczas pomiaru − przed startem) i licznik procesu Windows"
+   },
+   "external_series": [
+    {
+     "t": 1.4,
+     "gpu_util": 8.0,
+     "vram_mb": 5981.0,
+     "ws_mb": 590.95703125,
+     "private_mb": 1357.49609375,
+     "cpu_s": 1.421875
+    },
+    {
+     "t": 2.7,
+     "gpu_util": 36.0,
+     "vram_mb": 7363.0,
+     "ws_mb": 922.69921875,
+     "private_mb": 2793.28125,
+     "cpu_s": 3.328125
+    },
+    {
+     "t": 4.0,
+     "gpu_util": 35.0,
+     "vram_mb": 7363.0,
+     "ws_mb": 965.21484375,
+     "private_mb": 2851.1484375,
+     "cpu_s": 4.78125
+    },
+    {
+     "t": 5.4,
+     "gpu_util": 66.0,
+     "vram_mb": 7654.0,
+     "ws_mb": 1251.5,
+     "private_mb": 3511.76953125,
+     "cpu_s": 8.546875
+    },
+    {
+     "t": 6.7,
+     "gpu_util": 85.0,
+     "vram_mb": 7655.0,
+     "ws_mb": 1272.51171875,
+     "private_mb": 3535.4609375,
+     "cpu_s": 14.015625
+    },
+    {
+     "t": 8.1,
+     "gpu_util": 85.0,
+     "vram_mb": 7655.0,
+     "ws_mb": 1266.84375,
+     "private_mb": 3532.37109375,
+     "cpu_s": 20.859375
+    },
+    {
+     "t": 9.5,
+     "gpu_util": 90.0,
+     "vram_mb": 7655.0,
+     "ws_mb": 1268.60546875,
+     "private_mb": 3532.9375,
+     "cpu_s": 26.265625
+    },
+    {
+     "t": 10.8,
+     "gpu_util": 89.0,
+     "vram_mb": 7655.0,
+     "ws_mb": 1268.96484375,
+     "private_mb": 3533.0625,
+     "cpu_s": 30.921875
+    },
+    {
+     "t": 12.2,
+     "gpu_util": 84.0,
+     "vram_mb": 7655.0,
+     "ws_mb": 1269.03515625,
+     "private_mb": 3534.0625,
+     "cpu_s": 36.140625
+    },
+    {
+     "t": 13.6,
+     "gpu_util": 93.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1270.45703125,
+     "private_mb": 3542.58203125,
+     "cpu_s": 40.96875
+    },
+    {
+     "t": 14.9,
+     "gpu_util": 93.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1270.45703125,
+     "private_mb": 3542.4609375,
+     "cpu_s": 45.515625
+    },
+    {
+     "t": 16.3,
+     "gpu_util": 92.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1271.484375,
+     "private_mb": 3532.76171875,
+     "cpu_s": 50.046875
+    },
+    {
+     "t": 17.7,
+     "gpu_util": 95.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1272.28515625,
+     "private_mb": 3532.82421875,
+     "cpu_s": 54.90625
+    },
+    {
+     "t": 19.1,
+     "gpu_util": 94.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1273.41796875,
+     "private_mb": 3536.828125,
+     "cpu_s": 59.796875
+    },
+    {
+     "t": 20.4,
+     "gpu_util": 94.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1273.640625,
+     "private_mb": 3536.453125,
+     "cpu_s": 63.75
+    },
+    {
+     "t": 21.7,
+     "gpu_util": 90.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1275.98828125,
+     "private_mb": 3538.015625,
+     "cpu_s": 68.984375
+    },
+    {
+     "t": 23.1,
+     "gpu_util": 95.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1277.51953125,
+     "private_mb": 3538.578125,
+     "cpu_s": 72.53125
+    },
+    {
+     "t": 24.4,
+     "gpu_util": 94.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1279.1953125,
+     "private_mb": 3543.69921875,
+     "cpu_s": 75.96875
+    },
+    {
+     "t": 25.8,
+     "gpu_util": 94.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1278.99609375,
+     "private_mb": 3543.38671875,
+     "cpu_s": 80.796875
+    },
+    {
+     "t": 27.2,
+     "gpu_util": 94.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1280.4453125,
+     "private_mb": 3542.82421875,
+     "cpu_s": 84.3125
+    },
+    {
+     "t": 28.6,
+     "gpu_util": 93.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1282.01953125,
+     "private_mb": 3543.578125,
+     "cpu_s": 89.546875
+    },
+    {
+     "t": 30.0,
+     "gpu_util": 90.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1282.44140625,
+     "private_mb": 3543.640625,
+     "cpu_s": 93.375
+    },
+    {
+     "t": 31.3,
+     "gpu_util": 94.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1283.4765625,
+     "private_mb": 3543.6640625,
+     "cpu_s": 97.453125
+    },
+    {
+     "t": 32.7,
+     "gpu_util": 93.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1285.06640625,
+     "private_mb": 3544.109375,
+     "cpu_s": 101.859375
+    },
+    {
+     "t": 34.0,
+     "gpu_util": 95.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1277.5625,
+     "private_mb": 3529.96875,
+     "cpu_s": 106.203125
+    },
+    {
+     "t": 35.4,
+     "gpu_util": 93.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1278.734375,
+     "private_mb": 3536.6171875,
+     "cpu_s": 111.078125
+    },
+    {
+     "t": 36.8,
+     "gpu_util": 94.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1279.5234375,
+     "private_mb": 3537.1796875,
+     "cpu_s": 116.15625
+    },
+    {
+     "t": 38.2,
+     "gpu_util": 93.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1281.01171875,
+     "private_mb": 3537.0546875,
+     "cpu_s": 120.96875
+    },
+    {
+     "t": 39.6,
+     "gpu_util": 86.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1281.25390625,
+     "private_mb": 3537.2421875,
+     "cpu_s": 124.953125
+    },
+    {
+     "t": 41.0,
+     "gpu_util": 95.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1282.80078125,
+     "private_mb": 3536.8671875,
+     "cpu_s": 130.6875
+    },
+    {
+     "t": 42.4,
+     "gpu_util": 92.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1283.31640625,
+     "private_mb": 3539.0625,
+     "cpu_s": 134.875
+    },
+    {
+     "t": 43.7,
+     "gpu_util": 95.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1283.0859375,
+     "private_mb": 3538.375,
+     "cpu_s": 138.703125
+    },
+    {
+     "t": 45.1,
+     "gpu_util": 96.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1284.63671875,
+     "private_mb": 3539.0625,
+     "cpu_s": 143.15625
+    },
+    {
+     "t": 46.5,
+     "gpu_util": 93.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1284.12109375,
+     "private_mb": 3538.5625,
+     "cpu_s": 146.984375
+    },
+    {
+     "t": 47.9,
+     "gpu_util": 93.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1286.66796875,
+     "private_mb": 3549.32421875,
+     "cpu_s": 151.3125
+    },
+    {
+     "t": 49.2,
+     "gpu_util": 91.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1285.83984375,
+     "private_mb": 3548.51171875,
+     "cpu_s": 156.34375
+    },
+    {
+     "t": 50.6,
+     "gpu_util": 92.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1289.26171875,
+     "private_mb": 3549.20703125,
+     "cpu_s": 161.484375
+    },
+    {
+     "t": 52.1,
+     "gpu_util": 90.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1289.66015625,
+     "private_mb": 3549.58203125,
+     "cpu_s": 166.5625
+    },
+    {
+     "t": 53.5,
+     "gpu_util": 91.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1289.49609375,
+     "private_mb": 3549.70703125,
+     "cpu_s": 171.5
+    },
+    {
+     "t": 54.8,
+     "gpu_util": 91.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1292.03125,
+     "private_mb": 3550.14453125,
+     "cpu_s": 176.0625
+    },
+    {
+     "t": 56.2,
+     "gpu_util": 91.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1292.3203125,
+     "private_mb": 3550.39453125,
+     "cpu_s": 180.71875
+    },
+    {
+     "t": 57.7,
+     "gpu_util": 91.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1293.65234375,
+     "private_mb": 3550.70703125,
+     "cpu_s": 186.203125
+    },
+    {
+     "t": 59.1,
+     "gpu_util": 91.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1293.703125,
+     "private_mb": 3549.58984375,
+     "cpu_s": 190.84375
+    },
+    {
+     "t": 60.5,
+     "gpu_util": 92.0,
+     "vram_mb": 7647.0,
+     "ws_mb": 1294.3515625,
+     "private_mb": 3550.23046875,
+     "cpu_s": 195.828125
+    },
+    {
+     "t": 61.9,
+     "gpu_util": 83.0,
+     "vram_mb": 7652.0,
+     "ws_mb": 1299.9921875,
+     "private_mb": 3570.265625,
+     "cpu_s": 200.359375
+    },
+    {
+     "t": 63.3,
+     "gpu_util": 86.0,
+     "vram_mb": 7652.0,
+     "ws_mb": 1300.66015625,
+     "private_mb": 3570.95703125,
+     "cpu_s": 205.3125
+    },
+    {
+     "t": 64.6,
+     "gpu_util": 91.0,
+     "vram_mb": 7652.0,
+     "ws_mb": 1299.984375,
+     "private_mb": 3569.64453125,
+     "cpu_s": 212.21875
+    },
+    {
+     "t": 66.1,
+     "gpu_util": 91.0,
+     "vram_mb": 7730.0,
+     "ws_mb": 1300.38671875,
+     "private_mb": 3568.94921875,
+     "cpu_s": 216.03125
+    },
+    {
+     "t": 67.4,
+     "gpu_util": 95.0,
+     "vram_mb": 7622.0,
+     "ws_mb": 1302.71875,
+     "private_mb": 3569.859375,
+     "cpu_s": 221.75
+    },
+    {
+     "t": 68.8,
+     "gpu_util": 88.0,
+     "vram_mb": 7680.0,
+     "ws_mb": 1303.43359375,
+     "private_mb": 3570.046875,
+     "cpu_s": 227.53125
+    },
+    {
+     "t": 70.3,
+     "gpu_util": 90.0,
+     "vram_mb": 7719.0,
+     "ws_mb": 1304.0546875,
+     "private_mb": 3570.01171875,
+     "cpu_s": 232.6875
+    },
+    {
+     "t": 71.7,
+     "gpu_util": 89.0,
+     "vram_mb": 7754.0,
+     "ws_mb": 1304.61328125,
+     "private_mb": 3569.08203125,
+     "cpu_s": 237.734375
+    },
+    {
+     "t": 73.1,
+     "gpu_util": 49.0,
+     "vram_mb": 7832.0,
+     "ws_mb": 1315.4296875,
+     "private_mb": 3588.74609375,
+     "cpu_s": 243.328125
+    },
+    {
+     "t": 74.5,
+     "gpu_util": 86.0,
+     "vram_mb": 7833.0,
+     "ws_mb": 1319.66015625,
+     "private_mb": 3591.94921875,
+     "cpu_s": 248.40625
+    },
+    {
+     "t": 75.8,
+     "gpu_util": 79.0,
+     "vram_mb": 7804.0,
+     "ws_mb": 1320.2734375,
+     "private_mb": 3584.5625,
+     "cpu_s": 252.71875
+    },
+    {
+     "t": 77.2,
+     "gpu_util": 89.0,
+     "vram_mb": 7801.0,
+     "ws_mb": 1320.64453125,
+     "private_mb": 3583.25,
+     "cpu_s": 258.015625
+    },
+    {
+     "t": 78.6,
+     "gpu_util": 79.0,
+     "vram_mb": 7796.0,
+     "ws_mb": 1305.23046875,
+     "private_mb": 3555.8515625,
+     "cpu_s": 262.59375
+    },
+    {
+     "t": 79.9,
+     "gpu_util": 82.0,
+     "vram_mb": 7796.0,
+     "ws_mb": 1309.5390625,
+     "private_mb": 3556.671875,
+     "cpu_s": 267.9375
+    },
+    {
+     "t": 81.3,
+     "gpu_util": 83.0,
+     "vram_mb": 7796.0,
+     "ws_mb": 1307.3203125,
+     "private_mb": 3557.32421875,
+     "cpu_s": 272.1875
+    },
+    {
+     "t": 82.6,
+     "gpu_util": 90.0,
+     "vram_mb": 7796.0,
+     "ws_mb": 1309.93359375,
+     "private_mb": 3559.44921875,
+     "cpu_s": 276.453125
+    },
+    {
+     "t": 83.9,
+     "gpu_util": 80.0,
+     "vram_mb": 7796.0,
+     "ws_mb": 1308.68359375,
+     "private_mb": 3558.13671875,
+     "cpu_s": 280.4375
+    },
+    {
+     "t": 85.3,
+     "gpu_util": 87.0,
+     "vram_mb": 7737.0,
+     "ws_mb": 1311.51171875,
+     "private_mb": 3575.609375,
+     "cpu_s": 284.734375
+    },
+    {
+     "t": 86.7,
+     "gpu_util": 82.0,
+     "vram_mb": 7756.0,
+     "ws_mb": 1311.82421875,
+     "private_mb": 3574.8515625,
+     "cpu_s": 289.65625
+    },
+    {
+     "t": 88.0,
+     "gpu_util": 38.0,
+     "vram_mb": 7740.0,
+     "ws_mb": 1323.109375,
+     "private_mb": 3582.125,
+     "cpu_s": 292.78125
+    }
+   ]
+  },
+  "20": {
+   "heroes": 20,
+   "groups": 4,
+   "enemies": 9,
+   "resolution": "1920x1080",
+   "fullscreen": false,
+   "gpu": "NVIDIA GeForce RTX 5080",
+   "gpu_api": "Direct3D12",
+   "vram_mb": 15977,
+   "cpu": "AMD Ryzen 7 9850X3D 8-Core Processor",
+   "cores": 16,
+   "ram_mb": 31891,
+   "unity": "6000.6.12f1",
+   "development": true,
+   "quality": "PC",
+   "fights": 9,
+   "wins": 9,
+   "sim_ms_per_frame": 0.046,
+   "sim_steps": 86670,
+   "sim_ms_per_step": 0.014,
+   "phases": {
+    "gameplay": {
+     "frames": 20857,
+     "frametime_ms": 2.301,
+     "fps": 434.499,
+     "fps_1pct_low": 203.715,
+     "frametime_p99_ms": 4.909,
+     "cpu_main_ms": 1.863,
+     "cpu_render_ms": 0.622,
+     "gpu_ms": 1.679,
+     "timing_samples_valid": 16340,
+     "draw_calls": 1078.784,
+     "setpass": 178.134,
+     "batches": 0,
+     "triangles": 11926701.653,
+     "shadow_casters": 746.93,
+     "mem_total": 3195.592,
+     "mem_system": 1366.688,
+     "mem_gfx": 2494.481,
+     "mem_gc": 38.855,
+     "anim_ms": 0.137,
+     "anim_begin_ms": 0.097,
+     "render_ms": 0.985
+    },
+    "strategic": {
+     "frames": 4951,
+     "frametime_ms": 2.424,
+     "fps": 412.575,
+     "fps_1pct_low": 119.501,
+     "frametime_p99_ms": 8.368,
+     "cpu_main_ms": 1.883,
+     "cpu_render_ms": 0.65,
+     "gpu_ms": 1.962,
+     "timing_samples_valid": 4336,
+     "draw_calls": 1805.534,
+     "setpass": 201.234,
+     "batches": 0,
+     "triangles": 11895781.895,
+     "shadow_casters": 710.901,
+     "mem_total": 3285.209,
+     "mem_system": 1409.328,
+     "mem_gfx": 2583.853,
+     "mem_gc": 46.223,
+     "anim_ms": 0.114,
+     "anim_begin_ms": 0.088,
+     "render_ms": 1.079
+    },
+    "no_shadows": {
+     "frames": 7775,
+     "frametime_ms": 1.93,
+     "fps": 518.225,
+     "fps_1pct_low": 156.558,
+     "frametime_p99_ms": 6.387,
+     "cpu_main_ms": 1.659,
+     "cpu_render_ms": 0.511,
+     "gpu_ms": 1.132,
+     "timing_samples_valid": 5690,
+     "draw_calls": 362.034,
+     "setpass": 185.737,
+     "batches": 0,
+     "triangles": 1858419.103,
+     "shadow_casters": 0.108,
+     "mem_total": 3245.997,
+     "mem_system": 1408.195,
+     "mem_gfx": 2536.317,
+     "mem_gc": 54.617,
+     "anim_ms": 0.124,
+     "anim_begin_ms": 0.092,
+     "render_ms": 0.851
+    }
+   },
+   "wall_s": 75.004,
+   "external": {
+    "gpu_util_avg": 81.2,
+    "vram_used_mb_max": 8056.0,
+    "vram_idle_mb": 5764.0,
+    "vram_game_mb": 2292.0,
+    "working_set_mb_max": 1408.0,
+    "private_mb_start": 3603.0,
+    "private_mb_end": 3799.0,
+    "cpu_cores_busy": 3.53,
+    "note": "nvidia-smi (cała karta, VRAM gry = maks. podczas pomiaru − przed startem) i licznik procesu Windows"
+   },
+   "external_series": [
+    {
+     "t": 1.3,
+     "gpu_util": 7.0,
+     "vram_mb": 6367.0,
+     "ws_mb": 699.72265625,
+     "private_mb": 1859.56640625,
+     "cpu_s": 1.671875
+    },
+    {
+     "t": 2.7,
+     "gpu_util": 22.0,
+     "vram_mb": 7355.0,
+     "ws_mb": 864.85546875,
+     "private_mb": 2724.87890625,
+     "cpu_s": 3.140625
+    },
+    {
+     "t": 4.1,
+     "gpu_util": 20.0,
+     "vram_mb": 7283.0,
+     "ws_mb": 1036.328125,
+     "private_mb": 3344.8046875,
+     "cpu_s": 4.328125
+    },
+    {
+     "t": 5.4,
+     "gpu_util": 76.0,
+     "vram_mb": 7609.0,
+     "ws_mb": 1242.92578125,
+     "private_mb": 3558.546875,
+     "cpu_s": 9.609375
+    },
+    {
+     "t": 6.8,
+     "gpu_util": 79.0,
+     "vram_mb": 7670.0,
+     "ws_mb": 1237.3828125,
+     "private_mb": 3551.7734375,
+     "cpu_s": 15.46875
+    },
+    {
+     "t": 8.2,
+     "gpu_util": 72.0,
+     "vram_mb": 7684.0,
+     "ws_mb": 1241.92578125,
+     "private_mb": 3563.3984375,
+     "cpu_s": 20.171875
+    },
+    {
+     "t": 9.6,
+     "gpu_util": 74.0,
+     "vram_mb": 7684.0,
+     "ws_mb": 1243.48046875,
+     "private_mb": 3564.46484375,
+     "cpu_s": 25.71875
+    },
+    {
+     "t": 11.0,
+     "gpu_util": 73.0,
+     "vram_mb": 7711.0,
+     "ws_mb": 1245.1484375,
+     "private_mb": 3566.80078125,
+     "cpu_s": 31.46875
+    },
+    {
+     "t": 12.4,
+     "gpu_util": 75.0,
+     "vram_mb": 7710.0,
+     "ws_mb": 1259.2421875,
+     "private_mb": 3583.953125,
+     "cpu_s": 37.84375
+    },
+    {
+     "t": 13.7,
+     "gpu_util": 81.0,
+     "vram_mb": 7761.0,
+     "ws_mb": 1278.515625,
+     "private_mb": 3603.5,
+     "cpu_s": 42.578125
+    },
+    {
+     "t": 15.1,
+     "gpu_util": 81.0,
+     "vram_mb": 7764.0,
+     "ws_mb": 1280.39453125,
+     "private_mb": 3602.5625,
+     "cpu_s": 46.640625
+    },
+    {
+     "t": 16.4,
+     "gpu_util": 81.0,
+     "vram_mb": 7739.0,
+     "ws_mb": 1281.44140625,
+     "private_mb": 3602.4375,
+     "cpu_s": 51.84375
+    },
+    {
+     "t": 17.8,
+     "gpu_util": 85.0,
+     "vram_mb": 7739.0,
+     "ws_mb": 1282.46484375,
+     "private_mb": 3601.3828125,
+     "cpu_s": 56.171875
+    },
+    {
+     "t": 19.2,
+     "gpu_util": 80.0,
+     "vram_mb": 7677.0,
+     "ws_mb": 1283.7109375,
+     "private_mb": 3600.8203125,
+     "cpu_s": 61.515625
+    },
+    {
+     "t": 20.5,
+     "gpu_util": 83.0,
+     "vram_mb": 7673.0,
+     "ws_mb": 1284.58984375,
+     "private_mb": 3601.0703125,
+     "cpu_s": 65.4375
+    },
+    {
+     "t": 21.9,
+     "gpu_util": 63.0,
+     "vram_mb": 7673.0,
+     "ws_mb": 1288.2109375,
+     "private_mb": 3605.5390625,
+     "cpu_s": 70.015625
+    },
+    {
+     "t": 23.2,
+     "gpu_util": 91.0,
+     "vram_mb": 7737.0,
+     "ws_mb": 1324.91796875,
+     "private_mb": 3722.73046875,
+     "cpu_s": 74.421875
+    },
+    {
+     "t": 24.6,
+     "gpu_util": 91.0,
+     "vram_mb": 7738.0,
+     "ws_mb": 1354.30859375,
+     "private_mb": 3759.96484375,
+     "cpu_s": 79.078125
+    },
+    {
+     "t": 26.0,
+     "gpu_util": 91.0,
+     "vram_mb": 7738.0,
+     "ws_mb": 1341.7734375,
+     "private_mb": 3742.82421875,
+     "cpu_s": 83.59375
+    },
+    {
+     "t": 27.3,
+     "gpu_util": 90.0,
+     "vram_mb": 7738.0,
+     "ws_mb": 1344.9375,
+     "private_mb": 3746.76953125,
+     "cpu_s": 88.5
+    },
+    {
+     "t": 28.7,
+     "gpu_util": 92.0,
+     "vram_mb": 7739.0,
+     "ws_mb": 1347.6328125,
+     "private_mb": 3755.86328125,
+     "cpu_s": 92.625
+    },
+    {
+     "t": 30.0,
+     "gpu_util": 91.0,
+     "vram_mb": 7739.0,
+     "ws_mb": 1347.8203125,
+     "private_mb": 3754.86328125,
+     "cpu_s": 97.09375
+    },
+    {
+     "t": 31.4,
+     "gpu_util": 89.0,
+     "vram_mb": 7739.0,
+     "ws_mb": 1347.69140625,
+     "private_mb": 3754.38671875,
+     "cpu_s": 101.6875
+    },
+    {
+     "t": 32.8,
+     "gpu_util": 85.0,
+     "vram_mb": 7737.0,
+     "ws_mb": 1327.5859375,
+     "private_mb": 3730.0703125,
+     "cpu_s": 106.390625
+    },
+    {
+     "t": 34.2,
+     "gpu_util": 86.0,
+     "vram_mb": 7757.0,
+     "ws_mb": 1328.16796875,
+     "private_mb": 3731.11328125,
+     "cpu_s": 110.234375
+    },
+    {
+     "t": 35.5,
+     "gpu_util": 87.0,
+     "vram_mb": 7757.0,
+     "ws_mb": 1328.75,
+     "private_mb": 3726.11328125,
+     "cpu_s": 114.03125
+    },
+    {
+     "t": 36.9,
+     "gpu_util": 87.0,
+     "vram_mb": 7757.0,
+     "ws_mb": 1329.015625,
+     "private_mb": 3725.48828125,
+     "cpu_s": 119.21875
+    },
+    {
+     "t": 38.2,
+     "gpu_util": 88.0,
+     "vram_mb": 7755.0,
+     "ws_mb": 1331.0546875,
+     "private_mb": 3726.5,
+     "cpu_s": 124.03125
+    },
+    {
+     "t": 39.6,
+     "gpu_util": 87.0,
+     "vram_mb": 7754.0,
+     "ws_mb": 1332.2265625,
+     "private_mb": 3727.66015625,
+     "cpu_s": 128.515625
+    },
+    {
+     "t": 41.0,
+     "gpu_util": 90.0,
+     "vram_mb": 7741.0,
+     "ws_mb": 1333.22265625,
+     "private_mb": 3728.1015625,
+     "cpu_s": 133.140625
+    },
+    {
+     "t": 42.4,
+     "gpu_util": 87.0,
+     "vram_mb": 7808.0,
+     "ws_mb": 1334.00390625,
+     "private_mb": 3728.80078125,
+     "cpu_s": 137.90625
+    },
+    {
+     "t": 43.7,
+     "gpu_util": 81.0,
+     "vram_mb": 7807.0,
+     "ws_mb": 1334.6796875,
+     "private_mb": 3728.86328125,
+     "cpu_s": 142.9375
+    },
+    {
+     "t": 45.1,
+     "gpu_util": 71.0,
+     "vram_mb": 7804.0,
+     "ws_mb": 1335.0625,
+     "private_mb": 3729.23828125,
+     "cpu_s": 147.328125
+    },
+    {
+     "t": 46.5,
+     "gpu_util": 82.0,
+     "vram_mb": 7804.0,
+     "ws_mb": 1337.85546875,
+     "private_mb": 3736.38671875,
+     "cpu_s": 151.765625
+    },
+    {
+     "t": 47.8,
+     "gpu_util": 80.0,
+     "vram_mb": 7845.0,
+     "ws_mb": 1338.47265625,
+     "private_mb": 3736.07421875,
+     "cpu_s": 156.703125
+    },
+    {
+     "t": 49.3,
+     "gpu_util": 84.0,
+     "vram_mb": 7980.0,
+     "ws_mb": 1338.98046875,
+     "private_mb": 3736.51171875,
+     "cpu_s": 161.375
+    },
+    {
+     "t": 50.6,
+     "gpu_util": 83.0,
+     "vram_mb": 8036.0,
+     "ws_mb": 1340.2890625,
+     "private_mb": 3736.38671875,
+     "cpu_s": 166.078125
+    },
+    {
+     "t": 52.0,
+     "gpu_util": 81.0,
+     "vram_mb": 8019.0,
+     "ws_mb": 1340.9296875,
+     "private_mb": 3735.88671875,
+     "cpu_s": 170.84375
+    },
+    {
+     "t": 53.4,
+     "gpu_util": 84.0,
+     "vram_mb": 7990.0,
+     "ws_mb": 1361.45703125,
+     "private_mb": 3763.26953125,
+     "cpu_s": 175.890625
+    },
+    {
+     "t": 54.7,
+     "gpu_util": 85.0,
+     "vram_mb": 7936.0,
+     "ws_mb": 1363.51953125,
+     "private_mb": 3763.22265625,
+     "cpu_s": 180.84375
+    },
+    {
+     "t": 56.1,
+     "gpu_util": 77.0,
+     "vram_mb": 8056.0,
+     "ws_mb": 1364.0078125,
+     "private_mb": 3763.2578125,
+     "cpu_s": 186.609375
+    },
+    {
+     "t": 57.4,
+     "gpu_util": 80.0,
+     "vram_mb": 8015.0,
+     "ws_mb": 1366.0625,
+     "private_mb": 3762.8203125,
+     "cpu_s": 191.96875
+    },
+    {
+     "t": 58.8,
+     "gpu_util": 76.0,
+     "vram_mb": 8001.0,
+     "ws_mb": 1366.265625,
+     "private_mb": 3761.8203125,
+     "cpu_s": 197.375
+    },
+    {
+     "t": 60.1,
+     "gpu_util": 80.0,
+     "vram_mb": 7850.0,
+     "ws_mb": 1365.50390625,
+     "private_mb": 3760.47265625,
+     "cpu_s": 202.296875
+    },
+    {
+     "t": 61.5,
+     "gpu_util": 44.0,
+     "vram_mb": 7918.0,
+     "ws_mb": 1345.51171875,
+     "private_mb": 3750.6953125,
+     "cpu_s": 207.625
+    },
+    {
+     "t": 62.9,
+     "gpu_util": 90.0,
+     "vram_mb": 7982.0,
+     "ws_mb": 1384.703125,
+     "private_mb": 3865.6953125,
+     "cpu_s": 212.796875
+    },
+    {
+     "t": 64.3,
+     "gpu_util": 91.0,
+     "vram_mb": 8010.0,
+     "ws_mb": 1408.046875,
+     "private_mb": 3885.71875,
+     "cpu_s": 218.78125
+    },
+    {
+     "t": 65.7,
+     "gpu_util": 92.0,
+     "vram_mb": 8035.0,
+     "ws_mb": 1402.6796875,
+     "private_mb": 3874.5859375,
+     "cpu_s": 224.1875
+    },
+    {
+     "t": 67.0,
+     "gpu_util": 90.0,
+     "vram_mb": 8035.0,
+     "ws_mb": 1403.65625,
+     "private_mb": 3872.76953125,
+     "cpu_s": 230.296875
+    },
+    {
+     "t": 68.4,
+     "gpu_util": 85.0,
+     "vram_mb": 7823.0,
+     "ws_mb": 1405.375,
+     "private_mb": 3873.8984375,
+     "cpu_s": 235.796875
+    },
+    {
+     "t": 69.7,
+     "gpu_util": 91.0,
+     "vram_mb": 7825.0,
+     "ws_mb": 1406.27734375,
+     "private_mb": 3874.80859375,
+     "cpu_s": 240.921875
+    },
+    {
+     "t": 71.1,
+     "gpu_util": 92.0,
+     "vram_mb": 7838.0,
+     "ws_mb": 1407.0859375,
+     "private_mb": 3874.62109375,
+     "cpu_s": 246.71875
+    },
+    {
+     "t": 72.4,
+     "gpu_util": 90.0,
+     "vram_mb": 7835.0,
+     "ws_mb": 1365.76171875,
+     "private_mb": 3834.9375,
+     "cpu_s": 252.578125
+    },
+    {
+     "t": 73.8,
+     "gpu_util": 76.0,
+     "vram_mb": 7856.0,
+     "ws_mb": 1319.7890625,
+     "private_mb": 3788.2421875,
+     "cpu_s": 257.25
+    },
+    {
+     "t": 75.2,
+     "gpu_util": 57.0,
+     "vram_mb": 7856.0,
+     "ws_mb": 1325.6328125,
+     "private_mb": 3791.64453125,
+     "cpu_s": 261.65625
+    },
+    {
+     "t": 76.5,
+     "gpu_util": 64.0,
+     "vram_mb": 7856.0,
+     "ws_mb": 1328.03125,
+     "private_mb": 3774.09375,
+     "cpu_s": 266.078125
+    },
+    {
+     "t": 77.9,
+     "gpu_util": 65.0,
+     "vram_mb": 7862.0,
+     "ws_mb": 1336.625,
+     "private_mb": 3783.68359375,
+     "cpu_s": 270.21875
+    },
+    {
+     "t": 79.3,
+     "gpu_util": 73.0,
+     "vram_mb": 7855.0,
+     "ws_mb": 1331.44921875,
+     "private_mb": 3775.828125,
+     "cpu_s": 274.609375
+    },
+    {
+     "t": 80.6,
+     "gpu_util": 77.0,
+     "vram_mb": 7854.0,
+     "ws_mb": 1336.10546875,
+     "private_mb": 3779.9609375,
+     "cpu_s": 279.21875
+    },
+    {
+     "t": 82.0,
+     "gpu_util": 78.0,
+     "vram_mb": 7906.0,
+     "ws_mb": 1340.04296875,
+     "private_mb": 3784.6484375,
+     "cpu_s": 284.578125
+    },
+    {
+     "t": 83.4,
+     "gpu_util": 48.0,
+     "vram_mb": 7988.0,
+     "ws_mb": 1334.88671875,
+     "private_mb": 3782.1015625,
+     "cpu_s": 288.890625
+    },
+    {
+     "t": 84.7,
+     "gpu_util": 77.0,
+     "vram_mb": 7989.0,
+     "ws_mb": 1333.08984375,
+     "private_mb": 3776.28125,
+     "cpu_s": 292.890625
+    },
+    {
+     "t": 86.1,
+     "gpu_util": 78.0,
+     "vram_mb": 7991.0,
+     "ws_mb": 1333.92578125,
+     "private_mb": 3775.59375,
+     "cpu_s": 298.234375
+    },
+    {
+     "t": 87.4,
+     "gpu_util": 76.0,
+     "vram_mb": 7943.0,
+     "ws_mb": 1351.38671875,
+     "private_mb": 3799.4609375,
+     "cpu_s": 301.9375
+    }
+   ]
+  },
+  "40": {
+   "heroes": 40,
+   "groups": 8,
+   "enemies": 18,
+   "resolution": "1920x1080",
+   "fullscreen": false,
+   "gpu": "NVIDIA GeForce RTX 5080",
+   "gpu_api": "Direct3D12",
+   "vram_mb": 15977,
+   "cpu": "AMD Ryzen 7 9850X3D 8-Core Processor",
+   "cores": 16,
+   "ram_mb": 31891,
+   "unity": "6000.6.12f1",
+   "development": true,
+   "quality": "PC",
+   "fights": 19,
+   "wins": 19,
+   "sim_ms_per_frame": 0.049,
+   "sim_steps": 88940,
+   "sim_ms_per_step": 0.013,
+   "phases": {
+    "gameplay": {
+     "frames": 19313,
+     "frametime_ms": 2.486,
+     "fps": 402.331,
+     "fps_1pct_low": 181.957,
+     "frametime_p99_ms": 5.496,
+     "cpu_main_ms": 1.901,
+     "cpu_render_ms": 0.58,
+     "gpu_ms": 1.607,
+     "timing_samples_valid": 15631,
+     "draw_calls": 1203.747,
+     "setpass": 178.381,
+     "batches": 0,
+     "triangles": 14887907.899,
+     "shadow_casters": 831.499,
+     "mem_total": 3462.748,
+     "mem_system": 1393.406,
+     "mem_gfx": 2733.165,
+     "mem_gc": 45.363,
+     "anim_ms": 0.13,
+     "anim_begin_ms": 0.105,
+     "render_ms": 0.938
+    },
+    "strategic": {
+     "frames": 4404,
+     "frametime_ms": 2.725,
+     "fps": 367.015,
+     "fps_1pct_low": 106.242,
+     "frametime_p99_ms": 9.412,
+     "cpu_main_ms": 2.047,
+     "cpu_render_ms": 0.642,
+     "gpu_ms": 2.043,
+     "timing_samples_valid": 3739,
+     "draw_calls": 1871.39,
+     "setpass": 203.122,
+     "batches": 0,
+     "triangles": 12689943.853,
+     "shadow_casters": 731.9,
+     "mem_total": 3555.364,
+     "mem_system": 1429.02,
+     "mem_gfx": 2819.909,
+     "mem_gc": 52.125,
+     "anim_ms": 0.122,
+     "anim_begin_ms": 0.104,
+     "render_ms": 1.1
+    },
+    "no_shadows": {
+     "frames": 6666,
+     "frametime_ms": 2.251,
+     "fps": 444.328,
+     "fps_1pct_low": 162.367,
+     "frametime_p99_ms": 6.159,
+     "cpu_main_ms": 1.735,
+     "cpu_render_ms": 0.483,
+     "gpu_ms": 1.188,
+     "timing_samples_valid": 5515,
+     "draw_calls": 411.938,
+     "setpass": 186.24,
+     "batches": 0,
+     "triangles": 3053191.085,
+     "shadow_casters": 0.114,
+     "mem_total": 3510.453,
+     "mem_system": 1431.172,
+     "mem_gfx": 2768.574,
+     "mem_gc": 61.918,
+     "anim_ms": 0.113,
+     "anim_begin_ms": 0.101,
+     "render_ms": 0.817
+    }
+   },
+   "wall_s": 75.003,
+   "external": {
+    "gpu_util_avg": 72.6,
+    "vram_used_mb_max": 8173.0,
+    "vram_idle_mb": 5758.0,
+    "vram_game_mb": 2415.0,
+    "working_set_mb_max": 1429.0,
+    "private_mb_start": 3784.0,
+    "private_mb_end": 1840.0,
+    "cpu_cores_busy": 3.52,
+    "note": "nvidia-smi (cała karta, VRAM gry = maks. podczas pomiaru − przed startem) i licznik procesu Windows"
+   },
+   "external_series": [
+    {
+     "t": 1.3,
+     "gpu_util": 18.0,
+     "vram_mb": 6650.0,
+     "ws_mb": 811.8203125,
+     "private_mb": 2233.49609375,
+     "cpu_s": 1.640625
+    },
+    {
+     "t": 2.7,
+     "gpu_util": 16.0,
+     "vram_mb": 7461.0,
+     "ws_mb": 855.71484375,
+     "private_mb": 2729.421875,
+     "cpu_s": 2.828125
+    },
+    {
+     "t": 4.0,
+     "gpu_util": 2.0,
+     "vram_mb": 7897.0,
+     "ws_mb": 1119.04296875,
+     "private_mb": 3500.234375,
+     "cpu_s": 4.09375
+    },
+    {
+     "t": 5.3,
+     "gpu_util": 77.0,
+     "vram_mb": 7971.0,
+     "ws_mb": 1311.1015625,
+     "private_mb": 3780.0703125,
+     "cpu_s": 9.078125
+    },
+    {
+     "t": 6.6,
+     "gpu_util": 78.0,
+     "vram_mb": 7971.0,
+     "ws_mb": 1305.015625,
+     "private_mb": 3770.70703125,
+     "cpu_s": 15.84375
+    },
+    {
+     "t": 8.0,
+     "gpu_util": 78.0,
+     "vram_mb": 7971.0,
+     "ws_mb": 1306.93359375,
+     "private_mb": 3771.88671875,
+     "cpu_s": 22.3125
+    },
+    {
+     "t": 9.3,
+     "gpu_util": 78.0,
+     "vram_mb": 7961.0,
+     "ws_mb": 1307.63671875,
+     "private_mb": 3767.8359375,
+     "cpu_s": 28.015625
+    },
+    {
+     "t": 10.7,
+     "gpu_util": 76.0,
+     "vram_mb": 7965.0,
+     "ws_mb": 1308.9609375,
+     "private_mb": 3769.546875,
+     "cpu_s": 32.921875
+    },
+    {
+     "t": 12.0,
+     "gpu_util": 77.0,
+     "vram_mb": 7959.0,
+     "ws_mb": 1308.81640625,
+     "private_mb": 3769.359375,
+     "cpu_s": 38.109375
+    },
+    {
+     "t": 13.3,
+     "gpu_util": 77.0,
+     "vram_mb": 7956.0,
+     "ws_mb": 1326.34765625,
+     "private_mb": 3791.01953125,
+     "cpu_s": 42.40625
+    },
+    {
+     "t": 14.6,
+     "gpu_util": 73.0,
+     "vram_mb": 7956.0,
+     "ws_mb": 1327.06640625,
+     "private_mb": 3790.83203125,
+     "cpu_s": 48.3125
+    },
+    {
+     "t": 15.9,
+     "gpu_util": 75.0,
+     "vram_mb": 7956.0,
+     "ws_mb": 1327.84375,
+     "private_mb": 3783.8828125,
+     "cpu_s": 52.375
+    },
+    {
+     "t": 17.3,
+     "gpu_util": 76.0,
+     "vram_mb": 7956.0,
+     "ws_mb": 1328.3359375,
+     "private_mb": 3783.0078125,
+     "cpu_s": 57.484375
+    },
+    {
+     "t": 18.6,
+     "gpu_util": 78.0,
+     "vram_mb": 7956.0,
+     "ws_mb": 1329.32421875,
+     "private_mb": 3783.0703125,
+     "cpu_s": 61.546875
+    },
+    {
+     "t": 19.9,
+     "gpu_util": 77.0,
+     "vram_mb": 7956.0,
+     "ws_mb": 1330.04296875,
+     "private_mb": 3783.26171875,
+     "cpu_s": 65.5625
+    },
+    {
+     "t": 21.2,
+     "gpu_util": 62.0,
+     "vram_mb": 7956.0,
+     "ws_mb": 1332.78515625,
+     "private_mb": 3791.9609375,
+     "cpu_s": 70.453125
+    },
+    {
+     "t": 22.5,
+     "gpu_util": 69.0,
+     "vram_mb": 8020.0,
+     "ws_mb": 1347.2109375,
+     "private_mb": 3877.0390625,
+     "cpu_s": 75.53125
+    },
+    {
+     "t": 23.9,
+     "gpu_util": 88.0,
+     "vram_mb": 8021.0,
+     "ws_mb": 1349.33984375,
+     "private_mb": 3878.9375,
+     "cpu_s": 79.171875
+    },
+    {
+     "t": 25.2,
+     "gpu_util": 85.0,
+     "vram_mb": 8021.0,
+     "ws_mb": 1353.70703125,
+     "private_mb": 3881.31640625,
+     "cpu_s": 83.640625
+    },
+    {
+     "t": 26.5,
+     "gpu_util": 85.0,
+     "vram_mb": 7993.0,
+     "ws_mb": 1353.71875,
+     "private_mb": 3881.12890625,
+     "cpu_s": 88.59375
+    },
+    {
+     "t": 27.8,
+     "gpu_util": 89.0,
+     "vram_mb": 7990.0,
+     "ws_mb": 1389.46875,
+     "private_mb": 3932.5625,
+     "cpu_s": 92.921875
+    },
+    {
+     "t": 29.2,
+     "gpu_util": 80.0,
+     "vram_mb": 7932.0,
+     "ws_mb": 1391.05859375,
+     "private_mb": 3933.19140625,
+     "cpu_s": 97.375
+    },
+    {
+     "t": 30.6,
+     "gpu_util": 81.0,
+     "vram_mb": 8008.0,
+     "ws_mb": 1391.9765625,
+     "private_mb": 3933.58984375,
+     "cpu_s": 102.5625
+    },
+    {
+     "t": 31.9,
+     "gpu_util": 85.0,
+     "vram_mb": 8038.0,
+     "ws_mb": 1392.84375,
+     "private_mb": 3933.48046875,
+     "cpu_s": 107.53125
+    },
+    {
+     "t": 33.2,
+     "gpu_util": 86.0,
+     "vram_mb": 8036.0,
+     "ws_mb": 1366.8671875,
+     "private_mb": 3905.4140625,
+     "cpu_s": 111.9375
+    },
+    {
+     "t": 34.6,
+     "gpu_util": 89.0,
+     "vram_mb": 8039.0,
+     "ws_mb": 1376.52734375,
+     "private_mb": 3917.01953125,
+     "cpu_s": 117.203125
+    },
+    {
+     "t": 35.9,
+     "gpu_util": 82.0,
+     "vram_mb": 8173.0,
+     "ws_mb": 1376.7890625,
+     "private_mb": 3916.70703125,
+     "cpu_s": 121.890625
+    },
+    {
+     "t": 37.3,
+     "gpu_util": 81.0,
+     "vram_mb": 8165.0,
+     "ws_mb": 1379.51171875,
+     "private_mb": 3913.96484375,
+     "cpu_s": 126.328125
+    },
+    {
+     "t": 38.6,
+     "gpu_util": 81.0,
+     "vram_mb": 8075.0,
+     "ws_mb": 1377.09765625,
+     "private_mb": 3907.578125,
+     "cpu_s": 130.90625
+    },
+    {
+     "t": 40.0,
+     "gpu_util": 86.0,
+     "vram_mb": 8075.0,
+     "ws_mb": 1377.6875,
+     "private_mb": 3907.890625,
+     "cpu_s": 134.828125
+    },
+    {
+     "t": 41.3,
+     "gpu_util": 72.0,
+     "vram_mb": 8054.0,
+     "ws_mb": 1378.578125,
+     "private_mb": 3920.546875,
+     "cpu_s": 139.9375
+    },
+    {
+     "t": 42.6,
+     "gpu_util": 60.0,
+     "vram_mb": 8051.0,
+     "ws_mb": 1352.28515625,
+     "private_mb": 3895.05078125,
+     "cpu_s": 144.640625
+    },
+    {
+     "t": 43.9,
+     "gpu_util": 75.0,
+     "vram_mb": 8033.0,
+     "ws_mb": 1339.12890625,
+     "private_mb": 3879.7421875,
+     "cpu_s": 148.8125
+    },
+    {
+     "t": 45.3,
+     "gpu_util": 72.0,
+     "vram_mb": 8025.0,
+     "ws_mb": 1339.34765625,
+     "private_mb": 3877.22265625,
+     "cpu_s": 153.53125
+    },
+    {
+     "t": 46.6,
+     "gpu_util": 77.0,
+     "vram_mb": 8007.0,
+     "ws_mb": 1342.0546875,
+     "private_mb": 3876.84765625,
+     "cpu_s": 158.59375
+    },
+    {
+     "t": 47.9,
+     "gpu_util": 74.0,
+     "vram_mb": 7970.0,
+     "ws_mb": 1342.015625,
+     "private_mb": 3877.2265625,
+     "cpu_s": 163.546875
+    },
+    {
+     "t": 49.2,
+     "gpu_util": 74.0,
+     "vram_mb": 7961.0,
+     "ws_mb": 1343.12890625,
+     "private_mb": 3877.8515625,
+     "cpu_s": 169.578125
+    },
+    {
+     "t": 50.6,
+     "gpu_util": 75.0,
+     "vram_mb": 7957.0,
+     "ws_mb": 1344.265625,
+     "private_mb": 3877.5390625,
+     "cpu_s": 175.28125
+    },
+    {
+     "t": 51.9,
+     "gpu_util": 75.0,
+     "vram_mb": 7957.0,
+     "ws_mb": 1344.43359375,
+     "private_mb": 3877.6015625,
+     "cpu_s": 179.765625
+    },
+    {
+     "t": 53.2,
+     "gpu_util": 75.0,
+     "vram_mb": 7961.0,
+     "ws_mb": 1367.4453125,
+     "private_mb": 3904.53515625,
+     "cpu_s": 184.625
+    },
+    {
+     "t": 54.5,
+     "gpu_util": 74.0,
+     "vram_mb": 7960.0,
+     "ws_mb": 1369.21484375,
+     "private_mb": 3903.91015625,
+     "cpu_s": 188.8125
+    },
+    {
+     "t": 55.9,
+     "gpu_util": 69.0,
+     "vram_mb": 7961.0,
+     "ws_mb": 1369.48828125,
+     "private_mb": 3904.03515625,
+     "cpu_s": 194.8125
+    },
+    {
+     "t": 57.2,
+     "gpu_util": 70.0,
+     "vram_mb": 7961.0,
+     "ws_mb": 1372.265625,
+     "private_mb": 3905.10546875,
+     "cpu_s": 199.703125
+    },
+    {
+     "t": 58.5,
+     "gpu_util": 72.0,
+     "vram_mb": 7961.0,
+     "ws_mb": 1372.94921875,
+     "private_mb": 3905.29296875,
+     "cpu_s": 204.734375
+    },
+    {
+     "t": 59.8,
+     "gpu_util": 71.0,
+     "vram_mb": 7961.0,
+     "ws_mb": 1373.0703125,
+     "private_mb": 3905.1875,
+     "cpu_s": 208.875
+    },
+    {
+     "t": 61.1,
+     "gpu_util": 52.0,
+     "vram_mb": 7962.0,
+     "ws_mb": 1379.6875,
+     "private_mb": 3921.6484375,
+     "cpu_s": 214.03125
+    },
+    {
+     "t": 62.5,
+     "gpu_util": 82.0,
+     "vram_mb": 8030.0,
+     "ws_mb": 1417.36328125,
+     "private_mb": 4034.171875,
+     "cpu_s": 219.046875
+    },
+    {
+     "t": 63.8,
+     "gpu_util": 83.0,
+     "vram_mb": 8030.0,
+     "ws_mb": 1419.41796875,
+     "private_mb": 4034.67578125,
+     "cpu_s": 224.765625
+    },
+    {
+     "t": 65.2,
+     "gpu_util": 85.0,
+     "vram_mb": 8045.0,
+     "ws_mb": 1418.7421875,
+     "private_mb": 4030.8828125,
+     "cpu_s": 230.703125
+    },
+    {
+     "t": 66.5,
+     "gpu_util": 80.0,
+     "vram_mb": 8045.0,
+     "ws_mb": 1419.44921875,
+     "private_mb": 4031.3203125,
+     "cpu_s": 236.5
+    },
+    {
+     "t": 67.8,
+     "gpu_util": 84.0,
+     "vram_mb": 8045.0,
+     "ws_mb": 1419.9921875,
+     "private_mb": 4029.765625,
+     "cpu_s": 241.328125
+    },
+    {
+     "t": 69.2,
+     "gpu_util": 80.0,
+     "vram_mb": 8044.0,
+     "ws_mb": 1426.1484375,
+     "private_mb": 4035.765625,
+     "cpu_s": 247.25
+    },
+    {
+     "t": 70.5,
+     "gpu_util": 82.0,
+     "vram_mb": 8035.0,
+     "ws_mb": 1428.05859375,
+     "private_mb": 4036.67578125,
+     "cpu_s": 253.03125
+    },
+    {
+     "t": 71.8,
+     "gpu_util": 85.0,
+     "vram_mb": 8035.0,
+     "ws_mb": 1429.015625,
+     "private_mb": 4036.98828125,
+     "cpu_s": 258.78125
+    },
+    {
+     "t": 73.2,
+     "gpu_util": 56.0,
+     "vram_mb": 8018.0,
+     "ws_mb": 1348.94140625,
+     "private_mb": 3954.0859375,
+     "cpu_s": 262.828125
+    },
+    {
+     "t": 74.5,
+     "gpu_util": 58.0,
+     "vram_mb": 8017.0,
+     "ws_mb": 1368.3828125,
+     "private_mb": 3975.9921875,
+     "cpu_s": 266.34375
+    },
+    {
+     "t": 75.8,
+     "gpu_util": 59.0,
+     "vram_mb": 7986.0,
+     "ws_mb": 1369.17578125,
+     "private_mb": 3959.5546875,
+     "cpu_s": 269.953125
+    },
+    {
+     "t": 77.1,
+     "gpu_util": 60.0,
+     "vram_mb": 7986.0,
+     "ws_mb": 1372.22265625,
+     "private_mb": 3960.71875,
+     "cpu_s": 274.25
+    },
+    {
+     "t": 78.4,
+     "gpu_util": 62.0,
+     "vram_mb": 7982.0,
+     "ws_mb": 1370.66015625,
+     "private_mb": 3955.625,
+     "cpu_s": 277.828125
+    },
+    {
+     "t": 79.7,
+     "gpu_util": 61.0,
+     "vram_mb": 7982.0,
+     "ws_mb": 1372.9765625,
+     "private_mb": 3957.80859375,
+     "cpu_s": 281.140625
+    },
+    {
+     "t": 81.1,
+     "gpu_util": 59.0,
+     "vram_mb": 7986.0,
+     "ws_mb": 1380.08203125,
+     "private_mb": 3962.39453125,
+     "cpu_s": 285.40625
+    },
+    {
+     "t": 82.4,
+     "gpu_util": 61.0,
+     "vram_mb": 7986.0,
+     "ws_mb": 1383.9609375,
+     "private_mb": 3965.65234375,
+     "cpu_s": 289.484375
+    },
+    {
+     "t": 83.7,
+     "gpu_util": 61.0,
+     "vram_mb": 7986.0,
+     "ws_mb": 1384.56640625,
+     "private_mb": 3966.15234375,
+     "cpu_s": 294.109375
+    },
+    {
+     "t": 85.0,
+     "gpu_util": 60.0,
+     "vram_mb": 7988.0,
+     "ws_mb": 1384.27734375,
+     "private_mb": 3964.83984375,
+     "cpu_s": 298.640625
+    },
+    {
+     "t": 86.3,
+     "gpu_util": 61.0,
+     "vram_mb": 7988.0,
+     "ws_mb": 1379.69140625,
+     "private_mb": 3960.28125,
+     "cpu_s": 302.59375
+    },
+    {
+     "t": 87.6,
+     "gpu_util": 2.0,
+     "vram_mb": 8013.0,
+     "ws_mb": 632.9140625,
+     "private_mb": 1840.45703125,
+     "cpu_s": 304.6875
+    }
+   ]
+  },
+  "5@1440p": {
+   "heroes": 5,
+   "groups": 1,
+   "enemies": 4,
+   "resolution": "2560x1440",
+   "fullscreen": false,
+   "gpu": "NVIDIA GeForce RTX 5080",
+   "gpu_api": "Direct3D12",
+   "vram_mb": 15977,
+   "cpu": "AMD Ryzen 7 9850X3D 8-Core Processor",
+   "cores": 16,
+   "ram_mb": 31891,
+   "unity": "6000.6.12f1",
+   "development": true,
+   "quality": "PC",
+   "fights": 4,
+   "wins": 4,
+   "sim_ms_per_frame": 0.051,
+   "sim_steps": 84932,
+   "sim_ms_per_step": 0.012,
+   "phases": {
+    "gameplay": {
+     "frames": 16077,
+     "frametime_ms": 2.986,
+     "fps": 334.924,
+     "fps_1pct_low": 105.893,
+     "frametime_p99_ms": 9.443,
+     "cpu_main_ms": 1.47,
+     "cpu_render_ms": 0.59,
+     "gpu_ms": 2.58,
+     "timing_samples_valid": 14997,
+     "draw_calls": 1177.943,
+     "setpass": 184.49,
+     "batches": 0,
+     "triangles": 7206439.724,
+     "shadow_casters": 822.152,
+     "mem_total": 3058.169,
+     "mem_system": 1253.879,
+     "mem_gfx": 2400.707,
+     "mem_gc": 27.891,
+     "anim_ms": 0.129,
+     "anim_begin_ms": 0.077,
+     "render_ms": 0.887
+    },
+    "strategic": {
+     "frames": 4179,
+     "frametime_ms": 2.871,
+     "fps": 348.259,
+     "fps_1pct_low": 126.058,
+     "frametime_p99_ms": 7.933,
+     "cpu_main_ms": 1.507,
+     "cpu_render_ms": 0.622,
+     "gpu_ms": 2.444,
+     "timing_samples_valid": 3927,
+     "draw_calls": 1191.843,
+     "setpass": 190.252,
+     "batches": 0,
+     "triangles": 5917395.79,
+     "shadow_casters": 448.993,
+     "mem_total": 3069.189,
+     "mem_system": 1261.297,
+     "mem_gfx": 2396.819,
+     "mem_gc": 32.805,
+     "anim_ms": 0.118,
+     "anim_begin_ms": 0.071,
+     "render_ms": 0.949
+    },
+    "no_shadows": {
+     "frames": 5649,
+     "frametime_ms": 2.656,
+     "fps": 376.56,
+     "fps_1pct_low": 119.855,
+     "frametime_p99_ms": 8.343,
+     "cpu_main_ms": 1.374,
+     "cpu_render_ms": 0.515,
+     "gpu_ms": 2.156,
+     "timing_samples_valid": 5358,
+     "draw_calls": 362.059,
+     "setpass": 185.881,
+     "batches": 0,
+     "triangles": 1896384.448,
+     "shadow_casters": 0.08,
+     "mem_total": 3066.447,
+     "mem_system": 1263.836,
+     "mem_gfx": 2396.819,
+     "mem_gc": 39.691,
+     "anim_ms": 0.121,
+     "anim_begin_ms": 0.072,
+     "render_ms": 0.822
+    }
+   },
+   "wall_s": 75.002,
+   "external": {
+    "gpu_util_avg": 89.1,
+    "vram_used_mb_max": 7861.0,
+    "vram_idle_mb": 5721.0,
+    "vram_game_mb": 2140.0,
+    "working_set_mb_max": 1261.0,
+    "private_mb_start": 3659.0,
+    "private_mb_end": 3663.0,
+    "cpu_cores_busy": 2.32,
+    "note": "nvidia-smi (cała karta, VRAM gry = maks. podczas pomiaru − przed startem) i licznik procesu Windows"
+   },
+   "external_series": [
+    {
+     "t": 1.3,
+     "gpu_util": 17.0,
+     "vram_mb": 6461.0,
+     "ws_mb": 812.80859375,
+     "private_mb": 2141.76171875,
+     "cpu_s": 1.484375
+    },
+    {
+     "t": 2.6,
+     "gpu_util": 21.0,
+     "vram_mb": 7340.0,
+     "ws_mb": 856.5703125,
+     "private_mb": 2722.29296875,
+     "cpu_s": 2.578125
+    },
+    {
+     "t": 3.9,
+     "gpu_util": 17.0,
+     "vram_mb": 7767.0,
+     "ws_mb": 1151.359375,
+     "private_mb": 3578.515625,
+     "cpu_s": 4.0
+    },
+    {
+     "t": 5.3,
+     "gpu_util": 85.0,
+     "vram_mb": 7775.0,
+     "ws_mb": 1185.41015625,
+     "private_mb": 3606.8359375,
+     "cpu_s": 8.234375
+    },
+    {
+     "t": 6.6,
+     "gpu_util": 85.0,
+     "vram_mb": 7766.0,
+     "ws_mb": 1186.5390625,
+     "private_mb": 3609.671875,
+     "cpu_s": 11.671875
+    },
+    {
+     "t": 7.9,
+     "gpu_util": 88.0,
+     "vram_mb": 7767.0,
+     "ws_mb": 1237.3828125,
+     "private_mb": 3661.16796875,
+     "cpu_s": 15.828125
+    },
+    {
+     "t": 9.3,
+     "gpu_util": 92.0,
+     "vram_mb": 7767.0,
+     "ws_mb": 1238.22265625,
+     "private_mb": 3660.421875,
+     "cpu_s": 18.96875
+    },
+    {
+     "t": 10.6,
+     "gpu_util": 86.0,
+     "vram_mb": 7763.0,
+     "ws_mb": 1238.4453125,
+     "private_mb": 3658.609375,
+     "cpu_s": 22.328125
+    },
+    {
+     "t": 11.9,
+     "gpu_util": 88.0,
+     "vram_mb": 7763.0,
+     "ws_mb": 1239.40625,
+     "private_mb": 3663.57421875,
+     "cpu_s": 25.6875
+    },
+    {
+     "t": 13.2,
+     "gpu_util": 92.0,
+     "vram_mb": 7755.0,
+     "ws_mb": 1239.984375,
+     "private_mb": 3667.45703125,
+     "cpu_s": 28.328125
+    },
+    {
+     "t": 14.5,
+     "gpu_util": 93.0,
+     "vram_mb": 7755.0,
+     "ws_mb": 1240.44921875,
+     "private_mb": 3667.51953125,
+     "cpu_s": 31.390625
+    },
+    {
+     "t": 15.8,
+     "gpu_util": 91.0,
+     "vram_mb": 7759.0,
+     "ws_mb": 1241.08984375,
+     "private_mb": 3658.5703125,
+     "cpu_s": 33.890625
+    },
+    {
+     "t": 17.2,
+     "gpu_util": 95.0,
+     "vram_mb": 7759.0,
+     "ws_mb": 1241.7890625,
+     "private_mb": 3658.38671875,
+     "cpu_s": 36.296875
+    },
+    {
+     "t": 18.5,
+     "gpu_util": 92.0,
+     "vram_mb": 7759.0,
+     "ws_mb": 1242.70703125,
+     "private_mb": 3658.3203125,
+     "cpu_s": 39.609375
+    },
+    {
+     "t": 19.8,
+     "gpu_util": 94.0,
+     "vram_mb": 7759.0,
+     "ws_mb": 1242.8046875,
+     "private_mb": 3658.1953125,
+     "cpu_s": 42.296875
+    },
+    {
+     "t": 21.2,
+     "gpu_util": 90.0,
+     "vram_mb": 7759.0,
+     "ws_mb": 1244.31640625,
+     "private_mb": 3656.45703125,
+     "cpu_s": 45.296875
+    },
+    {
+     "t": 22.5,
+     "gpu_util": 93.0,
+     "vram_mb": 7781.0,
+     "ws_mb": 1245.296875,
+     "private_mb": 3658.26953125,
+     "cpu_s": 48.90625
+    },
+    {
+     "t": 23.8,
+     "gpu_util": 90.0,
+     "vram_mb": 7781.0,
+     "ws_mb": 1246.60546875,
+     "private_mb": 3658.8984375,
+     "cpu_s": 52.0
+    },
+    {
+     "t": 25.1,
+     "gpu_util": 96.0,
+     "vram_mb": 7781.0,
+     "ws_mb": 1247.71484375,
+     "private_mb": 3657.28515625,
+     "cpu_s": 55.375
+    },
+    {
+     "t": 26.4,
+     "gpu_util": 89.0,
+     "vram_mb": 7781.0,
+     "ws_mb": 1247.9609375,
+     "private_mb": 3657.53515625,
+     "cpu_s": 57.640625
+    },
+    {
+     "t": 27.7,
+     "gpu_util": 94.0,
+     "vram_mb": 7779.0,
+     "ws_mb": 1248.83984375,
+     "private_mb": 3662.34765625,
+     "cpu_s": 61.15625
+    },
+    {
+     "t": 29.1,
+     "gpu_util": 93.0,
+     "vram_mb": 7769.0,
+     "ws_mb": 1249.15234375,
+     "private_mb": 3662.59765625,
+     "cpu_s": 65.140625
+    },
+    {
+     "t": 30.4,
+     "gpu_util": 91.0,
+     "vram_mb": 7769.0,
+     "ws_mb": 1249.76171875,
+     "private_mb": 3662.68359375,
+     "cpu_s": 67.703125
+    },
+    {
+     "t": 31.7,
+     "gpu_util": 86.0,
+     "vram_mb": 7820.0,
+     "ws_mb": 1249.95703125,
+     "private_mb": 3662.49609375,
+     "cpu_s": 70.328125
+    },
+    {
+     "t": 33.1,
+     "gpu_util": 92.0,
+     "vram_mb": 7822.0,
+     "ws_mb": 1241.73046875,
+     "private_mb": 3648.171875,
+     "cpu_s": 73.296875
+    },
+    {
+     "t": 34.4,
+     "gpu_util": 54.0,
+     "vram_mb": 7861.0,
+     "ws_mb": 1241.7890625,
+     "private_mb": 3648.171875,
+     "cpu_s": 75.03125
+    },
+    {
+     "t": 35.7,
+     "gpu_util": 90.0,
+     "vram_mb": 7861.0,
+     "ws_mb": 1242.9765625,
+     "private_mb": 3648.296875,
+     "cpu_s": 78.78125
+    },
+    {
+     "t": 37.1,
+     "gpu_util": 93.0,
+     "vram_mb": 7758.0,
+     "ws_mb": 1243.62890625,
+     "private_mb": 3648.484375,
+     "cpu_s": 81.5
+    },
+    {
+     "t": 38.4,
+     "gpu_util": 92.0,
+     "vram_mb": 7753.0,
+     "ws_mb": 1244.0859375,
+     "private_mb": 3648.11328125,
+     "cpu_s": 83.984375
+    },
+    {
+     "t": 39.7,
+     "gpu_util": 91.0,
+     "vram_mb": 7753.0,
+     "ws_mb": 1244.57421875,
+     "private_mb": 3648.61328125,
+     "cpu_s": 86.796875
+    },
+    {
+     "t": 41.0,
+     "gpu_util": 88.0,
+     "vram_mb": 7752.0,
+     "ws_mb": 1246.99609375,
+     "private_mb": 3656.10546875,
+     "cpu_s": 90.828125
+    },
+    {
+     "t": 42.4,
+     "gpu_util": 90.0,
+     "vram_mb": 7765.0,
+     "ws_mb": 1247.51171875,
+     "private_mb": 3656.66796875,
+     "cpu_s": 93.71875
+    },
+    {
+     "t": 43.7,
+     "gpu_util": 87.0,
+     "vram_mb": 7764.0,
+     "ws_mb": 1247.19140625,
+     "private_mb": 3656.23046875,
+     "cpu_s": 97.125
+    },
+    {
+     "t": 45.0,
+     "gpu_util": 90.0,
+     "vram_mb": 7751.0,
+     "ws_mb": 1247.3671875,
+     "private_mb": 3656.41796875,
+     "cpu_s": 99.984375
+    },
+    {
+     "t": 46.4,
+     "gpu_util": 87.0,
+     "vram_mb": 7781.0,
+     "ws_mb": 1246.6640625,
+     "private_mb": 3655.48828125,
+     "cpu_s": 103.09375
+    },
+    {
+     "t": 47.8,
+     "gpu_util": 84.0,
+     "vram_mb": 7810.0,
+     "ws_mb": 1247.79296875,
+     "private_mb": 3655.80078125,
+     "cpu_s": 105.28125
+    },
+    {
+     "t": 49.1,
+     "gpu_util": 86.0,
+     "vram_mb": 7837.0,
+     "ws_mb": 1247.390625,
+     "private_mb": 3655.48828125,
+     "cpu_s": 108.078125
+    },
+    {
+     "t": 50.4,
+     "gpu_util": 90.0,
+     "vram_mb": 7834.0,
+     "ws_mb": 1248.0390625,
+     "private_mb": 3656.17578125,
+     "cpu_s": 111.296875
+    },
+    {
+     "t": 51.8,
+     "gpu_util": 89.0,
+     "vram_mb": 7829.0,
+     "ws_mb": 1249.50390625,
+     "private_mb": 3655.671875,
+     "cpu_s": 114.59375
+    },
+    {
+     "t": 53.1,
+     "gpu_util": 91.0,
+     "vram_mb": 7811.0,
+     "ws_mb": 1249.44140625,
+     "private_mb": 3655.609375,
+     "cpu_s": 118.09375
+    },
+    {
+     "t": 54.5,
+     "gpu_util": 90.0,
+     "vram_mb": 7799.0,
+     "ws_mb": 1249.61328125,
+     "private_mb": 3655.859375,
+     "cpu_s": 121.609375
+    },
+    {
+     "t": 55.8,
+     "gpu_util": 92.0,
+     "vram_mb": 7804.0,
+     "ws_mb": 1251.39453125,
+     "private_mb": 3656.17578125,
+     "cpu_s": 124.703125
+    },
+    {
+     "t": 57.1,
+     "gpu_util": 90.0,
+     "vram_mb": 7802.0,
+     "ws_mb": 1251.66015625,
+     "private_mb": 3656.42578125,
+     "cpu_s": 127.515625
+    },
+    {
+     "t": 58.4,
+     "gpu_util": 92.0,
+     "vram_mb": 7794.0,
+     "ws_mb": 1251.8671875,
+     "private_mb": 3656.55078125,
+     "cpu_s": 130.859375
+    },
+    {
+     "t": 59.8,
+     "gpu_util": 93.0,
+     "vram_mb": 7802.0,
+     "ws_mb": 1252.984375,
+     "private_mb": 3665.08984375,
+     "cpu_s": 133.328125
+    },
+    {
+     "t": 61.1,
+     "gpu_util": 90.0,
+     "vram_mb": 7798.0,
+     "ws_mb": 1256.1328125,
+     "private_mb": 3669.765625,
+     "cpu_s": 137.21875
+    },
+    {
+     "t": 62.4,
+     "gpu_util": 91.0,
+     "vram_mb": 7805.0,
+     "ws_mb": 1257.16015625,
+     "private_mb": 3670.828125,
+     "cpu_s": 140.78125
+    },
+    {
+     "t": 63.7,
+     "gpu_util": 88.0,
+     "vram_mb": 7766.0,
+     "ws_mb": 1257.4453125,
+     "private_mb": 3670.46484375,
+     "cpu_s": 144.609375
+    },
+    {
+     "t": 65.1,
+     "gpu_util": 89.0,
+     "vram_mb": 7769.0,
+     "ws_mb": 1258.03515625,
+     "private_mb": 3670.03515625,
+     "cpu_s": 148.21875
+    },
+    {
+     "t": 66.4,
+     "gpu_util": 90.0,
+     "vram_mb": 7779.0,
+     "ws_mb": 1258.12109375,
+     "private_mb": 3670.09765625,
+     "cpu_s": 150.90625
+    },
+    {
+     "t": 67.7,
+     "gpu_util": 89.0,
+     "vram_mb": 7762.0,
+     "ws_mb": 1257.671875,
+     "private_mb": 3668.79296875,
+     "cpu_s": 153.71875
+    },
+    {
+     "t": 69.1,
+     "gpu_util": 87.0,
+     "vram_mb": 7757.0,
+     "ws_mb": 1260.7265625,
+     "private_mb": 3669.41796875,
+     "cpu_s": 156.96875
+    },
+    {
+     "t": 70.4,
+     "gpu_util": 86.0,
+     "vram_mb": 7751.0,
+     "ws_mb": 1260.7734375,
+     "private_mb": 3669.41796875,
+     "cpu_s": 160.796875
+    },
+    {
+     "t": 71.7,
+     "gpu_util": 92.0,
+     "vram_mb": 7751.0,
+     "ws_mb": 1260.08984375,
+     "private_mb": 3668.73046875,
+     "cpu_s": 164.203125
+    },
+    {
+     "t": 73.0,
+     "gpu_util": 88.0,
+     "vram_mb": 7741.0,
+     "ws_mb": 1252.66796875,
+     "private_mb": 3662.40234375,
+     "cpu_s": 167.0625
+    },
+    {
+     "t": 74.4,
+     "gpu_util": 90.0,
+     "vram_mb": 7749.0,
+     "ws_mb": 1254.12109375,
+     "private_mb": 3661.52734375,
+     "cpu_s": 169.59375
+    },
+    {
+     "t": 75.7,
+     "gpu_util": 89.0,
+     "vram_mb": 7731.0,
+     "ws_mb": 1254.375,
+     "private_mb": 3649.578125,
+     "cpu_s": 172.53125
+    },
+    {
+     "t": 77.0,
+     "gpu_util": 86.0,
+     "vram_mb": 7727.0,
+     "ws_mb": 1254.42578125,
+     "private_mb": 3649.6953125,
+     "cpu_s": 176.078125
+    },
+    {
+     "t": 78.3,
+     "gpu_util": 89.0,
+     "vram_mb": 7725.0,
+     "ws_mb": 1254.94140625,
+     "private_mb": 3650.1953125,
+     "cpu_s": 178.15625
+    },
+    {
+     "t": 79.6,
+     "gpu_util": 88.0,
+     "vram_mb": 7732.0,
+     "ws_mb": 1256.46875,
+     "private_mb": 3650.703125,
+     "cpu_s": 181.03125
+    },
+    {
+     "t": 81.0,
+     "gpu_util": 87.0,
+     "vram_mb": 7742.0,
+     "ws_mb": 1257.27734375,
+     "private_mb": 3662.90625,
+     "cpu_s": 183.953125
+    },
+    {
+     "t": 82.3,
+     "gpu_util": 87.0,
+     "vram_mb": 7737.0,
+     "ws_mb": 1257.7265625,
+     "private_mb": 3663.34375,
+     "cpu_s": 187.34375
+    },
+    {
+     "t": 83.6,
+     "gpu_util": 87.0,
+     "vram_mb": 7771.0,
+     "ws_mb": 1258.41796875,
+     "private_mb": 3664.03125,
+     "cpu_s": 190.09375
+    },
+    {
+     "t": 84.9,
+     "gpu_util": 87.0,
+     "vram_mb": 7762.0,
+     "ws_mb": 1258.94140625,
+     "private_mb": 3664.53125,
+     "cpu_s": 193.1875
+    },
+    {
+     "t": 86.3,
+     "gpu_util": 89.0,
+     "vram_mb": 7771.0,
+     "ws_mb": 1257.5703125,
+     "private_mb": 3663.09375,
+     "cpu_s": 197.125
+    }
+   ]
+  },
+  "20@1440p": {
+   "heroes": 20,
+   "groups": 4,
+   "enemies": 9,
+   "resolution": "2560x1440",
+   "fullscreen": false,
+   "gpu": "NVIDIA GeForce RTX 5080",
+   "gpu_api": "Direct3D12",
+   "vram_mb": 15977,
+   "cpu": "AMD Ryzen 7 9850X3D 8-Core Processor",
+   "cores": 16,
+   "ram_mb": 31891,
+   "unity": "6000.6.12f1",
+   "development": true,
+   "quality": "PC",
+   "fights": 9,
+   "wins": 9,
+   "sim_ms_per_frame": 0.06,
+   "sim_steps": 86670,
+   "sim_ms_per_step": 0.013,
+   "phases": {
+    "gameplay": {
+     "frames": 15114,
+     "frametime_ms": 3.176,
+     "fps": 314.836,
+     "fps_1pct_low": 119.328,
+     "frametime_p99_ms": 8.38,
+     "cpu_main_ms": 1.803,
+     "cpu_render_ms": 0.593,
+     "gpu_ms": 2.534,
+     "timing_samples_valid": 13464,
+     "draw_calls": 1073.945,
+     "setpass": 177.759,
+     "batches": 0,
+     "triangles": 12159264.211,
+     "shadow_casters": 742.925,
+     "mem_total": 3370.732,
+     "mem_system": 1357.934,
+     "mem_gfx": 2676.739,
+     "mem_gc": 32.961,
+     "anim_ms": 0.126,
+     "anim_begin_ms": 0.096,
+     "render_ms": 0.94
+    },
+    "strategic": {
+     "frames": 3499,
+     "frametime_ms": 3.428,
+     "fps": 291.681,
+     "fps_1pct_low": 112.054,
+     "frametime_p99_ms": 8.924,
+     "cpu_main_ms": 1.926,
+     "cpu_render_ms": 0.681,
+     "gpu_ms": 2.975,
+     "timing_samples_valid": 3133,
+     "draw_calls": 1751.704,
+     "setpass": 200.59,
+     "batches": 0,
+     "triangles": 12314951.588,
+     "shadow_casters": 685.099,
+     "mem_total": 3464.355,
+     "mem_system": 1405.156,
+     "mem_gfx": 2765.997,
+     "mem_gc": 35.887,
+     "anim_ms": 0.119,
+     "anim_begin_ms": 0.094,
+     "render_ms": 1.068
+    },
+    "no_shadows": {
+     "frames": 5573,
+     "frametime_ms": 2.692,
+     "fps": 371.468,
+     "fps_1pct_low": 137.65,
+     "frametime_p99_ms": 7.265,
+     "cpu_main_ms": 1.659,
+     "cpu_render_ms": 0.494,
+     "gpu_ms": 1.901,
+     "timing_samples_valid": 5219,
+     "draw_calls": 362.159,
+     "setpass": 185.807,
+     "batches": 0,
+     "triangles": 1897405.736,
+     "shadow_casters": 0.151,
+     "mem_total": 3426.693,
+     "mem_system": 1396.777,
+     "mem_gfx": 2718.575,
+     "mem_gc": 42.633,
+     "anim_ms": 0.116,
+     "anim_begin_ms": 0.093,
+     "render_ms": 0.823
+    }
+   },
+   "wall_s": 75.003,
+   "external": {
+    "gpu_util_avg": 86.5,
+    "vram_used_mb_max": 8060.0,
+    "vram_idle_mb": 5653.0,
+    "vram_game_mb": 2407.0,
+    "working_set_mb_max": 1405.0,
+    "private_mb_start": 3780.0,
+    "private_mb_end": 3945.0,
+    "cpu_cores_busy": 2.53,
+    "note": "nvidia-smi (cała karta, VRAM gry = maks. podczas pomiaru − przed startem) i licznik procesu Windows"
+   },
+   "external_series": [
+    {
+     "t": 1.4,
+     "gpu_util": 16.0,
+     "vram_mb": 6377.0,
+     "ws_mb": 728.0234375,
+     "private_mb": 1932.83984375,
+     "cpu_s": 1.75
+    },
+    {
+     "t": 2.7,
+     "gpu_util": 25.0,
+     "vram_mb": 7405.0,
+     "ws_mb": 865.96484375,
+     "private_mb": 2718.7421875,
+     "cpu_s": 3.3125
+    },
+    {
+     "t": 4.0,
+     "gpu_util": 18.0,
+     "vram_mb": 7549.0,
+     "ws_mb": 1078.234375,
+     "private_mb": 3546.58984375,
+     "cpu_s": 4.75
+    },
+    {
+     "t": 5.4,
+     "gpu_util": 72.0,
+     "vram_mb": 7959.0,
+     "ws_mb": 1231.50390625,
+     "private_mb": 3713.3359375,
+     "cpu_s": 8.875
+    },
+    {
+     "t": 6.7,
+     "gpu_util": 79.0,
+     "vram_mb": 7958.0,
+     "ws_mb": 1233.7890625,
+     "private_mb": 3716.67578125,
+     "cpu_s": 12.703125
+    },
+    {
+     "t": 8.1,
+     "gpu_util": 79.0,
+     "vram_mb": 7910.0,
+     "ws_mb": 1237.140625,
+     "private_mb": 3718.95703125,
+     "cpu_s": 16.40625
+    },
+    {
+     "t": 9.5,
+     "gpu_util": 82.0,
+     "vram_mb": 7952.0,
+     "ws_mb": 1237.66015625,
+     "private_mb": 3715.15625,
+     "cpu_s": 21.140625
+    },
+    {
+     "t": 10.9,
+     "gpu_util": 81.0,
+     "vram_mb": 7982.0,
+     "ws_mb": 1238.70703125,
+     "private_mb": 3716.74609375,
+     "cpu_s": 25.671875
+    },
+    {
+     "t": 12.2,
+     "gpu_util": 84.0,
+     "vram_mb": 8011.0,
+     "ws_mb": 1252.3125,
+     "private_mb": 3733.13671875,
+     "cpu_s": 29.78125
+    },
+    {
+     "t": 13.5,
+     "gpu_util": 86.0,
+     "vram_mb": 8011.0,
+     "ws_mb": 1315.51171875,
+     "private_mb": 3804.203125,
+     "cpu_s": 32.90625
+    },
+    {
+     "t": 14.9,
+     "gpu_util": 84.0,
+     "vram_mb": 7999.0,
+     "ws_mb": 1298.46484375,
+     "private_mb": 3779.82421875,
+     "cpu_s": 35.609375
+    },
+    {
+     "t": 16.2,
+     "gpu_util": 90.0,
+     "vram_mb": 7987.0,
+     "ws_mb": 1299.3125,
+     "private_mb": 3779.51171875,
+     "cpu_s": 38.671875
+    },
+    {
+     "t": 17.5,
+     "gpu_util": 85.0,
+     "vram_mb": 7951.0,
+     "ws_mb": 1300.3671875,
+     "private_mb": 3773.75390625,
+     "cpu_s": 42.46875
+    },
+    {
+     "t": 18.8,
+     "gpu_util": 86.0,
+     "vram_mb": 7939.0,
+     "ws_mb": 1300.96484375,
+     "private_mb": 3773.19140625,
+     "cpu_s": 46.609375
+    },
+    {
+     "t": 20.2,
+     "gpu_util": 85.0,
+     "vram_mb": 7928.0,
+     "ws_mb": 1302.0390625,
+     "private_mb": 3773.44140625,
+     "cpu_s": 49.609375
+    },
+    {
+     "t": 21.5,
+     "gpu_util": 69.0,
+     "vram_mb": 7965.0,
+     "ws_mb": 1302.8671875,
+     "private_mb": 3776.0703125,
+     "cpu_s": 53.0625
+    },
+    {
+     "t": 22.8,
+     "gpu_util": 90.0,
+     "vram_mb": 8029.0,
+     "ws_mb": 1317.53515625,
+     "private_mb": 3862.5859375,
+     "cpu_s": 56.65625
+    },
+    {
+     "t": 24.2,
+     "gpu_util": 91.0,
+     "vram_mb": 8023.0,
+     "ws_mb": 1320.2421875,
+     "private_mb": 3863.640625,
+     "cpu_s": 61.15625
+    },
+    {
+     "t": 25.5,
+     "gpu_util": 89.0,
+     "vram_mb": 8019.0,
+     "ws_mb": 1320.72265625,
+     "private_mb": 3863.90234375,
+     "cpu_s": 63.625
+    },
+    {
+     "t": 26.8,
+     "gpu_util": 90.0,
+     "vram_mb": 7970.0,
+     "ws_mb": 1323.2890625,
+     "private_mb": 3863.90234375,
+     "cpu_s": 66.890625
+    },
+    {
+     "t": 28.2,
+     "gpu_util": 90.0,
+     "vram_mb": 8045.0,
+     "ws_mb": 1323.46484375,
+     "private_mb": 3864.03125,
+     "cpu_s": 69.90625
+    },
+    {
+     "t": 29.5,
+     "gpu_util": 89.0,
+     "vram_mb": 8046.0,
+     "ws_mb": 1325.171875,
+     "private_mb": 3865.46875,
+     "cpu_s": 73.671875
+    },
+    {
+     "t": 30.8,
+     "gpu_util": 92.0,
+     "vram_mb": 8059.0,
+     "ws_mb": 1325.36328125,
+     "private_mb": 3864.8671875,
+     "cpu_s": 77.375
+    },
+    {
+     "t": 32.2,
+     "gpu_util": 89.0,
+     "vram_mb": 8023.0,
+     "ws_mb": 1312.21484375,
+     "private_mb": 3854.52734375,
+     "cpu_s": 80.6875
+    },
+    {
+     "t": 33.5,
+     "gpu_util": 91.0,
+     "vram_mb": 8016.0,
+     "ws_mb": 1310.37890625,
+     "private_mb": 3847.71875,
+     "cpu_s": 83.484375
+    },
+    {
+     "t": 34.8,
+     "gpu_util": 90.0,
+     "vram_mb": 8015.0,
+     "ws_mb": 1310.96484375,
+     "private_mb": 3847.85546875,
+     "cpu_s": 87.625
+    },
+    {
+     "t": 36.2,
+     "gpu_util": 92.0,
+     "vram_mb": 7992.0,
+     "ws_mb": 1311.7890625,
+     "private_mb": 3843.29296875,
+     "cpu_s": 91.40625
+    },
+    {
+     "t": 37.5,
+     "gpu_util": 91.0,
+     "vram_mb": 7975.0,
+     "ws_mb": 1312.70703125,
+     "private_mb": 3850.73046875,
+     "cpu_s": 94.296875
+    },
+    {
+     "t": 38.8,
+     "gpu_util": 94.0,
+     "vram_mb": 7970.0,
+     "ws_mb": 1314.203125,
+     "private_mb": 3851.16796875,
+     "cpu_s": 96.84375
+    },
+    {
+     "t": 40.1,
+     "gpu_util": 90.0,
+     "vram_mb": 7971.0,
+     "ws_mb": 1315.15625,
+     "private_mb": 3851.41796875,
+     "cpu_s": 100.390625
+    },
+    {
+     "t": 41.5,
+     "gpu_util": 87.0,
+     "vram_mb": 7974.0,
+     "ws_mb": 1315.09375,
+     "private_mb": 3852.5234375,
+     "cpu_s": 103.6875
+    },
+    {
+     "t": 42.8,
+     "gpu_util": 88.0,
+     "vram_mb": 7973.0,
+     "ws_mb": 1333.375,
+     "private_mb": 3875.60546875,
+     "cpu_s": 106.921875
+    },
+    {
+     "t": 44.1,
+     "gpu_util": 86.0,
+     "vram_mb": 7973.0,
+     "ws_mb": 1333.59375,
+     "private_mb": 3875.48046875,
+     "cpu_s": 109.359375
+    },
+    {
+     "t": 45.4,
+     "gpu_util": 93.0,
+     "vram_mb": 7975.0,
+     "ws_mb": 1334.546875,
+     "private_mb": 3873.6640625,
+     "cpu_s": 112.59375
+    },
+    {
+     "t": 46.8,
+     "gpu_util": 88.0,
+     "vram_mb": 7959.0,
+     "ws_mb": 1336.50390625,
+     "private_mb": 3873.9765625,
+     "cpu_s": 115.859375
+    },
+    {
+     "t": 48.1,
+     "gpu_util": 86.0,
+     "vram_mb": 7994.0,
+     "ws_mb": 1336.52734375,
+     "private_mb": 3873.9140625,
+     "cpu_s": 119.09375
+    },
+    {
+     "t": 49.5,
+     "gpu_util": 84.0,
+     "vram_mb": 8008.0,
+     "ws_mb": 1336.68359375,
+     "private_mb": 3873.9765625,
+     "cpu_s": 122.4375
+    },
+    {
+     "t": 50.8,
+     "gpu_util": 86.0,
+     "vram_mb": 8012.0,
+     "ws_mb": 1338.89453125,
+     "private_mb": 3874.54296875,
+     "cpu_s": 125.109375
+    },
+    {
+     "t": 52.1,
+     "gpu_util": 87.0,
+     "vram_mb": 8010.0,
+     "ws_mb": 1350.328125,
+     "private_mb": 3890.37109375,
+     "cpu_s": 128.375
+    },
+    {
+     "t": 53.5,
+     "gpu_util": 84.0,
+     "vram_mb": 7999.0,
+     "ws_mb": 1353.18359375,
+     "private_mb": 3890.8125,
+     "cpu_s": 132.1875
+    },
+    {
+     "t": 54.8,
+     "gpu_util": 86.0,
+     "vram_mb": 7991.0,
+     "ws_mb": 1354.7578125,
+     "private_mb": 3892.1875,
+     "cpu_s": 135.640625
+    },
+    {
+     "t": 56.1,
+     "gpu_util": 84.0,
+     "vram_mb": 7977.0,
+     "ws_mb": 1355.25390625,
+     "private_mb": 3891.8125,
+     "cpu_s": 139.875
+    },
+    {
+     "t": 57.5,
+     "gpu_util": 85.0,
+     "vram_mb": 7975.0,
+     "ws_mb": 1355.578125,
+     "private_mb": 3892.0,
+     "cpu_s": 142.671875
+    },
+    {
+     "t": 58.8,
+     "gpu_util": 77.0,
+     "vram_mb": 7957.0,
+     "ws_mb": 1356.359375,
+     "private_mb": 3891.0625,
+     "cpu_s": 145.453125
+    },
+    {
+     "t": 60.1,
+     "gpu_util": 85.0,
+     "vram_mb": 7934.0,
+     "ws_mb": 1357.234375,
+     "private_mb": 3901.3125,
+     "cpu_s": 149.25
+    },
+    {
+     "t": 61.4,
+     "gpu_util": 67.0,
+     "vram_mb": 7969.0,
+     "ws_mb": 1358.72265625,
+     "private_mb": 3901.625,
+     "cpu_s": 153.171875
+    },
+    {
+     "t": 62.8,
+     "gpu_util": 90.0,
+     "vram_mb": 8037.0,
+     "ws_mb": 1403.125,
+     "private_mb": 4018.9609375,
+     "cpu_s": 157.765625
+    },
+    {
+     "t": 64.1,
+     "gpu_util": 95.0,
+     "vram_mb": 8037.0,
+     "ws_mb": 1404.73046875,
+     "private_mb": 4019.9609375,
+     "cpu_s": 161.359375
+    },
+    {
+     "t": 65.5,
+     "gpu_util": 91.0,
+     "vram_mb": 8026.0,
+     "ws_mb": 1392.8125,
+     "private_mb": 3997.6875,
+     "cpu_s": 165.0
+    },
+    {
+     "t": 66.8,
+     "gpu_util": 96.0,
+     "vram_mb": 8013.0,
+     "ws_mb": 1392.59375,
+     "private_mb": 3996.5,
+     "cpu_s": 168.1875
+    },
+    {
+     "t": 68.2,
+     "gpu_util": 93.0,
+     "vram_mb": 7999.0,
+     "ws_mb": 1394.30859375,
+     "private_mb": 3997.25,
+     "cpu_s": 170.671875
+    },
+    {
+     "t": 69.5,
+     "gpu_util": 93.0,
+     "vram_mb": 7999.0,
+     "ws_mb": 1394.69921875,
+     "private_mb": 3997.625,
+     "cpu_s": 174.15625
+    },
+    {
+     "t": 70.8,
+     "gpu_util": 94.0,
+     "vram_mb": 8038.0,
+     "ws_mb": 1395.2109375,
+     "private_mb": 3997.63671875,
+     "cpu_s": 177.671875
+    },
+    {
+     "t": 72.1,
+     "gpu_util": 88.0,
+     "vram_mb": 8060.0,
+     "ws_mb": 1351.19140625,
+     "private_mb": 3957.81640625,
+     "cpu_s": 181.1875
+    },
+    {
+     "t": 73.5,
+     "gpu_util": 79.0,
+     "vram_mb": 7998.0,
+     "ws_mb": 1353.8671875,
+     "private_mb": 3957.0859375,
+     "cpu_s": 184.28125
+    },
+    {
+     "t": 74.8,
+     "gpu_util": 83.0,
+     "vram_mb": 7998.0,
+     "ws_mb": 1372.04296875,
+     "private_mb": 3979.38671875,
+     "cpu_s": 187.53125
+    },
+    {
+     "t": 76.1,
+     "gpu_util": 83.0,
+     "vram_mb": 7993.0,
+     "ws_mb": 1371.76953125,
+     "private_mb": 3969.80859375,
+     "cpu_s": 190.828125
+    },
+    {
+     "t": 77.4,
+     "gpu_util": 88.0,
+     "vram_mb": 7991.0,
+     "ws_mb": 1371.98828125,
+     "private_mb": 3960.18359375,
+     "cpu_s": 194.25
+    },
+    {
+     "t": 78.7,
+     "gpu_util": 83.0,
+     "vram_mb": 7991.0,
+     "ws_mb": 1363.69921875,
+     "private_mb": 3942.78125,
+     "cpu_s": 197.453125
+    },
+    {
+     "t": 80.1,
+     "gpu_util": 85.0,
+     "vram_mb": 7988.0,
+     "ws_mb": 1365.1953125,
+     "private_mb": 3943.15625,
+     "cpu_s": 201.09375
+    },
+    {
+     "t": 81.4,
+     "gpu_util": 71.0,
+     "vram_mb": 8024.0,
+     "ws_mb": 1365.8203125,
+     "private_mb": 3945.609375,
+     "cpu_s": 204.390625
+    },
+    {
+     "t": 82.7,
+     "gpu_util": 82.0,
+     "vram_mb": 8027.0,
+     "ws_mb": 1365.92578125,
+     "private_mb": 3945.671875,
+     "cpu_s": 208.265625
+    },
+    {
+     "t": 84.0,
+     "gpu_util": 82.0,
+     "vram_mb": 8028.0,
+     "ws_mb": 1366.3359375,
+     "private_mb": 3946.046875,
+     "cpu_s": 211.40625
+    },
+    {
+     "t": 85.4,
+     "gpu_util": 83.0,
+     "vram_mb": 8031.0,
+     "ws_mb": 1366.15625,
+     "private_mb": 3945.859375,
+     "cpu_s": 214.984375
+    },
+    {
+     "t": 86.7,
+     "gpu_util": 78.0,
+     "vram_mb": 8029.0,
+     "ws_mb": 1366.65625,
+     "private_mb": 3945.1640625,
+     "cpu_s": 217.375
+    }
+   ]
+  },
+  "40@1440p": {
+   "heroes": 40,
+   "groups": 8,
+   "enemies": 18,
+   "resolution": "2560x1440",
+   "fullscreen": false,
+   "gpu": "NVIDIA GeForce RTX 5080",
+   "gpu_api": "Direct3D12",
+   "vram_mb": 15977,
+   "cpu": "AMD Ryzen 7 9850X3D 8-Core Processor",
+   "cores": 16,
+   "ram_mb": 31891,
+   "unity": "6000.6.12f1",
+   "development": true,
+   "quality": "PC",
+   "fights": 19,
+   "wins": 19,
+   "sim_ms_per_frame": 0.073,
+   "sim_steps": 88940,
+   "sim_ms_per_step": 0.014,
+   "phases": {
+    "gameplay": {
+     "frames": 13376,
+     "frametime_ms": 3.589,
+     "fps": 278.65,
+     "fps_1pct_low": 107.291,
+     "frametime_p99_ms": 9.32,
+     "cpu_main_ms": 2.025,
+     "cpu_render_ms": 0.61,
+     "gpu_ms": 2.723,
+     "timing_samples_valid": 11752,
+     "draw_calls": 1197.655,
+     "setpass": 178.35,
+     "batches": 0,
+     "triangles": 15073536.763,
+     "shadow_casters": 825.69,
+     "mem_total": 3638.246,
+     "mem_system": 1368.527,
+     "mem_gfx": 2914.167,
+     "mem_gc": 38.496,
+     "anim_ms": 0.145,
+     "anim_begin_ms": 0.115,
+     "render_ms": 0.978
+    },
+    "strategic": {
+     "frames": 3154,
+     "frametime_ms": 3.805,
+     "fps": 262.823,
+     "fps_1pct_low": 110.311,
+     "frametime_p99_ms": 9.065,
+     "cpu_main_ms": 2.15,
+     "cpu_render_ms": 0.686,
+     "gpu_ms": 3.364,
+     "timing_samples_valid": 2812,
+     "draw_calls": 1813.064,
+     "setpass": 202.567,
+     "batches": 0,
+     "triangles": 13111538.122,
+     "shadow_casters": 703.445,
+     "mem_total": 3735.099,
+     "mem_system": 1424.059,
+     "mem_gfx": 3002.174,
+     "mem_gc": 43.582,
+     "anim_ms": 0.138,
+     "anim_begin_ms": 0.114,
+     "render_ms": 1.095
+    },
+    "no_shadows": {
+     "frames": 5235,
+     "frametime_ms": 2.866,
+     "fps": 348.942,
+     "fps_1pct_low": 127.95,
+     "frametime_p99_ms": 7.816,
+     "cpu_main_ms": 1.835,
+     "cpu_render_ms": 0.498,
+     "gpu_ms": 2.216,
+     "timing_samples_valid": 4884,
+     "draw_calls": 412.007,
+     "setpass": 186.242,
+     "batches": 0,
+     "triangles": 3127012.837,
+     "shadow_casters": 0.145,
+     "mem_total": 3695.287,
+     "mem_system": 1426.984,
+     "mem_gfx": 2950.839,
+     "mem_gc": 52.402,
+     "anim_ms": 0.13,
+     "anim_begin_ms": 0.112,
+     "render_ms": 0.832
+    }
+   },
+   "wall_s": 75.004,
+   "external": {
+    "gpu_util_avg": 85.5,
+    "vram_used_mb_max": 8322.0,
+    "vram_idle_mb": 5793.0,
+    "vram_game_mb": 2529.0,
+    "working_set_mb_max": 1426.0,
+    "private_mb_start": 3939.0,
+    "private_mb_end": 4134.0,
+    "cpu_cores_busy": 2.64,
+    "note": "nvidia-smi (cała karta, VRAM gry = maks. podczas pomiaru − przed startem) i licznik procesu Windows"
+   },
+   "external_series": [
+    {
+     "t": 1.3,
+     "gpu_util": 17.0,
+     "vram_mb": 6703.0,
+     "ws_mb": 827.73046875,
+     "private_mb": 2215.75,
+     "cpu_s": 1.671875
+    },
+    {
+     "t": 2.6,
+     "gpu_util": 21.0,
+     "vram_mb": 7528.0,
+     "ws_mb": 855.52734375,
+     "private_mb": 2711.8125,
+     "cpu_s": 2.875
+    },
+    {
+     "t": 3.9,
+     "gpu_util": 5.0,
+     "vram_mb": 7718.0,
+     "ws_mb": 1106.68359375,
+     "private_mb": 3647.015625,
+     "cpu_s": 4.140625
+    },
+    {
+     "t": 5.3,
+     "gpu_util": 85.0,
+     "vram_mb": 8123.0,
+     "ws_mb": 1293.39453125,
+     "private_mb": 3912.2890625,
+     "cpu_s": 8.40625
+    },
+    {
+     "t": 6.6,
+     "gpu_util": 85.0,
+     "vram_mb": 8053.0,
+     "ws_mb": 1295.8984375,
+     "private_mb": 3912.3125,
+     "cpu_s": 13.484375
+    },
+    {
+     "t": 8.0,
+     "gpu_util": 87.0,
+     "vram_mb": 8020.0,
+     "ws_mb": 1297.47265625,
+     "private_mb": 3912.70703125,
+     "cpu_s": 17.8125
+    },
+    {
+     "t": 9.3,
+     "gpu_util": 83.0,
+     "vram_mb": 8001.0,
+     "ws_mb": 1297.9296875,
+     "private_mb": 3910.21875,
+     "cpu_s": 21.71875
+    },
+    {
+     "t": 10.6,
+     "gpu_util": 84.0,
+     "vram_mb": 8046.0,
+     "ws_mb": 1298.77734375,
+     "private_mb": 3911.66796875,
+     "cpu_s": 25.34375
+    },
+    {
+     "t": 12.0,
+     "gpu_util": 87.0,
+     "vram_mb": 8043.0,
+     "ws_mb": 1313.82421875,
+     "private_mb": 3932.3046875,
+     "cpu_s": 29.5
+    },
+    {
+     "t": 13.3,
+     "gpu_util": 77.0,
+     "vram_mb": 8015.0,
+     "ws_mb": 1319.41015625,
+     "private_mb": 3938.4375,
+     "cpu_s": 33.09375
+    },
+    {
+     "t": 14.6,
+     "gpu_util": 85.0,
+     "vram_mb": 8013.0,
+     "ws_mb": 1320.65625,
+     "private_mb": 3938.50390625,
+     "cpu_s": 35.734375
+    },
+    {
+     "t": 15.9,
+     "gpu_util": 86.0,
+     "vram_mb": 8007.0,
+     "ws_mb": 1322.64453125,
+     "private_mb": 3939.34765625,
+     "cpu_s": 39.3125
+    },
+    {
+     "t": 17.3,
+     "gpu_util": 85.0,
+     "vram_mb": 8007.0,
+     "ws_mb": 1323.34765625,
+     "private_mb": 3939.484375,
+     "cpu_s": 42.671875
+    },
+    {
+     "t": 18.6,
+     "gpu_util": 83.0,
+     "vram_mb": 8006.0,
+     "ws_mb": 1323.77734375,
+     "private_mb": 3932.47265625,
+     "cpu_s": 46.21875
+    },
+    {
+     "t": 19.9,
+     "gpu_util": 86.0,
+     "vram_mb": 8004.0,
+     "ws_mb": 1325.25390625,
+     "private_mb": 3940.8515625,
+     "cpu_s": 48.84375
+    },
+    {
+     "t": 21.3,
+     "gpu_util": 81.0,
+     "vram_mb": 7994.0,
+     "ws_mb": 1327.12890625,
+     "private_mb": 3944.859375,
+     "cpu_s": 52.90625
+    },
+    {
+     "t": 22.6,
+     "gpu_util": 94.0,
+     "vram_mb": 8128.0,
+     "ws_mb": 1348.4609375,
+     "private_mb": 4039.30078125,
+     "cpu_s": 55.671875
+    },
+    {
+     "t": 23.9,
+     "gpu_util": 88.0,
+     "vram_mb": 8133.0,
+     "ws_mb": 1349.15625,
+     "private_mb": 4039.4296875,
+     "cpu_s": 59.03125
+    },
+    {
+     "t": 25.2,
+     "gpu_util": 86.0,
+     "vram_mb": 8133.0,
+     "ws_mb": 1349.1953125,
+     "private_mb": 4039.2421875,
+     "cpu_s": 62.46875
+    },
+    {
+     "t": 26.6,
+     "gpu_util": 89.0,
+     "vram_mb": 8127.0,
+     "ws_mb": 1350.703125,
+     "private_mb": 4039.6796875,
+     "cpu_s": 66.828125
+    },
+    {
+     "t": 27.9,
+     "gpu_util": 82.0,
+     "vram_mb": 8097.0,
+     "ws_mb": 1351.1328125,
+     "private_mb": 4039.3671875,
+     "cpu_s": 69.640625
+    },
+    {
+     "t": 29.2,
+     "gpu_util": 89.0,
+     "vram_mb": 8100.0,
+     "ws_mb": 1353.09375,
+     "private_mb": 4041.265625,
+     "cpu_s": 72.640625
+    },
+    {
+     "t": 30.6,
+     "gpu_util": 95.0,
+     "vram_mb": 8102.0,
+     "ws_mb": 1354.03515625,
+     "private_mb": 4041.5390625,
+     "cpu_s": 76.0625
+    },
+    {
+     "t": 31.9,
+     "gpu_util": 88.0,
+     "vram_mb": 8102.0,
+     "ws_mb": 1354.8671875,
+     "private_mb": 4041.7421875,
+     "cpu_s": 80.03125
+    },
+    {
+     "t": 33.2,
+     "gpu_util": 87.0,
+     "vram_mb": 8087.0,
+     "ws_mb": 1340.12109375,
+     "private_mb": 4026.84375,
+     "cpu_s": 82.890625
+    },
+    {
+     "t": 34.6,
+     "gpu_util": 87.0,
+     "vram_mb": 8074.0,
+     "ws_mb": 1341.54296875,
+     "private_mb": 4028.11328125,
+     "cpu_s": 86.703125
+    },
+    {
+     "t": 35.9,
+     "gpu_util": 89.0,
+     "vram_mb": 8074.0,
+     "ws_mb": 1341.88671875,
+     "private_mb": 4021.67578125,
+     "cpu_s": 90.3125
+    },
+    {
+     "t": 37.2,
+     "gpu_util": 89.0,
+     "vram_mb": 8074.0,
+     "ws_mb": 1342.30859375,
+     "private_mb": 4022.5625,
+     "cpu_s": 93.390625
+    },
+    {
+     "t": 38.6,
+     "gpu_util": 84.0,
+     "vram_mb": 8072.0,
+     "ws_mb": 1344.609375,
+     "private_mb": 4024.625,
+     "cpu_s": 96.0
+    },
+    {
+     "t": 39.9,
+     "gpu_util": 89.0,
+     "vram_mb": 8099.0,
+     "ws_mb": 1344.97265625,
+     "private_mb": 4024.25,
+     "cpu_s": 100.15625
+    },
+    {
+     "t": 41.2,
+     "gpu_util": 82.0,
+     "vram_mb": 8102.0,
+     "ws_mb": 1348.359375,
+     "private_mb": 4037.56640625,
+     "cpu_s": 103.609375
+    },
+    {
+     "t": 42.6,
+     "gpu_util": 86.0,
+     "vram_mb": 8100.0,
+     "ws_mb": 1348.1484375,
+     "private_mb": 4037.00390625,
+     "cpu_s": 106.234375
+    },
+    {
+     "t": 43.9,
+     "gpu_util": 82.0,
+     "vram_mb": 8132.0,
+     "ws_mb": 1348.52734375,
+     "private_mb": 4036.75,
+     "cpu_s": 109.515625
+    },
+    {
+     "t": 45.2,
+     "gpu_util": 87.0,
+     "vram_mb": 8122.0,
+     "ws_mb": 1348.12109375,
+     "private_mb": 4032.05859375,
+     "cpu_s": 113.0625
+    },
+    {
+     "t": 46.6,
+     "gpu_util": 84.0,
+     "vram_mb": 8122.0,
+     "ws_mb": 1348.39453125,
+     "private_mb": 4032.18359375,
+     "cpu_s": 116.3125
+    },
+    {
+     "t": 47.9,
+     "gpu_util": 80.0,
+     "vram_mb": 8118.0,
+     "ws_mb": 1348.52734375,
+     "private_mb": 4032.30859375,
+     "cpu_s": 119.296875
+    },
+    {
+     "t": 49.3,
+     "gpu_util": 84.0,
+     "vram_mb": 8107.0,
+     "ws_mb": 1350.1875,
+     "private_mb": 4032.25390625,
+     "cpu_s": 122.609375
+    },
+    {
+     "t": 50.6,
+     "gpu_util": 84.0,
+     "vram_mb": 8102.0,
+     "ws_mb": 1350.1640625,
+     "private_mb": 4032.06640625,
+     "cpu_s": 126.1875
+    },
+    {
+     "t": 51.9,
+     "gpu_util": 85.0,
+     "vram_mb": 8068.0,
+     "ws_mb": 1361.51953125,
+     "private_mb": 4048.91015625,
+     "cpu_s": 129.875
+    },
+    {
+     "t": 53.3,
+     "gpu_util": 90.0,
+     "vram_mb": 8121.0,
+     "ws_mb": 1364.66796875,
+     "private_mb": 4049.890625,
+     "cpu_s": 132.984375
+    },
+    {
+     "t": 54.6,
+     "gpu_util": 89.0,
+     "vram_mb": 8077.0,
+     "ws_mb": 1366.34765625,
+     "private_mb": 4050.59765625,
+     "cpu_s": 137.046875
+    },
+    {
+     "t": 55.9,
+     "gpu_util": 86.0,
+     "vram_mb": 8078.0,
+     "ws_mb": 1366.91015625,
+     "private_mb": 4051.25,
+     "cpu_s": 140.578125
+    },
+    {
+     "t": 57.3,
+     "gpu_util": 82.0,
+     "vram_mb": 8074.0,
+     "ws_mb": 1367.62890625,
+     "private_mb": 4050.3125,
+     "cpu_s": 144.546875
+    },
+    {
+     "t": 58.6,
+     "gpu_util": 82.0,
+     "vram_mb": 8074.0,
+     "ws_mb": 1368.12109375,
+     "private_mb": 4050.0625,
+     "cpu_s": 149.34375
+    },
+    {
+     "t": 60.0,
+     "gpu_util": 83.0,
+     "vram_mb": 8084.0,
+     "ws_mb": 1368.4453125,
+     "private_mb": 4050.1875,
+     "cpu_s": 153.328125
+    },
+    {
+     "t": 61.3,
+     "gpu_util": 71.0,
+     "vram_mb": 8075.0,
+     "ws_mb": 1373.49609375,
+     "private_mb": 4049.96484375,
+     "cpu_s": 157.03125
+    },
+    {
+     "t": 62.6,
+     "gpu_util": 93.0,
+     "vram_mb": 8143.0,
+     "ws_mb": 1415.63671875,
+     "private_mb": 4167.1328125,
+     "cpu_s": 161.265625
+    },
+    {
+     "t": 64.0,
+     "gpu_util": 95.0,
+     "vram_mb": 8125.0,
+     "ws_mb": 1418.22265625,
+     "private_mb": 4168.7578125,
+     "cpu_s": 165.171875
+    },
+    {
+     "t": 65.3,
+     "gpu_util": 91.0,
+     "vram_mb": 8122.0,
+     "ws_mb": 1419.17578125,
+     "private_mb": 4168.203125,
+     "cpu_s": 168.53125
+    },
+    {
+     "t": 66.6,
+     "gpu_util": 91.0,
+     "vram_mb": 8163.0,
+     "ws_mb": 1419.140625,
+     "private_mb": 4167.890625,
+     "cpu_s": 172.671875
+    },
+    {
+     "t": 68.0,
+     "gpu_util": 91.0,
+     "vram_mb": 8163.0,
+     "ws_mb": 1420.28515625,
+     "private_mb": 4164.59375,
+     "cpu_s": 177.875
+    },
+    {
+     "t": 69.3,
+     "gpu_util": 78.0,
+     "vram_mb": 8191.0,
+     "ws_mb": 1422.24609375,
+     "private_mb": 4165.859375,
+     "cpu_s": 181.359375
+    },
+    {
+     "t": 70.6,
+     "gpu_util": 91.0,
+     "vram_mb": 8191.0,
+     "ws_mb": 1422.76171875,
+     "private_mb": 4166.171875,
+     "cpu_s": 185.1875
+    },
+    {
+     "t": 71.9,
+     "gpu_util": 86.0,
+     "vram_mb": 8139.0,
+     "ws_mb": 1426.44921875,
+     "private_mb": 4170.140625,
+     "cpu_s": 187.796875
+    },
+    {
+     "t": 73.3,
+     "gpu_util": 80.0,
+     "vram_mb": 8123.0,
+     "ws_mb": 1381.12890625,
+     "private_mb": 4125.48046875,
+     "cpu_s": 190.984375
+    },
+    {
+     "t": 74.6,
+     "gpu_util": 86.0,
+     "vram_mb": 8120.0,
+     "ws_mb": 1403.60546875,
+     "private_mb": 4152.515625,
+     "cpu_s": 194.078125
+    },
+    {
+     "t": 75.9,
+     "gpu_util": 82.0,
+     "vram_mb": 8120.0,
+     "ws_mb": 1399.29296875,
+     "private_mb": 4133.203125,
+     "cpu_s": 197.328125
+    },
+    {
+     "t": 77.2,
+     "gpu_util": 88.0,
+     "vram_mb": 8109.0,
+     "ws_mb": 1404.5546875,
+     "private_mb": 4140.59765625,
+     "cpu_s": 200.484375
+    },
+    {
+     "t": 78.5,
+     "gpu_util": 82.0,
+     "vram_mb": 8101.0,
+     "ws_mb": 1397.96484375,
+     "private_mb": 4118.08203125,
+     "cpu_s": 204.390625
+    },
+    {
+     "t": 79.9,
+     "gpu_util": 82.0,
+     "vram_mb": 8102.0,
+     "ws_mb": 1398.0234375,
+     "private_mb": 4118.01953125,
+     "cpu_s": 207.828125
+    },
+    {
+     "t": 81.2,
+     "gpu_util": 71.0,
+     "vram_mb": 8100.0,
+     "ws_mb": 1405.3359375,
+     "private_mb": 4135.39453125,
+     "cpu_s": 212.25
+    },
+    {
+     "t": 82.6,
+     "gpu_util": 81.0,
+     "vram_mb": 8149.0,
+     "ws_mb": 1405.47265625,
+     "private_mb": 4135.45703125,
+     "cpu_s": 216.328125
+    },
+    {
+     "t": 83.9,
+     "gpu_util": 85.0,
+     "vram_mb": 8307.0,
+     "ws_mb": 1405.5078125,
+     "private_mb": 4135.45703125,
+     "cpu_s": 219.234375
+    },
+    {
+     "t": 85.2,
+     "gpu_util": 81.0,
+     "vram_mb": 8322.0,
+     "ws_mb": 1406.12109375,
+     "private_mb": 4136.01953125,
+     "cpu_s": 221.96875
+    },
+    {
+     "t": 86.5,
+     "gpu_util": 90.0,
+     "vram_mb": 8302.0,
+     "ws_mb": 1405.67578125,
+     "private_mb": 4134.45703125,
+     "cpu_s": 225.515625
+    }
+   ]
+  }
+ },
+ "build_log": [
+  "result: Succeeded 18s 1640 MB errors 0 warnings 2 → .local/builds/U09_CP029\\DungeonSovereign.exe"
+ ],
+ "build_s": 20,
+ "build_size_mb": 1640
+}

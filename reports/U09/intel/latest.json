@@ -1,120 +1,153 @@
 {
-  "checkpoint": "CP028",
-  "previous": "CP027",
+  "checkpoint": "CP029",
+  "previous": "CP028",
   "date": "2026-12-15",
-  "title": "Żywy świat bohaterów, trudności i ekonomia Władcy, fantasy HUD, build Windows z pomiarem",
-  "goal": "Dyrektywa CLAUDE MAIN PRODUCTION (GAMEPLAY & WORLD FACTORY) · CP028 Gameplay & Balance: balans trudności, ekonomia lorda, większa populacja, prawdziwe formowanie drużyn, wybór lochu według reputacji i łupu, pierwszy funkcjonalny HUD, build Windows i wydajność.",
+  "title": "Krytyczna naprawa grafiki świata: z-fighting, okluzja schodów, stabilne tekstury, AA, światło",
+  "goal": "GD REVIEW CP028 → CP029 — CRITICAL WORLD GRAPHICS FIX: usunąć migotanie (z-fighting) przez rzeczywiste przyczyny, przepisać OcclusionFader semantycznie z histerezą, porównać AA/Render Scale, ograniczyć niebieskie światło i prześwietlenia, sala modelowa, nowy pomiar wydajności.",
   "highlights": [
-    "[Claude] HeroWorld: 120 bohaterów z rasą, płcią, klasą/specjalizacją, poziomem, umiejętnością gracza (Nowicjusz/Regularny/Weteran), celami, wiedzą, relacjami, gildiami i dwiema frakcjami. Świat żyje poza ekranem: kolejki, drużyny 5-osobowe (tank, uzdrowiciel, 3 DPS), runy gildyjne, ponowienia po porażce, blokady tygodniowe.",
-    "[Claude] Bohaterowie wybierają loch (gracza lub jeden z 2 konkurencyjnych) według szansy, łupu (BiS, ulepszenia), prestiżu, reputacji i własnej opinii; drużyna z kiepskimi szansami się rozwiązuje.",
-    "[Claude] Trudności Normal / Heroic / Mythic + osobna warstwa Mythic+ (klucze, afiksy tygodniowe, limit czasu) z bramkami odblokowania; trudność zmienia HP, siłę, tempo i czasy rzucania bossów oraz enrage, a łup ma wyższe wersje tych samych przedmiotów.",
-    "[Claude] Balans: wynik zależy od ekwipunku, umiejętności, wiedzy i mechanik – Normal 70–100%, Heroic przy ilvl 14: 10–90% zależnie od gracza, Mythic przy ilvl 18: 0–100% zależnie od gracza i wiedzy. Dwa poziomy symulacji zgodne: średnio 84% vs 81% przejść, 1,18 vs 1,20 wipe.",
-    "[Claude] Ekonomia Władcy: dusze (esencja odwiedzających, dusze poległych) − utrzymanie − koszt wydanego łupu; reputacja z jakości wyzwania. W sezonie 28 dni plan zrównoważony i silni bossowie dają najwięcej dusz (≈500), bierny 360 przy 8% ruchu, rzeźnik kończy na −218 i traci odwiedzających.",
-    "[Claude] Pierwszy funkcjonalny fantasy HUD (własny język wizualny: obsydian + postarzany brąz) podpięty pod CombatSim, plan Władcy i żywy świat.",
-    "[Claude] Build Windows (development, 1920×1080): 5 bohaterów: 569 FPS (1% low 160), CPU 1.59 ms, GPU 0.86 ms, 1160 draw, 7.1 M tri · 20 bohaterów: 449 FPS (1% low 141), CPU 1.86 ms, GPU 1.11 ms, 1096 draw, 12.3 M tri · 40 bohaterów: 416 FPS (1% low 136), CPU 2.06 ms, GPU 1.11 ms, 1210 draw, 15.1 M tri. Sesja 10 min, 40 bohaterów: 439 FPS, 1% low 134, 168 walk, pamięć stabilna.",
-    "[Codex] U09-CF CP003 (osobny klon i raport CODEX): bazy orka 2,20 m i trollki 2,40 m z Meshy (92 kredyty), osobne oczy, LOD, próba ruchu i potyczka 5 bohaterów w CombatSim/EncounterView z CP027. Niezintegrowane na main – czeka na decyzję i poprawki Codexa."
+    "[Claude] Z-fighting usunięty u źródła, nie antyaliasingiem: audyt trójkątów całej nekropolii znalazł 2171 par współpłaszczyznowych powierzchni (3366 m²) – filary mostu w pokładzie, posadzki 5–10 mm nad fundamentami, podesty w biegach schodów, nachodzące moduły ścian, balustrad i filarów, zdublowany łańcuch. Po deterministycznej naprawie: 98 par (61 m², −98%); posadzki, schody i mosty czyste (pozostały tylko przenikające się sklepienia ukrywane nad drużyną).",
+    "[Claude] Druga przyczyna migotania tekstur: mapy normalnych kitu NecroKit (.jpg) importowane jako sRGB „Default” (kontrakt importu rozpoznawał tylko *_Normal.png), mapy metal/gładkość w sRGB, anizotropia wymuszona na 4. Naprawiony kontrakt importu: 218 tekstur, 84 mapy normalnych liniowo, anizotropia 16 na posadzkach.",
+    "[Claude] OcclusionFader przepisany: klasy semantyczne (FLOOR/STAIRS/WALKABLE_PLATFORM/BRIDGE zawsze widoczne; WALL/ROOF/CEILING ukrywane; PILLAR warunkowo; DECORATION tylko przy rzeczywistej okluzji), komponent OcclusionClass do ręcznego nadpisania, histereza przestrzenna i czasowa, wygładzona wysokość podłogi. CP028 chował całe biegi schodów (płaska plama) – teraz schody widać w obu kierunkach.",
+    "[Claude] Porównanie AA na tej samej kamerze w 1080p i 1440p: Off, FXAA, SMAA, MSAA 4×, TAA, SMAA ×1,25/×1,5, TAA ×1,25. Wybór: SMAA High przy Render Scale 1,5 (GraphicsProfile w kamerze gry, bez zmiany wspólnego assetu URP). TAA najbardziej miękkie i z drganiem jittera, MSAA wygładza tylko geometrię.",
+    "[Claude] Światło: −0,25 EV, bloom ×0,55, 63 światła architektury i 47 świateł efektów odbarwione, ambient i mgła neutralniejsze; Wielka Hala prześwietlona od nowa (neutralny wypełniacz, ciepłe płomienie, chłodne akcenty dusz).",
+    "[Claude] Nowy pomiar buildu Windows z nowym profilem (SMAA ×1,5): 1080p – 5: 481 FPS (1% low 218), CPU 1.59 ms, GPU 1.70 ms · 20: 434 FPS (1% low 204), CPU 1.86 ms, GPU 1.68 ms · 40: 402 FPS (1% low 182), CPU 1.90 ms, GPU 1.61 ms; 1440p – 5 (1440p): 335 FPS (1% low 106), CPU 1.47 ms, GPU 2.58 ms · 20 (1440p): 315 FPS (1% low 119), CPU 1.80 ms, GPU 2.53 ms · 40 (1440p): 279 FPS (1% low 107), CPU 2.02 ms, GPU 2.72 ms.",
+    "[Codex] U09-CF CP003 (osobny klon): bazy orka i trollki – nie zintegrowane na main; warunki integracji zapisane w HANDOFF (rozdzielony ubiór, palce, powieki, test w nekropolii, akceptacja właściciela)."
   ],
   "done": [
-    "[Claude] HeroWorld.cs: WorldHero, Guild, LordEconomy, LordDomain (wizyty, przejścia, bramki odblokowań), ExpeditionRecord, dzień świata (kolejki frakcyjne, runy gildyjne, wybór lochu, wyprawa, relacje, spory o łup, wiedza dzielona w gildii, opinia o lochu)",
-    "[Claude] LordPlan: DifficultyRules (Normal/Heroic/Mythic + Mythic+ klucze 1..n, afiksy: ufortyfikowani, tyrania, pośpiech), plan „Rzeźnik”, utrzymanie planu, LordReport z księgą dusz i reputacją",
-    "[Claude] CombatSim: CombatTuning (wspólne stałe balansu), tempo/czas rzucania/enrage z trudności, pułapka trafia te same 2 ofiary na obu poziomach, wydajność uproszczonego poziomu wyrównana z przestrzennym; castTotal dla castbarów; profil czasu symulacji",
-    "[Claude] Loot: wersje przedmiotów Heroic/Mythic (+ilvl, epickie od +8), BiS po bazowym ID; PartyExpedition: ExpeditionRunner (wyprawa bez grafiki na obu poziomach), koszt łupu dla Władcy",
-    "[Claude] FantasyHud.cs + WorldSimDriver.cs (świat na wątku roboczym, migawki dla HUD), NecropolisDirector dodaje je do sceny; kamera bliżej (20 m)",
-    "[Claude] PerfHarness.cs (-dsPerf N w buildzie: grupy po 5 bohaterów walczą w salach nekropolii, kamera rozgrywki i strategiczna, faza bez cieni), tools/perf/build_perf.py pod wspólną blokadą GPU",
-    "[Claude] gpu_guard.py: wspólna blokada ciężkich zadań dla obu kopii roboczych (DUNGEON_SOVEREIGN i DS_CF_U09) + blokady lokalne; zwalnia tylko własne",
-    "[Claude] Testy: U09WorldTests (6) – drużyny z rolami i determinizm, nauka i pamięć, trudność zależna od gearu/umiejętności/mechanik, lepsze wersje łupu, ekonomia nagradza wyzwanie, bramki odblokowań",
-    "[Claude] Mr. Mak: panel projektu zaktualizowany (stan po CP028, dojrzałość AI walki/symulacji/ekonomii/trudności, roadmapa, ryzyka) – usunięta niespójność „po CP023”"
+    "[Claude] tools/unity/u09/U09RenderAudit.cs – audyt renderu: kamera, URP, światła, współpłaszczyznowe nakładanie trójkątów, duplikaty, tekstury, materiały",
+    "[Claude] tools/unity/u09/U09WorldFix.cs – Geometry (duplikaty + graf konfliktów z kolorowaniem), Separate (pary 2–12 mm do 2 cm), Overlapping (moduły w tej samej objętości), Textures, Lighting, LightingDelta, HallRelight",
+    "[Claude] Scripts/Editor/EnvironmentArtPostprocessor.cs – mapy normalnych po nazwie (dowolne rozszerzenie), mapy danych liniowe, anizotropia 16/8",
+    "[Claude] Scripts/Runtime/Cameras/OcclusionFader.cs (przepisany), OcclusionClass.cs (nowy), GraphicsProfile.cs (nowy; SMAA ×1,5, przywraca asset URP)",
+    "[Claude] Scena U09_Necropolis_World: 298 modułów odsuniętych (maks. 11,6 cm), 1 duplikat usunięty, kamera near 0,3 → 1,0 m, GraphicsProfile, nowe światło; profile postprocesu Gate/Bridge/Rotunda",
+    "[Claude] Testy: U09OcclusionTests (5) – klasyfikacja, schody i posadzki u podnóża biegu, dach i dekoracje, histereza bez mrugania, wspinaczka bez przełączania sufitu",
+    "[Claude] tools/perf/build_perf.py: --cp i --res (wiele rozdzielczości)",
+    "[Claude] Raport: saldo Meshy zweryfikowane (get_balance = 270) i zapisane w rejestrze – panel nie pokazuje już 362"
   ],
   "new_media": [
-    "CP028_HUD_KING_FIGHT_1080p.mp4 – walka z Królem Śmierci w nekropolii z nowym HUD, 1920×1080, tempo 1×, bez cięć (próba 1 i 2)",
-    "Wykresy: macierz trudności (cp028_balance_matrix.png), sezon Władcy (cp028_lord_season.png), wydajność buildu (cp028_perf_build.png)",
-    "Kadry HUD z Play Mode 1920×1080"
+    "CP029_FLICKER_BEFORE_AFTER_3840x1080.mp4 – BEFORE CP028 | AFTER CP029 obok siebie, identyczne ścieżki kamery: posadzka Wielkiej Hali, schody bramy w górę i w dół, schody sali tronowej",
+    "CP029_STAIRS_UP_DOWN_1080p.mp4 – wejście i zejście po schodach (brama i sala tronowa), fader aktywny",
+    "CP029_FLOOR_CAMERA_1080p.mp4 – ruch kamery nad posadzką i zoom 20 → 38 m",
+    "CP029_HALL_FIGHT_1x_1080p.mp4 – walka w Wielkiej Hali, tempo 1×, HUD",
+    "Rendery sali modelowej 1440p (5), plansze AA 1080p/1440p, plansze BEFORE/AFTER"
   ],
   "fixed": [
-    "Mythic był nie do przejścia, a Normal/Heroic zbyt łatwe – teraz zależą od gearu, umiejętności, wiedzy i mechanik (macierz 10 ziaren na komórkę)",
-    "Bierny Władca był najbardziej opłacalny – teraz traci ruch i reputację; rzeź też się nie opłaca",
-    "Poziom uproszczony miał więcej wipe niż przestrzenny (pułapka trafiała wszystkich, ciągłe obrażenia) – poprawione, poziomy zgodne",
-    "Test HeroesLeaveTelegraphedAreasPhysically przypisywał unik stożka do kręgu przy dłuższych walkach – dopasowanie po nazwie zdolności",
-    "Panel projektu Mr. Mak twierdził, że walka i połączony loch nie są rozpoczęte (stan CP023)"
+    "Migotanie posadzek, mostów i ścian podczas ruchu kamery (z-fighting) – geometria naprawiona u źródła",
+    "Znikające schody: fader chował biegi schodów, bo ich bryła wystawała ponad głowę drużyny",
+    "Mapy normalnych NecroKit w sRGB (zgięte normalne, migoczące odblaski), mapy MS w sRGB, anizotropia 4",
+    "Saldo Meshy w panelu projektu (362 → 270, zweryfikowane)",
+    "Nadmierna ekspozycja (+1,15…+1,3 EV) i bloom 1,3–1,9 – zredukowane"
   ],
   "temporary": [
-    "HUD to IMGUI z proceduralnymi teksturami (funkcjonalny, nie finalna grafika UI); brak ikon zdolności, portretów renderowanych z modeli i mapy świata",
-    "Konkurencyjne lochy używają tego samego układu VerticalSlice (różnią się planem Władcy, reputacją i odblokowaniami)",
-    "Pomiar wydajności: build development (liczniki renderu wymagają development); wartości release NOT RUN"
+    "Sala modelowa: Wielka Hala ma poprawione materiały (normalne), światło i stabilną geometrię, ale nadal moduły kitu NK – bez nowych trim sheets i ornamentów (PARTIAL)",
+    "Ukrywanie przez fader jest natychmiastowe (z histerezą), bez płynnego przenikania – płynne zanikanie wymaga shadera z ditheringiem",
+    "Profil postprocesu sali tronowej DSM jest w folderze prywatnym (.gitignore) – zmiana tylko lokalnie"
   ],
   "new_problems": [
-    "Wydajność: ograniczenie CPU (2,1 ms główny wątek przy 40 bohaterach). 7–15 M trójkątów i ~800 rzucających cień obiektów (cienie ≈ 800 draw calls); 1% low 136–160 FPS. Do optymalizacji w CP029: odległość/kaskady cieni, LOD monumentów, instancing.",
-    "Świat graficznie nadal słaby (ciemny, niebieskie światło, puste płaszczyzny) – CP029 World Quality",
-    "Pomiar sesji długiej (10 min) wykonano starszą wersją harnessu (średnie, czas GPU z odrzutami nieważny); w trakcie część minut nakładała się z kompilacją w edytorze"
+    "Ciepło-zimna równowaga to decyzja artystyczna (misy dusz z koncepcji GD3 mają być niebieskie) – do oceny właściciela",
+    "Pozostałe przenikanie się segmentów sklepień (61 m² par) – do przebudowy modułu Vault w kicie",
+    "Wydajność CPU nadal ograniczona cieniami i liczbą obiektów (patrz pomiar)"
   ],
   "regressions": [],
   "owner_decisions": [
-    "Ocena kierunku balansu (macierz trudności) i ekonomii Władcy (sezon)",
-    "Ocena funkcjonalnego HUD (układ, czytelność) – czy kierunek wizualny „obsydian + brąz” rozwijać do produkcyjnego UI",
-    "Integracja baz orka/trollki Codexa (CP003) na main – po poprawkach Codexa i decyzji właściciela",
+    "Ocena BEFORE/AFTER migotania i schodów (wideo)",
+    "Wybór AA: SMAA ×1,5 (rekomendacja) vs TAA vs MSAA – plansze 1080p/1440p",
+    "Kierunek światła sali (ciepłe płomienie vs niebieskie misy dusz)",
+    "Integracja orka i trollki Codexa – po jego poprawkach i Twojej akceptacji modeli (ART-004)",
     "ACCEPT_ART należy wyłącznie do właściciela"
   ],
   "next": [
-    "[Claude] CP029 World Quality: sala modelowa (Wielka Sala lub Krypta) w wysokim standardzie – materiały PBR, trim sheets, dekoracje, światło bez maskowania mgłą; audyt grafiki URP (cienie, AA, render scale) skoordynowany z Codexem",
-    "[Claude] Optymalizacja wg pomiaru: cienie (odległość, kaskady, rzucające), LOD monumentów, instancing; ponowny build 5/20/40",
-    "[Claude] HUD: ikony zdolności i klas, portrety z modeli, panel budowania i mapa świata; synchronizacja zdarzeń walki z animacjami",
-    "[Codex] CP004: rozdzielenie ubioru, palce, powieki; potem integracja baz orka i trollki we wspólnym systemie ras"
+    "[Claude] Sala modelowa w wysokim standardzie: trim sheets, ornamenty, nowe moduły posadzki i sklepienia bez przenikania, dekoracje wg koncepcji właściciela",
+    "[Claude] Płynne zanikanie okluzji (dithering), optymalizacja cieni i LOD wg pomiaru",
+    "[Claude] HUD: ikony zdolności, portrety, mapa; zdarzenia walki zsynchronizowane z animacjami",
+    "[Codex] CP004: ubiór osobno, palce, powieki; potem integracja baz orka i trollki"
   ],
-  "cost_note": "CP028 ≈ 76,02 PLN hipotetycznej wartości tokenów Claude (2747,51 − 2671,49); faktyczny dodatkowy koszt API 0 PLN; Codex (U09-CF CP003): 92 kredyty Meshy, cennik gpt-6.3-astra NOT AVAILABLE; wartość kumulatywna projektu 2747,51 PLN",
-  "meshy": "0 kredytów (Claude) · saldo 270 po CP003 Codexa (92 kredyty na orka i trollkę)",
-  "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 149/149 (6 nowych testów świata bohaterów), PlayMode 7/7, konsola 0 błędów. Build Windows (development) PASS, 0 błędów; pomiar 5/20/40 + sesja 10 min.",
+  "cost_note": "CP029 ≈ 63,28 PLN hipotetycznej wartości tokenów Claude (2810,79 − 2747,51); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (Claude); Codex: cennik gpt-6.3-astra NOT AVAILABLE; wartość kumulatywna projektu 2810,79 PLN",
+  "meshy": "0 kredytów (Claude) · saldo 270 zweryfikowane get_balance (Codex CP003: 92)",
+  "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 154/154 (5 nowych testów okluzji), PlayMode 7/7, konsola 0 błędów. Build Windows (development) PASS, 0 błędów; pomiar 5/20/40 bohaterów w 1080p i 1440p z profilem SMAA ×1,5.",
   "gameplay": [
     {
-      "title": "[Claude] Walka z Królem Śmierci z nowym HUD",
+      "title": "[Claude] Walka w Wielkiej Hali, tempo 1×",
       "status": "IN PROGRESS",
-      "desc": "Play Mode 1920×1080, tempo 1×, bez cięć. Pięciu autonomicznych bohaterów w Sali Tronowej. HUD pokazuje drużynę (klasa, specjalizacja, poziom, HP, zasób klasy, stany: ogłuszenie, unik, klątwa, cel bossa), ramkę bossa (HP ze znacznikami faz, nazwa fazy, czas do szału, castbar z prawdziwym czasem rzucania i informacją, czy można przerwać), panel Władcy (plan, trudność, dusze, reputacja, wola i trzy interwencje), Księgę dusz, kronikę walki i świata oraz panel świata (dzień, gildie, konkurencyjne lochy, wizyty dziennie) – wszystko z działających systemów.",
-      "video": "reports/U09/review/cp028/CP028_HUD_KING_FIGHT_1080p.mp4",
+      "desc": "Play Mode 1920×1080, tempo 1×, bez cięć. Straż Wielkiej Hali przeciw pięciu autonomicznym bohaterom, nowe światło sali, fader i profil grafiki aktywne.",
+      "video": "reports/U09/review/cp029/CP029_HALL_FIGHT_1x_1080p.mp4",
       "images": [
-        "reports/U09/review/cp028/CP028_HUD_FRAMES.jpg"
+        "reports/U09/review/cp029/CP029_HALL_FIGHT_FRAMES.jpg"
       ]
     },
     {
-      "title": "[Claude] Trudność zależy od gracza, nie od jednego progu",
-      "status": "IN PROGRESS",
-      "desc": "Macierz 10 ziaren na komórkę: trudność × ekwipunek × umiejętność gracza × wiedza o bossach. Słaby ekwipunek przegrywa, doświadczenie i znajomość mechanik przesuwają szanse. Poziomy symulacji zgodne (84% vs 81%). Dane: reports/U09/data/balance_matrix_cp028.json, level_agreement_cp028.json.",
+      "title": "[Claude] Schody w górę i w dół – okluzja semantyczna",
+      "status": "TECHNICAL PASS",
+      "desc": "Ta sama ścieżka NavMesh co w CP028: schody bramy (0 → 9,6 m) i sali tronowej, z obrotem kamery. Biegi, podesty i mosty zawsze widoczne; ściany i sklepienia znikają z histerezą. 5 testów EditMode.",
+      "video": "reports/U09/review/cp029/CP029_STAIRS_UP_DOWN_1080p.mp4",
       "images": [
-        "reports/U09/review/cp028/cp028_balance_matrix.png"
-      ]
-    },
-    {
-      "title": "[Claude] Sezon Władcy: 120 bohaterów, 3 lochy, 28 dni",
-      "status": "IN PROGRESS",
-      "desc": "Bohaterowie wybierają loch po szansie, łupie, reputacji i opinii. Zrównoważony plan i silni bossowie dają najwięcej dusz, hojny łup ściąga najwięcej drużyn, ale kosztuje; bierność traci ruch, rzeź kończy się długiem. Dane: reports/U09/data/lord_season_cp028.json.",
-      "images": [
-        "reports/U09/review/cp028/cp028_lord_season.png"
+        "reports/U09/review/cp029/CP029_BA_STAIRS.jpg",
+        "reports/U09/review/cp029/CP029_BA_THRONE.jpg"
       ]
     }
   ],
   "content": [
     {
-      "title": "[Claude] Build Windows: wydajność 5/20/40 bohaterów",
-      "status": "TECHNICAL PASS",
-      "desc": "Prawdziwy build Windows (development), 1920×1080 w oknie, RTX 5080 / Ryzen 7 9850X3D. Grupy po 5 bohaterów walczą równolegle z obrońcami w salach nekropolii (walka przestrzenna). 5 bohaterów: 569 FPS (1% low 160), CPU 1.59 ms, GPU 0.86 ms, 1160 draw, 7.1 M tri · 20 bohaterów: 449 FPS (1% low 141), CPU 1.86 ms, GPU 1.11 ms, 1096 draw, 12.3 M tri · 40 bohaterów: 416 FPS (1% low 136), CPU 2.06 ms, GPU 1.11 ms, 1210 draw, 15.1 M tri. Bez cieni: 40 bohaterów 470 FPS, 412 draw. VRAM gry ≈ 2325 MB, pamięć procesu ≈ 3335 MB. Symulacja walki 0.052 ms/klatkę, animacje 0.14 ms. Dane: reports/U09/data/perf_build_cp028.json.",
-      "issues": "Wąskie gardło CPU i cienie; 15 M trójkątów przy 40 bohaterach – LOD i cienie do optymalizacji.",
+      "title": "[Claude] Sala modelowa – Wielka Hala (1440p)",
+      "status": "ART REVIEW REQUIRED",
+      "desc": "Kamera rozgrywki, SMAA ×1,5. Poprawione mapy normalnych (posadzka i kamień po raz pierwszy z poprawnym reliefem), nowe światło, bez z-fightingu. Moduły kitu NK – pełna przebudowa jakości w kolejnym CP.",
       "images": [
-        "reports/U09/review/cp028/cp028_perf_build.png"
+        "reports/U09/review/cp029/CP029_HALL_1_1440p.jpg",
+        "reports/U09/review/cp029/CP029_HALL_2_1440p.jpg",
+        "reports/U09/review/cp029/CP029_HALL_3_1440p.jpg",
+        "reports/U09/review/cp029/CP029_HALL_4_1440p.jpg",
+        "reports/U09/review/cp029/CP029_HALL_5_1440p.jpg"
       ]
+    },
+    {
+      "title": "[Claude] Wydajność buildu Windows",
+      "status": "TECHNICAL PASS",
+      "desc": "Build development, okno, RTX 5080 / Ryzen 7 9850X3D, profil SMAA ×1,5. 1080p: 5: 481 FPS (1% low 218), CPU 1.59 ms, GPU 1.70 ms · 20: 434 FPS (1% low 204), CPU 1.86 ms, GPU 1.68 ms · 40: 402 FPS (1% low 182), CPU 1.90 ms, GPU 1.61 ms. 1440p: 5 (1440p): 335 FPS (1% low 106), CPU 1.47 ms, GPU 2.58 ms · 20 (1440p): 315 FPS (1% low 119), CPU 1.80 ms, GPU 2.53 ms · 40 (1440p): 279 FPS (1% low 107), CPU 2.02 ms, GPU 2.72 ms. CP028 (1080p, bez profilu grafiki, Render Scale 1,0): 5: 569 FPS (1% low 160), CPU 1.59 ms, GPU 0.86 ms · 20: 449 FPS (1% low 141), CPU 1.86 ms, GPU 1.11 ms · 40: 416 FPS (1% low 136), CPU 2.06 ms, GPU 1.11 ms. Dane: reports/U09/data/perf_build_cp029.json."
     }
   ],
-  "improvements": [],
+  "improvements": [
+    {
+      "title": "[Claude] Migotanie tekstur: BEFORE / AFTER",
+      "status": "TECHNICAL PASS",
+      "desc": "Identyczne ścieżki kamery. Przyczyny: współpłaszczyznowa geometria (−98% powierzchni konfliktów), mapy normalnych w sRGB, anizotropia 4. Dane: reports/U09/data/zfight_audit_cp029.json.",
+      "video": "reports/U09/review/cp029/CP029_FLICKER_BEFORE_AFTER_3840x1080.mp4",
+      "images": [
+        "reports/U09/review/cp029/CP029_BA_FLOOR.jpg"
+      ]
+    },
+    {
+      "title": "[Claude] Porównanie AA i Render Scale",
+      "status": "TECHNICAL PASS",
+      "desc": "Złote inkrustacje posadzki (cienka geometria) w 1080p i 1440p, ta sama kamera. Off/FXAA: schodki; TAA: najmiękkie, drganie jittera 0,11–0,43% pikseli przy statycznej kamerze; MSAA: tylko krawędzie geometrii; SMAA ×1,5: gładkie krawędzie przy pełnej ostrości. Dane: reports/U09/data/aa_compare_cp029.json.",
+      "images": [
+        "reports/U09/review/cp029/CP029_AA_COMPARE_1440p.jpg",
+        "reports/U09/review/cp029/CP029_AA_COMPARE_1080p.jpg"
+      ]
+    },
+    {
+      "title": "[Claude] Kamera nad posadzką",
+      "status": "TECHNICAL PASS",
+      "desc": "Przejazd wzdłuż nawy i zoom 20 → 38 m – posadzka stabilna.",
+      "video": "reports/U09/review/cp029/CP029_FLOOR_CAMERA_1080p.mp4"
+    }
+  ],
   "progress": [
     {
-      "task": "[Claude] Vertical slice rozgrywki (pętla lorda → bohaterowie → walka → ekonomia)",
+      "task": "[Claude] Grafika świata: stabilność (z-fighting, tekstury, okluzja)",
+      "pct": 80,
+      "status": "IN PROGRESS"
+    },
+    {
+      "task": "[Claude] Grafika świata: jakość sali modelowej",
+      "pct": 25,
+      "status": "IN PROGRESS"
+    },
+    {
+      "task": "[Claude] Vertical slice rozgrywki",
       "pct": 70,
       "status": "IN PROGRESS"
     },
     {
-      "task": "[Claude] Żywy świat bohaterów (HeroWorld)",
-      "pct": 45,
-      "status": "IN PROGRESS"
-    },
-    {
-      "task": "[Claude] Balans trudności i ekonomia Władcy",
+      "task": "[Claude] Wydajność buildu",
       "pct": 55,
       "status": "IN PROGRESS"
     },
@@ -124,26 +157,16 @@
       "status": "IN PROGRESS"
     },
     {
-      "task": "[Claude] Wydajność buildu 5/20/40",
-      "pct": 50,
-      "status": "IN PROGRESS"
-    },
-    {
-      "task": "[Claude] Świat: jakość graficzna (CP029)",
-      "pct": 10,
-      "status": "NOT STARTED"
-    },
-    {
       "task": "[Codex] Character Factory U09-CF (CP003)",
       "pct": 25,
       "status": "IN PROGRESS"
     }
   ],
   "tech": [
-    "Combat: HeroWorld.cs (nowy), LordPlan.cs (DifficultyRules, LordReport), CombatSim.cs (CombatTuning, castTotal, profil), Loot.cs (wersje przedmiotów), PartyExpedition.cs (ExpeditionRunner)",
-    "View: FantasyHud.cs, WorldSimDriver.cs (nowe), NecropolisDirector.cs; scena U09_Necropolis_World (kamera 20 m)",
-    "Dev: PerfHarness.cs (-dsPerf/-dsSeconds/-dsOut); tools/perf/build_perf.py, tools/perf/cp028_charts.py; tools/unity/u09/U09Balance.cs, U09Build.cs, U09HudRec.cs, U09DmgProbe.cs, U09TrailProbe.cs",
-    "Koordynacja: tools/local_ai/gpu_guard.py – blokada wspólna ../.ds_shared/gpu_heavy.lock + lokalne obu kopii",
-    "Testy: Tests/EditMode/U09WorldTests.cs (6), U09SpatialCombatTests.cs (poprawka testu)"
+    "Cameras: OcclusionFader.cs (przepisany), OcclusionClass.cs, GraphicsProfile.cs; asmdef Runtime → URP Runtime/Core",
+    "Editor: EnvironmentArtPostprocessor.cs (kontrakt tekstur)",
+    "Scena: U09_Necropolis_World (geometria, światło, kamera), profile U09_Gate/U09_Bridge/U09_Rotunda",
+    "Narzędzia: tools/unity/u09/U09RenderAudit.cs, U09WorldFix.cs, U09FlickerRec.cs, U09AARec.cs, U09HallShots.cs, U09SceneDiff.cs; tools/perf/build_perf.py",
+    "Testy: Tests/EditMode/U09OcclusionTests.cs (5)"
   ]
 }
