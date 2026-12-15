@@ -2,7 +2,7 @@
 
 Generowane przez `python tools/production/graph.py render`. Nie edytuj ręcznie; zmieniaj state.json poleceniami CLI.
 
-Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · PARTIAL 20 · PLANNED 86 · TECH_PASS 5
+Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · PARTIAL 20 · PLANNED 88 · TECH_PASS 5
 
 ## Aktywne / częściowe
 ```

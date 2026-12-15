@@ -33,3 +33,6 @@ For a completed feature, lead with its practical result, then summarize the
 change and verification. Link the relevant report or artifacts. Distinguish a
 prepared build from an installed update and a submitted job from a reviewed
 asset. Read `workspace-authoring` when the handoff is a Workspace deliverable.
+<!-- ops-cleanup-001 -->
+## Related
+Record the production node ID and the checkpoint ID as separate fields. Session lock and cost close-out stay in `ds-session-handoff`.

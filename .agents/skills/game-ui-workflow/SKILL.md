@@ -60,3 +60,6 @@ Example request: "Give the existing HUD a compact unit panel and six matching
 command icons." Success includes consistent icons, real selection data, working
 commands, overflow behaviour and no click-through. Dependencies: the current UI
 sources, game captures and target-engine access for implementation.
+<!-- ops-cleanup-001 -->
+## Related
+Reverse-MMORPG: the player is the Dungeon Lord and does not steer heroes directly. Keep a single active HUD (`DsHud`). Animated portraits use `ds-living-portraits`. Do not add a second HUD stack.

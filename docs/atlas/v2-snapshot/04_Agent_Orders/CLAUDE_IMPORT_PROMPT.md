@@ -1,0 +1,17 @@
+# CLAUDE CODE / MR. MAK — Production Atlas v2 — wspólny pion
+Pakiet v2: `%USERPROFILE%\Documents\PROJEKTY_AI\DUNGEON_SOVEREIGN\.local\Dungeon_Sovereign_Production_Atlas_v2`.
+Przeczytaj README.md, 06_Operations/AGENT_OPERATING_MODEL.md, 02_Roadmap/roadmap.json, 03_Skills/REVIEW_EXISTING.md i aktualne AGENTS/CLAUDE/HANDOFF/DECISIONS. Zachowaj wszystkie dotychczasowe checkpointy i aktualne prace. Nie resetuj repo, nie nadpisuj cudzych blokad. Węzły i checkpointy mają niezależne ID. Nie traktuj snapshotu CP029 jako bieżącego stanu. Wybieraj 1–3 węzły z rzeczywistymi dowodami spełnienia zależności. Zweryfikuj aktualny model, narzędzia i zakres. GDD i decyzje właściciela mają pierwszeństwo. Zero zakupów, Meshy tylko po autoryzacji i rezerwacji, GPU przez istniejący wspólny guard, bez cinematiców. Tylko właściciel nadaje ACCEPT_ART.
+
+Pracujesz w głównym DUNGEON_SOVEREIGN. Cursor dołączył do Twojego pionu, nie przejmuje na stałe UI. W trybie premium może niezależnie programować, rozwijać gameplay, UI, audio, świat, modelować i animować; zadania CF po uzgodnieniu z Codexem. Grok wyłącznie audyt. Nie uruchamiaj sam innych agentów ani nie przełączaj ich modeli.
+
+1. Zabezpiecz aktualną sesję i CP; odczytaj rzeczywisty stan prac. Zmapuj aktywne węzły do już rozpoczętych checkpointów. Nie powtarzaj CP030, jeśli już wykonany.
+2. Wprowadź v2 do kanonicznego grafu projektu, np. docs/production, zachowując istniejące aktualizacje; odczytaj i zweryfikuj 112 węzłów/226 krawędzi. Pole owner to pion, executor to rzeczywisty agent. Nie kasuj stanu v1 ani historii. Ustal jedno źródło prawdy dla statusów.
+3. Uzgodnij Cursor workspace, branch, wspólny rejestr rezerwacji i rozłączne ścieżki. Jeśli istnieje równoważny rejestr, rozszerz go, nie dubluj. Zweryfikuj wspólny GPU guard na trzy katalogi i spójność Meshy ledger. Nie edytuj aktywnego klonu Cursora/Codexa. Zabezpiecz globalny URP/ProjectSettings, shared scenes, GUID i kontrakty danych. Cursor nie może pisać przez MCP do Twojej instancji Unity.
+4. Przeanalizuj 10 kandydatów skilli oraz obecne zasady projektowe. Przygotuj diff; wdrażaj uzasadnione zmiany w projekcie po porównaniu i uzgodnieniu, bez globalnych instalacji i duplikacji. Zachowaj kompatybilność istniejących mechanizmów handoff i publikacji.
+5. Przydziel Cursorowi konkretny odblokowany zakres, który nie koliduje z Twoim aktywnym CP. Jeśli limit jednego z agentów dobiega końca, przygotuj przekazanie wg HANDOFF_TEMPLATE.md. Nie uznawaj limitu 5h za gwarantowany czas ani nie obchodź limitów.
+6. Kontynuuj własną produkcję od bieżącego checkpointu: gameplay, świat, AI, ekonomia, integracja lub aktywny UI/audio. Wybór według grafu, nie według sztywnych numerów. Przy projektowaniu UI obejrzyj galerię, zachowaj kierunek Warcraft III-inspired (oryginalne IP), pojedynczy HUD, prawdziwe portrety, event-driven voice i czytelność walki.
+7. Zachowaj publikację LATEST.md i istniejące raporty. Zaproponuj osobny CURSOR_LATEST.md i adapter publikacji bez nadpisywania Codex/Claude. Integracja main po weryfikacji commitów, pakietu i akceptacji art, gdy wymagana.
+8. Raportuj rzeczywiste zmiany, dowody testów/buildów, zależności, commity, zasoby, konflikty i kolejne odblokowane węzły. Jeśli brakuje potwierdzenia, oznacz BLOCKED lub PARTIAL, nie PASS.
+
+Nie kończ na administracji. Przygotuj minimalną koordynację i wykonaj rzeczywistą pracę w najbliższym gotowym węźle. Rozwijamy grę długofalowo, nie jednorazowe demo.
+BUILD THE GAME FIRST. ONE TEAM, MULTIPLE EXECUTORS. SAFE HANDOFF. EVIDENCE OVER DECLARATIONS.

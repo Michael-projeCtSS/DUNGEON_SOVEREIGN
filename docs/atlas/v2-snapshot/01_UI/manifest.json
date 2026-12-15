@@ -1,0 +1,650 @@
+[
+  {
+    "id": "UI-01-V01",
+    "screen": "01_expedition",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/01_expedition_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-02-V01",
+    "screen": "02_raid",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/02_raid_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-03-V01",
+    "screen": "03_boss_dialogue",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/03_boss_dialogue_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-04-V01",
+    "screen": "04_architect",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/04_architect_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-05-V01",
+    "screen": "05_world_map",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/05_world_map_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-06-V01",
+    "screen": "06_council",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/06_council_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-07-V01",
+    "screen": "07_hero_dossier",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/07_hero_dossier_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-08-V01",
+    "screen": "08_guilds",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/08_guilds_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-09-V01",
+    "screen": "09_run_report",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/09_run_report_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-10-V01",
+    "screen": "10_lord_progression",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/10_lord_progression_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-11-V01",
+    "screen": "11_economy_loot",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/11_economy_loot_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-12-V01",
+    "screen": "12_main_menu",
+    "board": "UI_board_01.png",
+    "file": "01_UI/screens/12_main_menu_variant_01.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-01-V02",
+    "screen": "01_expedition",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/01_expedition_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-02-V02",
+    "screen": "02_raid",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/02_raid_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-03-V02",
+    "screen": "03_boss_dialogue",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/03_boss_dialogue_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-04-V02",
+    "screen": "04_architect",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/04_architect_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-05-V02",
+    "screen": "05_world_map",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/05_world_map_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-06-V02",
+    "screen": "06_council",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/06_council_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-07-V02",
+    "screen": "07_hero_dossier",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/07_hero_dossier_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-08-V02",
+    "screen": "08_guilds",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/08_guilds_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-09-V02",
+    "screen": "09_run_report",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/09_run_report_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-10-V02",
+    "screen": "10_lord_progression",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/10_lord_progression_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-11-V02",
+    "screen": "11_economy_loot",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/11_economy_loot_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-12-V02",
+    "screen": "12_main_menu",
+    "board": "UI_board_02.png",
+    "file": "01_UI/screens/12_main_menu_variant_02.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-01-V03",
+    "screen": "01_expedition",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/01_expedition_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-02-V03",
+    "screen": "02_raid",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/02_raid_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-03-V03",
+    "screen": "03_boss_dialogue",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/03_boss_dialogue_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-04-V03",
+    "screen": "04_architect",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/04_architect_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-05-V03",
+    "screen": "05_world_map",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/05_world_map_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-06-V03",
+    "screen": "06_council",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/06_council_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-07-V03",
+    "screen": "07_hero_dossier",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/07_hero_dossier_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-08-V03",
+    "screen": "08_guilds",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/08_guilds_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-09-V03",
+    "screen": "09_run_report",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/09_run_report_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-10-V03",
+    "screen": "10_lord_progression",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/10_lord_progression_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-11-V03",
+    "screen": "11_economy_loot",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/11_economy_loot_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-12-V03",
+    "screen": "12_main_menu",
+    "board": "UI_board_03.png",
+    "file": "01_UI/screens/12_main_menu_variant_03.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-01-V04",
+    "screen": "01_expedition",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/01_expedition_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-02-V04",
+    "screen": "02_raid",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/02_raid_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-03-V04",
+    "screen": "03_boss_dialogue",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/03_boss_dialogue_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-04-V04",
+    "screen": "04_architect",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/04_architect_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-05-V04",
+    "screen": "05_world_map",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/05_world_map_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-06-V04",
+    "screen": "06_council",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/06_council_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-07-V04",
+    "screen": "07_hero_dossier",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/07_hero_dossier_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-08-V04",
+    "screen": "08_guilds",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/08_guilds_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-09-V04",
+    "screen": "09_run_report",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/09_run_report_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-10-V04",
+    "screen": "10_lord_progression",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/10_lord_progression_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-11-V04",
+    "screen": "11_economy_loot",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/11_economy_loot_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-12-V04",
+    "screen": "12_main_menu",
+    "board": "UI_board_04.png",
+    "file": "01_UI/screens/12_main_menu_variant_04.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-01-V05",
+    "screen": "01_expedition",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/01_expedition_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-02-V05",
+    "screen": "02_raid",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/02_raid_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-03-V05",
+    "screen": "03_boss_dialogue",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/03_boss_dialogue_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-04-V05",
+    "screen": "04_architect",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/04_architect_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-05-V05",
+    "screen": "05_world_map",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/05_world_map_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-06-V05",
+    "screen": "06_council",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/06_council_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-07-V05",
+    "screen": "07_hero_dossier",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/07_hero_dossier_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-08-V05",
+    "screen": "08_guilds",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/08_guilds_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-09-V05",
+    "screen": "09_run_report",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/09_run_report_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-10-V05",
+    "screen": "10_lord_progression",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/10_lord_progression_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-11-V05",
+    "screen": "11_economy_loot",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/11_economy_loot_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-12-V05",
+    "screen": "12_main_menu",
+    "board": "UI_board_05.png",
+    "file": "01_UI/screens/12_main_menu_variant_05.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-01-V06",
+    "screen": "01_expedition",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/01_expedition_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-02-V06",
+    "screen": "02_raid",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/02_raid_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-03-V06",
+    "screen": "03_boss_dialogue",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/03_boss_dialogue_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-04-V06",
+    "screen": "04_architect",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/04_architect_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-05-V06",
+    "screen": "05_world_map",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/05_world_map_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-06-V06",
+    "screen": "06_council",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/06_council_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-07-V06",
+    "screen": "07_hero_dossier",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/07_hero_dossier_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-08-V06",
+    "screen": "08_guilds",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/08_guilds_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-09-V06",
+    "screen": "09_run_report",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/09_run_report_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-10-V06",
+    "screen": "10_lord_progression",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/10_lord_progression_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-11-V06",
+    "screen": "11_economy_loot",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/11_economy_loot_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  },
+  {
+    "id": "UI-12-V06",
+    "screen": "12_main_menu",
+    "board": "UI_board_06.png",
+    "file": "01_UI/screens/12_main_menu_variant_06.png",
+    "width": 512,
+    "height": 256,
+    "status": "CONCEPT_NOT_APPROVED"
+  }
+]

@@ -51,3 +51,6 @@ Example: compare a shield impact OFF/ON on dark and pale ground with identical
 gameplay. Deliver the visible comparison plus cancellation and cleanup results;
 leave final aesthetic acceptance explicit. Dependencies: native engine access
 and a local capture method; a report viewer is optional.
+<!-- ops-cleanup-001 -->
+## Related
+Packaging a sprint report stays in `ds-visual-review`. Render-setting regressions use `ds-render-regression`.

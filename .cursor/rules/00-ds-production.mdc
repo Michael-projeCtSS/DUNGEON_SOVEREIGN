@@ -1,0 +1,14 @@
+---
+description: Dungeon Sovereign project entrypoint, authority, mode and workspace safety.
+globs: ""
+alwaysApply: true
+---
+# Dungeon Sovereign — Cursor project rules
+- Read root `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `docs/AGENT_COORDINATION.md` and the current Git status before production. Respect the owner-approved GDD and DECISIONS above roadmap proposals.
+- The live production graph is `docs/production/`. Atlas v2 was not installed at `.local/Dungeon_Sovereign_Production_Atlas_v2`. A text snapshot is in `docs/atlas/v2-snapshot/`. Do not treat that snapshot as current progress.
+- Roles (GD-2026-12-15-003-A): Claude = Core Engineering, Gameplay & World, integration into `main`; Codex = Character & Graphics Factory; Grok/Cursor = Audio & Support Factory (Mirli audio, repo hygiene, docs, skills). Cursor does not take gameplay, world, UI or character tasks. No duplicate work.
+- Production play, Unity and character work require an owner-confirmed premium model, an explicit file scope, satisfied dependencies and an isolated branch. Never infer the actual model from an alias. GD-2026-12-15-002 REV.2 assigns Grok/Cursor the Support & Audio Factory: organization, documentation, skills and Mirli preparation. Gameplay refactors, Unity architecture, 3D character repair, Meshy spend and merging into main stay with Claude or Codex. Unknown model with no support directive: AUDIT_ONLY.
+- Never write production changes in Claude's main workspace or Codex's clone. Cursor workspace: own worktree next to main (current: `PROJEKTY_AI\DS_OPS_CLEANUP`, branch `ops/*` or `grok/*`); see `docs/ops/AGENT_WORKSPACES.md`. If the wrong workspace is open, stop writes and report.
+- AUDIT_ONLY: read files, existing reports and safe read-only tools. No writes, commits, pushes, imports, builds, tests that write, scene edits, Meshy spending or claim changes. Do not repair interrupted premium work in this mode.
+- Shared GPU guard, Meshy ledger, session locks and task claims apply. Do not release someone else's locks. No automatic purchases or bypass of usage limits. Verify the actual MCP target before using editor tools.
+- Final ACCEPT_ART belongs only to the owner. Build the game first; cinematics postponed.

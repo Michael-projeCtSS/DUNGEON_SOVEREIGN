@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "docs" / "production"
 TEMPLATE = Path(__file__).with_name("graph_template.html")
-AGENT_OWNER = {"claude": "CLA", "codex": "COD", "qa": "QA", "savitar": "QA", "gd": "GD"}
+AGENT_OWNER = {"claude": "CLA", "codex": "COD", "qa": "QA", "savitar": "QA", "gd": "GD", "cursor": "SUP", "grok": "SUP"}
 DONE = {"TECH_PASS", "ART_REVIEW", "ACCEPT_ART", "BASELINE_REPORTED"}
 
 

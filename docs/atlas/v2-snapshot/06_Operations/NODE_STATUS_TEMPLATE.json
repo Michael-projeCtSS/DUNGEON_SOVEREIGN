@@ -1,0 +1,22 @@
+{
+  "schema": "ds-node-status-v2",
+  "node_id": "UI-02",
+  "owner": "CLA",
+  "executor": null,
+  "model": null,
+  "mode": null,
+  "session": null,
+  "checkpoint": null,
+  "status": "PLANNED",
+  "base_commit": null,
+  "work_commit": null,
+  "integration_commit": null,
+  "paths": [],
+  "dependency_evidence": [],
+  "tests": [],
+  "evidence": [],
+  "open_issues": [],
+  "handoff": null,
+  "updated_utc": null,
+  "note": "Template only; never import as live state."
+}

@@ -1,0 +1,1 @@
+Read Atlas v2 `06_Operations/HANDOFF_TEMPLATE.md` and `04_Agent_Orders/SWITCH_TO_AUDIT.md`. If still in confirmed premium mode and authorized scope, preserve current work and evidence in the agreed handoff. If already in AUDIT_ONLY, only describe the handoff in the response without writing files or changing claims. Do not start new production or release other agents' locks.

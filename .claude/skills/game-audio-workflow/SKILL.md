@@ -57,3 +57,6 @@ Example: a robot's walk, swing, metal impact and shutdown. Successful delivery
 keeps the impact conditional on a hit, aligns steps, limits crowd repetition and
 preserves the approved takes. Dependencies: an audio editor or FFmpeg for edits,
 chosen generation/stock tools when requested, and engine access for integration.
+<!-- ops-cleanup-001 -->
+## Related
+The runtime voice queue is `ds-voice-events`. Local generation without a new paid service is `ds-zero-budget-audio` (Mirli on this machine). A human still auditions every take. Do not batch-render during project cleanup.

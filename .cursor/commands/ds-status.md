@@ -1,0 +1,1 @@
+Read current Git status, HANDOFF, approved roadmap, existing reports and task claims without changing anything. Report current model (or unverified), mode, workspace, branch, active tasks, conflicts, dependencies, next ready nodes and blockers. Do not claim or modify a task.
