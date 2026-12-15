@@ -34,17 +34,62 @@
 - `1239128` (26: GD REVIEW CP025 — pierwszy vertical slice: 5 autonomicznych bohaterów w połączonej nekropolii, zagrożenie/leczenie/przerwania, fazy bossów, wola Władcy, łup; krasnolud C z masą B, metal, LOD ciała w ModularOutfit, profil młota, strażnik klipów) + `36400f6` (dane raportu CP026).
 - `4ea0ca6` (27: monumentalna połączona nekropolia `U09_Necropolis_World`, przestrzenne AI walki — ArenaGrid/LOS/strefy, dwa poziomy symulacji, 9 klas / 23 specjalizacje, łup z BiS, LordPlan z trudnością, PartyRunner w trybie świata) + `41985db` (dane raportu CP027).
 - `0982572` (28: żywy świat bohaterów HeroWorld, trudności Normal/Heroic/Mythic + Mythic+, balans zależny od gracza, ekonomia Władcy, fantasy HUD, build Windows z pomiarem 5/20/40, wspólna blokada GPU) + `16e8024` (dane raportu CP028).
+- `352db94` (29: GD REVIEW CP028 — naprawa grafiki świata: z-fighting u źródła −98%, kontrakt importu tekstur (normalne liniowe, aniso 16), OcclusionFader semantyczny z histerezą, GraphicsProfile SMAA ×1,5, światło −0,25 EV, pomiar buildu 1080p/1440p) + `3c31902` (dane raportu CP029).
 
-**Ostatnia publikacja:** GitHub Reports `U09-CP028` PASS (`LATEST.md`, galeria bieżąca, `checkpoints/U09/CP028`, Release `U09-CP028` z filmem `CP028_HUD_KING_FIGHT_1080p.mp4` (1920×1080, 1×, 148 s) + podgląd 480p, REVIEW.zip 27,6 MB / 261 plików, VIDEOS.zip 206,7 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. Kolejność przy każdym checkpoincie: commit produkcyjny → `report_intel.py U09 --all` → commit danych → `publish_review.py U09 CPnnn`.
+**Ostatnia publikacja:** GitHub Reports `U09-CP029` PASS (`LATEST.md`, galeria bieżąca, `checkpoints/U09/CP029`, Release `U09-CP029` z filmami `CP029_FLICKER_BEFORE_AFTER_3840x1080.mp4`, `CP029_STAIRS_UP_DOWN_1080p.mp4`, `CP029_HALL_FIGHT_1x_1080p.mp4` + podglądy 480p, REVIEW.zip 28,6 MB / 272 pliki, VIDEOS.zip 357,6 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. Kolejność przy każdym checkpoincie: commit produkcyjny → `report_intel.py U09 --all` → commit danych → `publish_review.py U09 CPnnn`.
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
 ## PODZIAŁ PRACY CLAUDE / CODEX (dyrektywa właściciela 14.12.2026) — CZYTAJ NAJPIERW
 - **Claude = Gameplay & World Factory** na `main` (rozgrywka, AI bohaterów, walka, Architekt, Władca, świat i architektura, klasy, łup, ekonomia, symulacja MMORPG, integracja modeli Codexa, testy i wydajność całej gry, ustawienia grafiki).
 - **Codex (GPT-6.3 Astra) = Character & Graphics Factory** w klonie `../DS_CF_U09`, gałąź `codex/u09-character-factory` (sprint U09-CF). Nie nadpisuj, nie usuwaj jego plików ani blokad. Integracja z main dopiero po jego checkpoincie (merge/cherry-pick z możliwością cofnięcia).
-- Zasady: `docs/AGENT_COORDINATION.md`. Wspólny budżet Meshy (saldo 270 na 15.12 po CP003 Codexa): przed generacją `get_balance` + oba dzienniki (`reports/U09/data/meshy/meshy_ledger.jsonl` i `reports/U09-CF/data/meshy/meshy_ledger.jsonl` w klonie).
+- Zasady: `docs/AGENT_COORDINATION.md`. Wspólny budżet Meshy (saldo 270 zweryfikowane `get_balance` 15.12 w CP029 i wpisane do rejestru main; panel czyta ostatni wpis `op: balance`): przed generacją `get_balance` + oba dzienniki (`reports/U09/data/meshy/meshy_ledger.jsonl` i `reports/U09-CF/data/meshy/meshy_ledger.jsonl` w klonie).
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
+
+## CP029 · KRYTYCZNA NAPRAWA GRAFIKI ŚWIATA (15.12.2026, Claude)
+- **Z-fighting – przyczyna w geometrii:**
+  - `tools/unity/u09/U09RenderAudit.cs` (`Run`) robi audyt trójkątów: pary powierzchni o tym samym zwrocie i Δd < 12 mm.
+  - Przed: 2171 par / 3366 m². Po: 98 / 61 m².
+  - Naprawa: `tools/unity/u09/U09WorldFix.cs`. Kolejność po każdej przebudowie sceny: `Geometry(true)` ×3, `Separate(true)` do zera, potem `Lighting()` i `HallRelight()`.
+  - Metoda: graf konfliktów z kolorowaniem (poziom L → L×1,3 cm). Schody są nieruchome. 298 modułów przesuniętych (maks. 11,6 cm), 1 duplikat `PF_NK_Chain20` usunięty.
+  - Pozostały przenikające się segmenty `Vault` oraz kilka `WallWindow`/`Balustrade`. Do przebudowy modułu w kicie.
+  - Kamera: near 0,3 → 1,0 m.
+  - Dane: `reports/U09/data/zfight_audit_cp029.json`.
+- **Tekstury:**
+  - `Scripts/Editor/EnvironmentArtPostprocessor.cs` rozpoznaje mapy normalnych po nazwie `*_Normal` z dowolnym rozszerzeniem. Wcześniej mapy NecroKit `.jpg` wchodziły jako sRGB Default.
+  - Mapy danych (`_MS`, `_ORM`, `_Mask`, `_Occlusion`…) są liniowe. Anizotropia: 16 dla Floor/Stone/Trim/Marble, 8 dla pozostałych.
+  - Reimport objął 218 tekstur.
+- **Okluzja:**
+  - `Cameras/OcclusionFader.cs` (przepisany) + `Cameras/OcclusionClass.cs`. Klasyfikacja: komponent → nazwa → geometria.
+  - FLOOR/STAIRS/WALKABLE_PLATFORM/BRIDGE nigdy nie są ukrywane. Ukrywanie ma histerezę: `showMargin` 1,5 m, `hideDelay` 0,08 s, `showDelay` 0,45 s.
+  - Nowy moduł, który klasyfikuje się źle, oznacz komponentem `OcclusionClass`.
+  - Testy: `U09OcclusionTests` (5).
+  - Ukrywanie jest natychmiastowe (ShadowsOnly), bez ditheringu.
+- **AA:**
+  - `Cameras/GraphicsProfile.cs` na Main Camera: SMAA High przy Render Scale 1,5. Zmienia asset URP tylko w runtime i przywraca go w `OnDestroy`. Plik `PC_RPAsset.asset` na dysku jest bez zmian (jego diff to dane prefiltra shaderów, nie moje).
+  - Porównanie: `tools/unity/u09/U09AARec.cs`, dane `reports/U09/data/aa_compare_cp029.json`.
+  - TAA jest najmiękkie i ma drganie jittera. MSAA wygładza tylko geometrię. Wybór AA czeka na decyzję właściciela.
+- **Światło:**
+  - Wolumeny Gate/Bridge/Rotunda: −0,25 EV, bloom ×0,55, próg 1,1. Światła architektury i efektów odbarwione.
+  - Wielka Hala: `HallRelight` (wypełniacz 170, ciepłe 14, dusze 28). Balans ciepłe/niebieskie to decyzja artystyczna właściciela.
+  - Profil tronu DSM (`U09_ThroneOfEternalWinter_DSM/…_Post.asset`) jest w `.gitignore`, więc zmiana tylko lokalna.
+- **Wydajność:**
+  - Polecenie: `python tools/perf/build_perf.py --cp cp029 --res 1920x1080,2560x1440`. Profil SMAA ×1,5, build development.
+  - 1080p: 5 → 481 FPS (1% 218), 20 → 434 (204), 40 → 402 (182).
+  - 1440p: 335 / 315 / 279 FPS.
+  - GPU 1,6–2,7 ms, CPU ≈ 2 ms. 1% low lepsze niż w CP028.
+- **Nagrania:** `tools/unity/u09/U09FlickerRec.cs`. Przed nagraniem: `Application.runInBackground = true` przez `script eval`. Po nim PlayerSettings przywrócone do 0 (sprawdzone).
+- **Testy:** EditMode 154/154, PlayMode 7/7, konsola 0 błędów. Build PASS.
+- **Codex:**
+  - Stan: CP003 (`28d34f6`), lock `codex` aktywny w klonie.
+  - Ork i trollka NIE są zintegrowane na main.
+  - Warunki integracji: CP004 (osobny ubiór, palce, powieki), test w nekropolii, akceptacja modelu przez właściciela (ART-004).
+  - Moje zmiany grafiki nie ruszają globalnych ustawień Quality/URP (profil per kamera).
+- **Następne (Claude):**
+  1. Sala modelowa w wysokim standardzie: trim sheets, ornamenty, nowe moduły Vault/Floor bez przenikania, według koncepcji właściciela.
+  2. Dithering okluzji. Prześwietlenie pozostałych sal pod poprawne normalne. Optymalizacja cieni i LOD.
+  3. HUD: ikony, portrety, mapa.
 
 ## CP028 · ŻYWY ŚWIAT, TRUDNOŚCI, EKONOMIA WŁADCY, HUD, BUILD (15.12.2026, Claude)
 - **Świat:** `Combat/HeroWorld.cs`. Zawiera 120 bohaterów, 2 frakcje, 8 gildii, kolejki, drużyny z rolami, runy gildyjne, blokady tygodniowe oraz 3 lochy: gracza i 2 rywali. Bohater wybiera loch po szansie, łupie, prestiżu, reputacji i opinii. `HeroWorld.Standard(cat, plan)`. W scenie świat działa przez `View/WorldSimDriver.cs` (dzień na wątku roboczym co 20 s, HUD czyta wyłącznie migawki).
