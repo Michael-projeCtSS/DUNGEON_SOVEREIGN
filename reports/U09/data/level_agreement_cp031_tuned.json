@@ -1,0 +1,11 @@
+{
+  "generated": "CP031_TUNED U09Balance.Agreement",
+  "seeds": 12,
+  "cells": [
+    {"difficulty": "Normal", "ilvl": 10, "skill": 0.40, "simplified_clear": 0.92, "simplified_wipes": 1.25, "detailed_clear": 0.83, "detailed_wipes": 1.17},
+    {"difficulty": "Normal", "ilvl": 10, "skill": 0.60, "simplified_clear": 1.00, "simplified_wipes": 0.33, "detailed_clear": 1.00, "detailed_wipes": 0.42},
+    {"difficulty": "Heroic", "ilvl": 15, "skill": 0.60, "simplified_clear": 1.00, "simplified_wipes": 0.75, "detailed_clear": 1.00, "detailed_wipes": 0.08},
+    {"difficulty": "Mythic", "ilvl": 20, "skill": 0.60, "simplified_clear": 0.58, "simplified_wipes": 1.92, "detailed_clear": 1.00, "detailed_wipes": 0.75},
+    {"difficulty": "Mythic", "ilvl": 20, "skill": 0.80, "simplified_clear": 1.00, "simplified_wipes": 0.50, "detailed_clear": 1.00, "detailed_wipes": 0.17}
+  ]
+}

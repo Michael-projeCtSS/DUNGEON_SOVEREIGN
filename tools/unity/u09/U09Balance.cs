@@ -32,7 +32,10 @@ public static class U09Balance
         return ex;
     }
 
-    public static string Matrix(int seeds)
+    public static string Matrix(int seeds) => MatrixTagged(seeds, "cp028");
+
+    /// <summary>CP031: the same matrix written under another tag (balance_matrix_&lt;tag&gt;.json) so earlier evidence stays.</summary>
+    public static string MatrixTagged(int seeds, string tag)
     {
         var cat = Cat(); var l = ArchitectDemoLayouts.VerticalSlice(cat);
         var sb = new StringBuilder(); var json = new List<string>();
@@ -65,8 +68,8 @@ public static class U09Balance
                 sb.AppendLine(row.ToString());
             }
         }
-        var path = Out("balance_matrix_cp028.json");
-        File.WriteAllText(path, ("{\n  \"generated\": \"CP028 U09Balance.Matrix\",\n  \"seeds\": " + seeds + ",\n  \"note\": \"z = wiedza o bossach 0.8\",\n  \"cells\": [\n    " + string.Join(",\n    ", json) + "\n  ],\n  \"ms\": " + sw.ElapsedMilliseconds + "\n}\n").Replace("\n", "\r\n"));
+        var path = Out($"balance_matrix_{tag}.json");
+        File.WriteAllText(path, ("{\n  \"generated\": \"" + tag.ToUpperInvariant() + " U09Balance.Matrix\",\n  \"seeds\": " + seeds + ",\n  \"note\": \"z = wiedza o bossach 0.8\",\n  \"cells\": [\n    " + string.Join(",\n    ", json) + "\n  ],\n  \"ms\": " + sw.ElapsedMilliseconds + "\n}\n").Replace("\n", "\r\n"));
         return sb + $"{sw.ElapsedMilliseconds} ms (z = wiedza 0,8) → {path}";
     }
 
@@ -124,7 +127,9 @@ public static class U09Balance
     /// The same scenarios on both levels of the simulation (simplified for distant expeditions, detailed spatial arena).
     
 
-    public static string Agreement(int seeds, float dodgeBias, float bossHp, float bossPower)
+    public static string Agreement(int seeds, float dodgeBias, float bossHp, float bossPower) => AgreementTagged(seeds, dodgeBias, bossHp, bossPower, "cp028");
+
+    public static string AgreementTagged(int seeds, float dodgeBias, float bossHp, float bossPower, string tag)
     {
         if (dodgeBias >= 0) CombatTuning.dodgeBias = dodgeBias; if (bossHp > 0) CombatTuning.bossHp = bossHp; if (bossPower > 0) CombatTuning.bossPower = bossPower;
         var cat = Cat(); var l = ArchitectDemoLayouts.VerticalSlice(cat);
@@ -143,8 +148,8 @@ public static class U09Balance
             sb.AppendLine($"{d} {g}/{sk:0.0}: uproszczony {clear[0]:P0} ({wipes[0]:0.0} por.) | szczegółowy {clear[1]:P0} ({wipes[1]:0.0} por.)");
             json.Add($"{{\"difficulty\": \"{d}\", \"ilvl\": {g}, \"skill\": {F(sk)}, \"simplified_clear\": {F(clear[0])}, \"simplified_wipes\": {F(wipes[0])}, \"detailed_clear\": {F(clear[1])}, \"detailed_wipes\": {F(wipes[1])}}}");
         }
-        var path = Out("level_agreement_cp028.json");
-        File.WriteAllText(path, ("{\n  \"generated\": \"CP028 U09Balance.Agreement\",\n  \"seeds\": " + seeds + ",\n  \"cells\": [\n    " + string.Join(",\n    ", json) + "\n  ]\n}\n").Replace("\n", "\r\n"));
+        var path = Out($"level_agreement_{tag}.json");
+        File.WriteAllText(path, ("{\n  \"generated\": \"" + tag.ToUpperInvariant() + " U09Balance.Agreement\",\n  \"seeds\": " + seeds + ",\n  \"cells\": [\n    " + string.Join(",\n    ", json) + "\n  ]\n}\n").Replace("\n", "\r\n"));
         return sb + "→ " + path;
     }
 
@@ -156,8 +161,13 @@ public static class U09Tune
     static U09Tune() { }
     /// Quick probe of the balance constants: key cells only. Leaves the statics set until the next domain reload.
     public static string Probe(float mobHp, float mobPower, float bossHp, float bossPower, int seeds)
+        => ProbeProfiles(mobHp, mobPower, bossHp, bossPower, -1f, -1f, seeds);
+
+    /// CP031: also the Heroic / Mythic enemy power (negative = keep the current value).
+    public static string ProbeProfiles(float mobHp, float mobPower, float bossHp, float bossPower, float heroicPower, float mythicPower, int seeds)
     {
         CombatTuning.mobHp = mobHp; CombatTuning.mobPower = mobPower; CombatTuning.bossHp = bossHp; CombatTuning.bossPower = bossPower;
+        if (heroicPower > 0) CombatTuning.heroicPower = heroicPower; if (mythicPower > 0) CombatTuning.mythicPower = mythicPower;
         var cat = UnityEditor.AssetDatabase.LoadAssetAtPath<DungeonSovereign.Architect.ArchitectCatalog>("Assets/DungeonSovereign/Data/Architect/ArchitectCatalog.asset");
         var l = DungeonSovereign.Architect.ArchitectDemoLayouts.VerticalSlice(cat);
         var cells = new (Difficulty d, int g, float s)[] {

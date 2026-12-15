@@ -24,13 +24,13 @@ namespace DungeonSovereign.Combat
         {
             var p = d switch
             {
-                Difficulty.Heroic => new DifficultyRules(1.36f, 1.22f, 0.92f, 0.92f, 145f, 15, 4, 2, "h"),
-                Difficulty.Mythic => new DifficultyRules(1.62f, 1.36f, 0.86f, 0.85f, 140f, 20, 8, 4, "m"),
+                Difficulty.Heroic => new DifficultyRules(1.36f, CombatTuning.heroicPower, 0.92f, 0.92f, 145f, 15, 4, 2, "h"),
+                Difficulty.Mythic => new DifficultyRules(1.62f, CombatTuning.mythicPower, 0.86f, 0.85f, 140f, 20, 8, 4, "m"),
                 _ => new DifficultyRules(1f, 1f, 1f, 1f, 150f, 10, 0, 1, null),
             };
             if (d != Difficulty.Mythic || key <= 0) return p;
-            // Mythic+: +8% health and +6% power per key level, loot +1 item level per level (capped), prestige grows
-            float hp = p.hp * (1 + 0.08f * key), pw = p.power * (1 + 0.06f * key), en = p.enrage, tempo = p.tempo;
+            // Mythic+: +8% health and CombatTuning.keyPower (CP031: 8%) power per key level, loot +1 item level per level (capped), prestige grows
+            float hp = p.hp * (1 + 0.08f * key), pw = p.power * (1 + CombatTuning.keyPower * key), en = p.enrage, tempo = p.tempo;
             if (affix == "tyrania") { hp *= 1.1f; pw *= 1.08f; }
             if (affix == "pospiech") { en -= 15f; tempo *= 0.9f; }
             return new DifficultyRules(hp, pw, tempo, p.cast, en, p.recommendedIlvl + 2 * key, p.lootBonus + Math.Min(key, 10), p.prestige + key, $"k{key}");

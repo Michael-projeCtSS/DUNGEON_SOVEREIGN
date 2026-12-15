@@ -88,6 +88,8 @@ namespace DungeonSovereign.Combat
         [NonSerialized] public List<Vector2> path;
         [NonSerialized] public int pathAt, blocked, areaFor = -1, forcedTarget = -1;
         [NonSerialized] public float repathAt, progressAt, decideAt = -1, offsetAngle, blockedNoteAt, forcedUntil, rangeNoteAt;
+        /// <summary>CP031: when this enemy lost reach to its target (-1 = in reach); a boss answers kiting after a moment.</summary>
+        [NonSerialized] public float reachLostAt = -1;
         [NonSerialized] public bool escaping, mistake;
         [NonSerialized] public readonly HashSet<int> pendingHits = new();      // simplified level: heroes a cast will hit
         public bool Alive => hp > 0;
@@ -97,16 +99,25 @@ namespace DungeonSovereign.Combat
         public override string ToString() => name;
     }
 
-    /// <summary>CP028 balance constants of the dungeon side, measured with U09Balance (reports/U09/data/balance_matrix_cp028.json):
-    /// at the recommended gear a novice party clears Normal in ~75% of expeditions (often after a wipe), a regular one ~90%,
-    /// veterans always; the same ladder repeats on Heroic (ilvl 15) and Mythic (ilvl 20); under-geared parties fail.</summary>
+    /// <summary>Balance constants of the dungeon side, measured with U09Balance/U09Tune (reports/U09/data/balance_matrix_cp031_tuned.json).
+    /// CP031 re-tune after three fixes (the boss kept idle when its target was out of melee reach and could be kited
+    /// forever, the healer ran out of mana a third of the fight, heals ignored the healer's gear): at the recommended gear
+    /// a novice party clears Normal in ~90% of expeditions (two thirds of them after a wipe), regulars and veterans
+    /// always; Heroic novice ~60%, regular and veteran clear; Mythic novice and regular ~50-60%, veterans always.
+    /// The mob values keep the lord economy (U09WorldTests: an active plan out-earns passivity and slaughter).
+    /// Mythic+ keys 2-6 at their recommended gear: veterans clear, the tyrant week is the hardest (mplus_probe_cp031.txt).
+    /// The boss on the detailed level now keeps full pressure, so the simplified level no longer discounts enemy damage
+    /// (uptime 1.0; level_agreement_cp031_tuned.json). The economy keeps relying on earned wipes (U09WorldTests).</summary>
     public static class CombatTuning
     {
-        public static float mobHp = 1.15f, mobPower = 1.1f, bossHp = 1.68f, bossPower = 1.08f;
-        /// <summary>Simplified level calibrated to the detailed one (U09Balance.Agreement, U09TrailProbe): enemies on the
-        /// spatial level lose time walking, turning and chasing (~90% uptime) and heroes escape areas a bit more often.</summary>
-        public static float dodgeBias = 0.1f, simplifiedUptime = 0.85f;
-        public static void Reset() { mobHp = 1.15f; mobPower = 1.1f; bossHp = 1.68f; bossPower = 1.08f; dodgeBias = 0.1f; simplifiedUptime = 0.85f; }
+        public static float mobHp = 1.15f, mobPower = 1.1f, bossHp = 1.8f, bossPower = 1.25f;
+        /// <summary>Simplified level calibrated to the detailed one (U09Balance.Agreement): heroes escape areas a bit more
+        /// often on the spatial level; since CP031 enemies there keep full pressure, so uptime is 1.</summary>
+        public static float dodgeBias = 0.1f, simplifiedUptime = 1f;
+        /// <summary>CP031: enemy power of the Heroic and Mythic profiles and its growth per Mythic+ key level (heals now scale
+        /// with the healer's gear, so the harder profiles hit harder than before).</summary>
+        public static float heroicPower = 1.26f, mythicPower = 1.58f, keyPower = 0.06f;
+        public static void Reset() { mobHp = 1.15f; mobPower = 1.1f; bossHp = 1.8f; bossPower = 1.25f; dodgeBias = 0.1f; simplifiedUptime = 1f; heroicPower = 1.26f; mythicPower = 1.58f; keyPower = 0.06f; }
     }
 
     public sealed class CombatSim
@@ -154,7 +165,7 @@ namespace DungeonSovereign.Combat
             c.id = nextId++; all.Add(c);
             c.swing = c.attackInterval * (0.3f + 0.5f * rng.Value());   // stagger the first swings
             c.fightStart = time; c.target = -1; c.casting = null; c.threat.Clear();
-            c.path = null; c.escaping = false; c.mistake = false; c.areaFor = -1; c.blocked = 0; c.forcedTarget = -1; c.offsetAngle = 0;
+            c.path = null; c.escaping = false; c.mistake = false; c.areaFor = -1; c.blocked = 0; c.forcedTarget = -1; c.offsetAngle = 0; c.reachLostAt = -1;
             c.pendingHits.Clear();
             if (time == 0) { c.cooldowns.Clear(); c.stunnedUntil = c.dodgingUntil = c.cursedUntil = c.wallUntil = c.empoweredUntil = 0; if (c.side == Side.Party) c.mana = c.maxMana; }
             if (c.side == Side.Dungeon) c.moveSpeed = c.isBoss ? 4f : 4.6f;
@@ -424,7 +435,19 @@ namespace DungeonSovereign.Combat
             var t = PickTarget(e);
             if (t == null) return;
             e.target = t.id;
-            if (!CanHit(e, t)) { e.swing = 0; return; }        // walking up to the target (Move)
+            if (!CanHit(e, t))                                  // walking up to the target (Move)
+            {
+                e.swing = 0;
+                // CP031: a boss cannot be kited forever – after 2.5 s out of reach it hurls a bone spear (needs sight)
+                if (e.isBoss && Spatial)
+                {
+                    if (e.reachLostAt < 0) e.reachLostAt = time;
+                    else if (time - e.reachLostAt > 2.5f && e.Ready("spear", time) && arena.LineOfSight(e.pos, t.pos))
+                    { e.Use("spear", time, bossTempo * 3f); Damage(e, t, e.power * (e.enraged ? 1.5f : 1f) * 0.9f, "Kościana włócznia"); }
+                }
+                return;
+            }
+            e.reachLostAt = -1;
             e.swing = e.attackInterval;
             float p = e.power * (e.enraged ? 1.5f : 1f);
             Damage(e, t, p, e.range > 4 ? "pocisk" : "cios");
@@ -580,7 +603,7 @@ namespace DungeonSovereign.Combat
                 switch (a)
                 {
                     case "cleave": case "runeblade_strike":
-                        if (tgt == null || !CanHit(e, tgt, 4f)) return false;
+                        if (tgt == null || !CanHit(e, tgt, 4f)) continue;      // CP031: out of melee reach – try the next ability
                         e.Use(a, time, bossTempo * 9f);
                         Emit(CombatEventKind.Ability, e, tgt, 0, $"{e.name}: {Name(a)}");
                         // a frontal swing: the tank in front takes it, a rogue behind does not
@@ -700,21 +723,37 @@ namespace DungeonSovereign.Combat
             if (h.casting != null) { h.castLeft -= Dt; if (h.castLeft > 0) return; FinishHeal(h); return; }
             var cursed = LiveParty.FirstOrDefault(x => time < x.cursedUntil && CanHeal(h, x));
             if (cursed != null && h.Ready("dispel", time)) { h.Use("dispel", time, 8f); cursed.cursedUntil = 0; Emit(CombatEventKind.Dispel, h, cursed, 0, $"{h.name}: Oczyszczenie z {cursed.name}"); return; }
-            var hurtAll = LiveParty.Where(x => x.Pct < 0.92f).OrderBy(x => x.Pct).ToList();
+            // CP031: external defensive – the healer shields a tank in trouble (its own wall is spent or not up)
+            var tank = LiveParty.FirstOrDefault(x => x.role == HeroRole.Tank);
+            if (tank != null && tank.Pct < 0.45f && time >= tank.wallUntil && h.Ready("ward", time) && h.mana >= 6 && CanHeal(h, tank))
+            {
+                h.mana -= 6; h.Use("ward", time, 40f); tank.wallUntil = time + 5f;
+                Emit(CombatEventKind.Defensive, h, tank, 0, $"{h.name}: Pancerz wiary na {tank.name} (−50% obrażeń, 5 s)"); return;
+            }
+            // CP031: mana discipline – below 45% mana the healer stops topping off and keeps the tank first
+            bool thrifty = h.mana < 45f;
+            float Need(Combatant x) => x.role == HeroRole.Tank ? (thrifty ? 0.85f : 0.92f) : (thrifty ? 0.72f : 0.9f);
+            var hurtAll = LiveParty.Where(x => x.Pct < Need(x)).OrderBy(x => x.Pct - (x.role == HeroRole.Tank ? 0.12f : 0f)).ToList();
             var hurt = hurtAll.Where(x => CanHeal(h, x)).ToList();
             if (hurtAll.Count > 0 && hurt.Count == 0) NoteRange(h, hurtAll[0]);
             if (hurt.Count(x => x.Pct < 0.75f) >= 3 && h.Ready("group", time) && h.mana >= 14) { h.mana -= 14; h.Use("group", time, 10f); h.casting = "group"; h.castLeft = 1.8f; Emit(CombatEventKind.Cast, h, null, 1.8f, $"{h.name}: Modlitwa uzdrowienia"); return; }
+            if (h.mana < 22f && h.Ready("focus", time) && !LiveParty.Any(x => x.Pct < 0.45f))
+            { h.Use("focus", time, 75f); h.casting = "focus"; h.castLeft = 2.5f; Emit(CombatEventKind.Cast, h, h, 2.5f, $"{h.name}: Modlitwa skupienia (mana)"); return; }
             if (hurt.Count > 0 && h.mana >= 5) { h.mana -= hurt[0].Pct < 0.4f ? 7 : 5; h.casting = "heal"; h.castLeft = hurt[0].Pct < 0.4f ? 0.8f : 1.4f; h.castTarget = hurt[0].id; return; }
             var tgt = Focus(h);
             if (tgt != null) { h.target = tgt.id; Swing(h, tgt, "Pokuta"); }
         }
 
+        /// <summary>CP031: heals grow with the healer's gear and level like every other hero's power (1 at item level 10).</summary>
+        static float HealScale(Combatant h) => h.profile != null && h.profile.basePower > 0 ? h.power / h.profile.basePower : 1f;
+
         void FinishHeal(Combatant h)
         {
             var mode = h.casting; h.casting = null;
-            if (mode == "group") { foreach (var x in LiveParty.Where(x => CanHeal(h, x)).ToList()) Heal(h, x, 210, "Modlitwa uzdrowienia"); return; }
+            if (mode == "focus") { h.mana = Math.Min(h.maxMana, h.mana + 40f); Emit(CombatEventKind.Resource, h, h, 40, $"{h.name}: Modlitwa skupienia (+40 many)"); return; }
+            if (mode == "group") { foreach (var x in LiveParty.Where(x => CanHeal(h, x)).ToList()) Heal(h, x, 210 * HealScale(h), "Modlitwa uzdrowienia"); return; }
             var t = Get(h.castTarget);
-            if (t != null && CanHeal(h, t)) Heal(h, t, t.Pct < 0.4f ? 260 : 330, t.Pct < 0.4f ? "Szybkie leczenie" : "Leczenie");
+            if (t != null && CanHeal(h, t)) Heal(h, t, (t.Pct < 0.4f ? 260 : 330) * HealScale(h), t.Pct < 0.4f ? "Szybkie leczenie" : "Leczenie");
         }
 
         void DpsTick(Combatant h)

@@ -1,0 +1,30 @@
+Król Śmierci: Victory after 166,9 s, 826 events
+by kind: Attack 660, Heal 65, Ability 36, Dodge 15, Death 13, Summon 12, Telegraph 10, Taunt 3, Interrupt 3, Phase 2, Cast 2, Resource 2, Enrage 1, Defensive 1, Victory 1
+   0,7 Taunt      Borin (Wojownik): Prowokacja → Król Śmierci (archetyp roboczy)
+  41,4 Phase      Król Śmierci (archetyp roboczy): faza „Zima dusz”
+  43,7 Taunt      Borin (Wojownik): Prowokacja → Szkielet wojownik
+  44,4 Death      Szkielet wojownik ginie
+  45,8 Death      Szkielet wojownik ginie
+  68,1 Death      Szkielet wojownik ginie
+  70,1 Death      Szkielet wojownik ginie
+  72,4 Cast       Alda (Kapłan): Modlitwa skupienia (mana)
+  75,0 Resource   Alda (Kapłan): Modlitwa skupienia (+40 many)
+  92,4 Death      Szkielet wojownik ginie
+  93,4 Death      Szkielet wojownik ginie
+ 116,2 Taunt      Borin (Wojownik): Prowokacja → Szkielet wojownik
+ 116,8 Death      Szkielet wojownik ginie
+ 118,8 Death      Szkielet wojownik ginie
+ 121,9 Phase      Król Śmierci (archetyp roboczy): faza „Przemiana”
+ 122,6 Interrupt  Sylwen (Łowca) przerywa: Wskrzeszenie poległych (Król Śmierci (archetyp roboczy))
+ 141,1 Death      Szkielet wojownik ginie
+ 142,2 Death      Szkielet wojownik ginie
+ 142,6 Interrupt  Kesh (Łotrzyk) przerywa: Wskrzeszenie poległych (Król Śmierci (archetyp roboczy))
+ 148,0 Cast       Alda (Kapłan): Modlitwa skupienia (mana)
+ 150,6 Resource   Alda (Kapłan): Modlitwa skupienia (+40 many)
+ 151,9 Enrage     Król Śmierci (archetyp roboczy) wpada w szał (limit czasu)
+ 153,0 Defensive  Borin (Wojownik): Mur tarcz (−50% obrażeń, 8 s)
+ 162,6 Interrupt  Kesh (Łotrzyk) przerywa: Wskrzeszenie poległych (Król Śmierci (archetyp roboczy))
+ 165,1 Death      Szkielet wojownik ginie
+ 166,3 Death      Szkielet wojownik ginie
+ 166,9 Death      Król Śmierci (archetyp roboczy) ginie
+ 166,9 Victory    Zwycięstwo: Król Śmierci (166,9 s)
