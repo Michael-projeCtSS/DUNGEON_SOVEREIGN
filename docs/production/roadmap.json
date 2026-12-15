@@ -1431,6 +1431,31 @@
    "deliverable": "Stany bohatera po porażce: respawn, porzucenie, pojmanie, uwięzienie, korupcja; ryzyko i koszt",
    "acceptance": "Stabilne ID i historia zachowane; trudne przejęcie; wpływ na popyt i reputację zmierzony.",
    "added": "CP030 (Claude): zatwierdzona D-006 nie miała węzła w atlasie"
+  },
+  {
+   "id": "AUD-07",
+   "phase": 2,
+   "owner": "CLA",
+   "deps": [
+    "COM-01",
+    "AUD-01"
+   ],
+   "title": "SFX Event Director V1",
+   "deliverable": "SfxDirector + SfxBank: zdarzenia CombatSim i widoku -> klucze z AUDIO_EVENTS_CONTRACT, budzet glosow, szyny Sfx/Ambient",
+   "acceptance": "Nagranie walki 1x z dzwiekiem: efekty w klatkach zdarzen, brak clippingu, limity glosow, test EditMode mapowania zdarzen",
+   "added": "2026-12-15 via graph.py add"
+  },
+  {
+   "id": "AUD-08",
+   "phase": 2,
+   "owner": "SUP",
+   "deps": [
+    "AUD-07"
+   ],
+   "title": "Pierwsza partia SFX (Mirli)",
+   "deliverable": "Klucze 1-13 z AUDIO_EVENTS_CONTRACT sekcja 3, warianty, metadane assets.jsonl, arkusz odsluchu",
+   "acceptance": "Bramka techniczna Claude (format, szczyt, cisza na starcie) PASS; notatka odsluchu Groka; w grze ART_REVIEW do odsluchu wlasciciela",
+   "added": "2026-12-15 via graph.py add"
   }
  ]
 }

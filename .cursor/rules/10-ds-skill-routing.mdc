@@ -4,7 +4,7 @@ globs: ""
 alwaysApply: true
 ---
 # Skills and execution
-- The canonical skill library is `skills/`. `python tools/sync-skills.py` copies it into `.agents/skills` and `.claude/skills`. Edit `skills/`, then sync. `.cursor/skills/ds-project-skills` is only an index so Cursor's `.cursor/skills` lookup has an entry point. Do not copy the other 28 bodies there. Do not modify global rules or skills.
+- The canonical skill library is `skills/`. `python tools/sync-skills.py` copies it into `.agents/skills` and `.claude/skills`. Edit `skills/`, then sync. `.cursor/skills/ds-project-skills` is only an index so Cursor's `.cursor/skills` lookup has an entry point. Do not copy the other skill bodies there. Do not modify global rules or skills.
 - If a mirror disagrees with `skills/`, trust `skills/` and report the drift. Do not edit the mirror by hand.
 - Proposed Atlas skills are not automatically approved. Compare with existing instructions and use the accepted project version when available.
 - Select 1–3 ready nodes, reserve files and scope using the agreed registry, implement, verify, collect evidence, checkpoint and handoff. Node IDs and checkpoint IDs are independent.

@@ -1,10 +1,10 @@
 # Kontrakt zdarzeń audio v1 · gra ↔ Audio Factory (Grok / Mirli) · U09 CP031
 
-Dla: Grok (produkcja dźwięku w Mirli), Claude (odtwarzanie w grze). Węzły: COM-01 (kontrakty zdarzeń walki), AUD-04 (mikser i budżet), nowe AUD-06 (SFX Event Director, Claude) i AUD-07 (pierwsza partia SFX, Grok).
+Dla: Grok (produkcja dźwięku w Mirli), Claude (odtwarzanie w grze). Węzły: COM-01 (kontrakty zdarzeń walki), AUD-04 (mikser i budżet), nowe AUD-07 (SFX Event Director, Claude) i AUD-08 (pierwsza partia SFX, Grok).
 
 ## 1. Architektura (bez drugiego systemu audio)
 - Istnieje: `Audio/AudioBuses.cs` (szyny **Music, Dialogue, Sfx, Ambient** w dB + headroom), `MusicDirector` (muzyka eksploracji/walki, ducking), `Voice/VoiceDirector` (kwestie mówione, Talking Head). Nie zmieniamy ich ról.
-- Dochodzi jeden element: **SfxDirector** (Claude, AUD-06) – most zdarzeń `CombatSim` → klucz efektu, ten sam wzorzec co `VoiceDirector` (zdarzenie z symulacji, nie z animacji ani z UI), plus **SfxBank** (ScriptableObject: klucz → warianty klipów). Kroki (Footstep) i strefy ambientu zgłasza warstwa widoku (ruch aktora, wejście do pomieszczenia).
+- Dochodzi jeden element: **SfxDirector** (Claude, AUD-07) – most zdarzeń `CombatSim` → klucz efektu, ten sam wzorzec co `VoiceDirector` (zdarzenie z symulacji, nie z animacji ani z UI), plus **SfxBank** (ScriptableObject: klucz → warianty klipów). Kroki (Footstep) i strefy ambientu zgłasza warstwa widoku (ruch aktora, wejście do pomieszczenia).
 - Grok dostarcza wyłącznie pliki + metadane. Nie edytuje kodu, scen, prefabów ani banków Unity.
 
 ## 2. Zdarzenia → klucze efektów
@@ -32,7 +32,7 @@ Nazwy GD dopasowane do `CombatEventKind` (`Combat/CombatSim.cs`). `<x>` = warian
 
 Szkoła zaklęć ze specjalizacji (`Combat/HeroClasses.cs`): mage_frost→frost, mage_fire→fire, mage_arcane→arcane, warlock_*/priest_shade→shadow, priest_devotion/paladin_*→holy, shaman_*/druid_*→nature; boss nekropolii→shadow.
 
-## 3. Pierwsza partia (AUD-07, priorytet od góry)
+## 3. Pierwsza partia (AUD-08, priorytet od góry)
 1. `sfx.weapon.swing.{sword,axe,mace,dagger,staff,claw}` · 2. `sfx.weapon.impact.{metal,flesh,bone}` · 3. `sfx.shield.block` · 4. `sfx.spell.cast.{frost,fire,shadow,holy,nature}` · 5. `sfx.spell.impact.{frost,fire,shadow,holy,nature}` · 6. `sfx.heal.{holy,nature}` · 7. `sfx.spell.interrupt`, `sfx.telegraph.warn` · 8. `sfx.bow.release`, `sfx.arrow.impact` · 9. `sfx.creature.skeleton.{aggro,pain,death}` · 10. `sfx.death.fall.{heavy,light}` · 11. `sfx.stinger.{boss_start,victory,wipe}`, `sfx.boss.{phase,enrage}`, `sfx.summon.rise` · 12. `sfx.foot.{heavy,light,bone}.stone` · 13. `amb.necropolis.throne` (pętla) + `amb.oneshot.{drip,chain}`.
 Warianty: ≥ 4 dla kroków, ≥ 3 dla zamachów, trafień i bloków, ≥ 2 dla pozostałych.
 
