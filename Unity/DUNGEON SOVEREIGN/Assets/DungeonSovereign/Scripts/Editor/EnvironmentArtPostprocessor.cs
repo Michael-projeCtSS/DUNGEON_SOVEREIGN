@@ -36,11 +36,17 @@ namespace DungeonSovereign.EditorTools
         {
             if (!assetPath.StartsWith(Root)) return;
             var t = (TextureImporter)assetImporter;
-            bool normal = assetPath.EndsWith("_Normal.png");
+            // CP029: the NecroKit ships .jpg normal maps — "_Normal.png" only made them sRGB Default textures (gamma-bent
+            // normals, shimmering highlights). Match by name, keep data maps linear, filter floors at grazing angles.
+            var name = System.IO.Path.GetFileNameWithoutExtension(assetPath);
+            bool normal = name.EndsWith("_Normal");
+            bool data = name.EndsWith("_MS") || name.EndsWith("_ORM") || name.EndsWith("_Mask") || name.EndsWith("_Roughness")
+                        || name.EndsWith("_Metallic") || name.EndsWith("_MetallicSmoothness") || name.EndsWith("_Occlusion") || name.EndsWith("_Height");
+            bool grazing = name.Contains("Floor") || name.Contains("Stone") || name.Contains("Trim") || name.Contains("Marble");
             t.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
-            t.sRGBTexture = !normal;
+            t.sRGBTexture = !normal && !data;
             t.mipmapEnabled = true;
-            t.anisoLevel = 4;
+            t.anisoLevel = grazing ? 16 : 8;
             t.maxTextureSize = 2048;
             t.textureCompression = TextureImporterCompression.CompressedHQ;
         }
