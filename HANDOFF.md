@@ -1,4 +1,4 @@
-# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 14.12.2026
+# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 15.12.2026
 
 **Agent:** Claude Code (Opus 5.5).
 
@@ -33,17 +33,43 @@
 - `f5a230b` (25 cz. 1: przebudowa Mr. Mak — jeden checkpoint = jedna zakładka, panel projektu, biblioteka modeli) + `1c7af69` (25: modularny HERO-TANK-C z niezależnymi częściami, broda i włosy Meshy, hełm chowa włosy, żuchwa LowerFace, LOD, AOC bojowy tanka, audyt 312 klipów, naprawa U05) + `88a98cd`/`9c0e39f` (dane raportu CP025).
 - `1239128` (26: GD REVIEW CP025 — pierwszy vertical slice: 5 autonomicznych bohaterów w połączonej nekropolii, zagrożenie/leczenie/przerwania, fazy bossów, wola Władcy, łup; krasnolud C z masą B, metal, LOD ciała w ModularOutfit, profil młota, strażnik klipów) + `36400f6` (dane raportu CP026).
 - `4ea0ca6` (27: monumentalna połączona nekropolia `U09_Necropolis_World`, przestrzenne AI walki — ArenaGrid/LOS/strefy, dwa poziomy symulacji, 9 klas / 23 specjalizacje, łup z BiS, LordPlan z trudnością, PartyRunner w trybie świata) + `41985db` (dane raportu CP027).
+- `0982572` (28: żywy świat bohaterów HeroWorld, trudności Normal/Heroic/Mythic + Mythic+, balans zależny od gracza, ekonomia Władcy, fantasy HUD, build Windows z pomiarem 5/20/40, wspólna blokada GPU) + `16e8024` (dane raportu CP028).
 
-**Ostatnia publikacja:** GitHub Reports `U09-CP027` PASS (`LATEST.md`, galeria bieżąca, Release `U09-CP027` z filmem `CP027_NECROPOLIS_EXPEDITION_1080p.mp4` + podgląd 480p, REVIEW.zip 27,2 MB / 255 plików, VIDEOS.zip 125,8 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. **Przy każdym CP aktualizuj `reports/U09/intel/publish.json` (key_videos) i `intel/media.json` (nowe wpisy z `cp`, stare `status: superseded`); slice i mechaniki idą do pola `gameplay` w `latest.json` (sekcja Gameplay w Mr. Mak).**
+**Ostatnia publikacja:** GitHub Reports `U09-CP028` PASS (`LATEST.md`, galeria bieżąca, `checkpoints/U09/CP028`, Release `U09-CP028` z filmem `CP028_HUD_KING_FIGHT_1080p.mp4` (1920×1080, 1×, 148 s) + podgląd 480p, REVIEW.zip 27,6 MB / 261 plików, VIDEOS.zip 206,7 MB). `report_intel` PACKAGE CONSISTENCY 0 ERROR / 0 WARN. Kolejność przy każdym checkpoincie: commit produkcyjny → `report_intel.py U09 --all` → commit danych → `publish_review.py U09 CPnnn`.
 
 **Plansze GD:** lokalnie w `.local/reference/gd/` (GD-ENV-001..004), poza repo.
 
 ## PODZIAŁ PRACY CLAUDE / CODEX (dyrektywa właściciela 14.12.2026) — CZYTAJ NAJPIERW
 - **Claude = Gameplay & World Factory** na `main` (rozgrywka, AI bohaterów, walka, Architekt, Władca, świat i architektura, klasy, łup, ekonomia, symulacja MMORPG, integracja modeli Codexa, testy i wydajność całej gry, ustawienia grafiki).
 - **Codex (GPT-6.3 Astra) = Character & Graphics Factory** w klonie `../DS_CF_U09`, gałąź `codex/u09-character-factory` (sprint U09-CF). Nie nadpisuj, nie usuwaj jego plików ani blokad. Integracja z main dopiero po jego checkpoincie (merge/cherry-pick z możliwością cofnięcia).
-- Zasady: `docs/AGENT_COORDINATION.md`. Wspólny budżet Meshy (saldo 362 na 14.12): przed generacją `get_balance` + oba dzienniki (`reports/U09/data/meshy/meshy_ledger.jsonl` i `reports/U09-CF/data/meshy/meshy_ledger.jsonl` w klonie).
+- Zasady: `docs/AGENT_COORDINATION.md`. Wspólny budżet Meshy (saldo 270 na 15.12 po CP003 Codexa): przed generacją `get_balance` + oba dzienniki (`reports/U09/data/meshy/meshy_ledger.jsonl` i `reports/U09-CF/data/meshy/meshy_ledger.jsonl` w klonie).
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
+
+## CP028 · ŻYWY ŚWIAT, TRUDNOŚCI, EKONOMIA WŁADCY, HUD, BUILD (15.12.2026, Claude)
+- **Świat:** `Combat/HeroWorld.cs`. Zawiera 120 bohaterów, 2 frakcje, 8 gildii, kolejki, drużyny z rolami, runy gildyjne, blokady tygodniowe oraz 3 lochy: gracza i 2 rywali. Bohater wybiera loch po szansie, łupie, prestiżu, reputacji i opinii. `HeroWorld.Standard(cat, plan)`. W scenie świat działa przez `View/WorldSimDriver.cs` (dzień na wątku roboczym co 20 s, HUD czyta wyłącznie migawki).
+- **Trudność:**
+  - `LordPlan.DifficultyRules` obejmuje Normal/Heroic/Mythic, klucze Mythic+ i afiksy. Bramki odblokowań są w `LordDomain.CheckUnlocks`.
+  - Stałe balansu są w `CombatTuning` (`CombatSim.cs`). Zmieniaj je tylko z pomiarem `tools/unity/u09/U09Balance.cs`: `Matrix`, `Season` i `Agreement`.
+  - Dane: `reports/U09/data/{balance_matrix,lord_season,level_agreement}_cp028.json`.
+- **Ekonomia Władcy:** przychód = esencja odwiedzających + dusze poległych. Koszty: utrzymanie i wydany łup (`PartyExpedition.lootSouls`). Reputacja zależy od jakości wyzwania (`LordReport.Reputation`). Wynik sezonu 28 dni: zrównoważony ≈ 500 dusz, bierny 360 (8% ruchu), rzeźnik −218.
+- **HUD:** `View/FantasyHud.cs` (IMGUI, proceduralne tekstury 9-slice, układ 1920×1080 skalowany do wysokości). `NecropolisDirector` sam dodaje HUD i świat. Klawisze: Tab = HUD, F2 = świat, C = kronika. Stary HUD `EncounterView` jest wyłączany, gdy działa `FantasyHud`. Kamera ustawiona na 20 m.
+- **Wydajność:**
+  - Pomiar: `Dev/PerfHarness.cs` uruchamiany w buildzie z `-dsPerf N -dsSeconds S -dsOut plik`.
+  - Polecenie: `python tools/perf/build_perf.py [--skip-build] [--long 600]` (build do `.local/builds/U09_CP028`, wspólna blokada GPU, nvidia-smi i licznik procesu).
+  - Wynik (development, 1080p): 5 → 569 FPS (1% 160), 20 → 449 (141), 40 → 416 (136).
+  - Ograniczeniem jest CPU (≈ 2 ms). Cienie dają ≈ 800 draw calls, a scena ma 7–15 M trójkątów.
+  - Sesja 10 min z 40 bohaterami: 439 FPS, pamięć stabilna. Ten przebieg wykonano starszym harnessem, więc czas GPU z niego jest nieważny.
+- **Blokada GPU:** `tools/local_ai/gpu_guard.py` bierze `../.ds_shared/gpu_heavy.lock` (wspólna z klonem Codexa) oraz lokalne blokady obu kopii. Zwalnia wyłącznie blokady z własnym PID.
+- **Testy:**
+  - test-unity: EditMode 149/149, PlayMode 7/7, konsola 0 błędów.
+  - `U09WorldTests` (6 testów) trwa ok. 30 s; jego `SetUp` resetuje `CombatTuning`.
+- **Nie commitowane (nie moje):** zmiany URP/Graphics/UnityConnect w ProjectSettings i Settings, materiały Troll/U07/VFX, krasnolud, QG Mage/Warrior, U09_ModularGate_C, U08 jsonl. `runInBackground` w PlayerSettings przywrócony do 0.
+- **Codex:** U09-CF CP003 (`28d34f6` w klonie). Bazy orka i trollki z Meshy, 92 kredyty, saldo **270**. Na main niezintegrowane. Problemy według Codexa: ubiór w siatce, palce, powieki.
+- **Następne (Claude):**
+  1. CP029 World Quality: sala modelowa (Wielka Sala lub Krypta) w wysokim standardzie, materiały PBR, trim sheets, światło bez maskowania; audyt URP uzgodniony z Codexem.
+  2. Optymalizacja według pomiaru: cienie, LOD monumentów, instancing; potem ponowny `build_perf.py`.
+  3. HUD: ikony zdolności, portrety z modeli, panel budowania, mapa świata; synchronizacja zdarzeń walki z animacją.
 
 ## CP027 · MONUMENTALNA NEKROPOLIA + PRZESTRZENNE AI (14.12.2026, Claude)
 - **Świat:** `Scenes/Dungeon/U09_Necropolis_World.unity` (+ `_NavMesh.asset`), budowany skryptem `tools/unity/u09/U09Necropolis.cs` (`U09Necropolis.Build(render)`). Scala 4 sceny U09 (Brama na początku układu; Most (0, 4.8, 140); Rotunda (0, 4.8, 426.7); Tron (102, 4.8, 426.7) obrót 90°) oraz nowe sale: Wielka Hala (y 9.6, z 35–111), skrzydło Ossuarium (x −74..−34), Przedsionek, Sanktuarium (kopuła żebrowa) i łączniki. NavMesh: wszystkie 10 sal osiągalne, plac→tron 568 m. Bramy w `NecropolisWorld.gates` (zamknięte obiekty i przeszkody wycinające NavMesh).
