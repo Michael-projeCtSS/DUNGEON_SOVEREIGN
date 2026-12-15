@@ -1592,5 +1592,26 @@
   "title": "CP030 · Ramki 9-slice A/B/C (placeholder)",
   "note": "[Claude] tools/ui/gen_hud_frames.py; TECHNICAL PLACEHOLDER",
   "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp031/CP031_DEATH_KING_ROLES_1x_1080p.mp4",
+  "cat": "gameplay",
+  "title": "CP031 · Król Śmierci 1× – role w walce",
+  "note": "[Claude] 167 s, tempo 1×, zwycięstwo w 2. próbie",
+  "cp": "CP031"
+ },
+ {
+  "file": "reports/U09/review/cp031/CP031_DEATH_KING_ROLES_SEQUENCE.jpg",
+  "cat": "gameplay",
+  "title": "CP031 · Sekwencja walki 2–166 s",
+  "note": "[Claude] prowokacja, faza, Modlitwa skupienia, cast do przerwania, zwycięstwo",
+  "cp": "CP031"
+ },
+ {
+  "file": "reports/U09/review/cp031/CP031_COMBAT_AUDIT_BEFORE_AFTER.png",
+  "cat": "tech",
+  "title": "CP031 · Audyt ról przed/po",
+  "note": "[Claude] U09CombatAudit, 12 wypraw × 4 trudności",
+  "cp": "CP031"
  }
 ]
