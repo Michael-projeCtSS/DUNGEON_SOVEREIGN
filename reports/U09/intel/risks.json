@@ -142,5 +142,29 @@
   "consequences": "nieprofesjonalny odbiór, nieczytelna walka na schodach",
   "mitigation": "CP029: audyt trójkątów, deterministyczna naprawa geometrii (−98%), kontrakt importu tekstur, fader semantyczny z histerezą + 5 testów",
   "deps": "kit NK (sklepienia do przebudowy)"
+ },
+ {
+  "id": "U09-R-ATLAS",
+  "desc": "Atlas ma 114 węzłów – ryzyko rozproszenia i „deklaracji ukończenia” po pierwszej implementacji",
+  "area": "produkcja",
+  "prob": "średnie",
+  "impact": "wysoki",
+  "priority": "P1",
+  "status": "ograniczone",
+  "consequences": "wiele systemów PARTIAL, brak dopracowanej gry",
+  "mitigation": "1–3 gotowe węzły na CP, TECH_PASS tylko z dowodami z gry, ART_REVIEW/ACCEPT_ART osobno; graph.py check przed raportem",
+  "deps": "docs/production"
+ },
+ {
+  "id": "U09-R-VOICE",
+  "desc": "Głosy TTS bez odsłuchu właściciela; tylko część postaci ma nagrania",
+  "area": "audio",
+  "prob": "wysokie",
+  "impact": "średni",
+  "priority": "P2",
+  "status": "otwarte",
+  "consequences": "jakość odbioru walk z bossem",
+  "mitigation": "fallback napisów, PD-007, rejestr profili głosu (AUD-03)",
+  "deps": "AUD-03"
  }
 ]

@@ -12,7 +12,7 @@
   "Prywatność repozytorium: usunięcie lokalnych ścieżek, audyt sekretów"
  ],
  "state_before": "U08: Wielka Sala, rotunda i krypta jako blockout; 10 rekwizytów TRELLIS; DS v1 bez riggingu; drużyna 5 bohaterów z rigiem Humanoid; dubbing DS EN/PL bez odsłuchu.",
- "state_after": "Po CP029: nekropolia bez z-fightingu na posadzkach, schodach i mostach (−98% powierzchni konfliktów), poprawne mapy normalnych, fader semantyczny z histerezą, profil SMAA ×1,5, stonowane światło; pętla rozgrywki z CP028 (żywy świat, trudności, ekonomia Władcy, HUD). Sala modelowa w wysokim standardzie – w toku.",
+ "state_after": "Po CP030: Production Atlas jako żywy plan (graf 114 węzłów, statusy, dowody, skille); w grze jeden HUD UI Toolkit z 3 motywami do wyboru, żywe portrety 3D prawdziwych postaci, Voice Event Director na prawdziwych zdarzeniach walki i Talking Head bossa (nagranie 1× z głosem). Wcześniej CP029: nekropolia bez z-fightingu, fader semantyczny, SMAA ×1,5.",
  "achievements": [
   "4 sceny GD (Brama, Sala Tronowa v2, Most, Rotunda) z pełnym NavMesh (PathComplete 113–174 m)",
   "11 zadań TRELLIS kolejki B wykonanych na pierwszym planie bez OOM (kontrola pamięci + zwalnianie modeli ComfyUI)",
@@ -30,7 +30,8 @@
   "DSM: intro v5 PL/EN i reel przeglądu animacji",
   "GLOBAL EQUIPMENT STANDARD: audyt 35 modeli, HeadgearMount/VisorHinge, demo HERO-TANK z hełmem RIGID i bez hełmu (BEFORE/AFTER, wideo EQ-GATE)",
   "CP022: wspólny kontroler bohaterów + HeadPosture (głowa Idle 38° → 12°), korekta skali 35 prefabów Meshy (błąd pomiaru bounds), automatyczna naprawa sztywnych stref 35 modeli (korona p95 0,10 → 0,00), wyjaśnienie 9 kredytów Meshy",
-  "CP023: wycofana wadliwa naprawa głowy CP022 i bramka v3 (0/35 gorsza twarz), hełm HERO-TANK-B bez przebić (36–47 → 0), przeniesione stawy głowy krasnoluda/gargulca/konstruktu, dwugłowy ogr z MultiHeadRig, jedna tabela wysokości GD, profile HeadPosture, raport LATEST ONLY"
+  "CP023: wycofana wadliwa naprawa głowy CP022 i bramka v3 (0/35 gorsza twarz), hełm HERO-TANK-B bez przebić (36–47 → 0), przeniesione stawy głowy krasnoluda/gargulca/konstruktu, dwugłowy ogr z MultiHeadRig, jedna tabela wysokości GD, profile HeadPosture, raport LATEST ONLY",
+  "CP030: jeden HUD (0 IMGUI / 1 UIDocument), 3 kierunki HUD na tej samej klatce, portrety 3D, VoiceDirector bez ucinania kwestii, Talking Head 1× z dźwiękiem, Production Atlas + graph.py"
  ],
  "failures": [
   "GD2-THRONE z TRELLIS: płaska karta (głębokość 0,001) — odrzucony, zastąpiony proceduralnym NK_ThroneScreen + tron U08",
@@ -70,20 +71,16 @@
   "Pomiary wydajności 5/40 bohaterów; build Windows U09"
  ],
  "owner_decisions_needed": [
-  "Ocena artystyczna czterech scen GD (ART REVIEW REQUIRED)",
-  "Czy przepisać historię Git, aby usunąć lokalne ścieżki z 30 plików historycznych (obecnie: NIE zatwierdzone)",
-  "Emblematy posadzek GD3/GD4 — wierne planszy czy wspólny symbol DS",
-  "ACCEPT_ART DSM: peleryna r3, zestaw animacji (lista ACCEPT/REJECT), intro v5",
-  "Bieg DSM zastąpiony ciężkim chodem ×1,6 — czy GD chce osobnego klipu biegu z wielkim mieczem",
-  "HERO-TANK: akceptacja głowy bez hełmu (fryzura, twarz - nowy element, ART-004) i hełmu RIGID; czy zastąpić stary model HERO-TANK nowym (HERO-TANK-B + hełm)",
-  "DS 3 m: wzrost anatomiczny czy wizualny (z koroną)",
-  "Ocena bramki v3 i hełmu HERO-TANK-B (ART REVIEW REQUIRED); ACCEPT_ART należy do właściciela"
+  "PD-003 kierunek HUD A/B/C",
+  "PD-007 odsłuch głosów",
+  "czcionka fantasy UI",
+  "PD-004 AA",
+  "PD-005/PD-006 (D-005, D-006)"
  ],
  "recommended_next": [
-  "P0-4: osobne siatki naramienników/napierśnika TANK-B, brody krasnoluda i HERO-TANK, koron LDR",
-  "13 głów odrzuconych przez bramkę: wagi żuchwy w Blenderze",
-  "Kontrolery animacji per archetyp (AnimatorOverrideController)",
-  "Audyt i przebudowa baz ras (obie płcie), potem 9 klas i drużyna 5"
+  "CP031: UI-04, AUD-03, COM-01 (graf)",
+  "UI-06 po PD-003",
+  "OPS-04/ENV-01 światło sali tronowej"
  ],
  "vision_alignment": {
   "verdict": "Częściowo zgodny. Sprint buduje monumentalną skalę i tożsamość wizualną nekropolii (filar 3 GDD: czytelna, mroczna fantasy), ale nie posuwa mechaniki odwróconego MMORPG (filary 1–2). Ryzyko: rozrost scen pokazowych przed vertical slice (filar 4).",

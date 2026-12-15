@@ -1,0 +1,181 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP030",
+ "generated_utc": "2026-12-15T15:25:15+00:00",
+ "title": "Production Atlas aktywny: jeden HUD (UI Toolkit), żywe portrety 3D, reżyser głosów i Talking Head bossa",
+ "date": "2026-12-15",
+ "goal": "PRODUCTION ATLAS V1 — START LONG-TERM PRODUCTION: przejąć Atlas jako żywy plan (graf zależności, statusy, dowody), przegląd skilli, a w grze: jeden aktywny HUD bez nakładania starego i nowego, wspólne komponenty, animowany portret prawdziwej postaci 3D, Voice Event Director, Talking Head bossa, mowa zsynchronizowana z rzeczywistymi zdarzeniami, brak przypadkowo ucinanych kwestii, widoczne pole walki. 3 kierunki HUD na tej samej klatce do oceny.",
+ "sections": [
+  "overview",
+  "content",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 164/164 · PlayMode 7/7",
+ "cp_cost_pln": 73.6,
+ "commits": [
+  {
+   "hash": "3279b8b",
+   "subject": "U09 checkpoint 30: Production Atlas active - single UI Toolkit HUD, 3D portraits, voice director, talking head"
+  },
+  {
+   "hash": "c036354",
+   "subject": "U09 CP029: handoff and publication record"
+  },
+  {
+   "hash": "3c31902",
+   "subject": "U09 CP029: report data (latest CP029, Mr. Mak tab U09-CP029, z-fight audit, AA comparison, build perf 1080p/1440p, Meshy balance 270 verified, costs, history)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP030",
+  "previous": "CP029",
+  "date": "2026-12-15",
+  "title": "Production Atlas aktywny: jeden HUD (UI Toolkit), żywe portrety 3D, reżyser głosów i Talking Head bossa",
+  "goal": "PRODUCTION ATLAS V1 — START LONG-TERM PRODUCTION: przejąć Atlas jako żywy plan (graf zależności, statusy, dowody), przegląd skilli, a w grze: jeden aktywny HUD bez nakładania starego i nowego, wspólne komponenty, animowany portret prawdziwej postaci 3D, Voice Event Director, Talking Head bossa, mowa zsynchronizowana z rzeczywistymi zdarzeniami, brak przypadkowo ucinanych kwestii, widoczne pole walki. 3 kierunki HUD na tej samej klatce do oceny.",
+  "highlights": [
+   "[Claude] Jeden HUD: nowy DsHud (UI Toolkit runtime, skalowanie z 1920×1080) zastąpił IMGUI FantasyHud i wyłącza każdy inny HUD sceny – w grze zmierzone 0 IMGUI / 1 UIDocument. Dane czyta wyłącznie z symulacji (HudModel), komendy tylko istniejące (interwencje Władcy).",
+   "[Claude] Wspólne komponenty: paski HP/zasobów, pasek rzucania (przerywalne / nie do przerwania), statusy z czasem, zasłona odnowienia, karty bohaterów z zaznaczeniem i hoverem, ramka bossa ze znacznikami faz i szałem, wrogowie, tooltip, paski nad głowami. Kliknięcie w panel nie trafia do świata (test pick w A/B/C).",
+   "[Claude] Trzy kierunki HUD na TEJ SAMEJ klatce walki z Królem Śmierci (1080p i 1440p): A „Konsola” (kamienna konsola z brązem), B „Złocone karty” (pływające karty, najwięcej pola walki), C „Żelazna szyna” (najmniejszy HUD). Motyw = arkusz USS + ramki 9-slice, przełączanie F3 bez zmiany logiki. Ramki proceduralne – placeholder do Twojego wyboru.",
+   "[Claude] Żywe portrety 3D: kadr klonuje PRAWDZIWEGO aktora ze świata (ten sam model, ekwipunek, poza) na izolowanej warstwie, z pulą RenderTexture i jednym rigiem na postać; idle, potrząśnięcie przy trafieniu, ruch przy mowie, wyszarzenie po śmierci; ukryty portret nie renderuje.",
+   "[Claude] Voice Event Director: kolejka z priorytetem, TTL, cooldownem, deduplikacją, generacją walki i jawną polityką przerwań. W prawdziwej walce: intro Orthana (9,56 s) zagrało w całości, kwestia fazy przyszła na rzeczywistej zmianie fazy, przywołanie zgłoszone w trakcie frazy wygasło zamiast ją uciąć.",
+   "[Claude] Talking Head bossa: portret 3D Orthana na żywo, imię, napis PL/EN (L), pasek postępu; znika po końcu klipu, gra się nie zatrzymuje. Nagranie 90 s przy 1× z dźwiękiem: klipy wmiksowane w klatkach, w których gra je uruchomiła (oś czasu z gry).",
+   "[Claude] Production Atlas: docs/production (114 węzłów, 230 zależności, 0 cykli), narzędzie graph.py dla obu agentów, żywy Production_Graph.html w paczce raportu; 6 nowych skilli projektu + 2 scalone, synchronizacja z kontrolą dryfu.",
+   "[Codex] U09-CF CP004 (osobny klon): CF-01 PARTIAL (palce i powieki trollki poprawione, ubiór nadal zespolony – NEEDS REPAIR), CF-02 PARTIAL z gotowym kontraktem pilota (VisualIdentity v1, mruganie Blink). Stan węzłów scalony do głównego grafu; kontrakty portretu obu stron zgodne."
+  ],
+  "done": [
+   "[Claude] docs/production: roadmap.json (Atlas 112 + COM-11 z D-005 i SIM-10 z D-006), state.json, decisions.json (PD-001…008), issues.json, README, UI_DESIGN_SYSTEM.md, contracts/PORTRAIT_CONTRACT.md; Production_Graph.html i STATUS.md generowane",
+   "[Claude] tools/production/graph.py: check (cykle, sieroty, ACCEPT_ART bez decyzji), ready/blocked/mine, set/evidence/block/add, render; reguła Atlasu w AGENTS.md",
+   "[Claude] Skille: ds-roadmap-execution, ds-living-portraits, ds-voice-events, ds-render-regression, ds-content-contracts, ds-character-integration-gate (nowe); ds-session-handoff i ds-visual-review rozszerzone; ds-godot-test oznaczony LEGACY; tools/sync-skills.py z --check",
+   "[Claude] Scripts/Runtime/UI/Hud: DsHud.cs, HudModel.cs, DsElements.cs; Resources/UI: DsHud_Common.uss, DsRuntimeTheme.tss, Themes/DsHud_ThemeA/B/C.uss + ramki 9-slice (tools/ui/gen_hud_frames.py)",
+   "[Claude] Scripts/Runtime/UI/Portraits: PortraitStudio.cs, PortraitIdentity.cs (znakowanie przy spawnie w PartyRunner)",
+   "[Claude] Scripts/Runtime/Audio/Voice: VoiceDirectorCore.cs, VoiceDirector.cs, VoiceBank.cs; Resources/Voice/necropolis_lines.json (10 linii PL/EN) + VB_Necropolis.asset; BossIntroSequence nie odpala się już sam",
+   "[Claude] Testy: U09VoiceHudTests (10) – start/faza/zwycięstwo, konkurujący mówcy, przerwanie tylko jawne, TTL, restart walki, cooldown, dane linii, wyłączność HUD, motywy, izolacja rigu portretu",
+   "[Claude] Narzędzia dowodów: tools/unity/u09/U09VoiceRec.cs (nagranie 1× + oś czasu głosu + porównanie motywów), U09HudCompare.cs, U09UiPick.cs, U09VoiceBank.cs; tools/audio/mux_voice_timeline.py"
+  ],
+  "new_media": [
+   "CP030_BOSS_VOICE_HUD_1x_1080p.mp4 – walka z Królem Śmierci, 90 s, tempo 1×, z dźwiękiem: intro, faza, przywołanie, Talking Head, HUD A",
+   "CP030_HUD_COMPARE_SAME_FRAME_3840x2160.jpg – ta sama klatka: bez HUD | A | B | C",
+   "CP030_HUD_{NONE,A,B,C}_{1080p,1440p}.jpg – pełne klatki każdego wariantu",
+   "CP030_TALKING_HEAD_SEQUENCE.jpg – 1 s / 9 s / 10 s (panel znika) / 39 s (faza)",
+   "CP030_PORTRAITS_TALKING_HEAD_ZOOM.jpg – zbliżenie żywych portretów 1440p",
+   "CP030_HUD_FRAMES_PLACEHOLDER_SHEET.png – ramki 9-slice trzech kierunków"
+  ],
+  "fixed": [
+   "Nakładanie starego i nowego HUD (ISS-001): w scenie działa tylko DsHud",
+   "Kwestie bossa poza zdarzeniem: BossIntroSequence nie gra przy starcie sceny; mowa wyłącznie z prawdziwych zdarzeń walki",
+   "Kółko myszy nad panelem HUD nie zmienia już zoomu kamery"
+  ],
+  "temporary": [
+   "Ramki HUD są proceduralne (TECHNICAL PLACEHOLDER) – ręcznie malowane po wyborze kierunku",
+   "Czcionka domyślna UI Toolkit – czcionka fantasy wymaga Twojego wyboru i licencji",
+   "Mowa portretu = kiwnięcie głowy wg głośności (prototyp, nie lip-sync); bohaterowie nie mają kości szczęki",
+   "Głosy to lokalny TTS z U07/U08 (placeholder); klipy poza Git; odsłuch właściciela NOT RUN",
+   "Tylko jedna kwestia fazy z nagraniem – kolejne zmiany faz są bez głosu (cooldown 90 s)"
+  ],
+  "new_problems": [
+   "Linie bohaterów: tylko Borin i Sylwen mają nagrania (rasy z U08); reszta drużyny milczy",
+   "Wiele pasków wrogów w drugim rzędzie pod ramką bossa przy dużych falach przywołań",
+   "Sala tronowa jest ciemna – portret i Talking Head czytelne, ale pole walki wymaga światła (ENV)",
+   "Brak cennika claude-fable-5-2 (4 zapytania) i gpt-6.3-astra (Codex) – NOT AVAILABLE"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "PD-003: kierunek HUD A / B / C (albo MIX ze wskazaniem elementów) – plansza tej samej klatki",
+   "PD-007: odsłuch głosów (Orthan, Borin, Sylwen) – placeholder TTS czy nowa sesja głosów",
+   "Czcionka fantasy dla UI (źródło i licencja)",
+   "PD-004 (otwarte z CP029): AA SMAA ×1,5; PD-005/PD-006: koszty kontroli bossa (D-005) i pojmanie bohaterów (D-006)",
+   "ACCEPT_ART należy wyłącznie do właściciela"
+  ],
+  "next": [
+   "[Claude] CP031: UI-04 obserwacja 5 bohaterów (wybór, śledzenie kamerą), AUD-03 rejestr profili głosu, COM-01 kontrakty zdarzeń walki – węzły gotowe w grafie",
+   "[Claude] Po Twoim wyborze kierunku HUD: ramki i ikony produkcyjne (UI-06), czcionka",
+   "[Claude] OPS-04/ENV: światło sali tronowej i powtarzalny profil renderu (osobny tor, nie blokuje HUD)",
+   "[Codex] CF-01: rozdzielenie ubioru i krawędź powieki trollki; CF-02: klient portretu po integracji z main"
+  ],
+  "cost_note": "CP030 ≈ 73,60 PLN hipotetycznej wartości tokenów Claude (2884,39 − 2810,79); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (Claude); cennik claude-fable-5-2 i gpt-6.3-astra NOT AVAILABLE; wartość kumulatywna projektu 2884,39 PLN",
+  "meshy": "0 kredytów (Claude i Codex CP004) · saldo 270 (ostatnia weryfikacja CP029; Codex CP004: 270)",
+  "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 164/164 (10 nowych: głos, HUD, portret), PlayMode 7/7, konsola 0 błędów. W grze: 0 IMGUI / 1 UIDocument; pick-test A/B/C: karta i przycisk blokują świat, pole i Talking Head nie. Odsłuch NOT RUN.",
+  "gameplay": [
+   {
+    "title": "[Claude] Walka z Królem Śmierci 1× z głosem i Talking Head",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Play Mode 1920×1080, 30 kl./s, tempo 1×, bez cięć, 90 s od wejścia do walki. Kwestie Orthana z prawdziwych zdarzeń: intro (0 s), faza 2 (38,5 s), przywołanie (64,7 s); dźwięk wmiksowany w tych samych klatkach. Głosy TTS = placeholder.",
+    "video": "reports/U09/review/cp030/CP030_BOSS_VOICE_HUD_1x_1080p.mp4",
+    "images": [
+     "reports/U09/review/cp030/CP030_TALKING_HEAD_SEQUENCE.jpg",
+     "reports/U09/review/cp030/CP030_PORTRAITS_TALKING_HEAD_ZOOM.jpg"
+    ]
+   }
+  ],
+  "content": [
+   {
+    "title": "[Claude] Trzy kierunki HUD – ta sama klatka",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Walka z Królem Śmierci zatrzymana w chwili kwestii przywołania; identyczny obraz gry, zmienia się tylko motyw. A Konsola · B Złocone karty · C Żelazna szyna · bez HUD. Ramki proceduralne, czcionka domyślna – oceniamy układ i kierunek.",
+    "images": [
+     "reports/U09/review/cp030/CP030_HUD_COMPARE_SAME_FRAME_3840x2160.jpg",
+     "reports/U09/review/cp030/CP030_HUD_A_1440p.jpg",
+     "reports/U09/review/cp030/CP030_HUD_B_1440p.jpg",
+     "reports/U09/review/cp030/CP030_HUD_C_1440p.jpg",
+     "reports/U09/review/cp030/CP030_HUD_NONE_1440p.jpg",
+     "reports/U09/review/cp030/CP030_HUD_FRAMES_PLACEHOLDER_SHEET.png"
+    ]
+   }
+  ],
+  "improvements": [
+   {
+    "title": "[Claude] Production Atlas – żywy graf produkcji",
+    "status": "TECHNICAL PASS",
+    "desc": "docs/production/Production_Graph.html (w paczce: documentation/PRODUCTION_Production_Graph.html) – filtr statusu i właściciela (Claude/Codex/wspólne), gotowe węzły, commity i dowody. Zamknięte w CP030: OPS-02, OPS-03, UI-01, UI-03, AUD-01 (TECH_PASS); UI-02, AUD-02 (ART_REVIEW); UI-06 PARTIAL. Odblokowane: UI-04, AUD-03."
+   }
+  ],
+  "progress": [
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Production Atlas (graf, skille)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Vertical slice rozgrywki",
+    "pct": 72,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "UI: Scripts/Runtime/UI/Hud (DsHud, HudModel, DsElements), UI/Portraits (PortraitStudio, PortraitIdentity); Resources/UI (USS, TSS, 9-slice)",
+   "Audio: Scripts/Runtime/Audio/Voice (VoiceDirectorCore, VoiceDirector, VoiceBank); Resources/Voice",
+   "Integracja: NecropolisDirector (DsHud + VoiceDirector, zoom nie przez UI), PartyRunner (PortraitIdentity przy spawnie)",
+   "Produkcja: docs/production/*, tools/production/graph.py + graph_template.html, tools/sync-skills.py, AGENTS.md",
+   "Dowody: tools/unity/u09/U09VoiceRec.cs, U09HudCompare.cs, U09UiPick.cs, U09VoiceBank.cs; tools/audio/mux_voice_timeline.py; tools/ui/gen_hud_frames.py",
+   "Testy: Tests/EditMode/U09VoiceHudTests.cs (10)"
+  ]
+ }
+}

@@ -40,7 +40,9 @@
    "checkpoints": [
     "U09-CP030"
    ],
-   "commits": [],
+   "commits": [
+    "3279b8b"
+   ],
    "evidence": [
     "docs/production/roadmap.json",
     "docs/production/state.json",
@@ -67,7 +69,9 @@
    "checkpoints": [
     "U09-CP030"
    ],
-   "commits": [],
+   "commits": [
+    "3279b8b"
+   ],
    "evidence": [
     "tools/sync-skills.py",
     "skills/ds-roadmap-execution/SKILL.md",
@@ -99,7 +103,9 @@
    "checkpoints": [
     "U09-CP030"
    ],
-   "commits": [],
+   "commits": [
+    "3279b8b"
+   ],
    "evidence": [
     "docs/production/UI_DESIGN_SYSTEM.md",
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Hud/DsHud.cs",
@@ -116,7 +122,9 @@
    "checkpoints": [
     "U09-CP030"
    ],
-   "commits": [],
+   "commits": [
+    "3279b8b"
+   ],
    "evidence": [
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Hud/DsElements.cs",
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI/DsHud_Common.uss",
@@ -134,7 +142,9 @@
    "checkpoints": [
     "U09-CP030"
    ],
-   "commits": [],
+   "commits": [
+    "3279b8b"
+   ],
    "evidence": [
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Portraits/PortraitStudio.cs",
     "docs/production/contracts/PORTRAIT_CONTRACT.md",
@@ -150,7 +160,9 @@
    "checkpoints": [
     "U09-CP030"
    ],
-   "commits": [],
+   "commits": [
+    "3279b8b"
+   ],
    "evidence": [
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Audio/Voice/VoiceDirectorCore.cs",
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Audio/Voice/VoiceDirector.cs",
@@ -167,7 +179,9 @@
    "checkpoints": [
     "U09-CP030"
    ],
-   "commits": [],
+   "commits": [
+    "3279b8b"
+   ],
    "evidence": [
     "reports/U09/review/cp030/CP030_BOSS_VOICE_HUD_1x_1080p.mp4",
     "reports/U09/review/cp030/CP030_TALKING_HEAD_SEQUENCE.jpg",
@@ -211,27 +225,47 @@
   },
   "CF-01": {
    "status": "PARTIAL",
+   "contract_ready": false,
    "checkpoints": [
-    "U09-CF-CP003"
+    "U09-CF-CP003",
+    "U09-CF-CP004"
    ],
    "commits": [
-    "28d34f6"
+    "28d34f6",
+    "dae190f908ec41723982a3751337db3d94e18e30"
    ],
    "evidence": [
-    "../DS_CF_U09/HANDOFF.md (odczyt)"
+    "reports/U09-CF/review/cp004/Fingers.mp4",
+    "reports/U09-CF/review/cp004/TrollBind.json",
+    "reports/U09-CF/review/cp004/TrollAfter100.png",
+    "reports/U09-CF/review/cp004/patch.json",
+    "reports/U09-CF/data/test-unity.json"
    ],
    "blockers": [],
    "updated": "2026-12-15",
-   "note": "Stan Codexa: NEEDS REPAIR (ubiór w siatce, palce, powieki). Aktualizuje Codex.",
-   "assignee": "codex"
+   "assignee": "codex",
+   "note": "Naprawione łańcuchy palców trollki i poprawione powieki. Ubiór zespolony z ciałem, pozostała krawędź przy powiece. NEEDS REPAIR. [scalone z klonu DS_CF_U09 w U09-CP030; dowody w reports/U09-CF/ (repo raportów, Release U09-CF-CP004)]"
   },
   "CF-02": {
-   "status": "PLANNED",
-   "checkpoints": [],
-   "commits": [],
-   "evidence": [],
+   "status": "PARTIAL",
+   "contract_ready": true,
+   "checkpoints": [
+    "U09-CF-CP004"
+   ],
+   "commits": [
+    "dae190f908ec41723982a3751337db3d94e18e30"
+   ],
+   "evidence": [
+    "reports/U09-CF/review/cp004/Portrait.mp4",
+    "reports/U09-CF/review/cp004/OrcIdentity.json",
+    "reports/U09-CF/review/cp004/TrollIdentity.json",
+    "reports/U09-CF/review/cp004/integration.json",
+    "reports/U09-CF/data/test-unity.json"
+   ],
    "blockers": [],
-   "updated": "2026-12-15"
+   "updated": "2026-12-15",
+   "assignee": "codex",
+   "note": "VisualIdentity v1, dwie instancje, odczyt HeroId, fallback, para karwaszy, maska None. Gotowy kontrakt pilota. Pozostałe sloty, trwały zapis w grze i klient portretów czekają na walidację. [scalone z klonu DS_CF_U09 w U09-CP030; dowody w reports/U09-CF/ (repo raportów, Release U09-CF-CP004)]"
   },
   "CF-03": {
    "status": "PLANNED",
@@ -294,7 +328,9 @@
    "checkpoints": [
     "U09-CP030"
    ],
-   "commits": [],
+   "commits": [
+    "3279b8b"
+   ],
    "evidence": [
     "docs/production/UI_DESIGN_SYSTEM.md",
     "tools/ui/gen_hud_frames.py"

@@ -56,3 +56,14 @@ Brak aktora / prefab bez rendererów → ramka z inicjałami (`DsPortrait` fallb
 ## 6. Odbiór (bramka)
 
 Postać od Codexa przechodzi `ds-character-integration-gate` + test portretu: zrzut ramki drużyny i Talking Head z gry (1080p i 1440p), widoczna twarz, brak przenikania hełmu/włosów, idle działa, brak błędów konsoli. TECH_PASS ≠ ACCEPT_ART (tylko właściciel).
+
+## 7. Uzgodnienie z Codexem (CF-02, U09-CF CP004)
+
+Strona modeli: `docs/production/contracts/CF_PORTRAIT_CP004.md` w klonie Codexa (VisualIdentity v1, IdentityBinding, CharacterAppearance v1, BasePerformance, PortraitBlink). Oba dokumenty są zgodne; ustalenia dla integracji w CP031+:
+
+- HeroId pochodzi z symulacji (trwały), nie ze ścieżki ani nazwy obiektu; renderer przepisuje go do `PortraitIdentity.heroId` przed klonowaniem i odtwarza kopię po zmianie wyglądu (VisualIdentity → IdentityBinding na instancji świata).
+- Oczy: `Eye_L`/`Eye_R` jako dzieci głowy (obrót względem pozycji spoczynkowej) — renderer v1 ich nie rusza.
+- Mruganie: blendshape `Blink` na LOD0 przez `PortraitBlink.Sample(seconds)` przechowywany poza klonem; brak kanału = brak mrugania. Bez BakeMesh w pętli.
+- Szczęka, visemy i mimika wyłączone do osobnej walidacji. Renderer w stanie Speaking dla modeli bez zmapowanej szczęki stosuje wyłącznie kiwnięcie głowy (nie lip-sync); na żądanie właściciela może je wyłączyć.
+- Kadr zbliżenia (propozycja Codexa, skala 1): środek 0,165 m poniżej ciemienia, wysokość kadru 0,48 m (ork) / 0,53 m (trollka); wysokie nakrycia głowy — osobny margines (`headroom`).
+- Modele orka i trollki: NEEDS REPAIR, bez integracji z main do akceptacji właściciela (ART-004).

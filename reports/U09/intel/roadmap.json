@@ -9,15 +9,17 @@
   "U08 overhaul grafiki, DS v1, drużyna 5",
   "U09 CP026–CP027: walka przestrzenna, połączona nekropolia",
   "U09 CP028: żywy świat bohaterów, trudności, ekonomia lorda",
-  "U09 CP029: naprawa grafiki świata – z-fighting, okluzja semantyczna, tekstury, AA, światło"
+  "U09 CP029: naprawa grafiki świata – z-fighting, okluzja semantyczna, tekstury, AA, światło",
+  "U09 CP030: Production Atlas aktywny; jeden HUD UI Toolkit, żywe portrety 3D, Voice Event Director, Talking Head bossa"
  ],
  "current": [
-  "U09 (otwarty): pętla rozgrywki, żywy świat bohaterów, balans i ekonomia lorda [Claude] · fabryka postaci [Codex]"
+  "U09 (otwarty): Production Atlas – węzły gotowe w grafie docs/production [Claude: gameplay, świat, UI, audio, symulacja] · Character Factory CF-01/CF-02 [Codex]"
  ],
  "next": [
-  "CP030 sala modelowa w wysokim standardzie (trim sheets, ornamenty, nowe moduły sklepień i posadzek)",
-  "CP031 Dungeon Architect: piętra, odnogi, walidacja",
-  "integracja baz orka i trollicy (Codex) po akceptacji modeli"
+  "CP031: UI-04 obserwacja bohaterów, AUD-03 profile głosu, COM-01 kontrakty zdarzeń walki",
+  "UI-06 ramki i ikony produkcyjne po wyborze kierunku HUD (PD-003)",
+  "OPS-04/ENV-01: profil renderu i światło sali tronowej (osobny tor)",
+  "integracja baz orka i trollki (Codex) po akceptacji modeli"
  ],
  "long_term": [
   "pełna symulacja MMO",

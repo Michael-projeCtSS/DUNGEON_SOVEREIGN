@@ -1364,21 +1364,24 @@
   "cat": "gameplay",
   "title": "CP028 · Walka z Królem Śmierci z fantasy HUD (1×)",
   "note": "[Claude] Play Mode 1920×1080, 30 fps, tempo 1×, bez cięć",
-  "cp": "CP028"
+  "cp": "CP028",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/cp028/CP028_HUD_FRAMES.jpg",
   "cat": "gameplay",
   "title": "CP028 · Kadry HUD w walce",
   "note": "[Claude] 4 kadry z nagrania 1920×1080",
-  "cp": "CP028"
+  "cp": "CP028",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/cp028/CP028_HUD_1080p.jpg",
   "cat": "ui",
   "title": "CP028 · Fantasy HUD (1920×1080)",
   "note": "[Claude] kadr z Play Mode, dane z CombatSim, LordPlan i HeroWorld",
-  "cp": "CP028"
+  "cp": "CP028",
+  "status": "superseded"
  },
  {
   "file": "reports/U09/review/cp028/cp028_balance_matrix.png",
@@ -1505,5 +1508,89 @@
   "title": "CP029 · Sala modelowa – Wielka Hala, ujęcie 5 (1440p)",
   "note": "[Claude] kamera rozgrywki, SMAA ×1,5, poprawione normalne i światło; ART REVIEW REQUIRED",
   "cp": "CP029"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_BOSS_VOICE_HUD_1x_1080p.mp4",
+  "cat": "gameplay",
+  "title": "CP030 · Walka z Królem Śmierci 1× z głosem i Talking Head",
+  "note": "[Claude] 90 s, 30 kl./s, dźwięk w klatkach zdarzeń (intro, faza, przywołanie); głosy TTS = placeholder",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_HUD_COMPARE_SAME_FRAME_3840x2160.jpg",
+  "cat": "comparisons",
+  "title": "CP030 · HUD A / B / C na tej samej klatce",
+  "note": "[Claude] bez HUD | A Konsola | B Złocone karty | C Żelazna szyna; ART REVIEW REQUIRED (PD-003)",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_HUD_A_1440p.jpg",
+  "cat": "ui",
+  "title": "CP030 · HUD A „Konsola” (1440p)",
+  "note": "[Claude] kamienna konsola z brązem; ramki proceduralne",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_HUD_B_1440p.jpg",
+  "cat": "ui",
+  "title": "CP030 · HUD B „Złocone karty” (1440p)",
+  "note": "[Claude] pływające złocone karty, najwięcej pola walki",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_HUD_C_1440p.jpg",
+  "cat": "ui",
+  "title": "CP030 · HUD C „Żelazna szyna” (1440p)",
+  "note": "[Claude] cienka szyna, kompaktowe portrety",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_HUD_NONE_1440p.jpg",
+  "cat": "ui",
+  "title": "CP030 · Ta sama klatka bez HUD (1440p)",
+  "note": "[Claude] odniesienie widoczności pola walki",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_HUD_A_1080p.jpg",
+  "cat": "ui",
+  "title": "CP030 · HUD A (1080p)",
+  "note": "[Claude] test skali 1080p",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_HUD_B_1080p.jpg",
+  "cat": "ui",
+  "title": "CP030 · HUD B (1080p)",
+  "note": "[Claude] test skali 1080p",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_HUD_C_1080p.jpg",
+  "cat": "ui",
+  "title": "CP030 · HUD C (1080p)",
+  "note": "[Claude] test skali 1080p",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_TALKING_HEAD_SEQUENCE.jpg",
+  "cat": "gameplay",
+  "title": "CP030 · Talking Head: 1 s / 9 s / 10 s / 39 s",
+  "note": "[Claude] panel znika po końcu klipu, walka trwa; kwestia fazy z telegrafem",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_PORTRAITS_TALKING_HEAD_ZOOM.jpg",
+  "cat": "ui",
+  "title": "CP030 · Żywe portrety 3D – zbliżenie",
+  "note": "[Claude] klon prawdziwego aktora, warstwa izolowana, 1440p",
+  "cp": "CP030"
+ },
+ {
+  "file": "reports/U09/review/cp030/CP030_HUD_FRAMES_PLACEHOLDER_SHEET.png",
+  "cat": "ui",
+  "title": "CP030 · Ramki 9-slice A/B/C (placeholder)",
+  "note": "[Claude] tools/ui/gen_hud_frames.py; TECHNICAL PLACEHOLDER",
+  "cp": "CP030"
  }
 ]

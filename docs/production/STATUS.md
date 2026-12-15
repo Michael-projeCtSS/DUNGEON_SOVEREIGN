@@ -2,14 +2,15 @@
 
 Generowane przez `python tools/production/graph.py render`. Nie edytuj ręcznie; zmieniaj state.json poleceniami CLI.
 
-Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · PARTIAL 19 · PLANNED 87 · TECH_PASS 5
+Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · PARTIAL 20 · PLANNED 86 · TECH_PASS 5
 
 ## Aktywne / częściowe
 ```
 OPS-01    WSP PARTIAL           Kontrakt agentów  [U09-CP028]
 OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
 ENV-02    CLA PARTIAL           Kontrakt materiałów i oświetlenia  [U09-CP029]
-CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003]
+CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
+CF-02     COD PARTIAL           Kontrakt tożsamości wizualnej  [U09-CF-CP004]
 UI-06     CLA PARTIAL           System motywów i ikon  [U09-CP030]
 COM-01    CLA PARTIAL           Kontrakty zdarzeń walki  [U09-CP026,U09-CP027]
 COM-03    CLA PARTIAL           Threat i role  [U09-CP026]
@@ -31,8 +32,7 @@ PERF-01   CLA PARTIAL           Profilowanie wieloskalowe  [U09-CP028,U09-CP029]
 ```
 QA-01     QA  PLANNED           Linia bazowa dowodów
 OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
-CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003]
-CF-02     COD PLANNED           Kontrakt tożsamości wizualnej
+CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
 UI-04     CLA PLANNED           Obserwacja 5 bohaterów
 AUD-03    CLA PLANNED           Voice Profile Registry
 COM-01    CLA PARTIAL           Kontrakty zdarzeń walki  [U09-CP026,U09-CP027]

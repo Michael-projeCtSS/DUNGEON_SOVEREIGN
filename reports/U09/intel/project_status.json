@@ -37,7 +37,7 @@
   "improve": "integracja z monumentalnymi salami",
   "missing": "edytor gracza w nowych lokacjach",
   "deps": "RoomTemplateDefinition",
-  "next": "CP030: piętra, odnogi, ukryte sale, walidacja + NavMesh, koszty"
+  "next": "węzły ARCH z grafu Production Atlas (docs/production) po COM-01"
  },
  {
   "area": "Szablony pomieszczeń",
@@ -191,13 +191,13 @@
  },
  {
   "area": "UI / HUD",
-  "maturity": 2,
-  "works": "EncounterView OnGUI (paski, log), DungeonDemoHud",
-  "placeholder": "HUD demo",
-  "improve": "",
-  "missing": "UI produkcyjne",
+  "maturity": 3,
+  "works": "CP030: jeden HUD DsHud (UI Toolkit), HudModel z danych runtime, wspólne komponenty, 3 motywy USS/9-slice (F3), żywe portrety 3D, Talking Head, blokada kliknięć w świat",
+  "placeholder": "ramki proceduralne, domyślna czcionka",
+  "improve": "wybór kierunku A/B/C (PD-003)",
+  "missing": "ikony umiejętności i statusów, minimapa, obserwacja bohatera (UI-04)",
   "deps": "—",
-  "next": "CP028: funkcjonalny fantasy HUD powiązany z systemami"
+  "next": "CP031: UI-04; po decyzji PD-003 – UI-06 ramki i ikony produkcyjne"
  },
  {
   "area": "Lokalizacja PL/EN",
@@ -341,13 +341,13 @@
  },
  {
   "area": "Głosy i dubbing",
-  "maturity": 2,
-  "works": "DS 80+80 kwestii × 4 warianty, 8 tożsamości",
-  "placeholder": "",
+  "maturity": 3,
+  "works": "CP030: Voice Event Director (priorytet, TTL, cooldown, dedup, jawne przerwania) na prawdziwych zdarzeniach walki, napisy PL/EN, Talking Head; TTS U07/U08",
+  "placeholder": "głosy TTS bez odsłuchu (PD-007)",
   "improve": "",
-  "missing": "odsłuch człowieka, nowe postacie",
+  "missing": "rejestr profili głosu (AUD-03), linie dla wszystkich bohaterów",
   "deps": "TTS lokalny",
-  "next": "U09-VO"
+  "next": "AUD-03 rejestr profili głosu"
  },
  {
   "area": "SFX i ambient",
@@ -392,7 +392,7 @@
  {
   "area": "Raportowanie i paczka GD",
   "maturity": 3,
-  "works": "report_intel.py, export-review, koszty",
+  "works": "report_intel.py, export-review, koszty; CP030: żywy graf produkcji w paczce (documentation/PRODUCTION_*)",
   "placeholder": "",
   "improve": "sekcje NOT RUN",
   "missing": "wideo automatyczne",
@@ -412,7 +412,7 @@
  {
   "area": "Dokumentacja i decyzje",
   "maturity": 4,
-  "works": "GDD, TDD, ART, DECISIONS, HANDOFF",
+  "works": "GDD, TDD, ART, DECISIONS, HANDOFF; CP030: Production Atlas – docs/production (roadmap/state/decisions/issues), graph.py, Production_Graph.html",
   "placeholder": "",
   "improve": "GDD 0.2 krótki",
   "missing": "pełna specyfikacja vertical slice",
