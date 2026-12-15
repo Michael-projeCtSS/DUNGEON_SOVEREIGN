@@ -12,32 +12,32 @@
  {
   "area": "Pipeline testów",
   "maturity": 4,
-  "works": "test-unity.ps1: kompilacja, 97 EditMode, 5 PlayMode, konsola (U08)",
+  "works": "test-unity.ps1: kompilacja, EditMode (w tym U09Combat/Spatial/World), PlayMode, konsola",
   "placeholder": "",
   "improve": "mało testów PlayMode scen",
   "missing": "testy wydajności automatyczne",
   "deps": "",
-  "next": "testy NavMesh scen U09"
+  "next": "testy wydajności buildu (CP028 harness -dsPerf)"
  },
  {
   "area": "Kamera strategiczna 2.5D",
   "maturity": 3,
-  "works": "StrategyCameraController, zoom do 180 m, obrót",
+  "works": "NecropolisDirector: podążanie za drużyną, zoom 12–60 m, obrót; OcclusionFader",
   "placeholder": "",
   "improve": "parametry finalne",
   "missing": "tryb cinematic",
   "deps": "",
-  "next": "test w scenach U09"
+  "next": "płynny zoom/obrót, śledzenie bossa, większe postacie (CP029)"
  },
  {
   "area": "Dungeon Architect (budowanie)",
   "maturity": 3,
-  "works": "ArchitectCore/Ops/View, scena U05, zapis",
+  "works": "ArchitectCore/Ops/View, VerticalSlice → połączona nekropolia (CP027), progresja węzłów, bramy",
   "placeholder": "prefaby pomieszczeń U05",
   "improve": "integracja z monumentalnymi salami",
   "missing": "edytor gracza w nowych lokacjach",
   "deps": "RoomTemplateDefinition",
-  "next": "lokacje GD jako szablony"
+  "next": "CP030: piętra, odnogi, ukryte sale, walidacja + NavMesh, koszty"
  },
  {
   "area": "Szablony pomieszczeń",
@@ -61,83 +61,83 @@
  },
  {
   "area": "Symulacja bohaterów MMO",
-  "maturity": 2,
-  "works": "CharacterInstance, DeterministicRandom, StatWeights",
+  "maturity": 3,
+  "works": "CP028 HeroWorld: 120 bohaterów z rasą, płcią, klasą, poziomem, umiejętnością, celami, relacjami, gildiami, frakcjami; sezon poza ekranem",
   "placeholder": "",
   "improve": "",
   "missing": "cele, pamięć, ryzyko",
   "deps": "GDD",
-  "next": "vertical slice"
+  "next": "skalowanie populacji wg pomiaru; talenty i handel"
  },
  {
   "area": "Drużyny i raidy",
-  "maturity": 2,
-  "works": "PartyRunner (U05)",
+  "maturity": 3,
+  "works": "CP028: kolejki frakcyjne, automatyczne drużyny 5 (tank/heal/3 DPS), runy gildyjne, ponowienia po porażce, lockouty",
   "placeholder": "",
   "improve": "",
   "missing": "raid 40, kompozycje",
   "deps": "symulacja",
-  "next": "—"
+  "next": "raidy 10/20/40"
  },
  {
   "area": "AI walki",
-  "maturity": 1,
-  "works": "projekt w GDD",
+  "maturity": 4,
+  "works": "CombatSim + ArenaGrid (CP027): zasięgi, LOS, kolizje, unikanie stref, plecy, dystans, leczenie zależne od LOS, przerwania, CC; 2 poziomy symulacji zgodne (CP028: 84% vs 81%)",
   "placeholder": "",
   "improve": "",
   "missing": "threat, role, interrupty",
   "deps": "symulacja",
-  "next": "vertical slice"
+  "next": "synchronizacja zdarzeń z animacją, bogatsze rotacje klas"
  },
  {
   "area": "Threat / aggro i role",
-  "maturity": 1,
-  "works": "projekt w GDD",
+  "maturity": 3,
+  "works": "threat, taunt, retargeting, reakcja na śmierć (CombatSim)",
   "placeholder": "",
   "improve": "",
   "missing": "implementacja",
   "deps": "AI walki",
-  "next": "—"
+  "next": "wizualizacja threat w HUD"
  },
  {
   "area": "Pułapki i placeables",
-  "maturity": 2,
-  "works": "PlaceableDefinition",
+  "maturity": 3,
+  "works": "pułapki w CombatSim i planie lorda; te same ofiary na obu poziomach symulacji (CP028)",
   "placeholder": "",
   "improve": "",
   "missing": "pułapki działające w scenie",
   "deps": "Architect",
-  "next": "—"
+  "next": "placeables w Architekcie"
  },
  {
   "area": "Jednostki lorda (moby)",
-  "maturity": 2,
-  "works": "UnitDefinition",
+  "maturity": 3,
+  "works": "szkielety, upiory, elity, Meshy skins w nekropolii, wzmocnienia (plan lorda)",
   "placeholder": "",
   "improve": "modele mobów",
   "missing": "moby CREATURE_VARIANTS",
   "deps": "art",
-  "next": "U09-CHR-LEG"
+  "next": "więcej typów, ulepszenia"
  },
  {
   "area": "Bossowie i areny",
-  "maturity": 3,
-  "works": "BossDefinition, BossArena (fazy, U07)",
+  "maturity": 4,
+  "works": "DSM i Kościany Władca: fazy, telegrafy, enrage; trudność zmienia tempo, czasy rzucania i enrage (CP028)",
   "placeholder": "",
   "improve": "",
   "missing": "boss w scenie U09",
   "deps": "DS rig",
-  "next": "DS w Sali Tronowej"
+  "next": "nowe mechaniki Mythic+"
  },
  {
   "area": "Ekonomia łupów",
-  "maturity": 2,
-  "works": "LootTableDefinition, ItemTaxonomy",
+  "maturity": 4,
+  "works": "Loot + BiS, wersje przedmiotów Heroic/Mythic (+ilvl), koszt łupu dla lorda, ekonomia dusz/utrzymania (CP028)",
   "placeholder": "",
   "improve": "",
   "missing": "pętla nagród",
   "deps": "symulacja",
-  "next": "—"
+  "next": "handel i wymiana między bohaterami"
  },
  {
   "area": "Ekwipunek (dane)",
@@ -151,13 +151,13 @@
  },
  {
   "area": "Polityka, frakcje, wpływ",
-  "maturity": 1,
-  "works": "WorldState, DomainDefinition",
+  "maturity": 2,
+  "works": "CP028: 2 frakcje bohaterów + 8 gildii, reputacja lorda wpływa na wybór lochu; konkurencyjne lochy",
   "placeholder": "",
   "improve": "",
   "missing": "rywale, wydarzenia",
   "deps": "GDD",
-  "next": "—"
+  "next": "regiony i biomy, trzecia frakcja Władców Krypty jako gracze"
  },
  {
   "area": "Kampania rozgałęziona",
@@ -171,13 +171,13 @@
  },
  {
   "area": "Trudność HYBRID (D-010)",
-  "maturity": 1,
-  "works": "decyzja D-010",
+  "maturity": 3,
+  "works": "CP028: Normal/Heroic/Mythic + Mythic+ (klucze, afiksy) z bramkami odblokowania; sukces zależy od gearu, umiejętności, wiedzy, składu",
   "placeholder": "",
   "improve": "",
   "missing": "implementacja",
   "deps": "—",
-  "next": "odłożona"
+  "next": "HYBRID kampanii (D-010) później"
  },
  {
   "area": "Zapis gry",
@@ -192,12 +192,12 @@
  {
   "area": "UI / HUD",
   "maturity": 2,
-  "works": "DungeonDemoHud",
+  "works": "EncounterView OnGUI (paski, log), DungeonDemoHud",
   "placeholder": "HUD demo",
   "improve": "",
   "missing": "UI produkcyjne",
   "deps": "—",
-  "next": "—"
+  "next": "CP028: funkcjonalny fantasy HUD powiązany z systemami"
  },
  {
   "area": "Lokalizacja PL/EN",
@@ -292,12 +292,12 @@
  {
   "area": "Lokacje GD (sceny)",
   "maturity": 3,
-  "works": "4 sceny z NavMesh i kamerami",
+  "works": "4 sceny GD + połączona nekropolia U09_Necropolis_World (CP027)",
   "placeholder": "godła posadzek",
   "improve": "szkło, przepaść, ornament",
   "missing": "rozgrywka w scenach",
   "deps": "kit, monumenty",
-  "next": "plansze porównawcze"
+  "next": "CP029 jakość świata: sala modelowa"
  },
  {
   "area": "Oświetlenie i post-process",
@@ -362,22 +362,22 @@
  {
   "area": "Wydajność",
   "maturity": 2,
-  "works": "PerfProbe, pomiary edytora U08",
+  "works": "PerfProbe; CP028 PerfHarness w buildzie (-dsPerf 5/20/40)",
   "placeholder": "",
   "improve": "",
   "missing": "scenariusze 40 bohaterów, build",
   "deps": "postacie w scenach",
-  "next": "U09-PERF"
+  "next": "optymalizacja wg pomiarów (LOD, cienie, animacje)"
  },
  {
   "area": "Build gracza",
   "maturity": 3,
-  "works": "build dev PASS (U08)",
+  "works": "build dev PASS (U08); CP028 build Windows nekropolii",
   "placeholder": "",
   "improve": "",
   "missing": "build release",
   "deps": "—",
-  "next": "build U09"
+  "next": "build release"
  },
  {
   "area": "Pipeline grafiki lokalnej (GPU)",

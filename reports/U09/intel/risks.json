@@ -6,9 +6,9 @@
   "prob": "wysokie",
   "impact": "wysoki",
   "priority": "P0",
-  "status": "otwarte",
+  "status": "zamknięte",
   "consequences": "wizja reverse MMORPG niezweryfikowana",
-  "mitigation": "następny sprint: połączony loch + 1 pętla",
+  "mitigation": "CP026–CP028: pętla walki, połączona nekropolia, świat bohaterów i ekonomia lorda",
   "deps": "AI walki, symulacja"
  },
  {
@@ -30,9 +30,9 @@
   "prob": "średnie",
   "impact": "wysoki",
   "priority": "P1",
-  "status": "otwarte",
+  "status": "ograniczone",
   "consequences": "FPS przy 40 bohaterach",
-  "mitigation": "Mesh LOD, pomiary scenariuszy U09-PERF",
+  "mitigation": "CP028: pomiar w buildzie Windows 5/20/40 bohaterów (perf_build_cp028.json)",
   "deps": "postacie"
  },
  {

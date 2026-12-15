@@ -1,137 +1,149 @@
-{
-  "checkpoint": "CP027",
-  "previous": "CP026",
-  "date": "2026-12-14",
-  "title": "Monumentalna połączona nekropolia i przestrzenne AI walki",
-  "goal": "GD CP026 / dyrektywa 14.12: BUILD THE GAME FIRST. Claude = Gameplay & World Factory (rozgrywka, świat, Władca, symulacja), Codex = Character & Graphics Factory (modele, Meshy, tekstury) w osobnym klonie.",
-  "highlights": [
-    "[Claude] U09_Necropolis_World: jedna przechodnia nekropolia złożona z 4 lokacji U09 i nowych sal. Trasa: Plac → Brama → Wielka Hala → Ossuarium → Most nad otchłanią → Przedsionek → Sanktuarium → Krypta Pana Kości → Sala Tronowa. NavMesh łączy całość (568 m).",
-    "[Claude] Cała wyprawa rozegrana w nowym świecie (Cleared, 640 m, 4 walki). Przeciwnicy to modele Meshy (szkielety, nekromanta, Frost Knight jako Pan Kości), a w Sali Tronowej walczy DSM jako Król Śmierci.",
-    "[Claude] Przestrzenna walka: pozycje, zasięgi, LOS, realne strefy (krąg/stożek), unik przez fizyczne wyjście ze strefy, tank obraca bossa, łotrzyk z tyłu, dystans dla strzelców, leczenie wymaga zasięgu i LOS",
-    "[Claude] 9 klas i 23 specjalizacje, profile bohaterów, poziomy, łup z kwalifikacją i BiS, plany Władcy z poziomami Normal/Heroic/Mythic. Porównano 5 planów × 3 trudności, po 40 wypraw na wariant.",
-    "[Codex] U09-CF CP001 (klon DS_CF_U09, gałąź codex/u09-character-factory): transfer liderów orka i trolla z Meshy z zachowaniem geometrii źródłowej, dokumentacja pochodzenia – nie scalone z main (osobny przegląd)"
-  ],
-  "done": [
-    "[Claude] ArenaGrid: siatka 0,5 m z NavMesh i kolizji, A* 8-kierunkowy, line of sight, AreaEffect (krąg, stożek, wyjście ze strefy)",
-    "[Claude] CombatSim ma dwa poziomy: szczegółowy (przestrzenny) i uproszczony (odległe wyprawy). Wspólne reguły: opóźnienie decyzji zależy od refleksu i wiedzy, szansa błędu od umiejętności i wiedzy, a unik od czasu reakcji wobec rzutu.",
-    "[Claude] Zachowania: tank staje naprzeciw drużyny, łotrzyk wchodzi za plecy celu (cios w plecy tylko od tyłu), strzelcy trzymają 13–15 m z LOS, kapłan stoi 10 m od bossa z LOS do tanka. Zablokowana ścieżka zmienia pozycję, a po 3 próbach DPS zmienia cel. Bohaterowie pilnują many, energii i ewokacji.",
-    "[Claude] Nauka: po porażce wiedza o walce rośnie o 0,3 + 0,1·umiejętność. Skraca to decyzje i zmniejsza błędy (Heroic: xxW – wygrana w 3. podejściu).",
-    "[Claude] HeroClasses: 9 klas i 23 specjalizacje z oryginalnymi nazwami. Każda ma zasób, typ pancerza i broni, główną statystykę, wagi statystyk, talenty oraz umiejętności sygnaturowe, obszarowe, przerywające i obronne.",
-    "[Claude] Loot: 165 przedmiotów w 3 tierach. Kwalifikacja według klasy, specjalizacji, pancerza, broni i statystyki; cel BiS na każdy slot. Rozdział need-before-greed z chciwością bohatera, przeliczanie mocy i HP z ekwipunku, XP i poziomy.",
-    "[Claude] LordPlan: obrońcy dodatkowi, elitarne grupy, uzbrojone pułapki, zestawy mechanik bossów, hojność łupu, faworyzowana klasa, trudność, budżet woli. LordReport: reputacja, dusze, koszt.",
-    "[Claude] PartyRunner w trybie świata: pokoje według nazw z layoutu, prawdziwe bramy otwierane przez warunki (dźwignia, pokonanie Ossuarium, pieczęć, Pan Kości), obrońcy jako modele Meshy. Kamera 2.5D z zoomem i obrotem, wygaszanie ścian i sufitów, atmosfera per sala, streaming sal."
-  ],
-  "new_media": [
-    "CP027_NECROPOLIS_EXPEDITION_1080p.mp4 – cała wyprawa w nowej nekropolii, 1920×1080, 149 s (eksploracja ×4, walki ×1,5)",
-    "Kadry wyprawy (6 lokacji) i rendery 2560×1440: przegląd z góry, Wielka Hala, Ossuarium, Sanktuarium, Krypta→Tron",
-    "Wykres porównania planów Władcy × trudność"
-  ],
-  "fixed": [
-    "Brama: kolizja otwartych wrót miała próg 1,9 m blokujący przejście → przejście z niewidocznymi ościeżami",
-    "Most: brama na końcu stała przed masą miasta-tła → usunięta sylweta w miejscu nowych sal, próg łączący taras",
-    "GroundContact (DSM) rzucał błąd przy instancji w runtime (siatka bez Read/Write) → bezpieczny powrót do stóp",
-    "Test nauki po porażce sprawdza teraz wiedzę o walce zamiast samego refleksu"
-  ],
-  "temporary": [
-    "HUD to nadal OnGUI (TECHNICAL PLACEHOLDER) – fantasy HUD w kolejnym CP",
-    "Pan Kości: model FROST_KNIGHT ×1,45 jako zastępstwo (brak dedykowanego modelu kościanego władcy)",
-    "Wnętrza nowych sal z modułów NecroKit; podłogi Ossuarium płaskie, a masy fasady to proste bloki (pod sufitami, wygaszane w kamerze 2.5D)",
-    "Władca w nagraniu: plan „Zrównoważony” z automatyczną polityką woli; nagranie ręcznych decyzji jeszcze nie powstało"
-  ],
-  "new_problems": [
-    "Balans: na Normal plan Władcy nie zmienia wyniku (0 porażek), Mythic: Król Śmierci nie do pokonania; ekonomia dusz faworyzuje plan bierny – strojenie w CP028",
-    "Wydajność w nowym świecie niezmierzona w buildzie (Play Mode w edytorze ~40–75 FPS przy ×5); test 5/20/40 bohaterów w buildzie: NOT RUN",
-    "Modele Meshy (skórki przeciwników, bohaterowie) są lokalne (gitignore) – na innej kopii repo scena użyje modeli zastępczych"
-  ],
-  "regressions": [],
-  "owner_decisions": [
-    "Ocena nekropolii (skala, tożsamość sal, rytm trasy) i przestrzennej walki",
-    "Czy Pan Kości ma dostać dedykowany model (Codex/Meshy – wspólny budżet 362 kredyty)",
-    "Kierunek balansu Normal/Heroic/Mythic i roli Władcy",
-    "ACCEPT_ART należy wyłącznie do właściciela"
-  ],
-  "next": [
-    "[Claude] Balans trudności i ekonomii Władcy + nagranie ręcznych decyzji Władcy",
-    "[Claude] Build Windows: 5/20/40 bohaterów w nekropolii (FPS, frametime, CPU/GPU, RAM/VRAM, draw calls, tris)",
-    "[Claude] Fantasy HUD (portrety, ikony klas, paski zasobów, castbar bossa, efekty) i dźwięk z istniejących assetów",
-    "[Claude] Symulacja świata MMORPG: roster bohaterów 9 klas, gildie, tworzenie drużyn, wybór lochu według reputacji",
-    "[Codex] Kontynuacja Character Factory w klonie; integracja z main po jego checkpoincie"
-  ],
-  "cost_note": "CP027 ≈ 109,52 PLN hipotetycznej wartości tokenów Claude (2671,49 − 2561,97); faktyczny dodatkowy koszt API 0 PLN; Codex: 191 żądań, cennik gpt-6.3-astra NOT AVAILABLE; Meshy: 0 kredytów w CP027 (Claude), saldo 362",
-  "meshy": "0 kredytów · saldo 362",
-  "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 143/143 (8 nowych testów walki przestrzennej, klas i łupu, planu Władcy), PlayMode PASS, konsola 0 błędów. Play Mode w nowym świecie: wyprawa Cleared (324 s czasu gry, 640 m). NavMesh: 10/10 sal osiągalnych.",
-  "gameplay": [
-    {
-      "title": "[Claude] Wyprawa przez monumentalną nekropolię",
-      "status": "TECHNICAL PLACEHOLDER",
-      "desc": "Play Mode, 1920×1080, bez cięć; eksploracja ×4, walki ×1,5. Pięciu autonomicznych bohaterów przechodzi wszystkie sale. Kolejno: dźwignia otwiera bramę, walka ze Strażą Wielkiej Hali, Krąg nekromanty w Ossuarium (otwiera bramę mostu), pieczęć w Sanktuarium. Pan Kości walczy w rotundzie krypty: stożek kości to prawdziwy klin, z którego bohaterowie wychodzą. Na końcu Król Śmierci (DSM) w Sali Tronowej. Kamera 2.5D, a ściany i sufity są wygaszane nad walką.",
-      "video": "reports/U09/review/cp027/CP027_NECROPOLIS_EXPEDITION_1080p.mp4",
-      "images": [
-        "reports/U09/review/cp027/CP027_EXPEDITION_FRAMES.jpg"
-      ]
-    },
-    {
-      "title": "[Claude] Władca Lochu: 5 planów × 3 trudności",
-      "status": "IN PROGRESS",
-      "desc": "Porównano 600 wypraw bez interfejsu na poziomie uproszczonym, a po 8 na wariant także na przestrzennym. Wynik: Normal jest za łatwy. Heroic pokazuje naukę po porażkach (xxW) i różnice reputacji. Hojny łup daje najwyższą reputację. Mythic jest dziś nie do przejścia. Dane: reports/U09/data/lord_strategies_cp027.json.",
-      "images": [
-        "reports/U09/review/cp027/CP027_LORD_STRATEGIES.png"
-      ]
-    }
-  ],
-  "content": [
-    {
-      "title": "[Claude] U09_Necropolis_World",
-      "status": "ART REVIEW REQUIRED",
-      "desc": "Sale zachowują własną tożsamość: plac z posągami królów, Wielka Hala z nawą filarów, sklepieniami, balkonami i posągami, Ossuarium z kręgiem nekromanty i sarkofagami, most nad otchłanią, Sanktuarium pod żebrową kopułą z kryształem dusz, rotunda krypty i katedralna Sala Tronowa. Każda sala ma własną mgłę, światło i lokalny post-processing.",
-      "issues": "Proste bloki mas fasady i płaskie podłogi nowych sal; brak tekstur kości/czaszek w Ossuarium; podmiana Pana Kości.",
-      "images": [
-        "reports/U09/review/cp027/overview_top.jpg",
-        "reports/U09/review/cp027/hall_from_gate.jpg",
-        "reports/U09/review/cp027/sanktuarium_top.jpg",
-        "reports/U09/review/cp027/ossuarium_top.jpg",
-        "reports/U09/review/cp027/route_krypta_throne.jpg"
-      ]
-    }
-  ],
-  "improvements": [],
-  "progress": [
-    {
-      "task": "[Claude] Vertical slice rozgrywki (drużyna 5)",
-      "pct": 62,
-      "status": "IN PROGRESS"
-    },
-    {
-      "task": "[Claude] Świat: połączona nekropolia",
-      "pct": 55,
-      "status": "IN PROGRESS"
-    },
-    {
-      "task": "[Claude] Przestrzenne AI walki",
-      "pct": 55,
-      "status": "IN PROGRESS"
-    },
-    {
-      "task": "[Claude] Władca Lochu jako rola gracza",
-      "pct": 30,
-      "status": "IN PROGRESS"
-    },
-    {
-      "task": "[Claude] Wydajność buildu 5/20/40",
-      "pct": 5,
-      "status": "NOT STARTED"
-    },
-    {
-      "task": "[Codex] Character Factory U09-CF",
-      "pct": 15,
-      "status": "IN PROGRESS"
-    }
-  ],
-  "tech": [
-    "Combat: ArenaGrid.cs, CombatSim.cs (poziom szczegółowy/uproszczony), HeroClasses.cs, Loot.cs, LordPlan.cs, PartyExpedition.cs",
-    "Świat: NecropolisWorld.cs, NecropolisDirector.cs, OcclusionFader.cs; builder tools/unity/u09/U09Necropolis.cs; scena Scenes/Dungeon/U09_Necropolis_World.unity + NavMesh",
-    "Wyprawa Play Mode: Cleared 324 s czasu gry, 640 m; NavMesh plac→tron 568 m; bake 0,44 s",
-    "Porównanie Władcy: 600 wypraw uproszczonych + 120 przestrzennych w 29 s (U09LordCompare.cs)",
-    "Commit produkcyjny 4ea0ca6"
-  ]
-}
+{
+  "checkpoint": "CP028",
+  "previous": "CP027",
+  "date": "2026-12-15",
+  "title": "Żywy świat bohaterów, trudności i ekonomia Władcy, fantasy HUD, build Windows z pomiarem",
+  "goal": "Dyrektywa CLAUDE MAIN PRODUCTION (GAMEPLAY & WORLD FACTORY) · CP028 Gameplay & Balance: balans trudności, ekonomia lorda, większa populacja, prawdziwe formowanie drużyn, wybór lochu według reputacji i łupu, pierwszy funkcjonalny HUD, build Windows i wydajność.",
+  "highlights": [
+    "[Claude] HeroWorld: 120 bohaterów z rasą, płcią, klasą/specjalizacją, poziomem, umiejętnością gracza (Nowicjusz/Regularny/Weteran), celami, wiedzą, relacjami, gildiami i dwiema frakcjami. Świat żyje poza ekranem: kolejki, drużyny 5-osobowe (tank, uzdrowiciel, 3 DPS), runy gildyjne, ponowienia po porażce, blokady tygodniowe.",
+    "[Claude] Bohaterowie wybierają loch (gracza lub jeden z 2 konkurencyjnych) według szansy, łupu (BiS, ulepszenia), prestiżu, reputacji i własnej opinii; drużyna z kiepskimi szansami się rozwiązuje.",
+    "[Claude] Trudności Normal / Heroic / Mythic + osobna warstwa Mythic+ (klucze, afiksy tygodniowe, limit czasu) z bramkami odblokowania; trudność zmienia HP, siłę, tempo i czasy rzucania bossów oraz enrage, a łup ma wyższe wersje tych samych przedmiotów.",
+    "[Claude] Balans: wynik zależy od ekwipunku, umiejętności, wiedzy i mechanik – Normal 70–100%, Heroic przy ilvl 14: 10–90% zależnie od gracza, Mythic przy ilvl 18: 0–100% zależnie od gracza i wiedzy. Dwa poziomy symulacji zgodne: średnio 84% vs 81% przejść, 1,18 vs 1,20 wipe.",
+    "[Claude] Ekonomia Władcy: dusze (esencja odwiedzających, dusze poległych) − utrzymanie − koszt wydanego łupu; reputacja z jakości wyzwania. W sezonie 28 dni plan zrównoważony i silni bossowie dają najwięcej dusz (≈500), bierny 360 przy 8% ruchu, rzeźnik kończy na −218 i traci odwiedzających.",
+    "[Claude] Pierwszy funkcjonalny fantasy HUD (własny język wizualny: obsydian + postarzany brąz) podpięty pod CombatSim, plan Władcy i żywy świat.",
+    "[Claude] Build Windows (development, 1920×1080): 5 bohaterów: 569 FPS (1% low 160), CPU 1.59 ms, GPU 0.86 ms, 1160 draw, 7.1 M tri · 20 bohaterów: 449 FPS (1% low 141), CPU 1.86 ms, GPU 1.11 ms, 1096 draw, 12.3 M tri · 40 bohaterów: 416 FPS (1% low 136), CPU 2.06 ms, GPU 1.11 ms, 1210 draw, 15.1 M tri. Sesja 10 min, 40 bohaterów: 439 FPS, 1% low 134, 168 walk, pamięć stabilna.",
+    "[Codex] U09-CF CP003 (osobny klon i raport CODEX): bazy orka 2,20 m i trollki 2,40 m z Meshy (92 kredyty), osobne oczy, LOD, próba ruchu i potyczka 5 bohaterów w CombatSim/EncounterView z CP027. Niezintegrowane na main – czeka na decyzję i poprawki Codexa."
+  ],
+  "done": [
+    "[Claude] HeroWorld.cs: WorldHero, Guild, LordEconomy, LordDomain (wizyty, przejścia, bramki odblokowań), ExpeditionRecord, dzień świata (kolejki frakcyjne, runy gildyjne, wybór lochu, wyprawa, relacje, spory o łup, wiedza dzielona w gildii, opinia o lochu)",
+    "[Claude] LordPlan: DifficultyRules (Normal/Heroic/Mythic + Mythic+ klucze 1..n, afiksy: ufortyfikowani, tyrania, pośpiech), plan „Rzeźnik”, utrzymanie planu, LordReport z księgą dusz i reputacją",
+    "[Claude] CombatSim: CombatTuning (wspólne stałe balansu), tempo/czas rzucania/enrage z trudności, pułapka trafia te same 2 ofiary na obu poziomach, wydajność uproszczonego poziomu wyrównana z przestrzennym; castTotal dla castbarów; profil czasu symulacji",
+    "[Claude] Loot: wersje przedmiotów Heroic/Mythic (+ilvl, epickie od +8), BiS po bazowym ID; PartyExpedition: ExpeditionRunner (wyprawa bez grafiki na obu poziomach), koszt łupu dla Władcy",
+    "[Claude] FantasyHud.cs + WorldSimDriver.cs (świat na wątku roboczym, migawki dla HUD), NecropolisDirector dodaje je do sceny; kamera bliżej (20 m)",
+    "[Claude] PerfHarness.cs (-dsPerf N w buildzie: grupy po 5 bohaterów walczą w salach nekropolii, kamera rozgrywki i strategiczna, faza bez cieni), tools/perf/build_perf.py pod wspólną blokadą GPU",
+    "[Claude] gpu_guard.py: wspólna blokada ciężkich zadań dla obu kopii roboczych (DUNGEON_SOVEREIGN i DS_CF_U09) + blokady lokalne; zwalnia tylko własne",
+    "[Claude] Testy: U09WorldTests (6) – drużyny z rolami i determinizm, nauka i pamięć, trudność zależna od gearu/umiejętności/mechanik, lepsze wersje łupu, ekonomia nagradza wyzwanie, bramki odblokowań",
+    "[Claude] Mr. Mak: panel projektu zaktualizowany (stan po CP028, dojrzałość AI walki/symulacji/ekonomii/trudności, roadmapa, ryzyka) – usunięta niespójność „po CP023”"
+  ],
+  "new_media": [
+    "CP028_HUD_KING_FIGHT_1080p.mp4 – walka z Królem Śmierci w nekropolii z nowym HUD, 1920×1080, tempo 1×, bez cięć (próba 1 i 2)",
+    "Wykresy: macierz trudności (cp028_balance_matrix.png), sezon Władcy (cp028_lord_season.png), wydajność buildu (cp028_perf_build.png)",
+    "Kadry HUD z Play Mode 1920×1080"
+  ],
+  "fixed": [
+    "Mythic był nie do przejścia, a Normal/Heroic zbyt łatwe – teraz zależą od gearu, umiejętności, wiedzy i mechanik (macierz 10 ziaren na komórkę)",
+    "Bierny Władca był najbardziej opłacalny – teraz traci ruch i reputację; rzeź też się nie opłaca",
+    "Poziom uproszczony miał więcej wipe niż przestrzenny (pułapka trafiała wszystkich, ciągłe obrażenia) – poprawione, poziomy zgodne",
+    "Test HeroesLeaveTelegraphedAreasPhysically przypisywał unik stożka do kręgu przy dłuższych walkach – dopasowanie po nazwie zdolności",
+    "Panel projektu Mr. Mak twierdził, że walka i połączony loch nie są rozpoczęte (stan CP023)"
+  ],
+  "temporary": [
+    "HUD to IMGUI z proceduralnymi teksturami (funkcjonalny, nie finalna grafika UI); brak ikon zdolności, portretów renderowanych z modeli i mapy świata",
+    "Konkurencyjne lochy używają tego samego układu VerticalSlice (różnią się planem Władcy, reputacją i odblokowaniami)",
+    "Pomiar wydajności: build development (liczniki renderu wymagają development); wartości release NOT RUN"
+  ],
+  "new_problems": [
+    "Wydajność: ograniczenie CPU (2,1 ms główny wątek przy 40 bohaterach). 7–15 M trójkątów i ~800 rzucających cień obiektów (cienie ≈ 800 draw calls); 1% low 136–160 FPS. Do optymalizacji w CP029: odległość/kaskady cieni, LOD monumentów, instancing.",
+    "Świat graficznie nadal słaby (ciemny, niebieskie światło, puste płaszczyzny) – CP029 World Quality",
+    "Pomiar sesji długiej (10 min) wykonano starszą wersją harnessu (średnie, czas GPU z odrzutami nieważny); w trakcie część minut nakładała się z kompilacją w edytorze"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+    "Ocena kierunku balansu (macierz trudności) i ekonomii Władcy (sezon)",
+    "Ocena funkcjonalnego HUD (układ, czytelność) – czy kierunek wizualny „obsydian + brąz” rozwijać do produkcyjnego UI",
+    "Integracja baz orka/trollki Codexa (CP003) na main – po poprawkach Codexa i decyzji właściciela",
+    "ACCEPT_ART należy wyłącznie do właściciela"
+  ],
+  "next": [
+    "[Claude] CP029 World Quality: sala modelowa (Wielka Sala lub Krypta) w wysokim standardzie – materiały PBR, trim sheets, dekoracje, światło bez maskowania mgłą; audyt grafiki URP (cienie, AA, render scale) skoordynowany z Codexem",
+    "[Claude] Optymalizacja wg pomiaru: cienie (odległość, kaskady, rzucające), LOD monumentów, instancing; ponowny build 5/20/40",
+    "[Claude] HUD: ikony zdolności i klas, portrety z modeli, panel budowania i mapa świata; synchronizacja zdarzeń walki z animacjami",
+    "[Codex] CP004: rozdzielenie ubioru, palce, powieki; potem integracja baz orka i trollki we wspólnym systemie ras"
+  ],
+  "cost_note": "CP028 ≈ 76,02 PLN hipotetycznej wartości tokenów Claude (2747,51 − 2671,49); faktyczny dodatkowy koszt API 0 PLN; Codex (U09-CF CP003): 92 kredyty Meshy, cennik gpt-6.3-astra NOT AVAILABLE; wartość kumulatywna projektu 2747,51 PLN",
+  "meshy": "0 kredytów (Claude) · saldo 270 po CP003 Codexa (92 kredyty na orka i trollkę)",
+  "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 149/149 (6 nowych testów świata bohaterów), PlayMode 7/7, konsola 0 błędów. Build Windows (development) PASS, 0 błędów; pomiar 5/20/40 + sesja 10 min.",
+  "gameplay": [
+    {
+      "title": "[Claude] Walka z Królem Śmierci z nowym HUD",
+      "status": "IN PROGRESS",
+      "desc": "Play Mode 1920×1080, tempo 1×, bez cięć. Pięciu autonomicznych bohaterów w Sali Tronowej. HUD pokazuje drużynę (klasa, specjalizacja, poziom, HP, zasób klasy, stany: ogłuszenie, unik, klątwa, cel bossa), ramkę bossa (HP ze znacznikami faz, nazwa fazy, czas do szału, castbar z prawdziwym czasem rzucania i informacją, czy można przerwać), panel Władcy (plan, trudność, dusze, reputacja, wola i trzy interwencje), Księgę dusz, kronikę walki i świata oraz panel świata (dzień, gildie, konkurencyjne lochy, wizyty dziennie) – wszystko z działających systemów.",
+      "video": "reports/U09/review/cp028/CP028_HUD_KING_FIGHT_1080p.mp4",
+      "images": [
+        "reports/U09/review/cp028/CP028_HUD_FRAMES.jpg"
+      ]
+    },
+    {
+      "title": "[Claude] Trudność zależy od gracza, nie od jednego progu",
+      "status": "IN PROGRESS",
+      "desc": "Macierz 10 ziaren na komórkę: trudność × ekwipunek × umiejętność gracza × wiedza o bossach. Słaby ekwipunek przegrywa, doświadczenie i znajomość mechanik przesuwają szanse. Poziomy symulacji zgodne (84% vs 81%). Dane: reports/U09/data/balance_matrix_cp028.json, level_agreement_cp028.json.",
+      "images": [
+        "reports/U09/review/cp028/cp028_balance_matrix.png"
+      ]
+    },
+    {
+      "title": "[Claude] Sezon Władcy: 120 bohaterów, 3 lochy, 28 dni",
+      "status": "IN PROGRESS",
+      "desc": "Bohaterowie wybierają loch po szansie, łupie, reputacji i opinii. Zrównoważony plan i silni bossowie dają najwięcej dusz, hojny łup ściąga najwięcej drużyn, ale kosztuje; bierność traci ruch, rzeź kończy się długiem. Dane: reports/U09/data/lord_season_cp028.json.",
+      "images": [
+        "reports/U09/review/cp028/cp028_lord_season.png"
+      ]
+    }
+  ],
+  "content": [
+    {
+      "title": "[Claude] Build Windows: wydajność 5/20/40 bohaterów",
+      "status": "TECHNICAL PASS",
+      "desc": "Prawdziwy build Windows (development), 1920×1080 w oknie, RTX 5080 / Ryzen 7 9850X3D. Grupy po 5 bohaterów walczą równolegle z obrońcami w salach nekropolii (walka przestrzenna). 5 bohaterów: 569 FPS (1% low 160), CPU 1.59 ms, GPU 0.86 ms, 1160 draw, 7.1 M tri · 20 bohaterów: 449 FPS (1% low 141), CPU 1.86 ms, GPU 1.11 ms, 1096 draw, 12.3 M tri · 40 bohaterów: 416 FPS (1% low 136), CPU 2.06 ms, GPU 1.11 ms, 1210 draw, 15.1 M tri. Bez cieni: 40 bohaterów 470 FPS, 412 draw. VRAM gry ≈ 2325 MB, pamięć procesu ≈ 3335 MB. Symulacja walki 0.052 ms/klatkę, animacje 0.14 ms. Dane: reports/U09/data/perf_build_cp028.json.",
+      "issues": "Wąskie gardło CPU i cienie; 15 M trójkątów przy 40 bohaterach – LOD i cienie do optymalizacji.",
+      "images": [
+        "reports/U09/review/cp028/cp028_perf_build.png"
+      ]
+    }
+  ],
+  "improvements": [],
+  "progress": [
+    {
+      "task": "[Claude] Vertical slice rozgrywki (pętla lorda → bohaterowie → walka → ekonomia)",
+      "pct": 70,
+      "status": "IN PROGRESS"
+    },
+    {
+      "task": "[Claude] Żywy świat bohaterów (HeroWorld)",
+      "pct": 45,
+      "status": "IN PROGRESS"
+    },
+    {
+      "task": "[Claude] Balans trudności i ekonomia Władcy",
+      "pct": 55,
+      "status": "IN PROGRESS"
+    },
+    {
+      "task": "[Claude] Fantasy HUD",
+      "pct": 30,
+      "status": "IN PROGRESS"
+    },
+    {
+      "task": "[Claude] Wydajność buildu 5/20/40",
+      "pct": 50,
+      "status": "IN PROGRESS"
+    },
+    {
+      "task": "[Claude] Świat: jakość graficzna (CP029)",
+      "pct": 10,
+      "status": "NOT STARTED"
+    },
+    {
+      "task": "[Codex] Character Factory U09-CF (CP003)",
+      "pct": 25,
+      "status": "IN PROGRESS"
+    }
+  ],
+  "tech": [
+    "Combat: HeroWorld.cs (nowy), LordPlan.cs (DifficultyRules, LordReport), CombatSim.cs (CombatTuning, castTotal, profil), Loot.cs (wersje przedmiotów), PartyExpedition.cs (ExpeditionRunner)",
+    "View: FantasyHud.cs, WorldSimDriver.cs (nowe), NecropolisDirector.cs; scena U09_Necropolis_World (kamera 20 m)",
+    "Dev: PerfHarness.cs (-dsPerf/-dsSeconds/-dsOut); tools/perf/build_perf.py, tools/perf/cp028_charts.py; tools/unity/u09/U09Balance.cs, U09Build.cs, U09HudRec.cs, U09DmgProbe.cs, U09TrailProbe.cs",
+    "Koordynacja: tools/local_ai/gpu_guard.py – blokada wspólna ../.ds_shared/gpu_heavy.lock + lokalne obu kopii",
+    "Testy: Tests/EditMode/U09WorldTests.cs (6), U09SpatialCombatTests.cs (poprawka testu)"
+  ]
+}

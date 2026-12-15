@@ -6,14 +6,17 @@
   "U04 krypta modularna",
   "U05 Dungeon Architect, synergie, legendy",
   "U06–U07 wizualia, DS, audio",
-  "U08 overhaul grafiki, DS v1, drużyna 5"
+  "U08 overhaul grafiki, DS v1, drużyna 5",
+  "U09 CP026–CP027: walka przestrzenna, połączona nekropolia",
+  "U09 CP028: żywy świat bohaterów, trudności, ekonomia lorda"
  ],
  "current": [
-  "U09 monumentalny świat GD-ENV-001…004, postacie, standard raportowania"
+  "U09 (otwarty): pętla rozgrywki, żywy świat bohaterów, balans i ekonomia lorda [Claude] · fabryka postaci [Codex]"
  ],
  "next": [
-  "U09: postacie, animacje, głosy, wydajność",
-  "U10: połączony vertical slice lochu"
+  "CP029 jakość świata: sala modelowa (Wielka Sala/Krypta), tekstury PBR, oświetlenie",
+  "CP030 Dungeon Architect: piętra, odnogi, walidacja",
+  "integracja baz orka i trollicy (Codex CP003)"
  ],
  "long_term": [
   "pełna symulacja MMO",
@@ -21,9 +24,9 @@
   "raidy 40"
  ],
  "critical_path": [
-  "rig DS → boss w Sali Tronowej",
-  "AI walki + symulacja → pętla rozgrywki",
-  "lokacje GD → szablony pomieszczeń → połączony loch"
+  "pętla lorda → bohaterowie wybierają loch → walka przestrzenna → ekonomia",
+  "jakość świata (CP029) → sala modelowa",
+  "Architekt (CP030) → loch gracza"
  ],
  "parallel": [
   "monumenty i kit",
@@ -55,16 +58,8 @@
  ],
  "blocked_by": [
   {
-   "task": "boss DS w Sali Tronowej",
-   "needs": "rig DS"
-  },
-  {
-   "task": "test 40 bohaterów",
-   "needs": "bohaterowie w scenach U09"
-  },
-  {
-   "task": "połączony loch",
-   "needs": "szablony pomieszczeń z lokacji GD"
+   "task": "raidy 40",
+   "needs": "skalowanie wydajności (pomiary CP028)"
   }
  ],
  "estimates_note": "Brak szacunków czasu: tempo zależy od dostępności GPU i decyzji właściciela (ESTIMATE nie podano)."

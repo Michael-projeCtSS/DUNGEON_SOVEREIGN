@@ -1357,5 +1357,47 @@
   "title": "CP027 · Nekropolia: Krypta → Sala Tronowa",
   "note": "[Claude] render Unity 2560×1440",
   "cp": "CP027"
+ },
+ {
+  "file": "reports/U09/review/cp028/CP028_HUD_KING_FIGHT_1080p.mp4",
+  "cat": "gameplay",
+  "title": "CP028 · Walka z Królem Śmierci z fantasy HUD (1×)",
+  "note": "[Claude] Play Mode 1920×1080, 30 fps, tempo 1×, bez cięć",
+  "cp": "CP028"
+ },
+ {
+  "file": "reports/U09/review/cp028/CP028_HUD_FRAMES.jpg",
+  "cat": "gameplay",
+  "title": "CP028 · Kadry HUD w walce",
+  "note": "[Claude] 4 kadry z nagrania 1920×1080",
+  "cp": "CP028"
+ },
+ {
+  "file": "reports/U09/review/cp028/CP028_HUD_1080p.jpg",
+  "cat": "ui",
+  "title": "CP028 · Fantasy HUD (1920×1080)",
+  "note": "[Claude] kadr z Play Mode, dane z CombatSim, LordPlan i HeroWorld",
+  "cp": "CP028"
+ },
+ {
+  "file": "reports/U09/review/cp028/cp028_balance_matrix.png",
+  "cat": "gameplay",
+  "title": "CP028 · Macierz trudności",
+  "note": "[Claude] 10 ziaren na komórkę",
+  "cp": "CP028"
+ },
+ {
+  "file": "reports/U09/review/cp028/cp028_lord_season.png",
+  "cat": "gameplay",
+  "title": "CP028 · Sezon Władcy",
+  "note": "[Claude] 28 dni, 120 bohaterów, 3 lochy",
+  "cp": "CP028"
+ },
+ {
+  "file": "reports/U09/review/cp028/cp028_perf_build.png",
+  "cat": "technical",
+  "title": "CP028 · Wydajność buildu Windows",
+  "note": "[Claude] 5/20/40 bohaterów, 1920×1080",
+  "cp": "CP028"
  }
 ]
