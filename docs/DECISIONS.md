@@ -513,7 +513,16 @@ Zastępują wcześniejsze pytania o pelerynę i biblioteki.
 
 ## U09 · GD-2026-12-15-003-A · trzech agentów i zakładki Mr. Mak (15.12.2026, dyrektywa GD przekazana przez właściciela)
 - Role: Claude = Core Engineering, Gameplay & World, integracja `main`; Codex = Character & Graphics Factory; Grok w Cursorze = Audio & Support Factory. Agent nie wykonuje zadań przypisanych innym.
-- Integracja pracy Groka tylko przez osobną gałąź integracyjną; **scalenie z main wymaga zgody właściciela** (stan: oczekuje, `integration/ops-cleanup-001` @ cce086d).
+- Integracja pracy Groka tylko przez osobną gałąź integracyjną; **scalenie z main wymaga zgody właściciela** (zgoda udzielona w U09-CP032; scalone jako 0c40326).
 - Mr. Mak: stały pasek Przegląd · CLAUDE · CODEX · GROK · PRODUCTION · GDD · DECISIONS · BACKLOG · ARCHIWUM; stare karty sprintów tylko w ARCHIWUM (nic nie usuwamy); publikacja nie tworzy zakładek; EXE Mr. Mak bez zmian.
 - Atlas v2 (z pracy Groka) jest materiałem referencyjnym — nie zastępuje bieżącego grafu `docs/production/`.
 - Wykonane w CP031 (2d4b317, cc5c6e9). Wartości balansu w `CombatTuning` są strojeniem wykonawczym w ramach zatwierdzonego modelu D-010 (N/H/M + osobna warstwa Mythic+), nie nową decyzją projektową.
+
+## U09 · CP032 · decyzje właściciela/GD i wykonawcze (15.12.2026)
+- **Właściciel/GD (U09-CP032 i RESUME):** zgoda na scalenie `integration/ops-cleanup-001` (cce086d → 0c40326); usunięcie Meshy MCP, Unity MCP i Blender MCP z konfiguracji Cursora (Grok) z możliwością przywrócenia; rotacja klucza Meshy wykonywana przez właściciela, nowego klucza nie zapisujemy w repo ani raportach; izolacja Unity MCP Codexa od projektu Claude'a.
+- **Wykonawcze (Claude, w ramach dyrektywy):**
+  - Przerwania: model przydziału z czasem reakcji, cooldownami, priorytetem i koordynacją; bez losowego procentu porażki. Casty bossa w szale są nieprzerywalne.
+  - Strojenie CP031 (`CombatTuning`) zostaje bez zmian – próby wyrównania parzystości (uptime 0,92/0,88, dodge bias) przestawiały kierunek w innych komórkach.
+  - Kontrakt audio v1.1: okno preferowane + limit bezwzględny; decyzje dla DURATION_EXCEPTIONS (przyjęte/odrzucone) w `docs/production/contracts/AUDIO_EVENTS_CONTRACT.md` §7.
+  - Licencja SFX `INTERNAL_PROTOTYPE_ONLY`: pliki tylko lokalnie (gitignorowane), publiczne filmy i Release bez SFX; wersja z SFX lokalnie do odsłuchu właściciela. Zmiana wymaga decyzji właściciela.
+  - Światło sali tronowej: używamy istniejącej grupy świateł walki B (CP019) w trakcie walki + cieplejszy ambient pokoju; bez przebudowy sceny. ACCEPT_ART – właściciel.

@@ -277,12 +277,19 @@ Standard: `docs/CHARACTER_GEOMETRY_STANDARD.md` (sekcja EQ). Audyt: `tools/blend
 
 ### U09 CP031 · trzech agentów i role w walce (GD-2026-12-15-003-A)
 - [x] Integracja pracy Groka na gałęzi `integration/ops-cleanup-001` (cce086d) z poprawkami; kolejka `docs/ops/INTEGRATION_QUEUE.md`.
-- [ ] Scalenie `integration/ops-cleanup-001` z main — **czeka na zgodę właściciela**.
+- [x] Scalenie `integration/ops-cleanup-001` z main (zgoda właściciela, CP032 → 0c40326).
 - [x] Mr. Mak: pasek 9 zakładek, zakładki agentów, ARCHIWUM, kontrakt raportu i skill `ds-agent-reporting`.
-- [x] Kontrakt zdarzeń audio dla Groka; [ ] AUD-07 SfxDirector V1 (Claude) po scaleniu, [ ] AUD-08 pierwsza partia SFX (Grok).
+- [x] Kontrakt zdarzeń audio dla Groka (v1.1 w CP032); [x] AUD-07 SfxDirector V1 (Claude, CP032, PARTIAL do COM-01); [x] AUD-08 pierwsza partia SFX (Grok, 57/58 PASS bramki; licencja INTERNAL_PROTOTYPE_ONLY).
 - [x] Audyt ról w walce + naprawy: boss bez bezczynności i kitingu, zestaw healera, leczenie skalowane ekwipunkiem, balans N/H/M/M+ i ekonomii.
-- [ ] Przerwania z czasem reakcji i rotacją (dziś 98–100% skuteczne), test aggro reset, COM-01 kontrakt zdarzeń walki.
-- [ ] Animacje/VFX: Kościana włócznia, Pancerz wiary, Modlitwa skupienia.
-- [ ] Zgodność poziomów na Mythic dla drużyny regularnej (szczegółowy 100% vs uproszczony 58%).
-- [ ] Światło sali tronowej i kadr kamery w walce (drużyna pod HUD).
-- [ ] Izolacja MCP: Codex/Cursor wskazują projekt Unity Claude'a; Meshy MCP z kluczem jawnym w konfiguracji Cursora — decyzja właściciela (rotacja klucza).
+- [x] Przerwania z czasem reakcji, przydziałem i cooldownami (CP032: nowicjusze 67–86%, domyślni 88–93%, weterani 96–100%). [ ] Test aggro reset, COM-01 kontrakt zdarzeń walki.
+- [x] VFX: Kościana włócznia, Pancerz wiary, Modlitwa skupienia (CP032, proceduralne, ART REVIEW). [ ] Animacje rzutu włóczni i modlitwy (COM-02).
+- [x] Zgodność poziomów wyjaśniona (CP032, U09Parity): rozbieżność CP031 to wyprawa z 3 próbami + 12 seedów. [ ] Król Śmierci H15 / M23 (krawędź many healera), M+4 8/12 po zmianie przerwań.
+- [x] Światło sali tronowej (ambient + światła walki B) i kadr kamery z pasem bezpiecznym HUD (CP032). [ ] ACCEPT_ART właściciela.
+- [x] Izolacja MCP (CP032): Cursor tylko Mirli; Codex Unity MCP → DS_CF_U09. [ ] Rotacja klucza Meshy (właściciel). [ ] Synchronizacja klonów Codexa/Groka wg `docs/ops/SYNC_PLAN_CP032.md`.
+
+
+### U09 CP032 · do zrobienia dalej
+- [ ] AUD-08 partia 2 (Grok): telegraf, stingery, faza/szał, przywołanie, kroki kości, trafienia flesh/arrow, krótszy `sfx.boss.bone_spear.hit` (≤ 0,8 s), pętla `amb.necropolis.throne`.
+- [ ] Decyzja właściciela o licencji SFX (publikacja filmów z efektami).
+- [ ] Odsłuch SFX przez właściciela (lokalny film z SFX w `.local/cp032/`).
+- [ ] AUDIO-CP018 Groka: brak pola `commits` w raporcie.

@@ -59,7 +59,7 @@
   "[Grok] AUD-08 partia 2: telegraf, stingery, faza/szał, przywołanie, kroki kości, flesh/arrow impact, krótszy bone_spear.hit, pętla tronu",
   "[Codex] synchronizacja klonu wg docs/ops/SYNC_PLAN_CP032.md"
  ],
- "cost_note": "CP032 ≈ 77,80 PLN hipotetycznej wartości tokenów Claude do chwili pomiaru (3049,99 − 2972,19); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (Claude); cennik claude-fable-5-2 i gpt-6.3-astra NOT AVAILABLE; wartość kumulatywna projektu 3049,99 PLN",
+ "cost_note": "CP032 ≈ 94,07 PLN hipotetycznej wartości tokenów Claude (3066,26 − 2972,19); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (Claude); cennik claude-fable-5-2 i gpt-6.3-astra NOT AVAILABLE; wartość kumulatywna projektu 3066,26 PLN",
  "meshy": "0 kredytów (Claude) · saldo 270 (ostatni pomiar CP031)",
  "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 175/175 (6 nowych: 4 przerwania, 2 SfxDirector; test ekonomii na 4 światach), PlayMode 7/7, konsola 0 błędów. Pierwszy przebieg: 1 FAIL (ekonomia Władcy na 2 światach – szum), naprawione pomiarem, nie strojeniem. W grze: zwycięstwo z Królem Śmierci 1× w 170 s z SFX/VFX/światłem walki. Odsłuch SFX NOT RUN.",
  "gameplay": [
