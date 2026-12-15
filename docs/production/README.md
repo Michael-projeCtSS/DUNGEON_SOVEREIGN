@@ -1,5 +1,7 @@
 # Production graph · źródło prawdy planu produkcji
 
+Role z GD-2026-12-15-002 REV.2 opisuje `TEAM_ROLES_GD002.md`. Ten checkpoint nie zmienia `state.json`, statusów ani identyfikatorów węzłów. Kod właściciela `SUP` nie jest jeszcze w schemacie; dopisanie go jest zadaniem Claude’a, jeśli audio ma dostać własne węzły.
+
 Wdrożone w U09 CP030 na podstawie Production Atlas v1 (Game Director, 15.12.2026) i decyzji właściciela PD-001.
 Roadmapa jest żywym planem. Zatwierdzone decyzje z `docs/DECISIONS.md` i GDD mają pierwszeństwo. Węzeł sprzeczny z decyzją
 dostaje wpis w `decisions.json` (status OPEN) i nie blokuje pozostałej produkcji.

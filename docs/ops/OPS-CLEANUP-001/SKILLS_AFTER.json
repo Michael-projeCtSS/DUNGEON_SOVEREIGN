@@ -1,0 +1,506 @@
+[
+  {
+    "scope": "skills",
+    "name": "3d-production-routing",
+    "sha256": "9e240f119999d16757ce9e03e2c09a687719f72f4dfa4a59922d97de5e24e9a5",
+    "description": "Choose a workflow for 3D concepts, meshes, materials, animation, game VFX, UI, levels, audio and native visual review."
+  },
+  {
+    "scope": "skills",
+    "name": "blender-game-animation",
+    "sha256": "7a7f0a9484b340d50a1936a6db78ae002753937fa4160ad0527921ef3e84899d",
+    "description": "Rig and animate supplied characters in Blender, revise motion from references, and deliver editable sources plus a verified game export."
+  },
+  {
+    "scope": "skills",
+    "name": "character-sheet-pipeline",
+    "sha256": "aef760804739c61ce3f219e22926f9ef9bb57e6f086e3e1615b1bf8c07484d04",
+    "description": "Prepare strict-front character sheets, isolated parts and optional multiview references for 3D modeling from an approved image."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-character-integration-gate",
+    "sha256": "f8d764e0027b491a52d947bee73a7dc7b0b5d4db4dff20c4621434a3e8e4a167",
+    "description": "Gate Codex character/animation packages into Dungeon Sovereign main - package checklist for Codex, in-game verification and reversible integration for Claude."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-content-contracts",
+    "sha256": "b5377126f8041f6acbc2f47f989bd13fcf5ced16e8b5fbc1312d1de9a206550c",
+    "description": "Design and verify versioned data contracts across Dungeon Sovereign systems (hero identity, combat events, encounters, rooms, loot, portraits, save) before integrating them."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-godot-test",
+    "sha256": "3b458e9efd12a811af18656d8fd34b65604e9abc531606b7ff6edfe5139b9137",
+    "description": "LEGACY (archived Godot prototype, not the current engine - use ds-unity-test). Implement modular Godot mechanics and validate imports, simulations and actual screenshots."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-living-portraits",
+    "sha256": "a59210d7bcded069b4e1a76bf6fb844b2aca8e3240c271644b6f0616388343fa",
+    "description": "Build or verify Dungeon Sovereign animated 3D portraits (party frames, raid rows, talking heads) rendered from the real character identity into pooled RenderTextures."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-local-assets",
+    "sha256": "eb81fed16207a8cc2743392a6447fa846e5fd2b703153988c80223c1e14f2c1a",
+    "description": "Create or import local free 3D assets, materials and animation through Blender."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-mmo-simulation",
+    "sha256": "cd5a6f673ac66c2f9dc5d9d8b3320e3a716a3c9e4c8b76547dfb09da65e88754",
+    "description": "Design persistent MMO heroes, item incentives, tactical encounters and seeded simulations for Dungeon Sovereign."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-render-regression",
+    "sha256": "412afeea921028069427461520c6472195e3ca43204863c7e96d9d41588a8d8d",
+    "description": "Diagnose and prevent Dungeon Sovereign world rendering regressions (z-fighting, normal-map import, occlusion of walkable surfaces, lighting, AA/render scale) with repeatable audits and captures."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-roadmap-execution",
+    "sha256": "f03fa28babbe4d0e90d7b134746068cb7bba9c664866865affc27ea021d5344e",
+    "description": "Pick and execute dependency-ready Dungeon Sovereign roadmap nodes, map them to checkpoints and record status, commits and evidence in docs/production via tools/production/graph.py."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-session-handoff",
+    "sha256": "00c6bf5fd68cbb79c31952c95fa3bd680d3aa16cd06361e2e33eba7c8b35fb22",
+    "description": "Start or end an agent session; maintain a shared handoff and prevent concurrent work."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-unity-test",
+    "sha256": "a1eb540494f0995d51b4d1f8d9e1017f4b3ae43e4885b356b253367ebd5ecde9",
+    "description": "Implement modular Unity 6 URP content for Dungeon Sovereign and validate compilation, imports, tests, Play Mode and native captures through the Unity CLI."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-visual-review",
+    "sha256": "703c5f76317b618433443a88f05a02d3e6fc9df39e40e5233c672cf723f99fd3",
+    "description": "Create reports and visual choices for art, UI, level design and game iterations."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-voice-events",
+    "sha256": "54ec9eef1a40793c95eb35523e9f625021a7c32c6a93f21b3f32245e8df40b40",
+    "description": "Implement or audit Dungeon Sovereign event-driven speech: VoiceDirector queue, boss Talking Head, subtitles PL/EN and sync with real combat events."
+  },
+  {
+    "scope": "skills",
+    "name": "ds-zero-budget-audio",
+    "sha256": "0e67cd566766be6fb174def6b42fc5917a0f0a34be73d888890cf80a664d311e",
+    "description": "Generate or integrate game sound without additional paid services."
+  },
+  {
+    "scope": "skills",
+    "name": "feature-handoff",
+    "sha256": "caef734fd4198bba8955930f8db6f855f08d9662069bbf603e7bde35f172b4ae",
+    "description": "Prepare a precise handoff for an agent or developer implementing a feature, continuing a task or reviewing a finished change."
+  },
+  {
+    "scope": "skills",
+    "name": "game-animation-integration",
+    "sha256": "a50971f36c026c921e79643528b865d38fbb9d65e78948c7ee518f761b824fe2",
+    "description": "Integrate approved character clips into a game's movement and combat systems, including turn compensation, gait phase, event timing and interruptions. Use after animation authoring or to repair runtime transitions."
+  },
+  {
+    "scope": "skills",
+    "name": "game-audio-workflow",
+    "sha256": "0a97e4fa4aae9963e4147652595342228d265b207f85c1be2f6096e685f43d5b",
+    "description": "Build and review game sound banks, map chosen takes to real events, and prepare or verify runtime playback with timing, repetition and mix limits. Use for unit voices, foley, impacts, UI cues and ambience."
+  },
+  {
+    "scope": "skills",
+    "name": "game-level-design",
+    "sha256": "98899eab7501c01614ffe2567e1176e267ee31316d7426ae93f13e2dac01db57",
+    "description": "Turn a game-level brief or existing scene snapshot into a reviewable spatial plan, then apply approved changes with coordinate, navigation and scene checks. Use for layouts, encounter placement and terrain plans."
+  },
+  {
+    "scope": "skills",
+    "name": "game-ui-workflow",
+    "sha256": "7634398cd24cc288fee2d491fccd4258aee7750b96334bf7dcf0051fa81d28ed",
+    "description": "Design and implement game HUDs, menus, icons and portrait systems from visual proposals through reusable engine assets and input checks. Use when a game interface needs a coherent visual and behavior contract."
+  },
+  {
+    "scope": "skills",
+    "name": "game-vfx-workflow",
+    "sha256": "9ee910f9ee28c5404ddc3106388b4a4366ab1071eab83cab7d0b2b70851c6f2d",
+    "description": "Develop game effects from visual references and motion studies through an engine handoff, with event timing, lifecycle, readability and native review. Use for combat, status, environment or object effects."
+  },
+  {
+    "scope": "skills",
+    "name": "gameplay-visual-review",
+    "sha256": "e2047ce383ac7e35c0a14f03c32f3593c3cae6aad5243cbaf0b9b16a13f2c45f",
+    "description": "Verify a visual game change using controlled native captures, targeted behavioral checks and a reviewable evidence record. Use for animation, VFX, HUD or scene changes whose appearance must be judged in the actual game."
+  },
+  {
+    "scope": "skills",
+    "name": "image-reference-workflow",
+    "sha256": "bab1e5db4134d573aac202d34d4d20290c80663913108f94bf2957e299eb81c4",
+    "description": "Explore image concepts and make faithful edits of accepted references for 3D or creative production, with explicit model choices and visual review."
+  },
+  {
+    "scope": "skills",
+    "name": "materials-to-game",
+    "sha256": "8651f5200bcb2d14740db5b9efb15a4b66a89079239ab58b25fd655921561546",
+    "description": "Create or apply material maps and bake a textured high-poly mesh onto a game mesh, with channel, UV and export checks."
+  },
+  {
+    "scope": "skills",
+    "name": "motion-reference-workflow",
+    "sha256": "2aafb51e39f0e4461db0c20cc72bfe5d9c06b92a717926ae905cf05ed8e38e8b",
+    "description": "Prepare and select character motion references, or transfer approved motion to a human reference for a later mocap workflow."
+  },
+  {
+    "scope": "skills",
+    "name": "plan",
+    "sha256": "6a13a2b9ac7be86cd0cf285e8c20c7346e08a6195341676b218546be61ef2fee",
+    "description": "Turn a broad project request into a small actionable plan with concrete deliverables, dependencies and acceptance checks."
+  },
+  {
+    "scope": "skills",
+    "name": "video-watch",
+    "sha256": "8efba68e42b03e577d8b3c456d0ffec039f9d1c5a2e0aa6b4d97dc89a76bfc77",
+    "description": "Inspect a local or publicly accessible video through sampled scene frames, timestamps and a visual report, especially for motion and 3D reference analysis."
+  },
+  {
+    "scope": ".agents",
+    "name": "3d-production-routing",
+    "sha256": "9e240f119999d16757ce9e03e2c09a687719f72f4dfa4a59922d97de5e24e9a5",
+    "description": "Choose a workflow for 3D concepts, meshes, materials, animation, game VFX, UI, levels, audio and native visual review."
+  },
+  {
+    "scope": ".agents",
+    "name": "blender-game-animation",
+    "sha256": "7a7f0a9484b340d50a1936a6db78ae002753937fa4160ad0527921ef3e84899d",
+    "description": "Rig and animate supplied characters in Blender, revise motion from references, and deliver editable sources plus a verified game export."
+  },
+  {
+    "scope": ".agents",
+    "name": "character-sheet-pipeline",
+    "sha256": "aef760804739c61ce3f219e22926f9ef9bb57e6f086e3e1615b1bf8c07484d04",
+    "description": "Prepare strict-front character sheets, isolated parts and optional multiview references for 3D modeling from an approved image."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-character-integration-gate",
+    "sha256": "f8d764e0027b491a52d947bee73a7dc7b0b5d4db4dff20c4621434a3e8e4a167",
+    "description": "Gate Codex character/animation packages into Dungeon Sovereign main - package checklist for Codex, in-game verification and reversible integration for Claude."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-content-contracts",
+    "sha256": "b5377126f8041f6acbc2f47f989bd13fcf5ced16e8b5fbc1312d1de9a206550c",
+    "description": "Design and verify versioned data contracts across Dungeon Sovereign systems (hero identity, combat events, encounters, rooms, loot, portraits, save) before integrating them."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-godot-test",
+    "sha256": "3b458e9efd12a811af18656d8fd34b65604e9abc531606b7ff6edfe5139b9137",
+    "description": "LEGACY (archived Godot prototype, not the current engine - use ds-unity-test). Implement modular Godot mechanics and validate imports, simulations and actual screenshots."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-living-portraits",
+    "sha256": "a59210d7bcded069b4e1a76bf6fb844b2aca8e3240c271644b6f0616388343fa",
+    "description": "Build or verify Dungeon Sovereign animated 3D portraits (party frames, raid rows, talking heads) rendered from the real character identity into pooled RenderTextures."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-local-assets",
+    "sha256": "eb81fed16207a8cc2743392a6447fa846e5fd2b703153988c80223c1e14f2c1a",
+    "description": "Create or import local free 3D assets, materials and animation through Blender."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-mmo-simulation",
+    "sha256": "cd5a6f673ac66c2f9dc5d9d8b3320e3a716a3c9e4c8b76547dfb09da65e88754",
+    "description": "Design persistent MMO heroes, item incentives, tactical encounters and seeded simulations for Dungeon Sovereign."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-render-regression",
+    "sha256": "412afeea921028069427461520c6472195e3ca43204863c7e96d9d41588a8d8d",
+    "description": "Diagnose and prevent Dungeon Sovereign world rendering regressions (z-fighting, normal-map import, occlusion of walkable surfaces, lighting, AA/render scale) with repeatable audits and captures."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-roadmap-execution",
+    "sha256": "f03fa28babbe4d0e90d7b134746068cb7bba9c664866865affc27ea021d5344e",
+    "description": "Pick and execute dependency-ready Dungeon Sovereign roadmap nodes, map them to checkpoints and record status, commits and evidence in docs/production via tools/production/graph.py."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-session-handoff",
+    "sha256": "00c6bf5fd68cbb79c31952c95fa3bd680d3aa16cd06361e2e33eba7c8b35fb22",
+    "description": "Start or end an agent session; maintain a shared handoff and prevent concurrent work."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-unity-test",
+    "sha256": "a1eb540494f0995d51b4d1f8d9e1017f4b3ae43e4885b356b253367ebd5ecde9",
+    "description": "Implement modular Unity 6 URP content for Dungeon Sovereign and validate compilation, imports, tests, Play Mode and native captures through the Unity CLI."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-visual-review",
+    "sha256": "703c5f76317b618433443a88f05a02d3e6fc9df39e40e5233c672cf723f99fd3",
+    "description": "Create reports and visual choices for art, UI, level design and game iterations."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-voice-events",
+    "sha256": "54ec9eef1a40793c95eb35523e9f625021a7c32c6a93f21b3f32245e8df40b40",
+    "description": "Implement or audit Dungeon Sovereign event-driven speech: VoiceDirector queue, boss Talking Head, subtitles PL/EN and sync with real combat events."
+  },
+  {
+    "scope": ".agents",
+    "name": "ds-zero-budget-audio",
+    "sha256": "0e67cd566766be6fb174def6b42fc5917a0f0a34be73d888890cf80a664d311e",
+    "description": "Generate or integrate game sound without additional paid services."
+  },
+  {
+    "scope": ".agents",
+    "name": "feature-handoff",
+    "sha256": "caef734fd4198bba8955930f8db6f855f08d9662069bbf603e7bde35f172b4ae",
+    "description": "Prepare a precise handoff for an agent or developer implementing a feature, continuing a task or reviewing a finished change."
+  },
+  {
+    "scope": ".agents",
+    "name": "game-animation-integration",
+    "sha256": "a50971f36c026c921e79643528b865d38fbb9d65e78948c7ee518f761b824fe2",
+    "description": "Integrate approved character clips into a game's movement and combat systems, including turn compensation, gait phase, event timing and interruptions. Use after animation authoring or to repair runtime transitions."
+  },
+  {
+    "scope": ".agents",
+    "name": "game-audio-workflow",
+    "sha256": "0a97e4fa4aae9963e4147652595342228d265b207f85c1be2f6096e685f43d5b",
+    "description": "Build and review game sound banks, map chosen takes to real events, and prepare or verify runtime playback with timing, repetition and mix limits. Use for unit voices, foley, impacts, UI cues and ambience."
+  },
+  {
+    "scope": ".agents",
+    "name": "game-level-design",
+    "sha256": "98899eab7501c01614ffe2567e1176e267ee31316d7426ae93f13e2dac01db57",
+    "description": "Turn a game-level brief or existing scene snapshot into a reviewable spatial plan, then apply approved changes with coordinate, navigation and scene checks. Use for layouts, encounter placement and terrain plans."
+  },
+  {
+    "scope": ".agents",
+    "name": "game-ui-workflow",
+    "sha256": "7634398cd24cc288fee2d491fccd4258aee7750b96334bf7dcf0051fa81d28ed",
+    "description": "Design and implement game HUDs, menus, icons and portrait systems from visual proposals through reusable engine assets and input checks. Use when a game interface needs a coherent visual and behavior contract."
+  },
+  {
+    "scope": ".agents",
+    "name": "game-vfx-workflow",
+    "sha256": "9ee910f9ee28c5404ddc3106388b4a4366ab1071eab83cab7d0b2b70851c6f2d",
+    "description": "Develop game effects from visual references and motion studies through an engine handoff, with event timing, lifecycle, readability and native review. Use for combat, status, environment or object effects."
+  },
+  {
+    "scope": ".agents",
+    "name": "gameplay-visual-review",
+    "sha256": "e2047ce383ac7e35c0a14f03c32f3593c3cae6aad5243cbaf0b9b16a13f2c45f",
+    "description": "Verify a visual game change using controlled native captures, targeted behavioral checks and a reviewable evidence record. Use for animation, VFX, HUD or scene changes whose appearance must be judged in the actual game."
+  },
+  {
+    "scope": ".agents",
+    "name": "image-reference-workflow",
+    "sha256": "bab1e5db4134d573aac202d34d4d20290c80663913108f94bf2957e299eb81c4",
+    "description": "Explore image concepts and make faithful edits of accepted references for 3D or creative production, with explicit model choices and visual review."
+  },
+  {
+    "scope": ".agents",
+    "name": "materials-to-game",
+    "sha256": "8651f5200bcb2d14740db5b9efb15a4b66a89079239ab58b25fd655921561546",
+    "description": "Create or apply material maps and bake a textured high-poly mesh onto a game mesh, with channel, UV and export checks."
+  },
+  {
+    "scope": ".agents",
+    "name": "motion-reference-workflow",
+    "sha256": "2aafb51e39f0e4461db0c20cc72bfe5d9c06b92a717926ae905cf05ed8e38e8b",
+    "description": "Prepare and select character motion references, or transfer approved motion to a human reference for a later mocap workflow."
+  },
+  {
+    "scope": ".agents",
+    "name": "plan",
+    "sha256": "6a13a2b9ac7be86cd0cf285e8c20c7346e08a6195341676b218546be61ef2fee",
+    "description": "Turn a broad project request into a small actionable plan with concrete deliverables, dependencies and acceptance checks."
+  },
+  {
+    "scope": ".agents",
+    "name": "video-watch",
+    "sha256": "8efba68e42b03e577d8b3c456d0ffec039f9d1c5a2e0aa6b4d97dc89a76bfc77",
+    "description": "Inspect a local or publicly accessible video through sampled scene frames, timestamps and a visual report, especially for motion and 3D reference analysis."
+  },
+  {
+    "scope": ".claude",
+    "name": "3d-production-routing",
+    "sha256": "9e240f119999d16757ce9e03e2c09a687719f72f4dfa4a59922d97de5e24e9a5",
+    "description": "Choose a workflow for 3D concepts, meshes, materials, animation, game VFX, UI, levels, audio and native visual review."
+  },
+  {
+    "scope": ".claude",
+    "name": "blender-game-animation",
+    "sha256": "7a7f0a9484b340d50a1936a6db78ae002753937fa4160ad0527921ef3e84899d",
+    "description": "Rig and animate supplied characters in Blender, revise motion from references, and deliver editable sources plus a verified game export."
+  },
+  {
+    "scope": ".claude",
+    "name": "character-sheet-pipeline",
+    "sha256": "aef760804739c61ce3f219e22926f9ef9bb57e6f086e3e1615b1bf8c07484d04",
+    "description": "Prepare strict-front character sheets, isolated parts and optional multiview references for 3D modeling from an approved image."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-character-integration-gate",
+    "sha256": "f8d764e0027b491a52d947bee73a7dc7b0b5d4db4dff20c4621434a3e8e4a167",
+    "description": "Gate Codex character/animation packages into Dungeon Sovereign main - package checklist for Codex, in-game verification and reversible integration for Claude."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-content-contracts",
+    "sha256": "b5377126f8041f6acbc2f47f989bd13fcf5ced16e8b5fbc1312d1de9a206550c",
+    "description": "Design and verify versioned data contracts across Dungeon Sovereign systems (hero identity, combat events, encounters, rooms, loot, portraits, save) before integrating them."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-godot-test",
+    "sha256": "3b458e9efd12a811af18656d8fd34b65604e9abc531606b7ff6edfe5139b9137",
+    "description": "LEGACY (archived Godot prototype, not the current engine - use ds-unity-test). Implement modular Godot mechanics and validate imports, simulations and actual screenshots."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-living-portraits",
+    "sha256": "a59210d7bcded069b4e1a76bf6fb844b2aca8e3240c271644b6f0616388343fa",
+    "description": "Build or verify Dungeon Sovereign animated 3D portraits (party frames, raid rows, talking heads) rendered from the real character identity into pooled RenderTextures."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-local-assets",
+    "sha256": "eb81fed16207a8cc2743392a6447fa846e5fd2b703153988c80223c1e14f2c1a",
+    "description": "Create or import local free 3D assets, materials and animation through Blender."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-mmo-simulation",
+    "sha256": "cd5a6f673ac66c2f9dc5d9d8b3320e3a716a3c9e4c8b76547dfb09da65e88754",
+    "description": "Design persistent MMO heroes, item incentives, tactical encounters and seeded simulations for Dungeon Sovereign."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-render-regression",
+    "sha256": "412afeea921028069427461520c6472195e3ca43204863c7e96d9d41588a8d8d",
+    "description": "Diagnose and prevent Dungeon Sovereign world rendering regressions (z-fighting, normal-map import, occlusion of walkable surfaces, lighting, AA/render scale) with repeatable audits and captures."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-roadmap-execution",
+    "sha256": "f03fa28babbe4d0e90d7b134746068cb7bba9c664866865affc27ea021d5344e",
+    "description": "Pick and execute dependency-ready Dungeon Sovereign roadmap nodes, map them to checkpoints and record status, commits and evidence in docs/production via tools/production/graph.py."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-session-handoff",
+    "sha256": "00c6bf5fd68cbb79c31952c95fa3bd680d3aa16cd06361e2e33eba7c8b35fb22",
+    "description": "Start or end an agent session; maintain a shared handoff and prevent concurrent work."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-unity-test",
+    "sha256": "a1eb540494f0995d51b4d1f8d9e1017f4b3ae43e4885b356b253367ebd5ecde9",
+    "description": "Implement modular Unity 6 URP content for Dungeon Sovereign and validate compilation, imports, tests, Play Mode and native captures through the Unity CLI."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-visual-review",
+    "sha256": "703c5f76317b618433443a88f05a02d3e6fc9df39e40e5233c672cf723f99fd3",
+    "description": "Create reports and visual choices for art, UI, level design and game iterations."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-voice-events",
+    "sha256": "54ec9eef1a40793c95eb35523e9f625021a7c32c6a93f21b3f32245e8df40b40",
+    "description": "Implement or audit Dungeon Sovereign event-driven speech: VoiceDirector queue, boss Talking Head, subtitles PL/EN and sync with real combat events."
+  },
+  {
+    "scope": ".claude",
+    "name": "ds-zero-budget-audio",
+    "sha256": "0e67cd566766be6fb174def6b42fc5917a0f0a34be73d888890cf80a664d311e",
+    "description": "Generate or integrate game sound without additional paid services."
+  },
+  {
+    "scope": ".claude",
+    "name": "feature-handoff",
+    "sha256": "caef734fd4198bba8955930f8db6f855f08d9662069bbf603e7bde35f172b4ae",
+    "description": "Prepare a precise handoff for an agent or developer implementing a feature, continuing a task or reviewing a finished change."
+  },
+  {
+    "scope": ".claude",
+    "name": "game-animation-integration",
+    "sha256": "a50971f36c026c921e79643528b865d38fbb9d65e78948c7ee518f761b824fe2",
+    "description": "Integrate approved character clips into a game's movement and combat systems, including turn compensation, gait phase, event timing and interruptions. Use after animation authoring or to repair runtime transitions."
+  },
+  {
+    "scope": ".claude",
+    "name": "game-audio-workflow",
+    "sha256": "0a97e4fa4aae9963e4147652595342228d265b207f85c1be2f6096e685f43d5b",
+    "description": "Build and review game sound banks, map chosen takes to real events, and prepare or verify runtime playback with timing, repetition and mix limits. Use for unit voices, foley, impacts, UI cues and ambience."
+  },
+  {
+    "scope": ".claude",
+    "name": "game-level-design",
+    "sha256": "98899eab7501c01614ffe2567e1176e267ee31316d7426ae93f13e2dac01db57",
+    "description": "Turn a game-level brief or existing scene snapshot into a reviewable spatial plan, then apply approved changes with coordinate, navigation and scene checks. Use for layouts, encounter placement and terrain plans."
+  },
+  {
+    "scope": ".claude",
+    "name": "game-ui-workflow",
+    "sha256": "7634398cd24cc288fee2d491fccd4258aee7750b96334bf7dcf0051fa81d28ed",
+    "description": "Design and implement game HUDs, menus, icons and portrait systems from visual proposals through reusable engine assets and input checks. Use when a game interface needs a coherent visual and behavior contract."
+  },
+  {
+    "scope": ".claude",
+    "name": "game-vfx-workflow",
+    "sha256": "9ee910f9ee28c5404ddc3106388b4a4366ab1071eab83cab7d0b2b70851c6f2d",
+    "description": "Develop game effects from visual references and motion studies through an engine handoff, with event timing, lifecycle, readability and native review. Use for combat, status, environment or object effects."
+  },
+  {
+    "scope": ".claude",
+    "name": "gameplay-visual-review",
+    "sha256": "e2047ce383ac7e35c0a14f03c32f3593c3cae6aad5243cbaf0b9b16a13f2c45f",
+    "description": "Verify a visual game change using controlled native captures, targeted behavioral checks and a reviewable evidence record. Use for animation, VFX, HUD or scene changes whose appearance must be judged in the actual game."
+  },
+  {
+    "scope": ".claude",
+    "name": "image-reference-workflow",
+    "sha256": "bab1e5db4134d573aac202d34d4d20290c80663913108f94bf2957e299eb81c4",
+    "description": "Explore image concepts and make faithful edits of accepted references for 3D or creative production, with explicit model choices and visual review."
+  },
+  {
+    "scope": ".claude",
+    "name": "materials-to-game",
+    "sha256": "8651f5200bcb2d14740db5b9efb15a4b66a89079239ab58b25fd655921561546",
+    "description": "Create or apply material maps and bake a textured high-poly mesh onto a game mesh, with channel, UV and export checks."
+  },
+  {
+    "scope": ".claude",
+    "name": "motion-reference-workflow",
+    "sha256": "2aafb51e39f0e4461db0c20cc72bfe5d9c06b92a717926ae905cf05ed8e38e8b",
+    "description": "Prepare and select character motion references, or transfer approved motion to a human reference for a later mocap workflow."
+  },
+  {
+    "scope": ".claude",
+    "name": "plan",
+    "sha256": "6a13a2b9ac7be86cd0cf285e8c20c7346e08a6195341676b218546be61ef2fee",
+    "description": "Turn a broad project request into a small actionable plan with concrete deliverables, dependencies and acceptance checks."
+  },
+  {
+    "scope": ".claude",
+    "name": "video-watch",
+    "sha256": "8efba68e42b03e577d8b3c456d0ffec039f9d1c5a2e0aa6b4d97dc89a76bfc77",
+    "description": "Inspect a local or publicly accessible video through sampled scene frames, timestamps and a visual report, especially for motion and 3D reference analysis."
+  }
+]

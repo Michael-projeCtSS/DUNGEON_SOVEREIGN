@@ -53,11 +53,12 @@
   }
  ],
  "owners": {
-  "CLA": "Claude / Gameplay & World",
-  "COD": "Codex / Character & Graphics",
-  "QA": "SAVITAR / audyt odczytowy",
+  "CLA": "Claude — Core Engineering, Gameplay & World, integracja",
+  "COD": "Codex — Character & Graphics Factory",
+  "QA": "SAVITAR — niezależna kontrola jakości",
   "GD": "Game Director + właściciel (decyzja)",
-  "WSP": "Koordynacja, osobne wykonanie przez agentów"
+  "WSP": "Koordynacja, osobne wykonanie przez agentów",
+  "SUP": "Grok/Cursor — Support & Audio Factory (GD-2026-12-15-002 REV.2). Brak przypisanych węzłów."
  },
  "nodes": [
   {

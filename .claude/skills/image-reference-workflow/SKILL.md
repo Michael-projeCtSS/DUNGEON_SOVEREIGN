@@ -10,8 +10,7 @@ dimensions; editing preserves an accepted asset and changes a named feature.
 Inspect supplied images before choosing the operation. Respect the requested
 provider, model, output count, aspect ratio and intended use.
 
-For fal.ai execution, use the bundled [fal skill](../fal-ai-generation/SKILL.md).
-Another provider can be used when requested; inspect its live model schema.
+For fal.ai execution, the bundled fal skill is not part of this repository and `AGENTS.md` forbids fal.ai. In Dungeon Sovereign, keep the edit procedure above and stop before any fal call. Another provider can be used only when the owner names one that the project already allows; inspect its live model schema.
 
 For concepts, vary silhouette, construction, proportions or palette deliberately.
 Label candidates with stable names and keep each prompt. For an edit, identify

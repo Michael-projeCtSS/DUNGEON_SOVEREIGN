@@ -26,6 +26,8 @@ Inspect the supplied assets and the target engine before selecting a route.
 | Select and integrate game sounds | `game-audio-workflow` |
 | Verify the result in the actual game | `gameplay-visual-review` |
 
+Dungeon Sovereign does not use the fal.ai, Higgsfield or img2threejs rows. `AGENTS.md` forbids those paid or third-party routes. The skills `fal-ai-generation`, `higgsfield-workflow` and `img2threejs` are not in `skills/`. Use Blender, local tools and the `ds-*` skills instead.
+
 Read the selected skill before execution. Its presence does not mean its MCP,
 CLI, account or editor is connected. Inspect live capabilities and exact model
 schemas; keep provider choices and accepted references from the current task.
@@ -34,3 +36,6 @@ For a game asset, separate concept acceptance from mesh acceptance. Verify
 topology, scale, materials, rig, root motion and engine import as applicable.
 A successful API request or attractive render is not an engine handoff.
 Record the chosen route and acceptance criteria in the current project card.
+<!-- ops-cleanup-001 -->
+## Related
+Main integration of a character is `ds-character-integration-gate`. Portraits: `ds-living-portraits`. Event-driven voice: `ds-voice-events`. Do not copy those procedures into this router.

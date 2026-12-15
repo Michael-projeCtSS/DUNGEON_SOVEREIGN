@@ -1,0 +1,608 @@
+.agents
+.agents/skills
+.agents/skills/3d-production-routing
+.agents/skills/blender-game-animation
+.agents/skills/blender-game-animation/references
+.agents/skills/character-sheet-pipeline
+.agents/skills/character-sheet-pipeline/prompts
+.agents/skills/ds-character-integration-gate
+.agents/skills/ds-content-contracts
+.agents/skills/ds-godot-test
+.agents/skills/ds-living-portraits
+.agents/skills/ds-local-assets
+.agents/skills/ds-mmo-simulation
+.agents/skills/ds-render-regression
+.agents/skills/ds-roadmap-execution
+.agents/skills/ds-session-handoff
+.agents/skills/ds-unity-test
+.agents/skills/ds-visual-review
+.agents/skills/ds-voice-events
+.agents/skills/ds-zero-budget-audio
+.agents/skills/feature-handoff
+.agents/skills/game-animation-integration
+.agents/skills/game-audio-workflow
+.agents/skills/game-level-design
+.agents/skills/game-ui-workflow
+.agents/skills/game-vfx-workflow
+.agents/skills/game-vfx-workflow/references
+.agents/skills/gameplay-visual-review
+.agents/skills/image-reference-workflow
+.agents/skills/materials-to-game
+.agents/skills/motion-reference-workflow
+.agents/skills/plan
+.agents/skills/video-watch
+.claude
+.claude/skills
+.claude/skills/3d-production-routing
+.claude/skills/blender-game-animation
+.claude/skills/blender-game-animation/references
+.claude/skills/character-sheet-pipeline
+.claude/skills/character-sheet-pipeline/prompts
+.claude/skills/ds-character-integration-gate
+.claude/skills/ds-content-contracts
+.claude/skills/ds-godot-test
+.claude/skills/ds-living-portraits
+.claude/skills/ds-local-assets
+.claude/skills/ds-mmo-simulation
+.claude/skills/ds-render-regression
+.claude/skills/ds-roadmap-execution
+.claude/skills/ds-session-handoff
+.claude/skills/ds-unity-test
+.claude/skills/ds-visual-review
+.claude/skills/ds-voice-events
+.claude/skills/ds-zero-budget-audio
+.claude/skills/feature-handoff
+.claude/skills/game-animation-integration
+.claude/skills/game-audio-workflow
+.claude/skills/game-level-design
+.claude/skills/game-ui-workflow
+.claude/skills/game-vfx-workflow
+.claude/skills/game-vfx-workflow/references
+.claude/skills/gameplay-visual-review
+.claude/skills/image-reference-workflow
+.claude/skills/materials-to-game
+.claude/skills/motion-reference-workflow
+.claude/skills/plan
+.claude/skills/video-watch
+.cursor
+.cursor/commands
+.cursor/rules
+.cursor/skills
+.cursor/skills/ds-project-skills
+Unity
+Unity/DUNGEON SOVEREIGN
+Unity/DUNGEON SOVEREIGN/Assets
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03F
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U09
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U09/Boss
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U09/HeroShared
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/HighElf
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/OrcFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/OrcMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Bodies/Troll
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Equipment
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Equipment/EQ-H2-CHEST
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Equipment/EQ-H2-CHEST-T1
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Equipment/EQ-H2-HELM
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Equipment/EQ-H2-SHOULDER
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Equipment/EQ-W1-AXE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Equipment/EQ-W1-SHIELD
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/OrcFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/OrcMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/Shared
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/U03F
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/U03F/TailBullfolk
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Parts/U03F/TrollHair
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Races
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Races/Human
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Races/Orc
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Races/Undead
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Races/Werewolf
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DarkElfFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DarkElfMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GoblinFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GoblinMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/UndeadFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/UndeadMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/DwarfFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/GnomeFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/GnomeMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/HumanFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/HumanMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/MinotaurFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/MinotaurMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OgreFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OgreMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OrcFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/OrcMaleAnim
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/TrollFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/TrollMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/UndeadFemale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/UndeadMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03F/WerewolfMale
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/Greatsword
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereignN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Guard
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Healer
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Hunter
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Mage
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Rogue
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Tank
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/ALTAR
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/ARCH
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/BANNER
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/BARREL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/BRAZIER
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/CHEST
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/COLUMN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/CORNER
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/CRYSTAL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/DAIS
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/DOOR
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/FLOOR_A
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/FLOOR_B
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/FLOOR_C
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/FLOOR_GRATE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/FLOOR_RAISED
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/GATE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/PASSAGE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/PILASTER
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/PLAQUE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/PORTAL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/RUBBLE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/SARCOPHAGUS
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/STAIRS
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/TORCH
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/TRAP_RUNE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/TRAP_SPIKE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/WALL_A
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/WALL_B
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/WALL_NICHE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/WALL_RUIN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Crypt/_Shared
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Gates
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Ossuary
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Pillars
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Props
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Statues
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Throne
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Thrones
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Monumental/Walls
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Generated
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Materials
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/NecroKit/Textures
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/ALTAR_ASH
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/ASH_BELL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/BALUSTRADE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/BANNER_ASH
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/BELL_FRAME
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/BRAZIER_ICE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/BRAZIER_TALL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/BRIDGE_PIER
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/BRIDGE_SPAN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/COLUMN_COLOSSAL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/CORNER_TALL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/FLOOR_RUNE_RING
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/FLOOR_T
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/FLOOR_T_CRACK
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/GATE_GRAND
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/PILASTER_TALL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/STAIRS_GRAND
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/STAIRS_T
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/STATUE_KING
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/TERRACE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/THRONE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/THRONE_SCREEN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/WALL_TALL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/WALL_TALL_TOP
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/WALL_TALL_WINDOW
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Environment/Throne/_Shared
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/AXE_WARDEN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/BOW_TRACKER
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/CROSSBOW_TRACKER
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/DAGGER_NIGHTGLASS
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/GREATSWORD_ELITE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/HELM_BASTION
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/HELM_DAWN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/HELM_ELITE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/HELM_GRAVESTEEL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/MACE_DAWN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/PAULDRON_BASTION
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/PAULDRON_DAWN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/PAULDRON_ELITE
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/SHIELD_BASTION
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/SHIELD_DAWN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/STAFF_ASHVEIL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/STAFF_ORRERY
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/SWORD_GRAVESTEEL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/SWORD_WARDEN
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/U07/WAND_VIGIL
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/VFX
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/VFX/U05
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/VFX/U09
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Audio
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Animation
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Architect
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Audio
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Audio/Music
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Characters
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Characters/Bodies
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Characters/Equipment
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Characters/Equipment/Sets
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Characters/Equipment/U07
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Characters/Equipment/Weights
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Characters/HeadPosture
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Characters/Parts
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Races
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/World
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/World/Domains
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/World/Layouts
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/World/Legends
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Bodies
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Equipment
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Parts
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Races
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03F
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Crypt
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Monumental
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/NecroKit
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Environment/Throne
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Equipment
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Equipment/U07
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/VFX
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI/Themes
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI/Themes/A
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI/Themes/B
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI/Themes/C
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/Voice
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Dungeon
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Staging
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Animation
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Architect
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Architect/View
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Audio
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Audio/Voice
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Cameras
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Characters
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Combat
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Dev
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Dungeon
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Lab
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Hud
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Portraits
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/World
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/EditMode
+Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/PlayMode
+Unity/DUNGEON SOVEREIGN/Assets/Scenes
+Unity/DUNGEON SOVEREIGN/Assets/Settings
+Unity/DUNGEON SOVEREIGN/Assets/TutorialInfo
+Unity/DUNGEON SOVEREIGN/Assets/TutorialInfo/Editor
+Unity/DUNGEON SOVEREIGN/Assets/TutorialInfo/Icons
+Unity/DUNGEON SOVEREIGN/Assets/TutorialInfo/StyleSheets
+Unity/DUNGEON SOVEREIGN/Packages
+Unity/DUNGEON SOVEREIGN/ProjectSettings
+addons
+addons/godot_mcp
+addons/godot_mcp/bridge
+addons/godot_mcp/core
+addons/godot_mcp/editor
+addons/godot_mcp/headless
+addons/godot_mcp/ops
+addons/godot_mcp/runtime
+addons/godot_mcp/runtime/ops
+archive
+archive/skills
+archive/skills/atlas-v2-proposed
+archive/skills/atlas-v2-proposed/ds-agent-mode-handoff
+archive/skills/atlas-v2-proposed/ds-character-integration-gate
+archive/skills/atlas-v2-proposed/ds-content-contracts
+archive/skills/atlas-v2-proposed/ds-evidence-checkpoint
+archive/skills/atlas-v2-proposed/ds-living-portraits
+archive/skills/atlas-v2-proposed/ds-readonly-audit
+archive/skills/atlas-v2-proposed/ds-render-regression
+archive/skills/atlas-v2-proposed/ds-resource-coordination
+archive/skills/atlas-v2-proposed/ds-roadmap-execution
+archive/skills/atlas-v2-proposed/ds-voice-events
+art
+art/source
+art/source/ART-001
+art/source/dialogue
+art/source/music
+art/source/u08
+art/source/voice
+assets
+assets/generated
+assets/generated/s01
+assets/generated/s01a
+audio
+audio/factory
+audio/factory/AMBIENCE
+audio/factory/MUSIC
+audio/factory/REVIEW
+audio/factory/SFX
+audio/factory/SOURCE
+audio/factory/VOICE
+audio/factory/metadata
+audio/inbox
+docs
+docs/atlas
+docs/atlas/v2-snapshot
+docs/atlas/v2-snapshot/01_UI
+docs/atlas/v2-snapshot/02_Roadmap
+docs/atlas/v2-snapshot/03_Skills
+docs/atlas/v2-snapshot/03_Skills/proposed
+docs/atlas/v2-snapshot/03_Skills/proposed/ds-agent-mode-handoff
+docs/atlas/v2-snapshot/03_Skills/proposed/ds-character-integration-gate
+docs/atlas/v2-snapshot/03_Skills/proposed/ds-content-contracts
+docs/atlas/v2-snapshot/03_Skills/proposed/ds-evidence-checkpoint
+docs/atlas/v2-snapshot/03_Skills/proposed/ds-living-portraits
+docs/atlas/v2-snapshot/03_Skills/proposed/ds-readonly-audit
+docs/atlas/v2-snapshot/03_Skills/proposed/ds-render-regression
+docs/atlas/v2-snapshot/03_Skills/proposed/ds-resource-coordination
+docs/atlas/v2-snapshot/03_Skills/proposed/ds-roadmap-execution
+docs/atlas/v2-snapshot/03_Skills/proposed/ds-voice-events
+docs/atlas/v2-snapshot/04_Agent_Orders
+docs/atlas/v2-snapshot/06_Operations
+docs/handoff
+docs/knowledge
+docs/ops
+docs/ops/OPS-CLEANUP-001
+docs/ops/OPS-CLEANUP-002
+docs/processes
+docs/production
+docs/production/contracts
+reports
+reports/ART-004
+reports/ART-004/concepts
+reports/ART-005
+reports/ART-005/baselines
+reports/ART-005/concepts
+reports/SPRINT-00
+reports/SPRINT-00/ART-001
+reports/SPRINT-00/dowody
+reports/SPRINT-01
+reports/SPRINT-01/art
+reports/SPRINT-01/native
+reports/SPRINT-01A
+reports/SPRINT-01A/art
+reports/SPRINT-01A/native
+reports/U01
+reports/U01/concepts
+reports/U01/concepts/rejected
+reports/U01/data
+reports/U01/native
+reports/U02
+reports/U02-RECOVERY
+reports/U02-RECOVERY/data
+reports/U02-RECOVERY/media
+reports/U02-RECOVERY/videos
+reports/U02/concepts
+reports/U02/data
+reports/U02/items
+reports/U03
+reports/U03-ATLAS
+reports/U03-ATLAS/data
+reports/U03-ATLAS/media
+reports/U03-ATLAS/videos
+reports/U03/data
+reports/U03/media
+reports/U03/videos
+reports/U03F
+reports/U03F/data
+reports/U03F/media
+reports/U03F/videos
+reports/U04
+reports/U04/data
+reports/U04/media
+reports/U04/media/assets
+reports/U04/media/compare
+reports/U04/media/refs
+reports/U04/media/scenes
+reports/U04/videos
+reports/U05
+reports/U05/data
+reports/U05/media
+reports/U05/media/concepts
+reports/U05/media/concepts/cultures
+reports/U05/media/concepts/env
+reports/U05/media/concepts/legends
+reports/U05/media/concepts/monuments
+reports/U05/media/scenes
+reports/U05/stages
+reports/U05/stages/U05A
+reports/U05/stages/U05A/media
+reports/U05/stages/U05B
+reports/U05/stages/U05B/media
+reports/U05/stages/U05C
+reports/U05/stages/U05C/media
+reports/U05/stages/U05D
+reports/U05/stages/U05D/media
+reports/U05/stages/U05E
+reports/U05/stages/U05E/media
+reports/U05/stages/U05F
+reports/U05/stages/U05F/media
+reports/U05/stages/U05G
+reports/U05/stages/U05G/media
+reports/U06
+reports/U06/audio
+reports/U06/data
+reports/U06/media
+reports/U07
+reports/U07/audio
+reports/U07/data
+reports/U07/media
+reports/U08
+reports/U08/audio
+reports/U08/audio/ds
+reports/U08/audio/voices
+reports/U08/data
+reports/U08/media
+reports/U09
+reports/U09/data
+reports/U09/data/anim_qa
+reports/U09/data/materials
+reports/U09/data/meshy
+reports/U09/data/modular
+reports/U09/data/night
+reports/U09/data/perf
+reports/U09/data/pose
+reports/U09/data/qa
+reports/U09/intel
+reports/U09/intel/dsn
+reports/U09/mrmak
+reports/U09/mrmak/CP024
+reports/U09/mrmak/CP025
+reports/U09/mrmak/CP026
+reports/U09/mrmak/CP027
+reports/U09/mrmak/CP028
+reports/U09/mrmak/CP029
+reports/U09/mrmak/CP030
+reports/U09/tests
+reports/catalog
+reports/catalog/renders
+reports/costs
+reports/history
+reports/history/cumulative
+reports/overview
+scenes
+scenes/room
+scripts
+scripts/video-watch
+skills
+skills/3d-production-routing
+skills/blender-game-animation
+skills/blender-game-animation/references
+skills/character-sheet-pipeline
+skills/character-sheet-pipeline/prompts
+skills/ds-character-integration-gate
+skills/ds-content-contracts
+skills/ds-godot-test
+skills/ds-living-portraits
+skills/ds-local-assets
+skills/ds-mmo-simulation
+skills/ds-render-regression
+skills/ds-roadmap-execution
+skills/ds-session-handoff
+skills/ds-unity-test
+skills/ds-visual-review
+skills/ds-voice-events
+skills/ds-zero-budget-audio
+skills/feature-handoff
+skills/game-animation-integration
+skills/game-audio-workflow
+skills/game-level-design
+skills/game-ui-workflow
+skills/game-vfx-workflow
+skills/game-vfx-workflow/references
+skills/gameplay-visual-review
+skills/image-reference-workflow
+skills/materials-to-game
+skills/motion-reference-workflow
+skills/plan
+skills/video-watch
+third-party
+third-party/stefan
+third-party/stefan/original
+third-party/stefan/original/.agents
+third-party/stefan/original/.agents/skills
+third-party/stefan/original/.agents/skills/3d-production-routing
+third-party/stefan/original/.agents/skills/blender-game-animation
+third-party/stefan/original/.agents/skills/blender-game-animation/references
+third-party/stefan/original/.agents/skills/character-sheet-pipeline
+third-party/stefan/original/.agents/skills/character-sheet-pipeline/prompts
+third-party/stefan/original/.agents/skills/fal-ai-generation
+third-party/stefan/original/.agents/skills/fal-ai-generation/examples
+third-party/stefan/original/.agents/skills/fal-ai-generation/references
+third-party/stefan/original/.agents/skills/fal-ai-generation/scripts
+third-party/stefan/original/.agents/skills/feature-handoff
+third-party/stefan/original/.agents/skills/game-animation-integration
+third-party/stefan/original/.agents/skills/game-audio-workflow
+third-party/stefan/original/.agents/skills/game-level-design
+third-party/stefan/original/.agents/skills/game-ui-workflow
+third-party/stefan/original/.agents/skills/game-vfx-workflow
+third-party/stefan/original/.agents/skills/game-vfx-workflow/references
+third-party/stefan/original/.agents/skills/gameplay-visual-review
+third-party/stefan/original/.agents/skills/higgsfield-workflow
+third-party/stefan/original/.agents/skills/image-reference-workflow
+third-party/stefan/original/.agents/skills/img2threejs
+third-party/stefan/original/.agents/skills/materials-to-game
+third-party/stefan/original/.agents/skills/motion-reference-workflow
+third-party/stefan/original/.agents/skills/plan
+third-party/stefan/original/.agents/skills/video-watch
+third-party/stefan/original/.agents/skills/voice-dictation-setup
+third-party/stefan/original/.agents/skills/workspace-authoring
+third-party/stefan/original/docs
+third-party/stefan/original/knowledge
+third-party/stefan/original/processes
+third-party/stefan/original/scripts
+third-party/stefan/original/scripts/video-watch
+tools
+tools/anim_factory
+tools/art
+tools/audio
+tools/blender
+tools/cost_tracking
+tools/cursor
+tools/godot
+tools/local_ai
+tools/local_ai/u03f_specs
+tools/local_ai/workflows
+tools/meshy
+tools/perf
+tools/production
+tools/ui
+tools/unity
+tools/unity/u09
+workspace

@@ -14,9 +14,9 @@ Use the approved character identity. Before a new video, verify its first-frame
 pose instead of relying on a model to invent the correct start. Keep framing
 stable enough to read the relevant limbs and contacts.
 
-Choose the provider/model from the user's selection or current discovery. Use
-the [fal](../fal-ai-generation/SKILL.md) or
-[Higgsfield](../higgsfield-workflow/SKILL.md) module for execution and recovery.
+Choose the provider/model from the user's selection or current discovery.
+fal.ai and Higgsfield are not installed here and `AGENTS.md` forbids them.
+Do not follow those links. Recover local files only.
 The number of candidates comes from the task; do not impose a costly fixed batch.
 
 Review support changes, strike readability, foot contact, impossible joints,

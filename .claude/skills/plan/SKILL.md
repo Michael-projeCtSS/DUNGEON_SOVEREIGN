@@ -21,3 +21,6 @@ the plan when evidence changes the approach. Do not call incomplete work done.
 
 For handing an implementation to another worker, use `feature-handoff` and
 include the exact skill paths that worker needs.
+<!-- ops-cleanup-001 -->
+## Related
+Production node IDs are in `docs/production/roadmap.json` and are not checkpoint numbers. Execution is `ds-roadmap-execution`. A handoff to another agent is `feature-handoff`.

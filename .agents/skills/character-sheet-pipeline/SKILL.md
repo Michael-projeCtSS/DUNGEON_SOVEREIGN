@@ -37,9 +37,11 @@ an approval the user has given. Optional views and videos are separate scope.
    need a decision. Keep texture, rigging and mesh generation as later tasks.
 
 Nano Banana Pro front/part edits and GPT Image supplementary sheets are useful
-routes from the source workflow, not restrictions on a user's explicit choice.
-Verify current endpoint IDs and schemas via the selected provider. The included
-[fal module](../fal-ai-generation/SKILL.md) handles fal execution and job recovery.
+routes in the original workshop, not restrictions on a user's explicit choice.
+In Dungeon Sovereign do not call those providers. Start from an image the owner
+already accepted.
+Verify current endpoint IDs and schemas via the selected provider. fal.ai is not
+available in this repository (`AGENTS.md`); do not call `fal-ai-generation`.
 
 Example: a robot with three feet and one telescope. Extract the body, telescope
 and foot set from the approved front reference. Acceptance means matching shape,

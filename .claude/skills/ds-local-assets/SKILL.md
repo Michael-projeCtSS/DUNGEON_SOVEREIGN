@@ -4,7 +4,7 @@ description: Create or import local free 3D assets, materials and animation thro
 ---
 # ds-local-assets
 
-Use Blender MCP for inspecting scenes; prefer deterministic headless bpy scripts for batch. Generate GLB, save source, inspect imported orientation and scale in Godot, record asset manifest and license. No paid endpoints, no private keys, no copyrighted game assets. Verify rigs and animations separately. Consult imported Stefan skills where appropriate but reject paid routes.
+Use Blender MCP for inspecting scenes; prefer deterministic headless bpy scripts for batch. Generate GLB, save source, inspect imported orientation and scale in Unity (metres, Y-up, forward +Z), record asset manifest and license. No paid endpoints, no private keys, no copyrighted game assets. Verify rigs and animations separately. Consult imported Stefan skills where appropriate but reject paid routes. Godot is the archived prototype, not the import target.
 
 ## Asset Factory U08 (Unity)
 - Kategoria postaci decyduje o pipeline:

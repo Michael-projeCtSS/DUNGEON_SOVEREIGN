@@ -1,0 +1,12 @@
+---
+description: Unity implementation and visual quality requirements for Dungeon Sovereign.
+globs: "Unity/**"
+alwaysApply: false
+---
+# Unity quality
+- Maintain authoritative simulation separate from presentation; heroes are autonomous and the player is the Lord.
+- Preserve CP029 render fixes and subsequent verified improvements. Never hide a regression with a camera angle or editing.
+- UI: original Warcraft III-inspired heroic fantasy, shared components, data-driven portrait identity, one active HUD, readable combat. No copying third-party assets.
+- Assets: validate scale, topology, UV, rig, materials, LOD, equipment, actual motion and integration as applicable.
+- Use project test skills and agreed GPU guard. Compare native captures under equal settings. Videos at normal speed with audio when applicable.
+- Distinguish technical pass, prototype, partial, art review and owner ACCEPT_ART. Report unverified areas explicitly.

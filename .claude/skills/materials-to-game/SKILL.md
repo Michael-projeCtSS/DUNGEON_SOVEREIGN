@@ -10,7 +10,7 @@ mesh, or optimize a textured high-poly for a game. These are different tasks.
 Keep supplied geometry when only a material change was requested.
 
 For fal material generation, discover the current Patina/material endpoint and
-read its schema using the [fal module](../fal-ai-generation/SKILL.md). The chosen
+read its schema from the tool that is actually enabled. The fal module is not in this repo and must not be called. The chosen
 material should be evaluated on the intended surface, not only as a preview tile.
 For mesh retexturing, inspect the chosen service's geometry/UV inputs separately.
 

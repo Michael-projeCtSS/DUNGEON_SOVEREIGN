@@ -1,0 +1,1 @@
+Enter AUDIT_ONLY immediately. Read `%USERPROFILE%\Documents\PROJEKTY_AI\DUNGEON_SOVEREIGN\.local\Dungeon_Sovereign_Production_Atlas_v2\04_Agent_Orders\CURSOR_GROK_AUDIT_PROMPT.md` and follow it. No repository or editor writes, claims, commits, builds or generation. Report P0–P3 with evidence and recommendations; report interrupted work without repairing it.

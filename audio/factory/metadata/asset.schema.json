@@ -1,0 +1,12 @@
+{
+  "id": "sfx.event.short_name",
+  "kind": "sfx",
+  "status": "source",
+  "event": "game event id",
+  "source_tool": "mirli",
+  "model": "audiocpp-stable-audio-3-sfx",
+  "relative_path": "audio/factory/SOURCE/example.wav",
+  "sha256": "",
+  "audition": "NOT RUN",
+  "license": "local Mirli render; not a new paid service"
+}

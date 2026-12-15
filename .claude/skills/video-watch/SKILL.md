@@ -5,7 +5,7 @@ description: Inspect a local or publicly accessible video through sampled scene 
 
 # Video Watch
 
-Read [the workflow](../../../knowledge/video-watch.md). Use the project helper
+Read the workflow at `docs/knowledge/video-watch.md` (repo root; do not use a relative `../` link, the canonical folder is shallower than the mirrors). Use the project helper
 at `scripts/video-watch/extract.py` with a local file or supported video URL and
 a new dated Workspace folder. Install its optional dependencies in a local
 virtual environment, not the system Python environment.
