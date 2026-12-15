@@ -1,0 +1,87 @@
+{
+ "schema": "ds-roadmap-decisions-v1",
+ "decisions": [
+  {
+   "id": "PD-001",
+   "nodes": [
+    "OPS-02"
+   ],
+   "status": "APPROVED",
+   "date": "2026-12-15",
+   "by": "właściciel",
+   "text": "Production Atlas v1 wdrożony jako żywy plan organizacji pracy; roadmapa rozwija się, nie jest zamkniętą specyfikacją mechanik; zatwierdzone decyzje (docs/DECISIONS.md) mają pierwszeństwo."
+  },
+  {
+   "id": "PD-002",
+   "nodes": [
+    "OPS-03"
+   ],
+   "status": "APPROVED",
+   "date": "2026-12-15",
+   "by": "właściciel",
+   "text": "Zgoda na uzasadnione nowe skille projektowe i aktualizację istniejących; kanoniczne źródło w repo; bez instalacji globalnej; bez edycji aktywnego klonu Codexa."
+  },
+  {
+   "id": "PD-003",
+   "nodes": [
+    "UI-01",
+    "UI-06"
+   ],
+   "status": "OPEN",
+   "by": "właściciel",
+   "text": "Kierunek wizualny głównego HUD: A Konsola / B Złocone karty / C Żelazna szyna (porównanie na tym samym kadrze w raporcie CP030). Żadna koncepcja atlasu nie jest zatwierdzona."
+  },
+  {
+   "id": "PD-004",
+   "nodes": [
+    "OPS-04",
+    "ENV-02"
+   ],
+   "status": "OPEN",
+   "by": "właściciel",
+   "text": "AA i Render Scale: rekomendacja SMAA ×1,5 (CP029); alternatywy TAA / MSAA."
+  },
+  {
+   "id": "PD-005",
+   "nodes": [
+    "COM-11"
+   ],
+   "status": "OPEN",
+   "by": "właściciel",
+   "ref": "D-005; DECISIONS OPEN: intervention costs",
+   "text": "Koszt, cooldown i kwalifikacja bezpośredniej kontroli bossa."
+  },
+  {
+   "id": "PD-006",
+   "nodes": [
+    "SIM-10"
+   ],
+   "status": "OPEN",
+   "by": "właściciel",
+   "ref": "D-006; DECISIONS OPEN: capture risk/cost",
+   "text": "Ryzyko i koszt pojmania/uwięzienia/korupcji bohaterów."
+  },
+  {
+   "id": "PD-007",
+   "nodes": [
+    "AUD-02",
+    "AUD-03"
+   ],
+   "status": "OPEN",
+   "by": "właściciel",
+   "ref": "art/manifest.json U07-VOICE-DS-ABC (art_review_required, odsłuch NOT RUN)",
+   "text": "Głosy bossa i bohaterów użyte w Talking Head są placeholderami do odsłuchu; wybór profilu głosu należy do właściciela."
+  },
+  {
+   "id": "PD-008",
+   "nodes": [
+    "UI-06",
+    "WORLD-02"
+   ],
+   "status": "CONSTRAINT",
+   "by": "właściciel",
+   "ref": "AGENTS.md (IP), DECISIONS U08",
+   "text": "Makiety atlasu zawierają heraldykę przypominającą Przymierze/Hordę i przypadkowe nazwy; w grze wyłącznie oryginalna heraldyka i nazwy."
+  }
+ ]
+}

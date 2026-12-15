@@ -37,7 +37,10 @@ namespace DungeonSovereign.Architect.View
             if (world) world.focus = Focus;
             // CP028: the living hero world off-screen and the fantasy HUD bound to it (added when the scene lacks them)
             if (!FindAnyObjectByType<WorldSimDriver>()) { var w = gameObject.AddComponent<WorldSimDriver>(); if (runner) { w.catalog = runner.catalog; w.playerPlan = runner.lordPlan; } }
-            if (!FindAnyObjectByType<FantasyHud>()) gameObject.AddComponent<FantasyHud>();
+            // CP030 (UI-01/AUD-01): one HUD only (UI Toolkit DsHud replaces the IMGUI FantasyHud) and the voice director
+            if (!FindAnyObjectByType<Audio.Voice.VoiceDirector>()) gameObject.AddComponent<Audio.Voice.VoiceDirector>().runner = runner;
+            if (!FindAnyObjectByType<UI.Hud.DsHud>()) { var h = gameObject.AddComponent<UI.Hud.DsHud>(); h.runner = runner; }
+            foreach (var intro in FindObjectsByType<Characters.BossIntroSequence>(FindObjectsInactive.Include)) intro.playOnStart = false;
         }
 
         void Start()
@@ -92,7 +95,7 @@ namespace DungeonSovereign.Architect.View
             if (m != null)
             {
                 float s = m.scroll.ReadValue().y;
-                if (Mathf.Abs(s) > 0.01f) distance = Mathf.Clamp(distance * (s > 0 ? 0.9f : 1.1f), minDistance, maxDistance);
+                if (Mathf.Abs(s) > 0.01f && !UI.Hud.DsHud.PointerOverUi(m.position.ReadValue())) distance = Mathf.Clamp(distance * (s > 0 ? 0.9f : 1.1f), minDistance, maxDistance);
             }
             if (k == null) return;
             if (k.qKey.isPressed) yaw -= 60 * RealDelta;

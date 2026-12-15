@@ -1,6 +1,6 @@
 ---
 name: ds-godot-test
-description: Implement modular Godot mechanics and validate imports, simulations and actual screenshots.
+description: LEGACY (archived Godot prototype, not the current engine - use ds-unity-test). Implement modular Godot mechanics and validate imports, simulations and actual screenshots.
 ---
 # ds-godot-test
 

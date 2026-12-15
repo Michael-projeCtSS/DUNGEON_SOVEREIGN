@@ -1,0 +1,1131 @@
+{
+ "schema": "ds-roadmap-state-v1",
+ "updated": "2026-12-15",
+ "nodes": {
+  "BASE": {
+   "status": "BASELINE_REPORTED",
+   "checkpoints": [
+    "U09-CP029",
+    "U09-CF-CP003"
+   ],
+   "commits": [
+    "c036354",
+    "28d34f6"
+   ],
+   "evidence": [
+    "HANDOFF.md",
+    "reports/U09/intel/latest.json"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Linia bazowa: main CP029, klon Codexa CF CP003 (odczyt). Stan ponownie zweryfikowany 15.12 przez Claude."
+  },
+  "OPS-01": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP028"
+   ],
+   "commits": [],
+   "evidence": [
+    "docs/AGENT_COORDINATION.md",
+    "tools/local_ai/gpu_guard.py"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Podział zakresów i wspólna blokada GPU działają od CP028. Brakuje potwierdzenia Codexa w jego checkpoincie i manifestu właścicieli plików.",
+   "contract_ready": true
+  },
+  "OPS-02": {
+   "status": "TECH_PASS",
+   "checkpoints": [
+    "U09-CP030"
+   ],
+   "commits": [],
+   "evidence": [
+    "docs/production/roadmap.json",
+    "docs/production/state.json",
+    "docs/production/decisions.json",
+    "docs/production/issues.json",
+    "tools/production/graph.py",
+    "docs/production/Production_Graph.html"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "assignee": "claude",
+   "note": "DAG 114 węzłów (Atlas 112 + COM-11/SIM-10 z D-005/D-006), check: 0 cykli, 0 sierot; decyzje PD-001..008; graph.py ready/blocked/set/evidence/add/render."
+  },
+  "QA-01": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "OPS-03": {
+   "status": "TECH_PASS",
+   "checkpoints": [
+    "U09-CP030"
+   ],
+   "commits": [],
+   "evidence": [
+    "tools/sync-skills.py",
+    "skills/ds-roadmap-execution/SKILL.md",
+    "skills/ds-voice-events/SKILL.md",
+    "skills/ds-living-portraits/SKILL.md"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "assignee": "claude",
+   "note": "8 propozycji Atlasu: 6 nowych skilli projektu, 2 scalone (resource-coordination→ds-session-handoff, evidence-checkpoint→ds-visual-review), ds-godot-test oznaczony LEGACY; sync-skills.py z --check (0 dryfu). Diff do przeglądu właściciela w raporcie CP030."
+  },
+  "OPS-04": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP029"
+   ],
+   "commits": [
+    "352db94"
+   ],
+   "evidence": [
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Cameras/GraphicsProfile.cs"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Profil AA/Render Scale i wolumeny Gate/Bridge/Rotunda są wersjonowane. Profil sali tronowej DSM leży w prywatnym folderze (.gitignore)."
+  },
+  "UI-01": {
+   "status": "TECH_PASS",
+   "checkpoints": [
+    "U09-CP030"
+   ],
+   "commits": [],
+   "evidence": [
+    "docs/production/UI_DESIGN_SYSTEM.md",
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Hud/DsHud.cs",
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Hud/HudModel.cs",
+    "reports/U09/review/cp030/CP030_HUD_A_1080p.jpg"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "assignee": "claude",
+   "note": "UI Toolkit runtime (uzasadnienie: UI_DESIGN_SYSTEM.md). W grze 0 IMGUI / 1 UIDocument; DsHud.ExclusiveHud wyłącza FantasyHud/EncounterView.showHud/DungeonDemoHud; HudModel tylko czyta runtime."
+  },
+  "UI-02": {
+   "status": "ART_REVIEW",
+   "checkpoints": [
+    "U09-CP030"
+   ],
+   "commits": [],
+   "evidence": [
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Hud/DsElements.cs",
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI/DsHud_Common.uss",
+    "reports/U09/review/cp030/CP030_HUD_COMPARE_SAME_FRAME_3840x2160.jpg",
+    "reports/U09/review/cp030/CP030_HUD_B_1440p.jpg",
+    "tools/unity/u09/U09UiPick.cs"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "assignee": "claude",
+   "note": "TECH: bary HP/zasób/cast (przerywalny/nie), statusy z czasem, zasłona odnowienia, zaznaczenie, hover, tooltip, nameplates; 1080p i 1440p; pick-test: karta/przycisk blokują świat, pole i Talking Head nie (A/B/C). ART: 3 kierunki A/B/C do wyboru (PD-003), ramki proceduralne = placeholder."
+  },
+  "UI-03": {
+   "status": "TECH_PASS",
+   "checkpoints": [
+    "U09-CP030"
+   ],
+   "commits": [],
+   "evidence": [
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Portraits/PortraitStudio.cs",
+    "docs/production/contracts/PORTRAIT_CONTRACT.md",
+    "reports/U09/review/cp030/CP030_PORTRAITS_TALKING_HEAD_ZOOM.jpg"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "assignee": "claude",
+   "note": "Klon prawdziwego aktora na warstwie 31, pula RT, 1 rig/aktor; idle+hit+speaking(prototyp, nie lip-sync)+death; Hidden=0 renderów (test EditMode). Kontrakt dla Codexa: PORTRAIT_CONTRACT v1."
+  },
+  "AUD-01": {
+   "status": "TECH_PASS",
+   "checkpoints": [
+    "U09-CP030"
+   ],
+   "commits": [],
+   "evidence": [
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Audio/Voice/VoiceDirectorCore.cs",
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Audio/Voice/VoiceDirector.cs",
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/Voice/necropolis_lines.json",
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/EditMode/U09VoiceHudTests.cs"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "assignee": "claude",
+   "note": "Kolejka z priorytetem, TTL, cooldown, dedup, generacją walki i jawnym przerwaniem (Never/ByHigherPriority). W grze: intro 9,56 s całe, faza na prawdziwym zdarzeniu, przywołanie wygasło zamiast przerwać frazę. 7 testów EditMode z fałszywym zegarem."
+  },
+  "AUD-02": {
+   "status": "ART_REVIEW",
+   "checkpoints": [
+    "U09-CP030"
+   ],
+   "commits": [],
+   "evidence": [
+    "reports/U09/review/cp030/CP030_BOSS_VOICE_HUD_1x_1080p.mp4",
+    "reports/U09/review/cp030/CP030_TALKING_HEAD_SEQUENCE.jpg",
+    "reports/U09/review/cp030/CP030_voice_timeline.json",
+    "tools/audio/mux_voice_timeline.py"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "assignee": "claude",
+   "note": "TECH: nagranie 1× 90 s z dźwiękiem (klipy na klatkach zdarzeń), panel znika po końcu klipu, gra nie staje. ART: głosy TTS = placeholder, odsłuch właściciela NOT RUN (PD-007)."
+  },
+  "ENV-01": {
+   "status": "PLANNED",
+   "checkpoints": [
+    "U09-CP029"
+   ],
+   "commits": [
+    "352db94"
+   ],
+   "evidence": [
+    "reports/U09/data/zfight_audit_cp029.json"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "CP029 usunął 98% konfliktów; pozostało przenikanie segmentów Vault."
+  },
+  "ENV-02": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP029"
+   ],
+   "commits": [
+    "352db94"
+   ],
+   "evidence": [
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/EnvironmentArtPostprocessor.cs"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Import normalnych liniowy i nowe światło (CP029). Brak formalnych profili kamień/metal/mrok i limitów VFX."
+  },
+  "CF-01": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CF-CP003"
+   ],
+   "commits": [
+    "28d34f6"
+   ],
+   "evidence": [
+    "../DS_CF_U09/HANDOFF.md (odczyt)"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Stan Codexa: NEEDS REPAIR (ubiór w siatce, palce, powieki). Aktualizuje Codex.",
+   "assignee": "codex"
+  },
+  "CF-02": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "QA-02": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "INT-01": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "GATE-01": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-05": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-06": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP030"
+   ],
+   "commits": [],
+   "evidence": [
+    "docs/production/UI_DESIGN_SYSTEM.md",
+    "tools/ui/gen_hud_frames.py"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Fundament wykonany na wyraźne polecenie właściciela (Atlas §6) mimo formalnej zależności od GATE-01: motyw = USS + 9-slice, zamiana F3 bez zmian logiki, 3 kierunki. Brak: ikony, manifest ikon, ostateczny styl (PD-003)."
+  },
+  "UI-07": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "AUD-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "AUD-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ENV-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ENV-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ENV-05": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "COM-01": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP026",
+    "U09-CP027"
+   ],
+   "commits": [
+    "1239128",
+    "4ea0ca6"
+   ],
+   "evidence": [
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Combat/CombatSim.cs"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana. CombatSim ma stabilne ID walczących, zdarzenia cast/hit/death/phase i czas symulacji."
+  },
+  "COM-02": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "COM-03": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP026"
+   ],
+   "commits": [
+    "1239128"
+   ],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana."
+  },
+  "COM-04": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP026",
+    "U09-CP027"
+   ],
+   "commits": [
+    "1239128",
+    "4ea0ca6"
+   ],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana. Fazy bossów jako dane BossDef."
+  },
+  "CF-05": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-06": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-07": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-08": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "SIM-01": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP028"
+   ],
+   "commits": [
+    "0982572"
+   ],
+   "evidence": [
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Combat/HeroWorld.cs"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana."
+  },
+  "SIM-02": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP027"
+   ],
+   "commits": [
+    "4ea0ca6"
+   ],
+   "evidence": [
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Combat/HeroClasses.cs"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana. 9 klas / 23 specjalizacje."
+  },
+  "SIM-03": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP027",
+    "U09-CP028"
+   ],
+   "commits": [
+    "4ea0ca6",
+    "0982572"
+   ],
+   "evidence": [
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Combat/Loot.cs"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana."
+  },
+  "SIM-04": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP028"
+   ],
+   "commits": [
+    "0982572"
+   ],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana."
+  },
+  "ARCH-01": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ARCH-02": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "QA-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "INT-02": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "GATE-02": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "COM-05": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP027"
+   ],
+   "commits": [
+    "4ea0ca6"
+   ],
+   "evidence": [
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Combat/ArenaGrid.cs"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana."
+  },
+  "COM-06": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "COM-07": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP028"
+   ],
+   "commits": [
+    "0982572"
+   ],
+   "evidence": [
+    "reports/U09/data/balance_matrix_cp028.json"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana."
+  },
+  "COM-08": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP028"
+   ],
+   "commits": [
+    "0982572"
+   ],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana."
+  },
+  "COM-09": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ARCH-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ARCH-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ARCH-05": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "SIM-05": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP028"
+   ],
+   "commits": [
+    "0982572"
+   ],
+   "evidence": [
+    "reports/U09/data/lord_season_cp028.json"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana."
+  },
+  "SIM-06": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP028"
+   ],
+   "commits": [
+    "0982572"
+   ],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana."
+  },
+  "SIM-07": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "SIM-08": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ECO-01": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ECO-02": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP028"
+   ],
+   "commits": [
+    "0982572"
+   ],
+   "evidence": [
+    "reports/U09/data/lord_season_cp028.json"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Implementacja sprzed atlasu; bramka odbioru atlasu jeszcze niezweryfikowana."
+  },
+  "ECO-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-09": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-10": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-11": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-12": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-08": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-09": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-10": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-11": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "AUD-05": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "SAVE-01": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "QA-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "INT-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "GATE-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "WORLD-01": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "WORLD-02": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "WORLD-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "WORLD-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "WORLD-05": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "WORLD-06": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ENV-06": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ENV-07": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-13": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-14": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-15": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-12": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-13": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-14": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-15": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "QA-05": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "GATE-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CAM-01": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CAM-02": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CAM-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CAM-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "COM-10": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ARCH-06": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "SIM-09": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "ECO-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "CF-16": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "INT-04": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "AUD-06": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-16": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "UI-17": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "QA-06": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "GATE-05": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "PERF-01": {
+   "status": "PARTIAL",
+   "checkpoints": [
+    "U09-CP028",
+    "U09-CP029"
+   ],
+   "commits": [
+    "0982572",
+    "352db94"
+   ],
+   "evidence": [
+    "reports/U09/data/perf_build_cp029.json"
+   ],
+   "blockers": [],
+   "updated": "2026-12-15",
+   "note": "Pomiar buildu 5/20/40 w 1080p/1440p istnieje; pełne profilowanie wieloskalowe nie."
+  },
+  "PERF-02": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "PERF-03": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "QA-07": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "OPS-05": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "GATE-06": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "COM-11": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  },
+  "SIM-10": {
+   "status": "PLANNED",
+   "checkpoints": [],
+   "commits": [],
+   "evidence": [],
+   "blockers": [],
+   "updated": "2026-12-15"
+  }
+ }
+}

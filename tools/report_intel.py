@@ -749,6 +749,12 @@ def main():
         if p.exists():
             t = re.sub(r'\[([^\]]+)\]\(\.\./([^)#]+)\)', r'\1 (`\2`, w repozytorium gry)', p.read_text(encoding='utf-8'))
             (pkg / 'documentation' / f'{doc}_snapshot.md').write_text(scrub(t), encoding='utf-8')
+    # Production Atlas (CP030+): living graph view for the owner (Claude + Codex nodes), contracts and UI system
+    prod = ROOT / 'docs' / 'production'
+    for rel in ['STATUS.md', 'Production_Graph.html', 'UI_DESIGN_SYSTEM.md', 'contracts/PORTRAIT_CONTRACT.md']:
+        p = prod / rel
+        if p.exists():
+            (pkg / 'documentation' / ('PRODUCTION_' + p.name)).write_text(scrub(p.read_text(encoding='utf-8')), encoding='utf-8')
     for name in ('HANDOFF.md', 'SESSION_BOOTSTRAP.md'):
         if (ROOT / name).exists():
             (pkg / name).write_text(scrub((ROOT / name).read_text(encoding='utf-8')), encoding='utf-8')

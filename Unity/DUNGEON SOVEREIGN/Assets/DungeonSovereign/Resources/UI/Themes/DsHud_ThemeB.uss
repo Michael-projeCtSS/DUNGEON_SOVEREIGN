@@ -1,0 +1,20 @@
+/* Theme B · "Złocone karty": floating gilded cards, most open play space (Atlas 01_expedition V03/V04 direction).
+   Original procedural frames (tools/ui/gen_hud_frames.py) - TECHNICAL PLACEHOLDER, ART REVIEW REQUIRED (PD-003). */
+.ds-root { --text: rgb(236,228,210); --title: rgb(255,222,140); --muted: rgb(186,172,148); --accent: rgb(236,196,110); --portrait-radius: 4px; }
+.ds-panel { background-image: resource("UI/Themes/B/panel"); -unity-slice-left: 18; -unity-slice-right: 18; -unity-slice-top: 18; -unity-slice-bottom: 18; }
+.ds-bar__frame { background-image: resource("UI/Themes/B/bar"); }
+.ds-portrait__frame { background-image: resource("UI/Themes/B/portrait"); }
+
+.ds-party { left: 14px; top: 120px; width: 330px; flex-direction: column; }
+.ds-hero { width: 330px; height: 98px; margin-bottom: 6px; padding: 7px 24px 7px 8px; background-image: resource("UI/Themes/B/console");
+    -unity-slice-left: 18; -unity-slice-right: 18; -unity-slice-top: 18; -unity-slice-bottom: 18; background-color: rgba(10,9,14,0.62);
+    border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; }
+.ds-hero .ds-portrait { width: 80px; height: 80px; }
+.ds-hero .ds-status-row { min-height: 0; }
+.ds-lord { right: 14px; top: 120px; width: 320px; }
+.ds-chronicle { left: 14px; bottom: 14px; width: 470px; height: 168px; }
+.ds-world { right: 14px; bottom: 14px; width: 400px; }
+.ds-talk { left: 50%; bottom: 36px; translate: -50% 0; }
+.ds-talk.is-hidden { translate: -50% 12px; }
+.ds-tooltip { width: 330px; }
+.ds-help { left: 50%; bottom: 6px; translate: -50% 0; }

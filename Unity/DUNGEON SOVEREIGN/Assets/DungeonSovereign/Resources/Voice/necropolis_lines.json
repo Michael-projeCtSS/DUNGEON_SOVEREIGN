@@ -1,0 +1,155 @@
+{
+ "note": "AUD-01 linie nekropolii. Teksty: art/source/dialogue/DS_orthan_pack_v2.json (Orthan) i reports/U08/data/voices_catalog.json (rasy). Głosy: lokalny TTS (U07/U08), status art_review_required – placeholder do odsłuchu właściciela. Linie bez nagrania pokazują tylko napis.",
+ "speakers": [
+  {
+   "id": "boss_orthan",
+   "name": "Orthan · Król Śmierci",
+   "unit": "death_king",
+   "portrait": "boss"
+  },
+  {
+   "id": "hero_borin",
+   "name": "Borin",
+   "hero": "Borin",
+   "portrait": "hero"
+  },
+  {
+   "id": "hero_sylwen",
+   "name": "Sylwen",
+   "hero": "Sylwen",
+   "portrait": "hero"
+  }
+ ],
+ "lines": [
+  {
+   "id": "DS2_INTRO_01",
+   "speaker": "boss_orthan",
+   "trigger": "EncounterStart",
+   "priority": 5,
+   "ttl": 8,
+   "cooldown": 600,
+   "interrupt": "Never",
+   "clipEN": "DS2_INTRO_01_EN",
+   "clipPL": "DS2_INTRO_01_PL",
+   "en": "Look upon me, mortals. Every crown you have ever bowed to ends in a hall like this one.",
+   "pl": "Spójrzcie na mnie, śmiertelnicy. Każda korona, przed którą się kłanialiście, kończy się w takiej sali jak ta."
+  },
+  {
+   "id": "DS2_PHASE_01",
+   "speaker": "boss_orthan",
+   "trigger": "BossPhase",
+   "priority": 4,
+   "ttl": 12,
+   "cooldown": 90,
+   "interrupt": "ByHigherPriority",
+   "clipEN": "DS2_PHASE_01_EN",
+   "clipPL": "DS2_PHASE_01_PL",
+   "en": "Enough. Let the cold remember what it was made for.",
+   "pl": "Dość. Niech mróz przypomni sobie, do czego został stworzony."
+  },
+  {
+   "id": "DS2_SUMMON_01",
+   "speaker": "boss_orthan",
+   "trigger": "BossSummon",
+   "priority": 3,
+   "ttl": 4,
+   "cooldown": 45,
+   "interrupt": "ByHigherPriority",
+   "clipEN": "DS2_SUMMON_01_EN",
+   "clipPL": "DS2_SUMMON_01_PL",
+   "en": "Rise, my faithful. Your oath did not end with your breath.",
+   "pl": "Powstańcie, moi wierni. Wasza przysięga nie skończyła się wraz z oddechem."
+  },
+  {
+   "id": "DS2_WIN_01",
+   "speaker": "boss_orthan",
+   "trigger": "Wipe",
+   "priority": 4,
+   "ttl": 10,
+   "cooldown": 600,
+   "interrupt": "Never",
+   "clipEN": "",
+   "clipPL": "",
+   "en": "Silence. Even death asked more dignity of you.",
+   "pl": "Cisza. Nawet śmierć wymagała od was więcej godności."
+  },
+  {
+   "id": "DS2_WIN_02",
+   "speaker": "boss_orthan",
+   "trigger": "Wipe",
+   "priority": 4,
+   "ttl": 10,
+   "cooldown": 600,
+   "interrupt": "Never",
+   "clipEN": "",
+   "clipPL": "",
+   "en": "Carry them to the ossuary. They will stand guard by morning.",
+   "pl": "Zanieście ich do kostnicy. O świcie staną na straży."
+  },
+  {
+   "id": "DS2_DEFEAT_01",
+   "speaker": "boss_orthan",
+   "trigger": "Victory",
+   "priority": 6,
+   "ttl": 10,
+   "cooldown": 600,
+   "interrupt": "Never",
+   "clipEN": "",
+   "clipPL": "",
+   "en": "The bell... is cracked... not broken.",
+   "pl": "Dzwon... jest pęknięty... nie rozbity."
+  },
+  {
+   "id": "DS2_DEFEAT_02",
+   "speaker": "boss_orthan",
+   "trigger": "Victory",
+   "priority": 6,
+   "ttl": 10,
+   "cooldown": 600,
+   "interrupt": "Never",
+   "clipEN": "",
+   "clipPL": "",
+   "en": "Ostrevar... I kept my promise. Who will keep it now?",
+   "pl": "Ostrevarze... dotrzymałem obietnicy. Kto jej teraz dotrzyma?"
+  },
+  {
+   "id": "HERO_BORIN_PULL",
+   "speaker": "hero_borin",
+   "trigger": "EncounterStart",
+   "priority": 2,
+   "ttl": 3,
+   "cooldown": 40,
+   "interrupt": "Never",
+   "clipEN": "R-DWARF-MALE_combat_EN",
+   "clipPL": "R-DWARF-MALE_combat_PL",
+   "en": "Hammers up! Not one step back, lads!",
+   "pl": "Młoty w górę! Ani kroku w tył, chłopaki!"
+  },
+  {
+   "id": "HERO_BORIN_WIN",
+   "speaker": "hero_borin",
+   "trigger": "Victory",
+   "priority": 2,
+   "ttl": 5,
+   "cooldown": 90,
+   "interrupt": "Never",
+   "clipEN": "R-DWARF-MALE_calm_EN",
+   "clipPL": "R-DWARF-MALE_calm_PL",
+   "en": "Good stone, this. Pity the dead keep living in it.",
+   "pl": "Dobry kamień. Szkoda, że umarli wciąż w nim mieszkają."
+  },
+  {
+   "id": "HERO_SYLWEN_PULL",
+   "speaker": "hero_sylwen",
+   "trigger": "EncounterStart",
+   "priority": 2,
+   "ttl": 3,
+   "cooldown": 40,
+   "interrupt": "Never",
+   "clipEN": "L-EXILED-HUNTER_combat_EN",
+   "clipPL": "L-EXILED-HUNTER_combat_PL",
+   "en": "Stay low. One arrow, one kill. Now!",
+   "pl": "Nisko. Jedna strzała, jeden trup. Teraz!"
+  }
+ ]
+}

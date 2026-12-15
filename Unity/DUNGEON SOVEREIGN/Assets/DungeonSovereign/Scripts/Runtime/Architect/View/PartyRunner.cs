@@ -153,6 +153,7 @@ namespace DungeonSovereign.Architect.View
                 if (prefab != null) go = Instantiate(prefab, partyRoot);
                 else { go = GameObject.CreatePrimitive(PrimitiveType.Capsule); go.transform.SetParent(partyRoot); Destroy(go.GetComponent<Collider>()); }
                 go.name = simulateCombat ? $"Hero {role} · {PartyExpedition.DefaultParty[i].name}" : $"Hero {role}";
+                UI.Portraits.PortraitIdentity.Tag(go, prefab, PartyExpedition.DefaultProfiles[i % PartyExpedition.DefaultProfiles.Length].name, UI.Portraits.PortraitFamily.Hero);
                 if (world) foreach (var an in go.GetComponentsInChildren<Animator>()) an.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
                 foreach (var c in go.GetComponentsInChildren<Collider>()) c.enabled = false;
                 var p = Sample(start + Offset(i));
@@ -201,6 +202,7 @@ namespace DungeonSovereign.Architect.View
             if (p) go = Instantiate(p, at, Quaternion.identity, partyRoot);
             else { go = GameObject.CreatePrimitive(PrimitiveType.Capsule); go.transform.SetParent(partyRoot); go.transform.position = at + Vector3.up; }
             go.name = $"Add · {c.name}";
+            UI.Portraits.PortraitIdentity.Tag(go, p, c.unitId ?? c.name, UI.Portraits.PortraitFamily.Creature);
             foreach (var col in go.GetComponentsInChildren<Collider>()) col.enabled = false;
             return go.transform;
         }
@@ -300,6 +302,7 @@ namespace DungeonSovereign.Architect.View
                 if (!prefab) { go.transform.SetParent(partyRoot); go.transform.SetPositionAndRotation(at + Vector3.up, face); }
                 if (skin != null && skin.asset) go.transform.localScale *= skin.scale;
                 go.name = $"Enemy · {c.name}";
+                UI.Portraits.PortraitIdentity.Tag(go, prefab, c.unitId ?? c.name, c.isBoss ? UI.Portraits.PortraitFamily.Boss : UI.Portraits.PortraitFamily.Creature, skin != null && skin.asset ? skin.scale : 1f);
                 foreach (var col in go.GetComponentsInChildren<Collider>()) col.enabled = false;
                 foreach (var an in go.GetComponentsInChildren<Animator>()) an.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
                 list.Add(go.transform);

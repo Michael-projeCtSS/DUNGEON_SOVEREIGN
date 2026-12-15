@@ -1,0 +1,64 @@
+# Production graph · stan 2026-12-15
+
+Generowane przez `python tools/production/graph.py render`. Nie edytuj ręcznie; zmieniaj state.json poleceniami CLI.
+
+Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · PARTIAL 19 · PLANNED 87 · TECH_PASS 5
+
+## Aktywne / częściowe
+```
+OPS-01    WSP PARTIAL           Kontrakt agentów  [U09-CP028]
+OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
+ENV-02    CLA PARTIAL           Kontrakt materiałów i oświetlenia  [U09-CP029]
+CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003]
+UI-06     CLA PARTIAL           System motywów i ikon  [U09-CP030]
+COM-01    CLA PARTIAL           Kontrakty zdarzeń walki  [U09-CP026,U09-CP027]
+COM-03    CLA PARTIAL           Threat i role  [U09-CP026]
+COM-04    CLA PARTIAL           Mechaniki bossów jako dane  [U09-CP026,U09-CP027]
+SIM-01    CLA PARTIAL           Tożsamość trwała bohatera  [U09-CP028]
+SIM-02    CLA PARTIAL           Model klas/spec i statystyk  [U09-CP027]
+SIM-03    CLA PARTIAL           Dane przedmiotów i BiS  [U09-CP027,U09-CP028]
+SIM-04    CLA PARTIAL           Formowanie drużyn  [U09-CP028]
+COM-05    CLA PARTIAL           Taktyka przestrzenna V2  [U09-CP027]
+COM-07    CLA PARTIAL           Budżet trudności N/H/M  [U09-CP028]
+COM-08    CLA PARTIAL           Mythic+ overlay  [U09-CP028]
+SIM-05    CLA PARTIAL           Popyt na wyprawy  [U09-CP028]
+SIM-06    CLA PARTIAL           Gildie i relacje  [U09-CP028]
+ECO-02    CLA PARTIAL           Ekonomia Władcy V2  [U09-CP028]
+PERF-01   CLA PARTIAL           Profilowanie wieloskalowe  [U09-CP028,U09-CP029]
+```
+
+## Gotowe do realizacji
+```
+QA-01     QA  PLANNED           Linia bazowa dowodów
+OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
+CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003]
+CF-02     COD PLANNED           Kontrakt tożsamości wizualnej
+UI-04     CLA PLANNED           Obserwacja 5 bohaterów
+AUD-03    CLA PLANNED           Voice Profile Registry
+COM-01    CLA PARTIAL           Kontrakty zdarzeń walki  [U09-CP026,U09-CP027]
+```
+
+## Zaliczone (TECH_PASS / ART_REVIEW / ACCEPT_ART)
+```
+OPS-02    CLA TECH_PASS         Rejestr zależności  [U09-CP030]
+OPS-03    WSP TECH_PASS         Przegląd skilli  [U09-CP030]
+UI-01     CLA TECH_PASS         Fundament HUD CP030  [U09-CP030]
+UI-02     CLA ART_REVIEW        Komponenty HUD  [U09-CP030]
+UI-03     CLA TECH_PASS         Portret 3D V1  [U09-CP030]
+AUD-01    CLA TECH_PASS         Voice Event Director V1  [U09-CP030]
+AUD-02    CLA ART_REVIEW        Talking head V1  [U09-CP030]
+```
+
+## Otwarte decyzje właściciela
+- PD-003 [UI-01, UI-06] Kierunek wizualny głównego HUD: A Konsola / B Złocone karty / C Żelazna szyna (porównanie na tym samym kadrze w raporcie CP030). Żadna koncepcja atlasu nie jest zatwierdzona.
+- PD-004 [OPS-04, ENV-02] AA i Render Scale: rekomendacja SMAA ×1,5 (CP029); alternatywy TAA / MSAA.
+- PD-005 [COM-11] Koszt, cooldown i kwalifikacja bezpośredniej kontroli bossa.
+- PD-006 [SIM-10] Ryzyko i koszt pojmania/uwięzienia/korupcji bohaterów.
+- PD-007 [AUD-02, AUD-03] Głosy bossa i bohaterów użyte w Talking Head są placeholderami do odsłuchu; wybór profilu głosu należy do właściciela.
+
+## Otwarte problemy
+- ISS-001 P1 [UI-01] Stary HUD (EncounterView.OnGUI) i FantasyHud mogą działać równocześnie; panele zasłaniają pole walki.
+- ISS-002 P2 [ENV-01] Przenikające się segmenty sklepień (61 m² par) – przebudowa modułu Vault.
+- ISS-003 P2 [OPS-04] Profil postprocesu sali tronowej DSM w prywatnym folderze; czysty checkout nie odtwarza CP029 w tej sali.
+- ISS-004 P1 [CF-01] Bazy orka/trollki: ubiór w siatce, palce, powieki – integracja na main wstrzymana (Codex).
+- ISS-005 P2 [AUD-02] Głosy U07/U08 bez odsłuchu właściciela; Talking Head używa ich jako placeholderów.

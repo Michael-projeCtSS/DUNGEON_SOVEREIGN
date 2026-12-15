@@ -1,0 +1,47 @@
+{
+ "schema": "ds-roadmap-issues-v1",
+ "issues": [
+  {
+   "id": "ISS-001",
+   "node": "UI-01",
+   "sev": "P1",
+   "status": "OPEN",
+   "opened": "2026-12-15",
+   "text": "Stary HUD (EncounterView.OnGUI) i FantasyHud mogą działać równocześnie; panele zasłaniają pole walki."
+  },
+  {
+   "id": "ISS-002",
+   "node": "ENV-01",
+   "sev": "P2",
+   "status": "OPEN",
+   "opened": "2026-12-15",
+   "src": "reports/U09/data/zfight_audit_cp029.json",
+   "text": "Przenikające się segmenty sklepień (61 m² par) – przebudowa modułu Vault."
+  },
+  {
+   "id": "ISS-003",
+   "node": "OPS-04",
+   "sev": "P2",
+   "status": "OPEN",
+   "opened": "2026-12-15",
+   "text": "Profil postprocesu sali tronowej DSM w prywatnym folderze; czysty checkout nie odtwarza CP029 w tej sali."
+  },
+  {
+   "id": "ISS-004",
+   "node": "CF-01",
+   "sev": "P1",
+   "status": "OPEN",
+   "opened": "2026-12-15",
+   "src": "DS_CF_U09 HANDOFF CF CP003",
+   "text": "Bazy orka/trollki: ubiór w siatce, palce, powieki – integracja na main wstrzymana (Codex)."
+  },
+  {
+   "id": "ISS-005",
+   "node": "AUD-02",
+   "sev": "P2",
+   "status": "OPEN",
+   "opened": "2026-12-15",
+   "text": "Głosy U07/U08 bez odsłuchu właściciela; Talking Head używa ich jako placeholderów."
+  }
+ ]
+}

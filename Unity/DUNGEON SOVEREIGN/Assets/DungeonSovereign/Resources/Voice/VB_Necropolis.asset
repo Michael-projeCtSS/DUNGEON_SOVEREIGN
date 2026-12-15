@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 720975f31a8a03742b4d1bc727629c9c, type: 3}
+  m_Name: VB_Necropolis
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Audio.Voice.VoiceBank
+  clips:
+  - key: DS2_INTRO_01_EN
+    clip: {fileID: 8300000, guid: e17437ca0bfd9a5458b6649ff0c773a3, type: 3}
+  - key: DS2_INTRO_01_PL
+    clip: {fileID: 8300000, guid: 7d468734991867148a6c49bc6f5c25f0, type: 3}
+  - key: DS2_PHASE_01_EN
+    clip: {fileID: 8300000, guid: e48d1fa4cdd1e64448c713d5d9dcff40, type: 3}
+  - key: DS2_PHASE_01_PL
+    clip: {fileID: 8300000, guid: 086a24cbfc3a5a94caab04aecfa60dbd, type: 3}
+  - key: DS2_SUMMON_01_EN
+    clip: {fileID: 8300000, guid: da3148ae60b2aaf4bb7e94c3a5b4dcfe, type: 3}
+  - key: DS2_SUMMON_01_PL
+    clip: {fileID: 8300000, guid: 73a04bb3d67385e48ab47fc7fe45c628, type: 3}
+  - key: L-EXILED-HUNTER_combat_EN
+    clip: {fileID: 8300000, guid: a1325c652bb5d0d458d26ca758048b7c, type: 3}
+  - key: L-EXILED-HUNTER_combat_PL
+    clip: {fileID: 8300000, guid: acdec2b96fb516f4f9c3850114de26ac, type: 3}
+  - key: R-DWARF-MALE_calm_EN
+    clip: {fileID: 8300000, guid: 0fa51d36ccb226b4290e467b00036db5, type: 3}
+  - key: R-DWARF-MALE_calm_PL
+    clip: {fileID: 8300000, guid: 4fc30340fbde9e74cb27f13457fcd169, type: 3}
+  - key: R-DWARF-MALE_combat_EN
+    clip: {fileID: 8300000, guid: 4812c099b7eaa5f488b841b32292f46f, type: 3}
+  - key: R-DWARF-MALE_combat_PL
+    clip: {fileID: 8300000, guid: 6bbd613db44e1c64991d13107aaa50ff, type: 3}

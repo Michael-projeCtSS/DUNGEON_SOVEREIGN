@@ -1,0 +1,29 @@
+/* Theme A · "Konsola": full-width carved stone console with bronze inlay (Atlas 01_expedition V01/V06 direction).
+   Original procedural frames (tools/ui/gen_hud_frames.py) - TECHNICAL PLACEHOLDER, ART REVIEW REQUIRED (PD-003). */
+.ds-root { --text: rgb(226,216,196); --title: rgb(244,214,150); --muted: rgb(168,156,136); --accent: rgb(198,150,80); --portrait-radius: 40px; }
+.ds-panel { background-image: resource("UI/Themes/A/panel"); -unity-slice-left: 20; -unity-slice-right: 20; -unity-slice-top: 20; -unity-slice-bottom: 20; }
+.ds-bar__frame { background-image: resource("UI/Themes/A/bar"); }
+.ds-portrait__frame { background-image: resource("UI/Themes/A/portrait"); }
+
+.ds-console { display: flex; left: 0; right: 0; bottom: 0; height: 214px; background-image: resource("UI/Themes/A/console");
+    -unity-slice-left: 24; -unity-slice-right: 24; -unity-slice-top: 24; -unity-slice-bottom: 24; }
+.ds-party { bottom: 18px; left: 478px; right: 478px; height: 180px; flex-direction: row; justify-content: center; }
+.ds-hero { flex-direction: column; width: 188px; margin: 0 2px; align-items: stretch; }
+.ds-hero .ds-portrait { width: 76px; height: 76px; align-self: center; }
+.ds-hero__body { margin-left: 0; margin-top: 2px; }
+.ds-hero__spec { display: none; }
+.ds-hero__role { display: none; }
+.ds-hero__head { justify-content: center; }
+.ds-hero .ds-bar.hp { height: 14px; }
+.ds-lord { right: 14px; bottom: 14px; width: 450px; height: 186px; padding: 14px 18px 10px 18px; }
+.ds-lord .ds-title { font-size: 15px; margin: 0; }
+.ds-lord .ds-line { font-size: 12px; }
+.ds-lord .ds-muted { display: none; }
+.ds-lord .ds-hint { display: none; }
+.ds-lord .ds-actions { margin-top: 3px; }
+.ds-lord .ds-toggle { margin-top: 1px; }
+.ds-chronicle { left: 14px; bottom: 14px; width: 450px; height: 186px; padding: 14px 18px 10px 18px; }
+.ds-world { right: 14px; top: 110px; width: 400px; }
+.ds-talk { left: 478px; bottom: 226px; }
+.ds-tooltip { width: 330px; }
+.ds-help { left: 14px; top: 10px; }

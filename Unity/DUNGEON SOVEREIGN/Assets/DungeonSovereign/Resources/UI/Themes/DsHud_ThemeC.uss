@@ -1,0 +1,31 @@
+/* Theme C · "Żelazna szyna": thin riveted iron rail, compact portraits, slim boss bar (Atlas 01_expedition V02/V05 direction).
+   Original procedural frames (tools/ui/gen_hud_frames.py) - TECHNICAL PLACEHOLDER, ART REVIEW REQUIRED (PD-003). */
+.ds-root { --text: rgb(214,218,222); --title: rgb(232,226,212); --muted: rgb(150,156,162); --accent: rgb(196,110,60); --portrait-radius: 2px; font-size: 13px; }
+.ds-panel { background-image: resource("UI/Themes/C/panel"); -unity-slice-left: 14; -unity-slice-right: 14; -unity-slice-top: 14; -unity-slice-bottom: 14; padding: 12px 14px 10px 14px; }
+.ds-bar__frame { background-image: resource("UI/Themes/C/bar"); -unity-slice-left: 3; -unity-slice-right: 3; -unity-slice-top: 3; -unity-slice-bottom: 3; }
+.ds-portrait__frame { background-image: resource("UI/Themes/C/portrait"); }
+
+.ds-rail { display: flex; left: 0; right: 0; bottom: 0; height: 96px; background-image: resource("UI/Themes/C/console");
+    -unity-slice-left: 12; -unity-slice-right: 12; -unity-slice-top: 12; -unity-slice-bottom: 12; }
+.ds-party { bottom: 10px; left: 50%; translate: -50% 0; flex-direction: row; }
+.ds-hero { width: 218px; margin: 0 3px; }
+.ds-hero .ds-portrait { width: 64px; height: 64px; }
+.ds-portrait__image { left: 5px; top: 5px; right: 5px; bottom: 5px; }
+.ds-hero__spec { display: none; }
+.ds-hero__role { display: none; }
+.ds-hero .ds-bar.hp { height: 13px; }
+.ds-hero .ds-status-row { min-height: 0; }
+.ds-top { top: 6px; }
+.ds-boss { width: 900px; padding: 8px 14px 8px 14px; }
+.ds-boss__title { font-size: 15px; }
+.ds-boss .hp-boss { height: 14px; }
+.ds-boss .hp-boss .ds-bar__label { font-size: 11px; }
+.ds-lord { right: 10px; bottom: 104px; width: 300px; }
+.ds-lord .ds-muted { display: none; }
+.ds-lord .ds-hint { display: none; }
+.ds-chronicle { left: 10px; bottom: 104px; width: 420px; height: 128px; }
+.ds-world { right: 10px; top: 120px; width: 380px; }
+.ds-talk { right: 330px; bottom: 104px; }
+.ds-talk__box { width: 480px; min-height: 100px; }
+.ds-portrait--large { width: 132px; height: 132px; }
+.ds-help { left: 10px; top: 8px; }

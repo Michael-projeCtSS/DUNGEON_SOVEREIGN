@@ -2951,6 +2951,26 @@
       "output": "narzędzia (kod własny)",
       "license": "kod własny projektu",
       "note": "Opis etapów: docs/CHARACTER_GEOMETRY_STANDARD.md, sekcja Character Factory V2."
+    },
+    {
+      "id": "U09-UI-HUD-FRAMES",
+      "version": 1,
+      "status": "technical_placeholder",
+      "approved": false,
+      "source": "tools/ui/gen_hud_frames.py (proceduralna grafika własna, PIL; bez zewnętrznych assetów i cudzych ornamentów)",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI/Themes/{A,B,C}/{panel,console,portrait,bar}.png",
+      "license": "własna praca projektu",
+      "note": "CP030 UI-02/UI-06: ramki 9-slice trzech kierunków HUD (A Konsola, B Złocone karty, C Żelazna szyna). ART REVIEW REQUIRED (PD-003); produkcyjne ręcznie malowane ramki po wyborze kierunku przez właściciela."
+    },
+    {
+      "id": "U09-VOICE-NECROPOLIS-LINES",
+      "version": 1,
+      "status": "art_review_required",
+      "approved": false,
+      "source": "Teksty: art/source/dialogue/DS_orthan_pack_v2.json (DS2_*), reports/U08/data/voices_catalog.json (R-DWARF-MALE, L-EXILED-HUNTER); klipy lokalne TTS (U07/U08) w gitignorowanym Audio/Voice/Local",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/Voice/necropolis_lines.json + VB_Necropolis.asset",
+      "license": "teksty własne; głosy lokalny Qwen3-TTS (Apache-2.0) / Chatterbox (MIT), bez klonowania głosów aktorów",
+      "note": "CP030 AUD-01/AUD-02. Odsłuch właściciela NOT RUN (PD-007); klipy nie trafiają do Git."
     }
   ]
 }

@@ -1,0 +1,143 @@
+/* CP030 UI-02 · DS HUD design system: structure, semantic colours and states shared by every theme.
+   A theme (Themes/DsHud_Theme<X>.uss) sets the variables, frame textures and positions only. */
+.ds-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; color: var(--text); font-size: 15px; }
+.ds-hud, .ds-nameplates { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ds-console, .ds-rail { position: absolute; display: none; }
+.ds-top { position: absolute; top: 10px; left: 50%; translate: -50% 0; align-items: center; }
+.ds-party, .ds-lord, .ds-chronicle, .ds-world, .ds-talk, .ds-tooltip { position: absolute; }
+
+/* panels: 9-slice frame from the theme */
+.ds-panel { padding: 18px 20px 16px 20px; }   /* frame image + slices come from the theme */
+.ds-title { font-size: 18px; -unity-font-style: bold; color: var(--title); text-shadow: 1px 1px 2px rgba(0,0,0,0.95); margin-bottom: 2px; }
+.ds-line { font-size: 14px; color: var(--text); text-shadow: 1px 1px 1px rgba(0,0,0,0.9); margin: 0; padding: 0; }
+.ds-muted { color: var(--muted); }
+.ds-hint { font-size: 12px; color: var(--muted); -unity-font-style: italic; }
+.ds-row { flex-direction: row; justify-content: space-between; align-items: center; }
+.ds-souls { color: var(--accent); -unity-font-style: bold; }
+
+/* bars */
+.ds-bar { height: 16px; margin-top: 2px; flex-shrink: 0; }
+.ds-bar__back { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(8,8,10,0.85); }
+.ds-bar__fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background-color: rgb(70,170,80); transition-property: width; transition-duration: 0.12s; }
+.ds-bar__marks { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ds-bar__mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background-color: rgba(255,240,200,0.85); }
+.ds-bar__frame { position: absolute; left: -2px; top: -2px; right: -2px; bottom: -2px; -unity-slice-left: 4; -unity-slice-right: 4; -unity-slice-top: 4; -unity-slice-bottom: 4; }
+.ds-bar__label { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-text-align: middle-center; font-size: 11px;
+    color: rgb(245,240,228); text-shadow: 1px 1px 1px rgba(0,0,0,1); padding: 0; margin: 0; }
+.hp .ds-bar__fill { background-color: rgb(64,168,74); }
+.hp-foe .ds-bar__fill { background-color: rgb(186,70,52); }
+.hp-boss .ds-bar__fill { background-color: rgb(168,32,40); }
+.res-mana .ds-bar__fill { background-color: rgb(58,110,214); }
+.res-rage .ds-bar__fill { background-color: rgb(196,48,40); }
+.res-energy .ds-bar__fill { background-color: rgb(222,196,64); }
+.res-focus .ds-bar__fill { background-color: rgb(214,128,50); }
+.cast .ds-bar__fill { background-color: rgb(226,168,60); }
+.cast.cast-locked .ds-bar__fill { background-color: rgb(128,118,138); }
+.rep .ds-bar__fill { background-color: rgb(150,108,210); }
+.hp-boss { height: 24px; }
+.hp-boss .ds-bar__label { font-size: 14px; -unity-font-style: bold; }
+
+/* portraits */
+.ds-portrait { width: 84px; height: 84px; flex-shrink: 0; }
+.ds-portrait__image { position: absolute; left: 6px; top: 6px; right: 6px; bottom: 6px; background-color: rgb(16,15,20);
+    -unity-background-scale-mode: scale-and-crop; border-top-left-radius: var(--portrait-radius); border-top-right-radius: var(--portrait-radius);
+    border-bottom-left-radius: var(--portrait-radius); border-bottom-right-radius: var(--portrait-radius); }
+.ds-portrait__fallback { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-text-align: middle-center; font-size: 22px;
+    -unity-font-style: bold; color: rgba(230,215,180,0.35); }
+.ds-portrait__frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ds-portrait--large { width: 168px; height: 168px; }
+.ds-cooldown { position: absolute; left: 6px; top: 6px; right: 6px; bottom: 6px; overflow: hidden; border-top-left-radius: var(--portrait-radius);
+    border-top-right-radius: var(--portrait-radius); border-bottom-left-radius: var(--portrait-radius); border-bottom-right-radius: var(--portrait-radius); }
+.ds-cooldown__veil { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background-color: rgba(4,4,10,0.62);
+    border-top-width: 2px; border-top-color: rgba(255,226,150,0.85); }
+.ds-cooldown.is-idle .ds-cooldown__veil { display: none; }
+.ds-cooldown__text { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-text-align: middle-center; font-size: 15px;
+    -unity-font-style: bold; color: rgb(255,236,190); text-shadow: 1px 1px 2px rgba(0,0,0,1); }
+
+/* hero cards and states */
+.ds-hero { flex-direction: row; align-items: center; }
+.ds-hero__body { flex-grow: 1; margin-left: 6px; }
+.ds-hero__head { flex-direction: row; justify-content: space-between; align-items: center; }
+.ds-hero__name { font-size: 15px; -unity-font-style: bold; color: var(--title); text-shadow: 1px 1px 2px rgba(0,0,0,0.95); padding: 0; margin: 0; }
+.ds-hero__role { font-size: 10px; color: var(--muted); letter-spacing: 1px; padding: 0; margin: 0; }
+.ds-hero__spec { font-size: 12px; color: var(--muted); padding: 0; margin: 0; }
+.ds-hero .res-mana, .ds-hero .res-rage, .ds-hero .res-energy, .ds-hero .res-focus { height: 8px; }
+.ds-hero .cast { height: 12px; }
+.ds-hero:hover .ds-hero__name { color: rgb(255,246,214); }
+.ds-hero.is-selected .ds-portrait__frame { -unity-background-image-tint-color: rgb(255,236,150); }
+.ds-hero.is-speaking .ds-portrait__image { background-color: rgb(46,40,24); }
+.ds-hero.is-target .ds-portrait__frame { -unity-background-image-tint-color: rgb(255,120,100); }
+.ds-hero.is-dead { opacity: 0.55; }
+.ds-hero.is-dead .ds-portrait__image { -unity-background-image-tint-color: rgb(90,90,90); }
+.cls-warrior .ds-hero__name { color: rgb(214,170,120); }
+.cls-priest .ds-hero__name { color: rgb(236,236,236); }
+.cls-rogue .ds-hero__name { color: rgb(240,224,110); }
+.cls-hunter .ds-hero__name { color: rgb(160,206,110); }
+.cls-mage .ds-hero__name { color: rgb(120,196,236); }
+
+.ds-status-row { flex-direction: row; flex-wrap: wrap; margin-top: 2px; min-height: 16px; }
+.ds-chip { font-size: 10px; padding: 0 4px; margin: 0 3px 2px 0; border-radius: 3px; color: rgb(20,16,10); background-color: rgb(200,190,170); -unity-font-style: bold; }
+.ds-chip.is-stun { background-color: rgb(236,206,80); }
+.ds-chip.is-dodge { background-color: rgb(96,206,190); }
+.ds-chip.is-curse { background-color: rgb(170,110,226); }
+.ds-chip.is-wall { background-color: rgb(140,170,210); }
+.ds-chip.is-power { background-color: rgb(240,150,70); }
+.ds-chip.is-target { background-color: rgb(220,70,60); color: rgb(255,240,230); }
+
+/* boss */
+.ds-boss { width: 660px; align-items: stretch; }
+.ds-boss__title { font-size: 18px; -unity-font-style: bold; color: var(--title); -unity-text-align: middle-center; text-shadow: 1px 1px 2px rgba(0,0,0,1); }
+.ds-boss__sub { font-size: 12px; color: var(--muted); -unity-text-align: middle-center; }
+.ds-boss__sub.is-enraged { color: rgb(255,110,80); -unity-font-style: bold; }
+.ds-boss .cast { height: 18px; margin-top: 4px; }
+.ds-foes { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 900px; margin-top: 6px; }
+.ds-foe { width: 150px; margin: 0 4px 4px 4px; background-color: rgba(10,9,12,0.7); padding: 2px 4px; border-radius: 3px; }
+.ds-foe__name { font-size: 11px; color: var(--text); padding: 0; margin: 0; }
+.ds-foe .ds-bar { height: 8px; }
+.ds-foe.is-elite .ds-foe__name { color: rgb(240,200,110); }
+.ds-foe.is-dead { opacity: 0.35; }
+
+/* lord */
+.ds-will { margin-top: 3px; }
+.ds-pips { flex-direction: row; }
+.ds-pip { width: 14px; height: 14px; margin-left: 4px; border-radius: 7px; background-color: rgba(60,50,70,0.9); border-width: 1px; border-color: rgba(0,0,0,0.8); }
+.ds-pip.is-on { background-color: rgb(170,120,240); }
+.ds-actions { flex-direction: row; justify-content: space-between; margin-top: 6px; }
+.ds-action { flex-grow: 1; margin: 0 2px; padding: 3px 2px; background-color: rgba(30,24,36,0.92); border-width: 1px; border-color: var(--accent);
+    border-radius: 3px; align-items: center; }
+.ds-action:hover { background-color: rgba(70,52,86,0.95); }
+.ds-action:active { background-color: rgba(110,80,140,1); }
+.ds-action:disabled { opacity: 0.45; }
+.ds-action__title { font-size: 13px; -unity-font-style: bold; color: var(--title); padding: 0; margin: 0; }
+.ds-action__sub { font-size: 10px; color: var(--muted); padding: 0; margin: 0; }
+.ds-toggle { margin-top: 4px; }
+.ds-toggle Label { font-size: 12px; color: var(--text); }
+
+/* chronicle */
+.ds-tabs { flex-direction: row; margin-bottom: 3px; }
+.ds-tab { font-size: 12px; margin: 0 4px 0 0; padding: 1px 8px; background-color: rgba(20,18,22,0.9); color: var(--muted); border-width: 1px;
+    border-color: rgba(0,0,0,0.7); border-radius: 3px; }
+.ds-tab.is-on { color: var(--title); border-color: var(--accent); -unity-font-style: bold; }
+.ds-chronicle__line { font-size: 12px; color: var(--text); padding: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* talking head (AUD-02): fades, never blocks input */
+.ds-talk { flex-direction: row; align-items: center; transition-property: opacity, translate; transition-duration: 0.25s, 0.25s; opacity: 1; }
+.ds-talk.is-hidden { opacity: 0; translate: 0 12px; }
+.ds-talk__box { width: 560px; min-height: 120px; margin-left: -10px; justify-content: center; }
+.ds-talk__speaker { font-size: 18px; -unity-font-style: bold; color: var(--title); text-shadow: 1px 1px 2px rgba(0,0,0,1); }
+.ds-talk__text { font-size: 17px; color: rgb(240,234,220); white-space: normal; -unity-font-style: italic; text-shadow: 1px 1px 2px rgba(0,0,0,1); margin-top: 2px; }
+.ds-talk__progress { height: 3px; margin-top: 8px; background-color: rgba(0,0,0,0.6); }
+.ds-talk__progress-fill { height: 3px; width: 0; background-color: var(--accent); }
+.ds-talk__wave { position: absolute; right: 18px; top: 14px; width: 30px; height: 4px; background-color: var(--accent); opacity: 0.8; }
+
+/* tooltip, nameplates, help */
+.ds-tooltip { width: 340px; display: none; }
+.ds-nameplates .ds-plate { position: absolute; width: 64px; translate: -50% -100%; }
+.ds-plate .ds-bar { height: 6px; margin: 0; }
+.ds-plate .ds-bar__label { display: none; }
+.ds-plate .ds-bar__frame { left: -1px; top: -1px; right: -1px; bottom: -1px; }
+.ds-plate.is-boss { width: 130px; }
+.ds-plate.is-boss .ds-bar { height: 9px; }
+.ds-plate.is-selected .ds-bar__back { background-color: rgba(255,230,140,0.6); }
+.ds-help { position: absolute; font-size: 12px; color: rgba(225,215,195,0.75); text-shadow: 1px 1px 1px rgba(0,0,0,1); }
+.ds-theme-tag { position: absolute; right: 14px; top: 10px; font-size: 12px; color: rgba(225,215,195,0.6); }
