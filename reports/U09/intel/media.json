@@ -1613,5 +1613,40 @@
   "title": "CP031 · Audyt ról przed/po",
   "note": "[Claude] U09CombatAudit, 12 wypraw × 4 trudności",
   "cp": "CP031"
+ },
+ {
+  "file": "reports/U09/review/cp032/CP032_DEATH_KING_1x_1080p.mp4",
+  "cat": "gameplay",
+  "title": "CP032 · Król Śmierci 1× – światło walki, kadr, przerwania",
+  "note": "[Claude] 172 s, 1×, zwycięstwo; wersja publiczna z głosem, bez SFX (licencja)",
+  "cp": "CP032"
+ },
+ {
+  "file": "reports/U09/review/cp032/CP032_VS_CP031_DEATH_KING.jpg",
+  "cat": "comparisons",
+  "title": "CP032 vs CP031 · te same sekundy walki",
+  "note": "[Claude] 2 / 41 / 92 / 122 s",
+  "cp": "CP032"
+ },
+ {
+  "file": "reports/U09/review/cp032/CP032_THRONE_LIGHT_BEFORE_AFTER.jpg",
+  "cat": "environment",
+  "title": "CP032 · Sala tronowa – światło przed/po",
+  "note": "[Claude] ta sama kamera, jasność 0,058 → 0,174",
+  "cp": "CP032"
+ },
+ {
+  "file": "reports/U09/review/cp032/CP032_VFX_KIT_STAGED_1x_1080p.mp4",
+  "cat": "gameplay",
+  "title": "CP032 · VFX zestawu bossa i healera (inscenizacja)",
+  "note": "[Claude] włócznia ×2, Pancerz wiary, Modlitwa skupienia w prawdziwej walce",
+  "cp": "CP032"
+ },
+ {
+  "file": "reports/U09/review/cp032/CP032_VFX_KIT_STAGED_SEQUENCE.jpg",
+  "cat": "gameplay",
+  "title": "CP032 · Sekwencja VFX (inscenizacja)",
+  "note": "[Claude] 0,7 / 1,3 / 2,5 / 3,3 / 5 / 7,2 s",
+  "cp": "CP032"
  }
 ]

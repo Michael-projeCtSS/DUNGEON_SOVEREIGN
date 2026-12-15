@@ -1,0 +1,17 @@
+# U09 CP032 · ekonomia Władcy (scenariusz U09WorldTests, 18 dni) · tools/unity/u09/U09EcoTune.cs
+# 2 światy (seedy 3, 11) — model przerwań CP032:
+balanced visits 42 (27/15/0) souls 478 deaths 43 | passive visits 14 souls 530 | killer visits 10 souls -299  (FAIL: balanced < passive)
+# 2 światy, reakcja ×0,65: balanced 805 < passive 969; reakcja ×0,8: 1122 > 949; reakcja 0: 1345 > 899; Normal cast ×1,25: 573 < 715 (szum próby)
+# 8 światów (seedy 10..59):
+normalCast 1 reaction 1 days 18
+balanced  seeds 8 visits 159 (N/H/M 101/57/1) souls 3287 deaths 352
+passive   seeds 8 visits 71 (N/H/M 66/5/0) souls 2649 deaths 85
+killer    seeds 8 visits 35 (N/H/M 35/0/0) souls -977 deaths 31
+normalCast 1 reaction 0 days 18
+balanced  seeds 8 visits 138 (N/H/M 87/48/3) souls 2832 deaths 303
+passive   seeds 8 visits 56 (N/H/M 51/5/0) souls 2739 deaths 138
+killer    seeds 8 visits 46 (N/H/M 42/4/0) souls -523 deaths 35
+# 4 światy (seedy 10, 17, 24, 31) – zestaw używany przez test od CP032:
+balanced  seeds 4 visits 74 (N/H/M 48/25/1) souls 1494 deaths 161
+passive   seeds 4 visits 28 (N/H/M 28/0/0) souls 1264 deaths 49
+killer    seeds 4 visits 18 (N/H/M 18/0/0) souls -454 deaths 16

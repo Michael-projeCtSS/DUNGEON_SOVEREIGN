@@ -1,94 +1,101 @@
 {
- "checkpoint": "CP031",
- "previous": "CP030",
+ "checkpoint": "CP032",
+ "previous": "CP031",
  "date": "2026-12-15",
- "title": "Trzech agentów w jednym studiu i prawdziwe role w walce: boss nie stoi i nie da się go kitować, healer zarządza maną, M+ grywalne",
- "goal": "GD-2026-12-15-003-A: integracja pracy Groka (OPS), infrastruktura koordynacji trzech agentów i zakładki agentów w Mr. Mak; potem rozgrywka vertical slice – zmierzyć zachowanie tanka, healera, melee i ranged w prawdziwej symulacji, naprawić to, co pomiar pokazał, utrzymać model N/H/M + osobną warstwę Mythic+.",
+ "title": "Scalenie pracy Groka, bezpieczeństwo MCP, prawdziwe przerwania, dźwięk walki, światło sali tronowej, kadr nad HUD i efekty zestawu bossa i healera",
+ "goal": "U09-CP032 + RESUME: kontrolowane scalenie integration/ops-cleanup-001, izolacja MCP (Cursor bez Meshy/Unity/Blender, Codex na własny projekt), źródło raportów Groka w Mr. Mak; potem rozgrywka: realistyczne przerwania, wyjaśnienie rozbieżności Mythic, SfxDirector na prawdziwych zdarzeniach walki, światło sali tronowej, kadr kamery, VFX Kościanej włóczni, Pancerza wiary i Modlitwy skupienia.",
  "highlights": [
-  "[Claude] Audyt walki zamiast deklaracji: nowy U09CombatAudit puszcza cały vertical slice na arenie (12 wypraw × Normal/Heroic/Mythic/M+4) i mierzy role: kogo bije wróg, czy łotrzyk stoi za plecami, dystans strzelców, czas healera bez many, przerwania, śmierci i ich przyczyny.",
-  "[Claude] Pomiar znalazł prawdziwy błąd: gdy cel był poza zasięgiem ciosu, boss przerywał sprawdzanie WSZYSTKICH zdolności – po śmierci tanka stał bezczynnie, a łowca z kapłanem kitowali go do limitu czasu (43 walki zakończone limitem czasu). Teraz boss używa stożków, nov i przywołań w pościgu, a po 2,5 s poza zasięgiem rzuca Kościaną włócznią: 0 walk na limit czasu.",
-  "[Claude] Healer jak w MMO: oszczędza manę poniżej 45% (tank pierwszy, bez dobijania do pełna), Pancerz wiary na tanka w kłopotach (zewnętrzny defensyw), Modlitwa skupienia w spokojnej chwili. Czas bez many spadł z 26–31% do 4–10% walki. Leczenie rośnie z ekwipunkiem healera jak moc każdego bohatera (wcześniej było stałe – dlatego Mythic+ był nie do przejścia).",
-  "[Claude] Balans przemierzony na obu poziomach symulacji i w ekonomii: drabina N/H/M z CP028 trzyma (nowicjusz Normal ~90%, weteran zawsze; Mythic wymaga umiejętności), M+4 przy zalecanym ekwipunku z 0% do 83% ukończeń, aktywny plan Władcy nadal zarabia więcej niż bierny i rzeźnik.",
-  "[Claude] Walka z Królem Śmierci nagrana w grze 1× (167 s, wygrana w 2. próbie) z dziennikiem zdarzeń tej samej walki: Modlitwa skupienia w 72 i 148 s, przerwania Wskrzeszenia poległych, prowokacje tanka.",
-  "[Claude] OPS: praca Groka (ops/cleanup-001) przejrzana i zintegrowana na osobnej gałęzi integration/ops-cleanup-001 (cce086d) – poprawione prywatne ścieżki w 21 plikach, sprzeczna reguła Cursora, instalator, kolor SUP; scalenie z main czeka na Twoją zgodę.",
-  "[Claude] Mr. Mak: stały pasek 9 zakładek (Przegląd · CLAUDE · CODEX · GROK · PRODUCTION · GDD · DECISIONS · BACKLOG · ARCHIWUM), 16 starych kart sprintów w ARCHIWUM (nic nie usunięte), wspólny kontrakt raportu i skill ds-agent-reporting dla trzech agentów, blokada przed równoczesnym zapisem.",
-  "[Claude] Kontrakt zdarzeń audio dla Groka (AUDIO_EVENTS_CONTRACT.md): mapa zdarzeń walki na klucze SFX w istniejącej architekturze (SfxDirector jak VoiceDirector), formaty, limity, lista pierwszej partii."
+  "[Claude] Przerwania jak u graczy: przydział jednego przerywającego, czas reakcji 0,5–2,2 s zależny od doświadczenia, własny cast, podzielona uwaga, prawdziwe cooldowny (kopnięcie 15 s, kontrzaklęcie 24 s, uciszenie 20 s), oszczędzanie ostatniego przerwania, rezerwowy kopiący przy słabej koordynacji, nieprzerywalne casty bossa w szale. Skuteczność: nowicjusze 67–86%, domyślni 88–93%, weterani 96–100% (było 98–100% dla wszystkich).",
+  "[Claude] Parzystość poziomów wyjaśniona: stare „Mythic 100% vs 58%” to wyprawa z 3 próbami i 12 seedami; pierwsza próba na 120 seedach daje zgodność wrogów, Kręgu i Pana Kości w ±2 pp; Król Śmierci leży na krawędzi many healera, więc małe różnice dtps przestawiają wynik (H15 10% vs 43%, M23 66% vs 43% – otwarte).",
+  "[Claude] Ekonomia Władcy po zmianie przerwań: test na 2 światach przewrócił się przez szum (zrównoważony 478 vs pasywny 530); pomiar 8 światów potwierdza zasadę z zapasem (3287 > 2649 > −977 dusz, odwiedziny 159 > 71 > 35) – test korzysta teraz z 4 światów (1494 > 1264 > −454) zamiast strojenia ekonomii pod dwa seedy.",
+  "[Claude] Dźwięk walki w grze: SfxDirector na prawdziwych zdarzeniach CombatSim – 1694 efektów w 172 s walki z Królem Śmierci (20 kluczy: zamachy, trafienia w kość, bloki, kroki, rzucanie, leczenie, przerwania, prowokacja, śmierć bossa); budżet 32 głosów, 0 odrzuceń z braku głosów. Bramka techniczna 57/58 PASS.",
+  "[Claude] Sala tronowa: ambient cieplejszy i jaśniejszy oraz światła walki (klucz areny + 8 dusznych ogni) włączane z przenikaniem na czas walki – średnia jasność kadru 0,058 → 0,174 tą samą kamerą.",
+  "[Claude] Kadr: kamera trzyma drużynę między paskiem HUD a ramką bossa (pas bezpieczny 27–86% wysokości) i nie daje się ściągnąć falom przywołanych szkieletów – bohater w pasie HUD tylko w 2,7% klatek walki.",
+  "[Claude] VFX: Kościana włócznia (pocisk kości ze smugą, błysk i odłamki), Pancerz wiary (złota osłona na tanku przez 5 s), Modlitwa skupienia (niebieski filar z iskrami i błysk many) – z prawdziwych zdarzeń walki.",
+  "[Claude] OPS: scalenie pracy Groka (0c40326), Mr. Mak GROK czyta DS_AUDIO_FACTORY, raport techniczny w stronach Codexa, plan bezpiecznej synchronizacji klonów, kontrakt audio v1.1 z decyzjami DURATION_EXCEPTIONS."
  ],
  "done": [
-  "[Claude] CombatSim: BossAbility nie kończy się na zdolności wręcz poza zasięgiem; Kościana włócznia bossa (anty-kiting, wymaga linii wzroku); Combatant.reachLostAt",
-  "[Claude] CombatSim: healer – próg oszczędzania many, priorytet tanka, Pancerz wiary (cd 40 s), Modlitwa skupienia (+40 many, cd 75 s), HealScale = moc/moc bazowa",
-  "[Claude] CombatTuning: mobHp 1,15 · mobPower 1,1 · bossHp 1,8 · bossPower 1,25 · simplifiedUptime 1,0 · heroicPower 1,26 · mythicPower 1,58 · keyPower 0,06 (LordPlan czyta je z CombatTuning)",
-  "[Claude] Testy: U09RoleCombatTests (5) – kiting, zdolności bez tanka, Pancerz/Modlitwa, skalowanie leczenia, klucz +4 do przejścia",
-  "[Claude] Narzędzia: tools/unity/u09/U09CombatAudit.cs, U09MPlusProbe.cs, U09EcoProbe.cs, U09FightLog.cs; U09Balance MatrixTagged/AgreementTagged/ProbeProfiles (dowody CP028 nienadpisane)",
-  "[Claude] OPS (2d4b317): tools/mrmak_agents.py, tools/mrmak_sources.json, docs/ops/AGENT_REPORT_CONTRACT.md, AGENT_WORKSPACES.md, path_ownership.json, INTEGRATION_QUEUE.md, tools/ops/check_branch_scope.py i check_mcp_isolation.py, gpu_guard status/hold, skill ds-agent-reporting",
-  "[Claude] docs/production/contracts/AUDIO_EVENTS_CONTRACT.md; .gitignore dla audio/factory i Sfx/Local",
-  "[Claude] Graf: COM-03, COM-05, COM-07, COM-08, ECO-02 z CP031, commitem i dowodami (PARTIAL – bramki atlasu nie w pełni domknięte)"
+  "[Claude] CombatSim: AssignInterrupt / ResolveInterrupts / InterruptDelay, liczniki landed/late/wasted/fumbled/held/none-ready/uninterruptible; usunięty stary blok przerwań w DpsTick",
+  "[Claude] Testy: U09InterruptTests (4), U09SfxDirectorTests (2)",
+  "[Claude] Audio: SfxDirectorCore/SfxDirector/SfxBank, Resources/Audio/SFX_Necropolis (28 kluczy, 57 klipów lokalnych), tools/audio/sfx_gate.py, sfx_bank_map.json, mux_sfx_timeline.py",
+  "[Claude] Widok: CombatVfx, CombatLighting, NecropolisDirector (pas bezpieczny kamery, rejestracja SFX/VFX/światła), ambient Sali Tronowej w scenie",
+  "[Claude] Narzędzia dowodowe: U09Parity, U09Cp032Rec, U09VfxShowcase, U09ThroneLight, U09SfxBank",
+  "[Claude] OPS: merge 0c40326, 3a91288 (Mr. Mak GROK, linki raportu Codexa, SYNC_PLAN_CP032), izolacja MCP (OK), kontrakt AUDIO_EVENTS v1.1",
+  "[Claude] U09WorldTests.TheEconomyRewards… na 4 światach; CombatTuning.normalCast / reactionScale (sondy, domyślnie 1); U09EcoTune; reports/U09/data/economy_probe_cp032.txt"
  ],
  "new_media": [
-  "CP031_DEATH_KING_ROLES_1x_1080p.mp4 – walka z Królem Śmierci, 167 s, tempo 1×, bez cięć (próba 2, zwycięstwo)",
-  "CP031_DEATH_KING_ROLES_SEQUENCE.jpg – 2 / 41 / 73 / 122 / 150 / 166 s",
-  "CP031_COMBAT_AUDIT_BEFORE_AFTER.png – limit czasu, mana healera, ukończenia: przed/po"
+  "CP032_DEATH_KING_1x_1080p.mp4 – walka z Królem Śmierci, 172 s, 1×, bez cięć, światło walki, nowy kadr, wersja publiczna z głosem (bez SFX – licencja)",
+  "CP032_VS_CP031_DEATH_KING.jpg – te same sekundy walki: CP031 | CP032",
+  "CP032_THRONE_LIGHT_BEFORE_AFTER.jpg – ta sama kamera, przed/po",
+  "CP032_VFX_KIT_STAGED_1x_1080p.mp4 + CP032_VFX_KIT_STAGED_SEQUENCE.jpg – inscenizacja: zdarzenia zestawu wstrzyknięte w prawdziwą walkę"
  ],
  "fixed": [
-  "Boss bezczynny poza zasięgiem ciosu (wszystkie zdolności blokowane przez pierwszą zdolność wręcz)",
-  "Nieskończony kiting bossa przez szybszych bohaterów – walki kończyły się limitem czasu",
-  "Healer bez many przez ~30% walki; leczenie nieskalujące się z ekwipunkiem (Mythic+ 0%)",
-  "Poziom uproszczony zakładał, że boss marnuje 15% czasu – po naprawie poziomy znów zgodne"
+  "Przerwania 98–100% skuteczne niezależnie od drużyny – teraz zależą od reakcji, cooldownów, przydziału i koordynacji",
+  "Sala tronowa bardzo ciemna w walce (światła walki istniały w scenie, ale nie były nigdy włączane)",
+  "Kamera ściągana falami przywołań – drużyna pod HUD",
+  "Kościana włócznia, Pancerz wiary, Modlitwa skupienia bez efektu wizualnego",
+  "Walka bez dźwięku efektów",
+  "Test ekonomii Władcy zależny od dwóch seedów (wynik przypadkowy) – teraz 4 światy"
  ],
  "temporary": [
-  "Kościana włócznia nie ma jeszcze własnej animacji ani VFX – boss wykonuje zwykły ruch ataku",
-  "Pancerz wiary i Modlitwa skupienia widoczne w dzienniku walki, bez efektu wizualnego",
-  "Talking Head i głosy nadal placeholder TTS (odsłuch NOT RUN)"
+  "SFX z fabryki Groka mają licencję INTERNAL_PROTOTYPE_ONLY: działają lokalnie, publiczny film bez SFX; wersja z SFX lokalnie do odsłuchu właściciela",
+  "VFX proceduralne (siatki URP Unlit + cząstki) – TECHNICAL PLACEHOLDER do odbioru artystycznego",
+  "Złota osłona Pancerza wiary nadal mocno świeci w bloomie (krycie obniżone 0,32 → 0,12)"
  ],
  "new_problems": [
-  "Przerwania są prawie zawsze skuteczne (98–100% castów) – za łatwe; potrzebny czas reakcji i rotacja przerwań (COM-03/COM-04)",
-  "Mythic na poziomie szczegółowym łatwiejszy niż uproszczony dla drużyny regularnej (100% vs 58%, 12 seedów)",
-  "Sala tronowa nadal bardzo ciemna; w 122 s kamera trzyma bossa i drużyna znika pod HUD (OPS-04/ENV, UI-04)",
-  "Izolacja MCP: Codex wskazuje projekt Unity Claude'a; Cursor ma Unity MCP Claude'a i Meshy MCP z kluczem zapisanym jawnym tekstem w swojej konfiguracji (wartość nie została nigdzie powielona) – zalecana rotacja klucza i usunięcie Meshy z Cursora",
-  "Brak cennika claude-fable-5-2 i gpt-6.3-astra – NOT AVAILABLE"
+  "Król Śmierci: parzystość poziomów H15 (10% vs 43%) i M23 (66% vs 43%) – walka na krawędzi many healera; poziom uproszczony ma więcej śmierci od ciosów bossa, mniej od mechanik",
+  "M+4 domyślne ukończenia 10/12 → 8/12 po realistycznych przerwaniach (do decyzji: strojenie czy akceptacja)",
+  "W walce z nagrania nie padła Kościana włócznia ani Pancerz wiary (boss w zasięgu, tank > 45%) – dowód VFX z inscenizacji",
+  "AUDIO-CP018 Groka bez pola commits (kontrakt raportu)"
  ],
  "regressions": [],
  "owner_decisions": [
-  "Zgoda na scalenie integration/ops-cleanup-001 (cce086d, praca Groka po przeglądzie) z main",
-  "Rotacja klucza Meshy z konfiguracji Cursora i usunięcie Meshy MCP z Cursora (rola Groka nie obejmuje Meshy)",
-  "PD-003: kierunek HUD A / B / C; PD-007: odsłuch głosów; czcionka fantasy; PD-004/005/006 (otwarte)",
-  "ACCEPT_ART należy wyłącznie do właściciela"
+  "Zatwierdzone: scalenie integration/ops-cleanup-001 (0c40326), usunięcie Meshy/Unity/Blender MCP z Cursora (do przywrócenia), izolacja Unity MCP Codexa",
+  "Otwarte: rotacja klucza Meshy (właściciel), odsłuch SFX i głosów (PD-007), licencja SFX do publikacji, PD-003 kierunek HUD, ACCEPT_ART dla VFX i światła"
  ],
  "next": [
-  "[Claude] Przerwania z czasem reakcji i rotacją (COM-03/COM-04), aggro reset jako test, COM-01 kontrakt zdarzeń walki",
-  "[Claude] AUD-07 SfxDirector V1 po scaleniu gałęzi integracyjnej – odbiór pierwszej partii SFX od Groka",
-  "[Claude] Światło sali tronowej i kadr kamery w walce (OPS-04/ENV-02, UI-04)",
-  "[Codex] CF-01 naprawa trollki (ubiór), CF-02 portret; synchronizacja z main wg AGENT_WORKSPACES.md",
-  "[Grok] Pierwsza partia SFX wg AUDIO_EVENTS_CONTRACT.md (po scaleniu)"
+  "[Claude] Strojenie Króla Śmierci pod parzystość (mana healera / dtps) i decyzja M+4; COM-01 kontrakt zdarzeń walki",
+  "[Claude] Animacja ataku włóczni i rzucania modlitwy (COM-02) + dźwięk telegrafu po dostawie Groka",
+  "[Grok] AUD-08 partia 2: telegraf, stingery, faza/szał, przywołanie, kroki kości, flesh/arrow impact, krótszy bone_spear.hit, pętla tronu",
+  "[Codex] synchronizacja klonu wg docs/ops/SYNC_PLAN_CP032.md"
  ],
- "cost_note": "CP031 ≈ 87,80 PLN hipotetycznej wartości tokenów Claude (2972,19 − 2884,39); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (Claude); cennik claude-fable-5-2 i gpt-6.3-astra NOT AVAILABLE; wartość kumulatywna projektu 2972,19 PLN",
- "meshy": "0 kredytów (Claude) · saldo 270 (zmierzone 15.12, CP031)",
- "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 169/169 (5 nowych: role w walce), PlayMode 7/7, konsola 0 błędów. Audyt ról: 0 walk na limit czasu (było 43). W grze: zwycięstwo z Królem Śmierci w 167 s z dziennikiem zdarzeń. Odsłuch NOT RUN.",
+ "cost_note": "CP032 ≈ 77,80 PLN hipotetycznej wartości tokenów Claude do chwili pomiaru (3049,99 − 2972,19); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (Claude); cennik claude-fable-5-2 i gpt-6.3-astra NOT AVAILABLE; wartość kumulatywna projektu 3049,99 PLN",
+ "meshy": "0 kredytów (Claude) · saldo 270 (ostatni pomiar CP031)",
+ "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 175/175 (6 nowych: 4 przerwania, 2 SfxDirector; test ekonomii na 4 światach), PlayMode 7/7, konsola 0 błędów. Pierwszy przebieg: 1 FAIL (ekonomia Władcy na 2 światach – szum), naprawione pomiarem, nie strojeniem. W grze: zwycięstwo z Królem Śmierci 1× w 170 s z SFX/VFX/światłem walki. Odsłuch SFX NOT RUN.",
  "gameplay": [
   {
-   "title": "[Claude] Walka z Królem Śmierci 1× – role w akcji",
+   "title": "[Claude] Walka z Królem Śmierci 1× – CP032",
    "status": "TECHNICAL PASS",
-   "desc": "Play Mode 1920×1080, 30 kl./s, tempo 1×, 167 s bez cięć. Tank prowokuje bossa i szkielety, healer dwukrotnie odzyskuje manę Modlitwą skupienia (72 i 148 s), łowca i łotrzyk przerywają Wskrzeszenie poległych, faza Przemiana i szał. Dziennik: reports/U09/data/cp031_recorded_fight_events.txt. Sala ciemna – znany problem ENV.",
-   "video": "reports/U09/review/cp031/CP031_DEATH_KING_ROLES_1x_1080p.mp4",
+   "desc": "Play Mode 1920×1080, 30 kl./s, 1×, 172 s bez cięć, zwycięstwo w 170 s. Światła walki aktywne przez 98,6% klatek, bohater w pasie HUD w 2,7% klatek. Kesh przerywa Wskrzeszenie poległych 2×, trzecie w szale jest nieprzerywalne. Healer odzyskuje manę Modlitwą skupienia (90,9 s – filar VFX). W tej walce nie było Kościanej włóczni ani Pancerza wiary. Publiczna wersja: głos bez SFX (licencja). Dziennik: reports/U09/data/cp032_recorded_fight_events.txt, oś dźwięku: cp032_recording.json.",
+   "video": "reports/U09/review/cp032/CP032_DEATH_KING_1x_1080p.mp4",
    "images": [
-    "reports/U09/review/cp031/CP031_DEATH_KING_ROLES_SEQUENCE.jpg"
+    "reports/U09/review/cp032/CP032_VS_CP031_DEATH_KING.jpg"
+   ]
+  },
+  {
+   "title": "[Claude] Zestaw bossa i healera – VFX (inscenizacja)",
+   "status": "TECHNICAL PLACEHOLDER",
+   "desc": "Prawdziwa walka z Królem Śmierci; do strumienia zdarzeń dodane zostały 2× Kościana włócznia, Pancerz wiary i Modlitwa skupienia (bez obrażeń i zmian stanu), żeby pokazać wszystkie efekty w 9 s. Oznaczone jako inscenizacja.",
+   "video": "reports/U09/review/cp032/CP032_VFX_KIT_STAGED_1x_1080p.mp4",
+   "images": [
+    "reports/U09/review/cp032/CP032_VFX_KIT_STAGED_SEQUENCE.jpg"
    ]
   }
  ],
  "content": [],
  "improvements": [
   {
-   "title": "[Claude] Audyt ról w walce – przed i po",
+   "title": "[Claude] Światło sali tronowej – przed i po",
    "status": "TECHNICAL PASS",
-   "desc": "Ta sama symulacja, te same seedy, zalecany ekwipunek. Walki na limit czasu 43 → 0, czas healera bez many 26–31% → 4–10%, M+4 0% → 83% ukończeń. Drabina N/H/M i ekonomia Władcy zmierzone po zmianach (balance_matrix_cp031_tuned.json, economy_probe_cp031.txt).",
+   "desc": "Ta sama kamera (kadr gry 55°/18°, 26 m). Ambient pokoju 0,26/0,28/0,32 → 0,34/0,33/0,32 i grupa świateł walki B (zbudowana w CP019, nigdy nie włączana) przenikana na czas walki przez CombatLighting. Jasność 0,058 → 0,174.",
    "images": [
-    "reports/U09/review/cp031/CP031_COMBAT_AUDIT_BEFORE_AFTER.png"
+    "reports/U09/review/cp032/CP032_THRONE_LIGHT_BEFORE_AFTER.jpg"
    ]
   },
   {
-   "title": "[Claude] Mr. Mak: zakładki agentów i ARCHIWUM",
+   "title": "[Claude] Przerwania i parzystość – pomiar",
    "status": "TECHNICAL PASS",
-   "desc": "Stały pasek 9 zakładek; każdy agent publikuje do swojej zakładki (najnowszy raport + historia), przegląd projektu agreguje trzech agentów, publikacja nie tworzy zakładek. Plik EXE Mr. Mak nietknięty."
+   "desc": "U09CombatAudit (12 wypraw × N/H/M/M+4, umiejętność 0,3 / profile / 0,9) i U09Parity (9 komórek, 120 seedów dla Króla Śmierci). Pliki: reports/U09/data/combat_audit_cp032_interrupts*.json, parity_cp032*.json."
   }
  ],
  "progress": [
@@ -134,35 +141,41 @@
   }
  ],
  "tech": [
-  "Walka: Scripts/Runtime/Combat/CombatSim.cs (BossAbility, EnemyTick, HealerTick, FinishHeal, CombatTuning), LordPlan.cs (DifficultyRules z CombatTuning)",
-  "Testy: Tests/EditMode/U09RoleCombatTests.cs (5)",
-  "Dowody: tools/unity/u09/U09CombatAudit.cs, U09MPlusProbe.cs, U09EcoProbe.cs, U09FightLog.cs, U09Balance.cs; reports/U09/data/*cp031*",
-  "OPS: tools/mrmak_agents.py, tools/mrmak_sources.json, tools/ops/*, docs/ops/*, docs/production/contracts/AUDIO_EVENTS_CONTRACT.md"
+  "Walka: Scripts/Runtime/Combat/CombatSim.cs (AssignInterrupt, ResolveInterrupts, InterruptDelay, KickCooldown, szał = nieprzerywalne)",
+  "Audio: Scripts/Runtime/Audio/Sfx/{SfxDirectorCore,SfxDirector,SfxBank}.cs, Resources/Audio/SFX_Necropolis.asset, tools/audio/{sfx_gate.py,sfx_bank_map.json,mux_sfx_timeline.py}",
+  "Widok: Architect/View/{CombatVfx,CombatLighting,NecropolisDirector}.cs, scena U09_Necropolis_World (ambient Sali Tronowej, pas bezpieczny kamery)",
+  "Testy: Tests/EditMode/U09InterruptTests.cs (4), U09SfxDirectorTests.cs (2)",
+  "Dowody: tools/unity/u09/{U09CombatAudit,U09Parity,U09Cp032Rec,U09VfxShowcase,U09ThroneLight,U09SfxBank}.cs",
+  "Kontrakt: docs/production/contracts/AUDIO_EVENTS_CONTRACT.md v1.1; OPS: docs/ops/SYNC_PLAN_CP032.md"
  ],
  "branch": "main",
  "commits": [
-  "2d4b317",
-  "cc5c6e9"
+  "0c40326",
+  "3a91288",
+  "461229c"
  ],
  "current_task": {
-  "title": "Rozgrywka vertical slice: role w walce, przerwania, światło sali tronowej",
+  "title": "Rozgrywka vertical slice: przerwania, dźwięk walki, światło, kadr, VFX zestawu",
   "state": "IN PROGRESS",
   "nodes": [
    "COM-03",
-   "COM-05",
+   "COM-04",
    "COM-07",
-   "COM-08",
-   "ECO-02"
+   "AUD-07",
+   "UI-04",
+   "ENV-02"
   ]
  },
  "status_tech": "TECHNICAL PASS",
  "status_art": "ART REVIEW REQUIRED",
  "changed": [
-  "Zachowanie bossa poza zasięgiem i anty-kiting",
-  "Zestaw healera i skalowanie leczenia",
-  "Balans N/H/M, M+ i ekonomii (CombatTuning)",
-  "Pasek zakładek Mr. Mak i ARCHIWUM",
-  "Narzędzia i dokumenty koordynacji trzech agentów"
+  "Przerwania w walce",
+  "Dźwięk efektów walki (lokalnie)",
+  "Światło sali tronowej",
+  "Kadr kamery w walce",
+  "VFX włóczni, osłony i modlitwy",
+  "Mr. Mak: źródło GROK, raport Codexa",
+  "Izolacja MCP"
  ],
- "coordination": "Codex: U09-CF CP004 (d1483b9) w swoim klonie, CF-01 NEEDS REPAIR; jego gałąź przechodzi kontrolę zakresu (0 FAIL) i czeka w kolejce integracji; blokada GPU obecnie wolna. Grok: ops/cleanup-001 (7a3b07b) przejrzany, poprawiony na integration/ops-cleanup-001 (cce086d) – scalenie po zgodzie właściciela; kontrakt audio przekazany. Nie dotykałem drzew roboczych pozostałych agentów."
+ "coordination": "Grok: praca OPS scalona (0c40326); kontrakt audio v1.1 z listą 28 kluczy i prośbą o partię 2; AUDIO-CP018 wymaga pola commits. Codex: Unity MCP wskazuje teraz jego klon DS_CF_U09; synchronizacja według SYNC_PLAN_CP032 (bez scalania main do jego gałęzi). Nie dotykałem drzew roboczych pozostałych agentów."
 }

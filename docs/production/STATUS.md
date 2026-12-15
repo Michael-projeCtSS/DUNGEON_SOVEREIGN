@@ -2,30 +2,32 @@
 
 Generowane przez `python tools/production/graph.py render`. Nie edytuj ręcznie; zmieniaj state.json poleceniami CLI.
 
-Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · PARTIAL 20 · PLANNED 88 · TECH_PASS 5
+Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · PARTIAL 22 · PLANNED 86 · TECH_PASS 5
 
 ## Aktywne / częściowe
 ```
 OPS-01    WSP PARTIAL           Kontrakt agentów  [U09-CP028]
 OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
-ENV-02    CLA PARTIAL           Kontrakt materiałów i oświetlenia  [U09-CP029]
+ENV-02    CLA PARTIAL           Kontrakt materiałów i oświetlenia  [U09-CP029,U09-CP032]
 CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
 CF-02     COD PARTIAL           Kontrakt tożsamości wizualnej  [U09-CF-CP004]
+UI-04     CLA PARTIAL           Obserwacja 5 bohaterów  [U09-CP032]
 UI-06     CLA PARTIAL           System motywów i ikon  [U09-CP030]
 COM-01    CLA PARTIAL           Kontrakty zdarzeń walki  [U09-CP026,U09-CP027]
-COM-03    CLA PARTIAL           Threat i role  [U09-CP026,U09-CP031]
-COM-04    CLA PARTIAL           Mechaniki bossów jako dane  [U09-CP026,U09-CP027]
+COM-03    CLA PARTIAL           Threat i role  [U09-CP031,U09-CP032]
+COM-04    CLA PARTIAL           Mechaniki bossów jako dane  [U09-CP027,U09-CP032]
 SIM-01    CLA PARTIAL           Tożsamość trwała bohatera  [U09-CP028]
 SIM-02    CLA PARTIAL           Model klas/spec i statystyk  [U09-CP027]
 SIM-03    CLA PARTIAL           Dane przedmiotów i BiS  [U09-CP027,U09-CP028]
 SIM-04    CLA PARTIAL           Formowanie drużyn  [U09-CP028]
 COM-05    CLA PARTIAL           Taktyka przestrzenna V2  [U09-CP027,U09-CP031]
-COM-07    CLA PARTIAL           Budżet trudności N/H/M  [U09-CP028,U09-CP031]
+COM-07    CLA PARTIAL           Budżet trudności N/H/M  [U09-CP031,U09-CP032]
 COM-08    CLA PARTIAL           Mythic+ overlay  [U09-CP028,U09-CP031]
 SIM-05    CLA PARTIAL           Popyt na wyprawy  [U09-CP028]
 SIM-06    CLA PARTIAL           Gildie i relacje  [U09-CP028]
 ECO-02    CLA PARTIAL           Ekonomia Władcy V2  [U09-CP028,U09-CP031]
 PERF-01   CLA PARTIAL           Profilowanie wieloskalowe  [U09-CP028,U09-CP029]
+AUD-07    CLA PARTIAL           SFX Event Director V1  [U09-CP032]
 ```
 
 ## Gotowe do realizacji
@@ -33,7 +35,7 @@ PERF-01   CLA PARTIAL           Profilowanie wieloskalowe  [U09-CP028,U09-CP029]
 QA-01     QA  PLANNED           Linia bazowa dowodów
 OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
 CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
-UI-04     CLA PLANNED           Obserwacja 5 bohaterów
+UI-04     CLA PARTIAL           Obserwacja 5 bohaterów  [U09-CP032]
 AUD-03    CLA PLANNED           Voice Profile Registry
 COM-01    CLA PARTIAL           Kontrakty zdarzeń walki  [U09-CP026,U09-CP027]
 ```
