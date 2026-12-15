@@ -108,7 +108,39 @@ namespace DungeonSovereign.Combat
 
         static string Short(PrimaryStat p) => p == PrimaryStat.Strength ? "siła" : p == PrimaryStat.Agility ? "zręczność" : "intelekt";
 
-        public static ItemDef Item(string id) => id == null ? null : Items.FirstOrDefault(i => i.id == id);
+        static Dictionary<string, ItemDef> index;
+        static readonly object gate = new();
+
+        public static ItemDef Item(string id)
+        {
+            if (id == null) return null;
+            lock (gate)
+            {
+                index ??= Items.ToDictionary(i => i.id);
+                return index.TryGetValue(id, out var it) ? it : null;
+            }
+        }
+
+        /// <summary>CP028: the same item dropped on a harder difficulty – higher item level, stats scaled with it, own id
+        /// (id + "@h" / "@m" / "@k5"…). BiS targets refer to the base id (the build wants this item; the version is better).</summary>
+        public static ItemDef Upgraded(ItemDef b, int bonus, string tag)
+        {
+            if (b == null || bonus <= 0) return b;
+            string id = $"{BaseId(b.id)}@{tag}";
+            lock (gate)
+            {
+                index ??= Items.ToDictionary(i => i.id);
+                if (index.TryGetValue(id, out var have)) return have;
+                var it = new ItemDef { id = id, name = b.name, slot = b.slot, weapon = b.weapon, set = b.set, armor = b.armor, isWeapon = b.isWeapon, primary = b.primary,
+                                       ilvl = b.ilvl + bonus, tier = b.tier, rarity = bonus >= 8 ? Rarity.Epic : b.rarity };
+                float k = 1f + bonus / (float)Math.Max(1, b.ilvl);
+                foreach (var kv in b.stats) it.stats[kv.Key] = (int)Math.Round(kv.Value * k);
+                index[id] = it;
+                return it;
+            }
+        }
+
+        public static string BaseId(string id) { int a = id?.IndexOf('@') ?? -1; return a < 0 ? id : id.Substring(0, a); }
 
         public static bool Usable(SpecDef s, ItemDef i)
         {
@@ -171,7 +203,7 @@ namespace DungeonSovereign.Combat
                 var p = h.profile; if (p == null) continue;
                 float up = LootCatalog.Score(p.spec, it) - LootCatalog.Equipped(p, it.slot);
                 if (up <= 0) continue;
-                bool bis = p.bis.TryGetValue(it.slot, out var b) && b == it.id;
+                bool bis = p.bis.TryGetValue(it.slot, out var b) && b == LootCatalog.BaseId(it.id);
                 bids.Add((h, bis, up, rng.Value()));
             }
             d.rolls = string.Join(", ", bids.Select(b => $"{b.h.name.Split(' ')[0]} {(b.bis ? "BiS " : "")}+{b.up:0}"));

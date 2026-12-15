@@ -1,0 +1,13 @@
+{
+  "generated": "CP028 U09Balance.Season",
+  "days": 28, "seeds": 4, "population": 120,
+  "presets": [
+    {"preset": "balanced", "name": "Zrównoważony", "setup_cost": 28, "daily_upkeep": 10, "visits": 42.75, "share": 0.21, "souls": 497.25, "income": 1845.00, "loot_paid": 1780.50, "upkeep": 280.00, "reputation": 74.19, "unlocked": 2.50, "clear_rate": 0.86, "deaths": 112.25, "upgrades": 71.25, "hero_gear_gain": 5.41, "expeditions_total": 204.50},
+    {"preset": "passive", "name": "Bierny (bez decyzji)", "setup_cost": 0, "daily_upkeep": 8, "visits": 16.00, "share": 0.08, "souls": 360.25, "income": 665.00, "loot_paid": 459.50, "upkeep": 224.00, "reputation": 52.49, "unlocked": 1.00, "clear_rate": 0.97, "deaths": 22.25, "upgrades": 16.25, "hero_gear_gain": 5.47, "expeditions_total": 198.75},
+    {"preset": "traps", "name": "Pułapki i posiłki", "setup_cost": 64, "daily_upkeep": 18, "visits": 52.75, "share": 0.26, "souls": 330.75, "income": 2270.00, "loot_paid": 2208.75, "upkeep": 504.00, "reputation": 78.52, "unlocked": 3.00, "clear_rate": 0.90, "deaths": 129.50, "upgrades": 89.75, "hero_gear_gain": 5.46, "expeditions_total": 205.00},
+    {"preset": "bosses", "name": "Silni bossowie", "setup_cost": 36, "daily_upkeep": 13, "visits": 42.50, "share": 0.21, "souls": 500.75, "income": 1850.00, "loot_paid": 1729.50, "upkeep": 364.00, "reputation": 75.12, "unlocked": 2.50, "clear_rate": 0.85, "deaths": 119.75, "upgrades": 72.25, "hero_gear_gain": 5.47, "expeditions_total": 205.25},
+    {"preset": "generous", "name": "Hojny łup (przyciąga bohaterów)", "setup_cost": 47, "daily_upkeep": 10, "visits": 91.25, "share": 0.43, "souls": 187.50, "income": 4152.50, "loot_paid": 5459.25, "upkeep": 280.00, "reputation": 76.97, "unlocked": 3.00, "clear_rate": 0.78, "deaths": 396.75, "upgrades": 224.25, "hero_gear_gain": 6.08, "expeditions_total": 210.50},
+    {"preset": "killer", "name": "Rzeźnik (zabić wszystkich)", "setup_cost": 116, "daily_upkeep": 30, "visits": 14.25, "share": 0.07, "souls": -218.25, "income": 580.00, "loot_paid": 284.25, "upkeep": 840.00, "reputation": 49.49, "unlocked": 1.00, "clear_rate": 0.98, "deaths": 7.00, "upgrades": 10.00, "hero_gear_gain": 5.29, "expeditions_total": 199.75}
+  ],
+  "ms": 168745
+}

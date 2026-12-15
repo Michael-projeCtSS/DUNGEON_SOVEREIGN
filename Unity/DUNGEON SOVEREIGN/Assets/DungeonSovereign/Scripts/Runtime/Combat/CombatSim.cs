@@ -67,7 +67,7 @@ namespace DungeonSovereign.Combat
         public float skill = 0.6f;
         public readonly Dictionary<string, float> cooldowns = new();
         public readonly Dictionary<int, float> threat = new();       // dungeon side: hero id → threat
-        public string casting; public float castLeft; public bool castInterruptible; public int castTarget = -1;
+        public string casting; public float castLeft, castTotal; public bool castInterruptible; public int castTarget = -1;
         public int target = -1;
         public bool enraged, transformed;
         // boss data
@@ -97,6 +97,18 @@ namespace DungeonSovereign.Combat
         public override string ToString() => name;
     }
 
+    /// <summary>CP028 balance constants of the dungeon side, measured with U09Balance (reports/U09/data/balance_matrix_cp028.json):
+    /// at the recommended gear a novice party clears Normal in ~75% of expeditions (often after a wipe), a regular one ~90%,
+    /// veterans always; the same ladder repeats on Heroic (ilvl 15) and Mythic (ilvl 20); under-geared parties fail.</summary>
+    public static class CombatTuning
+    {
+        public static float mobHp = 1.15f, mobPower = 1.1f, bossHp = 1.68f, bossPower = 1.08f;
+        /// <summary>Simplified level calibrated to the detailed one (U09Balance.Agreement, U09TrailProbe): enemies on the
+        /// spatial level lose time walking, turning and chasing (~90% uptime) and heroes escape areas a bit more often.</summary>
+        public static float dodgeBias = 0.1f, simplifiedUptime = 0.85f;
+        public static void Reset() { mobHp = 1.15f; mobPower = 1.1f; bossHp = 1.68f; bossPower = 1.08f; dodgeBias = 0.1f; simplifiedUptime = 0.85f; }
+    }
+
     public sealed class CombatSim
     {
         public const float Dt = 0.1f;
@@ -105,6 +117,9 @@ namespace DungeonSovereign.Combat
         public float time;
         public CombatOutcome outcome = CombatOutcome.Running;
         public float maxTime = 240f;
+        /// <summary>CP028 difficulty mechanics (not only health): boss ability cooldown scale, telegraph cast scale
+        /// (shorter casts punish slow reactions and unknown mechanics) and the soft enrage timer.</summary>
+        public float bossTempo = 1f, castScale = 1f, enrageAfter = 150f;
         public int lordWill;                       // interventions the dungeon lord may still spend in this fight
         public int lordWillStart;
         public string encounterName;
@@ -188,7 +203,7 @@ namespace DungeonSovereign.Combat
             {
                 name = u.displayName, side = Side.Dungeon, unitRole = u.role, unitId = u.id, prefabPath = u.prefabPath,
                 isElite = u.role == UnitRole.Elite || t >= 3, isAdd = add,
-                maxHp = (add ? 260 : 700) * t * (1 + 0.1f * (level - 1)), power = (u.role == UnitRole.Assassin ? 34 : 26) * (0.6f + 0.4f * t),
+                maxHp = (add ? 260 : 700) * t * (1 + 0.1f * (level - 1)) * CombatTuning.mobHp, power = (u.role == UnitRole.Assassin ? 34 : 26) * (0.6f + 0.4f * t) * CombatTuning.mobPower,
                 armor = u.role is UnitRole.Guard or UnitRole.Elite ? 0.3f : 0.1f,
                 attackInterval = u.role == UnitRole.Assassin ? 1.1f : 1.7f, range = ranged ? 16f : 2f,
             }.Full();
@@ -200,7 +215,7 @@ namespace DungeonSovereign.Combat
             var c = new Combatant
             {
                 name = b.displayName, side = Side.Dungeon, isBoss = true, boss = b, unitId = b.id, prefabPath = b.prefabPath,
-                maxHp = 1700 * (float)Math.Sqrt(t) * (t >= 20 ? 1.9f : 1.6f), power = 40 + 6f * t, armor = 0.25f, attackInterval = 2.0f, range = 2.6f,
+                maxHp = 1700 * (float)Math.Sqrt(t) * (t >= 20 ? 1.9f : 1.6f) * CombatTuning.bossHp, power = (40 + 6f * t) * CombatTuning.bossPower, armor = 0.25f, attackInterval = 2.0f, range = 2.6f,
             }.Full();
             var list = chosen?.Where(a => !string.IsNullOrEmpty(a)).ToList();
             if (list == null || list.Count == 0) list = b.abilities.ToList();
@@ -239,21 +254,23 @@ namespace DungeonSovereign.Combat
             return true;
         }
 
-        /// <summary>Rune trap: on the detailed level runes flare under the two most exposed heroes, who must walk out
+        /// <summary>Rune trap: runes flare under the two most exposed heroes; on the detailed level they must walk out
         /// before they burst; on the simplified level each hero dodges with the shared dodge chance.</summary>
         void Trap(string why)
         {
             Emit(CombatEventKind.Lord, null, null, 0, why);
+            // the same two victims on both levels (CP028 level agreement): the most exposed non-tanks
+            var victims = LiveParty.OrderBy(h => h.role == HeroRole.Tank ? 1 : 0).ThenBy(h => h.hp).Take(2).ToList();
             if (Spatial)
             {
-                foreach (var h in LiveParty.OrderBy(h => h.role == HeroRole.Tank ? 1 : 0).ThenBy(h => h.hp).Take(2).ToList())
+                foreach (var h in victims)
                 {
                     var ar = NewArea("rune_trap", -1, false, h.pos, h.facing, 3.2f, 180f, 1.8f, 160f);
                     Emit(CombatEventKind.Telegraph, null, h, 1.8f, $"Pułapka runiczna pod {h.name}", ar);
                 }
                 return;
             }
-            foreach (var h in LiveParty.ToList())
+            foreach (var h in victims)
             {
                 if (Roll(DodgeChance(h, "rune_trap", 1.8f))) { Emit(CombatEventKind.Dodge, h, null, 0, $"{h} unika pułapki"); continue; }
                 Damage(null, h, 160, "pułapka runiczna");
@@ -270,9 +287,20 @@ namespace DungeonSovereign.Combat
             return outcome;
         }
 
+        /// <summary>CP028 performance test: wall time spent in Step across all sims (AI cost), reset by the harness.</summary>
+        public static double ProfileMs; public static int ProfileSteps;
+        public static void ResetProfile() { ProfileMs = 0; ProfileSteps = 0; }
+
         public void Step()
         {
             if (outcome != CombatOutcome.Running) return;
+            long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            StepInner();
+            ProfileMs += (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency; ProfileSteps++;
+        }
+
+        void StepInner()
+        {
             time += Dt;
             if (armedTrapAt > 0 && time >= armedTrapAt) { armedTrapAt = -1f; Trap("Uzbrojona pułapka Władcy wybucha"); }
             if (Spatial) React();
@@ -294,7 +322,7 @@ namespace DungeonSovereign.Combat
         static float Travel(string ability) => ability switch { "death_nova" => 1.1f, "bone_cone" => 0.7f, "ground_slam" => 0.8f, _ => 0.6f };
         /// <summary>Simplified level: probability that a hero exposed to an area leaves it in time.</summary>
         public float DodgeChance(Combatant h, string ability, float cast)
-            => (1f - ErrorChance(h)) * Mathf.Clamp01(0.5f + (cast - DecisionDelay(h) - Travel(ability)) / 0.8f);
+            => (1f - ErrorChance(h)) * Mathf.Clamp01(0.5f + CombatTuning.dodgeBias + (cast - DecisionDelay(h) - Travel(ability)) / 0.8f);
         static bool IsArea(string a) => a is "bone_cone" or "death_nova" or "ground_slam" or "arcane_barrage";
 
         // ------------------------------------------------------------------ damage, healing, threat
@@ -310,6 +338,7 @@ namespace DungeonSovereign.Combat
         {
             if (!t.Alive) return;
             if (s != null && s.side == Side.Dungeon && time < s.empoweredUntil) raw *= 1.3f;
+            if (s != null && s.side == Side.Dungeon && !Spatial) raw *= CombatTuning.simplifiedUptime;
             float d = Math.Min(t.hp, Mitigate(t, raw * (0.9f + 0.2f * rng.Value())));
             t.hp -= d;
             if (s != null && s.side == Side.Party && t.side == Side.Dungeon)
@@ -415,7 +444,8 @@ namespace DungeonSovereign.Combat
 
         void Begin(Combatant e, string ability, float cast, bool interruptible, int target, string text)
         {
-            e.casting = ability; e.castLeft = cast; e.castInterruptible = interruptible; e.castTarget = target;
+            cast *= castScale;
+            e.casting = ability; e.castLeft = e.castTotal = cast; e.castInterruptible = interruptible; e.castTarget = target;
             var def = cat ? cat.Ability(ability) : null;
             string line = $"{text}{(def != null && !string.IsNullOrEmpty(def.telegraph) ? $" – {def.telegraph}" : "")}{(interruptible ? " (do przerwania)" : "")}";
             AreaEffect first = null;
@@ -535,7 +565,7 @@ namespace DungeonSovereign.Combat
                 if (ph.abilities.Contains("lich_form") && !e.transformed) { e.transformed = true; e.power *= 1.25f; e.hp = Math.Min(e.maxHp, e.hp + e.maxHp * 0.1f); Emit(CombatEventKind.Ability, e, null, 0, $"{e.name}: przemiana – siła +25%"); }
                 break;
             }
-            if (!e.enraged && time - e.fightStart > 150f) { e.enraged = true; Emit(CombatEventKind.Enrage, e, null, 0, $"{e.name} wpada w szał (limit czasu)"); }
+            if (!e.enraged && time - e.fightStart > enrageAfter) { e.enraged = true; Emit(CombatEventKind.Enrage, e, null, 0, $"{e.name} wpada w szał (limit czasu)"); }
         }
 
         /// <summary>Uses one ready boss ability, if any. The phase list decides which abilities are open; the rest of the
@@ -551,34 +581,34 @@ namespace DungeonSovereign.Combat
                 {
                     case "cleave": case "runeblade_strike":
                         if (tgt == null || !CanHit(e, tgt, 4f)) return false;
-                        e.Use(a, time, 9f);
+                        e.Use(a, time, bossTempo * 9f);
                         Emit(CombatEventKind.Ability, e, tgt, 0, $"{e.name}: {Name(a)}");
                         // a frontal swing: the tank in front takes it, a rogue behind does not
                         var cleaved = Spatial ? LiveParty.Where(h => InFront(e, h, 3.6f, 65f)).ToList()
                                               : LiveParty.Where(h => h.range < 4 && (h.role != HeroRole.Melee || !Roll(0.6f + 0.35f * h.skill))).ToList();
                         foreach (var h in cleaved) Damage(e, h, e.power * (e.enraged ? 1.8f : 1.2f), Name(a));
                         return true;
-                    case "bone_cone": e.Use(a, time, 13f); Begin(e, a, 1.5f, false, tgt?.id ?? -1, $"{e.name}: {Name(a)}"); return true;
-                    case "death_nova": e.Use(a, time, 18f); Begin(e, a, 2.0f, false, -1, $"{e.name}: {Name(a)}"); return true;
-                    case "ground_slam": e.Use(a, time, 15f); Begin(e, a, 2.0f, false, tgt?.id ?? -1, $"{e.name}: {Name(a)}"); return true;
-                    case "arcane_barrage": e.Use(a, time, 16f); Begin(e, a, 1.8f, false, -1, $"{e.name}: {Name(a)}"); return true;
-                    case "shadow_volley": e.Use(a, time, 14f); Begin(e, a, 2.6f, true, -1, $"{e.name}: {Name(a)}"); return true;
-                    case "necromantic_ritual": e.Use(a, time, 30f); Begin(e, a, 4.5f, true, -1, $"{e.name}: {Name(a)}"); return true;
-                    case "raise_fallen": if (!Enemies.Any(x => !x.Alive && !x.isBoss)) break; e.Use(a, time, 20f); Begin(e, a, 2.5f, true, -1, $"{e.name}: {Name(a)}"); return true;
-                    case "summon_dead": e.Use(a, time, 24f); Emit(CombatEventKind.Ability, e, null, 0, $"{e.name}: {Name(a)}"); SummonAdds(e, 2); return true;
+                    case "bone_cone": e.Use(a, time, bossTempo * 13f); Begin(e, a, 1.5f, false, tgt?.id ?? -1, $"{e.name}: {Name(a)}"); return true;
+                    case "death_nova": e.Use(a, time, bossTempo * 18f); Begin(e, a, 2.0f, false, -1, $"{e.name}: {Name(a)}"); return true;
+                    case "ground_slam": e.Use(a, time, bossTempo * 15f); Begin(e, a, 2.0f, false, tgt?.id ?? -1, $"{e.name}: {Name(a)}"); return true;
+                    case "arcane_barrage": e.Use(a, time, bossTempo * 16f); Begin(e, a, 1.8f, false, -1, $"{e.name}: {Name(a)}"); return true;
+                    case "shadow_volley": e.Use(a, time, bossTempo * 14f); Begin(e, a, 2.6f, true, -1, $"{e.name}: {Name(a)}"); return true;
+                    case "necromantic_ritual": e.Use(a, time, bossTempo * 30f); Begin(e, a, 4.5f, true, -1, $"{e.name}: {Name(a)}"); return true;
+                    case "raise_fallen": if (!Enemies.Any(x => !x.Alive && !x.isBoss)) break; e.Use(a, time, bossTempo * 20f); Begin(e, a, 2.5f, true, -1, $"{e.name}: {Name(a)}"); return true;
+                    case "summon_dead": e.Use(a, time, bossTempo * 24f); Emit(CombatEventKind.Ability, e, null, 0, $"{e.name}: {Name(a)}"); SummonAdds(e, 2); return true;
                     case "curse_frailty":
                         var victim = LiveParty.Where(h => h.role != HeroRole.Tank).OrderBy(_ => rng.Value()).FirstOrDefault();
                         if (victim == null) break;
-                        e.Use(a, time, 12f); victim.cursedUntil = time + 10f;
+                        e.Use(a, time, bossTempo * 12f); victim.cursedUntil = time + 10f;
                         Emit(CombatEventKind.Ability, e, victim, 0, $"{e.name}: {Name(a)} na {victim.name}"); return true;
                     case "grasp":
                         var g = LiveParty.Where(h => h.role != HeroRole.Tank).OrderBy(_ => rng.Value()).FirstOrDefault();
                         if (g == null) break;
-                        e.Use(a, time, 16f); g.stunnedUntil = time + 3f; g.casting = null;
+                        e.Use(a, time, bossTempo * 16f); g.stunnedUntil = time + 3f; g.casting = null;
                         Emit(CombatEventKind.Ability, e, g, 0, $"{e.name}: {Name(a)} unieruchamia {g.name}"); return true;
                     case "blink":
                         if (tgt == null) break;
-                        e.Use(a, time, 20f);
+                        e.Use(a, time, bossTempo * 20f);
                         foreach (var k in e.threat.Keys.ToList()) e.threat[k] *= 0.4f;
                         if (Spatial)
                         {
@@ -588,7 +618,7 @@ namespace DungeonSovereign.Combat
                         }
                         Emit(CombatEventKind.Ability, e, null, 0, $"{e.name}: {Name(a)} – zagrożenie zresetowane"); return true;
                     case "soul_empower":
-                        e.Use(a, time, 25f); e.empoweredUntil = time + 8f;
+                        e.Use(a, time, bossTempo * 25f); e.empoweredUntil = time + 8f;
                         Emit(CombatEventKind.Ability, e, e, 0, $"{e.name}: {Name(a)}"); return true;
                 }
             }

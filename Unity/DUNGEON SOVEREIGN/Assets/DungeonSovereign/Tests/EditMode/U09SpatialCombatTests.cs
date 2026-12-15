@@ -71,7 +71,9 @@ namespace DungeonSovereign.Tests.EditMode
                 sim.OnEvent += e =>
                 {
                     if (e.kind == CombatEventKind.Telegraph && e.radius > 0 && e.angle >= 179f && e.source >= 0) circles[e.source] = e;
-                    if (e.kind == CombatEventKind.Dodge && e.target >= 0 && circles.TryGetValue(e.target, out var c) && e.text.Contains("unika"))
+                    // the dodge must belong to that circle (same ability name): a boss also casts cones in between
+                    if (e.kind == CombatEventKind.Dodge && e.target >= 0 && circles.TryGetValue(e.target, out var c) && e.text.Contains("unika: ")
+                        && c.text.Contains(e.text.Substring(e.text.IndexOf("unika: ") + 7)))
                     {
                         var h = sim.Get(e.source);
                         Assert.Greater((h.pos - c.at).magnitude, c.radius - h.bodyRadius * 0.5f, $"{h.name} dodged by standing outside ({e.text})");

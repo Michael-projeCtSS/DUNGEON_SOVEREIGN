@@ -19,7 +19,14 @@ namespace DungeonSovereign.Combat
         public readonly List<LootDrop> loot = new();
         public readonly List<string> journal = new();
         public int fights, wipes, heroDeaths;
+        /// <summary>CP028: souls the lord paid for minted loot (each drop is the lord's investment).</summary>
+        public int lootSouls;
         public int maxAttempts = 3;
+        /// <summary>CP028 world mode: experience multiplier and level cap (a season must not trivialise every difficulty).</summary>
+        public float xpScale = 1f;
+        public int levelCap = 30;
+        /// <summary>World mode: fewer drops per kill than the showcase slice (a season of progression, not one run).</summary>
+        public float dropScale = 1f;
         /// <summary>Interventions the dungeon lord may spend over the whole expedition (the player's budget).</summary>
         public int lordWill = 3;
         public LordPlan plan;
@@ -49,6 +56,16 @@ namespace DungeonSovereign.Combat
             heroes[0].profile.friends.AddRange(new[] { "Alda", "Ilmar" });
             heroes[1].profile.friends.AddRange(new[] { "Borin", "Ilmar" });
             heroes[4].profile.friends.AddRange(new[] { "Borin", "Alda" });
+        }
+
+        /// <summary>CP028: an expedition of any persistent heroes (the living world forms the party; their state carries on).</summary>
+        public PartyExpedition(ArchitectCatalog catalog, IEnumerable<Combatant> party, ulong seed, LordPlan plan)
+        {
+            cat = catalog; this.seed = seed; rng = new DeterministicRandom(seed * 7919 + 1);
+            this.plan = plan;
+            if (plan != null) lordWill = plan.will;
+            heroes.AddRange(party);
+            foreach (var h in heroes) { h.hp = h.maxHp; h.placed = false; }
         }
 
         public static Combatant MakeHero((string name, string race, string spec, string guild, string motivation, float reaction, float skill, float greed) d, ulong seed)
@@ -93,9 +110,11 @@ namespace DungeonSovereign.Combat
                 list.Add(CombatSim.Boss(def, kit));
             }
             var (hpK, powK) = plan?.DifficultyScale ?? (1f, 1f);
+            bool fortified = plan != null && plan.keyLevel > 0 && plan.affix == "ufortyfikowani";
             foreach (var e in list)
             {
                 if (elite && !e.isBoss) { e.maxHp *= 1.3f; e.armor += 0.05f; }
+                if (fortified && !e.isBoss) { e.maxHp *= 1.2f; e.power *= 1.1f; }
                 e.maxHp *= hpK; e.power *= powK; e.hp = e.maxHp;
             }
             return list;
@@ -110,6 +129,7 @@ namespace DungeonSovereign.Combat
                 bossKey = enemies.FirstOrDefault(e => e.isBoss)?.unitId ?? name,
             };
             if (plan != null && plan.armedTraps.Contains(name)) sim.armedTrapAt = 3f;
+            if (plan != null) { var dp = plan.Profile; sim.bossTempo = dp.tempo; sim.castScale = dp.cast; sim.enrageAfter = dp.enrage; }
             foreach (var h in heroes) h.placed = false;
             fights++;
             return sim;
@@ -130,7 +150,7 @@ namespace DungeonSovereign.Combat
             if (sim.outcome == CombatOutcome.Victory)
             {
                 Rest();
-                Experience(tier * 120 + (boss ? 250 : 0));
+                Experience((int)((tier * 120 + (boss ? 250 : 0)) * xpScale));
                 journal.Add($"{sim.encounterName}: zwycięstwo w {sim.time:0.0} s" + (dead > 0 ? $", wskrzeszono {dead}" : ""));
                 Roll(tier, boss, elite, sim.encounterName);
                 foreach (var h in heroes) if (h.profile != null) h.profile.kills++;
@@ -148,7 +168,8 @@ namespace DungeonSovereign.Combat
             foreach (var h in heroes)
             {
                 h.xp += xp;
-                while (h.xp >= 1000) { h.xp -= 1000; h.level++; LootRules.Recompute(h); journal.Add($"{h.name} awansuje na poziom {h.level}"); }
+                if (h.level >= levelCap) { h.xp = 0; continue; }
+                while (h.xp >= 1000 && h.level < levelCap) { h.xp -= 1000; h.level++; LootRules.Recompute(h); journal.Add($"{h.name} awansuje na poziom {h.level}"); }
             }
         }
 
@@ -159,10 +180,12 @@ namespace DungeonSovereign.Combat
             // loot tiers: trash and elites drop crypt gear, the first boss its own set, the throne boss the epic set
             int lootTier = !boss ? 0 : source.Contains("Król") ? 2 : 1;
             float gen = plan?.lootGenerosity ?? 1f;
-            float baseDrops = boss ? 2f : elite ? 1f : 0.5f;
+            float baseDrops = (boss ? 2f : elite ? 1f : 0.5f) * dropScale;
             float want = baseDrops * gen;
             int drops = (int)want + (rng.Value() < want - (int)want ? 1 : 0);
+            var dprof = plan?.Profile ?? DifficultyRules.Of(Difficulty.Normal);
             var pool = LootCatalog.Pool(lootTier, plan?.featuredClass)
+                .Select(p => (item: LootCatalog.Upgraded(p.item, dprof.lootBonus, dprof.tag), w: p.w))
                 // smart loot: items someone in the party can wear are twice as likely (personal loot tables of the GDD)
                 .Select(p => (item: p.item, w: p.w * (heroes.Any(h => LootCatalog.Usable(h.profile?.spec, p.item)) ? 2f : 1f))).ToList();
             float total = pool.Sum(p => p.w);
@@ -172,9 +195,69 @@ namespace DungeonSovereign.Combat
                 float r = rng.Value() * total; ItemDef it = pool[pool.Count - 1].item;
                 foreach (var (item, w) in pool) { r -= w; if (r <= 0) { it = item; break; } }
                 var d = LootRules.Distribute(it, heroes, ref rng, source);
+                lootSouls += (lootTier + 1) * 5 + dprof.lootBonus;
                 loot.Add(d);
                 journal.Add($"Łup: {d}");
             }
+        }
+    }
+
+    /// <summary>
+    /// CP028: one whole expedition through a layout's encounters in progression order, shared by the living world, the
+    /// strategy comparisons and the tests (simplified level, or the detailed spatial level on an open arena). Each fight
+    /// may be retried while the heroes' patience lasts; the lord's plan spends will at boss health thresholds.
+    /// </summary>
+    public static class ExpeditionRunner
+    {
+        public sealed class Result
+        {
+            public bool cleared, timed = true;
+            public float time;
+            public string trail = "", stoppedAt;
+            public int bossesKilled;
+            public readonly List<CombatSim> fights = new();
+        }
+
+        public static IEnumerable<ProgressionNode> Encounters(DungeonLayout l) =>
+            l.progression.nodes.Where(n => n.groupIds.Count > 0 || n.bossIds.Count > 0);
+
+        public static Result Run(PartyExpedition ex, DungeonLayout l, bool spatial = false, int attempts = -1, float keyTimer = 0f, bool keepSims = false)
+        {
+            var r = new Result();
+            int tries = attempts > 0 ? attempts : ex.maxAttempts;
+            var sb = new System.Text.StringBuilder();
+            foreach (var n in Encounters(l))
+            {
+                bool boss = n.kind == NodeKind.Boss, won = false;
+                string label = n.label ?? n.id;
+                for (int a = 0; a < tries && !won; a++)
+                {
+                    var sim = ex.Begin(label, ex.Enemies(l, n), boss);
+                    if (spatial)
+                        sim.UseArena(ArenaGrid.Open(UnityEngine.Vector2.zero, boss ? 20f : 15f, 0.5f,
+                            new[] { (new UnityEngine.Vector2(-7f, 2f), 1.4f), (new UnityEngine.Vector2(7f, 2f), 1.4f) }),
+                            new UnityEngine.Vector2(0, -12), new UnityEngine.Vector2(0, 5));
+                    var bossC = sim.Enemies.FirstOrDefault(e => e.isBoss); int used = 0;
+                    while (sim.outcome == CombatOutcome.Running)
+                    {
+                        sim.Step();
+                        if (bossC != null && ex.plan != null && ex.plan.autoWill && sim.lordWill > 0 && used < 3 && bossC.Pct < new[] { 0.8f, 0.5f, 0.25f }[used])
+                        { sim.Intervene((LordAction)(used % 3)); used++; }
+                    }
+                    r.time += sim.time + 20f;                                  // walking and resting between pulls
+                    ex.Finish(sim, boss ? 3 : 2, boss, n.kind == NodeKind.Elite);
+                    won = sim.outcome == CombatOutcome.Victory;
+                    if (keepSims) r.fights.Add(sim);
+                    sb.Append(won ? 'W' : 'x');
+                }
+                sb.Append(' ');
+                if (!won) { r.stoppedAt = label; break; }
+                if (boss) r.bossesKilled++;
+            }
+            r.cleared = r.stoppedAt == null;
+            r.timed = keyTimer <= 0 || r.time <= keyTimer;
+            r.trail = sb.ToString().Trim();
+            return r;
         }
     }
 }

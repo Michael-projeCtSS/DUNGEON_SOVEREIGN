@@ -121,3 +121,13 @@ MonoBehaviour:
     prefab: {fileID: 1828687714252204448, guid: d4c7f9f05d9058748baeef35dfce59ec, type: 3}
   - key: VFX/PF_VFX_SPARKS
     prefab: {fileID: 5916959816997761752, guid: b70aec6856856e24580b6bf75f215e8c, type: 3}
+  - key: Characters/Heroes/PF_U09_HERO_TANK_C_MOD
+    prefab: {fileID: 7836766815212337035, guid: dce259e5355a40f41b5384536a0544e7, type: 3}
+  - key: Characters/Heroes/PF_U09_HERO_HEALER
+    prefab: {fileID: 2327520366199747943, guid: 643382d8045b9b94e902ad750f3d7db9, type: 3}
+  - key: Characters/Heroes/PF_U09_HERO_ROGUE
+    prefab: {fileID: 426773605031807766, guid: 36e722c5ed42e1b488013021383d1369, type: 3}
+  - key: Characters/Heroes/PF_U09_HERO_HUNTER
+    prefab: {fileID: 4963461326169263694, guid: 4382952ca27e0cc49ab8e8b770e1aeb9, type: 3}
+  - key: Characters/Heroes/PF_U09_HERO_MAGE
+    prefab: {fileID: 6920630588696583507, guid: cb8cbf8e8136ff84683bc8aad963fe7c, type: 3}

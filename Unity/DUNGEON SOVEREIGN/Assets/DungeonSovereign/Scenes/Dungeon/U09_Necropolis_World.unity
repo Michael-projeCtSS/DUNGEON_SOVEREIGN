@@ -32672,7 +32672,7 @@ MonoBehaviour:
   cam: {fileID: 1535323438}
   autoStart: 1
   startDelay: 1
-  distance: 26
+  distance: 20
   minDistance: 12
   maxDistance: 60
   pitch: 55

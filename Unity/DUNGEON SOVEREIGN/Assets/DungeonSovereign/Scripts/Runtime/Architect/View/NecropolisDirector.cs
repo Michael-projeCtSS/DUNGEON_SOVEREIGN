@@ -35,6 +35,9 @@ namespace DungeonSovereign.Architect.View
             if (!cam) cam = Camera.main;
             if (fader) fader.focus = Focus;
             if (world) world.focus = Focus;
+            // CP028: the living hero world off-screen and the fantasy HUD bound to it (added when the scene lacks them)
+            if (!FindAnyObjectByType<WorldSimDriver>()) { var w = gameObject.AddComponent<WorldSimDriver>(); if (runner) { w.catalog = runner.catalog; w.playerPlan = runner.lordPlan; } }
+            if (!FindAnyObjectByType<FantasyHud>()) gameObject.AddComponent<FantasyHud>();
         }
 
         void Start()
@@ -98,7 +101,6 @@ namespace DungeonSovereign.Architect.View
             if (k.digit1Key.wasPressedThisFrame) Time.timeScale = 1;
             if (k.digit2Key.wasPressedThisFrame) Time.timeScale = 2;
             if (k.digit4Key.wasPressedThisFrame) Time.timeScale = 4;
-            if (k.tabKey.wasPressedThisFrame && runner && runner.encounter) runner.encounter.showHud = !runner.encounter.showHud;
         }
     }
 }

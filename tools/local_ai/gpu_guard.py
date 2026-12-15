@@ -6,6 +6,9 @@ heavy_job()  context manager for ONE heavy GPU job at a time across processes (F
              Blender Cycles): takes the cross-process lock .local/gpu_heavy.lock (stale locks of dead PIDs are cleared, live
              ones are waited for, never killed), waits for headroom, samples power every 2 s to integrate energy, and appends
              kind, seconds, peak VRAM, energy and outcome to reports/<sprint>/data/gpu_jobs.jsonl for COST_TRACKING.
+Multi-agent (14.12.2026): the lock is machine-wide. heavy_job takes the shared lock PROJEKTY_AI/.ds_shared/gpu_heavy.lock AND
+the legacy per-repo locks of every sibling working copy (DUNGEON_SOVEREIGN, DS_CF_U09), so an older copy of this module in the
+other clone still sees the job. Other agents' locks are only waited for, never removed (stale = owner PID dead).
 Sprint folder: env DS_SPRINT (default U08). Every snapshot also goes to reports/<sprint>/data/resources.jsonl.
 
 python tools/local_ai/gpu_guard.py            -> prints one snapshot and logs it
@@ -27,6 +30,9 @@ DATA = ROOT / 'reports' / SPRINT / 'data'
 LOG = DATA / 'resources.jsonl'
 JOBS = DATA / 'gpu_jobs.jsonl'
 LOCK = ROOT / '.local/gpu_heavy.lock'
+SHARED_LOCK = ROOT.parent / '.ds_shared' / 'gpu_heavy.lock'
+SIBLINGS = ('DUNGEON_SOVEREIGN', 'DS_CF_U09')
+LOCKS = [SHARED_LOCK] + sorted({ROOT.parent / n / '.local' / 'gpu_heavy.lock' for n in SIBLINGS if (ROOT.parent / n).is_dir()} | {LOCK})
 
 
 class LowResources(RuntimeError):
@@ -91,26 +97,62 @@ def _pid_alive(pid):
     return code.value == 259                                          # STILL_ACTIVE
 
 
-def _acquire(kind, tag, timeout):
-    LOCK.parent.mkdir(parents=True, exist_ok=True)
-    t0 = time.time()
+def _try_one(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
     while True:
         try:
-            fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            os.write(fd, json.dumps(dict(pid=os.getpid(), kind=kind, tag=tag, utc=datetime.now(timezone.utc).isoformat())).encode())
-            os.close(fd)
-            return
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, payload); os.close(fd)
+            return None
         except FileExistsError:
             try:
-                held = json.loads(LOCK.read_text(encoding='utf-8'))
+                held = json.loads(path.read_text(encoding='utf-8'))
             except (ValueError, OSError):
                 held = {}
             if held.get('pid') and not _pid_alive(held['pid']):
-                LOCK.unlink(missing_ok=True)                          # owner process is gone: stale lock
+                path.unlink(missing_ok=True)                          # owner process is gone: stale lock
                 continue
-            if time.time() - t0 > timeout:
-                raise LowResources(f'GPU busy: {held}')
-            time.sleep(5)
+            return held or {'lock': str(path)}
+
+
+def _release(paths):
+    for p in paths:
+        try:
+            if json.loads(p.read_text(encoding='utf-8')).get('pid') == os.getpid():
+                p.unlink(missing_ok=True)                             # only our own lock files
+        except (ValueError, OSError):
+            pass
+
+
+def _acquire(kind, tag, timeout):
+    """All locks in a fixed order (no deadlock between copies); on any busy lock release ours and wait."""
+    payload = json.dumps(dict(pid=os.getpid(), kind=kind, tag=tag, root=ROOT.name, utc=datetime.now(timezone.utc).isoformat())).encode()
+    t0 = time.time()
+    while True:
+        taken, busy = [], None
+        for p in LOCKS:
+            busy = _try_one(p, payload)
+            if busy is not None:
+                break
+            taken.append(p)
+        if busy is None:
+            return
+        _release(taken)
+        if time.time() - t0 > timeout:
+            raise LowResources(f'GPU busy: {busy}')
+        time.sleep(5)
+
+
+def busy():
+    """Who holds a heavy-job lock right now (any working copy), or None."""
+    for p in LOCKS:
+        try:
+            held = json.loads(p.read_text(encoding='utf-8'))
+            if held.get('pid') and _pid_alive(held['pid']):
+                return held
+        except (ValueError, OSError):
+            pass
+    return None
 
 
 @contextmanager
@@ -151,8 +193,14 @@ def heavy_job(kind, tag='', min_ram_gb=1.5, min_commit_gb=3.0, min_vram_gb=0.0, 
         JOBS.parent.mkdir(parents=True, exist_ok=True)
         with JOBS.open('a', encoding='utf-8') as f:
             f.write(json.dumps(rec, ensure_ascii=False) + '\n')
-        LOCK.unlink(missing_ok=True)
+        _release(LOCKS)
 
 
 if __name__ == '__main__':
-    print(json.dumps(snapshot('manual'), ensure_ascii=False, indent=1))
+    import sys
+    if sys.argv[1:] == ['--selftest']:                                   # shared lock blocks a second holder, then releases
+        with heavy_job('selftest', 'lock', timeout=5) as r:
+            print('held', [str(p) for p in LOCKS if p.exists()], 'busy()', busy())
+        print('after release', [str(p) for p in LOCKS if p.exists()])
+    else:
+        print(json.dumps(snapshot('manual'), ensure_ascii=False, indent=1))
