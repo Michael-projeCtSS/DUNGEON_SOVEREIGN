@@ -1,0 +1,318 @@
+{
+ "_doc": "Who may change which paths on a branch that is integrated into main (docs/ops/AGENT_WORKSPACES.md). First matching rule wins. Checked by tools/ops/check_branch_scope.py before integration.",
+ "agents": {
+  "CLAUDE": {
+   "workspace": "DUNGEON_SOVEREIGN",
+   "branches": [
+    "main",
+    "integration/*",
+    "claude/*"
+   ]
+  },
+  "CODEX": {
+   "workspace": "DS_CF_U09",
+   "branches": [
+    "codex/*"
+   ]
+  },
+  "GROK": {
+   "workspace": "DS_OPS_CLEANUP",
+   "branches": [
+    "ops/*",
+    "grok/*",
+    "cursor/*"
+   ]
+  }
+ },
+ "rules": [
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/ProjectSettings/**",
+   "owners": [
+    "CLAUDE"
+   ],
+   "note": "global Unity settings: Codex/Grok request a change"
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/Settings/**",
+   "owners": [
+    "CLAUDE"
+   ],
+   "note": "URP assets"
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Packages/**",
+   "owners": [
+    "CLAUDE"
+   ]
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/**",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Equipment/**",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/**",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/**",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Characters/**",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Data/Races/**",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Characters/**",
+   "owners": [
+    "CODEX",
+    "CLAUDE"
+   ],
+   "note": "VisualIdentity / appearance: Codex; gameplay hooks: Claude"
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Audio/**",
+   "owners": [
+    "GROK",
+    "CLAUDE"
+   ],
+   "note": "Grok delivers verified clips + metadata; Claude wires banks and playback code"
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Audio/**",
+   "owners": [
+    "CLAUDE"
+   ]
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/**",
+   "owners": [
+    "CLAUDE",
+    "CODEX"
+   ],
+   "note": "tests for the agent's own systems"
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/**",
+   "owners": [
+    "CLAUDE",
+    "CODEX"
+   ],
+   "note": "editor review/build tools"
+  },
+  {
+   "glob": "Unity/DUNGEON SOVEREIGN/**",
+   "owners": [
+    "CLAUDE"
+   ],
+   "note": "gameplay, world, UI, simulation, scenes"
+  },
+  {
+   "glob": "audio/factory/**",
+   "owners": [
+    "GROK"
+   ]
+  },
+  {
+   "glob": "reports/U09-CF/**",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "reports/agents/CODEX/**",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "reports/agents/GROK/**",
+   "owners": [
+    "GROK",
+    "CLAUDE"
+   ],
+   "note": "Claude may import a Grok report during integration"
+  },
+  {
+   "glob": "reports/agents/CLAUDE/**",
+   "owners": [
+    "CLAUDE"
+   ]
+  },
+  {
+   "glob": "reports/**",
+   "owners": [
+    "CLAUDE"
+   ]
+  },
+  {
+   "glob": "docs/production/CF_*",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "docs/production/contracts/CF_*",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "docs/production/CODEX_*.json",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "docs/production/GROK_*.json",
+   "owners": [
+    "GROK"
+   ]
+  },
+  {
+   "glob": "docs/production/**",
+   "owners": [
+    "CLAUDE"
+   ],
+   "note": "Codex/Grok report node state in their own docs/production/<AGENT>_*.json; Claude merges per node"
+  },
+  {
+   "glob": "skills/**",
+   "owners": [
+    "GROK",
+    "CLAUDE",
+    "CODEX"
+   ],
+   "note": "shared library; one canonical copy, sync-skills --check must pass"
+  },
+  {
+   "glob": ".claude/skills/**",
+   "owners": [
+    "GROK",
+    "CLAUDE",
+    "CODEX"
+   ]
+  },
+  {
+   "glob": ".agents/skills/**",
+   "owners": [
+    "GROK",
+    "CLAUDE",
+    "CODEX"
+   ]
+  },
+  {
+   "glob": ".cursor/**",
+   "owners": [
+    "GROK",
+    "CLAUDE"
+   ]
+  },
+  {
+   "glob": "docs/ops/**",
+   "owners": [
+    "GROK",
+    "CLAUDE"
+   ]
+  },
+  {
+   "glob": "docs/U09-CF*",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "docs/**",
+   "owners": [
+    "CLAUDE",
+    "GROK"
+   ]
+  },
+  {
+   "glob": "tools/blender/**",
+   "owners": [
+    "CODEX",
+    "CLAUDE"
+   ]
+  },
+  {
+   "glob": "tools/local_ai/cf_*",
+   "owners": [
+    "CODEX"
+   ]
+  },
+  {
+   "glob": "tools/local_ai/gpu_guard.py",
+   "owners": [
+    "CLAUDE",
+    "CODEX",
+    "GROK"
+   ],
+   "note": "shared lock; behaviour changes reviewed by Claude"
+  },
+  {
+   "glob": "tools/**",
+   "owners": [
+    "CLAUDE",
+    "GROK"
+   ]
+  },
+  {
+   "glob": "AGENTS.md",
+   "owners": [
+    "CLAUDE",
+    "GROK"
+   ],
+   "note": "repo hygiene / shared instructions (ops tasks, reviewed by Claude)"
+  },
+  {
+   "glob": "CLAUDE.md",
+   "owners": [
+    "CLAUDE",
+    "GROK"
+   ],
+   "note": "repo hygiene / shared instructions (ops tasks, reviewed by Claude)"
+  },
+  {
+   "glob": ".gitignore",
+   "owners": [
+    "CLAUDE",
+    "GROK"
+   ],
+   "note": "repo hygiene / shared instructions (ops tasks, reviewed by Claude)"
+  },
+  {
+   "glob": "archive/**",
+   "owners": [
+    "CLAUDE",
+    "GROK"
+   ],
+   "note": "repo hygiene / shared instructions (ops tasks, reviewed by Claude)"
+  },
+  {
+   "glob": "**",
+   "owners": [
+    "CLAUDE"
+   ]
+  }
+ ]
+}

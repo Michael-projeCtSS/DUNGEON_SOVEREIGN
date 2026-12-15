@@ -31,7 +31,7 @@ LOG = DATA / 'resources.jsonl'
 JOBS = DATA / 'gpu_jobs.jsonl'
 LOCK = ROOT / '.local/gpu_heavy.lock'
 SHARED_LOCK = ROOT.parent / '.ds_shared' / 'gpu_heavy.lock'
-SIBLINGS = ('DUNGEON_SOVEREIGN', 'DS_CF_U09')
+SIBLINGS = ('DUNGEON_SOVEREIGN', 'DS_CF_U09', 'DS_OPS_CLEANUP', 'DS_INTEGRATION')   # every agent worktree on this machine
 LOCKS = [SHARED_LOCK] + sorted({ROOT.parent / n / '.local' / 'gpu_heavy.lock' for n in SIBLINGS if (ROOT.parent / n).is_dir()} | {LOCK})
 
 
@@ -198,7 +198,21 @@ def heavy_job(kind, tag='', min_ram_gb=1.5, min_commit_gb=3.0, min_vram_gb=0.0, 
 
 if __name__ == '__main__':
     import sys
-    if sys.argv[1:] == ['--selftest']:                                   # shared lock blocks a second holder, then releases
+    if sys.argv[1:2] == ['status']:                                      # who holds the machine-wide GPU lock (any agent)
+        print(json.dumps(busy(), ensure_ascii=False))
+    elif sys.argv[1:2] == ['hold']:
+        # hold KIND TAG MINUTES - keep the shared GPU lock while an external tool renders (Mirli MCP, Blender UI, ComfyUI UI).
+        # Run it in its own terminal, start the render, stop with Ctrl+C when done (or it releases after MINUTES).
+        kind, tag = (sys.argv[2:3] or ['external'])[0], (sys.argv[3:4] or [''])[0]
+        minutes = float((sys.argv[4:5] or ['30'])[0])
+        with heavy_job(kind, tag, timeout=1800) as r:
+            print(f'HELD gpu lock for {kind}:{tag} up to {minutes:g} min (Ctrl+C releases)', flush=True)
+            try:
+                time.sleep(minutes * 60)
+            except KeyboardInterrupt:
+                r['outcome_override'] = 'released_by_user'
+        print('released')
+    elif sys.argv[1:] == ['--selftest']:                                   # shared lock blocks a second holder, then releases
         with heavy_job('selftest', 'lock', timeout=5) as r:
             print('held', [str(p) for p in LOCKS if p.exists()], 'busy()', busy())
         print('after release', [str(p) for p in LOCKS if p.exists()])

@@ -146,3 +146,11 @@ exports/
 /reports/overview/index.html
 /reports/catalog/renders/*/
 /reports/catalog/renders/tech_partial.json
+
+# Audio Factory (U09 CP031): Mirli renders stay local until the owner decides on publication; metadata is tracked
+/audio/factory/SOURCE/**
+!/audio/factory/SOURCE/.gitkeep
+/audio/factory/REVIEW/**
+!/audio/factory/REVIEW/.gitkeep
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Audio/Sfx/Local/
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Audio/Sfx/Local.meta

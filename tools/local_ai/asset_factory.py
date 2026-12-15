@@ -166,7 +166,7 @@ def mesh(args):
 def doctor():
     print('Project:',ROOT)
     print('ComfyUI:',COMFY)
-    assert (ROOT/'project.godot').is_file(), 'project.godot not found'
+    assert (ROOT/'Unity'/'DUNGEON SOVEREIGN'/'Assets').is_dir() or (ROOT/'project.godot').is_file(), 'project root not found (Unity project or archived Godot prototype)'
     assert (COMFY/'input').is_dir() and (COMFY/'output').is_dir(), 'ComfyUI folders not found'
     stats=request('/system_stats'); print('Devices:',json.dumps(stats.get('devices'),ensure_ascii=False))
     nodes=request('/object_info')

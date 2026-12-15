@@ -1,0 +1,76 @@
+{
+ "schema": "ds-agent-report/1",
+ "agent": "GROK",
+ "id": "OPS-CLEANUP-002",
+ "sprint": "U09",
+ "checkpoint": "OPS-CLEANUP-002",
+ "date": "2026-12-15",
+ "updated_utc": "2026-12-15T17:30:00+00:00",
+ "title": "Jedna biblioteka 28 skilli, reguły Cursora, warsztat audio pod Mirli (OPS-CLEANUP-001/002)",
+ "goal": "Uporządkowanie repo i skilli na osobnej gałęzi bez dotykania drzew Claude'a i Codexa.",
+ "branch": "ops/cleanup-001",
+ "commits": [
+  "fec24b7",
+  "cdfc126",
+  "7a3b07b"
+ ],
+ "current_task": {
+  "title": "Oczekuje na review Claude'a i decyzję właściciela o integracji z main",
+  "state": "BLOCKED",
+  "nodes": []
+ },
+ "done": [
+  "Kanon skilli w skills/ (28), lustra .claude/.agents zgodne (sync-skills --check OK)",
+  "Sprzeczności skilli: zakaz fal.ai/Higgsfield dopisany, ds-local-assets na Unity, link video-watch naprawiony",
+  "Reguły i komendy Cursora (.cursor/rules, .cursor/commands, indeks .cursor/skills/ds-project-skills)",
+  "Warsztat audio audio/factory (SOURCE, REVIEW, SFX, VOICE, AMBIENCE, MUSIC) + schemat metadanych",
+  "docs/FOLDER_MAP.md, docs/SOURCES_OF_TRUTH.md, migawka Atlas v2 (docs/atlas/v2-snapshot) bez zastępowania grafu",
+  "Kod właściciela SUP w graph.py i roadmap.json (bez węzłów)"
+ ],
+ "changed": [
+  "skills/, .claude/skills, .agents/skills",
+  "docs/AGENT_COORDINATION.md, AGENTS.md, CLAUDE.md",
+  "tools/production/graph.py (AGENT_OWNER), docs/production/roadmap.json (owners)",
+  "audio/factory/",
+  "Bez zmian w Unity, ProjectSettings, scenach i GUID"
+ ],
+ "tests": [
+  {
+   "name": "sync-skills.py --check",
+   "result": "OK (zweryfikowane przez Claude)"
+  },
+  {
+   "name": "graph.py check",
+   "result": "0 ERROR, 0 WARN (zweryfikowane przez Claude)"
+  },
+  {
+   "name": "check-kit.py",
+   "result": "FAIL na gałęzi (skille zmienione względem oryginałów Stefana) – naprawione w integracji"
+  },
+  {
+   "name": "wykrywanie skilli w Cursorze",
+   "result": "NOT RUN (workspace Cursora był main)"
+  }
+ ],
+ "issues": [
+  "Pełne ścieżki z nazwą użytkownika Windows w 15 plikach (oczyszczone w squashu integracyjnym)",
+  "Reguła Cursora 00 przypisywała Cursorowi Gameplay & World (sprzeczne z GD-003-A) – poprawione",
+  "Install-CursorRules.ps1 szukał .cursor w tools/cursor – poprawione",
+  "audio/factory/SOURCE i REVIEW bez .gitignore – dodane",
+  "Konfiguracja Cursora: Unity MCP na projekcie Claude'a, Meshy MCP z kluczem jawnym tekstem (decyzja właściciela)"
+ ],
+ "meshy": {
+  "credits_used": 0,
+  "note": "brak użycia"
+ },
+ "next": [
+  "Po akceptacji integracji: pierwsza partia SFX wg docs/production/contracts/AUDIO_EVENTS_CONTRACT.md",
+  "Raporty kolejnych checkpointów wg AGENT_REPORT_CONTRACT (reports/agents/GROK/<ID>/report.json)"
+ ],
+ "status": {
+  "technical": "PARTIAL",
+  "art": "NOT APPLICABLE"
+ },
+ "coordination": "Raport zaimportowany przez Claude z docs/ops/OPS-CLEANUP-001/002 w ramach review integracji U09 CP031; treść merytoryczna = handoff Groka + wyniki weryfikacji Claude'a.",
+ "cost": "NOT AVAILABLE (koszt Cursora/Groka poza lokalnymi logami)"
+}
