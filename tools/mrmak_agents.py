@@ -349,6 +349,15 @@ def render_agent(card_dir: Path, agent):
                 for f in r['_page_dir'].rglob('*'):
                     if f.is_file():
                         _link_or_copy(f, d / f.relative_to(r['_page_dir']))
+                # checkpoint pages link the sprint's technical report as ../tech/REPORT.html
+                tech = r['_page_dir'].parent.parent / 'package' / 'REPORT.html'
+                if tech.is_file() and not (rdir / 'tech' / 'REPORT.html').is_file():
+                    _link_or_copy(tech, rdir / 'tech' / 'REPORT.html')
+                    for rel in set(re.findall(r'(?:src|href|poster)="([^"#:]+)"', tech.read_text(encoding='utf-8', errors='ignore'))):
+                        f = (tech.parent / rel).resolve()
+                        if f.is_file() and tech.parent.resolve() in f.parents:
+                            _link_or_copy(f, rdir / 'tech' / rel)
+                keep.add('tech')
                 r['_full'] = f"r/{r['id']}/index.html"
                 r['_media_base'] = f"r/{r['id']}/"
         else:

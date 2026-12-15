@@ -4,21 +4,41 @@
   "role": "Core Engineering · Gameplay & World · integracja main",
   "workspace": "DUNGEON_SOVEREIGN",
   "branch": "main",
-  "roots": ["."],
-  "checkpoint_pages": [{"root": ".", "dir": "reports/U09/mrmak", "sprint": "U09", "workspace_dir": "U09"}]
+  "roots": [
+   "."
+  ],
+  "checkpoint_pages": [
+   {
+    "root": ".",
+    "dir": "reports/U09/mrmak",
+    "sprint": "U09",
+    "workspace_dir": "U09"
+   }
+  ]
  },
  "CODEX": {
   "role": "Character & Graphics Factory",
   "workspace": "DS_CF_U09",
   "branch": "codex/u09-cf-*",
-  "roots": ["../DS_CF_U09"],
-  "checkpoint_pages": [{"root": "../DS_CF_U09", "dir": "reports/U09-CF/mrmak", "sprint": "U09-CF"}]
+  "roots": [
+   "../DS_CF_U09"
+  ],
+  "checkpoint_pages": [
+   {
+    "root": "../DS_CF_U09",
+    "dir": "reports/U09-CF/mrmak",
+    "sprint": "U09-CF"
+   }
+  ]
  },
  "GROK": {
   "role": "Audio & Support Factory (Cursor)",
-  "workspace": "DS_OPS_CLEANUP",
-  "branch": "ops/* · grok/*",
-  "roots": ["../DS_OPS_CLEANUP"],
+  "workspace": "DS_AUDIO_FACTORY",
+  "branch": "audio/* · ops/* · grok/*",
+  "roots": [
+   "../DS_AUDIO_FACTORY",
+   "../DS_OPS_CLEANUP"
+  ],
   "checkpoint_pages": []
  }
 }
