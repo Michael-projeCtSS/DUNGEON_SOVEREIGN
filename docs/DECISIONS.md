@@ -510,3 +510,10 @@ Zastępują wcześniejsze pytania o pelerynę i biblioteki.
   - **Płeć przywódczyń:** LDR-GOBLIN, LDR-HELF, LDR-TROLL, LDR-UNDEAD, LDR-WELF = `f` (sprawdzone na referencjach LDR-*_FRONT).
   - **Uczciwa metryka bramki v3** (`rig_repair_v3_audit`): 0/35 regresji ponad tolerancję, ale surowy wzrost w co najmniej jednej strefie sztywnej w 18/35 (maks. +0,036), szersza metryka „face” CP022 wyższa w 9/35, szyja przejęła zgięcie w 15/35. Klasy: 10 bez zmian, 7 poprawa, 18 mieszane. Stwierdzenie CP023 „0 regresji” bez zastrzeżenia tolerancji było błędne.
   - **Modularny HERO-TANK-B (wzorzec):** 15 osobnych części na szkielecie ciała bazowego (Meshy HERO-TANK-B-BASE, 45 kredytów), maska ciała per część, `ModularOutfit` (Equip/Unequip/Swap/SetSlot/SetLoadout), kości Jaw/LeftEye/RightEye w awatarze, młot i tarcza w dłoniach (dopasowanie ESTIMATE). Hełm na nową głowę nie jest jeszcze dopasowany. Status: IMPLEMENTED · ART REVIEW REQUIRED.
+
+## U09 · GD-2026-12-15-003-A · trzech agentów i zakładki Mr. Mak (15.12.2026, dyrektywa GD przekazana przez właściciela)
+- Role: Claude = Core Engineering, Gameplay & World, integracja `main`; Codex = Character & Graphics Factory; Grok w Cursorze = Audio & Support Factory. Agent nie wykonuje zadań przypisanych innym.
+- Integracja pracy Groka tylko przez osobną gałąź integracyjną; **scalenie z main wymaga zgody właściciela** (stan: oczekuje, `integration/ops-cleanup-001` @ cce086d).
+- Mr. Mak: stały pasek Przegląd · CLAUDE · CODEX · GROK · PRODUCTION · GDD · DECISIONS · BACKLOG · ARCHIWUM; stare karty sprintów tylko w ARCHIWUM (nic nie usuwamy); publikacja nie tworzy zakładek; EXE Mr. Mak bez zmian.
+- Atlas v2 (z pracy Groka) jest materiałem referencyjnym — nie zastępuje bieżącego grafu `docs/production/`.
+- Wykonane w CP031 (2d4b317, cc5c6e9). Wartości balansu w `CombatTuning` są strojeniem wykonawczym w ramach zatwierdzonego modelu D-010 (N/H/M + osobna warstwa Mythic+), nie nową decyzją projektową.

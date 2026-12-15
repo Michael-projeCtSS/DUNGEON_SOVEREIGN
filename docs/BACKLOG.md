@@ -274,3 +274,15 @@ Standard: `docs/CHARACTER_GEOMETRY_STANDARD.md` (sekcja EQ). Audyt: `tools/blend
 - [ ] Chwyt broni przez `WeaponGrip` (obecnie dopasowanie statyczne w pozie T).
 - [ ] 13 odrzuconych głów (Blender), lip-sync na kościach Jaw, biblioteki animacji per archetyp.
 - [ ] Zastosować pipeline modularny do kolejnych bohaterów (9 klas) i przywódców.
+
+### U09 CP031 · trzech agentów i role w walce (GD-2026-12-15-003-A)
+- [x] Integracja pracy Groka na gałęzi `integration/ops-cleanup-001` (cce086d) z poprawkami; kolejka `docs/ops/INTEGRATION_QUEUE.md`.
+- [ ] Scalenie `integration/ops-cleanup-001` z main — **czeka na zgodę właściciela**.
+- [x] Mr. Mak: pasek 9 zakładek, zakładki agentów, ARCHIWUM, kontrakt raportu i skill `ds-agent-reporting`.
+- [x] Kontrakt zdarzeń audio dla Groka; [ ] AUD-07 SfxDirector V1 (Claude) po scaleniu, [ ] AUD-08 pierwsza partia SFX (Grok).
+- [x] Audyt ról w walce + naprawy: boss bez bezczynności i kitingu, zestaw healera, leczenie skalowane ekwipunkiem, balans N/H/M/M+ i ekonomii.
+- [ ] Przerwania z czasem reakcji i rotacją (dziś 98–100% skuteczne), test aggro reset, COM-01 kontrakt zdarzeń walki.
+- [ ] Animacje/VFX: Kościana włócznia, Pancerz wiary, Modlitwa skupienia.
+- [ ] Zgodność poziomów na Mythic dla drużyny regularnej (szczegółowy 100% vs uproszczony 58%).
+- [ ] Światło sali tronowej i kadr kamery w walce (drużyna pod HUD).
+- [ ] Izolacja MCP: Codex/Cursor wskazują projekt Unity Claude'a; Meshy MCP z kluczem jawnym w konfiguracji Cursora — decyzja właściciela (rotacja klucza).
