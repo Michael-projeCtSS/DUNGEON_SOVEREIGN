@@ -26,7 +26,7 @@ namespace DungeonSovereign.Combat
             {
                 Difficulty.Heroic => new DifficultyRules(1.36f, CombatTuning.heroicPower, 0.92f, 0.92f, 145f, 15, 4, 2, "h"),
                 Difficulty.Mythic => new DifficultyRules(1.62f, CombatTuning.mythicPower, 0.86f, 0.85f, 140f, 20, 8, 4, "m"),
-                _ => new DifficultyRules(1f, 1f, 1f, 1f, 150f, 10, 0, 1, null),
+                _ => new DifficultyRules(1f, 1f, 1f, CombatTuning.normalCast, 150f, 10, 0, 1, null),
             };
             if (d != Difficulty.Mythic || key <= 0) return p;
             // Mythic+: +8% health and CombatTuning.keyPower (CP031: 8%) power per key level, loot +1 item level per level (capped), prestige grows

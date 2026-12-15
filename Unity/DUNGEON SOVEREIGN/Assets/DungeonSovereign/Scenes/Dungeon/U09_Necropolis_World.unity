@@ -32893,6 +32893,8 @@ MonoBehaviour:
   pitch: 55
   yaw: 18
   follow: 3
+  safeBottom: 0.27
+  safeTop: 0.86
 --- !u!114 &529479106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96046,7 +96048,7 @@ MonoBehaviour:
     arena: 20
     fog: {r: 0.099, g: 0.1125, b: 0.135, a: 1}
     fogDensity: 0.0055
-    ambient: {r: 0.2552, g: 0.27719998, b: 0.3168, a: 1}
+    ambient: {r: 0.34, g: 0.33, b: 0.32, a: 1}
     content:
     - {fileID: 222972926}
   gates:

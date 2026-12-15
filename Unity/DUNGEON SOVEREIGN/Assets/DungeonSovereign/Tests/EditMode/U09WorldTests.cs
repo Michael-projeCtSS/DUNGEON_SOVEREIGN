@@ -82,13 +82,16 @@ namespace DungeonSovereign.Tests.EditMode
             Assert.AreEqual(b.id, LootCatalog.BaseId(h.id), "BiS targets the base item");
         }
 
-        [Test]
+        [Test, Timeout(600000)]   // CP032: 4 worlds x 3 presets x 18 days (~2 min)
         public void TheEconomyRewardsAnAttractiveChallengeNotPassivityOrSlaughter()
         {
             (int visits, int souls) Season(string preset)
             {
                 int v = 0, s = 0;
-                foreach (ulong seed in new ulong[] { 3, 11 })
+                // CP032: 4 worlds (seeds 10, 17, 24, 31), not 2 - with the reaction-based interrupts the 2-world sample (3, 11)
+                // flipped balanced vs passive by noise (478 vs 530); 4 worlds 1494 > 1264 > -454, 8 worlds 3287 > 2649 > -977
+                // (tools/unity/u09/U09EcoTune.cs, reports/U09/data/economy_probe_cp032.txt).
+                foreach (ulong seed in Enumerable.Range(1, 4).Select(i => (ulong)(i * 7 + 3)))
                 {
                     var w = HeroWorld.Standard(cat, LordPlan.Preset(preset), 100, seed);
                     for (int d = 0; d < 18; d++) w.Day();

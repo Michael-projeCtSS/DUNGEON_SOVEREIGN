@@ -68,6 +68,9 @@ namespace DungeonSovereign.Combat
         public readonly Dictionary<string, float> cooldowns = new();
         public readonly Dictionary<int, float> threat = new();       // dungeon side: hero id → threat
         public string casting; public float castLeft, castTotal; public bool castInterruptible; public int castTarget = -1;
+        /// <summary>CP032: serial of the current cast and the heroes who decided to interrupt it (hero id, time the kick lands).</summary>
+        [NonSerialized] public int castSerial;
+        [NonSerialized] public readonly List<(int hero, float at, int serial)> kickPlans = new();
         public int target = -1;
         public bool enraged, transformed;
         // boss data
@@ -117,7 +120,10 @@ namespace DungeonSovereign.Combat
         /// <summary>CP031: enemy power of the Heroic and Mythic profiles and its growth per Mythic+ key level (heals now scale
         /// with the healer's gear, so the harder profiles hit harder than before).</summary>
         public static float heroicPower = 1.26f, mythicPower = 1.58f, keyPower = 0.06f;
-        public static void Reset() { mobHp = 1.15f; mobPower = 1.1f; bossHp = 1.8f; bossPower = 1.25f; dodgeBias = 0.1f; simplifiedUptime = 1f; heroicPower = 1.26f; mythicPower = 1.58f; keyPower = 0.06f; }
+        /// <summary>CP032: enemy cast length on Normal (time to react for novice parties) and a scale of the interrupt
+        /// reaction delay (probes only; 1 = the reaction model).</summary>
+        public static float normalCast = 1f, reactionScale = 1f;
+        public static void Reset() { mobHp = 1.15f; mobPower = 1.1f; bossHp = 1.8f; bossPower = 1.25f; dodgeBias = 0.1f; simplifiedUptime = 1f; heroicPower = 1.26f; mythicPower = 1.58f; keyPower = 0.06f; normalCast = 1f; reactionScale = 1f; }
     }
 
     public sealed class CombatSim
@@ -315,6 +321,7 @@ namespace DungeonSovereign.Combat
             time += Dt;
             if (armedTrapAt > 0 && time >= armedTrapAt) { armedTrapAt = -1f; Trap("Uzbrojona pułapka Władcy wybucha"); }
             if (Spatial) React();
+            ResolveInterrupts();
             foreach (var c in all.ToList()) if (c.Alive) { if (c.side == Side.Dungeon) EnemyTick(c); else HeroTick(c); }
             if (Spatial) { Move(); ResolveAreas(); }
             if (!LiveEnemies.Any()) { outcome = CombatOutcome.Victory; Emit(CombatEventKind.Victory, null, null, time, $"Zwycięstwo: {encounterName} ({time:0.0} s)"); }
@@ -468,9 +475,12 @@ namespace DungeonSovereign.Combat
         void Begin(Combatant e, string ability, float cast, bool interruptible, int target, string text)
         {
             cast *= castScale;
+            bool frenzy = interruptible && e.isBoss && e.enraged;          // CP032: an enraged boss cannot be interrupted
+            if (frenzy) interruptible = false;
             e.casting = ability; e.castLeft = e.castTotal = cast; e.castInterruptible = interruptible; e.castTarget = target;
+            e.castSerial++; e.kickPlans.Clear();
             var def = cat ? cat.Ability(ability) : null;
-            string line = $"{text}{(def != null && !string.IsNullOrEmpty(def.telegraph) ? $" – {def.telegraph}" : "")}{(interruptible ? " (do przerwania)" : "")}";
+            string line = $"{text}{(def != null && !string.IsNullOrEmpty(def.telegraph) ? $" – {def.telegraph}" : "")}{(interruptible ? " (do przerwania)" : frenzy ? " (nie do przerwania – szał)" : "")}";
             AreaEffect first = null;
             if (!interruptible && IsArea(ability))
             {
@@ -510,6 +520,88 @@ namespace DungeonSovereign.Combat
                 }
             }
             Emit(CombatEventKind.Telegraph, e, Get(target), cast, line, first);
+            if (interruptible) AssignInterrupt(e);
+        }
+
+        // ------------------------------------------------------------------ CP032 interrupts (both levels)
+        // An interruptible cast is answered by ONE assigned hero (rotation: shortest cooldown first, then fastest
+        // reaction). The kick lands after the hero's reaction time; it fails when the cast finishes first, the hero is
+        // out of reach, stunned or dead, or the hero fumbles (skill). Poor party coordination makes a second hero kick
+        // the same cast (wasted cooldown). Low-priority casts are let through when the party holds its last interrupt.
+        public static int InterruptPriority(string ability) => ability switch
+        {
+            "raise_fallen" or "necromantic_ritual" => 3,       // must stop: more enemies / big damage
+            "shadow_volley" => 2,
+            _ => 1,
+        };
+        public static string KickKey(Combatant h) => h.role == HeroRole.Caster ? "counterspell" : h.role == HeroRole.Melee ? "kick" : "silence";
+        public static float KickCooldown(Combatant h) => h.role == HeroRole.Melee ? 15f : h.role == HeroRole.Caster ? 24f : 20f;
+        static float KickReach(Combatant h) => h.role == HeroRole.Melee ? 2.6f : 30f;
+        static bool CanKick(Combatant h) => h.role is HeroRole.Melee or HeroRole.Ranged or HeroRole.Caster;
+        /// <summary>Seconds from the cast starting to the kick landing: reaction, boss knowledge, finishing own cast.</summary>
+        public float InterruptDelay(Combatant h)
+        {
+            float notice = Mathf.Lerp(2.2f, 0.5f, h.reaction) * (1f - 0.35f * Knowledge(h));         // recognise the cast
+            float ownCast = h.casting == null ? 0f : h.skill >= 0.7f ? 0.2f : Mathf.Max(0.2f, h.castLeft); // veterans cancel, others finish
+            float split = 0.4f * (Spatial ? areas.Count(a => a.threatened.Contains(h.id))                // attention split by areas aimed at the hero
+                                          : Enemies.Count(x => x.casting != null && x.pendingHits.Contains(h.id)));
+            return (notice + ownCast + split) * CombatTuning.reactionScale;
+        }
+        /// <summary>Party coordination 0..1 (mean execution skill of the living party).</summary>
+        public float Coordination => LiveParty.Any() ? LiveParty.Average(h => h.skill) : 0f;
+        public int interruptsLanded, interruptsLate, interruptsWasted, interruptsFumbled, interruptsHeld, interruptsNoneReady, castsUninterruptible;
+
+        void AssignInterrupt(Combatant e)
+        {
+            var ready = LiveParty.Where(h => CanKick(h) && h.Ready(KickKey(h), time) && time >= h.stunnedUntil)
+                                 .OrderBy(KickCooldown).ThenByDescending(h => h.reaction).ThenBy(h => h.id).ToList();
+            if (ready.Count == 0) { interruptsNoneReady++; Emit(CombatEventKind.Telegraph, e, null, 0, $"Brak gotowego przerwania: {Name(e.casting)}"); return; }
+            if (InterruptPriority(e.casting) <= 1 && ready.Count <= 1)
+            { interruptsHeld++; Emit(CombatEventKind.Telegraph, e, null, 0, $"Drużyna oszczędza ostatnie przerwanie: {Name(e.casting)}"); return; }
+            var main = ready.FirstOrDefault(h => CanHit(h, e, KickReach(h) + 2f)) ?? ready[0];
+            e.kickPlans.Add((main.id, time + InterruptDelay(main), e.castSerial));
+            var second = ready.FirstOrDefault(h => h != main);
+            if (second != null && Roll((1f - Coordination) * 0.6f))               // nobody called it: two heroes go for it
+                e.kickPlans.Add((second.id, time + InterruptDelay(second), e.castSerial));
+        }
+
+        void ResolveInterrupts()
+        {
+            foreach (var e in Enemies)
+            {
+                if (e.kickPlans.Count == 0) continue;
+                for (int i = 0; i < e.kickPlans.Count; i++)
+                {
+                    var (hid, at, serial) = e.kickPlans[i];
+                    if (time < at) continue;
+                    var h = Get(hid);
+                    if (h != null && h.Alive && serial == e.castSerial && e.casting != null && (h.escaping || time < h.dodgingUntil || time < h.stunnedUntil))
+                    { e.kickPlans[i] = (hid, time + 0.25f, serial); continue; }       // busy (dodging, stunned): kicks when free
+                    e.kickPlans.RemoveAt(i--);
+                    if (h == null || !h.Alive || !h.Ready(KickKey(h), time)) continue;
+                    if (serial != e.castSerial || e.casting == null || !e.castInterruptible)
+                    {   // the cast is already stopped: a second kick on the same cast burns its cooldown
+                        h.Use(KickKey(h), time, KickCooldown(h)); interruptsWasted++;
+                        Emit(CombatEventKind.Interrupt, h, e, 0, $"{h.name}: przerwanie zmarnowane (cast już przerwany)");
+                        continue;
+                    }
+                    if (!CanHit(h, e, KickReach(h)))
+                    {   // out of reach: hand over to the next ready hero if there is still time
+                        Emit(CombatEventKind.Telegraph, h, e, 0, $"{h.name}: poza zasięgiem przerwania");
+                        var backup = LiveParty.Where(x => x != h && CanKick(x) && x.Ready(KickKey(x), time) && CanHit(x, e, KickReach(x)) && e.kickPlans.All(p => p.hero != x.id))
+                                              .OrderBy(KickCooldown).ThenByDescending(x => x.reaction).FirstOrDefault();
+                        if (backup != null) e.kickPlans.Add((backup.id, time + 0.5f * InterruptDelay(backup), serial));
+                        continue;
+                    }
+                    h.Use(KickKey(h), time, KickCooldown(h));
+                    if (h.casting != null) { h.casting = null; h.castLeft = 0; }                // drops its own cast to kick
+                    if (Roll((1f - h.skill) * 0.15f))
+                    { interruptsFumbled++; Emit(CombatEventKind.Interrupt, h, e, 0, $"{h.name}: przerwanie chybia ({Name(e.casting)})"); continue; }
+                    interruptsLanded++;
+                    Emit(CombatEventKind.Interrupt, h, e, 0, $"{h.name} przerywa: {Name(e.casting)} ({e.name})");
+                    e.casting = null; e.stunnedUntil = time + 1f; e.kickPlans.RemoveAll(p => p.serial == serial && p.hero == h.id);
+                }
+            }
         }
 
         void CastTick(Combatant e)
@@ -517,6 +609,10 @@ namespace DungeonSovereign.Combat
             e.castLeft -= Dt;
             if (e.castLeft > 0) return;
             var a = e.casting; e.casting = null;
+            if (e.castInterruptible && e.kickPlans.Count > 0)
+            { interruptsLate++; Emit(CombatEventKind.Telegraph, e, null, 0, $"Przerwanie za późno: {Name(a)} ({e.name})"); }
+            else if (!e.castInterruptible && (a == "raise_fallen" || a == "necromantic_ritual" || a == "shadow_volley")) castsUninterruptible++;
+            e.kickPlans.Clear();
             float p = e.power * (e.enraged ? 1.5f : 1f);
             switch (a)
             {
@@ -758,17 +854,7 @@ namespace DungeonSovereign.Combat
 
         void DpsTick(Combatant h)
         {
-            // interrupt duty: caster first, then melee (kick), then ranged
-            string key = h.role == HeroRole.Caster ? "counterspell" : h.role == HeroRole.Melee ? "kick" : "silence";
-            float reach = h.role == HeroRole.Melee ? 2.6f : 30f;
-            var caster = LiveEnemies.FirstOrDefault(e => e.casting != null && e.castInterruptible && e.castLeft < 2.0f && CanHit(h, e, reach));
-            if (caster != null && h.Ready(key, time) && Roll(0.5f + h.reaction * 0.5f))
-            {
-                h.Use(key, time, h.role == HeroRole.Caster ? 20f : 12f);
-                Emit(CombatEventKind.Interrupt, h, caster, 0, $"{h.name} przerywa: {Name(caster.casting)} ({caster.name})");
-                caster.casting = null; caster.stunnedUntil = time + 1f;
-                return;
-            }
+            // CP032: interrupts are assigned when the cast starts (AssignInterrupt) and land in ResolveInterrupts
             if (h.casting != null)
             {
                 h.castLeft -= Dt; if (h.castLeft > 0) return;

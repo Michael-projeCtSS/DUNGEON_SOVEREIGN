@@ -18,7 +18,7 @@ public static class U09CombatAudit
     {
         public int runs, cleared, fights, wins, wipes, timeouts, heroDeaths, deathsMechanic, interruptibleCasts, interrupts, telegraphs, dodges, mechHits,
             taunts, defensives, blocked, retargets, enemySamples, enemyOnTank, meleeSamples, meleeBehind, rangedSamples, healerSamples, healerOom,
-            castEventsHero, summons;
+            castEventsHero, summons, kLanded, kLate, kWasted, kFumbled, kHeld, kNone, kUnint;
         public float fightTime, rangedGap;
         public readonly Dictionary<string, float> dmgByRole = new(), healByRole = new();
         public readonly Dictionary<string, int> deathsByRole = new(), fightsByKind = new(), winsByKind = new();
@@ -31,7 +31,7 @@ public static class U09CombatAudit
 
     static float Angle(Vector2 facing, Vector2 d) => Vector2.Angle(facing, d);
 
-    public static string Run(int seeds = 12, string tag = "cp031_before")
+    public static string Run(int seeds = 12, string tag = "cp031_before", float skill = -1f)
     {
         System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;   // JSON decimals
         var cat = U05ArchitectContent.Load();
@@ -47,7 +47,7 @@ public static class U09CombatAudit
             {
                 var plan = new LordPlan { difficulty = s.d, keyLevel = s.key, affix = s.key > 0 ? "tyrania" : null };
                 var ex = new PartyExpedition(cat, (ulong)(seed * 101), plan);
-                foreach (var h in ex.heroes) { foreach (var sl in CombatSim.Slots) h.gear[sl] = s.ilvl; LootRules.Recompute(h); h.hp = h.maxHp; }
+                foreach (var h in ex.heroes) { foreach (var sl in CombatSim.Slots) h.gear[sl] = s.ilvl; LootRules.Recompute(h); h.hp = h.maxHp; if (skill >= 0) { h.skill = skill; h.reaction = skill; } }
                 A.runs++;
                 bool all = true;
                 foreach (var n in ExpeditionRunner.Encounters(slice))
@@ -82,6 +82,7 @@ public static class U09CombatAudit
                             }
                         }
                         A.fights++; A.fightTime += sim.time;
+                        A.kLanded += sim.interruptsLanded; A.kLate += sim.interruptsLate; A.kWasted += sim.interruptsWasted; A.kFumbled += sim.interruptsFumbled; A.kHeld += sim.interruptsHeld; A.kNone += sim.interruptsNoneReady; A.kUnint += sim.castsUninterruptible;
                         A.fightsByKind[kind] = A.fightsByKind.GetValueOrDefault(kind) + 1;
                         A.timeByKind[kind] = A.timeByKind.GetValueOrDefault(kind) + sim.time;
                         if (sim.outcome == CombatOutcome.Victory) { A.wins++; A.winsByKind[kind] = A.winsByKind.GetValueOrDefault(kind) + 1; }
@@ -135,6 +136,7 @@ public static class U09CombatAudit
                                     if (src != null && src.side == Side.Party) A.castEventsHero++;
                                     break;
                                 case CombatEventKind.Interrupt:
+                                    if (ev.text == null || !ev.text.Contains(" przerywa:")) break;
                                     A.interrupts++;
                                     if (tgt != null) { string ik = tgt.isBoss ? "boss" : tgt.unitRole.ToString(); A.intrBySrc[ik] = A.intrBySrc.GetValueOrDefault(ik) + 1; }
                                     break;
@@ -171,8 +173,9 @@ public static class U09CombatAudit
                         $"\"enemy_on_tank\": {(A.enemySamples > 0 ? A.enemyOnTank / (float)A.enemySamples : 0):0.000}, \"melee_behind_elite_boss\": {(A.meleeSamples > 0 ? A.meleeBehind / (float)A.meleeSamples : 0):0.000}, " +
                         $"\"ranged_mean_distance_m\": {(A.rangedSamples > 0 ? A.rangedGap / A.rangedSamples : 0):0.0}, \"healer_oom_share\": {(A.healerSamples > 0 ? A.healerOom / (float)A.healerSamples : 0):0.000}, " +
                         $"\"interruptible_casts\": {A.interruptibleCasts}, \"interrupts\": {A.interrupts}, \"summons\": {A.summons}, \"telegraphs\": {A.telegraphs}, \"dodges\": {A.dodges}, \"mechanic_hits_on_heroes\": {A.mechHits}, " +
-                        $"\"taunts\": {A.taunts}, \"defensives\": {A.defensives}, \"blocked_notes\": {A.blocked}, \"retargets\": {A.retargets}, \"hero_cast_events\": {A.castEventsHero}}}");
+                        $"\"taunts\": {A.taunts}, \"defensives\": {A.defensives}, \"blocked_notes\": {A.blocked}, \"retargets\": {A.retargets}, \"hero_cast_events\": {A.castEventsHero}, \"interrupt_breakdown\": {{\"landed\": {A.kLanded}, \"late\": {A.kLate}, \"wasted_double\": {A.kWasted}, \"fumbled\": {A.kFumbled}, \"held_last_kick\": {A.kHeld}, \"none_ready\": {A.kNone}, \"uninterruptible_enraged\": {A.kUnint}}}}}");
             summary.AppendLine($"{s.name,-9} clear {A.cleared}/{A.runs} wins {A.wins}/{A.fights} (boss {WinRate("boss")}) wipes {A.wipes} TO {A.timeouts} | dmg {Share(A.dmgByRole, dmgTot)} | heal {Fl(A.healByRole)} | deaths {Ints(A.deathsByRole)} mech {A.deathsMechanic} | onTank {(A.enemySamples > 0 ? A.enemyOnTank / (float)A.enemySamples : 0):0.00} behind {(A.meleeSamples > 0 ? A.meleeBehind / (float)A.meleeSamples : 0):0.00} rngDist {(A.rangedSamples > 0 ? A.rangedGap / A.rangedSamples : 0):0.0} oom {(A.healerSamples > 0 ? A.healerOom / (float)A.healerSamples : 0):0.00} | intr {A.interrupts}/{A.interruptibleCasts} summons {A.summons} tele {A.telegraphs} dodge {A.dodges} mech {A.mechHits} taunt {A.taunts} def {A.defensives} blocked {A.blocked} heroCast {A.castEventsHero}");
+            summary.AppendLine($"   interrupts: landed {A.kLanded} late {A.kLate} double {A.kWasted} fumbled {A.kFumbled} held {A.kHeld} noneReady {A.kNone} enragedUnint {A.kUnint} -> success {(A.interruptibleCasts > 0 ? A.interrupts / (float)A.interruptibleCasts : 0):P0}");
             summary.AppendLine("   onTank by enemy: " + string.Join(", ", A.tankSamplesByEnemy.Select(x => $"{x.Key} {A.onTankByEnemy.GetValueOrDefault(x.Key) / (float)x.Value:0.00} (n{x.Value})")));
             summary.AppendLine("   casts/interrupts by caster: " + string.Join(", ", A.castsBySrc.Select(x => $"{x.Key} {A.intrBySrc.GetValueOrDefault(x.Key)}/{x.Value}")));
             summary.AppendLine("   tank damage taken: " + string.Join(", ", A.takenBy.OrderByDescending(x => x.Value).Take(8).Select(x => $"{x.Key} {x.Value / A.tankTaken:P0}")));

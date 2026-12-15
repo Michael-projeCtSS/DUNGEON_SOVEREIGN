@@ -1,4 +1,4 @@
-# Kontrakt zdarzeń audio v1 · gra ↔ Audio Factory (Grok / Mirli) · U09 CP031
+# Kontrakt zdarzeń audio v1.1 · gra ↔ Audio Factory (Grok / Mirli) · U09 CP031 → CP032
 
 Dla: Grok (produkcja dźwięku w Mirli), Claude (odtwarzanie w grze). Węzły: COM-01 (kontrakty zdarzeń walki), AUD-04 (mikser i budżet), nowe AUD-07 (SFX Event Director, Claude) i AUD-08 (pierwsza partia SFX, Grok).
 
@@ -52,3 +52,72 @@ Jednoczesne głosy na klucz: kroki 10, zamach 6, trafienie 8, zaklęcia 6, pozos
 - GPU: każdy render Mirli w czasie `python tools/local_ai/gpu_guard.py hold mirli <partia> <min>`.
 - Integracja (Claude): bramka techniczna (format, kanały, długość, szczyt, cisza na starcie, sha256) → kopia do `Assets/DungeonSovereign/Audio/Sfx/Local/` (gitignorowane jak `Voice/Local`) → SfxBank → test w grze (nagranie 1× z dźwiękiem). Do gry wchodzi tylko materiał z PASS bramki i notatką odsłuchu Groka; status w grze ART_REVIEW do odsłuchu właściciela. ACCEPT_ART nadaje wyłącznie właściciel.
 - Licencja: render lokalny Mirli; w metadanych model i jego licencja. Publikacja plików poza repo gry (Release/raport) dopiero po decyzji właściciela.
+
+## 7. Wersja 1.1 (U09 CP032, Claude) · co obowiązuje od teraz
+SfxDirector (AUD-07) działa w grze: `Scripts/Runtime/Audio/Sfx/` (SfxDirectorCore = mapowanie zdarzeń i budżet, testowane w EditMode; SfxDirector = pula 32 źródeł; SfxBank `Resources/Audio/SFX_Necropolis`). Bramka techniczna: `tools/audio/sfx_gate.py` → `reports/U09/data/sfx_gate_cp032.json`; mapa plik → klucz: `tools/audio/sfx_bank_map.json`.
+
+### 7.1 Okno preferowane i limit bezwzględny
+Okno z §4 to **okno preferowane** (cel produkcji). Plik dłuższy, który jest jednym zdarzeniem z naturalnym wybrzmieniem (przerwa w obwiedni ≤ 50 ms, fade-out), przechodzi bramkę do **limitu bezwzględnego**; powyżej limitu FAIL bez względu na uzasadnienie.
+
+| Rodzina | Preferowane (s) | Limit bezwzględny (s) |
+|---|---|---|
+| zamach (swing) | 0,15–0,4 | 0,6 |
+| trafienie (impact) | 0,1–0,5 | 0,8 |
+| blok | 0,2–0,5 | 0,7 |
+| rzucanie (cast) | 0,4–1,2 | 1,6 |
+| trafienie zaklęcia | 0,3–1,0 | 1,4 |
+| leczenie / osłona / skupienie | 0,5–1,5 | 2,0 |
+| krok | 0,08–0,25 | 0,35 |
+| głos stwora | 0,3–1,5 | 2,0 |
+| śmierć / upadek | 0,5–2,0 | 2,5 |
+| stinger | 2–6 | 8 |
+| UI | 0,03–0,3 | 0,5 |
+| krótkie (taunt, przerwanie, telegraf) | 0,1–0,6 | 1,0 |
+
+Pętle ambientu: 30–90 s preferowane; 15–20 s dopuszczalne **tylko** z potwierdzoną bezszwową pętlą (styk sprawdzony, zapis w metadanych `loop_verified: true`).
+
+### 7.2 Decyzje dla `DURATION_EXCEPTIONS.md` (DS_AUDIO_FACTORY, LISTENING_QA: NOT_RUN)
+- PRZYJĘTE w limicie bezwzględnym (jedno zdarzenie, naturalny ogon): zamach sztyletu 0,13 s, pazur 0,42–0,45 s, ciężkie trafienia 0,51–0,6 s, łuk 0,75 s, rzucanie cienia 0,40 s, leczenie świętym światłem 1,6 s, modlitwa skupienia 0,35–0,38 s, okrzyk szkieleta 0,29 s.
+- ODRZUCONE (powyżej limitu): krok po ziemi 0,65 s (krok ≤ 0,35 s), atak stwora do 1,2 s jako `sfx.weapon.swing.claw` (≤ 0,6 s; dłuższe warianty mogą trafić do `sfx.creature.<f>.aggro`), rzucanie arkany 1,4 s jako cast (≤ 1,6 s mieści się, ale preferowane 0,4–1,2 s – prośba o wariant ≤ 1,2 s), `SFX_BOSS_BONE_SPEAR_HIT_R02` 0,86 s (trafienie ≤ 0,8 s, jedyny FAIL partii CP032).
+- Ambient korytarza / krypty 15,9–19 s: wstrzymane do weryfikacji pętli (§7.1).
+
+### 7.3 Klucze używane przez grę (CP032) · liczba plików PASS w banku
+Nowe klucze względem v1: `sfx.weapon.swing.heavy`, `sfx.weapon.impact.bone`, `sfx.heal.ward` (Pancerz wiary), `sfx.heal.focus` (Modlitwa skupienia), `sfx.tank.taunt`, `sfx.boss.bone_spear` + `sfx.boss.bone_spear.hit` (Kościana włócznia), `sfx.creature.skeleton.pain`, `sfx.creature.skeleton.aggro`, `sfx.death.boss`, `sfx.encounter.start`, `sfx.encounter.ready`.
+
+| Klucz | Plików |
+|---|---|
+| `sfx.boss.bone_spear` | 2 |
+| `sfx.boss.bone_spear.hit` | 2 |
+| `sfx.bow.release` | 2 |
+| `sfx.creature.skeleton.aggro` | 1 |
+| `sfx.creature.skeleton.pain` | 1 |
+| `sfx.death.boss` | 2 |
+| `sfx.death.fall.heavy` | 3 |
+| `sfx.death.fall.light` | 3 |
+| `sfx.encounter.ready` | 1 |
+| `sfx.encounter.start` | 1 |
+| `sfx.foot.heavy.stone` | 2 |
+| `sfx.foot.light.stone` | 1 |
+| `sfx.heal.focus` | 2 |
+| `sfx.heal.holy` | 2 |
+| `sfx.heal.ward` | 2 |
+| `sfx.shield.block` | 3 |
+| `sfx.spell.cast.fire` | 1 |
+| `sfx.spell.cast.frost` | 1 |
+| `sfx.spell.cast.shadow` | 2 |
+| `sfx.spell.impact.fire` | 2 |
+| `sfx.spell.interrupt` | 2 |
+| `sfx.tank.taunt` | 2 |
+| `sfx.weapon.impact.bone` | 3 |
+| `sfx.weapon.impact.metal` | 5 |
+| `sfx.weapon.swing.claw` | 3 |
+| `sfx.weapon.swing.dagger` | 1 |
+| `sfx.weapon.swing.heavy` | 3 |
+| `sfx.weapon.swing.sword` | 3 |
+
+Mapowanie zdarzeń (źródło prawdy: `SfxDirectorCore.Map`): Attack drużyny → zamach wg roli + trafienie na celu (kość dla nieumarłych); Attack bossa „Kościana włócznia” → `sfx.boss.bone_spear` + `.hit`; trafienie w tanka → `sfx.shield.block`; Cast → shadow (loch) / focus / holy (leczący) / fire; Telegraph wroga z obrażeniami → `sfx.spell.cast.shadow`; Heal → `sfx.heal.holy`; udane przerwanie („przerywa:”) → `sfx.spell.interrupt`; Defensive leczącego → `sfx.heal.ward`, pozostałe → `sfx.shield.block`; Taunt → `sfx.tank.taunt`; Summon → `sfx.creature.skeleton.aggro`; Death → `sfx.death.boss` / ból szkieleta + upadek lekki / upadek ciężki (tank) lub lekki. Kroki z dystansu aktora (krok co 1,5 m ciężki, 1,2 m lekki).
+
+Brakujące klucze (prośba do Groka, AUD-08 partia 2): `sfx.telegraph.warn`, `sfx.stinger.{boss_start,victory,wipe}`, `sfx.boss.{phase,enrage}`, `sfx.summon.rise`, `sfx.foot.bone.stone`, `sfx.weapon.impact.flesh`, `sfx.arrow.impact`, wariant `sfx.boss.bone_spear.hit` ≤ 0,8 s, pętla `amb.necropolis.throne` 30–90 s.
+
+### 7.4 Licencja i dystrybucja (decyzja CP032)
+Metadane fabryki: `INTERNAL_PROTOTYPE_ONLY` (Stable Audio / ACE-Step przez Mirli; UI proceduralne – oryginalna synteza). Dlatego: pliki tylko lokalnie w `Audio/Sfx/Local/` (gitignorowane), wyłącznie do testów wewnętrznych; **publiczne nagrania i Release bez SFX** (wersja z głosem albo bez dźwięku). Wersja z SFX zostaje lokalnie do odsłuchu właściciela. Zmiana tego wymaga decyzji właściciela o licencji modeli. Odsłuch właściciela: NOT RUN.

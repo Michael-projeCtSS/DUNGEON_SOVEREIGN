@@ -1,0 +1,184 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef6152a8c29d4cc46aff52a786552bd7, type: 3}
+  m_Name: SFX_Necropolis
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Audio.Sfx.SfxBank
+  entries:
+  - key: sfx.boss.bone_spear
+    clips:
+    - {fileID: 8300000, guid: 8d83f5b2822dfb249850b9c11ddfdb1a, type: 3}
+    - {fileID: 8300000, guid: 44321599a3db5024aaeca313ebce9d01, type: 3}
+    volume: 0.85
+    jitter: 0
+  - key: sfx.boss.bone_spear.hit
+    clips:
+    - {fileID: 8300000, guid: 58d67532f4b218d4fbb119998d3cd4ac, type: 3}
+    volume: 0.85
+    jitter: 0
+  - key: sfx.bow.release
+    clips:
+    - {fileID: 8300000, guid: d396fb15d75dffc4da7710a26ebd2830, type: 3}
+    - {fileID: 8300000, guid: 781595d05e8e83344a47474f28a87190, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.creature.skeleton.aggro
+    clips:
+    - {fileID: 8300000, guid: 95a14b62b5a862149aedd6be34e60740, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.creature.skeleton.pain
+    clips:
+    - {fileID: 8300000, guid: ffdb9d56922ee074ab8142f55782160f, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.death.boss
+    clips:
+    - {fileID: 8300000, guid: 302b0a5cac46e834ea92cad15b22f17f, type: 3}
+    - {fileID: 8300000, guid: 2645b6d009d82aa4d9cd2e6ba682e089, type: 3}
+    volume: 0.7
+    jitter: 0
+  - key: sfx.death.fall.heavy
+    clips:
+    - {fileID: 8300000, guid: bea077d17ea82514380cfe61f5e32fdd, type: 3}
+    - {fileID: 8300000, guid: ef5d3f335f692f54b972c241e8e0bbe4, type: 3}
+    - {fileID: 8300000, guid: 7ea8f5b8e0d26fd4ea277fc09885678a, type: 3}
+    volume: 0.7
+    jitter: 0
+  - key: sfx.death.fall.light
+    clips:
+    - {fileID: 8300000, guid: d6b19171b9e743240baba022807cfe18, type: 3}
+    - {fileID: 8300000, guid: e26f5a66e839598499c59dee3c5668f5, type: 3}
+    - {fileID: 8300000, guid: 2cb0e4241cc85d045afb048aaa063d00, type: 3}
+    volume: 0.7
+    jitter: 0
+  - key: sfx.encounter.ready
+    clips:
+    - {fileID: 8300000, guid: 4215ebc3704f7cd49b739345684228ab, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.encounter.start
+    clips:
+    - {fileID: 8300000, guid: 345f6ee292ddf5e43be3c60682bc262b, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.foot.heavy.stone
+    clips:
+    - {fileID: 8300000, guid: 0291216a732677642b1440d3bc942090, type: 3}
+    - {fileID: 8300000, guid: 86df8525311a3d64bb23b6d327167cb8, type: 3}
+    volume: 0.35
+    jitter: 1
+  - key: sfx.foot.light.stone
+    clips:
+    - {fileID: 8300000, guid: 60178e5bca8b350439dea9f6a3889a34, type: 3}
+    volume: 0.35
+    jitter: 1
+  - key: sfx.heal.focus
+    clips:
+    - {fileID: 8300000, guid: 37d3e3db7e774d945b9b2db3623ad40d, type: 3}
+    - {fileID: 8300000, guid: 44d02c962f06af14eb4b43eb23f97836, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.heal.holy
+    clips:
+    - {fileID: 8300000, guid: 14d6d486f114d9f41a8d1481d60a1df5, type: 3}
+    - {fileID: 8300000, guid: a71337dc2907b99409d9dc297c0aab5c, type: 3}
+    volume: 0.45
+    jitter: 0
+  - key: sfx.heal.ward
+    clips:
+    - {fileID: 8300000, guid: 227cdd7e207bddd4f83c0422dc81873f, type: 3}
+    - {fileID: 8300000, guid: 43ed864f7f2b4bd4e838e94574604265, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.shield.block
+    clips:
+    - {fileID: 8300000, guid: b5d39f680e9f5734e93995f6f39a7419, type: 3}
+    - {fileID: 8300000, guid: 726c8ae6082cb5942ad922f0b81f8a9a, type: 3}
+    - {fileID: 8300000, guid: 00951844a3984784c85ca09175eb8ad1, type: 3}
+    volume: 0.55
+    jitter: 1
+  - key: sfx.spell.cast.fire
+    clips:
+    - {fileID: 8300000, guid: 6c8740d3f892e904ba194c528a5bf955, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.spell.cast.frost
+    clips:
+    - {fileID: 8300000, guid: 020c5823c070cdf49aca9b8448bdc24b, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.spell.cast.shadow
+    clips:
+    - {fileID: 8300000, guid: c8121996fc1af5d4b83f82ae794e827f, type: 3}
+    - {fileID: 8300000, guid: 54dae1d84b05186449967ac84156b895, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.spell.impact.fire
+    clips:
+    - {fileID: 8300000, guid: de00726424160264ca4bb04e84ed9d4b, type: 3}
+    - {fileID: 8300000, guid: d6e6fd7a165a6fe45a05c45d5984ccb2, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.spell.interrupt
+    clips:
+    - {fileID: 8300000, guid: 69be7048b90c31b4d8f2be6cf111b0d2, type: 3}
+    - {fileID: 8300000, guid: 09c05cffe2d63b14bb156844331d2c7e, type: 3}
+    volume: 0.85
+    jitter: 0
+  - key: sfx.tank.taunt
+    clips:
+    - {fileID: 8300000, guid: 2bc81bf66dc10cd46be942ce41dc2059, type: 3}
+    - {fileID: 8300000, guid: d0cfc2147c47c8b4cbb5de3b6aaa1968, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.weapon.impact.bone
+    clips:
+    - {fileID: 8300000, guid: 38bf226644b3cc040838192f53b89dad, type: 3}
+    - {fileID: 8300000, guid: 4b449162e6c895345a5392e089caec3e, type: 3}
+    - {fileID: 8300000, guid: eb16165c666b206469178896ea318985, type: 3}
+    volume: 0.55
+    jitter: 1
+  - key: sfx.weapon.impact.metal
+    clips:
+    - {fileID: 8300000, guid: 5c5a2b8687e4b684385f9dc42f48aa8e, type: 3}
+    - {fileID: 8300000, guid: 0c066784add76bd4fa8f39b012a62b38, type: 3}
+    - {fileID: 8300000, guid: 5f9b80620db0ac242bfffd638cd8d03b, type: 3}
+    - {fileID: 8300000, guid: 8a5f6c4e74348344f9bcf6e916ef14bd, type: 3}
+    - {fileID: 8300000, guid: b807edf4c7b136d47b43127cf681bf45, type: 3}
+    volume: 0.55
+    jitter: 1
+  - key: sfx.weapon.swing.claw
+    clips:
+    - {fileID: 8300000, guid: 54be94ca13ee1f84e81be2859b4fc256, type: 3}
+    - {fileID: 8300000, guid: b8f3712ef28e8bc4bbb7bc8eeb7e0448, type: 3}
+    - {fileID: 8300000, guid: cf0b05cb3c962a043af38dfb4bf21f8a, type: 3}
+    volume: 0.5
+    jitter: 1
+  - key: sfx.weapon.swing.dagger
+    clips:
+    - {fileID: 8300000, guid: 535c37d573a756d4bb7a351189d30831, type: 3}
+    volume: 0.5
+    jitter: 1
+  - key: sfx.weapon.swing.heavy
+    clips:
+    - {fileID: 8300000, guid: eaa7c22746c09df4f9e2eb3f21743c5e, type: 3}
+    - {fileID: 8300000, guid: 35fd22b2fa6532a44a2eb74bfdaad00a, type: 3}
+    - {fileID: 8300000, guid: 61bbed2cf01c7994794a8a27f807cdce, type: 3}
+    volume: 0.5
+    jitter: 1
+  - key: sfx.weapon.swing.sword
+    clips:
+    - {fileID: 8300000, guid: 717c8639950a38949a33ae38211c9ec2, type: 3}
+    - {fileID: 8300000, guid: cd27784d699eefe45942784c07bba3ac, type: 3}
+    - {fileID: 8300000, guid: f8b4e0a6be0718a41b113de31ac862c9, type: 3}
+    volume: 0.5
+    jitter: 1
