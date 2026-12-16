@@ -1,0 +1,155 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP039",
+ "generated_utc": "2026-12-16T10:44:31+00:00",
+ "title": "Pełny przebieg 1× ukończony bez błędów, build bez regresji wydajności; lista P0–P3 (P0: brak)",
+ "date": "2026-12-16",
+ "goal": "U09-CP039 (faza G): pełny przebieg 1×, wydajność, lista problemów P0–P3.",
+ "sections": [
+  "overview",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 187/187 · PlayMode 7/7",
+ "cp_cost_pln": 12.86,
+ "commits": [
+  {
+   "hash": "602ef36",
+   "subject": "U09 checkpoint 39 (QA): full 1x playthrough, Windows build performance, 200-expedition sample, P0-P3 list"
+  },
+  {
+   "hash": "12e6a80",
+   "subject": "U09 CP038: report data (latest CP038 - Audio Factory batch 2 in game from real events, skeleton step fix, Codex gate dry run with INT-01 blocked; Mr. Mak tab U09-CP038 under CLAUDE; graph AUD-07/INT-01; test-unity 187/7/0; sfx gate and probe; costs; handoff)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP039",
+  "previous": "CP038",
+  "date": "2026-12-16",
+  "title": "Pełny przebieg 1× ukończony bez błędów, build bez regresji wydajności; lista P0–P3 (P0: brak)",
+  "goal": "U09-CP039 (faza G): pełny przebieg 1×, wydajność, lista problemów P0–P3.",
+  "highlights": [
+   "[Claude] Pełny przebieg 1× w grze (1080p): loch ukończony w 10,3 min, konsola 0 błędów / 0 wyjątków / 0 ostrzeżeń. Walki: Straż Hali 14 s, Krąg nekromanty 14 s, Pan Kości 75 s, Król Śmierci – porażka po 170 s, zwycięstwo w drugiej próbie po 168 s.",
+   "[Claude] Build Windows: 5 / 20 / 40 bohaterów – 560 / 451 / 420 FPS (CP029: 481 / 434 / 402), 1% low 313 / 207 / 211, wszystkie walki wygrane. Bez regresji.",
+   "[Claude] Próba 200 wypraw (te same reguły, bez grafiki): cała wyprawa 199/200, Król Śmierci za pierwszym razem 166/200 (83%), każda porażka po szale 150 s. W scenie świata pierwsza próba przegrana 3/3 – luka świat/arena zapisana jako P1, bez strojenia.",
+   "[Claude] Lista P0–P3: P0 brak; P1 – Król Śmierci w świecie, bazy Codexa; P2 – przycięcia klatek 65–116 ms przy przejściach, płaszczyzna na moście, braki pomiarów, metadane Groka; P3 – typografia HUD, oddalenie kamery. ISS-001 (podwójny HUD) zamknięty."
+  ],
+  "done": [
+   "[Claude] Sonda U09Playthrough (1×, cała wyprawa)",
+   "[Claude] build_perf --cp cp039 (5/20/40)",
+   "[Claude] Próba U09KingSample (200 wypraw)",
+   "[Claude] docs/production/RC_P0_P3_CP039.md, issues.json (ISS-006..012, ISS-001 zamknięty)",
+   "[Claude] Graf: OPS-04 PARTIAL, dowody COM-07"
+  ],
+  "new_media": [
+   "CP039_PLAYTHROUGH_PERF.jpg – walki na osi czasu z szałem 150 s, klatki w salach, build CP029 → CP039"
+  ],
+  "fixed": [
+   "ISS-001: jeden HUD w grze (potwierdzone)"
+  ],
+  "temporary": [
+   "1440p i słabszy sprzęt: NOT RUN",
+   "Przyczyna przycięć klatek nie zbadana profilerem (hipoteza: strumieniowanie sal)"
+  ],
+  "new_problems": [
+   "ISS-006 (P1) Król Śmierci w świecie: pierwsza próba 0/3 vs 83% bez grafiki",
+   "ISS-007 (P2) przycięcia 65–116 ms przy przejściach",
+   "ISS-008 (P2) płaszczyzna na moście",
+   "ISS-009 (P2) braki pomiarowe",
+   "ISS-010 (P2) metadane AMB_*",
+   "ISS-011/012 (P3) typografia, oddalenie kamery"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "GD: czy porażka w pierwszej próbie z Królem Śmierci w świecie jest zamierzona (ponowienie jako część pętli), czy wyrównać świat do 83% – po próbie w świecie",
+   "Otwarte: PD-003, PD-009, PD-010, odsłuchy, PD-007, rotacja klucza Meshy, licencja SFX, akceptacja modeli Codexa"
+  ],
+  "next": [
+   "[Claude] CP040: przegląd kandydata do wydania (RC) – bez zamykania U09",
+   "[Codex] CF CP005 + pakiet CF-04",
+   "[Grok] statusy AMB_*"
+  ],
+  "cost_note": "CP039 ≈ 12,85 PLN hipotetycznej wartości tokenów Claude (3222,48 − 3209,63); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3222,48 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "Brak zmian kodu gry w CP039 – obowiązuje test-unity z CP038 (187/7/0). Przebieg 1× w Play Mode PASS (Cleared, konsola 0). Build 0 błędów. Próba 200 wypraw bez grafiki.",
+  "gameplay": [
+   {
+    "title": "[Claude] Pełny przebieg 1× i wydajność",
+    "status": "TECHNICAL PASS",
+    "desc": "Cleared w 10,3 min, konsola 0; build 560/451/420 FPS dla 5/20/40 bohaterów (CP029: 481/434/402).",
+    "images": [
+     "reports/U09/review/cp039/CP039_PLAYTHROUGH_PERF.jpg"
+    ]
+   }
+  ],
+  "content": [],
+  "improvements": [],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Sondy: tools/unity/u09/U09Playthrough.cs, U09KingSample.cs; build: tools/perf/build_perf.py --cp cp039",
+   "Dane: reports/U09/data/playthrough_cp039.json, perf_build_cp039.json, king_sample_cp039.txt",
+   "Lista: docs/production/RC_P0_P3_CP039.md"
+  ],
+  "branch": "main",
+  "commits": [
+   "602ef36"
+  ],
+  "current_task": {
+   "title": "QA przebiegu i wydajności (faza G)",
+   "state": "IN PROGRESS",
+   "nodes": [
+    "OPS-04",
+    "COM-07"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "NOT RUN",
+  "changed": [
+   "Brak zmian w grze – pomiary i lista problemów"
+  ],
+  "coordination": "Bez nowych zleceń; P1 ISS-004 czeka na Codexa, ISS-010 na Groka."
+ }
+}

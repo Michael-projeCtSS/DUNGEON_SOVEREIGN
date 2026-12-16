@@ -1,0 +1,9 @@
+{
+  "result": "seeds 200 (base 1000), expedition cleared 199/200
+Straż Wielkiej Hali: reached 200, first-attempt win 200, cleared 200
+Krąg nekromanty: reached 200, first-attempt win 200, cleared 200
+Pan Kości: reached 200, first-attempt win 200, cleared 200
+Król Śmierci: reached 200, first-attempt win 166, cleared 199
+Death King first attempt: win 166/200, wipe before enrage 0, wipe after enrage (>150 s) 34; length p50 164 s
+trails: W W W W x166 | W W W xW x28 | W W W xxW x5 | W W W xxx x1",
+  "diagnostics": [],

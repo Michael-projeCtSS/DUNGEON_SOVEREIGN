@@ -1,0 +1,23 @@
+{
+ "speed": 1, "real_s": 620.4, "outcome": "Cleared", "runner_elapsed_s": 622.4, "gc_max_mb": 157.9,
+ "console": {"errors": 0, "exceptions": 0, "warnings": 0, "first": []},
+ "fights": [
+  {"name": "Straż Wielkiej Hali", "outcome": "Victory", "sim_s": 14.0, "real_s": 14.0, "party_dead": 0, "lord_events": 0},
+  {"name": "Krąg nekromanty", "outcome": "Victory", "sim_s": 13.9, "real_s": 13.9, "party_dead": 0, "lord_events": 0},
+  {"name": "Pan Kości", "outcome": "Victory", "sim_s": 74.9, "real_s": 74.9, "party_dead": 0, "lord_events": 6},
+  {"name": "Król Śmierci", "outcome": "Wipe", "sim_s": 170.2, "real_s": 170.2, "party_dead": 5, "lord_events": 0},
+  {"name": "Król Śmierci", "outcome": "Victory", "sim_s": 168.5, "real_s": 168.5, "party_dead": 0, "lord_events": 0}
+ ],
+ "rooms": [
+  {"room": "Plac nekropolii", "seconds": 7.2, "frames": 1376, "ft_avg_ms": 3.76, "ft_p95_ms": 4.98, "ft_p99_ms": 7.23, "ft_max_ms": 13.6},
+  {"room": "Brama nekropolii", "seconds": 9.7, "frames": 2394, "ft_avg_ms": 4.06, "ft_p95_ms": 5.53, "ft_p99_ms": 12.11, "ft_max_ms": 115.9},
+  {"room": "Wielka Hala", "seconds": 36.9, "frames": 9347, "ft_avg_ms": 3.95, "ft_p95_ms": 5.24, "ft_p99_ms": 6.93, "ft_max_ms": 15.8},
+  {"room": "Ossuarium", "seconds": 31.7, "frames": 8247, "ft_avg_ms": 3.85, "ft_p95_ms": 5.05, "ft_p99_ms": 6.43, "ft_max_ms": 14.2},
+  {"room": "Schody w głąb", "seconds": 2.8, "frames": 762, "ft_avg_ms": 3.74, "ft_p95_ms": 4.94, "ft_p99_ms": 5.39, "ft_max_ms": 13.2},
+  {"room": "Most nad otchłanią", "seconds": 42.3, "frames": 9164, "ft_avg_ms": 4.61, "ft_p95_ms": 7.87, "ft_p99_ms": 14.00, "ft_max_ms": 65.4},
+  {"room": "Przedsionek krypty", "seconds": 8.3, "frames": 2119, "ft_avg_ms": 3.94, "ft_p95_ms": 5.15, "ft_p99_ms": 6.20, "ft_max_ms": 14.8},
+  {"room": "Sanktuarium pieczęci", "seconds": 12.2, "frames": 2945, "ft_avg_ms": 4.16, "ft_p95_ms": 5.47, "ft_p99_ms": 9.75, "ft_max_ms": 17.4},
+  {"room": "Krypta Pana Kości", "seconds": 95.0, "frames": 21222, "ft_avg_ms": 4.48, "ft_p95_ms": 5.80, "ft_p99_ms": 10.97, "ft_max_ms": 27.1},
+  {"room": "Sala Tronowa", "seconds": 374.2, "frames": 81578, "ft_avg_ms": 4.59, "ft_p95_ms": 6.28, "ft_p99_ms": 12.65, "ft_max_ms": 106.6}
+ ]
+}

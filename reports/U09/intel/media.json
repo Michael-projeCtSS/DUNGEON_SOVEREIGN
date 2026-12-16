@@ -1718,5 +1718,12 @@
   "title": "CP038 · Partia 2 dźwięków w prawdziwej walce",
   "note": "[Claude] odtworzenia na klucz; braki w banku 0",
   "cp": "CP038"
+ },
+ {
+  "file": "reports/U09/review/cp039/CP039_PLAYTHROUGH_PERF.jpg",
+  "cat": "gameplay",
+  "title": "CP039 · Pełny przebieg 1× i wydajność",
+  "note": "[Claude] Cleared 10,3 min, konsola 0; build bez regresji",
+  "cp": "CP039"
  }
 ]

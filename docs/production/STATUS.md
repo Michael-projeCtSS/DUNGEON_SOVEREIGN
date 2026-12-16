@@ -7,7 +7,7 @@ Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · BLOCKED 1 · PARTIAL 22 · PLANN
 ## Aktywne / częściowe
 ```
 OPS-01    WSP PARTIAL           Kontrakt agentów  [U09-CP028]
-OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
+OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029,U09-CP039]
 ENV-02    CLA PARTIAL           Kontrakt materiałów i oświetlenia  [U09-CP032,U09-CP037]
 CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
 CF-02     COD PARTIAL           Kontrakt tożsamości wizualnej  [U09-CF-CP004]
@@ -34,7 +34,7 @@ AUD-07    CLA PARTIAL           SFX Event Director V1  [U09-CP037,U09-CP038]
 ## Gotowe do realizacji
 ```
 QA-01     QA  PLANNED           Linia bazowa dowodów
-OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
+OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029,U09-CP039]
 CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
 UI-04     CLA PARTIAL           Obserwacja 5 bohaterów  [U09-CP032,U09-CP036]
 AUD-03    CLA PLANNED           Voice Profile Registry
@@ -67,3 +67,10 @@ AUD-02    CLA ART_REVIEW        Talking head V1  [U09-CP030]
 - ISS-003 P2 [OPS-04] Profil postprocesu sali tronowej DSM w prywatnym folderze; czysty checkout nie odtwarza CP029 w tej sali.
 - ISS-004 P1 [CF-01] Bazy orka/trollki: ubiór w siatce, palce, powieki – integracja na main wstrzymana (Codex).
 - ISS-005 P2 [AUD-02] Głosy U07/U08 bez odsłuchu właściciela; Talking Head używa ich jako placeholderów.
+- ISS-006 P1 [COM-07] Król Śmierci w świecie: pierwsza próba przegrana 3/3 (szał 150 s); bez grafiki 166/200 wygranych – luka świat/otwarta arena; bez strojenia przed próbą w świecie. docs/production/RC_P0_P3_CP039.md
+- ISS-007 P2 [OPS-04] Przycięcia klatek przy przejściach: Brama 116 ms, Sala Tronowa 107 ms, Most 65 ms (strumieniowanie sal? profiler w buildzie).
+- ISS-008 P2 [ENV-02] Most nad otchłanią: płaska nieoteksturowana płaszczyzna widoczna z kamery gry.
+- ISS-009 P2 [QA-01] Braki pomiarowe: światło Placu i Schodów, stinger startu bossa, 1440p i słabszy sprzęt – NOT RUN.
+- ISS-010 P2 [AUD-07] Sprzeczne statusy pętli AMB_* w metadanych Fabryki Audio (prośba do Groka).
+- ISS-011 P3 [UI-01] Typografia HUD 9–10 px w 1080p – po decyzji PD-003.
+- ISS-012 P3 [UI-04] Kamera V2 oddala średnio ×1,34 – ocena właściciela.

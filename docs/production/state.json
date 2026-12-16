@@ -86,17 +86,21 @@
   "OPS-04": {
    "status": "PARTIAL",
    "checkpoints": [
-    "U09-CP029"
+    "U09-CP029",
+    "U09-CP039"
    ],
    "commits": [
-    "352db94"
+    "352db94",
+    "602ef36"
    ],
    "evidence": [
-    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Cameras/GraphicsProfile.cs"
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Cameras/GraphicsProfile.cs",
+    "reports/U09/data/perf_build_cp039.json",
+    "reports/U09/data/playthrough_cp039.json"
    ],
    "blockers": [],
-   "updated": "2026-12-15",
-   "note": "Profil AA/Render Scale i wolumeny Gate/Bridge/Rotunda są wersjonowane. Profil sali tronowej DSM leży w prywatnym folderze (.gitignore)."
+   "updated": "2026-12-16",
+   "note": "Build CP039: 5/20/40 bohaterów 560/451/420 fps (CP029 481/434/402), bez regresji; przebieg 1x Cleared 10,3 min, konsola 0; przycięcia 65-116 ms przy przejściach (ISS-007)."
   },
   "UI-01": {
    "status": "TECH_PASS",
@@ -677,7 +681,9 @@
     "reports/U09/data/parity_diag_cp033_before.json",
     "reports/U09/data/parity_diag_cp033_parity_false.json",
     "reports/U09/data/parity_diag_cp033_parity_true.json",
-    "reports/U09/review/cp033/CP033_PARITY_DEATH_KING.jpg"
+    "reports/U09/review/cp033/CP033_PARITY_DEATH_KING.jpg",
+    "reports/U09/data/king_sample_cp039.txt",
+    "docs/production/RC_P0_P3_CP039.md"
    ],
    "blockers": [],
    "updated": "2026-12-16",

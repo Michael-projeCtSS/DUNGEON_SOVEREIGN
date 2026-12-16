@@ -50,6 +50,14 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP039 · PEŁNY PRZEBIEG 1×, WYDAJNOŚĆ, P0–P3 (16.12.2026, Claude, faza G)
+- **Przebieg 1×:** `tools/unity/u09/U09Playthrough.cs` (Play → Arm(dir, maxMinutes) → Status) – Cleared 10,3 min, konsola 0; dane `reports/U09/data/playthrough_cp039.json`.
+- **Build:** `python tools/perf/build_perf.py --cp cp039` (pod gpu_guard) – 560/451/420 FPS (5/20/40), bez regresji vs CP029; `perf_build_cp039.json`; build lokalnie `.local/builds/U09_CP039`.
+- **Próba balansu:** `U09KingSample.Run(seeds, seedBase)` (ExpeditionRunner, reguły świata, ~0,1 s/wyprawę) – Król Śmierci pierwsza próba 166/200; w świecie 0/3 → ISS-006 (P1), bez strojenia.
+- **Lista:** `docs/production/RC_P0_P3_CP039.md`, `docs/production/issues.json` (ISS-006..012 otwarte, ISS-001 zamknięty).
+- **Testy:** bez zmian kodu gry – test-unity CP038 (187/7/0). **Commit:** 602ef36. **Koszt:** ≈ 12,85 PLN, API 0, Meshy 0.
+- **Następne:** CP040 – przegląd RC bez zamykania U09.
+
 ## CP038 · BRAMKI INTEGRACJI: PARTIA 2 SFX, CODEX NA SUCHO (16.12.2026, Claude, faza F)
 - **SFX partia 2:** `SfxDirectorCore.Map` – Phase/Enrage/Summon/Victory/Wipe/telegraf + trafienia strzałą i w ciało; `FootFor` (kości dla nieumarłych; naprawa: jednostki lochu mają domyślną rolę Tank → wcześniej ciężkie kroki); `Fallback` dla nowych kluczy. Mapa `tools/audio/sfx_bank_map.json`, `python tools/audio/sfx_gate.py --tag cp038` (17/17 PASS), potem `U09SfxBank.Build`. Sonda `tools/unity/u09/U09SfxProbe.cs` (Play → Arm(dir, explore) → Status).
 - **Codex:** `docs/ops/CP038_CODEX_GATE.md` – CF CP004 dae190f: zakres 0 FAIL, API bez dryfu, 4 konflikty (gpu_guard → main; ds-visual-review → połączyć). Lokalna referencja `refs/gate/codex-cf-cp004` (do usunięcia po integracji). INT-01 BLOCKED do pakietu CF-04 i akceptacji właściciela.
