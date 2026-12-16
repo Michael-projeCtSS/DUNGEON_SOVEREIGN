@@ -1,60 +1,52 @@
 {
- "checkpoint": "CP039",
- "previous": "CP038",
+ "checkpoint": "CP040",
+ "previous": "CP039",
  "date": "2026-12-16",
- "title": "Pełny przebieg 1× ukończony bez błędów, build bez regresji wydajności; lista P0–P3 (P0: brak)",
- "goal": "U09-CP039 (faza G): pełny przebieg 1×, wydajność, lista problemów P0–P3.",
+ "title": "Przegląd kandydata do wydania: RC TECHNICAL PASS z otwartymi decyzjami – U09 pozostaje otwarty",
+ "goal": "U09-CP040: przegląd release candidate bez zamykania U09.",
  "highlights": [
-  "[Claude] Pełny przebieg 1× w grze (1080p): loch ukończony w 10,3 min, konsola 0 błędów / 0 wyjątków / 0 ostrzeżeń. Walki: Straż Hali 14 s, Krąg nekromanty 14 s, Pan Kości 75 s, Król Śmierci – porażka po 170 s, zwycięstwo w drugiej próbie po 168 s.",
-  "[Claude] Build Windows: 5 / 20 / 40 bohaterów – 560 / 451 / 420 FPS (CP029: 481 / 434 / 402), 1% low 313 / 207 / 211, wszystkie walki wygrane. Bez regresji.",
-  "[Claude] Próba 200 wypraw (te same reguły, bez grafiki): cała wyprawa 199/200, Król Śmierci za pierwszym razem 166/200 (83%), każda porażka po szale 150 s. W scenie świata pierwsza próba przegrana 3/3 – luka świat/arena zapisana jako P1, bez strojenia.",
-  "[Claude] Lista P0–P3: P0 brak; P1 – Król Śmierci w świecie, bazy Codexa; P2 – przycięcia klatek 65–116 ms przy przejściach, płaszczyzna na moście, braki pomiarów, metadane Groka; P3 – typografia HUD, oddalenie kamery. ISS-001 (podwójny HUD) zamknięty."
+  "[Claude] Werdykt techniczny vertical slice U09: RC TECHNICAL PASS z otwartymi decyzjami. P0: brak. P1: 2 (Król Śmierci w świecie – ISS-006; bazy Codexa – ISS-004). U09 nie jest zamknięty – zamyka właściciel/GD.",
+  "[Claude] Rozliczenie dyrektywy CP033–CP040: COMPLETE – miks audio, feedback wizualny, przebieg 1× i wydajność, przegląd RC; PARTIAL – parzystość (PD-009), kamera/HUD (PD-003), światło sal (odbiór); BLOCKED – integracja Codexa (CF-04 + ART-004).",
+  "[Claude] Testy RC: kompilacja PASS, EditMode 187/187, PlayMode 7/7, konsola 0.",
+  "[Claude] Dojrzałość obszarów z dowodów: SFX i ambient 1 → 3, VFX 2 → 3; pozostałe bez zmian, z nowymi następnymi krokami."
  ],
  "done": [
-  "[Claude] Sonda U09Playthrough (1×, cała wyprawa)",
-  "[Claude] build_perf --cp cp039 (5/20/40)",
-  "[Claude] Próba U09KingSample (200 wypraw)",
-  "[Claude] docs/production/RC_P0_P3_CP039.md, issues.json (ISS-006..012, ISS-001 zamknięty)",
-  "[Claude] Graf: OPS-04 PARTIAL, dowody COM-07"
+  "[Claude] docs/production/RC_REVIEW_CP040.md",
+  "[Claude] project_status.json – dojrzałość z dowodów CP033–CP039",
+  "[Claude] test-unity RC (187/7/0)",
+  "[Claude] RESUME_CLAUDE.md, handoff sesji"
  ],
  "new_media": [
-  "CP039_PLAYTHROUGH_PERF.jpg – walki na osi czasu z szałem 150 s, klatki w salach, build CP029 → CP039"
+  "CP040_RC_REVIEW.jpg – rozliczenie CP033–CP040 i otwarte decyzje"
  ],
- "fixed": [
-  "ISS-001: jeden HUD w grze (potwierdzone)"
- ],
+ "fixed": [],
  "temporary": [
-  "1440p i słabszy sprzęt: NOT RUN",
-  "Przyczyna przycięć klatek nie zbadana profilerem (hipoteza: strumieniowanie sal)"
+  "Rotacja klucza Meshy – niepotwierdzona przez właściciela (nie deklarujemy wykonania)",
+  "Saldo Meshy – NOT RUN (Meshy nieużywany w tej sesji)"
  ],
- "new_problems": [
-  "ISS-006 (P1) Król Śmierci w świecie: pierwsza próba 0/3 vs 83% bez grafiki",
-  "ISS-007 (P2) przycięcia 65–116 ms przy przejściach",
-  "ISS-008 (P2) płaszczyzna na moście",
-  "ISS-009 (P2) braki pomiarowe",
-  "ISS-010 (P2) metadane AMB_*",
-  "ISS-011/012 (P3) typografia, oddalenie kamery"
- ],
+ "new_problems": [],
  "regressions": [],
  "owner_decisions": [
-  "GD: czy porażka w pierwszej próbie z Królem Śmierci w świecie jest zamierzona (ponowienie jako część pętli), czy wyrównać świat do 83% – po próbie w świecie",
-  "Otwarte: PD-003, PD-009, PD-010, odsłuchy, PD-007, rotacja klucza Meshy, licencja SFX, akceptacja modeli Codexa"
+  "Zamknięcie U09 – warunki proponowane w RC_REVIEW_CP040.md §4",
+  "PD-003, PD-004, PD-005, PD-006, PD-007, PD-009, PD-010 – otwarte",
+  "ISS-006: zamierzona trudność pierwszej próby z Królem Śmierci?",
+  "Odsłuchy i odbiór światła; akceptacja baz Codexa"
  ],
  "next": [
-  "[Claude] CP040: przegląd kandydata do wydania (RC) – bez zamykania U09",
-  "[Codex] CF CP005 + pakiet CF-04",
-  "[Grok] statusy AMB_*"
+  "[Claude] po decyzjach: PD-003 → typografia i HUD (ISS-011); ISS-006 próba w świecie; ISS-007 profiler w buildzie; ISS-008 płaszczyzna mostu",
+  "[Codex] CF CP005 + pakiet CF-04 (plan konfliktów w docs/ops/CP038_CODEX_GATE.md)",
+  "[Grok] statusy AMB_* (ISS-010)"
  ],
- "cost_note": "CP039 ≈ 12,85 PLN hipotetycznej wartości tokenów Claude (3222,48 − 3209,63); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3222,48 PLN",
+ "cost_note": "CP040 ≈ 6,40 PLN hipotetycznej wartości tokenów Claude (3228,88 − 3222,48); sesja CP033–CP040 ≈ 162,62 PLN (3228,88 − 3066,26); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3228,88 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "Brak zmian kodu gry w CP039 – obowiązuje test-unity z CP038 (187/7/0). Przebieg 1× w Play Mode PASS (Cleared, konsola 0). Build 0 błędów. Próba 200 wypraw bez grafiki.",
+ "tests_note": "Pełny test-unity RC: kompilacja PASS, EditMode 187/187, PlayMode 7/7, konsola 0.",
  "gameplay": [
   {
-   "title": "[Claude] Pełny przebieg 1× i wydajność",
+   "title": "[Claude] Przegląd kandydata do wydania",
    "status": "TECHNICAL PASS",
-   "desc": "Cleared w 10,3 min, konsola 0; build 560/451/420 FPS dla 5/20/40 bohaterów (CP029: 481/434/402).",
+   "desc": "Rozliczenie CP033–CP040, otwarte decyzje i warunki zamknięcia U09 dla GD.",
    "images": [
-    "reports/U09/review/cp039/CP039_PLAYTHROUGH_PERF.jpg"
+    "reports/U09/review/cp040/CP040_RC_REVIEW.jpg"
    ]
   }
  ],
@@ -103,26 +95,23 @@
   }
  ],
  "tech": [
-  "Sondy: tools/unity/u09/U09Playthrough.cs, U09KingSample.cs; build: tools/perf/build_perf.py --cp cp039",
-  "Dane: reports/U09/data/playthrough_cp039.json, perf_build_cp039.json, king_sample_cp039.txt",
-  "Lista: docs/production/RC_P0_P3_CP039.md"
+  "Przegląd: docs/production/RC_REVIEW_CP040.md; lista P0–P3: docs/production/RC_P0_P3_CP039.md",
+  "Testy: reports/U09/data/test-unity-cp040.json",
+  "Wznowienie: RESUME_CLAUDE.md"
  ],
  "branch": "main",
  "commits": [
-  "602ef36"
+  "73cc7c7"
  ],
  "current_task": {
-  "title": "QA przebiegu i wydajności (faza G)",
-  "state": "IN PROGRESS",
-  "nodes": [
-   "OPS-04",
-   "COM-07"
-  ]
+  "title": "Przegląd RC U09 (bez zamykania)",
+  "state": "COMPLETE",
+  "nodes": []
  },
  "status_tech": "TECHNICAL PASS",
- "status_art": "NOT RUN",
+ "status_art": "ART REVIEW REQUIRED",
  "changed": [
-  "Brak zmian w grze – pomiary i lista problemów"
+  "Brak zmian w grze – przegląd i dokumentacja"
  ],
- "coordination": "Bez nowych zleceń; P1 ISS-004 czeka na Codexa, ISS-010 na Groka."
+ "coordination": "Codex: INT-01 czeka na CF-04; Grok: ISS-010. Drzewa innych agentów tylko czytane."
 }

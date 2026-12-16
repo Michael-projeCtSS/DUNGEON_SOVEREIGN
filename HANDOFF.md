@@ -50,6 +50,10 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP040 · PRZEGLĄD RC (16.12.2026, Claude) – U09 OTWARTY
+- `docs/production/RC_REVIEW_CP040.md`: werdykt RC TECHNICAL PASS z otwartymi decyzjami; P0 brak; rozliczenie dyrektywy CP033–CP040; warunki zamknięcia U09 dla GD (§4). Testy RC 187/7/0. **Commit:** 73cc7c7.
+- **Sesja CP033–CP040 (16.12.2026, Claude):** 8 checkpointów opublikowanych (U09-CP033…CP040 w zakładce CLAUDE). Koszt sesji ≈ 162,62 PLN hipotetycznej wartości tokenów (3228,88 − 3066,26), API 0 PLN, Meshy 0; kumulatywnie 3228,88 PLN. Klucz Meshy: rotacja NIEPOTWIERDZONA. Wznowienie: `RESUME_CLAUDE.md`.
+
 ## CP039 · PEŁNY PRZEBIEG 1×, WYDAJNOŚĆ, P0–P3 (16.12.2026, Claude, faza G)
 - **Przebieg 1×:** `tools/unity/u09/U09Playthrough.cs` (Play → Arm(dir, maxMinutes) → Status) – Cleared 10,3 min, konsola 0; dane `reports/U09/data/playthrough_cp039.json`.
 - **Build:** `python tools/perf/build_perf.py --cp cp039` (pod gpu_guard) – 560/451/420 FPS (5/20/40), bez regresji vs CP029; `perf_build_cp039.json`; build lokalnie `.local/builds/U09_CP039`.

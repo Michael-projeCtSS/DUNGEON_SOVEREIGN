@@ -1725,5 +1725,12 @@
   "title": "CP039 · Pełny przebieg 1× i wydajność",
   "note": "[Claude] Cleared 10,3 min, konsola 0; build bez regresji",
   "cp": "CP039"
+ },
+ {
+  "file": "reports/U09/review/cp040/CP040_RC_REVIEW.jpg",
+  "cat": "comparisons",
+  "title": "CP040 · Przegląd kandydata do wydania",
+  "note": "[Claude] RC TECHNICAL PASS z otwartymi decyzjami",
+  "cp": "CP040"
  }
 ]
