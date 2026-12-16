@@ -12,3 +12,5 @@ Runtime: `Scripts/Runtime/UI/Portraits/` (PortraitStudio = pooled clone rigs on 
 4. States: Idle (breathing/head sway), Hit, Death, Speaking. Speaking uses the real audio playhead amplitude; jaw motion is a prototype, never claim lip-sync. Missing bones/blendshapes → still fallback, no blind bone animation.
 5. Prove: same hero in world and frame, hide/show, death, pooling (no leaked instances after the encounter), 1080p/1440p capture, cost measured.
 Art status stays owner-controlled; pair with `game-ui-workflow`.
+
+ONE QUALITY STANDARD (16.12.2026): a live portrait renders exactly the same character version as the game. The only allowed differences are declared presentation settings (e.g. helmet visibility per portrait). Never hide a bad face by framing or lighting.

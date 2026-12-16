@@ -16,6 +16,8 @@ import os, re, glob
 texdirs = (os.environ.get('TEXDIR') or os.path.dirname(fbx)).split(';')
 texs = [t for d in texdirs for t in glob.glob(os.path.join(d, 'T_*_BaseColor.png'))]
 def find_tex(matname, kind):
+    if os.environ.get('TEXALL'):   # one atlas for every material (e.g. the CF09 orc/troll share T_CF09_*)
+        q = os.environ['TEXALL'].replace('_BaseColor.png', '_' + kind + '.png'); return q if os.path.exists(q) else None
     n = re.sub(r'\.\d+$', '', matname)
     key = 'T_HERO_TANK_C_BODY' if n.startswith('BODY__') else 'T_' + n[2:].replace('_MOD_', '_')
     for t in texs:

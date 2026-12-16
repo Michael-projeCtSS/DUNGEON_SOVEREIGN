@@ -280,3 +280,48 @@ Wzorzec: HERO-TANK-B (`tools/blender/u09_modular_hero.py`, Unity `AgentScripts/U
 | `tools/unity/u09/U09POSE.cs`, `U09HERO.cs` | pomiar pochylenia głowy dla kontrolerów, budowa `AC_U09_Hero_Shared`, przypisanie z `HeadPosture` |
 
 Zdjęcia: `Stills`; wideo EQ-GATE: `Record`. W nagraniu `HeadTurnProbe` nakłada obrót głowy na animację. Opcja `restBase` zaczyna obrót od pozy spoczynkowej, wspólnej dla obu porównywanych postaci.
+
+## ONE GAME — ONE VISUAL QUALITY STANDARD (od U09 CP047, decyzja właściciela 16.12.2026, obowiązkowy dla Claude, Codexa i przyszłych agentów)
+Cała gra ma jeden poziom wykonania. Punktem odniesienia są najlepsze współczesne modele projektu (głównie Meshy U09). Narzędzie wykonania jest dowolne: ręcznie, proceduralnie, w Blenderze lub Meshy, byle wynik osiągał ten sam lub wyższy poziom. Zestaw referencyjny to `docs/production/VISUAL_GOLD_STANDARD.md` (plansza `reports/U09/review/cp047/VISUAL_GOLD_STANDARD.jpg`). Każdy nowy model porównuj z referencją swojej kategorii w identycznym świetle i kamerach (`tools/unity/u09/U09CharStudio.cs`).
+
+### Modele historyczne
+Modele z U03, U07, U08 i innych starszych generacji mają status **LEGACY_REFERENCE_ONLY**. Nie wracają do gry tylko dlatego, że mają poprawny rig, więcej animacji, osobne wyposażenie, łatwiejszy import, wygodniejsze narzędzia albo mniej błędów technicznych.
+- Wolno z nich czerpać koncepcję ubioru, kolorystykę, charakter, projekt zbroi i broni, sylwetkę, rozwiązania techniczne oraz animacje po zweryfikowanym retargetingu.
+- Geometrii i tekstur nie przenosimy automatycznie. Każdy wykorzystany element przechodzi bieżącą bramkę jakości.
+- Historycznych assetów nie usuwamy.
+
+### Wymagania modelu docelowego
+- **Stylistyka i forma:** spójna stylistyka fantasy, charakterystyczna sylwetka, poprawna anatomia i czytelne proporcje rasy, szczegółowość geometrii adekwatna do roli.
+- **Twarz:** naturalna twarz, prawdziwe gałki oczne, poprawne powieki (kształt `Blink` lub kości), funkcjonalna szczęka (kość `Jaw` lub blend shapes).
+- **Osobne siatki:** włosy i broda (jeśli występują) oraz wyposażenie. Dłonie z palcami.
+- **Materiały i technika:** spójne materiały PBR (skóra nie wygląda jak plastik ani metal), poprawne UV, normalne i tangenty, poprawny skinning.
+- **Odbiór:** naturalna animacja w tempie 1×, czytelność z kamery gry i jakość z bliska.
+
+Sama liczba poligonów nie jest dowodem jakości. TECH_PASS ≠ ART_PASS. Różnice rasy, klasy i charakteru są pożądane, różnice poziomu wykonania nie.
+
+### Statusy modelu (osobne, nie utożsamiać)
+| Status | Znaczenie |
+|---|---|
+| `LEGACY_REFERENCE_ONLY` | tylko referencja |
+| `CURRENT_CANDIDATE` | kandydat do bramki |
+| `RECONSTRUCTION_IN_PROGRESS` | w przebudowie |
+| `TECH_PASS` | technicznie poprawny |
+| `ART_REVIEW_REQUIRED` | czeka na ocenę właściciela |
+| `REJECTED_ART` | odrzucony artystycznie |
+| `ACCEPT_ART` | wyłącznie decyzja właściciela |
+| `INTEGRATED` | w świecie gry |
+
+Rejestr statusów: `docs/production/VISUAL_GOLD_STANDARD.md` (sekcja „Statusy postaci slice”).
+
+### Dowody przed integracją (te same światło i kamery)
+- **Twarz:** przód, profil, 45°, tył głowy, oczy otwarte i zamknięte (Blink 0/25/50/75/100%), ruch szczęki.
+- **Sylwetka:** cała postać, dłonie, wersja bez wyposażenia i z wyposażeniem.
+- **W ruchu i w grze:** animacje 1×, widok z kamery gry, żywy portret, porównanie z referencją Gold Standard.
+
+Ujęcie laboratoryjne nie jest integracją w świecie i nie wolno go tak przedstawiać.
+
+### Meshy: najpierw to, za co już zapłaciliśmy
+- Zanim zaczniesz nowy model, sprawdź katalog zadań Meshy przez MCP (`list_tasks` / `get_task`, operacje tylko do odczytu) i pliki lokalne (`.local/meshy/`). Inwentarz zadań: `docs/production/MESHY_CATALOG.md`.
+- Nie pobieraj ponownie plików, które są już lokalnie i są identyczne.
+- Nowa generacja wymaga zamówienia (cel, referencja, wymagania, użycie, koszt w kredytach, powód, dla którego istniejące modele nie wystarczają) i zatwierdzonego budżetu.
+

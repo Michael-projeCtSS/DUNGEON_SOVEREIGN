@@ -72,3 +72,12 @@ Pliki w `Prefabs/Characters`, `Animation`, `Art/Characters`, `Art/Equipment` poz
 - Przekazać Codexowi tabelę z p. 2 i 4 przez raport (bez uruchamiania Codexa): jeśli Codex zaakceptuje mapowanie z CP044,
   może przenieść je do własnych AOC/prefabów, a warstwa runtime zostanie wyłączona.
 - Przekazać Codexowi tabelę z p. 2 i 4 przez raport (bez uruchamiania Codexa).
+
+## CP047 · ONE GAME — ONE VISUAL QUALITY STANDARD (16.12.2026, właściciel; dotyczy także Codexa)
+- Zasady: `docs/CHARACTER_GEOMETRY_STANDARD.md` § ONE GAME. Skille `ds-character-integration-gate`, `ds-visual-review`, `ds-living-portraits` są zaktualizowane w `skills/` (lustra przez `tools/sync-skills.py`); do klonu trafiają przy integracji `main`.
+- Referencje jakości: `docs/production/VISUAL_GOLD_STANDARD.md`. Katalog opłaconych zadań Meshy: `docs/production/MESHY_CATALOG.md` (saldo 270, bez nowych generacji).
+- Podział według GD REV.3:
+  - **Claude:** Borin, kolejni bohaterowie slice (Alda → Kesh → Sylwen → Ilmar), naprawa i integracja, animacje klas, UI, portrety, QA.
+  - **Codex:** bazy ras, modularność, rig, skinning, biblioteka animacji, narzędzia CF.
+  - Konkretne postacie uzgadniamy według rzeczywistego stanu prac. Claude pracuje na izolowanych kopiach (`Art/Reconstruction`, `Prefabs/Reconstruction`) i nie dotyka plików ani GUID Codexa.
+- Prośba do Codexa: rozszerzenie wspólnego kontrolera bohaterów (brakujące ruchy klas) jako jedna warstwa rozszerzeń, nie pięć osobnych systemów. Propozycję warstwy przygotuje Claude przy animacjach Aldy.

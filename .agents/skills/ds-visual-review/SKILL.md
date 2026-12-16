@@ -14,3 +14,5 @@ Checkpoint evidence (U09 CP019+): production commit → `report_intel.py <S> --a
 <!-- ops-cleanup-001 -->
 ## Related
 Render-setting regressions use `ds-render-regression`. A change already running in the game is reviewed with `gameplay-visual-review`. This skill stays the report and evidence checklist.
+
+ONE GAME — ONE VISUAL QUALITY STANDARD (16.12.2026): every character board compares the model with its category reference in docs/production/VISUAL_GOLD_STANDARD.md under the same light and cameras. Mark historical models LEGACY_REFERENCE_ONLY, and keep the model statuses distinct (docs/CHARACTER_GEOMETRY_STANDARD.md § ONE GAME). Never present a lab shot as in-world integration.
