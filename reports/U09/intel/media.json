@@ -1648,5 +1648,19 @@
   "title": "CP032 · Sekwencja VFX (inscenizacja)",
   "note": "[Claude] 0,7 / 1,3 / 2,5 / 3,3 / 5 / 7,2 s",
   "cp": "CP032"
+ },
+ {
+  "file": "reports/U09/review/cp033/CP033_NOVA_POSITIONS_BEFORE_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "CP033 · Kapłan i dystansowi a Nowa śmierci – przed/po",
+  "note": "[Claude] symulacja, te same seedy, Mythic ilvl 20; kapłan w zasięgu 9,1% → 4,2% czasu",
+  "cp": "CP033"
+ },
+ {
+  "file": "reports/U09/review/cp033/CP033_PARITY_DEATH_KING.jpg",
+  "cat": "gameplay",
+  "title": "CP033 · Parzystość Króla Śmierci (S/D, 120 sparowanych seedów)",
+  "note": "[Claude] CP032 / CP033 domyślnie / kandydat PD-009",
+  "cp": "CP033"
  }
 ]

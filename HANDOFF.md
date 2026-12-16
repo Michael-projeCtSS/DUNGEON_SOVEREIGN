@@ -1,4 +1,4 @@
-# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 15.12.2026
+# Handoff · U09 (W TOKU) · MONUMENTAL WORLD, CHARACTER PRODUCTION & VISUAL IDENTITY · 16.12.2026
 
 **Agent:** Claude Code (Opus 5.5).
 
@@ -49,6 +49,20 @@
 - Zasady: `docs/AGENT_COORDINATION.md`. Wspólny budżet Meshy (saldo 270 zweryfikowane `get_balance` 15.12 w CP029 i wpisane do rejestru main; panel czyta ostatni wpis `op: balance`): przed generacją `get_balance` + oba dzienniki (`reports/U09/data/meshy/meshy_ledger.jsonl` i `reports/U09-CF/data/meshy/meshy_ledger.jsonl` w klonie).
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
+
+## CP033 · PARZYSTOŚĆ KRÓLA ŚMIERCI, AI POZA NOWĄ, M+4 NA 60 SEEDACH (16.12.2026, Claude, dyrektywa GD „OPERATION VERTICAL SLICE MASTERY”, faza A)
+- **Sesja:** osierocona blokada `claude` z 10.12 przejęta (`session.py end` + `start`; kopia `.local/session.lock.prev_2026-12-10.json`; jedyny `claude.exe` = bieżąca sesja). main = origin/main = 2b91363 na starcie. Codex aktywny we własnym klonie (Unity MCP → DS_CF_U09) – nie ruszany.
+- **„M23” w raportach** = Mythic przy ekwipunku ilvl 23 (U09Parity), nie Mythic+23.
+- **Diagnoza (U09ParityDiag, 120 sparowanych seedów):** Heroic 10%/43% (S/D) wynika z trzech reguł modelu uproszczonego: rampa ucieczki 0,8 s (na arenie ucieczka to próg: decyzja + droga ≈ 1,8 s; Nowa trafia łotrzyka 0,14 na N/H i 0,41 na M, rampa dawała 0,14/0,27/0,46), Rozpłatanie łotrzyka z rzutu backstabu (0,19 vs zmierzone 0,04), brak powrotu walczących wręcz po ucieczce. Krzywa zwycięstw to urwisko: 1 ilvl = 18–38 pp. Hipoteza „boss natychmiast zmienia cel na dystansowych” odrzucona – ciosy w dystansowych padają po śmierci tanka (faza wipe'u), reguła podejścia usunięta.
+- **Konflikt z ekonomią (PD-009):** reguły kandydackie (`CombatTuning.simplifiedParity`, domyślnie **OFF**) dają Heroic 43/43, N10 37/33, M23 82/53, ale zrównoważony Władca < pasywny na 8 światach (2366 < 2525; z regułą podejścia 2046 < 2639). Model uproszczony domyślnie = CP032 bit w bit (22/10/0/1/66). Dane: `parity_diag_cp033_{before,parity_false,parity_true}.json`, wykres `review/cp033/CP033_PARITY_DEATH_KING.jpg`.
+- **AI areny (COM-05):** `CombatSim` – dystansowi i kapłan trzymają się poza promieniem Nowej (`KeepOut` = 8,5 + ciało + 1,2 m, `InPointBlank`/`OutsidePointBlank`, `RefreshPointBlank` w `Move`), kapłan/mag nie zaczynają castu w promieniu (chyba że ktoś < 40% HP). Kapłan w zasięgu przy żywym tanku: 9,9% → 5,2% czasu (6 seedów M20), audyt 4 poziomów: 4,5–8,6% → 1,1–3,7%. Przełącznik sond `CombatTuning.pointBlankAwareness`. Audyt zachowań `U09AiBehavior`: bezczynność < 0,6%, brak celu < 0,6%, skupianie ~1,5%, kolejność zabijania 100%. Plansza `review/cp033/CP033_NOVA_POSITIONS_BEFORE_AFTER.jpg` (U09NovaMap + `tools/report/nova_map.py`).
+- **M+4 (decyzja GD: większa próba):** U09CombatAudit 60 seedów – pozycjonowanie CP032 46/60 (77%; „8/12” było szumem), z poprawką 54/60 (90%). Balans bez zmian. Pliki `combat_audit_cp033_60{,_nokeepout}.json`.
+- **Ekonomia:** model uproszczony bez zmian → test 4 światów PASS. Każda zmiana poziomu uproszczonego wymaga `U09EcoTune` na 8 światach (`[18,1,1,8,parity]`).
+- **Koordynacja:** `docs/ops/REQUESTS_CP033.md` (Grok: R03 trafienia włóczni ≤ 0,5 s – jedyny FAIL CP032 to `SFX_BOSS_BONE_SPEAR_HIT_R02.wav` 0,8605 s; `commits` w AUDIO-CP018; partia 2; warianty; licencja per plik; sync. Codex: nowa gałąź od main, animacje z eventami). Kolejka integracji #1 zamknięta (0c40326). Grok HEAD 0d46fd3 (AUDIO-CP023 najnowszy raport), Codex HEAD d1483b9 (CF CP004, 29 plików niezacommitowanych).
+- **Testy (rzeczywiste):** test-unity PASS – kompilacja, EditMode 177/177 (nowe `U09ParityTests` ×2), PlayMode 7/7, konsola 0 (`reports/U09/data/test-unity-cp033.json`). Wcześniejsze przebiegi: FAIL ekonomii przy włączonych regułach parzystości; FAIL nowego testu (liczył fazę po śmierci tanka) → przepisany na porównanie przed/po.
+- **Commit:** 545715a (produkcja CP033).
+- **Koszt:** CP033 ≈ 37,11 PLN hipotetycznej wartości tokenów do chwili raportu (3103,37 − 3066,26); API 0 PLN; Meshy 0 (saldo nie mierzone – NOT RUN). Korekta: CP032 = 94,07 PLN (opublikowano 77,80).
+- **Następne (CP034, faza B):** audyt audio SfxDirector (zgłoszone/odtworzone/odrzucone, polifonia śr./maks., powtórzenia próbek, clipping/true peak, ostrzeżenia bossa), priorytety i kategorie miksu, nagranie walki przed/po miksie (lokalnie z SFX, publicznie bez SFX) – pokaże też poprawkę AI.
 
 ## CP032 · SCALENIE OPS, MCP, PRZERWANIA, DŹWIĘK WALKI, ŚWIATŁO, KADR, VFX (15.12.2026, Claude, U09-CP032 + RESUME)
 - **Scalenie (zgoda GD/właściciela):** `integration/ops-cleanup-001` @ cce086d → `main` jako `0c40326` (merge --no-ff). Kopie: tagi lokalne `backup/main-before-cp032-merge` (ff20fc6) i `backup/integration-ops-cleanup-001` (cce086d). Konflikt tylko w wygenerowanym Production_Graph.html → ponowny render; graf 116 węzłów 0 ERROR; skille 29/29/29 OK; stany CP031 zachowane; skan sekretów czysty.

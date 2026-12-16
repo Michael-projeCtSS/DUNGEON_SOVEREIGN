@@ -1,0 +1,15 @@
+U09-CP033 economy probes (tools/unity/u09/U09EcoTune.cs, 18 days, 8 worlds = seeds 10..59 step 7, normalCast 1, reaction 1)
+Rule under test (U09WorldTests): balanced > passive > killer (souls), balanced visits > passive, killer.
+
+CP032 reference (economy_probe_cp032.txt):        balanced 3287 > passive 2649 > killer -977
+
+CP033, simplified level with candidate parity rules (rogue cleave 0.04, dodge window 0.45 s, melee return walk):
+  + boss approach rule (later removed)   balanced 2046 (visits 145, deaths 175) < passive 2639 (67, 92); killer -1017   FAIL
+  approach off, cleave rule off           balanced 2392 (167, 230) < passive 2489 (59, 90); killer -964                  FAIL
+  approach on,  cleave rule off           balanced 2686 (204, 324) > passive 2612 (60, 107) > killer -522                PASS (margin 3%)
+  approach off, cleave rule on (= PD-009 candidate)
+                                          balanced 2366 (155, 183) < passive 2525 (67, 80); killer -421                  FAIL
+
+Decision: simplified level stays at the CP032 model by default (CombatTuning.simplifiedParity = false); the arena (detailed
+level) keep-out fix does not touch the economy (HeroWorld runs unobserved expeditions on the simplified level).
+U09WorldTests (4 worlds) PASS in test-unity-cp033.json. Open decision: PD-009 (docs/production/decisions.json).

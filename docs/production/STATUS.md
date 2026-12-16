@@ -1,4 +1,4 @@
-# Production graph · stan 2026-12-15
+# Production graph · stan 2026-12-16
 
 Generowane przez `python tools/production/graph.py render`. Nie edytuj ręcznie; zmieniaj state.json poleceniami CLI.
 
@@ -20,9 +20,9 @@ SIM-01    CLA PARTIAL           Tożsamość trwała bohatera  [U09-CP028]
 SIM-02    CLA PARTIAL           Model klas/spec i statystyk  [U09-CP027]
 SIM-03    CLA PARTIAL           Dane przedmiotów i BiS  [U09-CP027,U09-CP028]
 SIM-04    CLA PARTIAL           Formowanie drużyn  [U09-CP028]
-COM-05    CLA PARTIAL           Taktyka przestrzenna V2  [U09-CP027,U09-CP031]
-COM-07    CLA PARTIAL           Budżet trudności N/H/M  [U09-CP031,U09-CP032]
-COM-08    CLA PARTIAL           Mythic+ overlay  [U09-CP028,U09-CP031]
+COM-05    CLA PARTIAL           Taktyka przestrzenna V2  [U09-CP031,U09-CP033]
+COM-07    CLA PARTIAL           Budżet trudności N/H/M  [U09-CP032,U09-CP033]
+COM-08    CLA PARTIAL           Mythic+ overlay  [U09-CP031,U09-CP033]
 SIM-05    CLA PARTIAL           Popyt na wyprawy  [U09-CP028]
 SIM-06    CLA PARTIAL           Gildie i relacje  [U09-CP028]
 ECO-02    CLA PARTIAL           Ekonomia Władcy V2  [U09-CP028,U09-CP031]
@@ -57,6 +57,7 @@ AUD-02    CLA ART_REVIEW        Talking head V1  [U09-CP030]
 - PD-005 [COM-11] Koszt, cooldown i kwalifikacja bezpośredniej kontroli bossa.
 - PD-006 [SIM-10] Ryzyko i koszt pojmania/uwięzienia/korupcji bohaterów.
 - PD-007 [AUD-02, AUD-03] Głosy bossa i bohaterów użyte w Talking Head są placeholderami do odsłuchu; wybór profilu głosu należy do właściciela.
+- PD-009 [COM-07, ECO-02] Reguły parzystości poziomu uproszczonego (Rozpłatanie łotrzyka 0,04 zmierzone na arenie, okno uniku 0,45 s, powrót walczących wręcz po ucieczce) usuwają rozbieżność Heroic Króla Śmierci (uproszczony/szczegółowy 10%/43% → 43%/43%, 120 sparowanych seedów), ale zasada ekonomii Władcy (zrównoważony > pasywny) przestaje obowiązywać na 8 światach (2366 < 2525 dusz), bo ekonomia była strojona na zbyt surowym uproszczonym Heroic. Do wyboru: A) włączyć reguły i przestroić ekonomię (nowy dowód na 8 światach), B) pozostawić model CP032 i rozbieżność Heroic jako znaną różnicę modeli. Domyślnie: B (przełącznik wyłączony).
 
 ## Otwarte problemy
 - ISS-001 P1 [UI-01] Stary HUD (EncounterView.OnGUI) i FantasyHud mogą działać równocześnie; panele zasłaniają pole walki.

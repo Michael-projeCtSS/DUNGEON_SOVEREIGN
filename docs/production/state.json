@@ -1,6 +1,6 @@
 {
  "schema": "ds-roadmap-state-v1",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "nodes": {
   "BASE": {
    "status": "BASELINE_REPORTED",
@@ -598,18 +598,24 @@
    "status": "PARTIAL",
    "checkpoints": [
     "U09-CP027",
-    "U09-CP031"
+    "U09-CP031",
+    "U09-CP033"
    ],
    "commits": [
     "4ea0ca6",
-    "cc5c6e9"
+    "cc5c6e9",
+    "545715a"
    ],
    "evidence": [
-    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Combat/ArenaGrid.cs"
+    "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Combat/ArenaGrid.cs",
+    "reports/U09/data/ai_behavior_cp033_keepout_false.json",
+    "reports/U09/data/ai_behavior_cp033_keepout_true.json",
+    "reports/U09/data/nova_map_cp033.csv",
+    "reports/U09/review/cp033/CP033_NOVA_POSITIONS_BEFORE_AFTER.jpg"
    ],
    "blockers": [],
-   "updated": "2026-12-15",
-   "note": "CP031: boss nie stoi bezczynnie poza zasięgiem (zdolności dystansowe w pościgu) i odpowiada na kiting włócznią po 2,5 s; poziom uproszczony skalibrowany do szczegółowego (uptime 1,0)."
+   "updated": "2026-12-16",
+   "note": "Healer i dystansowi poza zasięgiem Nowej śmierci (9,9% -> 5,2% czasu przy żywym tanku); audyt AI: bezczynność <0,6%, skupianie ~1,5%, kolejność zabijania 100%"
   },
   "COM-06": {
    "status": "PLANNED",
@@ -624,12 +630,14 @@
    "checkpoints": [
     "U09-CP028",
     "U09-CP031",
-    "U09-CP032"
+    "U09-CP032",
+    "U09-CP033"
    ],
    "commits": [
     "0982572",
     "cc5c6e9",
-    "461229c"
+    "461229c",
+    "545715a"
    ],
    "evidence": [
     "reports/U09/data/balance_matrix_cp028.json",
@@ -637,28 +645,36 @@
     "reports/U09/data/level_agreement_cp031_tuned.json",
     "reports/U09/data/parity_cp032.json",
     "reports/U09/data/parity_cp032_deathking_120.json",
-    "reports/U09/data/economy_probe_cp032.txt"
+    "reports/U09/data/economy_probe_cp032.txt",
+    "reports/U09/data/parity_diag_cp033_before.json",
+    "reports/U09/data/parity_diag_cp033_parity_false.json",
+    "reports/U09/data/parity_diag_cp033_parity_true.json",
+    "reports/U09/review/cp033/CP033_PARITY_DEATH_KING.jpg"
    ],
    "blockers": [],
-   "updated": "2026-12-15",
-   "note": "Parzystość (U09Parity, 120 seedów): wrogowie/Krąg/Pan Kości ±2 pp; Król Śmierci H15 10/43, M23 66/43 otwarte; ekonomia 4/8 światów zachowuje zasadę."
+   "updated": "2026-12-16",
+   "note": "Parzystość Króla Śmierci zdiagnozowana (sparowane seedy); reguły kandydackie za CombatTuning.simplifiedParity (OFF) do decyzji PD-009 - konflikt z zasadą ekonomii; M23 = Mythic ilvl 23"
   },
   "COM-08": {
    "status": "PARTIAL",
    "checkpoints": [
     "U09-CP028",
-    "U09-CP031"
+    "U09-CP031",
+    "U09-CP033"
    ],
    "commits": [
     "0982572",
-    "cc5c6e9"
+    "cc5c6e9",
+    "545715a"
    ],
    "evidence": [
-    "reports/U09/data/mplus_probe_cp031.txt"
+    "reports/U09/data/mplus_probe_cp031.txt",
+    "reports/U09/data/combat_audit_cp033_60.json",
+    "reports/U09/data/combat_audit_cp033_60_nokeepout.json"
    ],
    "blockers": [],
-   "updated": "2026-12-15",
-   "note": "CP031: M+ przy zalecanym ekwipunku z 0% (k4) do drabiny: weterani przechodzą k2-k6, tydzień tyranii najtrudniejszy (mplus_probe_cp031.txt). Brakuje: aktualizacji klucza raz po rozstrzygnięciu jako testu i UI klucza."
+   "updated": "2026-12-16",
+   "note": "M+4 na 60 seedach: 46/60 przy pozycjonowaniu CP032 (8/12 = szum małej próby), 54/60 z poprawką AI; balans bez zmian (decyzja GD)"
   },
   "COM-09": {
    "status": "PLANNED",
