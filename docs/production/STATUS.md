@@ -2,7 +2,7 @@
 
 Generowane przez `python tools/production/graph.py render`. Nie edytuj ręcznie; zmieniaj state.json poleceniami CLI.
 
-Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · BLOCKED 1 · PARTIAL 22 · PLANNED 85 · TECH_PASS 5
+Statusy: ART_REVIEW 3 · BASELINE_REPORTED 1 · BLOCKED 1 · PARTIAL 22 · PLANNED 85 · TECH_PASS 5
 
 ## Aktywne / częściowe
 ```
@@ -50,6 +50,7 @@ UI-02     CLA ART_REVIEW        Komponenty HUD  [U09-CP030,U09-CP043]
 UI-03     CLA TECH_PASS         Portret 3D V1  [U09-CP030,U09-CP045]
 AUD-01    CLA TECH_PASS         Voice Event Director V1  [U09-CP030]
 AUD-02    CLA ART_REVIEW        Talking head V1  [U09-CP030]
+CHR-01    CLA ART_REVIEW        Rekonstrukcja postaci slice (Borin, potem 4 bohaterów)  [U09-CP046]
 ```
 
 ## Otwarte decyzje właściciela

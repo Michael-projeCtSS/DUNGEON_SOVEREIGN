@@ -1317,6 +1317,24 @@
    "commits": [],
    "evidence": [],
    "blockers": []
+  },
+  "CHR-01": {
+   "status": "ART_REVIEW",
+   "checkpoints": [
+    "U09-CP046"
+   ],
+   "commits": [
+    "ee45038"
+   ],
+   "evidence": [
+    "docs/production/CHARACTER_SOURCE_AUDIT.md",
+    "reports/U09/review/cp046/BORIN_BEFORE_AFTER_FACE.jpg",
+    "reports/U09/review/cp046/BORIN_BLINK.jpg",
+    "reports/U09/review/cp046/BORIN_JAW.jpg"
+   ],
+   "blockers": [],
+   "note": "A1/A2 audyt 137 prefabów; Borin RECON v2: twarz TANK-B, oczy, powieki Blink, Jaw; ART REVIEW REQUIRED; faza D (Alda) następna",
+   "updated": "2026-12-16"
   }
  }
 }

@@ -1,0 +1,169 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP046",
+ "generated_utc": "2026-12-16T18:23:21+00:00",
+ "title": "Rekonstrukcja postaci: audyt źródeł 137 prefabów i kandydat Borina z prawdziwymi oczami, powiekami (mruganie) i szczęką",
+ "date": "2026-12-16",
+ "goal": "U09-CP046 (OPERATION CHARACTER RECONSTRUCTION, faza A i C): ustalić, które modele naprawdę są w grze i który wariant jest najlepszy, a następnie naprawić twarz Borina na izolowanej kopii.",
+ "sections": [
+  "overview",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 191/191 · PlayMode 7/7",
+ "cp_cost_pln": 55.0,
+ "commits": [
+  {
+   "hash": "ee45038",
+   "subject": "U09 checkpoint 46 (CHARACTER RECONSTRUCTION A/C): character source audit + Borin face reconstruction candidate"
+  },
+  {
+   "hash": "41abdc4",
+   "subject": "U09 session end (Claude): handoff + resume after CP043-CP045 (VISUAL OVERHAUL), next task named, costs"
+  },
+  {
+   "hash": "0c4197e",
+   "subject": "U09 CP045: report data (latest CP045 - VIS-05 live portraits: low-HP/cast/death/glance reactions, tank framing fixed, raid render budget 8 with animator stepping, blink only with eyelids (none on slice heroes); Mr. Mak tab U09-CP045 under CLAUDE; graph UI-03; test-unity 191/7/0; costs; handoff)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP046",
+  "previous": "CP045",
+  "date": "2026-12-16",
+  "title": "Rekonstrukcja postaci: audyt źródeł 137 prefabów i kandydat Borina z prawdziwymi oczami, powiekami (mruganie) i szczęką",
+  "goal": "U09-CP046 (OPERATION CHARACTER RECONSTRUCTION, faza A i C): ustalić, które modele naprawdę są w grze i który wariant jest najlepszy, a następnie naprawić twarz Borina na izolowanej kopii.",
+  "highlights": [
+   "[Claude] Audyt źródeł postaci: 137 prefabów (35 w świecie) z GUID, SHA1 FBX, rigiem, danymi twarzy, kontrolerami i ID zadań Meshy; sonda w grze ustaliła aktorów obu bossów",
+   "[Claude] Najnowszy ≠ najlepszy: Borin w grze to TANK-C-MOD z ogólną twarzą Meshy, a właściciel w CP023 wskazał twarz TANK-B; Pan Kości to rycerz mrozu, nie postać kościana; Death Sovereign v4 nie jest używany",
+   "[Claude] Kandydat Borina (izolowany): twarz TANK-B na ciele TANK-C, osobna broda, prawdziwe gałki oczne sterowane kośćmi oczu, powieki z kształtem Blink (portret zacznie mrugać), kość szczęki w awatarze z gładkimi wagami brody",
+   "[Claude] Dowody z Unity PRZED/PO: twarz, profil, zbroja, obrót głowy, mrugnięcie, szczęka, combat idle, kamera gry (JPG + MP4)"
+  ],
+  "done": [
+   "[Claude] Sondy U09CharInventory, U09BossActors, U09CharStudio (to samo światło i kamery dla każdego wariantu)",
+   "[Claude] docs/production/CHARACTER_SOURCE_AUDIT.md + .json: sześć odpowiedzi A1 dla każdego aktora, przyczyna źródłowa twarzy Borina",
+   "[Claude] tools/blender/u09_borin_head.py (przeszczep głowy, cięcie szyi w kołnierzu, kość Jaw) i u09_borin_face.py (spawanie, oczodoły, gałki, powieki + Blink, wagi szczęki)",
+   "[Claude] U09BorinRecon (import Humanoid z Jaw/Eyes, prefab kandydata z zachowaniem zbroi, hełmu, broni i ModularOutfit), U09BorinClips (sekwencje), borin_c4.py (plansze i filmy)",
+   "[Claude] Węzeł CHR-01 w Production Atlas"
+  ],
+  "new_media": [
+   "BORIN_BEFORE_AFTER_FACE / PROFILE / ARMOR – Unity PRZED/PO",
+   "BORIN_HEAD_TURN, BORIN_BLINK, BORIN_JAW, BORIN_COMBAT_IDLE – plansze i filmy MP4 PRZED/PO",
+   "BORIN_GAME_CAMERA – ujęcie RTS",
+   "A2_BORIN_VARIANTS, A2_HEROES_VARIANTS, A2_BOSSES_VARIANTS, A2_DWARF_BASES – porównania wariantów"
+  ],
+  "fixed": [
+   "Borin (kandydat): oczy namalowane na skórze → gałki oczne z powiekami; brak kości szczęki → Jaw w awatarze; broda TANK-B rwała się przy ruchu szczęki → gładki gradient wag; fasetowanie głowy (zupa trójkątów) → spawanie"
+  ],
+  "temporary": [
+   "Kandydat Borina nie jest jeszcze w świecie gry – czeka na ocenę właściciela (ART-004)"
+  ],
+  "new_problems": [
+   "Kandydat v2: smugi tekstury na krawędzi powiek, drobne pęknięcia brody, ciemna tęczówka w Unity, szara błyszcząca skóra, krótkie włosy w siatce głowy (osobne włosy – następny krok)",
+   "W hełmie oczy Borina zasłania rondo (hełm bez zmian, kierunek z CP023)",
+   "Pan Kości w grze to model rycerza mrozu (CRE-FROST-KNIGHT), niezgodny z nazwą – decyzja właściciela",
+   "Dyrektywa GD wklejona niekompletnie (urwana w D1 Alda) – reszta fazy D nieznana"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Do oceny właściciela (ART REVIEW REQUIRED): czy kandydat Borina RECON v2 zastępuje TANK-C-MOD w świecie; hełm zamknięty czy z odsłoniętą twarzą; model Króla Śmierci (DSM / DS v4) i Pana Kości (rycerz mrozu / wariant kościany). Otwarte: PD-003, PD-004, PD-005, PD-006, PD-007, PD-009, PD-010, PD-011"
+  ],
+  "next": [
+   "[Claude] Borin v3: osobne włosy, matowy cieplejszy materiał skóry, czyste UV powiek; nagranie w świecie po decyzji właściciela",
+   "[Claude] Faza D: Alda – tożsamość uzdrowicielki (strój i sprzęt jako osobne siatki, twarz z powiekami i szczęką), potem Kesh, Sylwen, Ilmar",
+   "[Codex] metoda oczu i powiek CF09 dostępna również dla bohaterów slice – koordynacja przez VIS_CODEX_SUPPORT"
+  ],
+  "cost_note": "CP046 ≈ 55,01 PLN hipotetycznej wartości tokenów Claude (3448,93 − 3393,92; ESTIMATE – obejmuje też koniec poprzedniej sesji, jeśli dopisał się w logach); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (MCP nieużywany); wartość kumulatywna projektu 3448,93 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "test-unity PASS: kompilacja, EditMode 191/191, PlayMode 7/7, konsola 0. Kandydat poza testami gry (nie jest w świecie).",
+  "gameplay": [
+   {
+    "title": "[Claude] Borin: twarz PRZED / PO",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Unity URP, to samo studio i kamera. PRZED = PF_U09_HERO_TANK_C_MOD (dziś w grze), PO = izolowany kandydat PF_U09_BORIN_RECON_v2.",
+    "images": [
+     "reports/U09/review/cp046/BORIN_BEFORE_AFTER_FACE.jpg",
+     "reports/U09/review/cp046/BORIN_BLINK.jpg"
+    ]
+   },
+   {
+    "title": "[Claude] Audyt: które modele są w grze i który wariant jest najlepszy",
+    "status": "TECHNICAL PASS",
+    "desc": "Identyczne światło i kamery dla wszystkich wariantów; rekomendacje bez ACCEPT_ART w docs/production/CHARACTER_SOURCE_AUDIT.md.",
+    "images": [
+     "reports/U09/review/cp046/A2_BORIN_VARIANTS.jpg",
+     "reports/U09/review/cp046/A2_HEROES_VARIANTS.jpg",
+     "reports/U09/review/cp046/A2_BOSSES_VARIANTS.jpg"
+    ]
+   }
+  ],
+  "content": [],
+  "improvements": [],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Kod: UI/Portraits/PortraitStudio.cs (React, Pose, renderBudget, reactions A/B, FindEyelids), Hud/SovElements.cs, Hud/DsElements.cs",
+   "Budżet: Step() – High zawsze, pozostałe rotacyjnie do renderBudget; Animator klonu wyłączony i krokowany Update(dt od ostatniego renderu)",
+   "Pomiar rajdu (edytor, 40 portretów + 40 kopii bohaterów w świecie): bez limitu 24 render/klatkę 68,4 / 117,9 ms; limit 8: 53,2 / 89,8 ms (dwa przebiegi) – reports/U09/data/portraits_cp045*.txt",
+   "Sonda: tools/unity/u09/U09PortraitReact.cs (Play → Arm(dir) → portraits.txt), tablica tools/report/portrait_board.py"
+  ],
+  "branch": "main",
+  "commits": [
+   "ee45038"
+  ],
+  "current_task": {
+   "title": "Rekonstrukcja postaci: Borin (faza C), audyt (faza A)",
+   "state": "ART REVIEW REQUIRED",
+   "nodes": [
+    "CHR-01"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "ART REVIEW REQUIRED",
+  "changed": [
+   "Audyt źródeł postaci; izolowany kandydat Borina z oczami, powiekami (Blink) i szczęką; świat gry bez zmian"
+  ],
+  "coordination": "Codex: DS_CF_U09 codex/u09-cf-cp005, HEAD 2b91363 (CF-CP005 w toku, 69 pozycji niezacommitowanych, tylko odczyt). Pliki, FBX, prefaby i GUID Codexa nienaruszone; kandydat w ścieżkach Claude (Art/Reconstruction, Prefabs/Reconstruction, lokalnie)."
+ }
+}

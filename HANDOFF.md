@@ -59,6 +59,12 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP046 · REKONSTRUKCJA POSTACI – audyt + Borin (16.12.2026, Claude, OPERATION CHARACTER RECONSTRUCTION)
+- **Co:** audyt źródeł 137 prefabów (`docs/production/CHARACTER_SOURCE_AUDIT.md/.json`); izolowany kandydat `Prefabs/Reconstruction/PF_U09_BORIN_RECON_v2.prefab` (lokalny, gitignore jak źródła Meshy; odtwarzalny: `tools/blender/u09_borin_head.py` → `u09_borin_face.py` → `tools/unity/u09/U09BorinRecon.cs` Import/Build).
+- **Dowód:** `reports/U09/review/cp046/BORIN_*.jpg/.mp4`, `A2_*.jpg`.
+- **Braki:** v2 – smugi powiek, pęknięcia brody, skóra szara, krótkie włosy w siatce; nie w świecie (ART-004); dyrektywa urwana w D1.
+- **Testy:** 191/7/0. **Commit:** ee45038. **Koszt:** ≈ 55,01 PLN (ESTIMATE), API 0, Meshy 0.
+
 ## CP045 · ŻYWE PORTRETY – VIS-05 (16.12.2026, Claude, OPERATION VISUAL OVERHAUL)
 - **Co:** `PortraitStudio` – reakcje (low-HP, cast, śmierć, spojrzenie), mruganie tylko dla modeli z powiekami, kadr z animowanej pozy (tank), budżet `renderBudget` = 8 renderów/klatkę, animator klonu krokowany tylko przy renderze. A/B: `PortraitStudio.reactions`.
 - **Dowód:** `reports/U09/review/cp045/CP045_LIVE_PORTRAITS_BEFORE_AFTER.jpg`; pomiar rajdu `reports/U09/data/portraits_cp045*.txt` (edytor, ESTIMATE).

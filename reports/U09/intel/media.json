@@ -1788,5 +1788,117 @@
   "title": "CP045 · Żywe portrety PRZED / PO",
   "note": "[Claude] reakcje low-HP / rzucanie / śmierć, kadr tanka; ART REVIEW REQUIRED",
   "cp": "CP045"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_BEFORE_AFTER_FACE.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – twarz PRZED / PO",
+  "note": "[Claude] TANK-C-MOD vs kandydat RECON v2 (twarz TANK-B, oczy, powieki); ART REVIEW REQUIRED",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_BEFORE_AFTER_PROFILE.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – profil PRZED / PO",
+  "note": "[Claude] profil i 3/4, z hełmem i bez",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_BEFORE_AFTER_ARMOR.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – zbroja i sylwetka PRZED / PO",
+  "note": "[Claude] zbroja CF bez zmian",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_HEAD_TURN.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – obrót głowy",
+  "note": "[Claude] kość Head ±35°",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_BLINK.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – mrugnięcie (Blink)",
+  "note": "[Claude] PRZED bez powiek; PO powieki z kształtem Blink",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_JAW.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – szczęka (Jaw)",
+  "note": "[Claude] kość Jaw w Humanoid, wagi brody",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_COMBAT_IDLE.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – combat idle",
+  "note": "[Claude] kontroler gry AOC_U09_HeroTank_SS",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_GAME_CAMERA.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – kamera gry",
+  "note": "[Claude] ujęcie RTS (studio) + Borin w nekropolii (PRZED)",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_HEAD_TURN.mp4",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – obrót głowy (film)",
+  "note": "[Claude] PRZED | PO, 20 fps",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_BLINK.mp4",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – mrugnięcie (film)",
+  "note": "[Claude] PRZED | PO",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_JAW.mp4",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – szczęka (film)",
+  "note": "[Claude] PRZED | PO",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/BORIN_COMBAT_IDLE.mp4",
+  "cat": "gameplay",
+  "title": "CP046 · Borin – combat idle (film)",
+  "note": "[Claude] PRZED | PO, w hełmie",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/A2_BORIN_VARIANTS.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · A2 – warianty Borina",
+  "note": "[Claude] C-MOD / B-MOD / B / A / U08 / LDR-DWARF, to samo studio",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/A2_HEROES_VARIANTS.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · A2 – bohaterowie U09 vs U08",
+  "note": "[Claude] Alda, Kesh, Sylwen, Ilmar",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/A2_BOSSES_VARIANTS.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · A2 – bossowie",
+  "note": "[Claude] DSM / DSN / DS v4; rycerz mrozu / szkielet / U03",
+  "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp046/A2_DWARF_BASES.jpg",
+  "cat": "gameplay",
+  "title": "CP046 · A2 – krasnoludy",
+  "note": "[Claude] LDR-DWARF, U03, TANK-C-MOD, TANK-B-MOD",
+  "cp": "CP046"
  }
 ]
