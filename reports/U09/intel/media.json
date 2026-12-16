@@ -1690,5 +1690,19 @@
   "title": "CP035 · Pancerz wiary A / B / C",
   "note": "[Claude] do wyboru przez właściciela (PD-010)",
   "cp": "CP035"
+ },
+ {
+  "file": "reports/U09/review/cp036/CP036_CAMERA_FRAMING_BEFORE_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "CP036 · Kadrowanie kamery przed/po",
+  "note": "[Claude] te same sekundy walki; poza obszarem 76,5% → 2,6% klatek",
+  "cp": "CP036"
+ },
+ {
+  "file": "reports/U09/review/cp036/CP036_HUD_THEMES_ABC.jpg",
+  "cat": "ui",
+  "title": "CP036 · HUD A / B / C na jednej klatce",
+  "note": "[Claude] PD-003 – wybór właściciela",
+  "cp": "CP036"
  }
 ]

@@ -50,6 +50,14 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP036 · KAMERA WALKI V2, HUD A/B/C (16.12.2026, Claude, faza D)
+- **Przyczyna:** w walce kamera liczyła środek drużyny z `runner.heroes` (agenci nawigacji), a walczące postacie przesuwa `EncounterView` – ognisko nad pustą posadzką.
+- **`NecropolisDirector` (framingV2, domyślnie ON; false = CP032):** żywi aktorzy walki, marginesy x 0,06–0,94, wyśrodkowanie zbyt wysokiej drużyny, oddalenie do `MaxZoomOut` 1,7×, `SafeAreaForTheme` (B: lewa kolumna 0,22, bez dolnego paska).
+- **Pomiar:** `tools/unity/u09/U09CamProbe.cs` (Play → Arm(dir, v2, 125) → Status; potem StopPlay.Run/Save), `tools/report/camera_board.py`. Motyw A: poza obszarem 76,5% → 2,6%, poza ekranem 68,4% → 0%. Uwaga: ścisły próg na granicy pasa liczy klatki „na krawędzi” (regulator trzyma tam najniższego bohatera) – używać `clear_*` (tolerancja 0,02). Dwa przebiegi „przed” różniły się mocno (4,5% vs 68% poza ekranem) – zależnie od tego, gdzie stanęli agenci.
+- **HUD:** `U09HudCompare` (CP030) na bieżącej klatce → `CP036_HUD_THEMES_ABC.jpg`. PD-003 otwarta. Typografia (drobny dziennik/przyciski) odłożona do wyboru motywu.
+- **Testy:** test-unity PASS – EditMode 182/182, PlayMode 7/7, konsola 0. **Commit:** 8cb38ad. **Koszt:** ≈ 14,44 PLN, API 0, Meshy 0.
+- **Następne:** CP037 – świat i światło sala po sali, ambient.
+
 ## CP035 · TELEGRAFY, PANCERZ WIARY A/B/C, WŁÓCZNIA (16.12.2026, Claude, faza C)
 - **Telegrafy:** `EncounterView.OutlineMesh` – kontur 0,16 m na promieniu (stożki z bokami), puls w ostatnich 25% castu; `EncounterView.telegraphOutline=false` = CP032. Kolor przez `MaterialPropertyBlock` tworzony leniwie (statyczny inicjalizator łamał EncounterView w Play Mode – test `CombatViewTypesInitialise`).
 - **Pancerz wiary:** `CombatVfx.wardStyle` A (CP032) / B (pieczęć + smugi) / C (tarcze + pierścień), domyślnie A – **PD-010 otwarta, nie wybierać**. Materiał na osłonę, światło jako dziecko (wcześniej przesuwało osłonę do (0,1.2,0)). `PreviewWard` do dowodów.

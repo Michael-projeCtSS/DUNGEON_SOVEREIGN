@@ -1,71 +1,70 @@
 {
- "checkpoint": "CP035",
- "previous": "CP034",
+ "checkpoint": "CP036",
+ "previous": "CP035",
  "date": "2026-12-16",
- "title": "Czytelne telegrafy, Pancerz wiary w trzech wariantach do wyboru, trafienie włóczni po locie pocisku",
- "goal": "U09-CP035 (faza C dyrektywy GD): wizualny feedback walki – Faith Ward A/B/C (bez wyboru za właściciela), Kościana włócznia, telegrafy, przed/po tą samą kamerą.",
+ "title": "Kamera walki trzyma całą drużynę w kadrze; HUD A/B/C na jednej klatce do decyzji PD-003",
+ "goal": "U09-CP036 (faza D): kamera, HUD A/B/C dla PD-003 (bez zatwierdzania), typografia, UX.",
  "highlights": [
-  "[Claude] Telegrafy obszarowe: ostry kontur 0,16 m na promieniu (stożki z oboma bokami), pulsuje w ostatnich 25% castu. Przed/po z tej samej zamrożonej klatki prawdziwej walki (Nowa śmierci w 85% castu, promień 8,5 m).",
-  "[Claude] Pancerz wiary w trzech wariantach na tej samej klatce i kamerze: A – złota osłona z CP032 (zasłania model), B – pieczęć na ziemi ze smugami światła (model odsłonięty), C – trzy krążące tarcze z pierścieniem. Domyślnie A; wybór należy do właściciela (PD-010).",
-  "[Claude] Kościana włócznia: dźwięk trafienia czeka 0,45 s na dolot pocisku (ta sama stała co VFX) zamiast grać razem z rzutem.",
-  "[Claude] Dowody ujawniły i naprawiły dwa błędy przed publikacją: światło osłony przesuwało cały efekt do środka świata (osłona niewidoczna przy tanku) i inicjalizator statyczny psuł EncounterView w Play Mode (nowy test łapie takie przypadki)."
+  "[Claude] Przyczyna złego kadru: w walce kamera liczyła środek drużyny z agentów nawigacji, a walczące postacie przesuwa widok walki – ognisko kamery wisiało nad pustą posadzką, bohaterowie przy krawędziach i poza ekranem.",
+  "[Claude] Kadrowanie V2: tylko żywi bohaterowie z walki, marginesy boczne, wyśrodkowanie drużyny wyższej niż pas, oddalenie kamery do 1,7× gdy drużyna się nie mieści (powrót do 1×, gdy mieści się z zapasem).",
+  "[Claude] Pomiar w każdej klatce walki 1× (motyw A, tolerancja 0,02): bohater poza bezpiecznym obszarem 76,5% → 2,6%, poza ekranem 68,4% → 0%, nad ramką bossa 65,9% → 0%, pod paskiem HUD 65,9% → 1,5%. Średnie oddalenie ×1,34 – postacie są mniejsze (kompromis do oceny).",
+  "[Claude] HUD A · Konsola / B · Złocone karty / C · Żelazna szyna na tej samej klatce obecnej walki (z nową kamerą). Bezpieczny obszar kamery dopasowuje się do motywu (B: kolumna kart po lewej, bez dolnego paska). Wybór należy do właściciela (PD-003)."
  ],
  "done": [
-  "[Claude] EncounterView: OutlineMesh, telegraphOutline, kolor przez MaterialPropertyBlock (tworzony przy pierwszym użyciu)",
-  "[Claude] CombatVfx: WardStyle A/B/C, BuildWard/PoseWard/PreviewWard, materiał na osłonę, światło jako obiekt potomny, Annulus, pieczęć",
-  "[Claude] SfxCue.delay + kolejka opóźnionych dźwięków w SfxDirector; SfxDirectorCore.SpearFlight",
-  "[Claude] Testy U09CombatFeedbackTests (2); narzędzia U09Cp035Vfx (zamrożona klatka), tools/report/vfx_boards.py; StopPlay rozdzielony na Run/Save",
-  "[Claude] Graf: COM-04 PARTIAL + dowody; decyzja PD-010"
+  "[Claude] NecropolisDirector: framingV2, safeLeft/Right, MaxZoomOut 1,7, SafeAreaForTheme",
+  "[Claude] Sonda U09CamProbe (każda klatka, żywi bohaterowie, metryka z tolerancją), plansza tools/report/camera_board.py",
+  "[Claude] HUD A/B/C na bieżącej klatce (U09HudCompare z CP030)",
+  "[Claude] Graf: UI-04 PARTIAL + dowody"
  ],
  "new_media": [
-  "CP035_TELEGRAPH_OUTLINE_BEFORE_AFTER.jpg – telegraf Nowej przed/po, ta sama klatka",
-  "CP035_FAITH_WARD_VARIANTS_ABC.jpg – Pancerz wiary A/B/C na tanku, ta sama klatka"
+  "CP036_CAMERA_FRAMING_BEFORE_AFTER.jpg – te same sekundy walki 30/60/90/120 przed/po + liczby",
+  "CP036_HUD_THEMES_ABC.jpg – bez HUD / A / B / C na jednej klatce"
  ],
  "fixed": [
-  "Miękka, słabo widoczna krawędź telegrafów",
-  "Trafienie włóczni słyszalne przed dolotem pocisku",
-  "Wspólny materiał osłon (zanikanie jednej zmieniało wszystkie)",
-  "Zapis zamrożonego timeScale 0 do ProjectSettings przy wyjściu z Play Mode"
+  "Kamera w walce śledziła agentów nawigacji zamiast walczących postaci",
+  "Bohaterowie przy bocznych krawędziach i poza ekranem",
+  "Drużyna szersza/wyższa niż pas nie mieściła się w kadrze"
  ],
  "temporary": [
-  "Wariant A pozostaje domyślny do decyzji PD-010",
-  "Wypełnienie Nowej (krycie 0,38 + 0,22) mocno barwi bohaterów w środku – do oceny razem z wyborem wariantu"
+  "Motywy B i C nie mierzone sondą (NOT RUN) – obszar bezpieczny ustawiony z układu na zrzucie",
+  "Typografia: dziennik walki i opisy przycisków Władcy są drobne w 1080p (ok. 9–10 px) – zmiana po decyzji PD-003, żeby nie stroić trzech motywów naraz"
  ],
  "new_problems": [
-  "Tank przy prawej krawędzi kadru w momencie Nowej (kamera – CP036)",
-  "Synchronizacja trafienia włóczni sprawdzona testem, nie nagraniem (włócznia pada tylko przy odciąganiu bossa)"
+  "Wypełnienie Nowej śmierci (dwie warstwy czerwieni) przykrywa bohaterów w środku – czytelność postaci w telegrafie do decyzji razem z PD-010",
+  "Mniejsze postacie przy oddaleniu ×1,34 średnio – ocena właściciela (ewentualnie limit 1,5×)"
  ],
  "regressions": [],
  "owner_decisions": [
-  "PD-010: wariant Pancerza wiary A / B / C (lub MIX)",
-  "Otwarte: PD-009, odsłuch V1/V2 miksu (CP034), PD-007, rotacja klucza Meshy, licencja SFX, PD-003 HUD"
+  "PD-003: HUD A / B / C (bez zmian, nowe porównanie na jednej klatce)",
+  "Kompromis oddalenia kamery (×1,34 średnio, maks. ×1,7)",
+  "Otwarte: PD-009, PD-010, odsłuch V1/V2 (CP034), PD-007, rotacja klucza Meshy, licencja SFX"
  ],
  "next": [
-  "[Claude] CP036: kamera (drużyna przy krawędzi kadru w 120 s i przy Nowej), HUD A/B/C dla PD-003 bez zatwierdzania, typografia, UX",
-  "[Grok] bez zmian (telegraph.warn, warianty, R03 włóczni)",
+  "[Claude] CP037: świat i oświetlenie sala po sali, ambient (czeka na pętlę amb.necropolis.throne od Groka)",
+  "[Grok] bez zmian",
   "[Codex] bez zmian"
  ],
- "cost_note": "CP035 ≈ 13,29 PLN hipotetycznej wartości tokenów Claude (3155,89 − 3142,60); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3155,89 PLN",
+ "cost_note": "CP036 ≈ 14,44 PLN hipotetycznej wartości tokenów Claude (3170,33 − 3155,89); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3170,33 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 182/182 (+2 U09CombatFeedbackTests), PlayMode 7/7, konsola 0. Przechwycenie w Play Mode: walka z Królem Śmierci zatrzymana w 43,2 s.",
+ "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 182/182, PlayMode 7/7, konsola 0. Sonda kamery 1× w Play Mode: 3 przebiegi (przed, po z ×1,35, po z ×1,7), ~26–29 tys. klatek każdy.",
  "gameplay": [],
  "content": [
   {
-   "title": "[Claude] Pancerz wiary – warianty A / B / C",
+   "title": "[Claude] HUD A / B / C – ta sama klatka walki",
    "status": "ART REVIEW REQUIRED",
-   "desc": "Ta sama klatka prawdziwej walki, ta sama kamera, 1,2 s z 5 s działania. Wybór i ACCEPT_ART należą do właściciela (PD-010).",
+   "desc": "Bez HUD / A · Konsola / B · Złocone karty / C · Żelazna szyna, Król Śmierci 60 s, kamera CP036. PD-003 otwarta.",
    "images": [
-    "reports/U09/review/cp035/CP035_FAITH_WARD_VARIANTS_ABC.jpg"
+    "reports/U09/review/cp036/CP036_HUD_THEMES_ABC.jpg"
    ]
   }
  ],
  "improvements": [
   {
-   "title": "[Claude] Telegraf Nowej śmierci – przed / po",
+   "title": "[Claude] Kadrowanie kamery w walce – przed / po",
    "status": "TECHNICAL PASS",
-   "desc": "Ostry kontur na promieniu 8,5 m, pulsujący w końcówce castu; ta sama klatka i kamera.",
+   "desc": "Te same sekundy walki 1×; bohater poza bezpiecznym obszarem 76,5% → 2,6% klatek, poza ekranem 68,4% → 0%.",
    "images": [
-    "reports/U09/review/cp035/CP035_TELEGRAPH_OUTLINE_BEFORE_AFTER.jpg"
+    "reports/U09/review/cp036/CP036_CAMERA_FRAMING_BEFORE_AFTER.jpg"
    ]
   }
  ],
@@ -112,28 +111,26 @@
   }
  ],
  "tech": [
-  "Widok: Architect/View/EncounterView.cs (OutlineMesh), CombatVfx.cs (WardStyle, PreviewWard)",
-  "Audio: SfxDirectorCore.cs (SfxCue.delay, SpearFlight), SfxDirector.cs (kolejka)",
-  "Testy: Tests/EditMode/U09CombatFeedbackTests.cs",
-  "Dowody: tools/unity/u09/U09Cp035Vfx.cs, tools/report/vfx_boards.py, reports/U09/data/cp035_vfx_frame.json"
+  "Kamera: Architect/View/NecropolisDirector.cs (framingV2, SafeAreaForTheme, MaxZoomOut)",
+  "Dowody: tools/unity/u09/U09CamProbe.cs, U09HudCompare.cs, tools/report/camera_board.py",
+  "Dane: reports/U09/data/camera_probe_cp036_{before,after,after_zoom135}.json"
  ],
  "branch": "main",
  "commits": [
-  "4b2e7eb"
+  "8cb38ad"
  ],
  "current_task": {
-  "title": "Wizualny feedback walki (faza C)",
+  "title": "Kamera, HUD, UX (faza D)",
   "state": "IN PROGRESS",
   "nodes": [
-   "COM-04"
+   "UI-04"
   ]
  },
  "status_tech": "TECHNICAL PASS",
  "status_art": "ART REVIEW REQUIRED",
  "changed": [
-  "Kontur telegrafów",
-  "Pancerz wiary A/B/C (domyślnie A)",
-  "Dźwięk trafienia włóczni po locie"
+  "Kamera walki (kadrowanie V2)",
+  "Bezpieczny obszar zależny od motywu HUD"
  ],
- "coordination": "Bez nowych zleceń; aktualne REQUESTS_CP033 i kontrakt audio §7.3a. Nie dotykałem drzew Codexa i Groka."
+ "coordination": "Bez nowych zleceń. Nie dotykałem drzew Codexa i Groka."
 }

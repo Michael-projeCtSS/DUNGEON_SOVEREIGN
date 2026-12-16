@@ -313,17 +313,23 @@
   "UI-04": {
    "status": "PARTIAL",
    "checkpoints": [
-    "U09-CP032"
+    "U09-CP032",
+    "U09-CP036"
    ],
    "commits": [
-    "461229c"
+    "461229c",
+    "8cb38ad"
    ],
    "evidence": [
-    "reports/U09/review/cp032/CP032_VS_CP031_DEATH_KING.jpg"
+    "reports/U09/review/cp032/CP032_VS_CP031_DEATH_KING.jpg",
+    "reports/U09/data/camera_probe_cp036_before.json",
+    "reports/U09/data/camera_probe_cp036_after.json",
+    "reports/U09/review/cp036/CP036_CAMERA_FRAMING_BEFORE_AFTER.jpg",
+    "reports/U09/review/cp036/CP036_HUD_THEMES_ABC.jpg"
    ],
    "blockers": [],
-   "updated": "2026-12-15",
-   "note": "Pas bezpieczny kamery 27–86%; bohater w pasie HUD 2,7% klatek walki."
+   "updated": "2026-12-16",
+   "note": "Kadrowanie V2: żywi bohaterowie, marginesy boczne, oddalenie do 1,7x; bohater poza bezpiecznym obszarem 76,5% -> 2,6% klatek (motyw A, 1x); obszar zależny od motywu HUD; HUD A/B/C na jednej klatce dla PD-003 (bez wyboru)"
   },
   "UI-05": {
    "status": "PLANNED",

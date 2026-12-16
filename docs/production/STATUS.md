@@ -11,7 +11,7 @@ OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
 ENV-02    CLA PARTIAL           Kontrakt materiałów i oświetlenia  [U09-CP029,U09-CP032]
 CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
 CF-02     COD PARTIAL           Kontrakt tożsamości wizualnej  [U09-CF-CP004]
-UI-04     CLA PARTIAL           Obserwacja 5 bohaterów  [U09-CP032]
+UI-04     CLA PARTIAL           Obserwacja 5 bohaterów  [U09-CP032,U09-CP036]
 UI-06     CLA PARTIAL           System motywów i ikon  [U09-CP030]
 COM-01    CLA PARTIAL           Kontrakty zdarzeń walki  [U09-CP026,U09-CP027]
 COM-03    CLA PARTIAL           Threat i role  [U09-CP031,U09-CP032]
@@ -35,7 +35,7 @@ AUD-07    CLA PARTIAL           SFX Event Director V1  [U09-CP032,U09-CP034]
 QA-01     QA  PLANNED           Linia bazowa dowodów
 OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
 CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
-UI-04     CLA PARTIAL           Obserwacja 5 bohaterów  [U09-CP032]
+UI-04     CLA PARTIAL           Obserwacja 5 bohaterów  [U09-CP032,U09-CP036]
 AUD-03    CLA PLANNED           Voice Profile Registry
 COM-01    CLA PARTIAL           Kontrakty zdarzeń walki  [U09-CP026,U09-CP027]
 ```
