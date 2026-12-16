@@ -5,9 +5,11 @@
    "id": "ISS-001",
    "node": "UI-01",
    "sev": "P1",
-   "status": "OPEN",
+   "status": "RESOLVED",
    "opened": "2026-12-15",
-   "text": "Stary HUD (EncounterView.OnGUI) i FantasyHud mogą działać równocześnie; panele zasłaniają pole walki."
+   "text": "Stary HUD (EncounterView.OnGUI) i FantasyHud mogą działać równocześnie; panele zasłaniają pole walki.",
+   "closed": "2026-12-16",
+   "resolution": "CP039: jeden HUD w grze (CP036 huds 0 imgui / 1 uitk), przebieg 1× bez błędów konsoli."
   },
   {
    "id": "ISS-002",
@@ -42,6 +44,69 @@
    "status": "OPEN",
    "opened": "2026-12-15",
    "text": "Głosy U07/U08 bez odsłuchu właściciela; Talking Head używa ich jako placeholderów."
+  },
+  {
+   "id": "ISS-006",
+   "node": "COM-07",
+   "sev": "P1",
+   "status": "OPEN",
+   "opened": "2026-12-16",
+   "src": "U09-CP039 playthrough",
+   "text": "Król Śmierci w świecie: pierwsza próba przegrana 3/3 (szał 150 s); bez grafiki 166/200 wygranych – luka świat/otwarta arena; bez strojenia przed próbą w świecie. docs/production/RC_P0_P3_CP039.md"
+  },
+  {
+   "id": "ISS-007",
+   "node": "OPS-04",
+   "sev": "P2",
+   "status": "OPEN",
+   "opened": "2026-12-16",
+   "src": "U09-CP039 playthrough",
+   "text": "Przycięcia klatek przy przejściach: Brama 116 ms, Sala Tronowa 107 ms, Most 65 ms (strumieniowanie sal? profiler w buildzie)."
+  },
+  {
+   "id": "ISS-008",
+   "node": "ENV-02",
+   "sev": "P2",
+   "status": "OPEN",
+   "opened": "2026-12-16",
+   "src": "U09-CP039 playthrough",
+   "text": "Most nad otchłanią: płaska nieoteksturowana płaszczyzna widoczna z kamery gry."
+  },
+  {
+   "id": "ISS-009",
+   "node": "QA-01",
+   "sev": "P2",
+   "status": "OPEN",
+   "opened": "2026-12-16",
+   "src": "U09-CP039 playthrough",
+   "text": "Braki pomiarowe: światło Placu i Schodów, stinger startu bossa, 1440p i słabszy sprzęt – NOT RUN."
+  },
+  {
+   "id": "ISS-010",
+   "node": "AUD-07",
+   "sev": "P2",
+   "status": "OPEN",
+   "opened": "2026-12-16",
+   "src": "U09-CP039 playthrough",
+   "text": "Sprzeczne statusy pętli AMB_* w metadanych Fabryki Audio (prośba do Groka)."
+  },
+  {
+   "id": "ISS-011",
+   "node": "UI-01",
+   "sev": "P3",
+   "status": "OPEN",
+   "opened": "2026-12-16",
+   "src": "U09-CP039 playthrough",
+   "text": "Typografia HUD 9–10 px w 1080p – po decyzji PD-003."
+  },
+  {
+   "id": "ISS-012",
+   "node": "UI-04",
+   "sev": "P3",
+   "status": "OPEN",
+   "opened": "2026-12-16",
+   "src": "U09-CP039 playthrough",
+   "text": "Kamera V2 oddala średnio ×1,34 – ocena właściciela."
   }
  ]
 }
