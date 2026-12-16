@@ -1,0 +1,8 @@
+off_0 Hero Tank · Borin (Wojownik) canBlink False
+off_1 Hero Healer · Alda (Kapłan) canBlink False
+off_4 Hero Caster · Ilmar (Mag) canBlink False
+on_0 Hero Tank · Borin (Wojownik) canBlink False
+on_1 Hero Healer · Alda (Kapłan) canBlink False
+on_4 Hero Caster · Ilmar (Mag) canBlink False
+raid 40 portraits: rigs 45 budget 999 max rendered/frame 24 avg 23,5 frame 117,9 ms (editor, 40 hero copies also in the world view)
+raid 40 portraits: rigs 45 budget 8 max rendered/frame 8 avg 8,0 frame 89,8 ms (editor, 40 hero copies also in the world view)

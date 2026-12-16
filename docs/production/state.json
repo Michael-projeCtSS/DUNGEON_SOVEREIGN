@@ -152,20 +152,24 @@
   "UI-03": {
    "status": "TECH_PASS",
    "checkpoints": [
-    "U09-CP030"
+    "U09-CP030",
+    "U09-CP045"
    ],
    "commits": [
-    "3279b8b"
+    "3279b8b",
+    "804ae4b"
    ],
    "evidence": [
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Portraits/PortraitStudio.cs",
     "docs/production/contracts/PORTRAIT_CONTRACT.md",
-    "reports/U09/review/cp030/CP030_PORTRAITS_TALKING_HEAD_ZOOM.jpg"
+    "reports/U09/review/cp030/CP030_PORTRAITS_TALKING_HEAD_ZOOM.jpg",
+    "reports/U09/review/cp045/CP045_LIVE_PORTRAITS_BEFORE_AFTER.jpg",
+    "reports/U09/data/portraits_cp045.txt"
    ],
    "blockers": [],
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "assignee": "claude",
-   "note": "Klon prawdziwego aktora na warstwie 31, pula RT, 1 rig/aktor; idle+hit+speaking(prototyp, nie lip-sync)+death; Hidden=0 renderów (test EditMode). Kontrakt dla Codexa: PORTRAIT_CONTRACT v1."
+   "note": "VIS-05 live portraits: reactions (low HP, cast, death, glance), posed framing, raid render budget 8; blink needs eyelids (Codex); ART REVIEW REQUIRED"
   },
   "AUD-01": {
    "status": "TECH_PASS",

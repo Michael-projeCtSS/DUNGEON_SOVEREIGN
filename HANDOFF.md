@@ -50,6 +50,12 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP045 · ŻYWE PORTRETY – VIS-05 (16.12.2026, Claude, OPERATION VISUAL OVERHAUL)
+- **Co:** `PortraitStudio` – reakcje (low-HP, cast, śmierć, spojrzenie), mruganie tylko dla modeli z powiekami, kadr z animowanej pozy (tank), budżet `renderBudget` = 8 renderów/klatkę, animator klonu krokowany tylko przy renderze. A/B: `PortraitStudio.reactions`.
+- **Dowód:** `reports/U09/review/cp045/CP045_LIVE_PORTRAITS_BEFORE_AFTER.jpg`; pomiar rajdu `reports/U09/data/portraits_cp045*.txt` (edytor, ESTIMATE).
+- **Braki:** brak powiek/szczęki u bohaterów slice (Codex); build NOT RUN; siła reakcji – ocena właściciela.
+- **Testy:** 191/7/0. **Commit:** 804ae4b. **Koszt:** ≈ 9,04 PLN, API 0, Meshy 0.
+
 ## CP044 · PODGLĄD WYPOSAŻENIA KLAS – VIS-D/E (16.12.2026, Claude, OPERATION VISUAL OVERHAUL)
 - **Co:** `Presentation/ClassLoadouts` – broń U07 w gniazdach + klasowe klipy przez runtime AOC dla uzdrowicielki, łotrzycy, łowczyni i maga. **F6** przełącza, domyślnie OFF. Tank bez zmian.
 - **Dane:** `Resources/Presentation/ClassLoadouts.asset`, przebudowa: AgentScripts/U09BuildLoadouts.cs `U09BuildLoadouts.Run` (po `python tools/anim_factory/install_library.py`). Klipy Mixamo tylko lokalnie.

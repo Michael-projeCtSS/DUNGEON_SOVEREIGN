@@ -47,7 +47,7 @@ OPS-02    CLA TECH_PASS         Rejestr zależności  [U09-CP030]
 OPS-03    WSP TECH_PASS         Przegląd skilli  [U09-CP030]
 UI-01     CLA TECH_PASS         Fundament HUD CP030  [U09-CP030]
 UI-02     CLA ART_REVIEW        Komponenty HUD  [U09-CP030,U09-CP043]
-UI-03     CLA TECH_PASS         Portret 3D V1  [U09-CP030]
+UI-03     CLA TECH_PASS         Portret 3D V1  [U09-CP030,U09-CP045]
 AUD-01    CLA TECH_PASS         Voice Event Director V1  [U09-CP030]
 AUD-02    CLA ART_REVIEW        Talking head V1  [U09-CP030]
 ```

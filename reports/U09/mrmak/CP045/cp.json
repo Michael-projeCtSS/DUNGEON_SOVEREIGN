@@ -1,0 +1,147 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP045",
+ "generated_utc": "2026-12-16T17:24:43+00:00",
+ "title": "Żywe portrety VIS-05: reakcje na niskie HP, rzucanie i śmierć, poprawiony kadr tanka, budżet renderowania dla rajdu",
+ "date": "2026-12-16",
+ "goal": "U09-CP045 (OPERATION VISUAL OVERHAUL, VIS-05 / A5): żywe portrety – idle, ruch głowy, mruganie, reakcje low-HP/śmierć/cast, limit kosztu dla rajdów.",
+ "sections": [
+  "overview",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 191/191 · PlayMode 7/7",
+ "cp_cost_pln": 9.05,
+ "commits": [
+  {
+   "hash": "804ae4b",
+   "subject": "U09 checkpoint 45 (VIS-05): live portraits - reactions, posed framing, raid render budget"
+  },
+  {
+   "hash": "ddd7f3a",
+   "subject": "U09 CP044: report data (latest CP044 - VIS-D/E class loadout preview F6: U07 weapons + class clips for healer/rogue/hunter/mage via runtime AOC, Codex files untouched, ART REVIEW REQUIRED; slice hero audit + Codex pipeline support doc; Mr. Mak tab U09-CP044 under CLAUDE; graph UI-04; test-unity 190/7/0; costs; handoff)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP045",
+  "previous": "CP044",
+  "date": "2026-12-16",
+  "title": "Żywe portrety VIS-05: reakcje na niskie HP, rzucanie i śmierć, poprawiony kadr tanka, budżet renderowania dla rajdu",
+  "goal": "U09-CP045 (OPERATION VISUAL OVERHAUL, VIS-05 / A5): żywe portrety – idle, ruch głowy, mruganie, reakcje low-HP/śmierć/cast, limit kosztu dla rajdów.",
+  "highlights": [
+   "[Claude] Reakcje portretu na prawdziwe dane walki: niskie HP – cięższy oddech, opuszczona głowa i pulsujące czerwone światło; rzucanie – uniesiona głowa i twarz oświetlona od dołu kolorem klasy; śmierć – osunięcie głowy i zamrożenie.",
+   "[Claude] Okazjonalne spojrzenie w bok (nie w trakcie rzucania ani mowy); kołysanie i trafienie jak dotąd.",
+   "[Claude] Mruganie działa tylko na modelach z powiekami (kształty lub kości). Żaden z 5 bohaterów slice ich nie ma – mrugania nie udajemy; wymaganie przekazane do potoku postaci.",
+   "[Claude] Naprawa: portret tanka pokazywał tył głowy (postawa z tarczą obraca tułów) – kadr liczony teraz z animowanej pozy i linii barków.",
+   "[Claude] Budżet rajdu: najwyżej 8 kamer portretów na klatkę (High zawsze, reszta rotacyjnie), animator klonu liczony tylko w klatkach renderu. 40 portretów: 24 → 8 renderów/klatkę, czas klatki w edytorze −23–24% (ESTIMATE, edytor)."
+  ],
+  "done": [
+   "[Claude] PortraitStudio: React(), SetHealth/SetCasting, CanBlink, renderBudget, ręczny krok animatora, kadr z pozy",
+   "[Claude] HUD V2 i stary HUD przekazują HP i rzucanie do portretu",
+   "[Claude] Sonda U09PortraitReact (stany z RenderTexture portretu, A/B, rajd 40) i tablica portrait_board.py",
+   "[Claude] Test U09PortraitBudgetTests (40 portretów, budżet, odświeżanie każdego, brak udawanego mrugania)"
+  ],
+  "new_media": [
+   "CP045_LIVE_PORTRAITS_BEFORE_AFTER.jpg – tank, uzdrowicielka, mag: spoczynek, spojrzenie, niskie HP, rzucanie, śmierć; PRZED/PO"
+  ],
+  "fixed": [
+   "Portret tanka pokazywał tył głowy (kadr z pozy wiązania zamiast animowanej postawy)"
+  ],
+  "temporary": [],
+  "new_problems": [
+   "Bohaterowie slice nie mają powiek ani kości szczęki – brak mrugania i ruchu ust w portrecie (wymaganie dla Codexa, PORTRAIT_CONTRACT)",
+   "Pomiar budżetu tylko w edytorze z 40 kopiami bohaterów w świecie (ESTIMATE); build NOT RUN"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Bez nowych decyzji. Do oceny właściciela: siła reakcji portretu (czerwień low-HP, poświata rzucania) – ART REVIEW REQUIRED. Otwarte: PD-003, PD-004, PD-005, PD-006, PD-007, PD-009, PD-010, PD-011"
+  ],
+  "next": [
+   "[Claude] Nagranie Play Mode walki z Królem: HUD V2 A/B/C + F6 + reakcje portretów; pomiar HUD V2 w buildzie 1080p/1440p",
+   "[Claude] VIS-A7: przebudowa istniejących ekranów (wynik wyprawy, kartoteka) w systemie V2",
+   "[Codex] powieki/kość szczęki dla bohaterów slice (mruganie, mowa) – po CF-CP005"
+  ],
+  "cost_note": "CP045 ≈ 9,04 PLN hipotetycznej wartości tokenów Claude (3393,92 − 3384,88; logi mogą dopisać resztę sesji przy kolejnym raporcie); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3393,92 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "test-unity PASS: kompilacja, EditMode 191/191 (nowy U09PortraitBudgetTests), PlayMode 7/7, konsola 0.",
+  "gameplay": [
+   {
+    "title": "[Claude] Żywe portrety: PRZED / PO",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Klatki z RenderTexture portretu w prawdziwej scenie nekropolii; ten sam bohater, te same stany, PRZED = portret sprzed VIS-05.",
+    "images": [
+     "reports/U09/review/cp045/CP045_LIVE_PORTRAITS_BEFORE_AFTER.jpg"
+    ]
+   }
+  ],
+  "content": [],
+  "improvements": [],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Kod: UI/Portraits/PortraitStudio.cs (React, Pose, renderBudget, reactions A/B, FindEyelids), Hud/SovElements.cs, Hud/DsElements.cs",
+   "Budżet: Step() – High zawsze, pozostałe rotacyjnie do renderBudget; Animator klonu wyłączony i krokowany Update(dt od ostatniego renderu)",
+   "Pomiar rajdu (edytor, 40 portretów + 40 kopii bohaterów w świecie): bez limitu 24 render/klatkę 68,4 / 117,9 ms; limit 8: 53,2 / 89,8 ms (dwa przebiegi) – reports/U09/data/portraits_cp045*.txt",
+   "Sonda: tools/unity/u09/U09PortraitReact.cs (Play → Arm(dir) → portraits.txt), tablica tools/report/portrait_board.py"
+  ],
+  "branch": "main",
+  "commits": [
+   "804ae4b"
+  ],
+  "current_task": {
+   "title": "VIS-05 żywe portrety",
+   "state": "TECHNICAL PASS",
+   "nodes": [
+    "UI-03"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "ART REVIEW REQUIRED",
+  "changed": [
+   "Portrety reagują na HP, rzucanie i śmierć; spojrzenie w bok; kadr z animowanej pozy; budżet 8 renderów portretu na klatkę"
+  ],
+  "coordination": "Codex: DS_CF_U09 codex/u09-cf-cp005, HEAD 2b91363 (CP005 w toku, bez integracji). Grok: AUDIO-CP047 661d117. Wymaganie powiek/szczęki dla portretów dopisane do podziału pracy (docs/production/VIS_CODEX_SUPPORT.md)."
+ }
+}

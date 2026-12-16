@@ -1781,5 +1781,12 @@
   "title": "CP044 · Wyposażenie i animacje klas PRZED / PO",
   "note": "[Claude] F6, domyślnie wyłączone; ART REVIEW REQUIRED",
   "cp": "CP044"
+ },
+ {
+  "file": "reports/U09/review/cp045/CP045_LIVE_PORTRAITS_BEFORE_AFTER.jpg",
+  "cat": "gameplay",
+  "title": "CP045 · Żywe portrety PRZED / PO",
+  "note": "[Claude] reakcje low-HP / rzucanie / śmierć, kadr tanka; ART REVIEW REQUIRED",
+  "cp": "CP045"
  }
 ]

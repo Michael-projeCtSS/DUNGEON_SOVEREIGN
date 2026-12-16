@@ -66,6 +66,9 @@ Pliki w `Prefabs/Characters`, `Animation`, `Art/Characters`, `Art/Equipment` poz
   - Chwyt liczony automatycznie z kości palców (różne osie dłoni w riggach Meshy); dowód: `reports/U09/review/cp044/CP044_CLASS_LOADOUT_BEFORE_AFTER.jpg`.
   - Znane braki: brak strzały/cięciwy (łuk bez animacji cięciwy), łotrzyca ma tylko jeden nowy klip, block/dodge/turn/stagger
     nie mają stanów w kontrolerze współdzielonym (to zmiana pliku Codexa – do uzgodnienia), ujęcie z kamery gry 1080/1440 NOT RUN.
+- **CP045 (VIS-05) – żywe portrety:** mruganie i ruch ust wymagają geometrii, której bohaterowie slice nie mają
+  (0 kształtów, brak kości Jaw/Eye w awatarze). Prośba do potoku postaci: powieki jako blend shape „Blink” (lub kości
+  `*_eyelid`) i kość szczęki zmapowana w awatarze Humanoid – `PortraitStudio` wykryje je automatycznie.
 - Przekazać Codexowi tabelę z p. 2 i 4 przez raport (bez uruchamiania Codexa): jeśli Codex zaakceptuje mapowanie z CP044,
   może przenieść je do własnych AOC/prefabów, a warstwa runtime zostanie wyłączona.
 - Przekazać Codexowi tabelę z p. 2 i 4 przez raport (bez uruchamiania Codexa).
