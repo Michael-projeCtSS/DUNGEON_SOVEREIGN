@@ -210,8 +210,8 @@ namespace DungeonSovereign.Architect.View
         /// <summary>Fights one encounter node with retries. Yields until it is won or the party gives up.</summary>
         IEnumerator Fight(ProgressionNode next, Vector3 safe)
         {
-            bool boss = next.kind is NodeKind.Boss or NodeKind.MiniBoss;
-            int tier = boss ? 3 : next.kind == NodeKind.Elite ? 2 : 1;
+            bool boss = ExpeditionRunner.IsBoss(next);
+            int tier = ExpeditionRunner.Tier(next);
             for (int attempt = 1; attempt <= PartyState.maxAttempts; attempt++)
             {
                 var enemies = PartyState.Enemies(layout, next);

@@ -526,3 +526,8 @@ Zastępują wcześniejsze pytania o pelerynę i biblioteki.
   - Kontrakt audio v1.1: okno preferowane + limit bezwzględny; decyzje dla DURATION_EXCEPTIONS (przyjęte/odrzucone) w `docs/production/contracts/AUDIO_EVENTS_CONTRACT.md` §7.
   - Licencja SFX `INTERNAL_PROTOTYPE_ONLY`: pliki tylko lokalnie (gitignorowane), publiczne filmy i Release bez SFX; wersja z SFX lokalnie do odsłuchu właściciela. Zmiana wymaga decyzji właściciela.
   - Światło sali tronowej: używamy istniejącej grupy świateł walki B (CP019) w trakcie walki + cieplejszy ambient pokoju; bez przebudowy sceny. ACCEPT_ART – właściciel.
+
+## U09 · CP041 · parzystość świat/symulacja (16.12.2026, wykonawczo, odwracalne)
+- **Wykonawczo (Claude):** jedna reguła doświadczenia, bossa i woli Władcy dla świata (PartyRunner/EncounterView) i symulacji (ExpeditionRunner): `ExpeditionRunner.Tier/IsBoss/AutoLord`. Wartość XP – skalibrowana (każda walka poza bossem = poziom 2), bo na niej oparto zatwierdzony balans CP028–CP033. Zmiana jednej linii, odwracalna.
+- **Otwarte:** PD-011 (poziom XP zwykłej grupy) – do decyzji GD/właściciela; PD-009 uzupełnione o różnicę areny (uzasadnione uproszczenie).
+- Dowody: `reports/U09/data/parity_cp041.json`, `docs/production/PARITY_CP041.md`.

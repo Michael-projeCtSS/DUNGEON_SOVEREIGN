@@ -49,10 +49,12 @@
    "id": "ISS-006",
    "node": "COM-07",
    "sev": "P1",
-   "status": "OPEN",
+   "status": "RESOLVED",
    "opened": "2026-12-16",
    "src": "U09-CP039 playthrough",
-   "text": "Król Śmierci w świecie: pierwsza próba przegrana 3/3 (szał 150 s); bez grafiki 166/200 wygranych – luka świat/otwarta arena; bez strojenia przed próbą w świecie. docs/production/RC_P0_P3_CP039.md"
+   "text": "Król Śmierci w świecie: pierwsza próba przegrana 3/3 (szał 150 s); bez grafiki 166/200 wygranych – luka świat/otwarta arena; bez strojenia przed próbą w świecie. docs/production/RC_P0_P3_CP039.md",
+   "closed": "2026-12-16",
+   "resolution": "CP041: przyczyna = dwie reguły XP (świat poziom 1, symulacja 2); obserwacje 0/3 = ten sam seed 26. Jedna reguła (ExpeditionRunner.Tier/IsBoss/AutoLord, wartość skalibrowana 2): świat 18/20, symulacja 165/200, 1× seed 26 zwycięstwo 157 s; determinizm 60/60; balans (ekonomia 8 światów, M+4) bez zmian. Wariant XP 1 = PD-011. docs/production/PARITY_CP041.md"
   },
   {
    "id": "ISS-007",

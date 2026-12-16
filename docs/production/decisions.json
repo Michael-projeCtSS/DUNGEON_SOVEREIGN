@@ -91,8 +91,8 @@
    ],
    "status": "OPEN",
    "by": "Game Director / właściciel",
-   "ref": "U09-CP033; reports/U09/data/parity_diag_cp033_parity_{false,true}.json; CombatTuning.simplifiedParity",
-   "text": "Reguły parzystości poziomu uproszczonego (Rozpłatanie łotrzyka 0,04 zmierzone na arenie, okno uniku 0,45 s, powrót walczących wręcz po ucieczce) usuwają rozbieżność Heroic Króla Śmierci (uproszczony/szczegółowy 10%/43% → 43%/43%, 120 sparowanych seedów), ale zasada ekonomii Władcy (zrównoważony > pasywny) przestaje obowiązywać na 8 światach (2366 < 2525 dusz), bo ekonomia była strojona na zbyt surowym uproszczonym Heroic. Do wyboru: A) włączyć reguły i przestroić ekonomię (nowy dowód na 8 światach), B) pozostawić model CP032 i rozbieżność Heroic jako znaną różnicę modeli. Domyślnie: B (przełącznik wyłączony)."
+   "ref": "U09-CP033; reports/U09/data/parity_diag_cp033_parity_{false,true}.json; CombatTuning.simplifiedParity; U09-CP041 parity_cp041.json",
+   "text": "Reguły parzystości poziomu uproszczonego (Rozpłatanie łotrzyka 0,04 zmierzone na arenie, okno uniku 0,45 s, powrót walczących wręcz po ucieczce) usuwają rozbieżność Heroic Króla Śmierci (uproszczony/szczegółowy 10%/43% → 43%/43%, 120 sparowanych seedów), ale zasada ekonomii Władcy (zrównoważony > pasywny) przestaje obowiązywać na 8 światach (2366 < 2525 dusz), bo ekonomia była strojona na zbyt surowym uproszczonym Heroic. Do wyboru: A) włączyć reguły i przestroić ekonomię (nowy dowód na 8 światach), B) pozostawić model CP032 i rozbieżność Heroic jako znaną różnicę modeli. Domyślnie: B (przełącznik wyłączony). CP041 (uzupełnienie, bez zmiany znaczenia): symulacja bez grafiki używa otwartej areny zamiast geometrii sali; przy tych samych regułach świat 25/40 vs otwarta arena 20/40 zwycięstw z Królem za pierwszym razem (różnica w granicach szumu), kluczowe momenty walki zgodne – uzasadnione uproszczenie modelu."
   },
   {
    "id": "PD-010",
@@ -103,6 +103,17 @@
    "by": "właściciel",
    "ref": "U09-CP035; reports/U09/review/cp035/CP035_FAITH_WARD_VARIANTS_ABC.jpg; CombatVfx.wardStyle",
    "text": "Wybór wyglądu Pancerza wiary: A = półprzezroczysta złota osłona (CP032, krycie 0,12, zasłania model), B = pieczęć na ziemi i smugi światła (model odsłonięty), C = trzy krążące tarcze i pierścień. Domyślnie A do decyzji; możliwy MIX (zapisać składniki). ACCEPT_ART tylko po wyborze właściciela i porównaniu w silniku."
+  },
+  {
+   "id": "PD-011",
+   "nodes": [
+    "COM-07",
+    "ECO-02"
+   ],
+   "status": "OPEN",
+   "by": "Game Director / właściciel",
+   "ref": "U09-CP041; reports/U09/data/parity_cp041.json; docs/production/PARITY_CP041.md; ExpeditionRunner.Tier",
+   "text": "Doświadczenie za zwykłą grupę mobów (ISS-006). Świat dawał poziom 1 (120 XP), symulacja żywego świata poziom 2 (240 XP) – drużyna świata przychodziła do Króla Śmierci poziom niżej (10 vs 11). CP041 ujednolica obie ścieżki na regule skalibrowanej (2): zatwierdzony balans CP028–CP033 bez zmian (ekonomia 8 światów 3287 > 2649 dusz, M+4 identyczne), Król za pierwszym razem ok. 83% w symulacji. Alternatywa B) poziom 1 w obu ścieżkach: Król ok. 50%, cała wyprawa 179/200, M+4 tyrania 91% → 66% (skill 0,6), margines ekonomii zrównoważony/pasywny +24% → +2–12% – wymaga przestrojenia. Domyślnie A (poziom 2)."
   }
  ]
 }

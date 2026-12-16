@@ -221,6 +221,33 @@ namespace DungeonSovereign.Combat
         public static IEnumerable<ProgressionNode> Encounters(DungeonLayout l) =>
             l.progression.nodes.Where(n => n.groupIds.Count > 0 || n.bossIds.Count > 0);
 
+        // CP041 (ISS-006): one rule set for the living world (PartyRunner + EncounterView) and this runner. Before, the
+        // world gave a plain mob group tier 1 experience while this runner gave every non-boss fight tier 2, so the
+        // world's party reached the Death King one level lower (10 vs 11): 99/200 first-attempt wins with the world's
+        // rule against 166/200 (reports/U09/data/parity_cp041.json). Every balance measurement since CP028 (difficulty
+        // budget, Lord economy, Mythic+4 accepted by the GD) was calibrated on tier 2, and tier 1 would change it
+        // (M+4 tyranny 91% -> 66% at skill 0.6, economy margin +24% -> +2..12%): both paths now use the calibrated
+        // tier 2 for every non-boss fight (elites still differ by level, health and loot). PD-011 for the GD.
+
+        /// <summary>A node whose defenders include a boss: bosses and mini-bosses (Lord may intervene, boss loot).</summary>
+        public static bool IsBoss(ProgressionNode n) => n.kind is NodeKind.Boss or NodeKind.MiniBoss;
+
+        /// <summary>Experience tier of a fight (PartyExpedition.Finish): bosses 3, every other fight 2 (calibrated rule).</summary>
+        public static int Tier(ProgressionNode n) => IsBoss(n) ? 3 : 2;
+
+        static readonly float[] LordThresholds = { 0.8f, 0.5f, 0.25f };
+
+        /// <summary>The Lord's automatic will: at 80/50/25% of the boss's health, Reinforce, then Trap, then Empower; a
+        /// step counts only when the intervention lands. Called after each simulation step (or each frame in the
+        /// world, which yields the same result - parity_cp041: 30/30 exact replays).</summary>
+        public static void AutoLord(CombatSim sim, ref int used)
+        {
+            if (used >= 3 || sim.lordWill <= 0) return;
+            var boss = sim.LiveEnemies.FirstOrDefault(e => e.isBoss);
+            if (boss == null || boss.Pct >= LordThresholds[used]) return;
+            if (sim.Intervene(used == 0 ? LordAction.Reinforce : used == 1 ? LordAction.Trap : LordAction.Empower)) used++;
+        }
+
         public static Result Run(PartyExpedition ex, DungeonLayout l, bool spatial = false, int attempts = -1, float keyTimer = 0f, bool keepSims = false)
         {
             var r = new Result();
@@ -228,7 +255,7 @@ namespace DungeonSovereign.Combat
             var sb = new System.Text.StringBuilder();
             foreach (var n in Encounters(l))
             {
-                bool boss = n.kind == NodeKind.Boss, won = false;
+                bool boss = IsBoss(n), won = false;
                 string label = n.label ?? n.id;
                 for (int a = 0; a < tries && !won; a++)
                 {
@@ -237,15 +264,14 @@ namespace DungeonSovereign.Combat
                         sim.UseArena(ArenaGrid.Open(UnityEngine.Vector2.zero, boss ? 20f : 15f, 0.5f,
                             new[] { (new UnityEngine.Vector2(-7f, 2f), 1.4f), (new UnityEngine.Vector2(7f, 2f), 1.4f) }),
                             new UnityEngine.Vector2(0, -12), new UnityEngine.Vector2(0, 5));
-                    var bossC = sim.Enemies.FirstOrDefault(e => e.isBoss); int used = 0;
+                    int used = 0; bool lord = ex.plan != null && ex.plan.autoWill;
                     while (sim.outcome == CombatOutcome.Running)
                     {
                         sim.Step();
-                        if (bossC != null && ex.plan != null && ex.plan.autoWill && sim.lordWill > 0 && used < 3 && bossC.Pct < new[] { 0.8f, 0.5f, 0.25f }[used])
-                        { sim.Intervene((LordAction)(used % 3)); used++; }
+                        if (lord) AutoLord(sim, ref used);
                     }
                     r.time += sim.time + 20f;                                  // walking and resting between pulls
-                    ex.Finish(sim, boss ? 3 : 2, boss, n.kind == NodeKind.Elite);
+                    ex.Finish(sim, Tier(n), boss, n.kind == NodeKind.Elite);
                     won = sim.outcome == CombatOutcome.Victory;
                     if (keepSims) r.fights.Add(sim);
                     sb.Append(won ? 'W' : 'x');

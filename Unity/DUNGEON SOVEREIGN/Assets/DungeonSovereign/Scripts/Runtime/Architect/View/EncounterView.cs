@@ -283,13 +283,7 @@ namespace DungeonSovereign.Architect.View
             return m;
         }
 
-        void LordPolicy()
-        {
-            var boss = Sim.LiveEnemies.FirstOrDefault(e => e.isBoss);
-            if (boss == null || Sim.lordWill <= 0) return;
-            if ((lordUsed == 0 && boss.Pct < 0.8f) || (lordUsed == 1 && boss.Pct < 0.5f) || (lordUsed == 2 && boss.Pct < 0.25f))
-                if (Sim.Intervene(lordUsed == 0 ? LordAction.Reinforce : lordUsed == 1 ? LordAction.Trap : LordAction.Empower)) lordUsed++;
-        }
+        void LordPolicy() => ExpeditionRunner.AutoLord(Sim, ref lordUsed);
 
         // ------------------------------------------------------------------ events → animation, feed, telegraphs
         void OnEvent(CombatEvent e)
