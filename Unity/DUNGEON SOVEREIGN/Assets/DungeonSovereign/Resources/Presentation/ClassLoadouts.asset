@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc0a9812ed8ffa44f93d7f353d93f9e4, type: 3}
+  m_Name: ClassLoadouts
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Presentation.ClassLoadouts
+  entries:
+  - prefabKey: Characters/Heroes/PF_U09_HERO_HUNTER
+    set: hunter_tracker
+    weapons:
+    - id: BOW_TRACKER
+      model: {fileID: 919132149155446097, guid: 77b37704784f3b448b55c8799057ab4a, type: 3}
+      material: {fileID: 2100000, guid: d6b945c48f53c1647b1912a5efdbb89a, type: 2}
+      point: 2
+      position: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+      scale: 0
+    clips:
+    - baseClip: UAL_Idle_Loop
+      clip: {fileID: -203655887218126122, guid: 28bdcaf170f4f704694e4c4db1bb839b, type: 3}
+    - baseClip: UAL_Walk_Loop
+      clip: {fileID: -203655887218126122, guid: e56408c69d7b389488178bc85b147974, type: 3}
+    - baseClip: Armature|Jog_Fwd_Loop
+      clip: {fileID: -203655887218126122, guid: ce01c2818e1eace428d6696e1b959f3e, type: 3}
+    - baseClip: UAL_Sword_Regular_A
+      clip: {fileID: -203655887218126122, guid: bf93f7c69adfef74c94be8fb4451837a, type: 3}
+    - baseClip: UAL_Hit_Chest
+      clip: {fileID: -203655887218126122, guid: f81f5153bd4890e45abd1626d67aae1c, type: 3}
+    - baseClip: UAL_Death01
+      clip: {fileID: -203655887218126122, guid: 08719427b80e74147a6154fb2ba99bbe, type: 3}
+  - prefabKey: Characters/Heroes/PF_U09_HERO_MAGE
+    set: mage_orrery
+    weapons:
+    - id: STAFF_ORRERY
+      model: {fileID: 919132149155446097, guid: bec55071b1ebb2843adf3d96ea0d2928, type: 3}
+      material: {fileID: 2100000, guid: 171084425174dff488ad16bca1136445, type: 2}
+      point: 5
+      position: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+      scale: 0
+    clips:
+    - baseClip: UAL_Idle_Loop
+      clip: {fileID: -203655887218126122, guid: d73f0c54d3331214593160f2391785c9, type: 3}
+    - baseClip: UAL_Walk_Loop
+      clip: {fileID: -203655887218126122, guid: feda27db5fa81d6428fe3533ac778623, type: 3}
+    - baseClip: Armature|Jog_Fwd_Loop
+      clip: {fileID: -203655887218126122, guid: 779d89143a00fd44aba56801c6c9ce79, type: 3}
+    - baseClip: UAL_Spell_Simple_Shoot
+      clip: {fileID: -203655887218126122, guid: 03db8cacc389c844baa5db19676252b2, type: 3}
+    - baseClip: UAL_Sword_Regular_A
+      clip: {fileID: -203655887218126122, guid: e7baffa5c9ee4b84a9bcd183ca230b28, type: 3}
+    - baseClip: UAL_Hit_Chest
+      clip: {fileID: -203655887218126122, guid: 9400c2f569d9d704ebca3be7c9a79f02, type: 3}
+    - baseClip: UAL_Death01
+      clip: {fileID: -203655887218126122, guid: a62f6419590c65a40b9559d4fa13d0f0, type: 3}
+  - prefabKey: Characters/Heroes/PF_U09_HERO_HEALER
+    set: priest_vigil
+    weapons:
+    - id: WAND_VIGIL
+      model: {fileID: 919132149155446097, guid: 7106a3b7bb31a0b4caf9224a762036fe, type: 3}
+      material: {fileID: 2100000, guid: 44fbfee9e0d62034981b028d2d7de5ff, type: 2}
+      point: 1
+      position: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+      scale: 0
+    clips:
+    - baseClip: UAL_Spell_Simple_Shoot
+      clip: {fileID: -203655887218126122, guid: dfd30c5076828434fad3049bda017d3b, type: 3}
+    - baseClip: UAL_Sword_Regular_A
+      clip: {fileID: -203655887218126122, guid: e34ccbe3290f08b4384963db476862e3, type: 3}
+  - prefabKey: Characters/Heroes/PF_U09_HERO_ROGUE
+    set: rogue_nightglass
+    weapons:
+    - id: DAGGER_NIGHTGLASS
+      model: {fileID: 919132149155446097, guid: df881816ab5d4b14f982ce75a91e8456, type: 3}
+      material: {fileID: 2100000, guid: 2eeacfa3a9ab458458e238779a0bd494, type: 2}
+      point: 1
+      position: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+      scale: 0
+    - id: DAGGER_NIGHTGLASS
+      model: {fileID: 919132149155446097, guid: df881816ab5d4b14f982ce75a91e8456, type: 3}
+      material: {fileID: 2100000, guid: 2eeacfa3a9ab458458e238779a0bd494, type: 2}
+      point: 2
+      position: {x: 0, y: 0, z: 0}
+      euler: {x: 0, y: 0, z: 0}
+      scale: 0
+    clips:
+    - baseClip: UAL_Sword_Regular_A
+      clip: {fileID: -1662512729948635066, guid: 89409e0a03db4654ba0f7c8d43654304, type: 3}

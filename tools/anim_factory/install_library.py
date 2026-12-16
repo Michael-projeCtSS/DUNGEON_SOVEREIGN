@@ -13,7 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 X = ROOT / '.local/anim_work/extracted'
 LIB = ROOT / 'Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Animation/Library'
-MIXAMO_PACKS = ['Great Sword Pack', 'Pro Sword and Shield Pack', 'Male Locomotion Pack', 'Pro Magic Pack', 'Magic Locomotion Pack']
+MIXAMO_PACKS = ['Great Sword Pack', 'Pro Sword and Shield Pack', 'Male Locomotion Pack', 'Pro Magic Pack', 'Magic Locomotion Pack',
+                'Pro Longbow Pack', 'Longbow Locomotion Pack']   # CP044 VIS-E: hunter bow library
 UAL = ['Quaternius-Universal-Animation-Library-Standard/Universal Animation Library[Standard]/Unity/UAL1_Standard.fbx',
        'Quaternius-Universal-Animation-Library-2-Standard/Universal Animation Library 2[Standard]/Unity/UAL2_Standard.fbx']
 

@@ -153,6 +153,7 @@ namespace DungeonSovereign.Architect.View
                 GameObject go;
                 if (prefab != null) go = Instantiate(prefab, partyRoot);
                 else { go = GameObject.CreatePrimitive(PrimitiveType.Capsule); go.transform.SetParent(partyRoot); Destroy(go.GetComponent<Collider>()); }
+                if (prefab != null) Presentation.ClassLoadouts.Register(go, heroPrefabs[i % heroPrefabs.Length]);   // CP044 VIS: class weapons/clips (F6, off by default)
                 go.name = simulateCombat ? $"Hero {role} · {PartyExpedition.DefaultParty[i].name}" : $"Hero {role}";
                 UI.Portraits.PortraitIdentity.Tag(go, prefab, PartyExpedition.DefaultProfiles[i % PartyExpedition.DefaultProfiles.Length].name, UI.Portraits.PortraitFamily.Hero);
                 if (world) foreach (var an in go.GetComponentsInChildren<Animator>()) an.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
