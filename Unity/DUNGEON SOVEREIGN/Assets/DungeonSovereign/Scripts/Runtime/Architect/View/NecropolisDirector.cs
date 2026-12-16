@@ -74,6 +74,13 @@ namespace DungeonSovereign.Architect.View
             if (!cam) return;
             var desired = f;
             var heroes = runner ? runner.heroes.Where(a => a).Select(a => a.transform.position).ToList() : null;
+            var enc = runner ? runner.encounter : null;
+            if (framingV2 && enc && enc.Sim != null && enc.Sim.outcome == CombatOutcome.Running)
+            {
+                // CP036: only living heroes count (fallen bodies used to pull the framing away from the fight)
+                var alive = enc.actors.Values.Where(a => a.t && a.c.side == Side.Party && a.c.Alive).Select(a => a.t.position).ToList();
+                if (alive.Count > 0) heroes = alive;
+            }
             if (heroes != null && heroes.Count > 0)
             {
                 var pc = heroes.Aggregate(Vector3.zero, (s, v) => s + v) / heroes.Count;
@@ -89,31 +96,68 @@ namespace DungeonSovereign.Architect.View
             }
             f = Vector3.Lerp(f, desired, 1 - Mathf.Exp(-follow * RealDelta));
             var rot = Quaternion.Euler(pitch, yaw, 0);
-            cam.transform.SetPositionAndRotation(f + safeShift + Vector3.up * 1.2f - rot * Vector3.forward * distance, rot);
+            cam.transform.SetPositionAndRotation(f + safeShift + Vector3.up * 1.2f - rot * Vector3.forward * distance * zoomOut, rot);
             KeepPartyInSafeArea(heroes, rot);
             Focus.position = f + safeShift;
         }
 
         [Tooltip("CP032: viewport band kept free of the party (bottom HUD bar, top boss frame).")]
         public float safeBottom = 0.27f, safeTop = 0.86f;
+        [Tooltip("CP036: side margins of the safe area.")]
+        public float safeLeft = 0.06f, safeRight = 0.94f;
+        /// <summary>CP036 framing: living heroes only, side margins, temporary zoom-out when the party does not fit. False = CP032.</summary>
+        public static bool framingV2 = true;
         Vector3 safeShift;
+        float zoomOut = 1f;
+        /// <summary>CP036 probe: at 1.35x the party was still taller than the safe band in 66% of the frames.</summary>
+        public const float MaxZoomOut = 1.7f;
+        public float ZoomOut => zoomOut;
 
-        /// <summary>CP032 (UI-04): shifts the framing so every living hero stays between the HUD bar and the boss frame.</summary>
+        /// <summary>CP032 (UI-04): shifts the framing so every living hero stays between the HUD bar and the boss frame.
+        /// CP036: also between the side margins, and pulls the camera back (up to MaxZoomOut) while the party is wider or taller
+        /// than the safe area, relaxing once it fits with room to spare.</summary>
+        /// <summary>CP036: the safe area follows the HUD theme (PD-003 open): A and C keep a bottom bar, B puts the hero cards
+        /// in a left column (x < 0.19) and has no bottom bar. Only theme A is measured by the CP036 probe.</summary>
+        void SafeAreaForTheme()
+        {
+            var hud = UI.Hud.DsHud.Instance;
+            string t = hud ? hud.theme : "A";
+            if (t == appliedTheme) return;
+            appliedTheme = t;
+            if (t == "B") { safeLeft = 0.22f; safeRight = 0.82f; safeBottom = 0.12f; safeTop = 0.86f; }
+            else { safeLeft = 0.06f; safeRight = 0.94f; safeBottom = 0.27f; safeTop = 0.86f; }
+        }
+        string appliedTheme;
+
         void KeepPartyInSafeArea(List<Vector3> heroes, Quaternion rot)
         {
-            float want = 0f;
+            if (framingV2) SafeAreaForTheme();
+            float want = 0f, side = 0f;
             var c = cam;
+            float loX = 1f, hiX = 0f, lo = 1f, hi = 0f;
             if (c && heroes != null && heroes.Count > 0)
             {
-                float lo = 1f, hi = 0f;
-                foreach (var h in heroes) { var v = c.WorldToViewportPoint(h + Vector3.up); if (v.z <= 0) continue; lo = Mathf.Min(lo, v.y); hi = Mathf.Max(hi, v.y); }
-                if (lo < safeBottom) want = -(safeBottom - lo);            // too low: move the view towards the camera (party rises)
+                foreach (var h in heroes) { var v = c.WorldToViewportPoint(h + Vector3.up); if (v.z <= 0) continue; lo = Mathf.Min(lo, v.y); hi = Mathf.Max(hi, v.y); loX = Mathf.Min(loX, v.x); hiX = Mathf.Max(hiX, v.x); }
+                if (framingV2 && lo < safeBottom && hi > safeTop) want = (lo + hi - safeBottom - safeTop) * 0.5f;   // both edges: centre
+                else if (lo < safeBottom) want = -(safeBottom - lo);            // too low: move the view towards the camera (party rises)
                 else if (hi > safeTop) want = hi - safeTop;
+                if (framingV2)
+                {
+                    if (loX < safeLeft && hiX <= safeRight) side = -(safeLeft - loX);
+                    else if (hiX > safeRight && loX >= safeLeft) side = hiX - safeRight;
+                    bool tooWide = hiX - loX > safeRight - safeLeft - 0.04f, tooTall = hi - lo > safeTop - safeBottom - 0.04f;
+                    bool roomy = hiX - loX < (safeRight - safeLeft) * 0.7f && hi - lo < (safeTop - safeBottom) * 0.7f;
+                    float zTarget = tooWide || tooTall ? Mathf.Min(MaxZoomOut, zoomOut + 0.25f) : roomy ? 1f : zoomOut;
+                    zoomOut = Mathf.Lerp(zoomOut, zTarget, 1 - Mathf.Exp(-1.5f * RealDelta));
+                }
+                else zoomOut = 1f;
             }
             var fwd = rot * Vector3.forward; fwd.y = 0; fwd = fwd.sqrMagnitude > 1e-4f ? fwd.normalized : Vector3.forward;
-            var target = safeShift + fwd * want * distance * 0.9f;
-            if (want == 0f) target = Vector3.Lerp(safeShift, Vector3.zero, 0.02f);   // relax slowly when everybody is visible
-            safeShift = Vector3.Lerp(safeShift, Vector3.ClampMagnitude(target, distance * 0.5f), 1 - Mathf.Exp(-4f * RealDelta));
+            var right = rot * Vector3.right; right.y = 0; right = right.sqrMagnitude > 1e-4f ? right.normalized : Vector3.right;
+            float span = distance * zoomOut;
+            var target = safeShift + fwd * want * span * 0.9f + right * side * span * 1.1f;
+            if (want == 0f && side == 0f) target = Vector3.Lerp(safeShift, Vector3.zero, 0.02f);   // relax slowly when everybody is visible
+            safeShift = Vector3.Lerp(safeShift, Vector3.ClampMagnitude(target, span * 0.5f), 1 - Mathf.Exp(-4f * RealDelta));
         }
 
         /// <summary>Real-time step that also holds under a fixed capture frame rate (recordings).</summary>
