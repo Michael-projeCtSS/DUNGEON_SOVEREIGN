@@ -4,8 +4,9 @@ using System.Linq;
 using DungeonSovereign.Combat;
 public static class U09EcoTune
 {
-    public static string Run(int days, float normalCast, float reaction, int seeds = 2)
+    public static string Run(int days, float normalCast, float reaction, int seeds = 2, bool parity = false)
     {
+        CombatTuning.simplifiedParity = parity;   // CP033 candidate rules (PD-009)
         CombatTuning.normalCast = normalCast; CombatTuning.reactionScale = reaction;
         try
         {

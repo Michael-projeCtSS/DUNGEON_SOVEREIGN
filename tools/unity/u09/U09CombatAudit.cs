@@ -31,8 +31,9 @@ public static class U09CombatAudit
 
     static float Angle(Vector2 facing, Vector2 d) => Vector2.Angle(facing, d);
 
-    public static string Run(int seeds = 12, string tag = "cp031_before", float skill = -1f)
+    public static string Run(int seeds = 12, string tag = "cp031_before", float skill = -1f, bool noKeepOut = false)
     {
+        CombatTuning.pointBlankAwareness = !noKeepOut;   // CP033: compare with the pre-CP033 positioning
         System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;   // JSON decimals
         var cat = U05ArchitectContent.Load();
         var slice = ArchitectDemoLayouts.VerticalSlice(cat);
@@ -184,6 +185,7 @@ public static class U09CombatAudit
         var path = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../reports/U09/data", $"combat_audit_{tag}.json"));
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         File.WriteAllText(path, "{\n \"tool\": \"tools/unity/u09/U09CombatAudit.cs\", \"seeds\": " + seeds + ", \"setups\": [\n" + string.Join(",\n", outJson) + "\n ]\n}\n");
+        CombatTuning.pointBlankAwareness = true;
         return summary.ToString();
     }
 }

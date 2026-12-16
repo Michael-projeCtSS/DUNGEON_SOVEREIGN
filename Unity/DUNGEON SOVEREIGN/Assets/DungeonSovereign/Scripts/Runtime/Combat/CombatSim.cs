@@ -117,13 +117,26 @@ namespace DungeonSovereign.Combat
         /// <summary>Simplified level calibrated to the detailed one (U09Balance.Agreement): heroes escape areas a bit more
         /// often on the spatial level; since CP031 enemies there keep full pressure, so uptime is 1.</summary>
         public static float dodgeBias = 0.1f, simplifiedUptime = 1f;
+        /// <summary>CP033 (with simplifiedParity; 0.8 s otherwise): width (s) of the simplified escape ramp around "cast = decision delay + travel". On the arena an
+        /// escape is nearly a step (a hero's reaction is fixed and the start distance hardly varies): Death Nova caught the
+        /// rogue 0.14 per cast on Normal and Heroic and 0.41 on Mythic, while the old 0.8 s ramp gave 0.14 / 0.27 / 0.46
+        /// (parity_diag_cp033_before.json).</summary>
+        public static float dodgeWindow = 0.45f;
+        /// <summary>CP033: ranged heroes and the healer keep out of point-blank boss radii (probes may switch it off to compare).</summary>
+        public static bool pointBlankAwareness = true;
+        /// <summary>CP033 simplified-level parity rules, measured on the arena (parity_diag_cp033_*.json): the rogue is in front
+        /// of a cleave at the arena rate (0.04, not the backstab roll), the escape ramp is 0.45 s wide (dodgeWindow) and melee
+        /// heroes walk back after leaving an area. With them the Heroic Death King agrees (43% / 43%, was 10% / 48%), but the
+        /// lord economy rule (balanced > passive) no longer holds on 8 worlds (2366 < 2525), because the economy was tuned on
+        /// the harsher simplified Heroic. OFF until the Game Director decides (PD-009); probes and U09ParityTests switch it on.</summary>
+        public static bool simplifiedParity = false;
         /// <summary>CP031: enemy power of the Heroic and Mythic profiles and its growth per Mythic+ key level (heals now scale
         /// with the healer's gear, so the harder profiles hit harder than before).</summary>
         public static float heroicPower = 1.26f, mythicPower = 1.58f, keyPower = 0.06f;
         /// <summary>CP032: enemy cast length on Normal (time to react for novice parties) and a scale of the interrupt
         /// reaction delay (probes only; 1 = the reaction model).</summary>
         public static float normalCast = 1f, reactionScale = 1f;
-        public static void Reset() { mobHp = 1.15f; mobPower = 1.1f; bossHp = 1.8f; bossPower = 1.25f; dodgeBias = 0.1f; simplifiedUptime = 1f; heroicPower = 1.26f; mythicPower = 1.58f; keyPower = 0.06f; normalCast = 1f; reactionScale = 1f; }
+        public static void Reset() { mobHp = 1.15f; mobPower = 1.1f; bossHp = 1.8f; bossPower = 1.25f; dodgeBias = 0.1f; simplifiedUptime = 1f; dodgeWindow = 0.45f; pointBlankAwareness = true; simplifiedParity = false; heroicPower = 1.26f; mythicPower = 1.58f; keyPower = 0.06f; normalCast = 1f; reactionScale = 1f; }
     }
 
     public sealed class CombatSim
@@ -340,7 +353,7 @@ namespace DungeonSovereign.Combat
         static float Travel(string ability) => ability switch { "death_nova" => 1.1f, "bone_cone" => 0.7f, "ground_slam" => 0.8f, _ => 0.6f };
         /// <summary>Simplified level: probability that a hero exposed to an area leaves it in time.</summary>
         public float DodgeChance(Combatant h, string ability, float cast)
-            => (1f - ErrorChance(h)) * Mathf.Clamp01(0.5f + CombatTuning.dodgeBias + (cast - DecisionDelay(h) - Travel(ability)) / 0.8f);
+            => (1f - ErrorChance(h)) * Mathf.Clamp01(0.5f + CombatTuning.dodgeBias + (cast - DecisionDelay(h) - Travel(ability)) / (CombatTuning.simplifiedParity ? CombatTuning.dodgeWindow : 0.8f));
         static bool IsArea(string a) => a is "bone_cone" or "death_nova" or "ground_slam" or "arcane_barrage";
 
         // ------------------------------------------------------------------ damage, healing, threat
@@ -460,6 +473,11 @@ namespace DungeonSovereign.Combat
             Damage(e, t, p, e.range > 4 ? "pocisk" : "cios");
         }
 
+        /// <summary>CP033 simplified level: chance that the rogue is in the boss's frontal arc when it cleaves. On the arena the
+        /// rogue stands behind the boss and is caught only while repositioning: 0.04 hits per cleave at H15 and M23
+        /// (parity_diag_cp033_before.json); the old rule (0.19 at skill 0.6) reused the backstab chance.</summary>
+        public const float RogueInFrontOfCleave = 0.04f;
+
         AreaEffect NewArea(string ability, int source, bool cone, Vector2 center, Vector2 dir, float radius, float half, float cast, float power)
         {
             var a = new AreaEffect
@@ -514,7 +532,8 @@ namespace DungeonSovereign.Combat
                     e.pendingHits.Clear();
                     foreach (var h in exposed.ToList())
                     {
-                        if (time >= h.stunnedUntil && Roll(DodgeChance(h, ability, cast))) { h.dodgingUntil = time + cast + 0.2f; Emit(CombatEventKind.Dodge, h, e, 0, $"{h.name} schodzi z obszaru"); }
+                        // CP033: melee heroes also walk back to the boss after leaving the area (the arena makes them)
+                        if (time >= h.stunnedUntil && Roll(DodgeChance(h, ability, cast))) { h.dodgingUntil = time + cast + 0.2f + (CombatTuning.simplifiedParity && h.range < 4 ? Travel(ability) : 0f); Emit(CombatEventKind.Dodge, h, e, 0, $"{h.name} schodzi z obszaru"); }
                         else e.pendingHits.Add(h.id);
                     }
                 }
@@ -704,7 +723,7 @@ namespace DungeonSovereign.Combat
                         Emit(CombatEventKind.Ability, e, tgt, 0, $"{e.name}: {Name(a)}");
                         // a frontal swing: the tank in front takes it, a rogue behind does not
                         var cleaved = Spatial ? LiveParty.Where(h => InFront(e, h, 3.6f, 65f)).ToList()
-                                              : LiveParty.Where(h => h.range < 4 && (h.role != HeroRole.Melee || !Roll(0.6f + 0.35f * h.skill))).ToList();
+                                              : LiveParty.Where(h => h.range < 4 && (h.role != HeroRole.Melee || (CombatTuning.simplifiedParity ? Roll(RogueInFrontOfCleave) : !Roll(0.6f + 0.35f * h.skill)))).ToList();
                         foreach (var h in cleaved) Damage(e, h, e.power * (e.enraged ? 1.8f : 1.2f), Name(a));
                         return true;
                     case "bone_cone": e.Use(a, time, bossTempo * 13f); Begin(e, a, 1.5f, false, tgt?.id ?? -1, $"{e.name}: {Name(a)}"); return true;
@@ -817,6 +836,9 @@ namespace DungeonSovereign.Combat
         void HealerTick(Combatant h)
         {
             if (h.casting != null) { h.castLeft -= Dt; if (h.castLeft > 0) return; FinishHeal(h); return; }
+            // CP033: standing inside a point-blank boss radius, the healer steps out before the next cast unless someone is
+            // in danger (back-to-back heals used to pin it there: 35% of the fight inside the nova, ai_behavior_cp033_probe)
+            if (Spatial && InPointBlank(h) && !LiveParty.Any(x => x.Pct < 0.4f)) return;
             var cursed = LiveParty.FirstOrDefault(x => time < x.cursedUntil && CanHeal(h, x));
             if (cursed != null && h.Ready("dispel", time)) { h.Use("dispel", time, 8f); cursed.cursedUntil = 0; Emit(CombatEventKind.Dispel, h, cursed, 0, $"{h.name}: Oczyszczenie z {cursed.name}"); return; }
             // CP031: external defensive – the healer shields a tank in trouble (its own wall is spent or not up)
@@ -880,6 +902,8 @@ namespace DungeonSovereign.Combat
                 case HeroRole.Caster when h.mana < 4:
                     if (h.Ready("evocation", time)) { h.Use("evocation", time, 60f); h.casting = "evocation"; h.castLeft = 3f; Emit(CombatEventKind.Cast, h, h, 3f, $"{h.name}: Przywołanie many"); }
                     return;
+                case HeroRole.Caster when Spatial && InPointBlank(h):
+                    return;                                                  // CP033: step out of the nova radius first
                 case HeroRole.Caster:
                     h.mana -= 4; h.casting = "bolt"; h.castLeft = h.attackInterval; h.castTarget = tgt.id; return;
             }
@@ -998,7 +1022,58 @@ namespace DungeonSovereign.Combat
             return t.pos + dir * (t.bodyRadius + c.bodyRadius + 1f);
         }
 
+        // CP033: point-blank boss areas (Death Nova, 8.5 m around the boss). Ranged heroes and the healer keep out of that
+        // radius instead of standing in it and running out at every cast (the healer used to settle 6-10 m from the boss:
+        // RangedSpot shrinks to 7.5/5 m near walls and the 4 m hold tolerance let it stay closer). The simplified level
+        // already assumes ranged roles are not exposed to the nova (parity_diag_cp033_before.json).
+        public const float NovaRadius = 8.5f;
+        readonly List<Vector2> pointBlank = new();
+        /// <summary>Centres of open point-blank boss radii this step (detailed level; audits and views).</summary>
+        public IReadOnlyList<Vector2> PointBlankCenters => pointBlank;
+
+        void RefreshPointBlank()
+        {
+            pointBlank.Clear();
+            if (!CombatTuning.pointBlankAwareness) return;
+            foreach (var e in LiveEnemies) if (e.isBoss && OpenAbilities(e).Contains("death_nova")) pointBlank.Add(e.pos);
+        }
+
+        float KeepOut(Combatant c) => NovaRadius + c.bodyRadius + 1.2f;
+
+        /// <summary>True when a ranged hero or the healer stands inside a point-blank boss radius (with a hold margin).</summary>
+        bool InPointBlank(Combatant c, float slack = 0.6f)
+        {
+            if (c.side != Side.Party || c.role is HeroRole.Tank or HeroRole.Melee) return false;
+            float k = KeepOut(c) - slack;
+            foreach (var p in pointBlank) if ((c.pos - p).sqrMagnitude < k * k) return true;
+            return false;
+        }
+
+        Vector2 OutsidePointBlank(Combatant c, Vector2 spot)
+        {
+            if (c.role is HeroRole.Tank or HeroRole.Melee) return spot;
+            float k = KeepOut(c);
+            foreach (var p in pointBlank)
+            {
+                var d = spot - p;
+                if (d.sqrMagnitude >= k * k) continue;
+                var dir = d.sqrMagnitude > 1e-3f ? d.normalized : Dir(p, c.pos);
+                for (int i = 0; i < 7; i++)
+                {
+                    var cand = p + Rot(dir, (i % 2 == 1 ? 1 : -1) * 20f * ((i + 1) / 2)) * (k + 0.4f);
+                    if (arena.Walkable(cand)) return cand;
+                }
+            }
+            return spot;
+        }
+
         Vector2 Desired(Combatant c)
+        {
+            var spot = DesiredRaw(c);
+            return c.side == Side.Party && pointBlank.Count > 0 ? OutsidePointBlank(c, spot) : spot;
+        }
+
+        Vector2 DesiredRaw(Combatant c)
         {
             var t = Get(c.target);
             if (c.side == Side.Dungeon)
@@ -1045,6 +1120,7 @@ namespace DungeonSovereign.Combat
 
         void Move()
         {
+            RefreshPointBlank();
             foreach (var c in all)
             {
                 if (!c.Alive || time < c.stunnedUntil) { c.velocity = default; continue; }
@@ -1057,6 +1133,8 @@ namespace DungeonSovereign.Combat
                     bool precise = c.side == Side.Party && c.role is HeroRole.Tank or HeroRole.Melee;
                     if (CanHit(c, t) && (precise ? off < 0.8f : off < 4f)) hold = true;
                 }
+                // CP033: never settle inside a point-blank boss radius (ranged and healer; casting ones step out after the cast)
+                if (!c.escaping && c.casting == null && InPointBlank(c)) hold = false;
                 if (hold) c.velocity = default; else StepTowards(c, goal);
                 if (t != null && t.Alive && (c.velocity.sqrMagnitude < 0.01f || CanHit(c, t))) c.facing = Dir(c.pos, t.pos);
                 else if (c.velocity.sqrMagnitude > 0.01f) c.facing = c.velocity.normalized;
