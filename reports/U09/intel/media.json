@@ -2096,5 +2096,68 @@
   "title": "CP049 · Alda – idle (MP4)",
   "note": "[Claude] kontroler gry, 20 fps",
   "cp": "CP049"
+ },
+ {
+  "file": "reports/U09/review/cp050/KESH_BEFORE_AFTER_FACE.jpg",
+  "cat": "gameplay",
+  "title": "CP050 · Kesh – twarz PRZED / PO",
+  "note": "[Claude] Unity, to samo studio; ART REVIEW REQUIRED",
+  "cp": "CP050"
+ },
+ {
+  "file": "reports/U09/review/cp050/KESH_BLINK_GAZE.jpg",
+  "cat": "gameplay",
+  "title": "CP050 · Kesh – powieki 0–100 %, spojrzenie, szczęka",
+  "note": "[Claude] Blink, kości oczu i szczęki",
+  "cp": "CP050"
+ },
+ {
+  "file": "reports/U09/review/cp050/KESH_DAGGER_DIAG.jpg",
+  "cat": "gameplay",
+  "title": "CP050 · Kesh – dwa sztylety w dłoniach",
+  "note": "[Claude] chwyt w obu pięściach",
+  "cp": "CP050"
+ },
+ {
+  "file": "reports/U09/review/cp050/KESH_SILHOUETTE.jpg",
+  "cat": "gameplay",
+  "title": "CP050 · Kesh – sylwetka PRZED / PO",
+  "note": "[Claude] strój CF bez zmian",
+  "cp": "CP050"
+ },
+ {
+  "file": "reports/U09/review/cp050/KESH_HEAD_TURN.jpg",
+  "cat": "gameplay",
+  "title": "CP050 · Kesh – obrót głowy, mrugnięcie, szczęka",
+  "note": "[Claude] klatki z sekwencji 20 fps",
+  "cp": "CP050"
+ },
+ {
+  "file": "reports/U09/review/cp050/KESH_HEAD_TURN.mp4",
+  "cat": "video",
+  "title": "CP050 · Kesh – obrót głowy (MP4)",
+  "note": "[Claude] przed | po, 20 fps",
+  "cp": "CP050"
+ },
+ {
+  "file": "reports/U09/review/cp050/KESH_BLINK.mp4",
+  "cat": "video",
+  "title": "CP050 · Kesh – mrugnięcie (MP4)",
+  "note": "[Claude] przed | po",
+  "cp": "CP050"
+ },
+ {
+  "file": "reports/U09/review/cp050/KESH_JAW.mp4",
+  "cat": "video",
+  "title": "CP050 · Kesh – szczęka (MP4)",
+  "note": "[Claude] przed | po",
+  "cp": "CP050"
+ },
+ {
+  "file": "reports/U09/review/cp050/KESH_IDLE.mp4",
+  "cat": "video",
+  "title": "CP050 · Kesh – idle (MP4)",
+  "note": "[Claude] kontroler gry, 20 fps",
+  "cp": "CP050"
  }
 ]

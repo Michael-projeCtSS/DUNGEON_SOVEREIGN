@@ -59,6 +59,13 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP050 · Kesh RECON v1 (Claude, 16.12.2026)
+- Kandydat `Prefabs/Reconstruction/PF_U09_KESH_RECON_v1.prefab` (lokalny, gitignore; GUID 96271dc6458e88741811330b84570c02). Odbudowa: `sh tools/blender/u09_kesh_v1_build.sh` → Unity `U09AldaRecon.Import("KESH")` + `U09AldaRecon.Build("original","KESH")`.
+- Nowe opcje cfg twarzy: `region_skin_only` (grzywka przed okiem), `lid_uv_island`, `lid_uv_scale` (szew UV przy kąciku), `fbx_scale` (FBX_SCALE_ALL dla SmartRig). Głębię oka mierzyć promieniem (powierzchnia y przy oku + 1,07·rad).
+- Plansze: `HERO=Kesh PFX=KESH CLS=ROGUE WEAPON=dagger python tools/report/alda_boards.py <studio> <clips> <dir> <out>`.
+- Znane: jasna smuga na prawym policzku pod okiem (do diagnozy), włosy niewydzielone, strój jedną siatką.
+- Testy: test-unity PASS, EditMode 193/193, PlayMode 7/7. Commit 9ec4b3b.
+
 ## CP049 · Alda RECON v1 (Claude, 16.12.2026)
 - Kandydat `Prefabs/Reconstruction/PF_U09_ALDA_RECON_v1.prefab` (lokalny, gitignore; GUID a82c89c72d83cc647a8ae3ba50e1eea5). Odbudowa: `sh tools/blender/u09_alda_v1_build.sh` → Unity `U09AldaRecon.Import` + `U09AldaRecon.Build` (AgentScripts ← tools/unity/u09).
 - Narzędzie twarzy ogólne: `FACECFG=tools/blender/face_cfg/<hero>.json` dla `u09_borin_face.py` (Borin: bez zmiennej = stare wartości). Nowa postać: `u09_hero_prep.py` (punkty twarzy) → cfg → face → `u09_hero_face_tex.py` → `u09_hero_hair.py` (fbx_scale FBX_SCALE_ALL dla rigów Meshy/SmartRig).

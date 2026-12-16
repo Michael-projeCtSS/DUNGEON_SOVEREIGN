@@ -1,0 +1,172 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP050",
+ "generated_utc": "2026-12-16T20:10:10+00:00",
+ "title": "Kesh RECON v1: prawdziwe oczy, powieki z mrugnięciem, szczęka; dwa sztylety sprawdzone w dłoniach",
+ "date": "2026-12-16",
+ "goal": "U09-CP050 (GD REV.3, krok 4): przebudować Kesha na izolowanej kopii tym samym narzędziem co Aldę – twarz U09 zostaje, dochodzą gałki oczne, powieki i szczęka – oraz sprawdzić chwyt obu sztyletów.",
+ "sections": [
+  "overview",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 193/193 · PlayMode 7/7",
+ "cp_cost_pln": 13.15,
+ "commits": [
+  {
+   "hash": "9ec4b3b",
+   "subject": "U09 checkpoint 50 (CHARACTER RECONSTRUCTION REV.3): Kesh RECON v1 candidate - real eyes, Blink lids, Jaw; both daggers checked"
+  },
+  {
+   "hash": "b12cb53",
+   "subject": "U09 CP049: report data (latest CP049 - Alda RECON v1: real eyes, Blink lids 0-100, Jaw bone, braids as separate SK_ALDA_HAIR, wand diagnosis; node CHR-01; test-unity 193/7/0; Mr. Mak tab U09-CP049 under CLAUDE; costs; handoff)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP050",
+  "previous": "CP049",
+  "date": "2026-12-16",
+  "title": "Kesh RECON v1: prawdziwe oczy, powieki z mrugnięciem, szczęka; dwa sztylety sprawdzone w dłoniach",
+  "goal": "U09-CP050 (GD REV.3, krok 4): przebudować Kesha na izolowanej kopii tym samym narzędziem co Aldę – twarz U09 zostaje, dochodzą gałki oczne, powieki i szczęka – oraz sprawdzić chwyt obu sztyletów.",
+  "highlights": [
+   "[Claude] Twarz U09 Kesha zachowana; namalowane oczy zastąpione gałkami ocznymi, powieki z kształtem Blink 0–100 %, spojrzenie w czterech kierunkach; wąskie oczy jak w oryginale",
+   "[Claude] Kość szczęki (Jaw) z wagami podbródka – usta otwierają się",
+   "[Claude] Dwa sztylety DAGGER_NIGHTGLASS (F6) w zamkniętych pięściach, ostrza do przodu – chwyt poprawny w obu dłoniach",
+   "[Claude] Narzędzie odporne na grzywkę przed okiem i szew UV przy kąciku; jeden builder Unity dla Aldy, Kesha, Sylwen i Ilmara"
+  ],
+  "done": [
+   "[Claude] u09_borin_face.py: cięcie oka tylko w warstwie skóry, dopasowanie UV powiek na jednej wyspie UV, opcjonalne zagęszczenie próbkowania, skala eksportu FBX dla rigów SmartRig; face_cfg/kesh.json (pomiar głębi promieniami), u09_kesh_v1_build.sh",
+   "[Claude] U09AldaRecon: Import/Build dla dowolnego bohatera SmartRig (ALDA/KESH/SYLWEN/ILMAR)",
+   "[Claude] U09CharStudio: kadr oczu z prawdziwych kości oczu, ujęcia lewej dłoni i chwytu z bliska; alda_boards.py dla dowolnego bohatera",
+   "[Claude] Rejestr Visual Gold Standard i audyt źródeł: Kesh RECON v1 = TECH_PASS · ART_REVIEW_REQUIRED"
+  ],
+  "new_media": [
+   "KESH_BEFORE_AFTER_FACE – twarz, oczy, profil, 3/4 (Unity)",
+   "KESH_BLINK_GAZE – powieki 0–100 %, spojrzenie, szczęka",
+   "KESH_DAGGER_DIAG – oba sztylety w dłoniach",
+   "KESH_SILHOUETTE – przód, bok, tył, kamera RTS",
+   "KESH_HEAD_TURN, KESH_BLINK, KESH_JAW, KESH_IDLE – plansza i MP4 1×"
+  ],
+  "fixed": [
+   "Kesh (kandydat): namalowane oczy → gałki oczne z powiekami; brak szczęki → kość Jaw"
+  ],
+  "temporary": [
+   "Kesh RECON v1 to izolowany kandydat – w grze nadal PF_U09_HERO_ROGUE do decyzji właściciela (ART-004)",
+   "Awatar CF zachowany (jak u Aldy): oczy i szczęka sterowane kośćmi"
+  ],
+  "new_problems": [
+   "Jasna pionowa smuga na prawym policzku pod okiem kandydata – do diagnozy (geometria/normalne po przebudowie okolic oka)",
+   "Włosy Kesha nie są osobną siatką: czarne włosy i czarny kaptur mają ten sam kolor w teksturze, wydzielenie wymaga ręcznej selekcji",
+   "Kaptur, chusta i pancerz to nadal jedna siatka CF; lewe ostrze blisko uda w idle"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Do oceny (ART REVIEW REQUIRED): Kesh RECON v1 i Alda RECON v1 zamiast obecnych modeli. Otwarte z CP048: Borin v3, włosy A/B, hełm A/B/C; z CP047: wzorce Gold Standard i ryzyko IP (Król Śmierci, troll)."
+  ],
+  "next": [
+   "[Claude] Sylwen (łuk, kołczan, sekwencja strzału) i Ilmar (laska w dłoni zamiast na plecach) – to samo narzędzie twarzy",
+   "[Claude] Diagnoza smugi na policzku Kesha; ocieplenie skóry Aldy",
+   "[Claude] Test portretów na prawdziwych modelach (5/20/40) i nagranie 1×"
+  ],
+  "cost_note": "CP050 ≈ 13,15 PLN (3550,32 − 3537,17; ESTIMATE, hipotetyczna wartość tokenów wg cennika API); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (saldo 270); wartość kumulatywna projektu 3550,32 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "test-unity PASS: kompilacja, EditMode 193/193, PlayMode 7/7, konsola 0. Kandydat poza światem gry.",
+  "gameplay": [
+   {
+    "title": "[Claude] Kesh: twarz PRZED / PO",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Unity URP, to samo studio i kamera. Twarz U09 zachowana; gałki oczne i powieki zamiast namalowanych oczu. Izolowany kandydat PF_U09_KESH_RECON_v1.",
+    "images": [
+     "reports/U09/review/cp050/KESH_BEFORE_AFTER_FACE.jpg"
+    ]
+   },
+   {
+    "title": "[Claude] Powieki, spojrzenie, szczęka",
+    "status": "TECHNICAL PASS",
+    "desc": "Blink 0/25/50/75/100 %, cztery kierunki spojrzenia, szczęka 12°; filmy 1× przed/po.",
+    "images": [
+     "reports/U09/review/cp050/KESH_BLINK_GAZE.jpg",
+     "reports/U09/review/cp050/KESH_HEAD_TURN.jpg"
+    ]
+   },
+   {
+    "title": "[Claude] Dwa sztylety w dłoniach",
+    "status": "TECHNICAL PASS",
+    "desc": "DAGGER_NIGHTGLASS w prawej i lewej pięści, ostrza do przodu; lewe ostrze blisko uda w idle.",
+    "images": [
+     "reports/U09/review/cp050/KESH_DAGGER_DIAG.jpg",
+     "reports/U09/review/cp050/KESH_SILHOUETTE.jpg"
+    ]
+   }
+  ],
+  "content": [],
+  "improvements": [],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Kod: UI/Portraits/PortraitStudio.cs (React, Pose, renderBudget, reactions A/B, FindEyelids), Hud/SovElements.cs, Hud/DsElements.cs",
+   "Budżet: Step() – High zawsze, pozostałe rotacyjnie do renderBudget; Animator klonu wyłączony i krokowany Update(dt od ostatniego renderu)",
+   "Pomiar rajdu (edytor, 40 portretów + 40 kopii bohaterów w świecie): bez limitu 24 render/klatkę 68,4 / 117,9 ms; limit 8: 53,2 / 89,8 ms (dwa przebiegi) – reports/U09/data/portraits_cp045*.txt",
+   "Sonda: tools/unity/u09/U09PortraitReact.cs (Play → Arm(dir) → portraits.txt), tablica tools/report/portrait_board.py"
+  ],
+  "branch": "main",
+  "commits": [
+   "9ec4b3b"
+  ],
+  "current_task": {
+   "title": "Rekonstrukcja postaci: Kesh v1, potem Sylwen i Ilmar",
+   "state": "ART REVIEW REQUIRED",
+   "nodes": [
+    "CHR-01"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "ART REVIEW REQUIRED",
+  "changed": [
+   "Izolowany kandydat Kesh RECON v1 (lokalnie); narzędzia Blender/Unity; świat gry bez zmian wizualnych"
+  ],
+  "coordination": "Codex: pliki, FBX, prefaby i GUID Codexa nienaruszone (SK_HERO_ROGUE_Rig.fbx i tekstury HERO-ROGUE tylko odczyt); kandydat w Art/Reconstruction i Prefabs/Reconstruction (lokalnie, poza gitem)."
+ }
+}
