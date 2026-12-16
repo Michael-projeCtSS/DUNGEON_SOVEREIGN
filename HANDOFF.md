@@ -50,6 +50,14 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP043 · VIS-01–04 HUD V2 (16.12.2026, Claude, OPERATION VISUAL OVERHAUL)
+- **Dyrektywa:** zamrożenie mechanik; Claude = Technical Art Lead (DECISIONS.md, sekcja OPERATION VISUAL OVERHAUL). VIS-xx = etykiety na istniejącej roadmapie (UI-02/04/06).
+- **HUD V2:** `SovHud` (układy A/B/C, frakcje crypt/kingdoms/tribes), `SovElements` (komponenty). Domyślnie wyłączony – `DsHud` bez zmian; F4 układ, F5 frakcja. USS w `Resources/UI/V2/`.
+- **Kit:** ikony `python tools/local_ai/vis_ui_icons.py gen|pick id=B …` (FLUX przez gpu_guard, surowe lokalnie), ramki `C:/AI/ComfyUI_windows_portable/python_embeded/python.exe tools/ui/vis_frames.py` (numpy/scipy) → PNG + `SovHud_Kit.uss`.
+- **Dowody:** sonda `U09VisHud` (Play → Arm(dir,"boss:death_king",45,6) → czekaj na vis_hud.txt; status hosta nie działa między przebiegami skryptu – sprawdzaj plik), plansze `tools/report/vis_hud_board.py <cap> reports/U09/review/cp043`.
+- **Otwarte:** PD-003 (wybór właściciela), wydajność HUD V2 w buildzie NOT RUN, film Play Mode, font OFL (zgoda).
+- **Testy:** 189/7/0. **Commit:** 5894162. **Koszt:** ≈ 21,25 PLN, API 0, Meshy 0.
+
 ## CP042 · PRZYCIĘCIA KLATEK – ISS-007 (16.12.2026, Claude, OPERATION U09 FINALIZATION)
 - **Przyczyna:** `PortraitStudio` klonował Króla Śmierci z pelerynę PhysX `Cloth` (CapeClothRig) → `ClothScene.Update` 48–65 ms w 1. klatce walki, w każdym przebiegu buildu.
 - **Naprawa:** `Strip()` usuwa `Cloth` z klonu portretu (flaga A/B `PortraitStudio.portraitCloth`). 1440p >50 ms 7 → 0, max 147 → 22/31 ms; 1080p pik przy Królu zniknął.

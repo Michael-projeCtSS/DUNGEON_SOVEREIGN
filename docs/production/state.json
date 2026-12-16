@@ -128,22 +128,26 @@
   "UI-02": {
    "status": "ART_REVIEW",
    "checkpoints": [
-    "U09-CP030"
+    "U09-CP030",
+    "U09-CP043"
    ],
    "commits": [
-    "3279b8b"
+    "3279b8b",
+    "5894162"
    ],
    "evidence": [
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/UI/Hud/DsElements.cs",
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI/DsHud_Common.uss",
     "reports/U09/review/cp030/CP030_HUD_COMPARE_SAME_FRAME_3840x2160.jpg",
     "reports/U09/review/cp030/CP030_HUD_B_1440p.jpg",
-    "tools/unity/u09/U09UiPick.cs"
+    "tools/unity/u09/U09UiPick.cs",
+    "reports/U09/review/cp043/VIS_UI_KIT.jpg",
+    "reports/U09/review/cp043/VIS_HUD_V2_ABC_1440.jpg"
    ],
    "blockers": [],
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "assignee": "claude",
-   "note": "TECH: bary HP/zasób/cast (przerywalny/nie), statusy z czasem, zasłona odnowienia, zaznaczenie, hover, tooltip, nameplates; 1080p i 1440p; pick-test: karta/przycisk blokują świat, pole i Talking Head nie (A/B/C). ART: 3 kierunki A/B/C do wyboru (PD-003), ramki proceduralne = placeholder."
+   "note": "CP043 VIS-04: biblioteka SovElements (8 stanów przycisku, paski, portrety, moduły bohatera, ramka bossa, minimapa) + ikony FLUX + 9-slice 3 frakcji; 1080p/1440p; kliknięcie bohatera tylko zaznacza."
   },
   "UI-03": {
    "status": "TECH_PASS",
@@ -338,22 +342,25 @@
    "status": "PARTIAL",
    "checkpoints": [
     "U09-CP032",
-    "U09-CP036"
+    "U09-CP036",
+    "U09-CP043"
    ],
    "commits": [
     "461229c",
-    "8cb38ad"
+    "8cb38ad",
+    "5894162"
    ],
    "evidence": [
     "reports/U09/review/cp032/CP032_VS_CP031_DEATH_KING.jpg",
     "reports/U09/data/camera_probe_cp036_before.json",
     "reports/U09/data/camera_probe_cp036_after.json",
     "reports/U09/review/cp036/CP036_CAMERA_FRAMING_BEFORE_AFTER.jpg",
-    "reports/U09/review/cp036/CP036_HUD_THEMES_ABC.jpg"
+    "reports/U09/review/cp036/CP036_HUD_THEMES_ABC.jpg",
+    "reports/U09/review/cp043/VIS_HUD_V2_ABC_1080.jpg"
    ],
    "blockers": [],
    "updated": "2026-12-16",
-   "note": "Kadrowanie V2: żywi bohaterowie, marginesy boczne, oddalenie do 1,7x; bohater poza bezpiecznym obszarem 76,5% -> 2,6% klatek (motyw A, 1x); obszar zależny od motywu HUD; HUD A/B/C na jednej klatce dla PD-003 (bez wyboru)"
+   "note": "CP043 VIS-02/03: prototypy HUD V2 A/B/C na żywych danych walki (drużyna 5, HP, zasoby, role, cooldowny, casty, boss, fazy, szał, minimapa, stan wyprawy); domyślny HUD bez zmian."
   },
   "UI-05": {
    "status": "PLANNED",
@@ -366,18 +373,21 @@
   "UI-06": {
    "status": "PARTIAL",
    "checkpoints": [
-    "U09-CP030"
+    "U09-CP030",
+    "U09-CP043"
    ],
    "commits": [
-    "3279b8b"
+    "3279b8b",
+    "5894162"
    ],
    "evidence": [
     "docs/production/UI_DESIGN_SYSTEM.md",
-    "tools/ui/gen_hud_frames.py"
+    "tools/ui/gen_hud_frames.py",
+    "reports/U09/review/cp043/VIS_HUD_V2_FACTIONS.jpg"
    ],
    "blockers": [],
-   "updated": "2026-12-15",
-   "note": "Fundament wykonany na wyraźne polecenie właściciela (Atlas §6) mimo formalnej zależności od GATE-01: motyw = USS + 9-slice, zamiana F3 bez zmian logiki, 3 kierunki. Brak: ikony, manifest ikon, ostateczny styl (PD-003)."
+   "updated": "2026-12-16",
+   "note": "CP043 VIS-04/A6: motywy frakcji Krypta/Królestwa/Plemiona na jednym systemie (USS + kit); kierunek art. PD-003 otwarty - wybór właściciela."
   },
   "UI-07": {
    "status": "PLANNED",

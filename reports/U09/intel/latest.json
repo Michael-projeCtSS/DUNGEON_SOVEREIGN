@@ -1,52 +1,74 @@
 {
- "checkpoint": "CP042",
- "previous": "CP041",
+ "checkpoint": "CP043",
+ "previous": "CP042",
  "date": "2026-12-16",
- "title": "ISS-007 rozwiązany: przycięcie w walce z Królem Śmierci usunięte – w buildzie 1440p 0 klatek >50 ms (było 7)",
- "goal": "U09-CP042 (OPERATION U09 FINALIZATION): przycięcia klatek w buildzie Windows – profiler, przyczyna, BEFORE/AFTER 1080p i 1440p.",
+ "title": "OPERATION VISUAL OVERHAUL: trzy prototypy HUD V2 (A/B/C) działają w Unity na żywych danych walki, z systemem komponentów i trzema motywami frakcji",
+ "goal": "U09-CP043 (OPERATION VISUAL OVERHAUL, VIS-01–04): analiza 10 koncepcji UI właściciela, trzy strukturalnie różne prototypy HUD na wspólnym systemie komponentów, motywy frakcji, 1080p i 1440p.",
  "highlights": [
-  "[Claude] Profiler binarny w buildzie (okna 3 s przy wejściu do sali i na starcie walki) wskazał jedyne powtarzalne przycięcie: 1. klatka walki z Królem Śmierci, ClothScene.Update 48–65 ms.",
-  "[Claude] Przyczyna: żywy portret Króla klonował jego pelerynę PhysX Cloth – tworzenie symulacji tkaniny dla klonu portretu w głównym wątku.",
-  "[Claude] Naprawa: klon portretu nie dostaje Cloth (peleryna w portrecie idzie za skinningiem). A/B w edytorze: 48–55 ms → 0,02–0,04 ms; portret wizualnie bez zmian.",
-  "[Claude] Build 1440p: klatki >50 ms 7 → 0 w dwóch przebiegach AFTER, max 147 → 22/31 ms. 1080p: pik przy Królu zniknął.",
-  "[Claude] Nie optymalizowano w ciemno: GC 12–14 KB/klatkę i DsHud 0,17 ms zmierzone, pomijalne. Pozostały pik startowy 5–8 s (Plac) i losowe oczekiwania sterownika → ISS-013 (P3)."
+  "[Claude] VIS-01: analiza 10 koncepcji UI – co przejąć, czego unikać; koncepcje zostają lokalnie, nie są kopiowane ani używane jako tło.",
+  "[Claude] VIS-02/03: trzy układy w grze – A CLASSIC STRATEGY (dolna konsola dowodzenia z żywym portretem wybranej postaci), B DUNGEON OVERLORD (filar Władcy, karty intruzów, pieczęcie mocy, alerty), C SOVEREIGN TACTICAL (kompaktowa drużyna, zegar szału, tracker faz, panel bieżących mechanik).",
+  "[Claude] Tylko prawdziwe dane i istniejące komendy: drużyna 5, HP, zasoby, role, cooldowny, casty, boss z fazami i szałem, minimapa z układu sal, stan wyprawy, śmierć bohatera, komendy Władcy, kamera, pauza.",
+  "[Claude] VIS-04: biblioteka komponentów z 8 stanami przycisku, 46 ikon z lokalnego FLUX (0 PLN), ramki 9-slice dla Władców Krypty, Związku Wolnych Królestw i Zjednoczonych Plemion.",
+  "[Claude] Zero regresji: dotychczasowy HUD pozostaje domyślny; prototypy pod F4 (układ) i F5 (frakcja). PD-003 otwarta – wybór należy do właściciela."
  ],
  "done": [
-  "[Claude] WalkPerf -dsProfile: okna profilera binarnego w buildzie; build_perf --profile/--no-sample/--fullscreen",
-  "[Claude] Analiza hierarchii klatek (U09ProfileHitches) i alokacji GC",
-  "[Claude] Sonda A/B portretu z peleryną i bez (U09PortraitCloth)",
-  "[Claude] Poprawka PortraitStudio.Strip, znaczniki DS.* w strumieniowaniu, starcie walki i runnerze",
-  "[Claude] Pomiary BEFORE / AFTER / AFTER2 w buildzie 1080p i 1440p, 5/20/40 bohaterów"
+  "[Claude] SovHud (układy A/B/C) i SovElements (komponenty), USS wspólny + 3 układy + kit frakcji",
+  "[Claude] Ikony FLUX: 92 warianty → 46 wybranych technicznie; 16 tekstur materiałów",
+  "[Claude] Generator ramek 9-slice 3 frakcji (panel, konsola, boss, portret, minimapa, narożnik, przyciski 8 stanów, paski)",
+  "[Claude] Sonda U09VisHud: ta sama klatka walki z Królem – bez HUD, obecny HUD, A/B/C × 3 frakcje, 1080p i 1440p",
+  "[Claude] Decision Center: karta PD-003 z nowymi prototypami, motywy CP036 archiwalne; dyrektywa w DECISIONS.md"
  ],
  "new_media": [
-  "CP042_HITCH_BEFORE_AFTER.jpg – przebiegi czasu klatki BEFORE/AFTER 1080p i 1440p, portret Króla A/B"
+  "VIS_HUD_V2_ABC_1080.jpg – bez HUD | obecny | A | B | C, ta sama klatka",
+  "VIS_HUD_V2_ABC_1440.jpg – A | B | C | obecny w 2560×1440",
+  "VIS_HUD_V2_FACTIONS.jpg – 3 układy × 3 frakcje",
+  "VIS_UI_KIT.jpg – ikony, ramki, stany przycisków, paski"
  ],
  "fixed": [
-  "ISS-007 (P2): przycięcie klatek w walce z Królem Śmierci (portret klonował PhysX Cloth)"
+  "Prototyp: ramki 9-slice zasłaniały portrety (skala slice per komponent)",
+  "Prototyp: fałszywy ślad obrażeń na świeżo zbudowanych paskach",
+  "Ramka bossa: gniazdo herbu rozciągnięte przez 9-slice usunięte"
  ],
- "temporary": [],
+ "temporary": [
+  "Władca bez modelu – w układzie B pieczęć zamiast portretu",
+  "Domyślny font UI Toolkit – kandydaci OFL wymagają zgody właściciela na pobranie",
+  "Ikony kamery/pauzy jako znaki tekstowe (brak dedykowanych ikon)"
+ ],
  "new_problems": [
-  "ISS-013 (P3): pik startowy 84–134 ms w 5–8 s buildu (Plac) i rzadkie losowe oczekiwania present/DXGI 25–40 ms"
+  "Wydajność HUD V2 w buildzie NOT RUN (pomiar w edytorze przy wstrzymanej grze niemiarodajny)",
+  "Ikona boss_phase ma drobny artefakt podpisu FLUX w rogu – do wymiany przy wyborze kierunku"
  ],
  "regressions": [],
  "owner_decisions": [
-  "Bez nowych decyzji. Otwarte: PD-003, PD-004, PD-005, PD-006, PD-007, PD-009, PD-010, PD-011"
+  "PD-003 (HUD): wybór A / B / C / MIX i motywu frakcji – karta w zakładce DECISIONS",
+  "Zgoda na pobranie fontu OFL do nagłówków (opcjonalnie)",
+  "Pozostałe otwarte: PD-004, PD-005, PD-006, PD-007, PD-009, PD-010, PD-011"
  ],
  "next": [
-  "[Claude] OPERATION VISUAL OVERHAUL: VIS-01 analiza 10 koncepcji UI (gotowa), VIS-02/03 trzy prototypy HUD w Unity na żywych danych",
-  "[Claude] VIS-04 system UI: ikony i materiały z lokalnego FLUX, ramki frakcji 9-slice",
-  "[Codex] pakiet CF-04 (integracja wstrzymana do dostawy)"
+  "[Claude] VIS: film z Play Mode trzech układów, pomiar HUD V2 w buildzie Windows",
+  "[Claude] Faza B: przegląd modeli i raportu Codexa (tylko odczyt), podział pracy per model",
+  "[Claude] VIS-05: żywe portrety – reakcje (mrugnięcie, ruch głowy) i budżet dla rajdu"
  ],
- "cost_note": "CP042 ≈ 72,79 PLN hipotetycznej wartości tokenów Claude (3334,88 − 3262,09); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3334,88 PLN",
+ "cost_note": "CP043 ≈ 21,25 PLN hipotetycznej wartości tokenów Claude (3356,13 − 3334,88); faktyczny dodatkowy koszt API 0 PLN; FLUX lokalnie 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3356,13 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "test-unity PASS: kompilacja, EditMode 189/189, PlayMode 7/7, konsola 0. Build Windows: 3 przebiegi 1440p i 2 przebiegi 1080p (walk 900 s, wynik Cleared).",
+ "tests_note": "test-unity PASS: kompilacja, EditMode 189/189, PlayMode 7/7, konsola 0. Zrzuty Play Mode 1080p i 1440p (16 ujęć tej samej klatki).",
  "gameplay": [
   {
-   "title": "[Claude] Przycięcia klatek w buildzie: BEFORE / AFTER",
-   "status": "TECHNICAL PASS",
-   "desc": "Przebiegi czasu klatki z buildu Windows, 1080p i 1440p; portret Króla z peleryną PhysX i bez.",
+   "title": "[Claude] HUD V2: A CLASSIC STRATEGY · B DUNGEON OVERLORD · C SOVEREIGN TACTICAL",
+   "status": "ART REVIEW REQUIRED",
+   "desc": "Ta sama klatka walki z Królem Śmierci w Unity: bez HUD, obecny HUD i trzy prototypy; 1080p i 1440p.",
    "images": [
-    "reports/U09/review/cp042/CP042_HITCH_BEFORE_AFTER.jpg"
+    "reports/U09/review/cp043/VIS_HUD_V2_ABC_1080.jpg",
+    "reports/U09/review/cp043/VIS_HUD_V2_ABC_1440.jpg"
+   ]
+  },
+  {
+   "title": "[Claude] Motywy frakcji i system komponentów",
+   "status": "ART REVIEW REQUIRED",
+   "desc": "Władcy Krypty, Związek Wolnych Królestw, Zjednoczone Plemiona na jednym systemie; ikony, ramki 9-slice, 8 stanów.",
+   "images": [
+    "reports/U09/review/cp043/VIS_HUD_V2_FACTIONS.jpg",
+    "reports/U09/review/cp043/VIS_UI_KIT.jpg"
    ]
   }
  ],
@@ -95,26 +117,29 @@
   }
  ],
  "tech": [
-  "Kod: PortraitStudio.Strip (flaga portraitCloth), WalkPerf -dsProfile, PerfHarness, znaczniki DS.World.Stream / DS.Encounter.* / DS.Runner.*",
-  "Sondy: tools/unity/u09/U09ProfileHitches.cs, U09PortraitCloth.cs; tablica tools/report/hitch_board.py",
-  "Dane: reports/U09/data/perf_build_cp042_{before,after,after2,diag,profile,nosample_win,nosample_full}.json",
-  "Uwaga pomiarowa: AFTER 1440p średnio 212/231 fps vs 256 BEFORE – równomiernie we wszystkich salach przy równoległym obciążeniu maszyny (Codex/Blender); percentyle przycięć lepsze."
+  "Kod: UI/Hud/SovHud.cs, SovElements.cs; DsHud (wyłączenie przy aktywnym V2, blokada wejścia), NecropolisDirector (dodanie SovHud)",
+  "USS: Resources/UI/V2/SovHud_Common.uss, SovHud_Layout{A,B,C}.uss, SovHud_Kit.uss (generowany)",
+  "Narzędzia: tools/local_ai/vis_ui_icons.py (FLUX przez gpu_guard), tools/ui/vis_frames.py, tools/report/vis_hud_board.py, sonda tools/unity/u09/U09VisHud.cs",
+  "Analiza: docs/production/VIS01_UI_CONCEPT_ANALYSIS.md; karta PD-003: docs/production/decision_center.json"
  ],
  "branch": "main",
  "commits": [
-  "6935fbb"
+  "5894162"
  ],
  "current_task": {
-  "title": "ISS-007 przycięcia klatek w buildzie",
+  "title": "VIS-01–04 prototypy HUD V2",
   "state": "COMPLETE",
   "nodes": [
-   "OPS-04"
+   "UI-02",
+   "UI-04",
+   "UI-06"
   ]
  },
  "status_tech": "TECHNICAL PASS",
- "status_art": "NOT RUN",
+ "status_art": "ART REVIEW REQUIRED",
  "changed": [
-  "Klon żywego portretu nie zawiera komponentu Cloth (peleryna portretu bez symulacji PhysX)"
+  "Nowy HUD V2 (prototyp, domyślnie wyłączony, F4/F5)",
+  "Dotychczasowy HUD chowa się, gdy prototyp jest aktywny (nigdy dwa HUD naraz)"
  ],
- "coordination": "Codex: DS_CF_U09 HEAD 2b91363 bez nowego commita; Grok: AUDIO-CP047 661d117 (16.12, rytuał + dwa efekty) – bez integracji w tym CP."
+ "coordination": "Codex: DS_CF_U09 HEAD 2b91363 (stan CP032) + 69 niezacommitowanych plików – bez pakietu do integracji; Grok: AUDIO-CP047 661d117 – bez integracji w tym CP. SAVITAR QA: NOT RUN."
 }

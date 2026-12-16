@@ -1746,5 +1746,33 @@
   "title": "CP042 · Przycięcia klatek BEFORE / AFTER",
   "note": "[Claude] portret Króla klonował PhysX Cloth; 1440p >50 ms 7 → 0",
   "cp": "CP042"
+ },
+ {
+  "file": "reports/U09/review/cp043/VIS_HUD_V2_ABC_1080.jpg",
+  "cat": "ui",
+  "title": "CP043 · HUD V2 A/B/C · 1080p",
+  "note": "[Claude] ta sama klatka walki, żywe dane; ART REVIEW REQUIRED",
+  "cp": "CP043"
+ },
+ {
+  "file": "reports/U09/review/cp043/VIS_HUD_V2_ABC_1440.jpg",
+  "cat": "ui",
+  "title": "CP043 · HUD V2 A/B/C · 1440p",
+  "note": "[Claude] 2560×1440",
+  "cp": "CP043"
+ },
+ {
+  "file": "reports/U09/review/cp043/VIS_HUD_V2_FACTIONS.jpg",
+  "cat": "ui",
+  "title": "CP043 · Motywy frakcji",
+  "note": "[Claude] 3 układy × 3 frakcje",
+  "cp": "CP043"
+ },
+ {
+  "file": "reports/U09/review/cp043/VIS_UI_KIT.jpg",
+  "cat": "ui",
+  "title": "CP043 · System komponentów UI",
+  "note": "[Claude] ikony FLUX, 9-slice, 8 stanów",
+  "cp": "CP043"
  }
 ]
