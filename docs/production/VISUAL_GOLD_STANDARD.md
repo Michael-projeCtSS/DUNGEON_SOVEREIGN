@@ -22,7 +22,7 @@ Referencje wyznaczają **poziom wykonania**, a nie tożsamość postaci. Nie kop
 | Metal | LDR-HUMAN | jw. | napierśnik, złocenia, kontrolowany połysk |
 | Broń | ARM-HAMMER | `PF_U09_ARM_HAMMER` | proporcje, detal głowicy, owijka trzonka |
 | Przeciwnik | CRE-ARMORED-ELITE | `PF_U09_CRE_ARMORED_ELITE` | czaszka, ciemny metal, monumentalna sylwetka |
-| Boss | Death Sovereign v4 (nieużywany), DSM (w grze) | `PF_U09_DeathSovereign_v4`, `PF_U09_DSM_Armed` | sylwetka, peleryna, broń – decyzja właściciela |
+| Boss | Death Sovereign v4 (nieużywany), DSM (w grze) | `PF_U09_DeathSovereign_v4`, `PF_U09_DSM_Armed` | sylwetka, peleryna, broń – decyzja właściciela. **Ryzyko IP:** miecz DS_FROSTBLADE i hełm-korona są bliskie rozpoznawalnemu wzorowi z innej gry – wzorzec poziomu wykonania, nie projektu |
 
 Każdy nowy model porównuj z referencją swojej kategorii w tym samym studiu. Różnice rasy, klasy i charakteru są pożądane, różnice poziomu wykonania nie.
 
