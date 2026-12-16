@@ -1711,5 +1711,12 @@
   "title": "CP037 · Światło sala po sali przed/po",
   "note": "[Claude] ten sam kadr gry; czerń Sanktuarium 71% → 37%",
   "cp": "CP037"
+ },
+ {
+  "file": "reports/U09/review/cp038/CP038_SFX_BATCH2_IN_GAME.jpg",
+  "cat": "audio",
+  "title": "CP038 · Partia 2 dźwięków w prawdziwej walce",
+  "note": "[Claude] odtworzenia na klucz; braki w banku 0",
+  "cp": "CP038"
  }
 ]

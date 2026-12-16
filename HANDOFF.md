@@ -50,6 +50,13 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP038 · BRAMKI INTEGRACJI: PARTIA 2 SFX, CODEX NA SUCHO (16.12.2026, Claude, faza F)
+- **SFX partia 2:** `SfxDirectorCore.Map` – Phase/Enrage/Summon/Victory/Wipe/telegraf + trafienia strzałą i w ciało; `FootFor` (kości dla nieumarłych; naprawa: jednostki lochu mają domyślną rolę Tank → wcześniej ciężkie kroki); `Fallback` dla nowych kluczy. Mapa `tools/audio/sfx_bank_map.json`, `python tools/audio/sfx_gate.py --tag cp038` (17/17 PASS), potem `U09SfxBank.Build`. Sonda `tools/unity/u09/U09SfxProbe.cs` (Play → Arm(dir, explore) → Status).
+- **Codex:** `docs/ops/CP038_CODEX_GATE.md` – CF CP004 dae190f: zakres 0 FAIL, API bez dryfu, 4 konflikty (gpu_guard → main; ds-visual-review → połączyć). Lokalna referencja `refs/gate/codex-cf-cp004` (do usunięcia po integracji). INT-01 BLOCKED do pakietu CF-04 i akceptacji właściciela.
+- **Znalezisko:** Wipe z Królem Śmierci w scenie świata drugi raz (181,8 s) – CP039, bez zmian balansu przed próbą.
+- **Testy:** test-unity PASS – EditMode 187/187, PlayMode 7/7, konsola 0. **Commit:** 77e611f. **Koszt:** ≈ 15,66 PLN, API 0, Meshy 0.
+- **Następne:** CP039 – pełny przebieg 1×, wydajność, lista P0–P3.
+
 ## CP037 · AMBIENT SAL, ŚWIATŁO SALA PO SALI (16.12.2026, Claude, faza E)
 - **Ambient:** `Scripts/Runtime/Audio/Ambience` – `AmbienceProfiles` (nazwa sali → warstwy), `AmbienceCore` (przejście 2,5 s, −5 dB w walce, nakładka pętli 1,5 s o stałej mocy), `AmbienceDirector` (dodawany przez NecropolisDirector), `AmbienceBank` → `Resources/Audio/AMB_Necropolis.asset`. Klipy lokalne: `python tools/audio/amb_gate.py` (kopiuje z `../DS_AUDIO_FACTORY` do gitignorowanego `Audio/Ambience/Local`), potem `U09AmbienceBank.Build`. Kontrakt 7.3b.
 - **Światło:** `tools/unity/u09/U09RoomLightTune.cs` (stare → nowe wartości w skrypcie). Dowód: `U09RoomWalk.cs` (Play → Arm(dir, settle) → Status; ten sam kadr ze starymi/nowymi wartościami) → `reports/U09/data/room_light_cp037.json`, plansza `tools/report/room_light_board.py`.

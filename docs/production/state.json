@@ -299,12 +299,24 @@
    "updated": "2026-12-15"
   },
   "INT-01": {
-   "status": "PLANNED",
-   "checkpoints": [],
-   "commits": [],
-   "evidence": [],
-   "blockers": [],
-   "updated": "2026-12-15"
+   "status": "BLOCKED",
+   "checkpoints": [
+    "U09-CP038"
+   ],
+   "commits": [
+    "77e611f"
+   ],
+   "evidence": [
+    "docs/ops/CP038_CODEX_GATE.md"
+   ],
+   "blockers": [
+    {
+     "reason": "CP038: suchy przebieg bramki Codexa (CF CP004 dae190f) – zakres 0 FAIL, API bez dryfu, 4 proste konflikty; czeka na checkpoint CF CP005, pakiet CF-04 i akceptację właściciela (ART-004). docs/ops/CP038_CODEX_GATE.md",
+     "date": "2026-12-16"
+    }
+   ],
+   "updated": "2026-12-16",
+   "note": "Suchy przebieg bramki Codexa CF CP004"
   },
   "GATE-01": {
    "status": "PLANNED",
@@ -1240,12 +1252,14 @@
    "checkpoints": [
     "U09-CP032",
     "U09-CP034",
-    "U09-CP037"
+    "U09-CP037",
+    "U09-CP038"
    ],
    "commits": [
     "461229c",
     "1617c3f",
-    "9a6164d"
+    "9a6164d",
+    "77e611f"
    ],
    "evidence": [
     "reports/U09/data/sfx_gate_cp032.json",
@@ -1256,10 +1270,12 @@
     "reports/U09/data/cp034_recording.json",
     "reports/U09/review/cp034/CP034_COMBAT_MIX_BEFORE_AFTER.jpg",
     "reports/U09/review/cp034/CP034_DEATH_KING_1x_1080p.mp4",
-    "reports/U09/data/amb_gate_cp037.json"
+    "reports/U09/data/amb_gate_cp037.json",
+    "reports/U09/data/sfx_gate_cp038.json",
+    "reports/U09/data/sfx_probe_cp038.json"
    ],
    "blockers": [],
-   "note": "Ambient sal: 7 pętli AUDIO-CP035 przez bramkę amb_gate (7/7 PASS), AmbienceDirector z profilami sal, nakładka 1,5 s ukrywa szwy; odsłuch NOT RUN.",
+   "note": "Partia 2 SFX (AUDIO-CP035) w grze z prawdziwych zdarzeń: 17/17 PASS bramki, sonda 1x – wszystkie nowe klucze grają (boss_start NOT MEASURED, victory nie wystąpiło), braki w banku 0; naprawione ciężkie kroki szkieletów. Odsłuch NOT RUN.",
    "updated": "2026-12-16"
   },
   "AUD-08": {
