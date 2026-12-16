@@ -343,12 +343,14 @@
    "checkpoints": [
     "U09-CP032",
     "U09-CP036",
-    "U09-CP043"
+    "U09-CP043",
+    "U09-CP044"
    ],
    "commits": [
     "461229c",
     "8cb38ad",
-    "5894162"
+    "5894162",
+    "7584e8a"
    ],
    "evidence": [
     "reports/U09/review/cp032/CP032_VS_CP031_DEATH_KING.jpg",
@@ -356,11 +358,13 @@
     "reports/U09/data/camera_probe_cp036_after.json",
     "reports/U09/review/cp036/CP036_CAMERA_FRAMING_BEFORE_AFTER.jpg",
     "reports/U09/review/cp036/CP036_HUD_THEMES_ABC.jpg",
-    "reports/U09/review/cp043/VIS_HUD_V2_ABC_1080.jpg"
+    "reports/U09/review/cp043/VIS_HUD_V2_ABC_1080.jpg",
+    "reports/U09/review/cp044/CP044_CLASS_LOADOUT_BEFORE_AFTER.jpg",
+    "docs/production/VIS_CODEX_SUPPORT.md"
    ],
    "blockers": [],
    "updated": "2026-12-16",
-   "note": "CP043 VIS-02/03: prototypy HUD V2 A/B/C na żywych danych walki (drużyna 5, HP, zasoby, role, cooldowny, casty, boss, fazy, szał, minimapa, stan wyprawy); domyślny HUD bez zmian."
+   "note": "VIS-D/E: class loadout preview (F6) - U07 weapons + class clips on 4 slice heroes; ART REVIEW REQUIRED"
   },
   "UI-05": {
    "status": "PLANNED",

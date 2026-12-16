@@ -50,6 +50,14 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP044 · PODGLĄD WYPOSAŻENIA KLAS – VIS-D/E (16.12.2026, Claude, OPERATION VISUAL OVERHAUL)
+- **Co:** `Presentation/ClassLoadouts` – broń U07 w gniazdach + klasowe klipy przez runtime AOC dla uzdrowicielki, łotrzycy, łowczyni i maga. **F6** przełącza, domyślnie OFF. Tank bez zmian.
+- **Dane:** `Resources/Presentation/ClassLoadouts.asset`, przebudowa: AgentScripts/U09BuildLoadouts.cs `U09BuildLoadouts.Run` (po `python tools/anim_factory/install_library.py`). Klipy Mixamo tylko lokalnie.
+- **Dowód:** `reports/U09/review/cp044/CP044_CLASS_LOADOUT_BEFORE_AFTER.jpg` (sonda U09LoadoutProbe Play → Arm(dir) → loadout.txt).
+- **Granice:** pliki Codexa (Prefabs/Characters, Animation, Art/Equipment) nietknięte; podział per model i problemy potoku: `docs/production/VIS_CODEX_SUPPORT.md`.
+- **Braki:** cięciwa/strzała, block/dodge/turn/stagger (brak stanów w kontrolerze Codexa), ujęcie z kamery gry 1080/1440 i wideo NOT RUN.
+- **Testy:** 190/7/0. **Commit:** 7584e8a. **Koszt:** ≈ 28,75 PLN, API 0, Meshy 0.
+
 ## CP043 · VIS-01–04 HUD V2 (16.12.2026, Claude, OPERATION VISUAL OVERHAUL)
 - **Dyrektywa:** zamrożenie mechanik; Claude = Technical Art Lead (DECISIONS.md, sekcja OPERATION VISUAL OVERHAUL). VIS-xx = etykiety na istniejącej roadmapie (UI-02/04/06).
 - **HUD V2:** `SovHud` (układy A/B/C, frakcje crypt/kingdoms/tribes), `SovElements` (komponenty). Domyślnie wyłączony – `DsHud` bez zmian; F4 układ, F5 frakcja. USS w `Resources/UI/V2/`.
