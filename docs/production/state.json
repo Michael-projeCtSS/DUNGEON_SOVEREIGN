@@ -1321,19 +1321,26 @@
   "CHR-01": {
    "status": "ART_REVIEW",
    "checkpoints": [
-    "U09-CP046"
+    "U09-CP046",
+    "U09-CP048"
    ],
    "commits": [
-    "ee45038"
+    "ee45038",
+    "e707da5"
    ],
    "evidence": [
     "docs/production/CHARACTER_SOURCE_AUDIT.md",
     "reports/U09/review/cp046/BORIN_BEFORE_AFTER_FACE.jpg",
     "reports/U09/review/cp046/BORIN_BLINK.jpg",
-    "reports/U09/review/cp046/BORIN_JAW.jpg"
+    "reports/U09/review/cp046/BORIN_JAW.jpg",
+    "reports/U09/review/cp048/BORIN_BEFORE_AFTER_FACE.jpg",
+    "reports/U09/review/cp048/BORIN_V3_VARIANTS.jpg",
+    "reports/U09/review/cp048/BORIN_V3_BLINK_GAZE.jpg",
+    "reports/U09/review/cp048/BORIN_ARMOR_DIAG.jpg",
+    "reports/U09/data/test-unity-cp048.json"
    ],
    "blockers": [],
-   "note": "A1/A2 audyt 137 prefabów; Borin RECON v2: twarz TANK-B, oczy, powieki Blink, Jaw; ART REVIEW REQUIRED; faza D (Alda) następna",
+   "note": "Borin RECON v3: proporcje krasnoluda, powieki bez smug (UV policzka), broda z fartuchami, ciepła skóra, włosy A/B, hełm A/B/C; limit portretów twardy; hełm w portrecie; izolowany, ART REVIEW",
    "updated": "2026-12-16"
   },
   "CHR-00": {

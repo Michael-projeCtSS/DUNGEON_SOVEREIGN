@@ -1914,5 +1914,117 @@
   "title": "CP047 · Katalog Meshy (zadania projektu)",
   "note": "[Claude] 105 zadań, numery jak w docs/production/MESHY_CATALOG.md",
   "cp": "CP047"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_BEFORE_AFTER_FACE.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – twarz v2 → v3",
+  "note": "[Claude] Unity, to samo studio; ART REVIEW REQUIRED",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_BEFORE_AFTER_PROFILE.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – profil v2 → v3",
+  "note": "[Claude] profil i 3/4",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_BEFORE_AFTER_ARMOR.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – sylwetka v2 → v3",
+  "note": "[Claude] zbroja CF bez zmian",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_V3_VARIANTS.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin v3 – włosy A/B × hełm A/B/C",
+  "note": "[Claude] warianty do wyboru właściciela",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_V3_BLINK_GAZE.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin v3 – powieki 0–100 % i spojrzenie",
+  "note": "[Claude] Blink bez smug, kości oczu",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_V3_VS_GOLD.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin v3 vs Visual Gold Standard",
+  "note": "[Claude] LDR-DWARF jako poziom wykonania",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_ARMOR_DIAG.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Diagnoza czarnych obszarów zbroi",
+  "note": "[Claude] A/B: cienie / Cull Off",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_HEAD_TURN.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – obrót głowy v2 → v3",
+  "note": "[Claude] kość Head ±35°",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_BLINK.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – mrugnięcie v2 → v3",
+  "note": "[Claude] smugi v2 usunięte",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_JAW.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – szczęka v2 → v3",
+  "note": "[Claude] broda z fartuchami",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_COMBAT_IDLE.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – combat idle v2 → v3",
+  "note": "[Claude] kontroler gry",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_GAME_CAMERA.jpg",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – kamera gry v2 → v3",
+  "note": "[Claude] ujęcie RTS w studiu (nie integracja w świecie)",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_HEAD_TURN.mp4",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – obrót głowy (MP4)",
+  "note": "[Claude] v2 | v3, 20 fps",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_BLINK.mp4",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – mrugnięcie (MP4)",
+  "note": "[Claude] v2 | v3",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_JAW.mp4",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – szczęka (MP4)",
+  "note": "[Claude] v2 | v3",
+  "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp048/BORIN_COMBAT_IDLE.mp4",
+  "cat": "gameplay",
+  "title": "CP048 · Borin – combat idle (MP4)",
+  "note": "[Claude] v2 | v3, 20 fps",
+  "cp": "CP048"
  }
 ]

@@ -36,6 +36,10 @@
   {
    "pattern": "reports/U09/review/_failed/",
    "reason": "nieudane próby wcześniejszych checkpointów"
+  },
+  {
+   "pattern": "reports/U09/review/cp046/BORIN_",
+   "reason": "Borin RECON v2 (CP046) zastąpiony planszami v2→v3 z CP048 (te same nazwy, nowsza wersja)"
   }
  ]
 }

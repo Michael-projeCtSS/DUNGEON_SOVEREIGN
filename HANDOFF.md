@@ -59,6 +59,14 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP048 · Borin v3 + limit portretów (Claude, 16.12.2026)
+- Kandydat `Prefabs/Reconstruction/PF_U09_BORIN_RECON_v3.prefab` (lokalny, gitignore; GUID ba04a9aedf865c048a6c7b6698a02036). Odbudowa: `sh tools/blender/u09_borin_v3_build.sh` → Unity `U09BorinRecon.Import/Build("v3")` (AgentScripts ← tools/unity/u09).
+- Wymaga lokalnie: `.local/borin/recon1/BORIN_RECON_v1.blend` (u09_borin_head.py) i `.local/meshy/heroes/tank_c/hair/HERO-TANK-C-HAIR_meshy.glb` (pobrany przez Meshy MCP, 0 kredytów; nie publikować).
+- Warianty: włosy A (aktywne) / B (obiekt nieaktywny), hełm `HELM` (zamknięty) / `HELM_OPEN` (ModularOutfit, niezałożony) / bez hełmu.
+- Portrety: `PortraitStudio.Step` twardy limit renderBudget; `PortraitHandle.SetHelmetVisible`, `PortraitIdentity.portraitHelmet`.
+- Znane: drobne przerwy brody przy dużym otwarciu szczęki, odłamki zębów w kącikach ust, twarz w hełmie ciemna (cień hełmu – diagnoza w BORIN_ARMOR_DIAG).
+- Testy: test-unity PASS, EditMode 193/193, PlayMode 7/7. Commit e707da5.
+
 ## CP047 · ONE GAME – ONE VISUAL QUALITY STANDARD (Claude, 16.12.2026)
 - Standard jakości postaci: `docs/CHARACTER_GEOMETRY_STANDARD.md` § ONE GAME + skille ds-character-integration-gate / ds-visual-review / ds-living-portraits (sync-skills OK).
 - Wzorce: `docs/production/VISUAL_GOLD_STANDARD.md` (+ rejestr statusów postaci slice), plansza `reports/U09/review/cp047/VISUAL_GOLD_STANDARD.jpg`.
