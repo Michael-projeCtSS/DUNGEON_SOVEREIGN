@@ -22,12 +22,12 @@
  {
   "area": "Kamera strategiczna 2.5D",
   "maturity": 3,
-  "works": "NecropolisDirector: podążanie, zoom 12–60 m, obrót; OcclusionFader semantyczny (klasy, histereza, schody zawsze widoczne), GraphicsProfile SMAA ×1,5",
+  "works": "kadrowanie V2 walki (żywi bohaterowie, marginesy, oddalenie do 1,7×): bohater poza bezpiecznym obszarem 76,5% → 2,6% klatek",
   "placeholder": "",
   "improve": "płynne zanikanie (dithering)",
   "missing": "tryb cinematic",
   "deps": "",
-  "next": "dithering okluzji, śledzenie bossa"
+  "next": "ocena oddalenia ×1,34 (ISS-012); dithering okluzji"
  },
  {
   "area": "Dungeon Architect (budowanie)",
@@ -127,7 +127,7 @@
   "improve": "",
   "missing": "boss w scenie U09",
   "deps": "DS rig",
-  "next": "nowe mechaniki Mythic+"
+  "next": "Król Śmierci w świecie: pierwsza próba 0/3 vs 83% bez grafiki (ISS-006) – próba w świecie przed strojeniem"
  },
  {
   "area": "Ekonomia łupów",
@@ -307,17 +307,17 @@
   "improve": "pozostałe sale do prześwietlenia pod poprawne normalne",
   "missing": "bake/GI",
   "deps": "",
-  "next": "prześwietlenie Ossuarium, Krypty, Sanktuarium"
+  "next": "Plac i Schody bez pomiaru (ISS-009); płaszczyzna widoczna z mostu (ISS-008); odbiór światła 4 sal przez właściciela"
  },
  {
   "area": "VFX",
-  "maturity": 2,
-  "works": "U05 VFX, ogień dusz",
+  "maturity": 3,
+  "works": "telegrafy z obrysem, kościana włócznia zsynchronizowana z trafieniem, Faith Ward A/B/C, Focus Prayer",
   "placeholder": "mgła jako płaszczyzny",
-  "improve": "",
+  "improve": "wybór wariantu osłony (PD-010)",
   "missing": "wiry dusz, aura tronu",
   "deps": "—",
-  "next": "—"
+  "next": "PD-010; czytelność bohaterów w wypełnieniu Nowej śmierci"
  },
  {
   "area": "Nawigacja (NavMesh)",
@@ -351,23 +351,23 @@
  },
  {
   "area": "SFX i ambient",
-  "maturity": 1,
-  "works": "AudioBuses",
+  "maturity": 3,
+  "works": "SFX z prawdziwych zdarzeń walki (partia 1 + 2, 38 kluczy), miks V2 z duckingiem, ambient każdej z 10 sal (7 pętli, nakładka pętli 1,5 s); bramki sfx_gate/amb_gate",
   "placeholder": "",
-  "improve": "",
+  "improve": "odsłuch właściciela NOT RUN; 3 maskowane sygnały (CP034)",
   "missing": "biblioteka SFX",
   "deps": "—",
-  "next": "—"
+  "next": "odsłuch właściciela; stinger startu bossa w grze (ISS-009)"
  },
  {
   "area": "Wydajność",
   "maturity": 3,
-  "works": "build Windows zmierzony 5/20/40 w 1080p i 1440p z SMAA ×1,5 (CP029)",
+  "works": "build 5/20/40 bohaterów 560/451/420 FPS (CP039, bez regresji vs CP029); przebieg 1× 3,7–4,6 ms/klatkę",
   "placeholder": "",
   "improve": "",
   "missing": "scenariusze 40 bohaterów, build",
   "deps": "postacie w scenach",
-  "next": "cienie/LOD/instancing wg pomiaru"
+  "next": "przycięcia 65–116 ms przy przejściach sal (ISS-007) – profiler w buildzie; 1440p i słabszy sprzęt"
  },
  {
   "area": "Build gracza",
