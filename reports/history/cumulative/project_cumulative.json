@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-16T19:17:03+00:00",
+ "generated_utc": "2026-12-16T19:53:00+00:00",
  "by_sprint": [
   {
    "sprint": "S00",
@@ -184,17 +184,17 @@
   {
    "sprint": "U09",
    "stage": "INTERIM / IN PROGRESS",
-   "hypothetical_pln": 2337.18,
-   "cumulative_pln": 3497.48,
+   "hypothetical_pln": 2376.88,
+   "cumulative_pln": 3537.18,
    "requirements": 29,
    "assets": 260,
    "gpu_jobs": 66,
-   "media": 243,
-   "tracked_files": 7067,
-   "generated_utc": "2026-12-16T19:17:03+00:00"
+   "media": 253,
+   "tracked_files": 7076,
+   "generated_utc": "2026-12-16T19:53:00+00:00"
   }
  ],
- "total_hypothetical_pln": 3497.47,
+ "total_hypothetical_pln": 3537.17,
  "actual_additional_api_pln": 0.0,
  "gpu_jobs_total": 115,
  "gpu_hours_total": 7.15,

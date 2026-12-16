@@ -1322,11 +1322,13 @@
    "status": "ART_REVIEW",
    "checkpoints": [
     "U09-CP046",
-    "U09-CP048"
+    "U09-CP048",
+    "U09-CP049"
    ],
    "commits": [
     "ee45038",
-    "e707da5"
+    "e707da5",
+    "f3bf018"
    ],
    "evidence": [
     "docs/production/CHARACTER_SOURCE_AUDIT.md",
@@ -1337,10 +1339,15 @@
     "reports/U09/review/cp048/BORIN_V3_VARIANTS.jpg",
     "reports/U09/review/cp048/BORIN_V3_BLINK_GAZE.jpg",
     "reports/U09/review/cp048/BORIN_ARMOR_DIAG.jpg",
-    "reports/U09/data/test-unity-cp048.json"
+    "reports/U09/data/test-unity-cp048.json",
+    "reports/U09/review/cp049/ALDA_BEFORE_AFTER_FACE.jpg",
+    "reports/U09/review/cp049/ALDA_BLINK_GAZE.jpg",
+    "reports/U09/review/cp049/ALDA_HAIR_SEPARATE.jpg",
+    "reports/U09/review/cp049/ALDA_WAND_DIAG.jpg",
+    "reports/U09/data/test-unity-cp049.json"
    ],
    "blockers": [],
-   "note": "Borin RECON v3: proporcje krasnoluda, powieki bez smug (UV policzka), broda z fartuchami, ciepła skóra, włosy A/B, hełm A/B/C; limit portretów twardy; hełm w portrecie; izolowany, ART REVIEW",
+   "note": "Alda RECON v1: gałki oczne, powieki Blink 0-100 bez smug, kość Jaw, warkocze jako osobny SK_ALDA_HAIR; awatar CF zachowany; różdżka w torbie w idle (przed i po); izolowany, ART REVIEW. Borin v3 bez zmian (ART REVIEW)",
    "updated": "2026-12-16"
   },
   "CHR-00": {

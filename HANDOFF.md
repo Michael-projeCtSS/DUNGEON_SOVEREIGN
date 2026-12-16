@@ -59,6 +59,13 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP049 · Alda RECON v1 (Claude, 16.12.2026)
+- Kandydat `Prefabs/Reconstruction/PF_U09_ALDA_RECON_v1.prefab` (lokalny, gitignore; GUID a82c89c72d83cc647a8ae3ba50e1eea5). Odbudowa: `sh tools/blender/u09_alda_v1_build.sh` → Unity `U09AldaRecon.Import` + `U09AldaRecon.Build` (AgentScripts ← tools/unity/u09).
+- Narzędzie twarzy ogólne: `FACECFG=tools/blender/face_cfg/<hero>.json` dla `u09_borin_face.py` (Borin: bez zmiennej = stare wartości). Nowa postać: `u09_hero_prep.py` (punkty twarzy) → cfg → face → `u09_hero_face_tex.py` → `u09_hero_hair.py` (fbx_scale FBX_SCALE_ALL dla rigów Meshy/SmartRig).
+- Awatar CF zostaje (awatar kandydata z Jaw/Eyes zapada pozę pod kontrolerem gry); oczy/szczęka sterowane kośćmi po nazwie.
+- Znane: ślady łat na szacie bez włosów; różdżka w torbie w idle (przed i po); chłodna skóra; strój jedną siatką.
+- Testy: test-unity PASS, EditMode 193/193, PlayMode 7/7. Commit f3bf018.
+
 ## CP048 · Borin v3 + limit portretów (Claude, 16.12.2026)
 - Kandydat `Prefabs/Reconstruction/PF_U09_BORIN_RECON_v3.prefab` (lokalny, gitignore; GUID ba04a9aedf865c048a6c7b6698a02036). Odbudowa: `sh tools/blender/u09_borin_v3_build.sh` → Unity `U09BorinRecon.Import/Build("v3")` (AgentScripts ← tools/unity/u09).
 - Wymaga lokalnie: `.local/borin/recon1/BORIN_RECON_v1.blend` (u09_borin_head.py) i `.local/meshy/heroes/tank_c/hair/HERO-TANK-C-HAIR_meshy.glb` (pobrany przez Meshy MCP, 0 kredytów; nie publikować).

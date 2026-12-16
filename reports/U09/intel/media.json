@@ -2026,5 +2026,75 @@
   "title": "CP048 · Borin – combat idle (MP4)",
   "note": "[Claude] v2 | v3, 20 fps",
   "cp": "CP048"
+ },
+ {
+  "file": "reports/U09/review/cp049/ALDA_BEFORE_AFTER_FACE.jpg",
+  "cat": "gameplay",
+  "title": "CP049 · Alda – twarz PRZED / PO",
+  "note": "[Claude] Unity, to samo studio; ART REVIEW REQUIRED",
+  "cp": "CP049"
+ },
+ {
+  "file": "reports/U09/review/cp049/ALDA_BLINK_GAZE.jpg",
+  "cat": "gameplay",
+  "title": "CP049 · Alda – powieki 0–100 %, spojrzenie, szczęka",
+  "note": "[Claude] Blink bez smug, kości oczu i szczęki",
+  "cp": "CP049"
+ },
+ {
+  "file": "reports/U09/review/cp049/ALDA_HAIR_SEPARATE.jpg",
+  "cat": "gameplay",
+  "title": "CP049 · Alda – włosy jako osobna siatka",
+  "note": "[Claude] Blender + Unity",
+  "cp": "CP049"
+ },
+ {
+  "file": "reports/U09/review/cp049/ALDA_SILHOUETTE.jpg",
+  "cat": "gameplay",
+  "title": "CP049 · Alda – sylwetka PRZED / PO",
+  "note": "[Claude] strój CF bez zmian",
+  "cp": "CP049"
+ },
+ {
+  "file": "reports/U09/review/cp049/ALDA_WAND_DIAG.jpg",
+  "cat": "gameplay",
+  "title": "CP049 · Alda – różdżka w dłoni (diagnoza)",
+  "note": "[Claude] ukryta w torbie, przed i po",
+  "cp": "CP049"
+ },
+ {
+  "file": "reports/U09/review/cp049/ALDA_HEAD_TURN.jpg",
+  "cat": "gameplay",
+  "title": "CP049 · Alda – obrót głowy, mrugnięcie, szczęka",
+  "note": "[Claude] klatki z sekwencji 20 fps",
+  "cp": "CP049"
+ },
+ {
+  "file": "reports/U09/review/cp049/ALDA_HEAD_TURN.mp4",
+  "cat": "video",
+  "title": "CP049 · Alda – obrót głowy (MP4)",
+  "note": "[Claude] przed | po, 20 fps",
+  "cp": "CP049"
+ },
+ {
+  "file": "reports/U09/review/cp049/ALDA_BLINK.mp4",
+  "cat": "video",
+  "title": "CP049 · Alda – mrugnięcie (MP4)",
+  "note": "[Claude] przed | po",
+  "cp": "CP049"
+ },
+ {
+  "file": "reports/U09/review/cp049/ALDA_JAW.mp4",
+  "cat": "video",
+  "title": "CP049 · Alda – szczęka (MP4)",
+  "note": "[Claude] przed | po",
+  "cp": "CP049"
+ },
+ {
+  "file": "reports/U09/review/cp049/ALDA_IDLE.mp4",
+  "cat": "video",
+  "title": "CP049 · Alda – idle (MP4)",
+  "note": "[Claude] kontroler gry, 20 fps",
+  "cp": "CP049"
  }
 ]

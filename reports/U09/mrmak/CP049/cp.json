@@ -1,0 +1,183 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP049",
+ "generated_utc": "2026-12-16T19:53:00+00:00",
+ "title": "Alda RECON v1: prawdziwe oczy, powieki z mrugnięciem, szczęka i warkocze jako osobna siatka",
+ "date": "2026-12-16",
+ "goal": "U09-CP049 (GD REV.3, krok 3): przebudować Aldę na izolowanej kopii – twarz U09 zostaje, dochodzą gałki oczne, powieki, szczęka, osobne włosy – oraz sprawdzić różdżkę w dłoni.",
+ "sections": [
+  "overview",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 193/193 · PlayMode 7/7",
+ "cp_cost_pln": 39.7,
+ "commits": [
+  {
+   "hash": "f3bf018",
+   "subject": "U09 checkpoint 49 (CHARACTER RECONSTRUCTION REV.3): Alda RECON v1 candidate - real eyes, Blink lids, Jaw, separate hair"
+  },
+  {
+   "hash": "a10a880",
+   "subject": "U09 CP048: report data (latest CP048 - Borin RECON v3: dwarf proportions, streak-free lids, beard skirts, warm skin, hair A/B, helmet A/B/C, armour black-area diagnosis; portrait budget hard cap + portrait helmet setting; node CHR-01; test-unity 193/7/0; Mr. Mak tab U09-CP048 under CLAUDE; costs; handoff)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP049",
+  "previous": "CP048",
+  "date": "2026-12-16",
+  "title": "Alda RECON v1: prawdziwe oczy, powieki z mrugnięciem, szczęka i warkocze jako osobna siatka",
+  "goal": "U09-CP049 (GD REV.3, krok 3): przebudować Aldę na izolowanej kopii – twarz U09 zostaje, dochodzą gałki oczne, powieki, szczęka, osobne włosy – oraz sprawdzić różdżkę w dłoni.",
+  "highlights": [
+   "[Claude] Twarz U09 Aldy zachowana; namalowane oczy zastąpione prawdziwymi gałkami ocznymi, powieki z kształtem Blink 0/25/50/75/100 % bez smug, spojrzenie w lewo, w prawo, w górę i w dół",
+   "[Claude] Nowa kość szczęki (Jaw) z przeskalowanymi wagami podbródka – usta otwierają się, szyja i kołnierz stoją",
+   "[Claude] Warkocze (zrośnięte z szatą w jednej siatce Meshy) wycięte do osobnego obiektu SK_ALDA_HAIR; otwory w szacie zamknięte łatami w tonie szaty",
+   "[Claude] Narzędzie twarzy ogólne dla wszystkich bohaterów (konfiguracja JSON na postać, Borin bez zmian) – gotowe dla Kesha, Sylwen i Ilmara",
+   "[Claude] Różdżka WAND_VIGIL (F6): w idle chowa się w torbie przy biodrze – tak samo przed i po (to nie regresja); potrzebne idle z uniesioną dłonią"
+  ],
+  "done": [
+   "[Claude] tools/blender: u09_hero_prep.py (punkty twarzy z siatki i tekstury), u09_hero_face_tex.py (usunięcie namalowanej twardówki), u09_hero_hair.py (wydzielenie włosów + zamykanie otworów), u09_alda_v1_build.sh, face_cfg/alda.json; u09_borin_face.py uogólniony (FACECFG)",
+   "[Claude] U09AldaRecon (Import/Build): kandydat z rozpakowanej kopii PF_U09_HERO_HEALER, pliki CF nietknięte, awatar CF zachowany",
+   "[Claude] U09CharStudio: flagi nohair, jawNN, loadoutXXX (przełącznik F6 zerowany po użyciu); U09BorinClips: kość Jaw po nazwie",
+   "[Claude] Rejestr Visual Gold Standard i audyt źródeł: Alda RECON v1 = TECH_PASS · ART_REVIEW_REQUIRED"
+  ],
+  "new_media": [
+   "ALDA_BEFORE_AFTER_FACE – twarz, oczy, profil, 3/4 (Unity)",
+   "ALDA_BLINK_GAZE – powieki 0–100 %, spojrzenie, szczęka",
+   "ALDA_HAIR_SEPARATE – włosy jako osobny obiekt (Blender + Unity)",
+   "ALDA_SILHOUETTE – przód, bok, tył, kamera RTS",
+   "ALDA_WAND_DIAG – różdżka w dłoni (diagnoza)",
+   "ALDA_HEAD_TURN, ALDA_BLINK, ALDA_JAW, ALDA_IDLE – plansza i MP4 1×"
+  ],
+  "fixed": [
+   "Alda (kandydat): namalowane oczy → gałki oczne z powiekami; brak szczęki → kość Jaw; włosy wtopione w głowę i szatę → osobna siatka SK_ALDA_HAIR"
+  ],
+  "temporary": [
+   "Alda RECON v1 to izolowany kandydat – w grze nadal PF_U09_HERO_HEALER do decyzji właściciela (ART-004)",
+   "Awatar CF zachowany: oczy i szczęka sterowane bezpośrednio kośćmi (awatar kandydata z mapowaniem oczu i szczęki zapadał pozę pod kontrolerem gry)"
+  ],
+  "new_problems": [
+   "Bez włosów (np. pod kapturem) na szacie widać ślady łat po warkoczach – stan pomocniczy, z włosami niewidoczne",
+   "Różdżka WAND_VIGIL ukryta w torbie przy biodrze w idle (przed i po) – wymaga animacji idle z uniesioną dłonią albo kabury",
+   "Skóra Aldy w studiu chłodna, fioletowo-szara (tekstura CF bez zmian) – ocieplenie w następnej iteracji",
+   "Strój nadal z jednej siatki CF (szata, pas, torby, buty nie są osobnymi elementami)"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Do oceny (ART REVIEW REQUIRED): Alda RECON v1 zamiast obecnej Aldy. Otwarte z CP048: Borin v3, włosy A/B, hełm A/B/C; z CP047: wzorce Gold Standard i ryzyko IP (Król Śmierci, troll)."
+  ],
+  "next": [
+   "[Claude] Kesh: twarz U09 + oczy, powieki, szczęka tym samym narzędziem; kaptur i peleryna; dwa sztylety z poprawnym chwytem",
+   "[Claude] Sylwen i Ilmar (laska w dłoni zamiast na plecach); ocieplenie skóry Aldy",
+   "[Claude] Test portretów na prawdziwych modelach (5/20/40) i nagranie 1×"
+  ],
+  "cost_note": "CP049 ≈ 39,70 PLN (3537,17 − 3497,47; ESTIMATE, hipotetyczna wartość tokenów wg cennika API); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (saldo 270); wartość kumulatywna projektu 3537,17 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "test-unity PASS: kompilacja, EditMode 193/193, PlayMode 7/7, konsola 0 (pierwsze uruchomienie: 1 FAIL – moje studio zostawiło włączony F6; naprawione w skrypcie studia, test powtórzony). Kandydat poza światem gry.",
+  "gameplay": [
+   {
+    "title": "[Claude] Alda: twarz PRZED / PO",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Unity URP, to samo studio i kamera. Twarz U09 zachowana; prawdziwe oczy i powieki zamiast namalowanych. Izolowany kandydat PF_U09_ALDA_RECON_v1.",
+    "images": [
+     "reports/U09/review/cp049/ALDA_BEFORE_AFTER_FACE.jpg"
+    ]
+   },
+   {
+    "title": "[Claude] Powieki, spojrzenie, szczęka",
+    "status": "TECHNICAL PASS",
+    "desc": "Blink 0/25/50/75/100 % bez smug, cztery kierunki spojrzenia, szczęka 12°; film 1× przed/po.",
+    "images": [
+     "reports/U09/review/cp049/ALDA_BLINK_GAZE.jpg",
+     "reports/U09/review/cp049/ALDA_HEAD_TURN.jpg"
+    ]
+   },
+   {
+    "title": "[Claude] Włosy jako osobna siatka",
+    "status": "TECHNICAL PASS",
+    "desc": "Warkocze wydzielone z jednej siatki Meshy; otwory w szacie zamknięte. Z włosami wygląd jak przed; bez włosów widać ślady łat (stan pomocniczy).",
+    "images": [
+     "reports/U09/review/cp049/ALDA_HAIR_SEPARATE.jpg"
+    ]
+   },
+   {
+    "title": "[Claude] Różdżka w dłoni – diagnoza",
+    "status": "PARTIAL",
+    "desc": "WAND_VIGIL w idle chowa się w torbie przy biodrze – tak samo przed i po. Naprawa: idle z uniesioną dłonią (animacja) albo kabura.",
+    "images": [
+     "reports/U09/review/cp049/ALDA_WAND_DIAG.jpg",
+     "reports/U09/review/cp049/ALDA_SILHOUETTE.jpg"
+    ]
+   }
+  ],
+  "content": [],
+  "improvements": [],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Kod: UI/Portraits/PortraitStudio.cs (React, Pose, renderBudget, reactions A/B, FindEyelids), Hud/SovElements.cs, Hud/DsElements.cs",
+   "Budżet: Step() – High zawsze, pozostałe rotacyjnie do renderBudget; Animator klonu wyłączony i krokowany Update(dt od ostatniego renderu)",
+   "Pomiar rajdu (edytor, 40 portretów + 40 kopii bohaterów w świecie): bez limitu 24 render/klatkę 68,4 / 117,9 ms; limit 8: 53,2 / 89,8 ms (dwa przebiegi) – reports/U09/data/portraits_cp045*.txt",
+   "Sonda: tools/unity/u09/U09PortraitReact.cs (Play → Arm(dir) → portraits.txt), tablica tools/report/portrait_board.py"
+  ],
+  "branch": "main",
+  "commits": [
+   "f3bf018"
+  ],
+  "current_task": {
+   "title": "Rekonstrukcja postaci: Alda v1, potem Kesh",
+   "state": "ART REVIEW REQUIRED",
+   "nodes": [
+    "CHR-01"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "ART REVIEW REQUIRED",
+  "changed": [
+   "Izolowany kandydat Alda RECON v1 (lokalnie); narzędzia Blender/Unity; świat gry bez zmian wizualnych"
+  ],
+  "coordination": "Codex: pliki, FBX, prefaby i GUID Codexa nienaruszone (SK_HERO_HEALER_Rig.fbx i tekstury HERO-HEALER tylko odczyt); kandydat w Art/Reconstruction i Prefabs/Reconstruction (lokalnie, poza gitem)."
+ }
+}
