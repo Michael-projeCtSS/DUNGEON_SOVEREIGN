@@ -1739,5 +1739,12 @@
   "title": "CP041 · Król Śmierci: świat a symulacja",
   "note": "[Claude] przyczyna, determinizm 60/60, naprawa, balans bez zmian",
   "cp": "CP041"
+ },
+ {
+  "file": "reports/U09/review/cp042/CP042_HITCH_BEFORE_AFTER.jpg",
+  "cat": "gameplay",
+  "title": "CP042 · Przycięcia klatek BEFORE / AFTER",
+  "note": "[Claude] portret Króla klonował PhysX Cloth; 1440p >50 ms 7 → 0",
+  "cp": "CP042"
  }
 ]

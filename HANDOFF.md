@@ -50,6 +50,13 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP042 · PRZYCIĘCIA KLATEK – ISS-007 (16.12.2026, Claude, OPERATION U09 FINALIZATION)
+- **Przyczyna:** `PortraitStudio` klonował Króla Śmierci z pelerynę PhysX `Cloth` (CapeClothRig) → `ClothScene.Update` 48–65 ms w 1. klatce walki, w każdym przebiegu buildu.
+- **Naprawa:** `Strip()` usuwa `Cloth` z klonu portretu (flaga A/B `PortraitStudio.portraitCloth`). 1440p >50 ms 7 → 0, max 147 → 22/31 ms; 1080p pik przy Królu zniknął.
+- **Narzędzia:** build `-dsProfile <dir>` (WalkPerf, okna 3 s), `build_perf.py --walk 900 --profile --no-sample`, `U09ProfileHitches`, `U09PortraitCloth` (Play → Arm(dir) → Status), `tools/report/hitch_board.py`.
+- **Otwarte:** ISS-013 (P3) pik startowy 5–8 s i losowe oczekiwania sterownika. Średnie FPS AFTER zaniżone obciążeniem maszyny – przy wolnej maszynie warto powtórzyć walk 1440p.
+- **Testy:** 189/7/0. **Commit:** 6935fbb. **Koszt:** ≈ 72,79 PLN, API 0, Meshy 0.
+
 ## CP041 · PARZYSTOŚĆ ŚWIAT/SYMULACJA – ISS-006 (16.12.2026, Claude, OPERATION U09 FINALIZATION)
 - **Przyczyna:** XP zwykłej grupy: świat 1 (120), `ExpeditionRunner` 2 (240) → poziom 10 vs 11 przy Królu. „0/3” = stały seed sceny 26.
 - **Naprawa:** `ExpeditionRunner.IsBoss/Tier/AutoLord` używane przez runner, `PartyRunner` i `EncounterView`; wartość skalibrowana (2). Świat 18/20, symulacja 165/200, 1× seed 26 zwycięstwo 157 s. Ekonomia 8 światów i M+4 bez zmian. Wariant XP 1 = **PD-011** (otwarte).

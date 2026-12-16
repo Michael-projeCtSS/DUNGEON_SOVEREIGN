@@ -68,7 +68,7 @@
    "cp": "U09-CP042",
    "resolution": "Profiler binarny w buildzie (okna 3 s): jedyny powtarzalny pik >50 ms to 1. klatka walki z Królem Śmierci - ClothManager.LateUpdate>ClothScene.Update 48-65 ms. Przyczyna: PortraitStudio klonował pelerynę PhysX Cloth (CapeClothRig) do klonu portretu. Poprawka: Strip() usuwa Cloth z klonu (A/B w edytorze: 48-55 ms -> 0.02-0.04 ms; portret wizualnie bez zmian). Walk 1440p: >50 ms 7 -> 0 (AFTER, AFTER2), max 147 -> 22/31 ms. Pozostałe: losowe oczekiwania present/DXGI i pik startowy 5-8 s na Placu (osobno, P3). Wcześniejsze liczby Brama/Most z CP039 nie odtworzyły się powtarzalnie w 3 przebiegach.",
    "evidence": [
-    "reports/U09/media/cp042/CP042_HITCH_BEFORE_AFTER.jpg",
+    "reports/U09/review/cp042/CP042_HITCH_BEFORE_AFTER.jpg",
     "reports/U09/data/perf_build_cp042_before.json",
     "reports/U09/data/perf_build_cp042_after.json",
     "reports/U09/data/perf_build_cp042_after2.json"

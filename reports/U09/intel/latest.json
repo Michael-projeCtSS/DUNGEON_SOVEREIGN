@@ -1,55 +1,52 @@
 {
- "checkpoint": "CP041",
- "previous": "CP040",
+ "checkpoint": "CP042",
+ "previous": "CP041",
  "date": "2026-12-16",
- "title": "ISS-006 rozwiązany: świat i symulacja liczą walkę tak samo – Król Śmierci za pierwszym razem w świecie 18/20, w symulacji 165/200",
- "goal": "U09-CP041 (OPERATION U09 FINALIZATION): parzystość świat/symulacja, przyczyna przegranej pierwszej próby z Królem Śmierci.",
+ "title": "ISS-007 rozwiązany: przycięcie w walce z Królem Śmierci usunięte – w buildzie 1440p 0 klatek >50 ms (było 7)",
+ "goal": "U09-CP042 (OPERATION U09 FINALIZATION): przycięcia klatek w buildzie Windows – profiler, przyczyna, BEFORE/AFTER 1080p i 1440p.",
  "highlights": [
-  "[Claude] Przyczyna znaleziona: dwie reguły doświadczenia. Świat dawał za zwykłą grupę mobów 120 XP, symulacja 240 XP – drużyna w świecie przychodziła do Króla poziom niżej (10 zamiast 11). Trzy porażki w świecie (CP034, CP038, CP039) to ten sam stały seed sceny 26, nie niezależne próby.",
-  "[Claude] Dowód determinizmu: 60 walk z Królem w świecie Unity powtórzonych bez grafiki daje identyczny wynik i czas (±0,05 s). Klatki, deltaTime, timeScale i animacje nie wpływają na walkę; arena ze sceny vs otwarta – różnica w granicach szumu.",
-  "[Claude] Naprawa: jedna reguła dla świata i symulacji, z wartością, na której oparto zatwierdzony balans. Boss nie osłabiony. Świat 18/20 zwycięstw za pierwszym razem, symulacja 165/200; ekonomia Władcy na 8 światach i Mythic+4 bez zmian.",
-  "[Claude] Potwierdzenie w grze 1×: seed 26, który wcześniej przegrywał 5/5, wygrywa z Królem za pierwszym razem w 157 s; wyprawa ukończona w 6,7 min, konsola czysta.",
-  "[Claude] Do decyzji GD: PD-011 – czy zwykłe grupy mają dawać mniej XP (Król ok. 50%, wymaga przestrojenia ekonomii i M+)."
+  "[Claude] Profiler binarny w buildzie (okna 3 s przy wejściu do sali i na starcie walki) wskazał jedyne powtarzalne przycięcie: 1. klatka walki z Królem Śmierci, ClothScene.Update 48–65 ms.",
+  "[Claude] Przyczyna: żywy portret Króla klonował jego pelerynę PhysX Cloth – tworzenie symulacji tkaniny dla klonu portretu w głównym wątku.",
+  "[Claude] Naprawa: klon portretu nie dostaje Cloth (peleryna w portrecie idzie za skinningiem). A/B w edytorze: 48–55 ms → 0,02–0,04 ms; portret wizualnie bez zmian.",
+  "[Claude] Build 1440p: klatki >50 ms 7 → 0 w dwóch przebiegach AFTER, max 147 → 22/31 ms. 1080p: pik przy Królu zniknął.",
+  "[Claude] Nie optymalizowano w ciemno: GC 12–14 KB/klatkę i DsHud 0,17 ms zmierzone, pomijalne. Pozostały pik startowy 5–8 s (Plac) i losowe oczekiwania sterownika → ISS-013 (P3)."
  ],
  "done": [
-  "[Claude] Macierz czynników 200 seedów (U09ParityAudit)",
-  "[Claude] Sparowane próby w świecie 40 + 20 seedów z dokładną powtórką (U09WorldParity)",
-  "[Claude] ExpeditionRunner.Tier/IsBoss/AutoLord – jedna reguła dla świata i symulacji",
-  "[Claude] Ekonomia 4/8/12 światów, M+ przed/po, przebieg 1×",
-  "[Claude] +2 testy, test ekonomii na 8 światach",
-  "[Claude] PD-011, uzupełnienie PD-009, ISS-006 zamknięty"
+  "[Claude] WalkPerf -dsProfile: okna profilera binarnego w buildzie; build_perf --profile/--no-sample/--fullscreen",
+  "[Claude] Analiza hierarchii klatek (U09ProfileHitches) i alokacji GC",
+  "[Claude] Sonda A/B portretu z peleryną i bez (U09PortraitCloth)",
+  "[Claude] Poprawka PortraitStudio.Strip, znaczniki DS.* w strumieniowaniu, starcie walki i runnerze",
+  "[Claude] Pomiary BEFORE / AFTER / AFTER2 w buildzie 1080p i 1440p, 5/20/40 bohaterów"
  ],
  "new_media": [
-  "CP041_PARITY_WORLD_SIM.jpg – czynniki, próby w świecie, determinizm, kluczowe momenty, balans przed/po"
+  "CP042_HITCH_BEFORE_AFTER.jpg – przebiegi czasu klatki BEFORE/AFTER 1080p i 1440p, portret Króla A/B"
  ],
  "fixed": [
-  "ISS-006 (P1): Król Śmierci świat vs symulacja – przyczyna i naprawa z dowodem"
+  "ISS-007 (P2): przycięcie klatek w walce z Królem Śmierci (portret klonował PhysX Cloth)"
  ],
- "temporary": [
-  "Wartość XP zwykłej grupy (2) do potwierdzenia przez GD – PD-011"
+ "temporary": [],
+ "new_problems": [
+  "ISS-013 (P3): pik startowy 84–134 ms w 5–8 s buildu (Plac) i rzadkie losowe oczekiwania present/DXGI 25–40 ms"
  ],
- "new_problems": [],
  "regressions": [],
  "owner_decisions": [
-  "PD-011: XP zwykłej grupy mobów – A (domyślnie) poziom 2: balans bez zmian, Król ok. 83%; B poziom 1: Król ok. 50%, przestrojenie ekonomii i M+",
-  "PD-009 uzupełnione o arenę symulacji (uzasadnione uproszczenie)",
-  "Pozostałe otwarte: PD-003, PD-004, PD-005, PD-006, PD-007, PD-009, PD-010"
+  "Bez nowych decyzji. Otwarte: PD-003, PD-004, PD-005, PD-006, PD-007, PD-009, PD-010, PD-011"
  ],
  "next": [
-  "[Claude] CP042: przycięcia klatek w buildzie (ISS-007) – profiler, 1080p i 1440p",
-  "[Claude] CP043: Plac i Schody, płaszczyzna z mostu",
-  "[Codex] pakiet CF-04 (CP044 BLOCKED do czasu dostawy)"
+  "[Claude] OPERATION VISUAL OVERHAUL: VIS-01 analiza 10 koncepcji UI (gotowa), VIS-02/03 trzy prototypy HUD w Unity na żywych danych",
+  "[Claude] VIS-04 system UI: ikony i materiały z lokalnego FLUX, ramki frakcji 9-slice",
+  "[Codex] pakiet CF-04 (integracja wstrzymana do dostawy)"
  ],
- "cost_note": "CP041 ≈ 33,21 PLN hipotetycznej wartości tokenów Claude (3262,09 − 3228,88); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3262,09 PLN",
+ "cost_note": "CP042 ≈ 72,79 PLN hipotetycznej wartości tokenów Claude (3334,88 − 3262,09); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3334,88 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "test-unity PASS: kompilacja, EditMode 189/189, PlayMode 7/7, konsola 0. Przebieg 1× w świecie: Cleared, konsola 0/0/0.",
+ "tests_note": "test-unity PASS: kompilacja, EditMode 189/189, PlayMode 7/7, konsola 0. Build Windows: 3 przebiegi 1440p i 2 przebiegi 1080p (walk 900 s, wynik Cleared).",
  "gameplay": [
   {
-   "title": "[Claude] Król Śmierci: świat a symulacja",
+   "title": "[Claude] Przycięcia klatek w buildzie: BEFORE / AFTER",
    "status": "TECHNICAL PASS",
-   "desc": "Przyczyna, determinizm 60/60, naprawa jednej reguły, balans przed/po, potwierdzenie 1×.",
+   "desc": "Przebiegi czasu klatki z buildu Windows, 1080p i 1440p; portret Króla z peleryną PhysX i bez.",
    "images": [
-    "reports/U09/review/cp041/CP041_PARITY_WORLD_SIM.jpg"
+    "reports/U09/review/cp042/CP042_HITCH_BEFORE_AFTER.jpg"
    ]
   }
  ],
@@ -98,26 +95,26 @@
   }
  ],
  "tech": [
-  "Kod: ExpeditionRunner.IsBoss/Tier/AutoLord (PartyExpedition.cs), PartyRunner.Fight, EncounterView.LordPolicy",
-  "Sondy: tools/unity/u09/U09ParityAudit.cs, U09WorldParity.cs",
-  "Dane: reports/U09/data/parity_cp041.json, playthrough_cp041.json; dokument docs/production/PARITY_CP041.md"
+  "Kod: PortraitStudio.Strip (flaga portraitCloth), WalkPerf -dsProfile, PerfHarness, znaczniki DS.World.Stream / DS.Encounter.* / DS.Runner.*",
+  "Sondy: tools/unity/u09/U09ProfileHitches.cs, U09PortraitCloth.cs; tablica tools/report/hitch_board.py",
+  "Dane: reports/U09/data/perf_build_cp042_{before,after,after2,diag,profile,nosample_win,nosample_full}.json",
+  "Uwaga pomiarowa: AFTER 1440p średnio 212/231 fps vs 256 BEFORE – równomiernie we wszystkich salach przy równoległym obciążeniu maszyny (Codex/Blender); percentyle przycięć lepsze."
  ],
  "branch": "main",
  "commits": [
-  "b733069"
+  "6935fbb"
  ],
  "current_task": {
-  "title": "ISS-006 parzystość świat/symulacja",
+  "title": "ISS-007 przycięcia klatek w buildzie",
   "state": "COMPLETE",
   "nodes": [
-   "COM-07"
+   "OPS-04"
   ]
  },
  "status_tech": "TECHNICAL PASS",
  "status_art": "NOT RUN",
  "changed": [
-  "Doświadczenie za zwykłą grupę w świecie: 120 → 240 XP (jak w zatwierdzonym balansie)",
-  "Jedna polityka woli Władcy dla świata i symulacji"
+  "Klon żywego portretu nie zawiera komponentu Cloth (peleryna portretu bez symulacji PhysX)"
  ],
- "coordination": "Codex: brak nowego pakietu (CF CP004); Grok: AUDIO-CP035 099be27 bez zmian."
+ "coordination": "Codex: DS_CF_U09 HEAD 2b91363 bez nowego commita; Grok: AUDIO-CP047 661d117 (16.12, rytuał + dwa efekty) – bez integracji w tym CP."
 }

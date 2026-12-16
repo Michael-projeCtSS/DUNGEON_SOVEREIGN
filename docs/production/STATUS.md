@@ -7,7 +7,7 @@ Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · BLOCKED 1 · PARTIAL 22 · PLANN
 ## Aktywne / częściowe
 ```
 OPS-01    WSP PARTIAL           Kontrakt agentów  [U09-CP028]
-OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029,U09-CP039]
+OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP039,U09-CP042]
 ENV-02    CLA PARTIAL           Kontrakt materiałów i oświetlenia  [U09-CP032,U09-CP037]
 CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
 CF-02     COD PARTIAL           Kontrakt tożsamości wizualnej  [U09-CF-CP004]
@@ -34,7 +34,7 @@ AUD-07    CLA PARTIAL           SFX Event Director V1  [U09-CP037,U09-CP038]
 ## Gotowe do realizacji
 ```
 QA-01     QA  PLANNED           Linia bazowa dowodów
-OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029,U09-CP039]
+OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP039,U09-CP042]
 CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
 UI-04     CLA PARTIAL           Obserwacja 5 bohaterów  [U09-CP032,U09-CP036]
 AUD-03    CLA PLANNED           Voice Profile Registry
@@ -75,3 +75,4 @@ AUD-02    CLA ART_REVIEW        Talking head V1  [U09-CP030]
 - ISS-010 P2 [AUD-07] Sprzeczne statusy pętli AMB_* w metadanych Fabryki Audio (prośba do Groka).
 - ISS-011 P3 [UI-01] Typografia HUD 9–10 px w 1080p – po decyzji PD-003.
 - ISS-012 P3 [UI-04] Kamera V2 oddala średnio ×1,34 – ocena właściciela.
+- ISS-013 P3 [OPS-04] Pik startowy 84-134 ms w 5-8 s buildu (Plac nekropolii, pierwsze wejście) oraz rzadkie losowe oczekiwania Gfx.WaitForPresentOnGfxThread/DXGI 25-40 ms. Nie optymalizowano w ciemno - wymaga osobnego okna profilera na starcie.

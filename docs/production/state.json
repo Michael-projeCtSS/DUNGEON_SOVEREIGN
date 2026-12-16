@@ -87,20 +87,24 @@
    "status": "PARTIAL",
    "checkpoints": [
     "U09-CP029",
-    "U09-CP039"
+    "U09-CP039",
+    "U09-CP042"
    ],
    "commits": [
     "352db94",
-    "602ef36"
+    "602ef36",
+    "6935fbb"
    ],
    "evidence": [
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Runtime/Cameras/GraphicsProfile.cs",
     "reports/U09/data/perf_build_cp039.json",
-    "reports/U09/data/playthrough_cp039.json"
+    "reports/U09/data/playthrough_cp039.json",
+    "reports/U09/review/cp042/CP042_HITCH_BEFORE_AFTER.jpg",
+    "reports/U09/data/perf_build_cp042_after2.json"
    ],
    "blockers": [],
    "updated": "2026-12-16",
-   "note": "Build CP039: 5/20/40 bohaterów 560/451/420 fps (CP029 481/434/402), bez regresji; przebieg 1x Cleared 10,3 min, konsola 0; przycięcia 65-116 ms przy przejściach (ISS-007)."
+   "note": "CP042: przycięcie w walce z Królem usunięte (portret klonował PhysX Cloth), build 1440p >50 ms 7 -> 0; ISS-007 RESOLVED, ISS-013 pik startowy (P3)."
   },
   "UI-01": {
    "status": "TECH_PASS",
