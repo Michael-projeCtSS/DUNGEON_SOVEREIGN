@@ -163,3 +163,9 @@ exports/
 
 # VIS-04 (U09): raw FLUX UI icons/materials stay local (82 MB); manifest.json and picks.json are versioned
 art/source/ui/vis/raw/**/*.png
+# OPERATION CHARACTER RECONSTRUCTION (16.12.2026): Claude's isolated repair candidates built from Meshy-derived heroes stay
+# local like their sources (rebuilt by tools/blender/u09_borin_head.py + tools/unity/u09/U09BorinRecon.cs)
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Reconstruction/
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Reconstruction.meta
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Reconstruction/
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Reconstruction.meta

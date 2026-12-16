@@ -1,0 +1,4762 @@
+{
+ "generated": "2026-12-16",
+ "source": "U09CharInventory.cs + meshy_ledger.jsonl",
+ "count": 137,
+ "in_world": 35,
+ "rows": [
+  {
+   "prefab": "PF_U03F_DwarfFemale",
+   "prefab_guid": "59494b31cc3c06f4a975b2d73fe9c190",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_DwarfFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_DwarfFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/DwarfFemale/SK_DwarfFemale.fbx",
+   "body_guid": "6f3392d83edd0764390bed5c849dd079",
+   "body_mtime": "2026-12-08 10:38",
+   "body_sha1_12": "350604508fd8",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_GnomeMale",
+   "prefab_guid": "195362eec9ec5194d994f5da04112750",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_GnomeMale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_GnomeMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/GnomeMale/SK_GnomeMale.fbx",
+   "body_guid": "e14d9a0b2a4c9224499833ee455494fd",
+   "body_mtime": "2026-12-08 10:43",
+   "body_sha1_12": "f3c0a90aa9a6",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_HumanMale",
+   "prefab_guid": "93c68dafcca17dd4cbd22575c60548f1",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_HumanMale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HumanMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/HumanMale/SK_HumanMale.fbx",
+   "body_guid": "0db959da5162269429d85253e488a0d1",
+   "body_mtime": "2026-12-08 10:29",
+   "body_sha1_12": "d8dd2bd24eb7",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_OgreMale",
+   "prefab_guid": "912e864f58d02b241af1afba2dbeb648",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_OgreMale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_OgreMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/OgreMale/SK_OgreMale.fbx",
+   "body_guid": "d1ac77e340b97e84fb18deff88485ebf",
+   "body_mtime": "2026-12-08 09:51",
+   "body_sha1_12": "5c6798c379a9",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_TrollMale",
+   "prefab_guid": "cd10a89945cfe6d4d9b14df1d8f00d7f",
+   "in_world": true,
+   "role": "",
+   "tris": 40076,
+   "renderers": 3,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_TrollMale",
+   "materials": 2,
+   "tex_max": 2048,
+   "parts": [
+    "MOD_TrollMohawk",
+    "MOD_TrollBeard",
+    "SK_TrollMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/TrollMale/SK_TrollMale.fbx",
+   "body_guid": "afef02242d76e714cab97f129f3b96be",
+   "body_mtime": "2026-12-08 08:38",
+   "body_sha1_12": "eb0aa9d1d8c0",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_UndeadFemale",
+   "prefab_guid": "c3650d2f35fa3bb48ac7eea99b23957e",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_UndeadFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_UndeadFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/UndeadFemale/SK_UndeadFemale.fbx",
+   "body_guid": "2e7a6f9db3a84ce4e850c8ee214fda4c",
+   "body_mtime": "2026-12-08 10:36",
+   "body_sha1_12": "313d53c068e2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_UndeadMale",
+   "prefab_guid": "9acaa3d10a022524bba098486d90fbce",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_UndeadMale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_UndeadMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/UndeadMale/SK_UndeadMale.fbx",
+   "body_guid": "3bca7e5473c7b424eb722cf773580305",
+   "body_mtime": "2026-12-08 10:35",
+   "body_sha1_12": "54e235ad38c2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_DarkElfFemale",
+   "prefab_guid": "1118e10c4a0817342845d8d44c58f258",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_DarkElfFemale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_DarkElfFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/DarkElfFemale/SK_DarkElfFemale.fbx",
+   "body_guid": "fa5afb1cf3bf450409ddb7946f291de1",
+   "body_mtime": "2026-12-08 00:34",
+   "body_sha1_12": "cf1c35bac9c7",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_DarkElfMale",
+   "prefab_guid": "9e33b8137ad4626489596d74e3df434f",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_DarkElfMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_DarkElfMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/DarkElfMale/SK_DarkElfMale.fbx",
+   "body_guid": "4cdffc754d56d40449fef0464cf5ee9f",
+   "body_mtime": "2026-12-08 00:34",
+   "body_sha1_12": "dc11e5e895f1",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_DwarfMale",
+   "prefab_guid": "2b734e9e694e49745a8947066369e5cf",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_DwarfMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_DwarfMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/DwarfMale/SK_DwarfMale.fbx",
+   "body_guid": "da6a000651804424cab2e9f924fe885e",
+   "body_mtime": "2026-12-08 00:33",
+   "body_sha1_12": "d07ea4572383",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_GoblinFemale",
+   "prefab_guid": "e8b9e3f533480b547b705252f5ae7701",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_GoblinFemale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_GoblinFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/GoblinFemale/SK_GoblinFemale.fbx",
+   "body_guid": "3efbc439f58e6ea4392b9f3e82efe374",
+   "body_mtime": "2026-12-08 00:35",
+   "body_sha1_12": "42d9ffa7b794",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_GoblinMale",
+   "prefab_guid": "e6d9cc092cc47bb4ab4551f206e9c1f2",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_GoblinMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_GoblinMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/GoblinMale/SK_GoblinMale.fbx",
+   "body_guid": "601168f07b6b09a47a8a25339f970541",
+   "body_mtime": "2026-12-08 00:35",
+   "body_sha1_12": "e7bf8a3e6462",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_HighElfFemale",
+   "prefab_guid": "0a2a80d51cfe8da44958763b18ce8495",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_HighElfFemale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_HighElfFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/HighElfFemale/SK_HighElfFemale.fbx",
+   "body_guid": "af8009a2034368046aec08dfcbc18e8d",
+   "body_mtime": "2026-12-08 00:34",
+   "body_sha1_12": "e82b6fe1d0cd",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_OrcMale",
+   "prefab_guid": "aaf6a7fd7e293ee45975c120f0f59016",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_OrcMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_OrcMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/OrcMale/SK_OrcMale.fbx",
+   "body_guid": "92a94283c42a59244a82b5ce883891cd",
+   "body_mtime": "2026-12-08 00:32",
+   "body_sha1_12": "f4a6efb9028e",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_UndeadFemale",
+   "prefab_guid": "7df912399dabc2a44ae70f3fff74dca7",
+   "in_world": true,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_UndeadFemale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_UndeadFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/UndeadFemale/SK_UndeadFemale.fbx",
+   "body_guid": "2c8f978ced8d1e84196ae77432fcccad",
+   "body_mtime": "2026-12-08 00:35",
+   "body_sha1_12": "190f239769d9",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_UndeadMale",
+   "prefab_guid": "43521f003fee1944a9a49f6c87bc3e7f",
+   "in_world": true,
+   "role": "adds (summons)",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_UndeadMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_UndeadMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/UndeadMale/SK_UndeadMale.fbx",
+   "body_guid": "a1478e0073781f44fafcb7f094f9981c",
+   "body_mtime": "2026-12-08 00:34",
+   "body_sha1_12": "5f2a6ca43c99",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroHealer_v1_Rig",
+   "prefab_guid": "8676da8364bf1d647b1fdce426f96343",
+   "in_world": true,
+   "role": "",
+   "tris": 159980,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U03F_DwarfFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HeroHealer"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/DwarfFemale/SK_DwarfFemale.fbx",
+   "body_guid": "6f3392d83edd0764390bed5c849dd079",
+   "body_mtime": "2026-12-08 10:38",
+   "body_sha1_12": "350604508fd8",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroHunter_v1_Rig",
+   "prefab_guid": "f31f2bd5cab079d4f8d1ba3c764f387d",
+   "in_world": true,
+   "role": "",
+   "tris": 159984,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U03F_HumanMale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HeroHunter"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/HumanMale/SK_HumanMale.fbx",
+   "body_guid": "0db959da5162269429d85253e488a0d1",
+   "body_mtime": "2026-12-08 10:29",
+   "body_sha1_12": "d8dd2bd24eb7",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroMage_v1_Rig",
+   "prefab_guid": "28ce8eb96b31d0d44abc5a8f96ac8b06",
+   "in_world": true,
+   "role": "",
+   "tris": 159988,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U03F_HumanFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HeroMage"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/HumanFemale/SK_HumanFemale.fbx",
+   "body_guid": "94c6ac8b2bf9b86458625bbb1fc3d35b",
+   "body_mtime": "2026-12-08 10:31",
+   "body_sha1_12": "76684360a59a",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroRogue_v1_Rig",
+   "prefab_guid": "bbe049edb33c8e8469c00edfaea64d8f",
+   "in_world": true,
+   "role": "",
+   "tris": 159990,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U03F_HumanFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HeroRogue"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/HumanFemale/SK_HumanFemale.fbx",
+   "body_guid": "94c6ac8b2bf9b86458625bbb1fc3d35b",
+   "body_mtime": "2026-12-08 10:31",
+   "body_sha1_12": "76684360a59a",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroTank_v1_Rig",
+   "prefab_guid": "fb973ee9ff233b3408f274f00dcbf64e",
+   "in_world": true,
+   "role": "",
+   "tris": 159990,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U03F_HumanMale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HeroTank"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Tank/SK_HeroTank_v1_Rig.fbx",
+   "body_guid": "0dee73d736e2b2a4bbc19beff9e70038",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "2146e2024227",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_CRE_ARMORED_ELITE",
+   "prefab_guid": "f5ed8000e63912d4fa754823e7aff6d4",
+   "in_world": true,
+   "role": "",
+   "tris": 41594,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-ARMORED-ELITE/SK_CRE_ARMORED_ELITE_Rig.fbx",
+   "body_guid": "d46d84683adef7044bb40c9b0a1b246a",
+   "body_mtime": "2026-12-10 02:20",
+   "body_sha1_12": "497574d88051",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d73-c372",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-ARMORED-ELITE"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-278d",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-ARMORED-ELITE"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7d-c25b",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-ARMORED-ELITE"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-ac3f",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-ARMORED-ELITE"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_CRE_FROST_KNIGHT",
+   "prefab_guid": "15d933270413a2c42b1d7146559e6aa5",
+   "in_world": true,
+   "role": "Pan Kosci - boss (frost knight mesh, not a bone figure)",
+   "tris": 41615,
+   "renderers": 1,
+   "bones": 60,
+   "humanoid": true,
+   "jaw_mapped": true,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-FROST-KNIGHT/SK_CRE_FROST_KNIGHT_Rig.fbx",
+   "body_guid": "987aaec4e8a62144cab7e41637e52c97",
+   "body_mtime": "2026-12-10 02:21",
+   "body_sha1_12": "7c8a7fbd57f9",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d74-426f",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-FROST-KNIGHT"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-7e39",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-FROST-KNIGHT"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7e-2484",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-FROST-KNIGHT"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-c02d",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-FROST-KNIGHT"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_CRE_GHOUL",
+   "prefab_guid": "0cd2221538ff1f74db575c699fdac8d7",
+   "in_world": true,
+   "role": "",
+   "tris": 41503,
+   "renderers": 1,
+   "bones": 64,
+   "humanoid": true,
+   "jaw_mapped": true,
+   "eyes_mapped": true,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-GHOUL/SK_CRE_GHOUL_Rig.fbx",
+   "body_guid": "cfc9aa2273c215249a37e49d935e56b4",
+   "body_mtime": "2026-12-10 02:20",
+   "body_sha1_12": "b8ba8bf1d5be",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d73-d102",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-GHOUL"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-2e40",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-GHOUL"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7d-c38f",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-GHOUL"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-b0d2",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-GHOUL"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_CRE_NECROMANCER",
+   "prefab_guid": "94fa72897cacf704a83d3e5da40914ae",
+   "in_world": true,
+   "role": "",
+   "tris": 41666,
+   "renderers": 1,
+   "bones": 67,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-NECROMANCER/SK_CRE_NECROMANCER_Rig.fbx",
+   "body_guid": "e7ab1c58d1aba0b4b9b92b492e2ee616",
+   "body_mtime": "2026-12-10 02:20",
+   "body_sha1_12": "b4c7907b8977",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d73-de0e",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-NECROMANCER"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-35ca",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-NECROMANCER"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7d-c4cf",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-NECROMANCER"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-b5a8",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-NECROMANCER"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_CRE_SKEL_ARCHER",
+   "prefab_guid": "d3e50184e3bf6e54ba3b04b8ddf6c5be",
+   "in_world": true,
+   "role": "",
+   "tris": 41369,
+   "renderers": 1,
+   "bones": 51,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-SKEL-ARCHER/SK_CRE_SKEL_ARCHER_Rig.fbx",
+   "body_guid": "5215073d3d57ae04a8e4f11d2b0cc416",
+   "body_mtime": "2026-12-10 02:20",
+   "body_sha1_12": "b82a45fdc4ff",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d73-b7ba",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-SKEL-ARCHER"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-20b7",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-SKEL-ARCHER"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7d-c135",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-SKEL-ARCHER"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-a7a4",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-SKEL-ARCHER"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_CRE_SKEL_SWORD",
+   "prefab_guid": "dc215e3b816f84a41be1a3155916f716",
+   "in_world": true,
+   "role": "",
+   "tris": 41756,
+   "renderers": 1,
+   "bones": 49,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-SKEL-SWORD/SK_CRE_SKEL_SWORD_Rig.fbx",
+   "body_guid": "2c7576b4cca84884fa17333a8d36b7bd",
+   "body_mtime": "2026-12-10 02:20",
+   "body_sha1_12": "7a90bf47c32d",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d73-ad73",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-SKEL-SWORD"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-17ae",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-SKEL-SWORD"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7d-c010",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-SKEL-SWORD"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-a357",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-SKEL-SWORD"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_CRE_STITCHED_BRUTE",
+   "prefab_guid": "b156283b84f0b5a4ab0566e44bb9e663",
+   "in_world": true,
+   "role": "",
+   "tris": 41608,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-STITCHED-BRUTE/SK_CRE_STITCHED_BRUTE_Rig.fbx",
+   "body_guid": "a6a7ba6bb3b2d5d459a9f5aadc180af2",
+   "body_mtime": "2026-12-10 02:21",
+   "body_sha1_12": "2cc0aecff60e",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d74-58ff",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-STITCHED-BRUTE"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-8cc9",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-STITCHED-BRUTE"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7e-270a",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-STITCHED-BRUTE"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-c594",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-STITCHED-BRUTE"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_CRE_UNDEAD_GUARD",
+   "prefab_guid": "f4efe542f779f70449afc4b01205f6d8",
+   "in_world": true,
+   "role": "",
+   "tris": 41572,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-UNDEAD-GUARD/SK_CRE_UNDEAD_GUARD_Rig.fbx",
+   "body_guid": "0b2ae2ab6ce392e4092ff49dc8ea67e1",
+   "body_mtime": "2026-12-10 02:20",
+   "body_sha1_12": "b19cb939a14f",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d74-335e",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-UNDEAD-GUARD"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-7722",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-UNDEAD-GUARD"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7e-2323",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-UNDEAD-GUARD"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-bb22",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-UNDEAD-GUARD"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_DSM_Armed",
+   "prefab_guid": "a88e7631f95e35b4b817e2a36d23150f",
+   "in_world": true,
+   "role": "Krol Smierci (archetyp roboczy) - boss",
+   "tris": 197554,
+   "renderers": 4,
+   "bones": 65,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DSM",
+   "materials": 3,
+   "tex_max": 2048,
+   "parts": [
+    "DSM_Body",
+    "DSM_Cape",
+    "Blade_Steel",
+    "Blade_Steel_LOD1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereignM/Blade/SM_DSM_Blade_LOD1.fbx",
+   "body_guid": "1f478367d0011994b85a8cfaed59feb3",
+   "body_mtime": "2026-12-10 08:49",
+   "body_sha1_12": "202391578217",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_HERO_HEALER",
+   "prefab_guid": "643382d8045b9b94e902ad750f3d7db9",
+   "in_world": true,
+   "role": "Alda (healer) - world + portrait",
+   "tris": 80000,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-HEALER/SK_HERO_HEALER_Rig.fbx",
+   "body_guid": "bb24110e5d525ef4ab59c498bcca2e32",
+   "body_mtime": "2026-12-10 02:49",
+   "body_sha1_12": "c85018151daa",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d9f-1de7",
+     "utc": "2026-12-10T04:45",
+     "asset": "HERO-HEALER"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a25da0-0c7d",
+     "utc": "2026-12-10T04:55",
+     "asset": "HERO-HEALER"
+    },
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25da0-f34e",
+     "utc": "2026-12-10T05:00",
+     "asset": "HERO-HEALER"
+    },
+    {
+     "op": "qc",
+     "task": "01a25da0-f34e",
+     "utc": "2026-12-10T05:10",
+     "asset": "HERO-HEALER"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25da3-0582",
+     "utc": "2026-12-10T05:10",
+     "asset": "HERO-HEALER"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25da3-5f02",
+     "utc": "2026-12-10T05:11",
+     "asset": "HERO-HEALER"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_HERO_HUNTER",
+   "prefab_guid": "4382952ca27e0cc49ab8e8b770e1aeb9",
+   "in_world": true,
+   "role": "Sylwen (hunter) - world + portrait",
+   "tris": 80000,
+   "renderers": 1,
+   "bones": 26,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-HUNTER/SK_HERO_HUNTER_Rig.fbx",
+   "body_guid": "d53070bb423195c409c180af60f8ff4b",
+   "body_mtime": "2026-12-10 02:50",
+   "body_sha1_12": "edeb6faf2f97",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d9f-42f5",
+     "utc": "2026-12-10T04:45",
+     "asset": "HERO-HUNTER"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a25da0-8105",
+     "utc": "2026-12-10T04:55",
+     "asset": "HERO-HUNTER"
+    },
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25da1-518c",
+     "utc": "2026-12-10T05:00",
+     "asset": "HERO-HUNTER"
+    },
+    {
+     "op": "qc",
+     "task": "01a25da1-518c",
+     "utc": "2026-12-10T05:10",
+     "asset": "HERO-HUNTER"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25da3-4d62",
+     "utc": "2026-12-10T05:10",
+     "asset": "HERO-HUNTER"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25da3-7f89",
+     "utc": "2026-12-10T05:11",
+     "asset": "HERO-HUNTER"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_HERO_MAGE",
+   "prefab_guid": "cb8cbf8e8136ff84683bc8aad963fe7c",
+   "in_world": true,
+   "role": "Ilmar (mage) - world + portrait",
+   "tris": 80000,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-MAGE/SK_HERO_MAGE_Rig.fbx",
+   "body_guid": "d9a310a59e0546f4ebb307c4502b460e",
+   "body_mtime": "2026-12-10 02:50",
+   "body_sha1_12": "58d54fb1409d",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d9f-367b",
+     "utc": "2026-12-10T04:45",
+     "asset": "HERO-MAGE"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a25da0-2958",
+     "utc": "2026-12-10T04:55",
+     "asset": "HERO-MAGE"
+    },
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25da1-04c2",
+     "utc": "2026-12-10T05:00",
+     "asset": "HERO-MAGE"
+    },
+    {
+     "op": "qc",
+     "task": "01a25da1-04c2",
+     "utc": "2026-12-10T05:10",
+     "asset": "HERO-MAGE"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25da3-4ab2",
+     "utc": "2026-12-10T05:10",
+     "asset": "HERO-MAGE"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25da3-7497",
+     "utc": "2026-12-10T05:11",
+     "asset": "HERO-MAGE"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_HERO_ROGUE",
+   "prefab_guid": "36e722c5ed42e1b488013021383d1369",
+   "in_world": true,
+   "role": "Kesh (rogue) - world + portrait",
+   "tris": 82401,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-ROGUE/SK_HERO_ROGUE_Rig.fbx",
+   "body_guid": "96a76a1814c272c418a5e3e1aec1c264",
+   "body_mtime": "2026-12-10 02:51",
+   "body_sha1_12": "5d69aca76d4a",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d9f-2ae5",
+     "utc": "2026-12-10T04:45",
+     "asset": "HERO-ROGUE"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a25da0-19c4",
+     "utc": "2026-12-10T04:55",
+     "asset": "HERO-ROGUE"
+    },
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25da0-fc1e",
+     "utc": "2026-12-10T05:00",
+     "asset": "HERO-ROGUE"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25da3-c35d",
+     "utc": "2026-12-10T05:14",
+     "asset": "HERO-ROGUE"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25da4-0c26",
+     "utc": "2026-12-10T05:15",
+     "asset": "HERO-ROGUE"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_HERO_TANK_C_MOD",
+   "prefab_guid": "dce259e5355a40f41b5384536a0544e7",
+   "in_world": true,
+   "role": "Borin (tank) - world + portrait",
+   "tris": 172319,
+   "renderers": 18,
+   "bones": 69,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AOC_U09_HeroTank_SS",
+   "materials": 13,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh",
+    "SM_HERO_TANK_C_HELM",
+    "Mesh",
+    "SK_HERO_TANK_C_BEARD",
+    "SK_HERO_TANK_C_BODY",
+    "SK_HERO_TANK_C_BRACER_L",
+    "SK_HERO_TANK_C_BRACER_R",
+    "SK_HERO_TANK_C_CUIRASS",
+    "SK_HERO_TANK_C_FAULD",
+    "SK_HERO_TANK_C_GAUNTLET_L",
+    "SK_HERO_TANK_C_GAUNTLET_R",
+    "SK_HERO_TANK_C_GREAVE_L",
+    "SK_HERO_TANK_C_GREAVE_R",
+    "SK_HERO_TANK_C_HAIR",
+    "SK_HERO_TANK_C_PAULDRON_L",
+    "SK_HERO_TANK_C_PAULDRON_R",
+    "SK_HERO_TANK_C_SABATON_L",
+    "SK_HERO_TANK_C_SABATON_R"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Equipment/U09/ARM-KINGDOM_SHIELD/SM_ARM_KINGDOM_SHIELD.fbx",
+   "body_guid": "af2b8690cc6172842905f8428c1cb5d7",
+   "body_mtime": "2026-12-10 02:40",
+   "body_sha1_12": "bc6bdf7c31a8",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a2625b-1be4",
+     "utc": "2026-12-10T23:48",
+     "asset": "HERO-TANK-C-BODY"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a2625c-3889",
+     "utc": "2026-12-10T23:57",
+     "asset": "HERO-TANK-C-BODY"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a26263-f4f4",
+     "utc": "2026-12-10T23:57",
+     "asset": "HERO-TANK-C-BODY"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a26264-4fac",
+     "utc": "2026-12-10T23:57",
+     "asset": "HERO-TANK-C-BODY"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a2625b-2588",
+     "utc": "2026-12-10T23:48",
+     "asset": "HERO-TANK-C-BEARD"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a26281-9567",
+     "utc": "2026-12-11T00:30",
+     "asset": "HERO-TANK-C-BEARD"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a2625b-2eff",
+     "utc": "2026-12-10T23:48",
+     "asset": "HERO-TANK-C-CUIRASS"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a2625b-390c",
+     "utc": "2026-12-10T23:48",
+     "asset": "HERO-TANK-C-PAULDRON"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_Body_Dwarf",
+   "prefab_guid": "0b9c9dfba6b4ed140b6d8149532e894c",
+   "in_world": false,
+   "role": "",
+   "tris": 25958,
+   "renderers": 3,
+   "bones": 22,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 1,
+   "shape_names": [
+    "Face_Brute"
+   ],
+   "controller": "AC_DS_Humanoid_Test",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_Dwarf_LOD0",
+    "SK_Dwarf_LOD1",
+    "SK_Dwarf_LOD2"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Bodies/Dwarf/SK_Dwarf.fbx",
+   "body_guid": "59479d0ef3b94904cafe7ecdd74aa9e0",
+   "body_mtime": "2026-12-07 20:16",
+   "body_sha1_12": "ca3725916a69",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Body_HighElf",
+   "prefab_guid": "914fd68823ff61c44872308b561f43c6",
+   "in_world": false,
+   "role": "",
+   "tris": 21548,
+   "renderers": 3,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 1,
+   "shape_names": [
+    "Face_Brute"
+   ],
+   "controller": "AOC_HighElf",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HighElf_LOD0",
+    "SK_HighElf_LOD1",
+    "SK_HighElf_LOD2"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Bodies/OrcMale/SK_OrcMale.fbx",
+   "body_guid": "5244e5a2853609849816b3f5ef312b05",
+   "body_mtime": "2026-12-07 19:39",
+   "body_sha1_12": "b7057f5b7859",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Body_OrcFemale",
+   "prefab_guid": "b9f49a67fc60f7d419d74bfcb285b80d",
+   "in_world": false,
+   "role": "",
+   "tris": 24739,
+   "renderers": 3,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 1,
+   "shape_names": [
+    "Face_Brute"
+   ],
+   "controller": "AOC_OrcFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_OrcFemale_LOD0",
+    "SK_OrcFemale_LOD1",
+    "SK_OrcFemale_LOD2"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Bodies/OrcFemale/SK_OrcFemale.fbx",
+   "body_guid": "597c636d3197ce64691c4a7ff0e9cb37",
+   "body_mtime": "2026-12-07 20:02",
+   "body_sha1_12": "29ddb9840aaf",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Body_OrcMale",
+   "prefab_guid": "31af9012eee5ac243bfa5e4c773bb843",
+   "in_world": false,
+   "role": "",
+   "tris": 25700,
+   "renderers": 3,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 1,
+   "shape_names": [
+    "Face_Brute"
+   ],
+   "controller": "AC_DS_Humanoid_Test",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_OrcMale_LOD0",
+    "SK_OrcMale_LOD1",
+    "SK_OrcMale_LOD2"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Bodies/OrcMale/SK_OrcMale.fbx",
+   "body_guid": "5244e5a2853609849816b3f5ef312b05",
+   "body_mtime": "2026-12-07 19:39",
+   "body_sha1_12": "b7057f5b7859",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Body_Troll",
+   "prefab_guid": "4c723e32508a1e44297dd758c414f0a8",
+   "in_world": false,
+   "role": "",
+   "tris": 30132,
+   "renderers": 3,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 1,
+   "shape_names": [
+    "Face_Brute"
+   ],
+   "controller": "AOC_Troll",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_Troll_LOD0",
+    "SK_Troll_LOD1",
+    "SK_Troll_LOD2"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Bodies/Troll/SK_Troll.fbx",
+   "body_guid": "a65e8f4f54f63fb4e99968c3c44e10d6",
+   "body_mtime": "2026-12-07 20:08",
+   "body_sha1_12": "96e3f162a280",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Item_EQ-H2-CHEST-T1_OrcMale",
+   "prefab_guid": "b686f0d775198fe4fa61a39c3c9a62a2",
+   "in_world": false,
+   "role": "",
+   "tris": 4479,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SM_EQ-H2-CHEST-T1_OrcMale"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Equipment/EQ-H2-CHEST-T1/SM_EQ-H2-CHEST-T1_OrcMale.fbx",
+   "body_guid": "235c5d0a018a9d042b819fb465796aee",
+   "body_mtime": "2026-12-07 20:08",
+   "body_sha1_12": "620ed1725186",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Item_EQ-H2-CHEST_OrcMale",
+   "prefab_guid": "358279412b152684ea278e3cd4f4f0e3",
+   "in_world": false,
+   "role": "",
+   "tris": 5251,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SM_EQ-H2-CHEST_OrcMale"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Equipment/EQ-H2-CHEST/SM_EQ-H2-CHEST_OrcMale.fbx",
+   "body_guid": "5d076554fe40f1544a8b5878a0fa85aa",
+   "body_mtime": "2026-12-07 20:08",
+   "body_sha1_12": "27d47bdcb41c",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Item_EQ-H2-HELM_OrcMale",
+   "prefab_guid": "dfcc9f6ec7f3f944597645591ba3b9f3",
+   "in_world": false,
+   "role": "",
+   "tris": 3468,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "PF_Item_EQ-H2-HELM_OrcMale"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Equipment/EQ-H2-HELM/SM_EQ-H2-HELM_OrcMale.fbx",
+   "body_guid": "84defc9eeab101d4fae597a4493572f1",
+   "body_mtime": "2026-12-07 20:08",
+   "body_sha1_12": "1f6218677004",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Item_EQ-H2-SHOULDER_OrcMale",
+   "prefab_guid": "26e8d5f1cfa3931499d86ba98d06d3d7",
+   "in_world": false,
+   "role": "",
+   "tris": 720,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "PF_Item_EQ-H2-SHOULDER_OrcMale"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Equipment/EQ-H2-SHOULDER/SM_EQ-H2-SHOULDER_OrcMale.fbx",
+   "body_guid": "6178daee3f8c76b4a8bf48c404d90a8d",
+   "body_mtime": "2026-12-07 20:08",
+   "body_sha1_12": "3f5d5f76272e",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Item_EQ-H2-SHOULDER_OrcMale_R",
+   "prefab_guid": "dc5b37cdff51d4c4d876124d81754bb6",
+   "in_world": false,
+   "role": "",
+   "tris": 720,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "PF_Item_EQ-H2-SHOULDER_OrcMale_R"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Equipment/EQ-H2-SHOULDER/SM_EQ-H2-SHOULDER_OrcMale_R.fbx",
+   "body_guid": "15fe45cb738e1474c8a231afb00428ae",
+   "body_mtime": "2026-12-07 20:08",
+   "body_sha1_12": "0fad69685919",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Item_EQ-W1-AXE_OrcMale",
+   "prefab_guid": "7baf3af123b96e146891928df33c485d",
+   "in_world": false,
+   "role": "",
+   "tris": 2500,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "PF_Item_EQ-W1-AXE_OrcMale"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Equipment/EQ-W1-AXE/SM_EQ-W1-AXE_OrcMale.fbx",
+   "body_guid": "6023873cdc089ec41870b5bf3fac5ead",
+   "body_mtime": "2026-12-07 20:08",
+   "body_sha1_12": "91a3c68e444d",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Item_EQ-W1-SHIELD_OrcMale",
+   "prefab_guid": "694af633e699b2244936190b9ab98562",
+   "in_world": false,
+   "role": "",
+   "tris": 3000,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "PF_Item_EQ-W1-SHIELD_OrcMale"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Equipment/EQ-W1-SHIELD/SM_EQ-W1-SHIELD_OrcMale.fbx",
+   "body_guid": "f6a14d9482f4bc248afec4d64e0e84e6",
+   "body_mtime": "2026-12-07 20:08",
+   "body_sha1_12": "645e6a2b8018",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Part_OrcFemale_Hair_Mohawk",
+   "prefab_guid": "f1fe466480ea1f44f8da931286c68647",
+   "in_world": false,
+   "role": "",
+   "tris": 248,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 512,
+   "parts": [
+    "PF_Part_OrcFemale_Hair_Mohawk"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Parts/OrcFemale/SM_OrcFemale_Hair_Mohawk.fbx",
+   "body_guid": "13eddcb1407f8fc4c85e9c6cfa8599f1",
+   "body_mtime": "2026-12-07 20:03",
+   "body_sha1_12": "f800b808c82d",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Part_OrcFemale_Hair_Topknot",
+   "prefab_guid": "9892572f73203f84eb1b016ed7cf60de",
+   "in_world": false,
+   "role": "",
+   "tris": 928,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 512,
+   "parts": [
+    "PF_Part_OrcFemale_Hair_Topknot"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Parts/OrcFemale/SM_OrcFemale_Hair_Topknot.fbx",
+   "body_guid": "da0e1090b4f28434bad8f678fda8b25e",
+   "body_mtime": "2026-12-07 20:03",
+   "body_sha1_12": "af62d20c47dc",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Part_OrcMale_Beard_Braided",
+   "prefab_guid": "e6a58fce1b621a147a5483917c7302a8",
+   "in_world": false,
+   "role": "",
+   "tris": 808,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 512,
+   "parts": [
+    "PF_Part_OrcMale_Beard_Braided"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Parts/OrcMale/SM_OrcMale_Beard_Braided.fbx",
+   "body_guid": "fd964ce6b7287fc49a59efdac40442f0",
+   "body_mtime": "2026-12-07 19:11",
+   "body_sha1_12": "e19e133a74be",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Part_OrcMale_Beard_Short",
+   "prefab_guid": "4b47db3c6e736d44baf4d6f58ff8bd38",
+   "in_world": false,
+   "role": "",
+   "tris": 456,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 512,
+   "parts": [
+    "PF_Part_OrcMale_Beard_Short"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Parts/OrcMale/SM_OrcMale_Beard_Short.fbx",
+   "body_guid": "5a5bdde617ee01d4cb32646d9a088afe",
+   "body_mtime": "2026-12-07 19:11",
+   "body_sha1_12": "b5a4c5db1b66",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Part_OrcMale_Hair_Mohawk",
+   "prefab_guid": "a641b81f04b5c17429ba70527210c169",
+   "in_world": false,
+   "role": "",
+   "tris": 192,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 512,
+   "parts": [
+    "PF_Part_OrcMale_Hair_Mohawk"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Parts/OrcMale/SM_OrcMale_Hair_Mohawk.fbx",
+   "body_guid": "ffd84968763c6fa40aea42b6ab583aaa",
+   "body_mtime": "2026-12-07 19:11",
+   "body_sha1_12": "7e0fa4b89df1",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Part_OrcMale_Hair_Topknot",
+   "prefab_guid": "cd2408e333a27164384c957b3a3fb661",
+   "in_world": false,
+   "role": "",
+   "tris": 800,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 512,
+   "parts": [
+    "PF_Part_OrcMale_Hair_Topknot"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Parts/OrcMale/SM_OrcMale_Hair_Topknot.fbx",
+   "body_guid": "b058387ca0af8814c9c82fd6b86aa392",
+   "body_mtime": "2026-12-07 19:11",
+   "body_sha1_12": "79050981afe9",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Race_Human_Base",
+   "prefab_guid": "8ca087181aff86741a9f9e1fa0754a1d",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "Body"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Races/Human/SM_Race_Human_Base.fbx",
+   "body_guid": "bbbedea152ff18f44aca2dd4aac70f3a",
+   "body_mtime": "2026-12-07 17:19",
+   "body_sha1_12": "e21788bff90b",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Race_Orc_Base",
+   "prefab_guid": "25762881106557c49901708ecb3d517b",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Body"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Bodies/OrcFemale/SK_OrcFemale.fbx",
+   "body_guid": "597c636d3197ce64691c4a7ff0e9cb37",
+   "body_mtime": "2026-12-07 20:02",
+   "body_sha1_12": "29ddb9840aaf",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Race_Undead_Base",
+   "prefab_guid": "30440311f60d65e40862a3b3fee73833",
+   "in_world": false,
+   "role": "",
+   "tris": 29998,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "Body"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Races/Undead/SM_Race_Undead_Base.fbx",
+   "body_guid": "385ba68f6389fc247986f007faa8ceb1",
+   "body_mtime": "2026-12-07 17:20",
+   "body_sha1_12": "c95a073e8330",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_Race_Werewolf_Base",
+   "prefab_guid": "205d762b60575114397db55ba0ea724b",
+   "in_world": false,
+   "role": "",
+   "tris": 29998,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "Body"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Races/Werewolf/SM_Race_Werewolf_Base.fbx",
+   "body_guid": "ba4c95d7ac4a3914fbf943788ea95480",
+   "body_mtime": "2026-12-07 17:20",
+   "body_sha1_12": "db42b64c2f30",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_GnomeFemale",
+   "prefab_guid": "8a124c44c2176794e9b4b00d8ae319ef",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_GnomeFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_GnomeFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/GnomeFemale/SK_GnomeFemale.fbx",
+   "body_guid": "7a499568a6bc6a540ad4b0f46905f724",
+   "body_mtime": "2026-12-08 10:45",
+   "body_sha1_12": "c942d292c482",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_HumanFemale",
+   "prefab_guid": "c32e9ee34be0832409099484018e9b65",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_HumanFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HumanFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/HumanFemale/SK_HumanFemale.fbx",
+   "body_guid": "94c6ac8b2bf9b86458625bbb1fc3d35b",
+   "body_mtime": "2026-12-08 10:31",
+   "body_sha1_12": "76684360a59a",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_MinotaurFemale",
+   "prefab_guid": "2fa215ac16ea01b43907417e6636b681",
+   "in_world": false,
+   "role": "",
+   "tris": 29996,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_MinotaurFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_MinotaurFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/MinotaurFemale/SK_MinotaurFemale.fbx",
+   "body_guid": "5b27969b64417db4d8c31717add2d28b",
+   "body_mtime": "2026-12-08 08:57",
+   "body_sha1_12": "ebf6d88673d5",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_MinotaurMale",
+   "prefab_guid": "875fb6c6b7345e34cabc9eb656bf1b1c",
+   "in_world": false,
+   "role": "",
+   "tris": 31713,
+   "renderers": 2,
+   "bones": 26,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_MinotaurMale",
+   "materials": 2,
+   "tex_max": 2048,
+   "parts": [
+    "SK_TailBullfolk",
+    "SK_MinotaurMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/MinotaurMale/SK_MinotaurMale.fbx",
+   "body_guid": "b9d5b665273b4304099b5ad92974c9b5",
+   "body_mtime": "2026-12-08 08:51",
+   "body_sha1_12": "a4554c678692",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_OgreFemale",
+   "prefab_guid": "3ad45bdbe7773b6448e05414f3f3aefb",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_OgreFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_OgreFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/OgreFemale/SK_OgreFemale.fbx",
+   "body_guid": "2c3d103757d006f4189f36c353e60b28",
+   "body_mtime": "2026-12-08 09:57",
+   "body_sha1_12": "9f92e8ad2b79",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_OrcFemale",
+   "prefab_guid": "bd98a7c99604c774b82a3be993cdf037",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_OrcFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_OrcFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/OrcFemale/SK_OrcFemale.fbx",
+   "body_guid": "0abc087856b8e9f45a998e55e4401c72",
+   "body_mtime": "2026-12-08 10:33",
+   "body_sha1_12": "033065fdd393",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_OrcMaleAnim",
+   "prefab_guid": "bdfdded74b4fe7d44a3033d13fc4470a",
+   "in_world": false,
+   "role": "",
+   "tris": 30084,
+   "renderers": 3,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_OrcMaleAnim",
+   "materials": 3,
+   "tex_max": 1024,
+   "parts": [
+    "SK_Axe2H",
+    "SK_OrcMaleAnim_LOD0",
+    "SK_Sword1H"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/OrcMaleAnim/SK_OrcMaleAnim.fbx",
+   "body_guid": "de9d236ee879c494fb08f0e670ffde29",
+   "body_mtime": "2026-12-08 10:21",
+   "body_sha1_12": "1c64590bc3d9",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_TrollFemale",
+   "prefab_guid": "5591482a31d225f45bc138bb83ce3b0a",
+   "in_world": false,
+   "role": "",
+   "tris": 28580,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_TrollFemale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_TrollFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/TrollFemale/SK_TrollFemale.fbx",
+   "body_guid": "9dcc0519a4c065f409df843542a33c7f",
+   "body_mtime": "2026-12-08 08:46",
+   "body_sha1_12": "eb85e8f15b3e",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03F_WerewolfMale",
+   "prefab_guid": "91c405c2c689b374b98cafbb35dff197",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03F_WerewolfMale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_WerewolfMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/WerewolfMale/SK_WerewolfMale.fbx",
+   "body_guid": "63e1106716302b44eaf0ad831f3ed65f",
+   "body_mtime": "2026-12-08 09:37",
+   "body_sha1_12": "cb22c82d564c",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_DwarfFemale",
+   "prefab_guid": "20816ff6c79be6548b9dffa1476fb67f",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_DwarfFemale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_DwarfFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/SK_DwarfFemale.fbx",
+   "body_guid": "83238a46e5908b24198898b222e6f97b",
+   "body_mtime": "2026-12-08 00:33",
+   "body_sha1_12": "6dacbaab7d22",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_GnomeFemale",
+   "prefab_guid": "e0d35e64418cb6a46908f500b6a49d5f",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_GnomeFemale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_GnomeFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/SK_GnomeFemale.fbx",
+   "body_guid": "021c301bf75493c4b88207acc412fa4d",
+   "body_mtime": "2026-12-08 00:36",
+   "body_sha1_12": "db15a2a3f1ac",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_GnomeMale",
+   "prefab_guid": "2433504f73e10664990d954874416fed",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_GnomeMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_GnomeMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/SK_GnomeMale.fbx",
+   "body_guid": "8c9a2cafaa6f877438c3f4a6f71f170b",
+   "body_mtime": "2026-12-08 00:35",
+   "body_sha1_12": "662e9e076aab",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_HighElfMale",
+   "prefab_guid": "f2dc6a1da8312ae468c9cb0d73d101bb",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_HighElfMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_HighElfMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/SK_HighElfMale.fbx",
+   "body_guid": "555e549dbabb0a9418f1f674dcaaf982",
+   "body_mtime": "2026-12-08 00:34",
+   "body_sha1_12": "5f4fea632444",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_HumanFemale",
+   "prefab_guid": "a16773460a22d9e4aaf77f3a08813b3f",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_HumanFemale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_HumanFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/SK_HumanFemale.fbx",
+   "body_guid": "77a7e2ecaf6f8314f89b675b0ed8d553",
+   "body_mtime": "2026-12-08 00:32",
+   "body_sha1_12": "820e920042d2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_HumanMale",
+   "prefab_guid": "647d69b1f6159b848a5cd035b83a787a",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_HumanMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_HumanMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/SK_HumanMale.fbx",
+   "body_guid": "52004a99cb9db414e974a2693d8a159d",
+   "body_mtime": "2026-12-08 00:32",
+   "body_sha1_12": "e293a2a5e022",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_MinotaurFemale",
+   "prefab_guid": "85cc3b9f4d3495342a7d5c4ea87d2ad0",
+   "in_world": false,
+   "role": "",
+   "tris": 29998,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_MinotaurFemale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_MinotaurFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/SK_MinotaurFemale.fbx",
+   "body_guid": "215b68391792a96448177fdeaf078876",
+   "body_mtime": "2026-12-08 00:38",
+   "body_sha1_12": "29993f41f582",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_MinotaurMale",
+   "prefab_guid": "0cfba79c1f9bd5e478ae2de9ab67de04",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_MinotaurMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_MinotaurMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/SK_MinotaurMale.fbx",
+   "body_guid": "3274c28ccda0aa449b1384143f63009d",
+   "body_mtime": "2026-12-08 00:36",
+   "body_sha1_12": "b5d82c35afb8",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_OgreMale",
+   "prefab_guid": "3a5fbbe98b8d8394f81f65c8581efb79",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_OgreMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_OgreMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/SK_OgreMale.fbx",
+   "body_guid": "2dca3c324688d414e85eda1f39a9c2c4",
+   "body_mtime": "2026-12-08 00:36",
+   "body_sha1_12": "7f077880674e",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_OrcFemale",
+   "prefab_guid": "5d835e4e5a335404e86ae086fef3508b",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_OrcFemale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_OrcFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/SK_OrcFemale.fbx",
+   "body_guid": "66d4a71c1e87d22408f04b978649aabd",
+   "body_mtime": "2026-12-08 00:32",
+   "body_sha1_12": "b748868d50c3",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_TrollFemale",
+   "prefab_guid": "0d663d9c7d3250b42b0472995179cfbc",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_TrollFemale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_TrollFemale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/SK_TrollFemale.fbx",
+   "body_guid": "d970813424930ce45b9b0844e675ccbb",
+   "body_mtime": "2026-12-08 00:33",
+   "body_sha1_12": "564bb3c1a5b7",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_TrollMale",
+   "prefab_guid": "7a278ee9ba32bfb419116730fe4c87d1",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_TrollMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_TrollMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/SK_TrollMale.fbx",
+   "body_guid": "7215c3362f2640442838e2cd0a3ff1ef",
+   "body_mtime": "2026-12-08 00:33",
+   "body_sha1_12": "de23496acc96",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U03_WerewolfMale",
+   "prefab_guid": "4eb249ac1f8528b45abf23b9b5e4fbc5",
+   "in_world": false,
+   "role": "",
+   "tris": 30000,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 5,
+   "shape_names": [
+    "Face_JawWide",
+    "Face_BrowHeavy",
+    "Face_NoseBroad",
+    "Face_CheekGaunt",
+    "Face_ChinStrong"
+   ],
+   "controller": "AC_U03_WerewolfMale",
+   "materials": 1,
+   "tex_max": 1024,
+   "parts": [
+    "SK_WerewolfMale_LOD0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/SK_WerewolfMale.fbx",
+   "body_guid": "7c90dc91e0cf9a2479b6ee3cf135a344",
+   "body_mtime": "2026-12-08 00:35",
+   "body_sha1_12": "f14672f792a3",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_DS_Sword_v1",
+   "prefab_guid": "a95db3a4f5b3a4a4eb4ef44dc6ac8374",
+   "in_world": false,
+   "role": "",
+   "tris": 59992,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_DS_Sword_v1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SM_DS_Sword_v1.fbx",
+   "body_guid": "4bc5777eb42114b47817c7a8c9c777ff",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "cda3a62d927c",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_DeathSovereign_v0",
+   "prefab_guid": "d27f1dc2df9dc5e41993efa61ae03233",
+   "in_world": false,
+   "role": "",
+   "tris": 201522,
+   "renderers": 3,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 2,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_DeathSovereign_v0",
+    "Eye_R",
+    "Eye_L"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v0.fbx",
+   "body_guid": "d222b2c1acc1d7442a5d2597e4b30762",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "bdd85e0ae701",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_DeathSovereign_v1_Armed",
+   "prefab_guid": "03cce871006305e4eb38dd813ef42634",
+   "in_world": false,
+   "role": "",
+   "tris": 239908,
+   "renderers": 4,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 3,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_DeathSovereign_v1_Armed",
+    "Eye_R",
+    "Eye_L",
+    "PF_U08_DS_Sword_v1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v1_NoSword.fbx",
+   "body_guid": "a08e021e8efd4024dbfc1ce6d7e97ed6",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "3b254cb7c6d4",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_DeathSovereign_v1_NoSword",
+   "prefab_guid": "3912f00bf33146143bd579168428f456",
+   "in_world": false,
+   "role": "",
+   "tris": 179916,
+   "renderers": 3,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 2,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_DeathSovereign_v1_NoSword",
+    "Eye_R",
+    "Eye_L"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v1_NoSword.fbx",
+   "body_guid": "a08e021e8efd4024dbfc1ce6d7e97ed6",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "3b254cb7c6d4",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroGuard_v1",
+   "prefab_guid": "d7984f9e68b5bb444b98c0dc98b2330e",
+   "in_world": false,
+   "role": "",
+   "tris": 159964,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_HeroGuard_v1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Guard/SK_HeroGuard_v1.fbx",
+   "body_guid": "485f3632c80de7d4784039b1e82f93f5",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "2d9f4aac8a45",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroGuard_v1_Rig",
+   "prefab_guid": "ee40ecb4fc87a4d44b2a8ab1bec7622e",
+   "in_world": false,
+   "role": "",
+   "tris": 159964,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U03F_UndeadMale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HeroGuard"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Guard/SK_HeroGuard_v1_Rig.fbx",
+   "body_guid": "3b9e2df2eb7a74549a7598da8488bdd1",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "b7c38e33be92",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroHealer_v1",
+   "prefab_guid": "db108fb60744c2b4bb54e55b1b2e39ee",
+   "in_world": false,
+   "role": "",
+   "tris": 159980,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_HeroHealer_v1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Healer/SK_HeroHealer_v1.fbx",
+   "body_guid": "8d9a4f98f51fbab42b6922380e3fae31",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "d24cfea5d688",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroHunter_v1",
+   "prefab_guid": "dd7cc1faa6aaaed47ac22835443dab85",
+   "in_world": false,
+   "role": "",
+   "tris": 159984,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_HeroHunter_v1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Hunter/SK_HeroHunter_v1.fbx",
+   "body_guid": "a0ec0e792655c924b9ab91243ce099db",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "3ba6c0f5ee0f",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroMage_v1",
+   "prefab_guid": "65546ee26acb17b4baef3535ed0dbaa6",
+   "in_world": false,
+   "role": "",
+   "tris": 159988,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_HeroMage_v1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Mage/SK_HeroMage_v1.fbx",
+   "body_guid": "308ef2061a2870842824706b13cbb230",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "d05dc38da534",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroRogue_v1",
+   "prefab_guid": "6e4a78aab4d45704eadf6903957bb292",
+   "in_world": false,
+   "role": "",
+   "tris": 159990,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_HeroRogue_v1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Rogue/SK_HeroRogue_v1.fbx",
+   "body_guid": "e47609c13e8fcc048900dd7b51b0213c",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "f4a5b00c75ea",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U08_HeroTank_v1",
+   "prefab_guid": "537b1e5be1938ac4e9cf442c351dc5bd",
+   "in_world": false,
+   "role": "",
+   "tris": 159990,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_HeroTank_v1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Tank/SK_HeroTank_v1.fbx",
+   "body_guid": "9188e4539739a1145baf52b579d65bb4",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "21dd8fb8119c",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_CRE_GARGOYLE",
+   "prefab_guid": "d488933b9117aa24682c1765b01fd268",
+   "in_world": false,
+   "role": "",
+   "tris": 41673,
+   "renderers": 1,
+   "bones": 93,
+   "humanoid": true,
+   "jaw_mapped": true,
+   "eyes_mapped": true,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-GARGOYLE/SK_CRE_GARGOYLE_Rig.fbx",
+   "body_guid": "fecd6a3e8d1c09a4da65a980ea40f227",
+   "body_mtime": "2026-12-10 02:21",
+   "body_sha1_12": "7687c0a20517",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d74-4db0",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-GARGOYLE"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-84e8",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-GARGOYLE"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7e-25cb",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-GARGOYLE"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d86-6cee",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-GARGOYLE"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-e188",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-GARGOYLE"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_CRE_ICE_CONSTRUCT",
+   "prefab_guid": "0be98d5f7a2009f4ea921b6c5e04029d",
+   "in_world": false,
+   "role": "",
+   "tris": 41606,
+   "renderers": 1,
+   "bones": 58,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-ICE-CONSTRUCT/SK_CRE_ICE_CONSTRUCT_Rig.fbx",
+   "body_guid": "329da079c33b4364f9132517bcc65142",
+   "body_mtime": "2026-12-10 17:09",
+   "body_sha1_12": "6994d9ecba85",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d74-63cb",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-ICE-CONSTRUCT"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-952e",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-ICE-CONSTRUCT"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7e-284b",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-ICE-CONSTRUCT"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-c9bd",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-ICE-CONSTRUCT"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_CRE_STONE_CONSTRUCT",
+   "prefab_guid": "59d1549015d69dd4d898de7b011ea8f8",
+   "in_world": false,
+   "role": "",
+   "tris": 41547,
+   "renderers": 1,
+   "bones": 23,
+   "humanoid": true,
+   "jaw_mapped": true,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Creatures/CRE-STONE-CONSTRUCT/SK_CRE_STONE_CONSTRUCT_Rig.fbx",
+   "body_guid": "7838a122753d20542a9e5d1c7909b39d",
+   "body_mtime": "2026-12-10 02:25",
+   "body_sha1_12": "2ee4513ad4d7",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d74-70ea",
+     "utc": "2026-12-10T02:07",
+     "asset": "CRE-STONE-CONSTRUCT"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a25d79-9c80",
+     "utc": "2026-12-10T02:20",
+     "asset": "CRE-STONE-CONSTRUCT"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7e-29b0",
+     "utc": "2026-12-10T02:40",
+     "asset": "CRE-STONE-CONSTRUCT"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-cdfd",
+     "utc": "2026-12-10T02:55",
+     "asset": "CRE-STONE-CONSTRUCT"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_CRYPT_002",
+   "prefab_guid": "d8c004e6d5e26414fa348d7b754616fc",
+   "in_world": false,
+   "role": "",
+   "tris": 103275,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/CRYPT-002/SK_CRYPT_002_Rig.fbx",
+   "body_guid": "9f84bb76114931d44aceb734ef9c120e",
+   "body_mtime": "2026-12-10 02:19",
+   "body_sha1_12": "d7fb944a43e2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_CRYPT_003",
+   "prefab_guid": "d510a11994bd09044a2ae9db8c1fa767",
+   "in_world": false,
+   "role": "",
+   "tris": 103473,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/CRYPT-003/SK_CRYPT_003_Rig.fbx",
+   "body_guid": "6b46072345691e74bb184e238f7788dc",
+   "body_mtime": "2026-12-10 02:10",
+   "body_sha1_12": "094266ff6b18",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_CRYPT_004",
+   "prefab_guid": "0c23793e55294b248aa06356ec6fe05f",
+   "in_world": false,
+   "role": "",
+   "tris": 101703,
+   "renderers": 1,
+   "bones": 75,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": true,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/CRYPT-004/SK_CRYPT_004_Rig.fbx",
+   "body_guid": "f4b3eb6caca6cc046adba1b4c4f8321f",
+   "body_mtime": "2026-12-10 02:10",
+   "body_sha1_12": "6f8a958eb5ff",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_CRYPT_005",
+   "prefab_guid": "ad0bcc0c670f8eb478021d9f2819ea9e",
+   "in_world": false,
+   "role": "",
+   "tris": 100000,
+   "renderers": 1,
+   "bones": 23,
+   "humanoid": true,
+   "jaw_mapped": true,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/CRYPT-005/SK_CRYPT_005_Rig.fbx",
+   "body_guid": "8571a4e2cc6ce614f9cb447c8351492e",
+   "body_mtime": "2026-12-10 02:25",
+   "body_sha1_12": "fee823a6543f",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_CRYPT_006",
+   "prefab_guid": "9ff021886fb265745bb141feffa842d1",
+   "in_world": false,
+   "role": "",
+   "tris": 100000,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/CRYPT-006/SK_CRYPT_006_Rig.fbx",
+   "body_guid": "e0528904a20c3ca428f31e06b8458d82",
+   "body_mtime": "2026-12-10 02:19",
+   "body_sha1_12": "c4eb4b403ca1",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_CRYPT_007",
+   "prefab_guid": "d3414574be3033f42b8fdc2f45869957",
+   "in_world": false,
+   "role": "",
+   "tris": 100000,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/CRYPT-007/SK_CRYPT_007_Rig.fbx",
+   "body_guid": "cd19032fca7794d4db82f9029762f148",
+   "body_mtime": "2026-12-10 03:01",
+   "body_sha1_12": "38fa552260af",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DSM_ArmedBase",
+   "prefab_guid": "234d68eb0126ca141a54c2e5f1b64706",
+   "in_world": false,
+   "role": "",
+   "tris": 197554,
+   "renderers": 4,
+   "bones": 65,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DSM",
+   "materials": 3,
+   "tex_max": 2048,
+   "parts": [
+    "DSM_Body",
+    "DSM_Cape",
+    "Blade_Steel",
+    "Blade_Steel_LOD1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereignM/Blade/SM_DSM_Blade_LOD1.fbx",
+   "body_guid": "1f478367d0011994b85a8cfaed59feb3",
+   "body_mtime": "2026-12-10 08:49",
+   "body_sha1_12": "202391578217",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DSM_Blade",
+   "prefab_guid": "e4e20511246b45e41b7b51a3955f442a",
+   "in_world": false,
+   "role": "",
+   "tris": 33600,
+   "renderers": 2,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Blade_Steel",
+    "Blade_Steel_LOD1"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereignM/Blade/SM_DSM_Blade_LOD1.fbx",
+   "body_guid": "1f478367d0011994b85a8cfaed59feb3",
+   "body_mtime": "2026-12-10 08:49",
+   "body_sha1_12": "202391578217",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DSM_Body",
+   "prefab_guid": "da0346bca5ee48544894751171ae90e9",
+   "in_world": false,
+   "role": "",
+   "tris": 150000,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DS_V2",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereignM/SK_DSM_Body_Rig.fbx",
+   "body_guid": "01787acc230b42a47a14974972a64c1f",
+   "body_mtime": "2026-12-10 01:57",
+   "body_sha1_12": "c42eb1825b96",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DSM_Full",
+   "prefab_guid": "f79663441a825564db2cf0e95fe446b2",
+   "in_world": false,
+   "role": "",
+   "tris": 163954,
+   "renderers": 2,
+   "bones": 65,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DSM",
+   "materials": 2,
+   "tex_max": 2048,
+   "parts": [
+    "DSM_Body",
+    "DSM_Cape"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereignM/SK_DSM_Full_Rig.fbx",
+   "body_guid": "ef4062dec361759438247c311d109ed3",
+   "body_mtime": "2026-12-10 10:19",
+   "body_sha1_12": "d503e567c362",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DSN_v1_Armed",
+   "prefab_guid": "1bac6b0ad6ae4a344a44a03187837712",
+   "in_world": false,
+   "role": "",
+   "tris": 273130,
+   "renderers": 9,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DS_V2",
+   "materials": 9,
+   "tex_max": 2048,
+   "parts": [
+    "DSG_DarkSteel",
+    "DSG_Edge",
+    "DSG_Fuller",
+    "DSG_Ice",
+    "DSG_Rune",
+    "DSG_Silver",
+    "DSG_Steel",
+    "DSG_Wrap",
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/Greatsword/SM_DS_Greatsword_v2.fbx",
+   "body_guid": "3eb6f02c4a1faf0458cac7ed1ae31cf0",
+   "body_mtime": "2026-12-09 15:30",
+   "body_sha1_12": "b823154e90d2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DSN_v1_ArmedBase",
+   "prefab_guid": "08b23645a46307c428e91d4a04e60e4e",
+   "in_world": false,
+   "role": "",
+   "tris": 273130,
+   "renderers": 9,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DS_V2",
+   "materials": 9,
+   "tex_max": 2048,
+   "parts": [
+    "DSG_DarkSteel",
+    "DSG_Edge",
+    "DSG_Fuller",
+    "DSG_Ice",
+    "DSG_Rune",
+    "DSG_Silver",
+    "DSG_Steel",
+    "DSG_Wrap",
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/Greatsword/SM_DS_Greatsword_v2.fbx",
+   "body_guid": "3eb6f02c4a1faf0458cac7ed1ae31cf0",
+   "body_mtime": "2026-12-09 15:30",
+   "body_sha1_12": "b823154e90d2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DSN_v1_Body",
+   "prefab_guid": "0608e781b645bbe4b8d54b7ff0abd059",
+   "in_world": false,
+   "role": "",
+   "tris": 199978,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DS_V2",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereignN/SK_DSN_v1_Rig.fbx",
+   "body_guid": "804aa120ce2866f44b27d5cafe484f5a",
+   "body_mtime": "2026-12-09 23:24",
+   "body_sha1_12": "2c627b837eeb",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DS_Greatsword_v2",
+   "prefab_guid": "3b3b6d8f3d86699408708b8cc2de46d2",
+   "in_world": false,
+   "role": "",
+   "tris": 73152,
+   "renderers": 8,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 8,
+   "tex_max": 0,
+   "parts": [
+    "DSG_DarkSteel",
+    "DSG_Edge",
+    "DSG_Fuller",
+    "DSG_Ice",
+    "DSG_Rune",
+    "DSG_Silver",
+    "DSG_Steel",
+    "DSG_Wrap"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/Greatsword/SM_DS_Greatsword_v2.fbx",
+   "body_guid": "3eb6f02c4a1faf0458cac7ed1ae31cf0",
+   "body_mtime": "2026-12-09 15:30",
+   "body_sha1_12": "b823154e90d2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v1_Rig",
+   "prefab_guid": "6da956b0cf8a7ef46b4611c86eea2160",
+   "in_world": false,
+   "role": "",
+   "tris": 178380,
+   "renderers": 1,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U03F_UndeadMale",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v1_Rig.fbx",
+   "body_guid": "b91d13950a0017a45804b408acde11b5",
+   "body_mtime": "2026-12-09 15:11",
+   "body_sha1_12": "761d1b88a980",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v1_Rig_Armed",
+   "prefab_guid": "3518ecec8651b1248af449a342e2e574",
+   "in_world": false,
+   "role": "",
+   "tris": 239908,
+   "renderers": 4,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U03F_UndeadMale",
+   "materials": 3,
+   "tex_max": 2048,
+   "parts": [
+    "PF_U08_DS_Sword_v1",
+    "Eye_R",
+    "Eye_L",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v1_Rig.fbx",
+   "body_guid": "b91d13950a0017a45804b408acde11b5",
+   "body_mtime": "2026-12-09 15:11",
+   "body_sha1_12": "761d1b88a980",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v2",
+   "prefab_guid": "40df0c9adef7cf44bba9cdad14c6b276",
+   "in_world": false,
+   "role": "",
+   "tris": 256572,
+   "renderers": 12,
+   "bones": 57,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DeathSovereign",
+   "materials": 11,
+   "tex_max": 2048,
+   "parts": [
+    "DSG_DarkSteel",
+    "DSG_Edge",
+    "DSG_Fuller",
+    "DSG_Ice",
+    "DSG_Rune",
+    "DSG_Silver",
+    "DSG_Steel",
+    "DSG_Wrap",
+    "Eye_R",
+    "Eye_L",
+    "DS_Cape",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/Greatsword/SM_DS_Greatsword_v2.fbx",
+   "body_guid": "3eb6f02c4a1faf0458cac7ed1ae31cf0",
+   "body_mtime": "2026-12-09 15:30",
+   "body_sha1_12": "b823154e90d2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v2_Rig",
+   "prefab_guid": "c2e5f65f9af102f49a8e109c95631fa9",
+   "in_world": false,
+   "role": "",
+   "tris": 181884,
+   "renderers": 2,
+   "bones": 57,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DeathSovereign",
+   "materials": 2,
+   "tex_max": 2048,
+   "parts": [
+    "DS_Cape",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/UndeadMale/SK_UndeadMale.fbx",
+   "body_guid": "3bca7e5473c7b424eb722cf773580305",
+   "body_mtime": "2026-12-08 10:35",
+   "body_sha1_12": "54e235ad38c2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v3",
+   "prefab_guid": "924c0a3ab212c5b4e876ea915fb48e56",
+   "in_world": false,
+   "role": "",
+   "tris": 252189,
+   "renderers": 12,
+   "bones": 94,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DeathSovereign",
+   "materials": 11,
+   "tex_max": 2048,
+   "parts": [
+    "DSG_DarkSteel",
+    "DSG_Edge",
+    "DSG_Fuller",
+    "DSG_Ice",
+    "DSG_Rune",
+    "DSG_Silver",
+    "DSG_Steel",
+    "DSG_Wrap",
+    "Eye_R",
+    "Eye_L",
+    "DS_Cape",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v3_Rig.fbx",
+   "body_guid": "7c5445309eef1804d9afcbbdaa0024cc",
+   "body_mtime": "2026-12-09 19:32",
+   "body_sha1_12": "1cbace8e3198",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v3_Anim",
+   "prefab_guid": "b2dd924e9e8cd62499676384096e84d3",
+   "in_world": false,
+   "role": "",
+   "tris": 252189,
+   "renderers": 12,
+   "bones": 94,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DS_V2",
+   "materials": 11,
+   "tex_max": 2048,
+   "parts": [
+    "DSG_DarkSteel",
+    "DSG_Edge",
+    "DSG_Fuller",
+    "DSG_Ice",
+    "DSG_Rune",
+    "DSG_Silver",
+    "DSG_Steel",
+    "DSG_Wrap",
+    "Eye_R",
+    "Eye_L",
+    "DS_Cape",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v3_Rig.fbx",
+   "body_guid": "7c5445309eef1804d9afcbbdaa0024cc",
+   "body_mtime": "2026-12-09 19:32",
+   "body_sha1_12": "1cbace8e3198",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v3_ClothB",
+   "prefab_guid": "d8be5f3ee1a51764d9a6dce17acfd492",
+   "in_world": false,
+   "role": "",
+   "tris": 252189,
+   "renderers": 12,
+   "bones": 94,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DeathSovereign",
+   "materials": 11,
+   "tex_max": 2048,
+   "parts": [
+    "DSG_DarkSteel",
+    "DSG_Edge",
+    "DSG_Fuller",
+    "DSG_Ice",
+    "DSG_Rune",
+    "DSG_Silver",
+    "DSG_Steel",
+    "DSG_Wrap",
+    "Eye_R",
+    "Eye_L",
+    "DS_Cape",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v3_Rig.fbx",
+   "body_guid": "7c5445309eef1804d9afcbbdaa0024cc",
+   "body_mtime": "2026-12-09 19:32",
+   "body_sha1_12": "1cbace8e3198",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v3_Rig",
+   "prefab_guid": "17811b83c8f1cc348940e02e5d09357c",
+   "in_world": false,
+   "role": "",
+   "tris": 177501,
+   "renderers": 2,
+   "bones": 94,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DeathSovereign",
+   "materials": 2,
+   "tex_max": 2048,
+   "parts": [
+    "DS_Cape",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/UndeadMale/SK_UndeadMale.fbx",
+   "body_guid": "3bca7e5473c7b424eb722cf773580305",
+   "body_mtime": "2026-12-08 10:35",
+   "body_sha1_12": "54e235ad38c2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v4",
+   "prefab_guid": "49a1e9e52cd9a51429d074568396e484",
+   "in_world": false,
+   "role": "",
+   "tris": 228408,
+   "renderers": 12,
+   "bones": 94,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DeathSovereign",
+   "materials": 11,
+   "tex_max": 2048,
+   "parts": [
+    "DSG_DarkSteel",
+    "DSG_Edge",
+    "DSG_Fuller",
+    "DSG_Ice",
+    "DSG_Rune",
+    "DSG_Silver",
+    "DSG_Steel",
+    "DSG_Wrap",
+    "Eye_R",
+    "Eye_L",
+    "DS_Cape",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v4_Rig.fbx",
+   "body_guid": "793a45b096c8e0f448a553ad48d76592",
+   "body_mtime": "2026-12-09 21:17",
+   "body_sha1_12": "54ff51d10eb0",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v4_Anim",
+   "prefab_guid": "8e2d5a94f8bf2004084344a2ba57197e",
+   "in_world": false,
+   "role": "",
+   "tris": 228408,
+   "renderers": 12,
+   "bones": 94,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DS_V2",
+   "materials": 11,
+   "tex_max": 2048,
+   "parts": [
+    "DSG_DarkSteel",
+    "DSG_Edge",
+    "DSG_Fuller",
+    "DSG_Ice",
+    "DSG_Rune",
+    "DSG_Silver",
+    "DSG_Steel",
+    "DSG_Wrap",
+    "Eye_R",
+    "Eye_L",
+    "DS_Cape",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v4_Rig.fbx",
+   "body_guid": "793a45b096c8e0f448a553ad48d76592",
+   "body_mtime": "2026-12-09 21:17",
+   "body_sha1_12": "54ff51d10eb0",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v4_ClothB",
+   "prefab_guid": "d8d1a9dc929035144911849672fa7531",
+   "in_world": false,
+   "role": "",
+   "tris": 228408,
+   "renderers": 12,
+   "bones": 94,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DeathSovereign",
+   "materials": 11,
+   "tex_max": 2048,
+   "parts": [
+    "DSG_DarkSteel",
+    "DSG_Edge",
+    "DSG_Fuller",
+    "DSG_Ice",
+    "DSG_Rune",
+    "DSG_Silver",
+    "DSG_Steel",
+    "DSG_Wrap",
+    "Eye_R",
+    "Eye_L",
+    "DS_Cape",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v4_Rig.fbx",
+   "body_guid": "793a45b096c8e0f448a553ad48d76592",
+   "body_mtime": "2026-12-09 21:17",
+   "body_sha1_12": "54ff51d10eb0",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_DeathSovereign_v4_Rig",
+   "prefab_guid": "f62f7fbb34f4dba468a6fa4b41139732",
+   "in_world": false,
+   "role": "",
+   "tris": 153720,
+   "renderers": 2,
+   "bones": 94,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_DeathSovereign",
+   "materials": 2,
+   "tex_max": 2048,
+   "parts": [
+    "DS_Cape",
+    "SK_DeathSovereign_NoSword"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/U03F/UndeadMale/SK_UndeadMale.fbx",
+   "body_guid": "3bca7e5473c7b424eb722cf773580305",
+   "body_mtime": "2026-12-08 10:35",
+   "body_sha1_12": "54e235ad38c2",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_HELM_TANK",
+   "prefab_guid": "5856edb1088162d4290d60a140eb28e2",
+   "in_world": false,
+   "role": "",
+   "tris": 12000,
+   "renderers": 1,
+   "bones": 0,
+   "humanoid": false,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "SM_HERO_TANK_HELM"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B/SM_HERO_TANK_HELM.fbx",
+   "body_guid": "e517d957358eef246a54c9503daa5884",
+   "body_mtime": "2026-12-10 14:53",
+   "body_sha1_12": "dd7d824b1fe4",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_HERO_TANK",
+   "prefab_guid": "a271cb1884352bd4db68fc0ddca84a13",
+   "in_world": false,
+   "role": "",
+   "tris": 80000,
+   "renderers": 1,
+   "bones": 80,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK/SK_HERO_TANK_Rig.fbx",
+   "body_guid": "bb9397672e9a43b4997e37250dfec3a9",
+   "body_mtime": "2026-12-10 02:50",
+   "body_sha1_12": "83f7cfc790a6",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a25d9f-120d",
+     "utc": "2026-12-10T04:45",
+     "asset": "HERO-TANK"
+    },
+    {
+     "op": "qc",
+     "task": "01a25d9f-120d",
+     "utc": "2026-12-10T04:50",
+     "asset": "HERO-TANK"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a25d9f-b5e3",
+     "utc": "2026-12-10T04:50",
+     "asset": "HERO-TANK"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a25da0-7345",
+     "utc": "2026-12-10T04:55",
+     "asset": "HERO-TANK"
+    },
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25da1-493e",
+     "utc": "2026-12-10T05:00",
+     "asset": "HERO-TANK"
+    },
+    {
+     "op": "qc",
+     "task": "01a25da1-493e",
+     "utc": "2026-12-10T05:10",
+     "asset": "HERO-TANK"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25da3-4864",
+     "utc": "2026-12-10T05:10",
+     "asset": "HERO-TANK"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25da3-714e",
+     "utc": "2026-12-10T05:11",
+     "asset": "HERO-TANK"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_HERO_TANK_B",
+   "prefab_guid": "ca36edde8440ff04c9eef8f2df86af81",
+   "in_world": false,
+   "role": "",
+   "tris": 100000,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "Mesh_0"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B/SM_HERO_TANK_HELM.fbx",
+   "body_guid": "e517d957358eef246a54c9503daa5884",
+   "body_mtime": "2026-12-10 14:53",
+   "body_sha1_12": "dd7d824b1fe4",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a2602c-36c9",
+     "utc": "2026-12-10T13:37",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a2602c-448d",
+     "utc": "2026-12-10T13:37",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a2602d-19d2",
+     "utc": "2026-12-10T13:38",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a2602f-79ee",
+     "utc": "2026-12-10T13:40",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a26036-a7d7",
+     "utc": "2026-12-10T13:48",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a26038-c956",
+     "utc": "2026-12-10T13:51",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a261c4-1a83",
+     "utc": "2026-12-10T21:03",
+     "asset": "HERO-TANK-B-BASE"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a261c5-4fbb",
+     "utc": "2026-12-10T21:05",
+     "asset": "HERO-TANK-B-BASE"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_HERO_TANK_B_MOD",
+   "prefab_guid": "8d1572b91d328534ab539a2b29fcfe85",
+   "in_world": false,
+   "role": "",
+   "tris": 115614,
+   "renderers": 17,
+   "bones": 70,
+   "humanoid": true,
+   "jaw_mapped": true,
+   "eyes_mapped": true,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 2,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HERO_TANK_B_BEARD",
+    "SK_HERO_TANK_B_BELT_TASSETS",
+    "SK_HERO_TANK_B_BODY",
+    "SK_HERO_TANK_B_BRACER_L",
+    "SK_HERO_TANK_B_BRACER_R",
+    "SK_HERO_TANK_B_CUIRASS",
+    "SK_HERO_TANK_B_CUISSES",
+    "SK_HERO_TANK_B_GAUNTLET_L",
+    "SK_HERO_TANK_B_GAUNTLET_R",
+    "SK_HERO_TANK_B_GREAVE_L",
+    "SK_HERO_TANK_B_GREAVE_R",
+    "SK_HERO_TANK_B_MAIL_L",
+    "SK_HERO_TANK_B_MAIL_R",
+    "SK_HERO_TANK_B_PAULDRON_L",
+    "SK_HERO_TANK_B_PAULDRON_R",
+    "SK_HERO_TANK_B_SABATON_L",
+    "SK_HERO_TANK_B_SABATON_R"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/SK_HERO_TANK_B_MOD_Rig.fbx",
+   "body_guid": "5c77fe7bd04d4f24393e183ac8753d1c",
+   "body_mtime": "2026-12-10 23:13",
+   "body_sha1_12": "d2a96d1b95fd",
+   "meshy_tasks": [
+    {
+     "op": "image_to_image",
+     "task": "01a2602c-36c9",
+     "utc": "2026-12-10T13:37",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a2602c-448d",
+     "utc": "2026-12-10T13:37",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a2602d-19d2",
+     "utc": "2026-12-10T13:38",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a2602f-79ee",
+     "utc": "2026-12-10T13:40",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a26036-a7d7",
+     "utc": "2026-12-10T13:48",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a26038-c956",
+     "utc": "2026-12-10T13:51",
+     "asset": "HERO-TANK-B"
+    },
+    {
+     "op": "image_to_image",
+     "task": "01a261c4-1a83",
+     "utc": "2026-12-10T21:03",
+     "asset": "HERO-TANK-B-BASE"
+    },
+    {
+     "op": "image_to_3d",
+     "task": "01a261c5-4fbb",
+     "utc": "2026-12-10T21:05",
+     "asset": "HERO-TANK-B-BASE"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_BULLKIN",
+   "prefab_guid": "ae30355533bf47f4db4884d381b3b24f",
+   "in_world": false,
+   "role": "",
+   "tris": 103614,
+   "renderers": 1,
+   "bones": 34,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-BULLKIN/SK_LDR_BULLKIN_Rig.fbx",
+   "body_guid": "675e90de9cf62294ab17f6a8e9cfead5",
+   "body_mtime": "2026-12-10 02:19",
+   "body_sha1_12": "8d9c34f65d27",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6e-5708",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-BULLKIN"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d7c-358f",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-BULLKIN"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d86-569c",
+     "utc": "2026-12-10T02:55",
+     "asset": "LDR-BULLKIN"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_DWARF",
+   "prefab_guid": "44a84eb8b67a6d347905709917e2f969",
+   "in_world": false,
+   "role": "",
+   "tris": 103583,
+   "renderers": 1,
+   "bones": 41,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-DWARF/SK_LDR_DWARF_Rig.fbx",
+   "body_guid": "d2fc39270c78c754eb4de60810e6bdb3",
+   "body_mtime": "2026-12-10 17:08",
+   "body_sha1_12": "2bd4cd3ac82d",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6d-f6c2",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-DWARF"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d71-dcee",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-DWARF"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-3a44",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-DWARF"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-a9a4",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-DWARF"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_GNOME",
+   "prefab_guid": "0541e5b058324504fb894448c33e12f5",
+   "in_world": false,
+   "role": "",
+   "tris": 103459,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-GNOME/SK_LDR_GNOME_Rig.fbx",
+   "body_guid": "04f4d05c18148394ba3b71cc4e7ef633",
+   "body_mtime": "2026-12-10 02:08",
+   "body_sha1_12": "b588e9b0ce95",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6e-10c5",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-GNOME"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d71-de10",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-GNOME"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-3be9",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-GNOME"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-af33",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-GNOME"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_GOBLIN",
+   "prefab_guid": "f0dca3aec6bd8994f932760262afc12d",
+   "in_world": false,
+   "role": "",
+   "tris": 103096,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-GOBLIN/SK_LDR_GOBLIN_Rig.fbx",
+   "body_guid": "64af00f1c06b4df43a63439514ffaed4",
+   "body_mtime": "2026-12-10 02:09",
+   "body_sha1_12": "04642ab60dc9",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6e-b61e",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-GOBLIN"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d71-e2a6",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-GOBLIN"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-4010",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-GOBLIN"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-c3e9",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-GOBLIN"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_HELF",
+   "prefab_guid": "0e7ab874e9425034790c359bdca4e0de",
+   "in_world": false,
+   "role": "",
+   "tris": 102709,
+   "renderers": 1,
+   "bones": 40,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-HELF/SK_LDR_HELF_Rig.fbx",
+   "body_guid": "34c15cd17186a964bacb621a1ac3f15f",
+   "body_mtime": "2026-12-10 02:08",
+   "body_sha1_12": "2688667e83e0",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6e-2190",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-HELF"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d71-df28",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-HELF"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-3d03",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-HELF"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-b487",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-HELF"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_HUMAN",
+   "prefab_guid": "c42c1f62c1d76ef4b819c16e0a3b2c07",
+   "in_world": false,
+   "role": "",
+   "tris": 103256,
+   "renderers": 1,
+   "bones": 34,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-HUMAN/SK_LDR_HUMAN_Rig.fbx",
+   "body_guid": "8b37d6fd097f0d445ba227ee36888d6b",
+   "body_mtime": "2026-12-10 02:08",
+   "body_sha1_12": "629509932ac5",
+   "meshy_tasks": [
+    {
+     "op": "image_to_3d",
+     "task": "01a25d69-2fb6",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-HUMAN"
+    },
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d69-3e99",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-HUMAN"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d71-db62",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-HUMAN"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-391d",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-HUMAN"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-786e",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-HUMAN"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_OGRE",
+   "prefab_guid": "1054372db95434d439a5e810466daa73",
+   "in_world": false,
+   "role": "",
+   "tris": 103597,
+   "renderers": 1,
+   "bones": 70,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": true,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-OGRE/SK_LDR_OGRE_Rig.fbx",
+   "body_guid": "303d47f55f02cc646bf2f53e3e0ac627",
+   "body_mtime": "2026-12-10 17:09",
+   "body_sha1_12": "0d54a28b43d3",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6e-c65a",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-OGRE"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d72-0026",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-OGRE"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-5770",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-OGRE"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-e9a5",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-OGRE"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_ORC",
+   "prefab_guid": "a5ea0c84273029743891f8fb98795a82",
+   "in_world": false,
+   "role": "",
+   "tris": 103659,
+   "renderers": 1,
+   "bones": 40,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-ORC/SK_LDR_ORC_Rig.fbx",
+   "body_guid": "42ff104264ad7da4fa75738d2c0aad24",
+   "body_mtime": "2026-12-10 02:09",
+   "body_sha1_12": "828688a6b98e",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6e-32ff",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-ORC"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d71-e04c",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-ORC"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-3e0e",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-ORC"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-b88f",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-ORC"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_TROLL",
+   "prefab_guid": "e2cc77adb5ab7df47b6c47d99ce6e85c",
+   "in_world": false,
+   "role": "",
+   "tris": 103143,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-TROLL/SK_LDR_TROLL_Rig.fbx",
+   "body_guid": "419786467dd02ac4887f13a98ad86ef4",
+   "body_mtime": "2026-12-10 02:09",
+   "body_sha1_12": "4244de97fb3b",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6e-47ac",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-TROLL"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d71-e178",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-TROLL"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-3f0c",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-TROLL"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-be05",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-TROLL"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_UNDEAD",
+   "prefab_guid": "ec887c6a750592841bf18eb8bf8f32a2",
+   "in_world": false,
+   "role": "",
+   "tris": 101480,
+   "renderers": 1,
+   "bones": 28,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-UNDEAD/SK_LDR_UNDEAD_Rig.fbx",
+   "body_guid": "ef2e1358310fc62408dcb73f8e088183",
+   "body_mtime": "2026-12-10 02:10",
+   "body_sha1_12": "038707d8ea23",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6e-e9c4",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-UNDEAD"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d72-038d",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-UNDEAD"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-59be",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-UNDEAD"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-f25c",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-UNDEAD"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_WELF",
+   "prefab_guid": "5473e31c6052ea8439b5a3aafbb3ab50",
+   "in_world": false,
+   "role": "",
+   "tris": 102424,
+   "renderers": 1,
+   "bones": 52,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-WELF/SK_LDR_WELF_Rig.fbx",
+   "body_guid": "0d9467293034a814685df0a4e716704e",
+   "body_mtime": "2026-12-10 02:09",
+   "body_sha1_12": "0a68965c7782",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6e-d899",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-WELF"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d72-01f8",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-WELF"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-5886",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-WELF"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-edd2",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-WELF"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_LDR_WEREWOLF",
+   "prefab_guid": "b7b67e881c12ea447a75e16bf6d05304",
+   "in_world": false,
+   "role": "",
+   "tris": 103272,
+   "renderers": 1,
+   "bones": 28,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_Hero_Shared",
+   "materials": 1,
+   "tex_max": 2048,
+   "parts": [
+    "output_unwrapped"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Leaders/LDR-WEREWOLF/SK_LDR_WEREWOLF_Rig.fbx",
+   "body_guid": "02212b7b6f4bfc843b8818e29b4e628c",
+   "body_mtime": "2026-12-10 02:10",
+   "body_sha1_12": "b32ebaed09bf",
+   "meshy_tasks": [
+    {
+     "op": "multi_image_to_3d",
+     "task": "01a25d6e-f97d",
+     "utc": "2026-12-10T01:55",
+     "asset": "LDR-WEREWOLF"
+    },
+    {
+     "op": "remesh_model",
+     "task": "01a25d72-04f1",
+     "utc": "2026-12-10T02:01",
+     "asset": "LDR-WEREWOLF"
+    },
+    {
+     "op": "check_rigging",
+     "task": "01a25d7c-5b11",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-WEREWOLF"
+    },
+    {
+     "op": "rig_model",
+     "task": "01a25d7c-f702",
+     "utc": "2026-12-10T02:30",
+     "asset": "LDR-WEREWOLF"
+    }
+   ]
+  },
+  {
+   "prefab": "PF_U09_QG_Mage",
+   "prefab_guid": "2e88adf12e4a8b545bdbd8c9980512a2",
+   "in_world": false,
+   "role": "",
+   "tris": 161948,
+   "renderers": 2,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_QG_Mage",
+   "materials": 3,
+   "tex_max": 2048,
+   "parts": [
+    "SK_HeroMage",
+    "SM_STAFF_ORRERY"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Equipment/U07/STAFF_ORRERY/SM_STAFF_ORRERY.fbx",
+   "body_guid": "bec55071b1ebb2843adf3d96ea0d2928",
+   "body_mtime": "2026-12-08 22:24",
+   "body_sha1_12": "fc1567e24af1",
+   "meshy_tasks": []
+  },
+  {
+   "prefab": "PF_U09_QG_Warrior",
+   "prefab_guid": "c379947e99fb79046af657e2828040ed",
+   "in_world": false,
+   "role": "",
+   "tris": 163700,
+   "renderers": 3,
+   "bones": 22,
+   "humanoid": true,
+   "jaw_mapped": false,
+   "eyes_mapped": false,
+   "blendshapes": 0,
+   "shape_names": [],
+   "controller": "AC_U09_QG_Warrior",
+   "materials": 3,
+   "tex_max": 2048,
+   "parts": [
+    "SM_SHIELD_DAWN",
+    "SK_HeroTank",
+    "SM_SWORD_WARDEN"
+   ],
+   "body_source": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Tank/SK_HeroTank_v1_Rig.fbx",
+   "body_guid": "0dee73d736e2b2a4bbc19beff9e70038",
+   "body_mtime": "2026-12-09 13:20",
+   "body_sha1_12": "2146e2024227",
+   "meshy_tasks": []
+  }
+ ]
+}
