@@ -15,7 +15,7 @@ UI-04     CLA PARTIAL           Obserwacja 5 bohaterów  [U09-CP032]
 UI-06     CLA PARTIAL           System motywów i ikon  [U09-CP030]
 COM-01    CLA PARTIAL           Kontrakty zdarzeń walki  [U09-CP026,U09-CP027]
 COM-03    CLA PARTIAL           Threat i role  [U09-CP031,U09-CP032]
-COM-04    CLA PARTIAL           Mechaniki bossów jako dane  [U09-CP027,U09-CP032]
+COM-04    CLA PARTIAL           Mechaniki bossów jako dane  [U09-CP032,U09-CP035]
 SIM-01    CLA PARTIAL           Tożsamość trwała bohatera  [U09-CP028]
 SIM-02    CLA PARTIAL           Model klas/spec i statystyk  [U09-CP027]
 SIM-03    CLA PARTIAL           Dane przedmiotów i BiS  [U09-CP027,U09-CP028]
@@ -58,6 +58,7 @@ AUD-02    CLA ART_REVIEW        Talking head V1  [U09-CP030]
 - PD-006 [SIM-10] Ryzyko i koszt pojmania/uwięzienia/korupcji bohaterów.
 - PD-007 [AUD-02, AUD-03] Głosy bossa i bohaterów użyte w Talking Head są placeholderami do odsłuchu; wybór profilu głosu należy do właściciela.
 - PD-009 [COM-07, ECO-02] Reguły parzystości poziomu uproszczonego (Rozpłatanie łotrzyka 0,04 zmierzone na arenie, okno uniku 0,45 s, powrót walczących wręcz po ucieczce) usuwają rozbieżność Heroic Króla Śmierci (uproszczony/szczegółowy 10%/43% → 43%/43%, 120 sparowanych seedów), ale zasada ekonomii Władcy (zrównoważony > pasywny) przestaje obowiązywać na 8 światach (2366 < 2525 dusz), bo ekonomia była strojona na zbyt surowym uproszczonym Heroic. Do wyboru: A) włączyć reguły i przestroić ekonomię (nowy dowód na 8 światach), B) pozostawić model CP032 i rozbieżność Heroic jako znaną różnicę modeli. Domyślnie: B (przełącznik wyłączony).
+- PD-010 [COM-04] Wybór wyglądu Pancerza wiary: A = półprzezroczysta złota osłona (CP032, krycie 0,12, zasłania model), B = pieczęć na ziemi i smugi światła (model odsłonięty), C = trzy krążące tarcze i pierścień. Domyślnie A do decyzji; możliwy MIX (zapisać składniki). ACCEPT_ART tylko po wyborze właściciela i porównaniu w silniku.
 
 ## Otwarte problemy
 - ISS-001 P1 [UI-01] Stary HUD (EncounterView.OnGUI) i FantasyHud mogą działać równocześnie; panele zasłaniają pole walki.

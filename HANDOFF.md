@@ -50,6 +50,14 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP035 · TELEGRAFY, PANCERZ WIARY A/B/C, WŁÓCZNIA (16.12.2026, Claude, faza C)
+- **Telegrafy:** `EncounterView.OutlineMesh` – kontur 0,16 m na promieniu (stożki z bokami), puls w ostatnich 25% castu; `EncounterView.telegraphOutline=false` = CP032. Kolor przez `MaterialPropertyBlock` tworzony leniwie (statyczny inicjalizator łamał EncounterView w Play Mode – test `CombatViewTypesInitialise`).
+- **Pancerz wiary:** `CombatVfx.wardStyle` A (CP032) / B (pieczęć + smugi) / C (tarcze + pierścień), domyślnie A – **PD-010 otwarta, nie wybierać**. Materiał na osłonę, światło jako dziecko (wcześniej przesuwało osłonę do (0,1.2,0)). `PreviewWard` do dowodów.
+- **Włócznia:** `SfxCue.delay`; trafienie po `SfxDirectorCore.SpearFlight` = 0,45 s (VFX używa tej samej stałej). Test `TheBoneSpearHitSoundsWhenTheProjectileLands`.
+- **Dowody:** `tools/unity/u09/U09Cp035Vfx.cs` (Play → Arm(dir) → Status; zamraża walkę przy telegrafie ≥ 80%) + `tools/report/vfx_boards.py <dir> reports/U09/review/cp035`. Po nagraniach: `StopPlay.Run`, a po wyjściu z Play `StopPlay.Save` (inaczej timeScale 0 trafia do TimeManager).
+- **Testy:** test-unity PASS – EditMode 182/182, PlayMode 7/7, konsola 0. **Commit:** 4b2e7eb. **Koszt:** ≈ 13,29 PLN, API 0, Meshy 0.
+- **Następne:** CP036 – kamera (drużyna przy krawędzi kadru), HUD A/B/C (PD-003 bez zatwierdzania), typografia.
+
 ## CP034 · MIKS WALKI V2, AUDYT DŹWIĘKU, NAGRANIE A/B (16.12.2026, Claude, faza B)
 - **Audyt (CP032):** `tools/audio/sfx_mix_audit.py <rec> <out.json> [--timeline] [--duck]` – z osi czasu dźwięków granych przez grę: gęstość, polifonia, powtórzenia, szczyt/RMS (mono 24 kHz, bez ważenia K), energia kategorii, czytelność sygnałów kluczowych (energia 400 ms vs reszta). CP032: 17/19 zamaskowanych, zamachy+trafienia 64% energii, +5 dBFS przed limiterem (identyczne pliki w jednym ticku).
 - **Miks V2 (`SfxDirectorCore`, domyślnie ON, `SfxDirector.mixV2=false` = CP032):** trymy kategorii, duck −8 dB pod ostrzeżeniem / −6 dB pod głosem (atak 30 ms, puszczenie 250 ms, także na grających źródłach), ten sam klucz ≤ 2× w 30 ms (drugi +25 ms, `PlayDelayed`). Telegraf → `sfx.telegraph.warn` (kontrakt v1.1) z `Fallback` → `cast.shadow`. Liczniki: requested, droppedGap/Voices/Coincident, stolen, missing. CPU 0,015 ms/klatkę. Kontrakt §7.3a = tabela priorytetów.

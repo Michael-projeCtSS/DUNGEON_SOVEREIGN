@@ -450,17 +450,23 @@
    "checkpoints": [
     "U09-CP026",
     "U09-CP027",
-    "U09-CP032"
+    "U09-CP032",
+    "U09-CP035"
    ],
    "commits": [
     "1239128",
     "4ea0ca6",
-    "461229c"
+    "461229c",
+    "4b2e7eb"
    ],
-   "evidence": [],
+   "evidence": [
+    "reports/U09/review/cp035/CP035_TELEGRAPH_OUTLINE_BEFORE_AFTER.jpg",
+    "reports/U09/review/cp035/CP035_FAITH_WARD_VARIANTS_ABC.jpg",
+    "reports/U09/data/test-unity-cp035.json"
+   ],
    "blockers": [],
-   "updated": "2026-12-15",
-   "note": "Casty bossa w szale nieprzerywalne; priorytety castów (raise_fallen/ritual 3, volley 2)."
+   "updated": "2026-12-16",
+   "note": "Telegrafy: ostry kontur 0,16 m pulsujący w ostatnich 25% castu; Pancerz wiary A/B/C do wyboru (PD-010); trafienie włóczni zsynchronizowane z lotem (0,45 s); dowody z zamrożonej klatki prawdziwej walki"
   },
   "CF-05": {
    "status": "PLANNED",

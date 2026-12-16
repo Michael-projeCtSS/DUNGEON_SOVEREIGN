@@ -1676,5 +1676,19 @@
   "title": "CP034 · Król Śmierci 1× – poprawiona AI, VFX w walce",
   "note": "[Claude] 187 s, głos bez SFX (licencja); porażka po szale",
   "cp": "CP034"
+ },
+ {
+  "file": "reports/U09/review/cp035/CP035_TELEGRAPH_OUTLINE_BEFORE_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "CP035 · Telegraf Nowej śmierci przed/po",
+  "note": "[Claude] ta sama klatka i kamera",
+  "cp": "CP035"
+ },
+ {
+  "file": "reports/U09/review/cp035/CP035_FAITH_WARD_VARIANTS_ABC.jpg",
+  "cat": "concepts",
+  "title": "CP035 · Pancerz wiary A / B / C",
+  "note": "[Claude] do wyboru przez właściciela (PD-010)",
+  "cp": "CP035"
  }
 ]

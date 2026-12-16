@@ -93,6 +93,16 @@
    "by": "Game Director / właściciel",
    "ref": "U09-CP033; reports/U09/data/parity_diag_cp033_parity_{false,true}.json; CombatTuning.simplifiedParity",
    "text": "Reguły parzystości poziomu uproszczonego (Rozpłatanie łotrzyka 0,04 zmierzone na arenie, okno uniku 0,45 s, powrót walczących wręcz po ucieczce) usuwają rozbieżność Heroic Króla Śmierci (uproszczony/szczegółowy 10%/43% → 43%/43%, 120 sparowanych seedów), ale zasada ekonomii Władcy (zrównoważony > pasywny) przestaje obowiązywać na 8 światach (2366 < 2525 dusz), bo ekonomia była strojona na zbyt surowym uproszczonym Heroic. Do wyboru: A) włączyć reguły i przestroić ekonomię (nowy dowód na 8 światach), B) pozostawić model CP032 i rozbieżność Heroic jako znaną różnicę modeli. Domyślnie: B (przełącznik wyłączony)."
+  },
+  {
+   "id": "PD-010",
+   "nodes": [
+    "COM-04"
+   ],
+   "status": "OPEN",
+   "by": "właściciel",
+   "ref": "U09-CP035; reports/U09/review/cp035/CP035_FAITH_WARD_VARIANTS_ABC.jpg; CombatVfx.wardStyle",
+   "text": "Wybór wyglądu Pancerza wiary: A = półprzezroczysta złota osłona (CP032, krycie 0,12, zasłania model), B = pieczęć na ziemi i smugi światła (model odsłonięty), C = trzy krążące tarcze i pierścień. Domyślnie A do decyzji; możliwy MIX (zapisać składniki). ACCEPT_ART tylko po wyborze właściciela i porównaniu w silniku."
   }
  ]
 }

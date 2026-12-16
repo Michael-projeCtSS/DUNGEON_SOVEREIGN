@@ -1,0 +1,166 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP035",
+ "generated_utc": "2026-12-16T09:03:03+00:00",
+ "title": "Czytelne telegrafy, Pancerz wiary w trzech wariantach do wyboru, trafienie włóczni po locie pocisku",
+ "date": "2026-12-16",
+ "goal": "U09-CP035 (faza C dyrektywy GD): wizualny feedback walki – Faith Ward A/B/C (bez wyboru za właściciela), Kościana włócznia, telegrafy, przed/po tą samą kamerą.",
+ "sections": [
+  "overview",
+  "content",
+  "improvements",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 182/182 · PlayMode 7/7",
+ "cp_cost_pln": 13.29,
+ "commits": [
+  {
+   "hash": "4b2e7eb",
+   "subject": "U09 checkpoint 35 (VFX): telegraph outlines, Faith Ward variants A/B/C for the owner's choice, bone spear hit synced with its flight"
+  },
+  {
+   "hash": "ee256ea",
+   "subject": "U09 CP034: report data (latest CP034 - combat mix V2, A/B audit of one recorded fight, voice-only 1x video; Mr. Mak tab U09-CP034 under CLAUDE; graph AUD-07 with evidence; test-unity 180/7/0; mix audits, recording data; costs; handoff)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP035",
+  "previous": "CP034",
+  "date": "2026-12-16",
+  "title": "Czytelne telegrafy, Pancerz wiary w trzech wariantach do wyboru, trafienie włóczni po locie pocisku",
+  "goal": "U09-CP035 (faza C dyrektywy GD): wizualny feedback walki – Faith Ward A/B/C (bez wyboru za właściciela), Kościana włócznia, telegrafy, przed/po tą samą kamerą.",
+  "highlights": [
+   "[Claude] Telegrafy obszarowe: ostry kontur 0,16 m na promieniu (stożki z oboma bokami), pulsuje w ostatnich 25% castu. Przed/po z tej samej zamrożonej klatki prawdziwej walki (Nowa śmierci w 85% castu, promień 8,5 m).",
+   "[Claude] Pancerz wiary w trzech wariantach na tej samej klatce i kamerze: A – złota osłona z CP032 (zasłania model), B – pieczęć na ziemi ze smugami światła (model odsłonięty), C – trzy krążące tarcze z pierścieniem. Domyślnie A; wybór należy do właściciela (PD-010).",
+   "[Claude] Kościana włócznia: dźwięk trafienia czeka 0,45 s na dolot pocisku (ta sama stała co VFX) zamiast grać razem z rzutem.",
+   "[Claude] Dowody ujawniły i naprawiły dwa błędy przed publikacją: światło osłony przesuwało cały efekt do środka świata (osłona niewidoczna przy tanku) i inicjalizator statyczny psuł EncounterView w Play Mode (nowy test łapie takie przypadki)."
+  ],
+  "done": [
+   "[Claude] EncounterView: OutlineMesh, telegraphOutline, kolor przez MaterialPropertyBlock (tworzony przy pierwszym użyciu)",
+   "[Claude] CombatVfx: WardStyle A/B/C, BuildWard/PoseWard/PreviewWard, materiał na osłonę, światło jako obiekt potomny, Annulus, pieczęć",
+   "[Claude] SfxCue.delay + kolejka opóźnionych dźwięków w SfxDirector; SfxDirectorCore.SpearFlight",
+   "[Claude] Testy U09CombatFeedbackTests (2); narzędzia U09Cp035Vfx (zamrożona klatka), tools/report/vfx_boards.py; StopPlay rozdzielony na Run/Save",
+   "[Claude] Graf: COM-04 PARTIAL + dowody; decyzja PD-010"
+  ],
+  "new_media": [
+   "CP035_TELEGRAPH_OUTLINE_BEFORE_AFTER.jpg – telegraf Nowej przed/po, ta sama klatka",
+   "CP035_FAITH_WARD_VARIANTS_ABC.jpg – Pancerz wiary A/B/C na tanku, ta sama klatka"
+  ],
+  "fixed": [
+   "Miękka, słabo widoczna krawędź telegrafów",
+   "Trafienie włóczni słyszalne przed dolotem pocisku",
+   "Wspólny materiał osłon (zanikanie jednej zmieniało wszystkie)",
+   "Zapis zamrożonego timeScale 0 do ProjectSettings przy wyjściu z Play Mode"
+  ],
+  "temporary": [
+   "Wariant A pozostaje domyślny do decyzji PD-010",
+   "Wypełnienie Nowej (krycie 0,38 + 0,22) mocno barwi bohaterów w środku – do oceny razem z wyborem wariantu"
+  ],
+  "new_problems": [
+   "Tank przy prawej krawędzi kadru w momencie Nowej (kamera – CP036)",
+   "Synchronizacja trafienia włóczni sprawdzona testem, nie nagraniem (włócznia pada tylko przy odciąganiu bossa)"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "PD-010: wariant Pancerza wiary A / B / C (lub MIX)",
+   "Otwarte: PD-009, odsłuch V1/V2 miksu (CP034), PD-007, rotacja klucza Meshy, licencja SFX, PD-003 HUD"
+  ],
+  "next": [
+   "[Claude] CP036: kamera (drużyna przy krawędzi kadru w 120 s i przy Nowej), HUD A/B/C dla PD-003 bez zatwierdzania, typografia, UX",
+   "[Grok] bez zmian (telegraph.warn, warianty, R03 włóczni)",
+   "[Codex] bez zmian"
+  ],
+  "cost_note": "CP035 ≈ 13,29 PLN hipotetycznej wartości tokenów Claude (3155,89 − 3142,60); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3155,89 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 182/182 (+2 U09CombatFeedbackTests), PlayMode 7/7, konsola 0. Przechwycenie w Play Mode: walka z Królem Śmierci zatrzymana w 43,2 s.",
+  "gameplay": [],
+  "content": [
+   {
+    "title": "[Claude] Pancerz wiary – warianty A / B / C",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Ta sama klatka prawdziwej walki, ta sama kamera, 1,2 s z 5 s działania. Wybór i ACCEPT_ART należą do właściciela (PD-010).",
+    "images": [
+     "reports/U09/review/cp035/CP035_FAITH_WARD_VARIANTS_ABC.jpg"
+    ]
+   }
+  ],
+  "improvements": [
+   {
+    "title": "[Claude] Telegraf Nowej śmierci – przed / po",
+    "status": "TECHNICAL PASS",
+    "desc": "Ostry kontur na promieniu 8,5 m, pulsujący w końcówce castu; ta sama klatka i kamera.",
+    "images": [
+     "reports/U09/review/cp035/CP035_TELEGRAPH_OUTLINE_BEFORE_AFTER.jpg"
+    ]
+   }
+  ],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Widok: Architect/View/EncounterView.cs (OutlineMesh), CombatVfx.cs (WardStyle, PreviewWard)",
+   "Audio: SfxDirectorCore.cs (SfxCue.delay, SpearFlight), SfxDirector.cs (kolejka)",
+   "Testy: Tests/EditMode/U09CombatFeedbackTests.cs",
+   "Dowody: tools/unity/u09/U09Cp035Vfx.cs, tools/report/vfx_boards.py, reports/U09/data/cp035_vfx_frame.json"
+  ],
+  "branch": "main",
+  "commits": [
+   "4b2e7eb"
+  ],
+  "current_task": {
+   "title": "Wizualny feedback walki (faza C)",
+   "state": "IN PROGRESS",
+   "nodes": [
+    "COM-04"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "ART REVIEW REQUIRED",
+  "changed": [
+   "Kontur telegrafów",
+   "Pancerz wiary A/B/C (domyślnie A)",
+   "Dźwięk trafienia włóczni po locie"
+  ],
+  "coordination": "Bez nowych zleceń; aktualne REQUESTS_CP033 i kontrakt audio §7.3a. Nie dotykałem drzew Codexa i Groka."
+ }
+}
