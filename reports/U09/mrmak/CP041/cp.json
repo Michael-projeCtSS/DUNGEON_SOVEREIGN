@@ -1,0 +1,150 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP041",
+ "generated_utc": "2026-12-16T14:36:16+00:00",
+ "title": "ISS-006 rozwiązany: świat i symulacja liczą walkę tak samo – Król Śmierci za pierwszym razem w świecie 18/20, w symulacji 165/200",
+ "date": "2026-12-16",
+ "goal": "U09-CP041 (OPERATION U09 FINALIZATION): parzystość świat/symulacja, przyczyna przegranej pierwszej próby z Królem Śmierci.",
+ "sections": [
+  "overview",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 189/189 · PlayMode 7/7",
+ "cp_cost_pln": 33.2,
+ "commits": [
+  {
+   "hash": "b733069",
+   "subject": "U09 checkpoint 41 (ISS-006): world vs simulation parity - one experience, boss and Lord rule for both paths"
+  },
+  {
+   "hash": "4f8d82e",
+   "subject": "U09 CP040: report data (latest CP040 - RC review, RC TECHNICAL PASS with open decisions, U09 left open; Mr. Mak tab U09-CP040 under CLAUDE; area maturity from evidence; test-unity 187/7/0; RESUME_CLAUDE.md; session costs; handoff)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP041",
+  "previous": "CP040",
+  "date": "2026-12-16",
+  "title": "ISS-006 rozwiązany: świat i symulacja liczą walkę tak samo – Król Śmierci za pierwszym razem w świecie 18/20, w symulacji 165/200",
+  "goal": "U09-CP041 (OPERATION U09 FINALIZATION): parzystość świat/symulacja, przyczyna przegranej pierwszej próby z Królem Śmierci.",
+  "highlights": [
+   "[Claude] Przyczyna znaleziona: dwie reguły doświadczenia. Świat dawał za zwykłą grupę mobów 120 XP, symulacja 240 XP – drużyna w świecie przychodziła do Króla poziom niżej (10 zamiast 11). Trzy porażki w świecie (CP034, CP038, CP039) to ten sam stały seed sceny 26, nie niezależne próby.",
+   "[Claude] Dowód determinizmu: 60 walk z Królem w świecie Unity powtórzonych bez grafiki daje identyczny wynik i czas (±0,05 s). Klatki, deltaTime, timeScale i animacje nie wpływają na walkę; arena ze sceny vs otwarta – różnica w granicach szumu.",
+   "[Claude] Naprawa: jedna reguła dla świata i symulacji, z wartością, na której oparto zatwierdzony balans. Boss nie osłabiony. Świat 18/20 zwycięstw za pierwszym razem, symulacja 165/200; ekonomia Władcy na 8 światach i Mythic+4 bez zmian.",
+   "[Claude] Potwierdzenie w grze 1×: seed 26, który wcześniej przegrywał 5/5, wygrywa z Królem za pierwszym razem w 157 s; wyprawa ukończona w 6,7 min, konsola czysta.",
+   "[Claude] Do decyzji GD: PD-011 – czy zwykłe grupy mają dawać mniej XP (Król ok. 50%, wymaga przestrojenia ekonomii i M+)."
+  ],
+  "done": [
+   "[Claude] Macierz czynników 200 seedów (U09ParityAudit)",
+   "[Claude] Sparowane próby w świecie 40 + 20 seedów z dokładną powtórką (U09WorldParity)",
+   "[Claude] ExpeditionRunner.Tier/IsBoss/AutoLord – jedna reguła dla świata i symulacji",
+   "[Claude] Ekonomia 4/8/12 światów, M+ przed/po, przebieg 1×",
+   "[Claude] +2 testy, test ekonomii na 8 światach",
+   "[Claude] PD-011, uzupełnienie PD-009, ISS-006 zamknięty"
+  ],
+  "new_media": [
+   "CP041_PARITY_WORLD_SIM.jpg – czynniki, próby w świecie, determinizm, kluczowe momenty, balans przed/po"
+  ],
+  "fixed": [
+   "ISS-006 (P1): Król Śmierci świat vs symulacja – przyczyna i naprawa z dowodem"
+  ],
+  "temporary": [
+   "Wartość XP zwykłej grupy (2) do potwierdzenia przez GD – PD-011"
+  ],
+  "new_problems": [],
+  "regressions": [],
+  "owner_decisions": [
+   "PD-011: XP zwykłej grupy mobów – A (domyślnie) poziom 2: balans bez zmian, Król ok. 83%; B poziom 1: Król ok. 50%, przestrojenie ekonomii i M+",
+   "PD-009 uzupełnione o arenę symulacji (uzasadnione uproszczenie)",
+   "Pozostałe otwarte: PD-003, PD-004, PD-005, PD-006, PD-007, PD-009, PD-010"
+  ],
+  "next": [
+   "[Claude] CP042: przycięcia klatek w buildzie (ISS-007) – profiler, 1080p i 1440p",
+   "[Claude] CP043: Plac i Schody, płaszczyzna z mostu",
+   "[Codex] pakiet CF-04 (CP044 BLOCKED do czasu dostawy)"
+  ],
+  "cost_note": "CP041 ≈ 33,21 PLN hipotetycznej wartości tokenów Claude (3262,09 − 3228,88); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3262,09 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "test-unity PASS: kompilacja, EditMode 189/189, PlayMode 7/7, konsola 0. Przebieg 1× w świecie: Cleared, konsola 0/0/0.",
+  "gameplay": [
+   {
+    "title": "[Claude] Król Śmierci: świat a symulacja",
+    "status": "TECHNICAL PASS",
+    "desc": "Przyczyna, determinizm 60/60, naprawa jednej reguły, balans przed/po, potwierdzenie 1×.",
+    "images": [
+     "reports/U09/review/cp041/CP041_PARITY_WORLD_SIM.jpg"
+    ]
+   }
+  ],
+  "content": [],
+  "improvements": [],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Kod: ExpeditionRunner.IsBoss/Tier/AutoLord (PartyExpedition.cs), PartyRunner.Fight, EncounterView.LordPolicy",
+   "Sondy: tools/unity/u09/U09ParityAudit.cs, U09WorldParity.cs",
+   "Dane: reports/U09/data/parity_cp041.json, playthrough_cp041.json; dokument docs/production/PARITY_CP041.md"
+  ],
+  "branch": "main",
+  "commits": [
+   "b733069"
+  ],
+  "current_task": {
+   "title": "ISS-006 parzystość świat/symulacja",
+   "state": "COMPLETE",
+   "nodes": [
+    "COM-07"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "NOT RUN",
+  "changed": [
+   "Doświadczenie za zwykłą grupę w świecie: 120 → 240 XP (jak w zatwierdzonym balansie)",
+   "Jedna polityka woli Władcy dla świata i symulacji"
+  ],
+  "coordination": "Codex: brak nowego pakietu (CF CP004); Grok: AUDIO-CP035 099be27 bez zmian."
+ }
+}

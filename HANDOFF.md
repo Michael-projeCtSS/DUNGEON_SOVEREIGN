@@ -50,6 +50,12 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP041 · PARZYSTOŚĆ ŚWIAT/SYMULACJA – ISS-006 (16.12.2026, Claude, OPERATION U09 FINALIZATION)
+- **Przyczyna:** XP zwykłej grupy: świat 1 (120), `ExpeditionRunner` 2 (240) → poziom 10 vs 11 przy Królu. „0/3” = stały seed sceny 26.
+- **Naprawa:** `ExpeditionRunner.IsBoss/Tier/AutoLord` używane przez runner, `PartyRunner` i `EncounterView`; wartość skalibrowana (2). Świat 18/20, symulacja 165/200, 1× seed 26 zwycięstwo 157 s. Ekonomia 8 światów i M+4 bez zmian. Wariant XP 1 = **PD-011** (otwarte).
+- **Narzędzia:** `U09ParityAudit.Matrix(seeds, base)`; `U09WorldParity` (Play → Arm(dir, "seedy", timeScale) → Status; zapis przy onFightStart, powtórki R1/R2/R3).
+- **Testy:** 189/7/0; test ekonomii na 8 światach. **Commit:** b733069. **Dane:** `parity_cp041.json`, `docs/production/PARITY_CP041.md`. **Koszt:** ≈ 33,21 PLN, API 0, Meshy 0.
+
 ## CP040 · PRZEGLĄD RC (16.12.2026, Claude) – U09 OTWARTY
 - `docs/production/RC_REVIEW_CP040.md`: werdykt RC TECHNICAL PASS z otwartymi decyzjami; P0 brak; rozliczenie dyrektywy CP033–CP040; warunki zamknięcia U09 dla GD (§4). Testy RC 187/7/0. **Commit:** 73cc7c7.
 - **Sesja CP033–CP040 (16.12.2026, Claude):** 8 checkpointów opublikowanych (U09-CP033…CP040 w zakładce CLAUDE). Koszt sesji ≈ 162,62 PLN hipotetycznej wartości tokenów (3228,88 − 3066,26), API 0 PLN, Meshy 0; kumulatywnie 3228,88 PLN. Klucz Meshy: rotacja NIEPOTWIERDZONA. Wznowienie: `RESUME_CLAUDE.md`.

@@ -1,12 +1,12 @@
 {
- "generated_utc": "2026-12-16T10:50:06+00:00",
+ "generated_utc": "2026-12-16T14:36:16+00:00",
  "sprint": "U09",
- "checkpoint": "CP040",
+ "checkpoint": "CP041",
  "kpis": {
   "Sprint": "U09 · w toku",
-  "Checkpoint": "CP040",
-  "Testy": "EditMode 187/187 · PlayMode 7/7",
-  "Koszt projektu (hipotetyczny)": "3 228.88 PLN",
+  "Checkpoint": "CP041",
+  "Testy": "EditMode 189/189 · PlayMode 7/7",
+  "Koszt projektu (hipotetyczny)": "3 262.09 PLN",
   "Faktyczny koszt API": "0.00 PLN",
   "Meshy · saldo kredytów": 270,
   "Modele w bibliotece": 38

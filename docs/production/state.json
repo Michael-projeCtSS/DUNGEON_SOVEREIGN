@@ -663,13 +663,15 @@
     "U09-CP028",
     "U09-CP031",
     "U09-CP032",
-    "U09-CP033"
+    "U09-CP033",
+    "U09-CP041"
    ],
    "commits": [
     "0982572",
     "cc5c6e9",
     "461229c",
-    "545715a"
+    "545715a",
+    "b733069"
    ],
    "evidence": [
     "reports/U09/data/balance_matrix_cp028.json",
@@ -683,11 +685,14 @@
     "reports/U09/data/parity_diag_cp033_parity_true.json",
     "reports/U09/review/cp033/CP033_PARITY_DEATH_KING.jpg",
     "reports/U09/data/king_sample_cp039.txt",
-    "docs/production/RC_P0_P3_CP039.md"
+    "docs/production/RC_P0_P3_CP039.md",
+    "reports/U09/data/parity_cp041.json",
+    "docs/production/PARITY_CP041.md",
+    "reports/U09/data/playthrough_cp041.json"
    ],
    "blockers": [],
    "updated": "2026-12-16",
-   "note": "Parzystość Króla Śmierci zdiagnozowana (sparowane seedy); reguły kandydackie za CombatTuning.simplifiedParity (OFF) do decyzji PD-009 - konflikt z zasadą ekonomii; M23 = Mythic ilvl 23"
+   "note": "CP041 ISS-006: jedna reguła XP/boss/Władca dla świata i symulacji (wartość skalibrowana); świat 18/20, symulacja 165/200, determinizm 60/60; balans bez zmian; PD-011 otwarte."
   },
   "COM-08": {
    "status": "PARTIAL",

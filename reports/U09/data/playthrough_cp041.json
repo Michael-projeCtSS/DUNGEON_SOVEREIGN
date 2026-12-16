@@ -1,0 +1,21 @@
+{
+ "speed": 1, "real_s": 403.4, "outcome": "Cleared", "runner_elapsed_s": 413.4, "gc_max_mb": 121.3,
+ "console": {"errors": 0, "exceptions": 0, "warnings": 0, "first": []},
+ "fights": [
+  {"name": "Straż Wielkiej Hali", "outcome": "Victory", "sim_s": 14.0, "real_s": 14.0, "party_dead": 0, "lord_events": 0},
+  {"name": "Krąg nekromanty", "outcome": "Victory", "sim_s": 13.9, "real_s": 13.9, "party_dead": 0, "lord_events": 0},
+  {"name": "Pan Kości", "outcome": "Victory", "sim_s": 72.4, "real_s": 72.4, "party_dead": 0, "lord_events": 6},
+  {"name": "Król Śmierci", "outcome": "Victory", "sim_s": 157.1, "real_s": 157.1, "party_dead": 0, "lord_events": 0}
+ ],
+ "rooms": [
+  {"room": "Brama nekropolii", "seconds": 8.8, "frames": 1791, "ft_avg_ms": 3.79, "ft_p95_ms": 5.06, "ft_p99_ms": 6.41, "ft_max_ms": 12.6},
+  {"room": "Wielka Hala", "seconds": 36.8, "frames": 9025, "ft_avg_ms": 4.08, "ft_p95_ms": 5.56, "ft_p99_ms": 8.36, "ft_max_ms": 20.1},
+  {"room": "Ossuarium", "seconds": 31.8, "frames": 7875, "ft_avg_ms": 4.04, "ft_p95_ms": 5.34, "ft_p99_ms": 10.51, "ft_max_ms": 20.7},
+  {"room": "Schody w głąb", "seconds": 2.9, "frames": 672, "ft_avg_ms": 4.26, "ft_p95_ms": 5.71, "ft_p99_ms": 7.12, "ft_max_ms": 16.5},
+  {"room": "Most nad otchłanią", "seconds": 42.2, "frames": 10709, "ft_avg_ms": 3.94, "ft_p95_ms": 5.22, "ft_p99_ms": 6.78, "ft_max_ms": 14.6},
+  {"room": "Przedsionek krypty", "seconds": 8.3, "frames": 2104, "ft_avg_ms": 3.94, "ft_p95_ms": 5.19, "ft_p99_ms": 5.96, "ft_max_ms": 11.9},
+  {"room": "Sanktuarium pieczęci", "seconds": 12.2, "frames": 2786, "ft_avg_ms": 4.37, "ft_p95_ms": 6.12, "ft_p99_ms": 11.38, "ft_max_ms": 20.1},
+  {"room": "Krypta Pana Kości", "seconds": 83.3, "frames": 18588, "ft_avg_ms": 4.48, "ft_p95_ms": 5.83, "ft_p99_ms": 9.82, "ft_max_ms": 24.1},
+  {"room": "Sala Tronowa", "seconds": 177.1, "frames": 38151, "ft_avg_ms": 4.64, "ft_p95_ms": 6.49, "ft_p99_ms": 13.14, "ft_max_ms": 92.6}
+ ]
+}

@@ -1732,5 +1732,12 @@
   "title": "CP040 · Przegląd kandydata do wydania",
   "note": "[Claude] RC TECHNICAL PASS z otwartymi decyzjami",
   "cp": "CP040"
+ },
+ {
+  "file": "reports/U09/review/cp041/CP041_PARITY_WORLD_SIM.jpg",
+  "cat": "gameplay",
+  "title": "CP041 · Król Śmierci: świat a symulacja",
+  "note": "[Claude] przyczyna, determinizm 60/60, naprawa, balans bez zmian",
+  "cp": "CP041"
  }
 ]

@@ -22,7 +22,7 @@ SIM-02    CLA PARTIAL           Model klas/spec i statystyk  [U09-CP027]
 SIM-03    CLA PARTIAL           Dane przedmiotów i BiS  [U09-CP027,U09-CP028]
 SIM-04    CLA PARTIAL           Formowanie drużyn  [U09-CP028]
 COM-05    CLA PARTIAL           Taktyka przestrzenna V2  [U09-CP031,U09-CP033]
-COM-07    CLA PARTIAL           Budżet trudności N/H/M  [U09-CP032,U09-CP033]
+COM-07    CLA PARTIAL           Budżet trudności N/H/M  [U09-CP033,U09-CP041]
 COM-08    CLA PARTIAL           Mythic+ overlay  [U09-CP031,U09-CP033]
 SIM-05    CLA PARTIAL           Popyt na wyprawy  [U09-CP028]
 SIM-06    CLA PARTIAL           Gildie i relacje  [U09-CP028]
@@ -58,8 +58,9 @@ AUD-02    CLA ART_REVIEW        Talking head V1  [U09-CP030]
 - PD-005 [COM-11] Koszt, cooldown i kwalifikacja bezpośredniej kontroli bossa.
 - PD-006 [SIM-10] Ryzyko i koszt pojmania/uwięzienia/korupcji bohaterów.
 - PD-007 [AUD-02, AUD-03] Głosy bossa i bohaterów użyte w Talking Head są placeholderami do odsłuchu; wybór profilu głosu należy do właściciela.
-- PD-009 [COM-07, ECO-02] Reguły parzystości poziomu uproszczonego (Rozpłatanie łotrzyka 0,04 zmierzone na arenie, okno uniku 0,45 s, powrót walczących wręcz po ucieczce) usuwają rozbieżność Heroic Króla Śmierci (uproszczony/szczegółowy 10%/43% → 43%/43%, 120 sparowanych seedów), ale zasada ekonomii Władcy (zrównoważony > pasywny) przestaje obowiązywać na 8 światach (2366 < 2525 dusz), bo ekonomia była strojona na zbyt surowym uproszczonym Heroic. Do wyboru: A) włączyć reguły i przestroić ekonomię (nowy dowód na 8 światach), B) pozostawić model CP032 i rozbieżność Heroic jako znaną różnicę modeli. Domyślnie: B (przełącznik wyłączony).
+- PD-009 [COM-07, ECO-02] Reguły parzystości poziomu uproszczonego (Rozpłatanie łotrzyka 0,04 zmierzone na arenie, okno uniku 0,45 s, powrót walczących wręcz po ucieczce) usuwają rozbieżność Heroic Króla Śmierci (uproszczony/szczegółowy 10%/43% → 43%/43%, 120 sparowanych seedów), ale zasada ekonomii Władcy (zrównoważony > pasywny) przestaje obowiązywać na 8 światach (2366 < 2525 dusz), bo ekonomia była strojona na zbyt surowym uproszczonym Heroic. Do wyboru: A) włączyć reguły i przestroić ekonomię (nowy dowód na 8 światach), B) pozostawić model CP032 i rozbieżność Heroic jako znaną różnicę modeli. Domyślnie: B (przełącznik wyłączony). CP041 (uzupełnienie, bez zmiany znaczenia): symulacja bez grafiki używa otwartej areny zamiast geometrii sali; przy tych samych regułach świat 25/40 vs otwarta arena 20/40 zwycięstw z Królem za pierwszym razem (różnica w granicach szumu), kluczowe momenty walki zgodne – uzasadnione uproszczenie modelu.
 - PD-010 [COM-04] Wybór wyglądu Pancerza wiary: A = półprzezroczysta złota osłona (CP032, krycie 0,12, zasłania model), B = pieczęć na ziemi i smugi światła (model odsłonięty), C = trzy krążące tarcze i pierścień. Domyślnie A do decyzji; możliwy MIX (zapisać składniki). ACCEPT_ART tylko po wyborze właściciela i porównaniu w silniku.
+- PD-011 [COM-07, ECO-02] Doświadczenie za zwykłą grupę mobów (ISS-006). Świat dawał poziom 1 (120 XP), symulacja żywego świata poziom 2 (240 XP) – drużyna świata przychodziła do Króla Śmierci poziom niżej (10 vs 11). CP041 ujednolica obie ścieżki na regule skalibrowanej (2): zatwierdzony balans CP028–CP033 bez zmian (ekonomia 8 światów 3287 > 2649 dusz, M+4 identyczne), Król za pierwszym razem ok. 83% w symulacji. Alternatywa B) poziom 1 w obu ścieżkach: Król ok. 50%, cała wyprawa 179/200, M+4 tyrania 91% → 66% (skill 0,6), margines ekonomii zrównoważony/pasywny +24% → +2–12% – wymaga przestrojenia. Domyślnie A (poziom 2).
 
 ## Otwarte problemy
 - ISS-001 P1 [UI-01] Stary HUD (EncounterView.OnGUI) i FantasyHud mogą działać równocześnie; panele zasłaniają pole walki.

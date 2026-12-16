@@ -1,6 +1,6 @@
 {
  "schema": "ds.costs.v1",
- "generated_utc": "2026-12-16T10:49:20+00:00",
+ "generated_utc": "2026-12-16T14:35:48+00:00",
  "definitions": {
   "total_tokens": "input_uncached + cache_write_5m + cache_write_1h + cache_read + output (reasoning is inside output)",
   "hypothetical": "value of the logged tokens at public list API prices; NOT money paid",
@@ -494,22 +494,22 @@
    "sprint": "U09",
    "agent": "claude-code",
    "model": "claude-opus-5-5",
-   "requests": 5495,
+   "requests": 5585,
    "sessions": 3,
-   "input_uncached": 11220,
+   "input_uncached": 11402,
    "cache_write_5m": 0,
-   "cache_write_1h": 16478867,
-   "cache_read": 1291741811,
-   "output": 5607817,
-   "of_which_reasoning": 1682147,
-   "total_tokens": 1313839715,
+   "cache_write_1h": 16806784,
+   "cache_read": 1309300549,
+   "output": 5699424,
+   "of_which_reasoning": 1708180,
+   "total_tokens": 1331818159,
    "web_searches": 0,
-   "hypothetical_usd": 502.38,
-   "hypothetical_pln": 2068.58,
-   "cumulative_project_pln": 3228.88,
+   "hypothetical_usd": 510.35,
+   "hypothetical_pln": 2101.78,
+   "cumulative_project_pln": 3262.09,
    "unpriced_requests": 0,
    "first_utc": "2026-12-09T09:40:00+00:00",
-   "last_utc": "2026-12-16T10:49:12+00:00"
+   "last_utc": "2026-12-16T14:35:27+00:00"
   },
   {
    "sprint": "U09",
@@ -527,7 +527,7 @@
    "web_searches": 0,
    "hypothetical_usd": 0.0,
    "hypothetical_pln": 0.0,
-   "cumulative_project_pln": 3228.88,
+   "cumulative_project_pln": 3262.09,
    "unpriced_requests": 936,
    "first_utc": "2026-12-14T14:44:42+00:00",
    "last_utc": "2026-12-16T08:21:17+00:00"
@@ -549,11 +549,11 @@
   "U06": 46.42,
   "U07": 118.56,
   "U08": 171.91,
-  "U09": 2068.6
+  "U09": 2101.8
  },
- "total_hypothetical_pln": 3228.88,
+ "total_hypothetical_pln": 3262.09,
  "actual_additional_api_pln": 0.0,
- "subscriptions": "NOT PROVIDED (właściciel nie podał kosztów abonamentów). Plan Codex odczytany z logu: plus",
+ "subscriptions": "NOT PROVIDED (właściciel nie podał kosztów abonamentów). Plan Codex odczytany z logu: plus, team",
  "generations": {
   "U01": {
    "images": 33,
