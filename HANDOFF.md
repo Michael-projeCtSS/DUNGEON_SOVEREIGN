@@ -59,6 +59,13 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP047 · ONE GAME – ONE VISUAL QUALITY STANDARD (Claude, 16.12.2026)
+- Standard jakości postaci: `docs/CHARACTER_GEOMETRY_STANDARD.md` § ONE GAME + skille ds-character-integration-gate / ds-visual-review / ds-living-portraits (sync-skills OK).
+- Wzorce: `docs/production/VISUAL_GOLD_STANDARD.md` (+ rejestr statusów postaci slice), plansza `reports/U09/review/cp047/VISUAL_GOLD_STANDARD.jpg`.
+- Katalog Meshy: `docs/production/MESHY_CATALOG.md` (105 zadań projektu, saldo 270, 0 kredytów wydanych; zadania prywatne z 07.2026 pominięte).
+- Ryzyko IP do decyzji: DS_FROSTBLADE/DS_BODY (DSM), LDR-TROLL.
+- Commity: 422dd2b, 2dbc6b5.
+
 ## CP046 · REKONSTRUKCJA POSTACI – audyt + Borin (16.12.2026, Claude, OPERATION CHARACTER RECONSTRUCTION)
 - **Co:** audyt źródeł 137 prefabów (`docs/production/CHARACTER_SOURCE_AUDIT.md/.json`); izolowany kandydat `Prefabs/Reconstruction/PF_U09_BORIN_RECON_v2.prefab` (lokalny, gitignore jak źródła Meshy; odtwarzalny: `tools/blender/u09_borin_head.py` → `u09_borin_face.py` → `tools/unity/u09/U09BorinRecon.cs` Import/Build).
 - **Dowód:** `reports/U09/review/cp046/BORIN_*.jpg/.mp4`, `A2_*.jpg`.

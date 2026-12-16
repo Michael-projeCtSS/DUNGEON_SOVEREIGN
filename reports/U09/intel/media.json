@@ -1900,5 +1900,19 @@
   "title": "CP046 · A2 – krasnoludy",
   "note": "[Claude] LDR-DWARF, U03, TANK-C-MOD, TANK-B-MOD",
   "cp": "CP046"
+ },
+ {
+  "file": "reports/U09/review/cp047/VISUAL_GOLD_STANDARD.jpg",
+  "cat": "gameplay",
+  "title": "CP047 · Visual Gold Standard",
+  "note": "[Claude] najlepsze istniejące assety, Unity, to samo studio; wybór roboczy do oceny",
+  "cp": "CP047"
+ },
+ {
+  "file": "reports/U09/review/cp047/MESHY_CATALOG.jpg",
+  "cat": "gameplay",
+  "title": "CP047 · Katalog Meshy (zadania projektu)",
+  "note": "[Claude] 105 zadań, numery jak w docs/production/MESHY_CATALOG.md",
+  "cp": "CP047"
  }
 ]

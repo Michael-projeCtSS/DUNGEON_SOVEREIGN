@@ -1468,6 +1468,18 @@
    "deliverable": "Audyt źródeł postaci (A1/A2), izolowani kandydaci: twarz, oczy, powieki z Blink, kość Jaw, wagi brody; dowody PRZED/PO w Unity",
    "acceptance": "Kandydat technicznie poprawny w Unity (awatar Humanoid z Jaw/Eyes, Blink czytany przez portret, testy PASS); pliki Codexa i GUID nienaruszone; włączenie do świata dopiero po ACCEPT_ART właściciela (ART-004).",
    "added": "2026-12-16 via graph.py add"
+  },
+  {
+   "id": "CHR-00",
+   "phase": 2,
+   "owner": "CLA",
+   "deps": [
+    "UI-03"
+   ],
+   "title": "ONE GAME – ONE VISUAL QUALITY STANDARD: kontrakt jakości postaci, Visual Gold Standard, katalog Meshy",
+   "deliverable": "Standard w CHARACTER_GEOMETRY_STANDARD i skillach, rejestr statusów, plansza najlepszych istniejących assetów (Unity), katalog opłaconych zadań Meshy",
+   "acceptance": "Jeden kontrakt dla Claude i Codexa (bez konkurencyjnego systemu), wzorce z istniejących assetów bez nowych wydatków, statusy jakości rozdzielone (TECH_PASS ≠ ACCEPT_ART); wybór wzorców ocenia właściciel.",
+   "added": "2026-12-16 via graph.py add"
   }
  ]
 }

@@ -1,70 +1,58 @@
 {
- "checkpoint": "CP046",
- "previous": "CP045",
+ "checkpoint": "CP047",
+ "previous": "CP046",
  "date": "2026-12-16",
- "title": "Rekonstrukcja postaci: audyt źródeł 137 prefabów i kandydat Borina z prawdziwymi oczami, powiekami (mruganie) i szczęką",
- "goal": "U09-CP046 (OPERATION CHARACTER RECONSTRUCTION, faza A i C): ustalić, które modele naprawdę są w grze i który wariant jest najlepszy, a następnie naprawić twarz Borina na izolowanej kopii.",
+ "title": "Jedna gra – jeden standard jakości: kontrakt postaci, Visual Gold Standard i katalog opłaconych assetów Meshy",
+ "goal": "U09-CP047 (GD REV.3, krok 1): zapisać globalny standard jakości postaci w istniejących kontraktach i skillach oraz wskazać najlepsze istniejące assety jako wzorzec, bez nowych wydatków.",
  "highlights": [
-  "[Claude] Audyt źródeł postaci: 137 prefabów (35 w świecie) z GUID, SHA1 FBX, rigiem, danymi twarzy, kontrolerami i ID zadań Meshy; sonda w grze ustaliła aktorów obu bossów",
-  "[Claude] Najnowszy ≠ najlepszy: Borin w grze to TANK-C-MOD z ogólną twarzą Meshy, a właściciel w CP023 wskazał twarz TANK-B; Pan Kości to rycerz mrozu, nie postać kościana; Death Sovereign v4 nie jest używany",
-  "[Claude] Kandydat Borina (izolowany): twarz TANK-B na ciele TANK-C, osobna broda, prawdziwe gałki oczne sterowane kośćmi oczu, powieki z kształtem Blink (portret zacznie mrugać), kość szczęki w awatarze z gładkimi wagami brody",
-  "[Claude] Dowody z Unity PRZED/PO: twarz, profil, zbroja, obrót głowy, mrugnięcie, szczęka, combat idle, kamera gry (JPG + MP4)"
+  "[Claude] ONE GAME – ONE VISUAL QUALITY STANDARD w docs/CHARACTER_GEOMETRY_STANDARD.md oraz w skillach ds-character-integration-gate, ds-visual-review i ds-living-portraits (lustra zsynchronizowane, dla Codexa przy integracji main)",
+  "[Claude] Visual Gold Standard: plansza z Unity (to samo studio) – twarz krasnoluda, człowieka, elfa, orka i trolla, skóra, zbroja, metal, broń, przeciwnik, bossowie; rejestr statusów postaci slice",
+  "[Claude] Katalog Meshy (MCP tylko odczyt): 105 zadań projektu, 64 assety, saldo 270 kredytów; opłacone, a nieużywane: przywódcy, CRE-ARMORED-ELITE (kandydat na Pana Kości), Crypt Lords, osobne włosy i broda TANK-C",
+  "[Claude] Ryzyko IP do decyzji właściciela: DS_FROSTBLADE/DS_BODY (Król Śmierci) i LDR-TROLL są bardzo bliskie rozpoznawalnym wzorom z innej gry"
  ],
  "done": [
-  "[Claude] Sondy U09CharInventory, U09BossActors, U09CharStudio (to samo światło i kamery dla każdego wariantu)",
-  "[Claude] docs/production/CHARACTER_SOURCE_AUDIT.md + .json: sześć odpowiedzi A1 dla każdego aktora, przyczyna źródłowa twarzy Borina",
-  "[Claude] tools/blender/u09_borin_head.py (przeszczep głowy, cięcie szyi w kołnierzu, kość Jaw) i u09_borin_face.py (spawanie, oczodoły, gałki, powieki + Blink, wagi szczęki)",
-  "[Claude] U09BorinRecon (import Humanoid z Jaw/Eyes, prefab kandydata z zachowaniem zbroi, hełmu, broni i ModularOutfit), U09BorinClips (sekwencje), borin_c4.py (plansze i filmy)",
-  "[Claude] Węzeł CHR-01 w Production Atlas"
+  "[Claude] Statusy jakości: LEGACY_REFERENCE_ONLY, CURRENT_CANDIDATE, RECONSTRUCTION_IN_PROGRESS, TECH_PASS, ART_REVIEW_REQUIRED, REJECTED_ART, ACCEPT_ART, INTEGRATED – z dowodami wymaganymi przed integracją",
+  "[Claude] docs/production/VISUAL_GOLD_STANDARD.md, docs/production/MESHY_CATALOG.md, VIS_CODEX_SUPPORT.md (sekcja CP047 dla Codexa)",
+  "[Claude] tools/report/gold_board.py, tools/report/meshy_catalog.py (bez prywatnych zadań z 07.2026 i bez podpisanych adresów)"
  ],
  "new_media": [
-  "BORIN_BEFORE_AFTER_FACE / PROFILE / ARMOR – Unity PRZED/PO",
-  "BORIN_HEAD_TURN, BORIN_BLINK, BORIN_JAW, BORIN_COMBAT_IDLE – plansze i filmy MP4 PRZED/PO",
-  "BORIN_GAME_CAMERA – ujęcie RTS",
-  "A2_BORIN_VARIANTS, A2_HEROES_VARIANTS, A2_BOSSES_VARIANTS, A2_DWARF_BASES – porównania wariantów"
+  "VISUAL_GOLD_STANDARD – najlepsze istniejące assety, Unity",
+  "MESHY_CATALOG – miniatury opłaconych zadań projektu z numerami"
  ],
- "fixed": [
-  "Borin (kandydat): oczy namalowane na skórze → gałki oczne z powiekami; brak kości szczęki → Jaw w awatarze; broda TANK-B rwała się przy ruchu szczęki → gładki gradient wag; fasetowanie głowy (zupa trójkątów) → spawanie"
- ],
+ "fixed": [],
  "temporary": [
-  "Kandydat Borina nie jest jeszcze w świecie gry – czeka na ocenę właściciela (ART-004)"
+  "Wybór wzorców jest roboczy (Claude) i czeka na ocenę właściciela"
  ],
  "new_problems": [
-  "Kandydat v2: smugi tekstury na krawędzi powiek, drobne pęknięcia brody, ciemna tęczówka w Unity, szara błyszcząca skóra, krótkie włosy w siatce głowy (osobne włosy – następny krok)",
-  "W hełmie oczy Borina zasłania rondo (hełm bez zmian, kierunek z CP023)",
-  "Pan Kości w grze to model rycerza mrozu (CRE-FROST-KNIGHT), niezgodny z nazwą – decyzja właściciela",
-  "Dyrektywa GD wklejona niekompletnie (urwana w D1 Alda) – reszta fazy D nieznana"
+  "Ryzyko IP: DS_FROSTBLADE i DS_BODY (DSM) oraz LDR-TROLL – potrzebna decyzja o zwiększeniu dystansu przed ACCEPT_ART",
+  "Surowe GLB osobnych włosów i brody TANK-C nie były lokalnie (w Unity tylko wersje przetworzone)"
  ],
  "regressions": [],
  "owner_decisions": [
-  "Do oceny właściciela (ART REVIEW REQUIRED): czy kandydat Borina RECON v2 zastępuje TANK-C-MOD w świecie; hełm zamknięty czy z odsłoniętą twarzą; model Króla Śmierci (DSM / DS v4) i Pana Kości (rycerz mrozu / wariant kościany). Otwarte: PD-003, PD-004, PD-005, PD-006, PD-007, PD-009, PD-010, PD-011"
+  "Do oceny: wzorce Visual Gold Standard; dystans IP Króla Śmierci i trolla; czy CRE-ARMORED-ELITE ma być bazą Pana Kości. Nowe zamówienia Meshy tylko po zatwierdzeniu budżetu."
  ],
  "next": [
-  "[Claude] Borin v3: osobne włosy, matowy cieplejszy materiał skóry, czyste UV powiek; nagranie w świecie po decyzji właściciela",
-  "[Claude] Faza D: Alda – tożsamość uzdrowicielki (strój i sprzęt jako osobne siatki, twarz z powiekami i szczęką), potem Kesh, Sylwen, Ilmar",
-  "[Codex] metoda oczu i powiek CF09 dostępna również dla bohaterów slice – koordynacja przez VIS_CODEX_SUPPORT"
+  "[Claude] CP048: Borin v3 – proporcje krasnoluda, powieki bez smug, broda bez pęknięć, osobne włosy A/B, ciepła skóra, hełm A/B/C, diagnoza czarnych obszarów zbroi",
+  "[Claude] Alda → Kesh → Sylwen → Ilmar, potem animacje klas i bossowie"
  ],
- "cost_note": "CP046 ≈ 55,01 PLN hipotetycznej wartości tokenów Claude (3448,93 − 3393,92; ESTIMATE – obejmuje też koniec poprzedniej sesji, jeśli dopisał się w logach); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (MCP nieużywany); wartość kumulatywna projektu 3448,93 PLN",
+ "cost_note": "CP047+CP048 (do chwili raportu) ≈ 44,41 PLN hipotetycznej wartości tokenów Claude (3493,34 − 3448,93; ESTIMATE – jedna sesja obejmuje oba checkpointy); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (list_tasks i miniatury bezpłatne); wartość kumulatywna projektu 3493,34 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "test-unity PASS: kompilacja, EditMode 191/191, PlayMode 7/7, konsola 0. Kandydat poza testami gry (nie jest w świecie).",
+ "tests_note": "test-unity PASS (stan po CP048): kompilacja, EditMode 193/193, PlayMode 7/7, konsola 0. CP047 nie zmienia kodu gry.",
  "gameplay": [
   {
-   "title": "[Claude] Borin: twarz PRZED / PO",
+   "title": "[Claude] Visual Gold Standard",
    "status": "ART REVIEW REQUIRED",
-   "desc": "Unity URP, to samo studio i kamera. PRZED = PF_U09_HERO_TANK_C_MOD (dziś w grze), PO = izolowany kandydat PF_U09_BORIN_RECON_v2.",
+   "desc": "Najlepsze istniejące assety w jednym studiu Unity: poziom wykonania, nie tożsamość postaci. Każdy nowy model porównujemy z referencją swojej kategorii.",
    "images": [
-    "reports/U09/review/cp046/BORIN_BEFORE_AFTER_FACE.jpg",
-    "reports/U09/review/cp046/BORIN_BLINK.jpg"
+    "reports/U09/review/cp047/VISUAL_GOLD_STANDARD.jpg"
    ]
   },
   {
-   "title": "[Claude] Audyt: które modele są w grze i który wariant jest najlepszy",
+   "title": "[Claude] Katalog opłaconych assetów Meshy",
    "status": "TECHNICAL PASS",
-   "desc": "Identyczne światło i kamery dla wszystkich wariantów; rekomendacje bez ACCEPT_ART w docs/production/CHARACTER_SOURCE_AUDIT.md.",
+   "desc": "105 zadań projektu z mapowaniem na assety i użycie w grze; nic nie wygenerowano, saldo 270 kredytów.",
    "images": [
-    "reports/U09/review/cp046/A2_BORIN_VARIANTS.jpg",
-    "reports/U09/review/cp046/A2_HEROES_VARIANTS.jpg",
-    "reports/U09/review/cp046/A2_BOSSES_VARIANTS.jpg"
+    "reports/U09/review/cp047/MESHY_CATALOG.jpg"
    ]
   }
  ],
@@ -120,19 +108,20 @@
  ],
  "branch": "main",
  "commits": [
-  "ee45038"
+  "422dd2b",
+  "2dbc6b5"
  ],
  "current_task": {
-  "title": "Rekonstrukcja postaci: Borin (faza C), audyt (faza A)",
+  "title": "Globalny standard jakości postaci + katalog najlepszych assetów",
   "state": "ART REVIEW REQUIRED",
   "nodes": [
-   "CHR-01"
+   "CHR-00"
   ]
  },
  "status_tech": "TECHNICAL PASS",
  "status_art": "ART REVIEW REQUIRED",
  "changed": [
-  "Audyt źródeł postaci; izolowany kandydat Borina z oczami, powiekami (Blink) i szczęką; świat gry bez zmian"
+  "Kontrakt geometrii postaci i trzy skille: standard ONE GAME; dokumenty Visual Gold Standard i katalog Meshy; świat gry bez zmian"
  ],
- "coordination": "Codex: DS_CF_U09 codex/u09-cf-cp005, HEAD 2b91363 (CF-CP005 w toku, 69 pozycji niezacommitowanych, tylko odczyt). Pliki, FBX, prefaby i GUID Codexa nienaruszone; kandydat w ścieżkach Claude (Art/Reconstruction, Prefabs/Reconstruction, lokalnie)."
+ "coordination": "Codex: standard trafi do klonu DS_CF_U09 przy integracji main (skille w skills/ + lustra). Pliki i GUID Codexa nienaruszone."
 }

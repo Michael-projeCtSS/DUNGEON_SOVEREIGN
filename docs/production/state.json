@@ -1335,6 +1335,24 @@
    "blockers": [],
    "note": "A1/A2 audyt 137 prefabów; Borin RECON v2: twarz TANK-B, oczy, powieki Blink, Jaw; ART REVIEW REQUIRED; faza D (Alda) następna",
    "updated": "2026-12-16"
+  },
+  "CHR-00": {
+   "status": "ART_REVIEW",
+   "checkpoints": [
+    "U09-CP047"
+   ],
+   "commits": [
+    "2dbc6b5"
+   ],
+   "evidence": [
+    "reports/U09/review/cp047/VISUAL_GOLD_STANDARD.jpg",
+    "reports/U09/review/cp047/MESHY_CATALOG.jpg",
+    "docs/production/VISUAL_GOLD_STANDARD.md",
+    "docs/production/MESHY_CATALOG.md"
+   ],
+   "blockers": [],
+   "note": "standard ONE GAME w kontrakcie i 3 skillach; Visual Gold Standard + rejestr statusów; katalog Meshy 105 zadań (saldo 270, 0 wydane); ryzyko IP DSM/troll do decyzji",
+   "updated": "2026-12-16"
   }
  }
 }
