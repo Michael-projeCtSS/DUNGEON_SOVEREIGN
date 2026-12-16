@@ -40,7 +40,7 @@ SCHEMA = 'ds-agent-report/1'
 AGENTS = ['CLAUDE', 'CODEX', 'GROK']
 MAIN_TABS = [('Przegląd projektu', 'OVERVIEW/index.html'), ('CLAUDE', 'AGENTS/CLAUDE/index.html'), ('CODEX', 'AGENTS/CODEX/index.html'),
              ('GROK', 'AGENTS/GROK/index.html'), ('PRODUCTION', 'PRODUCTION/index.html'), ('GDD', 'GDD.md'),
-             ('DECISIONS', 'DECISIONS.md'), ('BACKLOG', 'BACKLOG.md'), ('ARCHIWUM', 'ARCHIWUM/index.html')]
+             ('DECISIONS', 'DECISIONS/index.html'), ('BACKLOG', 'BACKLOG.md'), ('ARCHIWUM', 'ARCHIWUM/index.html')]
 # tabs this pipeline ever generated; anything else on the card was added by hand and is kept after ARCHIWUM
 GENERATED = re.compile(r'^(OVERVIEW/|AGENTS/|PRODUCTION/|ARCHIWUM/|(GDD|DECISIONS|BACKLOG|PRODUCTION)\.md$|[A-Za-z0-9-]+/(index\.html|CP\d+/index\.html|tech/REPORT\.html|archive\.html)$)')
 IMG = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
@@ -476,12 +476,78 @@ def render_production(card_dir: Path):
     (out / 'index.html').write_text(_page('PRODUCTION', _hero('PRODUCTION · Production Atlas', 'Żywy graf zadań (docs/production): statusy, właściciele, zależności, commity, dowody'), body), encoding='utf-8')
 
 
+def render_decisions(card_dir: Path):
+    """U09-CP045 Owner Decision Center: one card per open owner decision (docs/production/decision_center.json, ids and
+    texts from decisions.json), real evidence copied next to the page, then the full decision log (docs/DECISIONS.md)."""
+    out = card_dir / 'DECISIONS'
+    media = out / 'm'
+    if media.is_dir():
+        shutil.rmtree(media)
+    media.mkdir(parents=True, exist_ok=True)
+    dc = jload(ROOT / 'docs' / 'production' / 'decision_center.json', {}) or {}
+    reg = {x['id']: x for x in (jload(ROOT / 'docs' / 'production' / 'decisions.json', {}) or {}).get('decisions', [])}
+
+    def asset(rel):
+        src = ROOT / rel if rel else None
+        if not src or not src.is_file():
+            return None
+        dst = media / src.name
+        _link_or_copy(src, dst)
+        return 'm/' + src.name
+
+    cards, nav = [], []
+    for c in dc.get('cards', []):
+        pd = reg.get(c['id'], {})
+        st = pd.get('status', 'NOT AVAILABLE')
+        nav.append(f'<a href="#{esc(c["id"])}">{esc(c["id"])}</a>')
+        opts = ''
+        if c.get('options'):
+            rows = ''.join(
+                f'<tr><td><b>{esc(o["id"])}</b><br>{esc(o.get("name"))}</td><td>{_bul(o.get("pros"))}</td><td>{_bul(o.get("cons"))}</td>'
+                f'<td>{esc(o.get("gameplay"))}</td><td>{esc(o.get("graphics"))}</td><td>{esc(o.get("perf"))}</td><td>{esc(o.get("cost"))}'
+                f'{("<br><span class=muted>" + esc(o["metrics"]) + "</span>") if o.get("metrics") else ""}</td></tr>' for o in c['options'])
+            opts = ('<table><tr><th>Opcja</th><th>Zalety</th><th>Wady</th><th>Rozgrywka</th><th>Grafika</th><th>Wydajność</th><th>Koszt</th></tr>'
+                    + rows + '</table>')
+        else:
+            opts = f'<p class="muted">{esc(c.get("options_note") or "NOT AVAILABLE")}</p>'
+        ev = []
+        for e in c.get('evidence', []):
+            src = asset(e.get('file'))
+            if src:
+                ev.append(f'<figure><img class="zoom" data-group="{esc(c["id"])}" loading="lazy" src="{src}" alt="{esc(e.get("caption"))}"><figcaption>{esc(e.get("caption"))}</figcaption></figure>')
+        au = []
+        for e in c.get('audio', []):
+            src = asset(e.get('file'))
+            if src:
+                au.append(f'<figure><figcaption>{esc(e.get("caption"))}</figcaption><audio controls preload="none" src="{src}"></audio></figure>')
+        extra = ''.join(f'<p><b>{lbl}:</b> {esc(c[k])}</p>' for k, lbl in [('mix', 'MIX'), ('fonts', 'Czcionki'), ('license', 'Licencja'), ('data', 'Dane')] if c.get(k))
+        cards.append(
+            f'<section class="box" id="{esc(c["id"])}" style="margin:18px 0"><h2 style="margin-top:0">{esc(c["id"])} · {esc(c.get("title"))} {badge(st)}</h2>'
+            f'<p class="muted">Rejestr: {esc(pd.get("text", ""))}{(" · źródło: " + esc(pd["ref"])) if pd.get("ref") else ""}</p>'
+            f'<p><b>Problem:</b> {esc(c.get("problem"))}</p>{opts}{extra}'
+            f'<div class="cols"><div><h3>Rekomendacja techniczna (nie decyzja)</h3><p>{esc(c.get("recommendation"))}</p></div>'
+            f'<div><h3>Skutki odłożenia decyzji</h3><p>{esc(c.get("defer"))}</p></div></div>'
+            + (f'<h3>Dowody wizualne</h3><div class="mg v">{"".join(ev)}</div>' if ev else '<p class="muted">Dowody wizualne: brak (nie dotyczy lub NOT AVAILABLE).</p>')
+            + (f'<h3>Odsłuch</h3><div class="mg a">{"".join(au)}</div>' if au else '') + '</section>')
+    comp = []
+    for x in dc.get('comparisons', []):
+        src = asset(x.get('file'))
+        fig = f'<img class="zoom" data-group="cmp" loading="lazy" src="{src}" alt="{esc(x["title"])}">' if src else ''
+        comp.append(f'<figure>{fig}<figcaption><b>{esc(x["title"])}</b> – {esc(x.get("note"))}</figcaption></figure>')
+    log = ROOT / 'docs' / 'DECISIONS.md'
+    body = (f'<div class="box hl" style="margin-top:8px"><b>Zasada:</b> {esc(dc.get("rule"))}<br><span class="muted">Aktualizacja {esc(dc.get("updated"))} · {esc(dc.get("by"))}</span></div>'
+            f'<p>{" · ".join(nav)} · <a href="#cmp">porównania</a> · <a href="#log">rejestr decyzji</a></p>' + ''.join(cards)
+            + (f'<section id="cmp"><h2>Inne porównania do decyzji</h2><div class="mg v">{"".join(comp)}</div></section>' if comp else '')
+            + (f'<details class="tech" id="log"><summary>Pełny rejestr decyzji (docs/DECISIONS.md)</summary>{md_html(log.read_text(encoding="utf-8-sig"))}</details>' if log.is_file() else ''))
+    (out / 'index.html').write_text(_page('DECISIONS', _hero('DECISIONS · Centrum decyzji właściciela', 'Otwarte decyzje z opcjami, kosztami, dowodami i rekomendacją techniczną; wybór należy do właściciela'), body), encoding='utf-8')
+
+
 def render_archive(card_dir: Path):
     out = card_dir / 'ARCHIWUM'
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     for d in sorted(card_dir.iterdir()):
-        if not d.is_dir() or d.name in ('OVERVIEW', 'AGENTS', 'PRODUCTION', 'ARCHIWUM'):
+        if not d.is_dir() or d.name in ('OVERVIEW', 'AGENTS', 'PRODUCTION', 'ARCHIWUM', 'DECISIONS'):
             continue
         title = (jload(ROOT / 'reports' / d.name / 'report.json', {}) or {}).get('title') or (jload(ROOT / 'reports' / d.name / 'intel' / 'summary.json', {}) or {}).get('title') or d.name
         links = []
@@ -518,6 +584,7 @@ def publish(agents=None, card_dir=None, who='claude', full=True):
         overview_strip(card_dir, latest)
         if full or not (card_dir / 'ARCHIWUM' / 'index.html').is_file():
             render_production(card_dir)
+            render_decisions(card_dir)
             render_archive(card_dir)
         update_registry(set_main_tabs)
     return latest

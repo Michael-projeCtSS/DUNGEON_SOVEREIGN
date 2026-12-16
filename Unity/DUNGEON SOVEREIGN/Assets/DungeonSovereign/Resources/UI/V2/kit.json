@@ -1,0 +1,36 @@
+{
+ "borders": {
+  "panel": 40,
+  "panel_thin": 18,
+  "button": 24,
+  "portrait": 30,
+  "bar": [
+   10,
+   8,
+   10,
+   8
+  ],
+  "boss": [
+   64,
+   40,
+   64,
+   40
+  ],
+  "tooltip": 20
+ },
+ "states": [
+  "normal",
+  "hover",
+  "pressed",
+  "selected",
+  "disabled",
+  "cooldown",
+  "warning",
+  "critical"
+ ],
+ "factions": [
+  "crypt",
+  "kingdoms",
+  "tribes"
+ ]
+}

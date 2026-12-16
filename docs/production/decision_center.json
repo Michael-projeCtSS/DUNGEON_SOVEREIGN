@@ -1,416 +1,445 @@
 {
-  "schema": "ds-decision-center/1",
-  "updated": "2026-12-16",
-  "by": "Claude (U09-CP045)",
-  "rule": "Karty opisują otwarte decyzje właściciela z docs/production/decisions.json. Opcje pochodzą wyłącznie z udokumentowanych źródeł (ref). Rekomendacja jest techniczna; nie jest decyzją. ACCEPT_ART nadaje tylko właściciel. Brak opcji w źródłach = NOT AVAILABLE (nie wymyślamy wariantów).",
-  "cards": [
+ "schema": "ds-decision-center/1",
+ "updated": "2026-12-16",
+ "by": "Claude (U09-CP045)",
+ "rule": "Karty opisują otwarte decyzje właściciela z docs/production/decisions.json. Opcje pochodzą wyłącznie z udokumentowanych źródeł (ref). Rekomendacja jest techniczna; nie jest decyzją. ACCEPT_ART nadaje tylko właściciel. Brak opcji w źródłach = NOT AVAILABLE (nie wymyślamy wariantów).",
+ "cards": [
+  {
+   "id": "PD-003",
+   "title": "Kierunek wizualny głównego HUD (OPERATION VISUAL OVERHAUL – nowe prototypy V2)",
+   "problem": "Na polecenie GD (16.12.2026) powstały trzy strukturalnie różne prototypy HUD V2 na wspólnym systemie komponentów, działające w Unity na żywych danych walki. Dotychczasowe motywy A Konsola / B Złocone karty / C Żelazna szyna (CP030/CP036) są archiwalne. Od wyboru zależą dalsze ekrany (A7), ikony docelowe i biblioteka UI.",
+   "options": [
     {
-      "id": "PD-003",
-      "title": "Kierunek wizualny głównego HUD",
-      "problem": "W grze działa jeden HUD UI Toolkit (DsHud) z trzema motywami. Żaden nie jest zatwierdzony; od wyboru zależą ikony, 9-slice i manifest assetów UI (UI-06).",
-      "options": [
-        {
-          "id": "A",
-          "name": "Konsola",
-          "pros": [
-            "dolny pasek drużyny – kadr walki zmierzony dla tego motywu (CP036)",
-            "obecnie domyślny w kodzie"
-          ],
-          "cons": [
-            "pasek zajmuje dolne 27% kadru (strefa bezpieczna kamery)"
-          ],
-          "gameplay": "strefa bezpieczna kamery 0,06–0,94 × 0,27–0,86 (zmierzona)",
-          "graphics": "ciemny panel, chłodny akcent",
-          "perf": "brak różnic zmierzonych między motywami: NOT RUN (te same elementy UI, inne style)",
-          "cost": "0 PLN, istnieje"
-        },
-        {
-          "id": "B",
-          "name": "Złocone karty",
-          "pros": [
-            "karty bohaterów w lewej kolumnie, brak dolnego paska – więcej miejsca na arenę"
-          ],
-          "cons": [
-            "strefa bezpieczna kamery tylko przeliczona (lewa kolumna x < 0,22), nie zmierzona sondą"
-          ],
-          "gameplay": "strefa bezpieczna 0,22–0,82 × 0,12–0,86 (wartości w kodzie, NOT RUN pomiar)",
-          "graphics": "złocone ramki, cieplejsza paleta",
-          "perf": "NOT RUN",
-          "cost": "0 PLN, istnieje"
-        },
-        {
-          "id": "C",
-          "name": "Żelazna szyna",
-          "pros": [
-            "najmniejsze fonty i najcieńsze ramki – najmniej zasłania"
-          ],
-          "cons": [
-            "drobniejszy tekst (13 px bazowo, etykiety 11 px) – czytelność na 1080p do oceny"
-          ],
-          "gameplay": "jak A (dolny pasek)",
-          "graphics": "surowe żelazo, akcent rdzawy",
-          "perf": "NOT RUN",
-          "cost": "0 PLN, istnieje"
-        }
-      ],
-      "mix": "Możliwy MIX (np. układ B + kolory A) – wymaga zapisania składników i nowego porównania na tym samym kadrze.",
-      "recommendation": "Technicznie A lub C (kamera walki zmierzona dla dolnego paska); B wymaga pomiaru strefy bezpiecznej przed odbiorem. Wybór artystyczny należy do właściciela.",
-      "defer": "Bez decyzji UI-06 (ikony, 9-slice, manifest) stoi; rozgrywka działa na motywie A.",
-      "evidence": [
-        {
-          "file": "reports/U09/review/cp036/CP036_HUD_THEMES_ABC.jpg",
-          "caption": "CP036: ten sam kadr walki – bez HUD | A Konsola | B Złocone karty | C Żelazna szyna"
-        }
-      ],
-      "fonts": "Czcionki: wszystkie trzy motywy używają tego samego domyślnego fontu UI Toolkit; różnią się rozmiarem, kolorem i cieniem (DsHud_Common.uss + DsHud_Theme{A,B,C}.uss). Alternatywnych krojów w projekcie brak – porównanie krojów NOT AVAILABLE (nowy font wymaga licencji i decyzji)."
+     "id": "A",
+     "name": "CLASSIC STRATEGY",
+     "pros": [
+      "dolna konsola dowodzenia: minimapa, duży żywy portret wybranej postaci ze statystykami i zdolnościami, siatka komend Władcy",
+      "najpełniejsza informacja o wybranej jednostce",
+      "drużyna w lewej kolumnie, boss u góry"
+     ],
+     "cons": [
+      "konsola zajmuje dolne ~23% kadru (252/1080 px)",
+      "najwięcej ornamentu – najcięższy wizualnie"
+     ],
+     "gameplay": "wszystkie komendy Władcy + kamera i pauza w jednym miejscu; zaznaczenie bohatera klikiem",
+     "graphics": "kamień/metal, narożniki z kości, 9-slice frakcji",
+     "perf": "NOT RUN w buildzie (zmierzone tylko w edytorze przy wstrzymanej grze – niemiarodajne)",
+     "cost": "0 PLN (lokalny FLUX + generator)"
     },
     {
-      "id": "PD-004",
-      "title": "Antyaliasing i Render Scale",
-      "problem": "Cienkie inkrustacje posadzki i krawędzie architektury migoczą przy ruchu kamery. GraphicsProfile ustawia w runtime SMAA High przy Render Scale 1,5 (CP029), decyzja otwarta.",
-      "options": [
-        {
-          "id": "SMAA ×1,5",
-          "name": "SMAA High, Render Scale 1,5 (obecny profil)",
-          "pros": [
-            "najgładsze krawędzie geometrii w ocenie wizualnej CP029",
-            "na RTX 5080 GPU 3,3 ms przy 1440p (CP042)"
-          ],
-          "cons": [
-            "2,25× pikseli do renderu",
-            "metryka migotania CP029 nie faworyzuje ×1,5: 0,107% px vs 0,076% przy SMAA ×1,0 (1080p)",
-            "słabszy sprzęt NOT RUN"
-          ],
-          "gameplay": "brak",
-          "graphics": "ostrość 5,85 (1080p), 5,94 (1440p)",
-          "perf": "1080p 5 bohaterów 481 FPS, 1440p 335 FPS (CP029, build dev)",
-          "cost": "0 PLN"
-        },
-        {
-          "id": "SMAA ×1,0",
-          "name": "SMAA High, Render Scale 1,0",
-          "pros": [
-            "najniższe migotanie w metryce (0,076% / 0,079%)",
-            "najtańszy wariant z AA"
-          ],
-          "cons": [
-            "schodki na cienkich liniach widoczne na planszy CP029"
-          ],
-          "gameplay": "brak",
-          "graphics": "ostrość 6,12 / 5,78",
-          "perf": "NOT RUN w buildzie (szacunek: mniej pikseli niż ×1,5)",
-          "cost": "0 PLN"
-        },
-        {
-          "id": "TAA",
-          "name": "TAA ×1,0 / ×1,25",
-          "pros": [
-            "wygładza też shading"
-          ],
-          "cons": [
-            "najbardziej miękki obraz (ostrość 4,17)",
-            "drganie jittera: migotanie 0,111% (×1,0) i 0,413% (×1,25)"
-          ],
-          "gameplay": "brak",
-          "graphics": "rozmycie",
-          "perf": "NOT RUN",
-          "cost": "0 PLN"
-        },
-        {
-          "id": "MSAA 4×",
-          "name": "MSAA 4×",
-          "pros": [
-            "niskie migotanie geometrii (0,074%)"
-          ],
-          "cons": [
-            "nie wygładza shadingu ani alpha-test"
-          ],
-          "gameplay": "brak",
-          "graphics": "ostrość 5,94",
-          "perf": "NOT RUN",
-          "cost": "0 PLN"
-        }
-      ],
-      "recommendation": "Technicznie: zostawić SMAA ×1,5 jako profil wysoki na obecnym sprzęcie i dodać SMAA ×1,0 jako profil dla słabszych GPU (bez nowego systemu – drugi preset GraphicsProfile). Pomiar słabszego GPU: NOT RUN. Wybór wyglądu należy do właściciela.",
-      "defer": "Bez skutków dla rozgrywki; build pozostaje na SMAA ×1,5.",
-      "evidence": [
-        {
-          "file": "reports/U09/review/cp029/CP029_AA_COMPARE_1080p.jpg",
-          "caption": "CP029 1080p: Off, FXAA, SMAA, MSAA 4×, TAA, SMAA ×1,25/×1,5, TAA ×1,25 – ta sama kamera"
-        },
-        {
-          "file": "reports/U09/review/cp029/CP029_AA_COMPARE_1440p.jpg",
-          "caption": "CP029 1440p: te same warianty"
-        }
-      ],
-      "data": "reports/U09/data/aa_compare_cp029.json"
+     "id": "B",
+     "name": "DUNGEON OVERLORD",
+     "pros": [
+      "asymetria: filar Władcy po lewej (pieczęć, Wola, dusze, reputacja, plan, kronika, minimapa) – gracz jest Władcą, nie drużyną",
+      "intruzi jako karty po prawej, moce Władcy jako duże pieczęcie",
+      "alerty kontekstowe (wejście do sali, śmierć, przebudzenie bossa)"
+     ],
+     "cons": [
+      "filar zajmuje lewe 18% ekranu",
+      "Władca nie ma modelu – ramka z pieczęcią zamiast portretu"
+     ],
+     "gameplay": "najmocniej oddaje model gry (odwrócone MMO: obserwacja + interwencja)",
+     "graphics": "kamień/kość/ciemne żelazo, okrągłe pieczęcie",
+     "perf": "NOT RUN w buildzie",
+     "cost": "0 PLN"
     },
     {
-      "id": "PD-005",
-      "title": "Warunkowa kontrola bossa (D-005): koszt, cooldown, kwalifikacja",
-      "problem": "D-005 (zatwierdzona) przewiduje przygotowanie, aktywne moce i warunkową bezpośrednią kontrolę bossa. Parametry (koszt, cooldown, które starcia się kwalifikują) są w DECISIONS jako OPEN: intervention costs. Węzeł COM-11 (faza 3) jest PLANNED.",
-      "options": [],
-      "options_note": "NOT AVAILABLE: w źródłach nie ma udokumentowanych wariantów parametrów. W grze działają tylko aktywne moce Władcy (wezwanie, pułapka, wzmocnienie) z pulą Woli – to nie jest bezpośrednia kontrola bossa.",
-      "recommendation": "Technicznie: odłożyć do planu U10; przed startem COM-11 przygotować 2–3 warianty z symulacją (te same zdarzenia walki co AI), zgodnie z zasadą DECISIONS OPEN.",
-      "defer": "Bez wpływu na U09 (węzeł fazy 3). Blokuje start COM-11.",
-      "evidence": []
-    },
-    {
-      "id": "PD-006",
-      "title": "Pojmanie, uwięzienie i korupcja bohaterów (D-006): ryzyko i koszt",
-      "problem": "D-006 (zatwierdzona): respawn do porzucenia albo żywe pojmanie / uwięzienie / korupcja; przejęcie jest trudne. Ryzyko i koszt są w DECISIONS jako OPEN: capture risk/cost. Węzeł SIM-10 (faza 4) jest PLANNED.",
-      "options": [],
-      "options_note": "NOT AVAILABLE: brak udokumentowanych wariantów ryzyka i kosztu.",
-      "recommendation": "Technicznie: odłożyć do planu po U10; warianty przygotować razem z modelem popytu i reputacji (SIM-07, ECO-03), bo od nich zależy pomiar wpływu.",
-      "defer": "Bez wpływu na U09. Blokuje SIM-10.",
-      "evidence": []
-    },
-    {
-      "id": "PD-007",
-      "title": "Głos bossa (Talking Head) – wybór profilu",
-      "problem": "Głosy w Talking Head to placeholdery U07-VOICE-DS-ABC (art_review_required). Masowy dubbing wstrzymany do wyboru głosu; odsłuch właściciela NOT RUN.",
-      "options": [
-        {
-          "id": "A",
-          "name": "Zamarznięty Monarcha",
-          "pros": [
-            "chłodny, królewski baryton"
-          ],
-          "cons": [
-            "najniższa spójność PL (0,760)"
-          ],
-          "gameplay": "brak",
-          "graphics": "—",
-          "perf": "—",
-          "cost": "0 PLN (lokalnie)",
-          "metrics": "spójność EN 0,834 / PL 0,760, rozpiętość tonu 9,28 półtonu"
-        },
-        {
-          "id": "B",
-          "name": "Pradawny Cesarz Śmierci",
-          "pros": [
-            "najwyższa spójność EN (0,878)",
-            "największa rozpiętość tonu (10,84) – najmniej monotonny"
-          ],
-          "cons": [
-            "B_anger EN: mediana F0 262 Hz – krzyk ucieka w górę (maskuje go warstwa oktawy w CINEMATIC/POWER)"
-          ],
-          "gameplay": "brak",
-          "graphics": "—",
-          "perf": "—",
-          "cost": "0 PLN",
-          "metrics": "spójność EN 0,878 / PL 0,822, rozpiętość 10,84"
-        },
-        {
-          "id": "C",
-          "name": "Władca Grozy",
-          "pros": [
-            "najwyższa spójność PL (0,827)"
-          ],
-          "cons": [
-            "najmniejsza rozpiętość tonu (8,89)"
-          ],
-          "gameplay": "brak",
-          "graphics": "—",
-          "perf": "—",
-          "cost": "0 PLN",
-          "metrics": "spójność EN 0,868 / PL 0,827, rozpiętość 8,89"
-        }
-      ],
-      "recommendation": "Pomiarowo B (profil art/source/voice/DS_voice_profiles_u07.json). Pomiar nie zastępuje odsłuchu – decyzja po odsłuchu właściciela.",
-      "defer": "Talking Head działa na placeholderze; dubbing 80 kwestii EN/PL stoi.",
-      "evidence": [],
-      "audio": [
-        {
-          "file": "reports/U07/audio/REEL_A_EN.mp3",
-          "caption": "A · zestawienie próbek EN (REEL)"
-        },
-        {
-          "file": "reports/U07/audio/REEL_B_EN.mp3",
-          "caption": "B · zestawienie próbek EN (REEL)"
-        },
-        {
-          "file": "reports/U07/audio/REEL_C_EN.mp3",
-          "caption": "C · zestawienie próbek EN (REEL)"
-        },
-        {
-          "file": "reports/U07/audio/REEL_A_PL.mp3",
-          "caption": "A · zestawienie próbek PL (REEL)"
-        },
-        {
-          "file": "reports/U07/audio/REEL_B_PL.mp3",
-          "caption": "B · zestawienie próbek PL (REEL)"
-        },
-        {
-          "file": "reports/U07/audio/REEL_C_PL.mp3",
-          "caption": "C · zestawienie próbek PL (REEL)"
-        }
-      ],
-      "license": "Wygenerowane lokalnie (Qwen3-TTS Apache-2.0, Chatterbox MIT), 0 PLN."
-    },
-    {
-      "id": "PD-009",
-      "title": "Reguły parzystości modelu uproszczonego walki",
-      "problem": "Reguły parzystości (Rozpłatanie 0,04, okno uniku 0,45 s, powrót walczących wręcz) wyrównują Heroic Króla Śmierci między modelem uproszczonym i szczegółowym (10%/43% → 43%/43%), ale łamią zasadę ekonomii Władcy na 8 światach (zrównoważony 2366 < pasywny 2525 dusz).",
-      "options": [
-        {
-          "id": "A",
-          "name": "Włączyć reguły i przestroić ekonomię",
-          "pros": [
-            "jeden model trudności Heroic"
-          ],
-          "cons": [
-            "wymaga przestrojenia ekonomii i nowego dowodu na 8 światach"
-          ],
-          "gameplay": "Heroic Króla 43% w obu modelach",
-          "graphics": "brak",
-          "perf": "brak",
-          "cost": "praca strojenia (1 CP), 0 PLN"
-        },
-        {
-          "id": "B",
-          "name": "Zostawić model CP032 (domyślnie)",
-          "pros": [
-            "zatwierdzony balans i ekonomia bez zmian"
-          ],
-          "cons": [
-            "znana różnica modeli Heroic"
-          ],
-          "gameplay": "uproszczony Heroic surowszy",
-          "graphics": "brak",
-          "perf": "brak",
-          "cost": "0"
-        }
-      ],
-      "recommendation": "Technicznie B do końca U09 (stabilny balans). CP041 dodatkowo udokumentował uproszczenie otwartej areny (R3 20/40 vs świat 25/40) – bez zmiany zasad.",
-      "defer": "Bez skutków dla U09; przełącznik CombatTuning.simplifiedParity pozostaje wyłączony.",
-      "evidence": [
-        {
-          "file": "reports/U09/review/cp041/CP041_PARITY_WORLD_SIM.jpg",
-          "caption": "CP041: parzystość świat vs symulacja – macierz czynników i momenty kluczowe"
-        }
-      ]
-    },
-    {
-      "id": "PD-010",
-      "title": "Wygląd Pancerza wiary",
-      "problem": "Efekt osłony kapłana ma trzy wersje w silniku (CombatVfx.wardStyle).",
-      "options": [
-        {
-          "id": "A",
-          "name": "Półprzezroczysta złota osłona (CP032)",
-          "pros": [
-            "czytelny stan ochrony"
-          ],
-          "cons": [
-            "krycie 0,12 zasłania model"
-          ],
-          "gameplay": "czytelność stanu",
-          "graphics": "kopuła",
-          "perf": "NOT RUN (różnice pomijalne – jeden efekt)",
-          "cost": "0 PLN"
-        },
-        {
-          "id": "B",
-          "name": "Pieczęć na ziemi i smugi światła",
-          "pros": [
-            "model odsłonięty"
-          ],
-          "cons": [
-            "mniej widoczny w tłumie"
-          ],
-          "gameplay": "czytelność do oceny",
-          "graphics": "pieczęć + smugi",
-          "perf": "NOT RUN",
-          "cost": "0 PLN"
-        },
-        {
-          "id": "C",
-          "name": "Trzy krążące tarcze i pierścień",
-          "pros": [
-            "wyraźny ruch, model odsłonięty"
-          ],
-          "cons": [
-            "więcej ruchu w kadrze"
-          ],
-          "gameplay": "czytelność do oceny",
-          "graphics": "tarcze",
-          "perf": "NOT RUN",
-          "cost": "0 PLN"
-        }
-      ],
-      "mix": "Możliwy MIX (zapisać składniki).",
-      "recommendation": "Brak rekomendacji technicznej – wybór czysto artystyczny. Domyślnie A do decyzji.",
-      "defer": "Bez skutków dla rozgrywki.",
-      "evidence": [
-        {
-          "file": "reports/U09/review/cp035/CP035_FAITH_WARD_VARIANTS_ABC.jpg",
-          "caption": "CP035: Pancerz wiary A | B | C na tym samym kadrze"
-        }
-      ]
-    },
-    {
-      "id": "PD-011",
-      "title": "Doświadczenie za zwykłą grupę mobów",
-      "problem": "Świat dawał poziom 1 (120 XP), symulacja poziom 2 (240 XP). CP041 ujednolicił obie ścieżki na regule skalibrowanej (poziom 2).",
-      "options": [
-        {
-          "id": "A",
-          "name": "Poziom 2 w obu ścieżkach (domyślnie)",
-          "pros": [
-            "zatwierdzony balans CP028–CP033 bez zmian",
-            "ekonomia 8 światów 3287 > 2649 dusz, M+4 identyczne"
-          ],
-          "cons": [
-            "szybszy wzrost poziomu niż w starym świecie"
-          ],
-          "gameplay": "Król za pierwszym razem ok. 83% (symulacja), świat 18/20",
-          "graphics": "brak",
-          "perf": "brak",
-          "cost": "0"
-        },
-        {
-          "id": "B",
-          "name": "Poziom 1 w obu ścieżkach",
-          "pros": [
-            "wolniejszy wzrost poziomu"
-          ],
-          "cons": [
-            "Król ok. 50%, wyprawa 179/200",
-            "M+4 tyrania 91% → 66%",
-            "margines ekonomii +24% → +2–12% – wymaga przestrojenia"
-          ],
-          "gameplay": "trudniej",
-          "graphics": "brak",
-          "perf": "brak",
-          "cost": "przestrojenie (1 CP)"
-        }
-      ],
-      "recommendation": "Technicznie A (bez przestrajania).",
-      "defer": "Bez skutków – obowiązuje A.",
-      "evidence": [
-        {
-          "file": "reports/U09/review/cp041/CP041_PARITY_WORLD_SIM.jpg",
-          "caption": "CP041: parzystość po ujednoliceniu"
-        }
-      ]
+     "id": "C",
+     "name": "SOVEREIGN TACTICAL",
+     "pros": [
+      "minimum ramek, maksimum pola walki",
+      "panel bieżących mechanik: szał, faza, następny próg, cel bossa, krytyczne HP",
+      "licznik walki, zegar szału i tracker faz przy pasku bossa"
+     ],
+     "cons": [
+      "najmniejsze elementy – czytelność portretów 50 px do oceny na 1080p",
+      "mniej klimatu frakcji"
+     ],
+     "gameplay": "najczytelniejsza informacja taktyczna; drużyna sortowana rolami",
+     "graphics": "cienkie ramki, ograniczony ornament",
+     "perf": "NOT RUN w buildzie",
+     "cost": "0 PLN"
     }
-  ],
-  "comparisons": [
+   ],
+   "mix": "Możliwy MIX (np. filar Władcy z B + panel mechanik z C) – wymaga zapisania składników i nowego porównania na tym samym kadrze.",
+   "recommendation": "Technicznie wszystkie trzy działają na tych samych danych i komponentach. Z punktu widzenia modelu gry (gracz = Władca) najbliżej jest B; C daje najlepszą czytelność walki. Wybór artystyczny i motyw frakcji należą do właściciela – brak ACCEPT_ART.",
+   "defer": "Bez decyzji: grę obsługuje dotychczasowy DsHud (domyślny), prototypy dostępne pod F4 (układ) i F5 (frakcja); ekrany A7 i ikony docelowe czekają.",
+   "evidence": [
     {
-      "title": "Oświetlenie sal (CP037, przed/po)",
-      "file": "reports/U09/review/cp037/CP037_ROOM_LIGHT_BEFORE_AFTER.jpg",
-      "note": "Balans ciepłe/niebieskie i jasność sal to decyzja artystyczna; ART REVIEW REQUIRED."
+     "file": "reports/U09/review/cp043/VIS_HUD_V2_ABC_1080.jpg",
+     "caption": "Ten sam kadr walki z Królem: bez HUD | obecny HUD | A | B | C · 1920×1080"
     },
     {
-      "title": "Audio miks V1/V2 (CP034)",
-      "file": null,
-      "note": "Nagrania z SFX są INTERNAL_PROTOTYPE_ONLY (prawa do części próbek niepotwierdzone) – odsłuch wyłącznie lokalnie (.local/cp034/), nie publikujemy. Publiczne nagranie CP034 ma tylko głos."
+     "file": "reports/U09/review/cp043/VIS_HUD_V2_ABC_1440.jpg",
+     "caption": "A | B | C | obecny HUD · 2560×1440"
     },
     {
-      "title": "Bazy postaci Codexa",
-      "file": null,
-      "note": "Najnowszy raport Codexa: zakładka CODEX (CF CP004). Pakiety nie są gotowe do integracji (CF-04 czeka na CF-03) – porównanie w silniku NOT AVAILABLE."
+     "file": "reports/U09/review/cp043/VIS_HUD_V2_FACTIONS.jpg",
+     "caption": "Układy A/B/C × motywy: Władcy Krypty, Związek Wolnych Królestw, Zjednoczone Plemiona"
+    },
+    {
+     "file": "reports/U09/review/cp043/VIS_UI_KIT.jpg",
+     "caption": "System komponentów: ikony FLUX, ramki 9-slice frakcji, 8 stanów przycisku, wypełnienia pasków"
+    },
+    {
+     "file": "reports/U09/review/cp036/CP036_HUD_THEMES_ABC.jpg",
+     "caption": "ARCHIWUM: motywy CP036 (A Konsola, B Złocone karty, C Żelazna szyna) – zastąpione przez prototypy V2"
     }
-  ]
+   ],
+   "fonts": "Czcionki: wszystkie trzy motywy używają tego samego domyślnego fontu UI Toolkit; różnią się rozmiarem, kolorem i cieniem (DsHud_Common.uss + DsHud_Theme{A,B,C}.uss). Alternatywnych krojów w projekcie brak – porównanie krojów NOT AVAILABLE (nowy font wymaga licencji i decyzji). Prototypy V2 też używają domyślnego fontu UI Toolkit; kandydaci OFL (np. krój szeryfowy do nagłówków) wymagają zgody właściciela na pobranie.",
+   "archived_options": [
+    "A Konsola",
+    "B Złocone karty",
+    "C Żelazna szyna"
+   ]
+  },
+  {
+   "id": "PD-004",
+   "title": "Antyaliasing i Render Scale",
+   "problem": "Cienkie inkrustacje posadzki i krawędzie architektury migoczą przy ruchu kamery. GraphicsProfile ustawia w runtime SMAA High przy Render Scale 1,5 (CP029), decyzja otwarta.",
+   "options": [
+    {
+     "id": "SMAA ×1,5",
+     "name": "SMAA High, Render Scale 1,5 (obecny profil)",
+     "pros": [
+      "najgładsze krawędzie geometrii w ocenie wizualnej CP029",
+      "na RTX 5080 GPU 3,3 ms przy 1440p (CP042)"
+     ],
+     "cons": [
+      "2,25× pikseli do renderu",
+      "metryka migotania CP029 nie faworyzuje ×1,5: 0,107% px vs 0,076% przy SMAA ×1,0 (1080p)",
+      "słabszy sprzęt NOT RUN"
+     ],
+     "gameplay": "brak",
+     "graphics": "ostrość 5,85 (1080p), 5,94 (1440p)",
+     "perf": "1080p 5 bohaterów 481 FPS, 1440p 335 FPS (CP029, build dev)",
+     "cost": "0 PLN"
+    },
+    {
+     "id": "SMAA ×1,0",
+     "name": "SMAA High, Render Scale 1,0",
+     "pros": [
+      "najniższe migotanie w metryce (0,076% / 0,079%)",
+      "najtańszy wariant z AA"
+     ],
+     "cons": [
+      "schodki na cienkich liniach widoczne na planszy CP029"
+     ],
+     "gameplay": "brak",
+     "graphics": "ostrość 6,12 / 5,78",
+     "perf": "NOT RUN w buildzie (szacunek: mniej pikseli niż ×1,5)",
+     "cost": "0 PLN"
+    },
+    {
+     "id": "TAA",
+     "name": "TAA ×1,0 / ×1,25",
+     "pros": [
+      "wygładza też shading"
+     ],
+     "cons": [
+      "najbardziej miękki obraz (ostrość 4,17)",
+      "drganie jittera: migotanie 0,111% (×1,0) i 0,413% (×1,25)"
+     ],
+     "gameplay": "brak",
+     "graphics": "rozmycie",
+     "perf": "NOT RUN",
+     "cost": "0 PLN"
+    },
+    {
+     "id": "MSAA 4×",
+     "name": "MSAA 4×",
+     "pros": [
+      "niskie migotanie geometrii (0,074%)"
+     ],
+     "cons": [
+      "nie wygładza shadingu ani alpha-test"
+     ],
+     "gameplay": "brak",
+     "graphics": "ostrość 5,94",
+     "perf": "NOT RUN",
+     "cost": "0 PLN"
+    }
+   ],
+   "recommendation": "Technicznie: zostawić SMAA ×1,5 jako profil wysoki na obecnym sprzęcie i dodać SMAA ×1,0 jako profil dla słabszych GPU (bez nowego systemu – drugi preset GraphicsProfile). Pomiar słabszego GPU: NOT RUN. Wybór wyglądu należy do właściciela.",
+   "defer": "Bez skutków dla rozgrywki; build pozostaje na SMAA ×1,5.",
+   "evidence": [
+    {
+     "file": "reports/U09/review/cp029/CP029_AA_COMPARE_1080p.jpg",
+     "caption": "CP029 1080p: Off, FXAA, SMAA, MSAA 4×, TAA, SMAA ×1,25/×1,5, TAA ×1,25 – ta sama kamera"
+    },
+    {
+     "file": "reports/U09/review/cp029/CP029_AA_COMPARE_1440p.jpg",
+     "caption": "CP029 1440p: te same warianty"
+    }
+   ],
+   "data": "reports/U09/data/aa_compare_cp029.json"
+  },
+  {
+   "id": "PD-005",
+   "title": "Warunkowa kontrola bossa (D-005): koszt, cooldown, kwalifikacja",
+   "problem": "D-005 (zatwierdzona) przewiduje przygotowanie, aktywne moce i warunkową bezpośrednią kontrolę bossa. Parametry (koszt, cooldown, które starcia się kwalifikują) są w DECISIONS jako OPEN: intervention costs. Węzeł COM-11 (faza 3) jest PLANNED.",
+   "options": [],
+   "options_note": "NOT AVAILABLE: w źródłach nie ma udokumentowanych wariantów parametrów. W grze działają tylko aktywne moce Władcy (wezwanie, pułapka, wzmocnienie) z pulą Woli – to nie jest bezpośrednia kontrola bossa.",
+   "recommendation": "Technicznie: odłożyć do planu U10; przed startem COM-11 przygotować 2–3 warianty z symulacją (te same zdarzenia walki co AI), zgodnie z zasadą DECISIONS OPEN.",
+   "defer": "Bez wpływu na U09 (węzeł fazy 3). Blokuje start COM-11.",
+   "evidence": []
+  },
+  {
+   "id": "PD-006",
+   "title": "Pojmanie, uwięzienie i korupcja bohaterów (D-006): ryzyko i koszt",
+   "problem": "D-006 (zatwierdzona): respawn do porzucenia albo żywe pojmanie / uwięzienie / korupcja; przejęcie jest trudne. Ryzyko i koszt są w DECISIONS jako OPEN: capture risk/cost. Węzeł SIM-10 (faza 4) jest PLANNED.",
+   "options": [],
+   "options_note": "NOT AVAILABLE: brak udokumentowanych wariantów ryzyka i kosztu.",
+   "recommendation": "Technicznie: odłożyć do planu po U10; warianty przygotować razem z modelem popytu i reputacji (SIM-07, ECO-03), bo od nich zależy pomiar wpływu.",
+   "defer": "Bez wpływu na U09. Blokuje SIM-10.",
+   "evidence": []
+  },
+  {
+   "id": "PD-007",
+   "title": "Głos bossa (Talking Head) – wybór profilu",
+   "problem": "Głosy w Talking Head to placeholdery U07-VOICE-DS-ABC (art_review_required). Masowy dubbing wstrzymany do wyboru głosu; odsłuch właściciela NOT RUN.",
+   "options": [
+    {
+     "id": "A",
+     "name": "Zamarznięty Monarcha",
+     "pros": [
+      "chłodny, królewski baryton"
+     ],
+     "cons": [
+      "najniższa spójność PL (0,760)"
+     ],
+     "gameplay": "brak",
+     "graphics": "—",
+     "perf": "—",
+     "cost": "0 PLN (lokalnie)",
+     "metrics": "spójność EN 0,834 / PL 0,760, rozpiętość tonu 9,28 półtonu"
+    },
+    {
+     "id": "B",
+     "name": "Pradawny Cesarz Śmierci",
+     "pros": [
+      "najwyższa spójność EN (0,878)",
+      "największa rozpiętość tonu (10,84) – najmniej monotonny"
+     ],
+     "cons": [
+      "B_anger EN: mediana F0 262 Hz – krzyk ucieka w górę (maskuje go warstwa oktawy w CINEMATIC/POWER)"
+     ],
+     "gameplay": "brak",
+     "graphics": "—",
+     "perf": "—",
+     "cost": "0 PLN",
+     "metrics": "spójność EN 0,878 / PL 0,822, rozpiętość 10,84"
+    },
+    {
+     "id": "C",
+     "name": "Władca Grozy",
+     "pros": [
+      "najwyższa spójność PL (0,827)"
+     ],
+     "cons": [
+      "najmniejsza rozpiętość tonu (8,89)"
+     ],
+     "gameplay": "brak",
+     "graphics": "—",
+     "perf": "—",
+     "cost": "0 PLN",
+     "metrics": "spójność EN 0,868 / PL 0,827, rozpiętość 8,89"
+    }
+   ],
+   "recommendation": "Pomiarowo B (profil art/source/voice/DS_voice_profiles_u07.json). Pomiar nie zastępuje odsłuchu – decyzja po odsłuchu właściciela.",
+   "defer": "Talking Head działa na placeholderze; dubbing 80 kwestii EN/PL stoi.",
+   "evidence": [],
+   "audio": [
+    {
+     "file": "reports/U07/audio/REEL_A_EN.mp3",
+     "caption": "A · zestawienie próbek EN (REEL)"
+    },
+    {
+     "file": "reports/U07/audio/REEL_B_EN.mp3",
+     "caption": "B · zestawienie próbek EN (REEL)"
+    },
+    {
+     "file": "reports/U07/audio/REEL_C_EN.mp3",
+     "caption": "C · zestawienie próbek EN (REEL)"
+    },
+    {
+     "file": "reports/U07/audio/REEL_A_PL.mp3",
+     "caption": "A · zestawienie próbek PL (REEL)"
+    },
+    {
+     "file": "reports/U07/audio/REEL_B_PL.mp3",
+     "caption": "B · zestawienie próbek PL (REEL)"
+    },
+    {
+     "file": "reports/U07/audio/REEL_C_PL.mp3",
+     "caption": "C · zestawienie próbek PL (REEL)"
+    }
+   ],
+   "license": "Wygenerowane lokalnie (Qwen3-TTS Apache-2.0, Chatterbox MIT), 0 PLN."
+  },
+  {
+   "id": "PD-009",
+   "title": "Reguły parzystości modelu uproszczonego walki",
+   "problem": "Reguły parzystości (Rozpłatanie 0,04, okno uniku 0,45 s, powrót walczących wręcz) wyrównują Heroic Króla Śmierci między modelem uproszczonym i szczegółowym (10%/43% → 43%/43%), ale łamią zasadę ekonomii Władcy na 8 światach (zrównoważony 2366 < pasywny 2525 dusz).",
+   "options": [
+    {
+     "id": "A",
+     "name": "Włączyć reguły i przestroić ekonomię",
+     "pros": [
+      "jeden model trudności Heroic"
+     ],
+     "cons": [
+      "wymaga przestrojenia ekonomii i nowego dowodu na 8 światach"
+     ],
+     "gameplay": "Heroic Króla 43% w obu modelach",
+     "graphics": "brak",
+     "perf": "brak",
+     "cost": "praca strojenia (1 CP), 0 PLN"
+    },
+    {
+     "id": "B",
+     "name": "Zostawić model CP032 (domyślnie)",
+     "pros": [
+      "zatwierdzony balans i ekonomia bez zmian"
+     ],
+     "cons": [
+      "znana różnica modeli Heroic"
+     ],
+     "gameplay": "uproszczony Heroic surowszy",
+     "graphics": "brak",
+     "perf": "brak",
+     "cost": "0"
+    }
+   ],
+   "recommendation": "Technicznie B do końca U09 (stabilny balans). CP041 dodatkowo udokumentował uproszczenie otwartej areny (R3 20/40 vs świat 25/40) – bez zmiany zasad.",
+   "defer": "Bez skutków dla U09; przełącznik CombatTuning.simplifiedParity pozostaje wyłączony.",
+   "evidence": [
+    {
+     "file": "reports/U09/review/cp041/CP041_PARITY_WORLD_SIM.jpg",
+     "caption": "CP041: parzystość świat vs symulacja – macierz czynników i momenty kluczowe"
+    }
+   ]
+  },
+  {
+   "id": "PD-010",
+   "title": "Wygląd Pancerza wiary",
+   "problem": "Efekt osłony kapłana ma trzy wersje w silniku (CombatVfx.wardStyle).",
+   "options": [
+    {
+     "id": "A",
+     "name": "Półprzezroczysta złota osłona (CP032)",
+     "pros": [
+      "czytelny stan ochrony"
+     ],
+     "cons": [
+      "krycie 0,12 zasłania model"
+     ],
+     "gameplay": "czytelność stanu",
+     "graphics": "kopuła",
+     "perf": "NOT RUN (różnice pomijalne – jeden efekt)",
+     "cost": "0 PLN"
+    },
+    {
+     "id": "B",
+     "name": "Pieczęć na ziemi i smugi światła",
+     "pros": [
+      "model odsłonięty"
+     ],
+     "cons": [
+      "mniej widoczny w tłumie"
+     ],
+     "gameplay": "czytelność do oceny",
+     "graphics": "pieczęć + smugi",
+     "perf": "NOT RUN",
+     "cost": "0 PLN"
+    },
+    {
+     "id": "C",
+     "name": "Trzy krążące tarcze i pierścień",
+     "pros": [
+      "wyraźny ruch, model odsłonięty"
+     ],
+     "cons": [
+      "więcej ruchu w kadrze"
+     ],
+     "gameplay": "czytelność do oceny",
+     "graphics": "tarcze",
+     "perf": "NOT RUN",
+     "cost": "0 PLN"
+    }
+   ],
+   "mix": "Możliwy MIX (zapisać składniki).",
+   "recommendation": "Brak rekomendacji technicznej – wybór czysto artystyczny. Domyślnie A do decyzji.",
+   "defer": "Bez skutków dla rozgrywki.",
+   "evidence": [
+    {
+     "file": "reports/U09/review/cp035/CP035_FAITH_WARD_VARIANTS_ABC.jpg",
+     "caption": "CP035: Pancerz wiary A | B | C na tym samym kadrze"
+    }
+   ]
+  },
+  {
+   "id": "PD-011",
+   "title": "Doświadczenie za zwykłą grupę mobów",
+   "problem": "Świat dawał poziom 1 (120 XP), symulacja poziom 2 (240 XP). CP041 ujednolicił obie ścieżki na regule skalibrowanej (poziom 2).",
+   "options": [
+    {
+     "id": "A",
+     "name": "Poziom 2 w obu ścieżkach (domyślnie)",
+     "pros": [
+      "zatwierdzony balans CP028–CP033 bez zmian",
+      "ekonomia 8 światów 3287 > 2649 dusz, M+4 identyczne"
+     ],
+     "cons": [
+      "szybszy wzrost poziomu niż w starym świecie"
+     ],
+     "gameplay": "Król za pierwszym razem ok. 83% (symulacja), świat 18/20",
+     "graphics": "brak",
+     "perf": "brak",
+     "cost": "0"
+    },
+    {
+     "id": "B",
+     "name": "Poziom 1 w obu ścieżkach",
+     "pros": [
+      "wolniejszy wzrost poziomu"
+     ],
+     "cons": [
+      "Król ok. 50%, wyprawa 179/200",
+      "M+4 tyrania 91% → 66%",
+      "margines ekonomii +24% → +2–12% – wymaga przestrojenia"
+     ],
+     "gameplay": "trudniej",
+     "graphics": "brak",
+     "perf": "brak",
+     "cost": "przestrojenie (1 CP)"
+    }
+   ],
+   "recommendation": "Technicznie A (bez przestrajania).",
+   "defer": "Bez skutków – obowiązuje A.",
+   "evidence": [
+    {
+     "file": "reports/U09/review/cp041/CP041_PARITY_WORLD_SIM.jpg",
+     "caption": "CP041: parzystość po ujednoliceniu"
+    }
+   ]
+  }
+ ],
+ "comparisons": [
+  {
+   "title": "Oświetlenie sal (CP037, przed/po)",
+   "file": "reports/U09/review/cp037/CP037_ROOM_LIGHT_BEFORE_AFTER.jpg",
+   "note": "Balans ciepłe/niebieskie i jasność sal to decyzja artystyczna; ART REVIEW REQUIRED."
+  },
+  {
+   "title": "Audio miks V1/V2 (CP034)",
+   "file": null,
+   "note": "Nagrania z SFX są INTERNAL_PROTOTYPE_ONLY (prawa do części próbek niepotwierdzone) – odsłuch wyłącznie lokalnie (.local/cp034/), nie publikujemy. Publiczne nagranie CP034 ma tylko głos."
+  },
+  {
+   "title": "Bazy postaci Codexa",
+   "file": null,
+   "note": "Najnowszy raport Codexa: zakładka CODEX (CF CP004). Pakiety nie są gotowe do integracji (CF-04 czeka na CF-03) – porównanie w silniku NOT AVAILABLE."
+  }
+ ]
 }

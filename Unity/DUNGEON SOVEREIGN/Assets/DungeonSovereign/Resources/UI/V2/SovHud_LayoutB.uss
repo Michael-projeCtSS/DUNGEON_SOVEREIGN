@@ -1,0 +1,29 @@
+/* VIS-02 B · DUNGEON OVERLORD: asymmetric. The Lord's pillar on the left is part of the crypt (Lord portrait, Will,
+   souls, plan, chronicle, minimap), intruder cards top right, the Lord's powers as large seals bottom right, alerts. */
+.sov-pillar { position: absolute; left: 0; top: 0; bottom: 0; width: 352px; padding: 30px 26px 26px 26px; }
+.sov-lord__head { flex-direction: row; align-items: center; margin-bottom: 8px; }
+.sov-lord__portrait { width: 132px; height: 132px; }
+.sov-lord__info { flex-grow: 1; margin-left: 10px; }
+.sov-lord__title { font-size: 22px; -unity-font-style: bold; color: var(--title); letter-spacing: 1px; text-shadow: 1px 2px 3px rgba(0,0,0,1); }
+.sov-lord__plan { font-size: 12px; color: var(--muted); white-space: normal; }
+.sov-lord__row { flex-direction: row; align-items: center; margin: 3px 0; }
+.sov-lord__icon { width: 30px; height: 30px; margin-right: 8px; -unity-background-scale-mode: scale-and-crop; border-radius: 15px; border-width: 1px; border-color: var(--accent); }
+.sov-lord__will { flex-grow: 1; height: 24px; }
+.sov-lord__pips { flex-direction: row; justify-content: center; margin: 2px 0 4px 0; }
+.sov-pip--will { width: 16px; height: 16px; margin: 0 6px; }
+.sov-lord__souls { font-size: 18px; -unity-font-style: bold; color: var(--accent); }
+.sov-lord__rep { font-size: 13px; color: var(--text); margin: 2px 0 0 38px; }
+.sov-chron--b { height: 150px; }
+.sov-minimap--b { width: 250px; height: 250px; align-self: center; margin-top: 4px; }
+.sov-expedition--b { position: relative; align-self: center; font-size: 13px; margin-top: 4px; }
+.sov-top--b { position: absolute; top: 6px; left: 30%; right: 22%; }
+.sov-intruders { position: absolute; right: 8px; top: 140px; width: 330px; }
+.sov-hero--intruder { height: 82px; }
+.sov-hero--intruder .sov-hero__portrait { width: 70px; height: 70px; }
+.sov-alerts { position: absolute; left: 34%; right: 26%; top: 136px; align-items: center; }
+.sov-seals { position: absolute; right: 26px; bottom: 30px; flex-direction: row; align-items: flex-end; }
+.sov-btn--seal { width: 104px; height: 104px; margin: 0 7px 18px 7px; border-radius: 52px; }
+.sov-btn--seal .sov-btn__icon, .sov-btn--seal .sov-btn__veil { left: 14px; top: 14px; right: 14px; bottom: 14px; border-radius: 40px; }
+.sov-btn--seal .sov-btn__label { font-size: 13px; -unity-font-style: bold; bottom: -20px; }
+.sov-btn--seal .sov-btn__key { right: 14px; top: 8px; font-size: 13px; }
+.sov-talk { left: 32%; right: 24%; top: 230px; }

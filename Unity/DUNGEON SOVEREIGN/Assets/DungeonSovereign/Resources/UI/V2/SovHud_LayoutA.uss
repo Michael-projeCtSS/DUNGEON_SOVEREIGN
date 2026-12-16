@@ -1,0 +1,23 @@
+/* VIS-02 A · CLASSIC STRATEGY: bottom command console across the screen (minimap · selected unit with live portrait,
+   bars, stats and abilities · Lord command grid), party column on the left, boss bar on top, chronicle above the console. */
+.sov-top { position: absolute; top: 6px; left: 26%; right: 26%; }
+.sov-party--a { position: absolute; left: 10px; top: 92px; width: 312px; }
+.sov-hero--card { height: 92px; }
+.sov-expedition { left: 16px; top: 12px; font-size: 15px; }
+.sov-console { position: absolute; left: 0; right: 0; bottom: 0; height: 252px; padding: 22px 26px 18px 26px; }
+.sov-console > .sov-panel__body { flex-direction: row; align-items: center; }
+.sov-minimap--a { width: 210px; height: 210px; margin-right: 14px; }
+.sov-unit { flex-grow: 1; flex-direction: row; align-items: center; height: 200px; padding: 0 14px; border-left-width: 1px; border-right-width: 1px; border-color: rgba(0,0,0,0.6); }
+.sov-unit__portrait { width: 176px; height: 176px; }
+.sov-unit__info { width: 420px; margin-left: 18px; }
+.sov-unit__name { font-size: 24px; -unity-font-style: bold; color: var(--title); text-shadow: 1px 2px 3px rgba(0,0,0,1); }
+.sov-unit__sub { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.sov-unit__hp { height: 26px; }
+.sov-unit__res { height: 20px; }
+.sov-unit__stats { font-size: 13px; color: var(--text); margin-top: 8px; }
+.sov-unit__abilities { flex-direction: row; margin-left: 26px; }
+.sov-btn--ability { width: 76px; height: 76px; margin: 4px; }
+.sov-commands { width: 340px; flex-direction: row; flex-wrap: wrap; justify-content: center; margin-left: 10px; }
+.sov-btn--cmd { width: 58px; height: 58px; margin: 4px 4px 18px 4px; }
+.sov-chronicle--a { position: absolute; right: 14px; bottom: 262px; width: 440px; height: 128px; }
+.sov-talk { top: 120px; }

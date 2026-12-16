@@ -102,6 +102,7 @@ namespace DungeonSovereign.UI.Hud
         /// <summary>True when the pointer is over an interactive HUD element (world input must ignore the click/scroll).</summary>
         public static bool PointerOverUi(Vector2 screen)
         {
+            if (SovHud.PointerOver(screen)) return true;   // VIS-02: the V2 prototype HUD blocks world input the same way
             var h = Instance;
             if (!h || !h.visible || h.Document == null || h.Document.rootVisualElement?.panel == null) return false;
             var panel = h.Document.rootVisualElement.panel;
@@ -217,6 +218,7 @@ namespace DungeonSovereign.UI.Hud
                 if (k.f3Key.wasPressedThisFrame) SetTheme(Themes[(System.Array.IndexOf(Themes, theme) + 1) % Themes.Length]);
                 if (k.lKey.wasPressedThisFrame && VoiceDirector.Instance) VoiceDirector.Instance.polish = !VoiceDirector.Instance.polish;
             }
+            if (SovHud.Instance && SovHud.Instance.Active) visible = false;   // VIS-02: never two HUDs at once
             Ds.Show(Root, visible);
             if (!visible) return;
             var sim = encounter ? encounter.Sim : null;

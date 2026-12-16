@@ -47,6 +47,8 @@ namespace DungeonSovereign.Architect.View
             if (!FindAnyObjectByType<CombatVfx>()) gameObject.AddComponent<CombatVfx>().runner = runner;
             if (!FindAnyObjectByType<CombatLighting>()) { var cl = gameObject.AddComponent<CombatLighting>(); cl.runner = runner; cl.world = world; }
             if (!FindAnyObjectByType<UI.Hud.DsHud>()) { var h = gameObject.AddComponent<UI.Hud.DsHud>(); h.runner = runner; }
+            // VIS-02 (U09): HUD V2 prototypes A/B/C - off by default (legacy HUD stays), F4 cycles the layouts, F5 the faction
+            if (!FindAnyObjectByType<UI.Hud.SovHud>()) { var v = gameObject.AddComponent<UI.Hud.SovHud>(); v.runner = runner; v.director = this; }
             foreach (var intro in FindObjectsByType<Characters.BossIntroSequence>(FindObjectsInactive.Include)) intro.playOnStart = false;
         }
 

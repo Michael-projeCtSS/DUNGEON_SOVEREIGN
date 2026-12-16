@@ -160,3 +160,6 @@ exports/
 
 # OPS-CLEANUP-001: local full-audit packages, not source
 /PELEN_AUDYT_MR_MAK_PROJEKTU/
+
+# VIS-04 (U09): raw FLUX UI icons/materials stay local (82 MB); manifest.json and picks.json are versioned
+art/source/ui/vis/raw/**/*.png

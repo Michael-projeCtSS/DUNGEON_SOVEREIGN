@@ -1,0 +1,30 @@
+/* VIS-02 C · SOVEREIGN TACTICAL: minimum frame, maximum battlefield. Compact role-ordered party modules, boss bar with
+   encounter timer, enrage clock and phase tracker, current-mechanics panel, thin command strip, compact chronicle. */
+.sov-top--c { position: absolute; top: 4px; left: 28%; right: 28%; }
+.sov-boss--c .sov-boss__portrait { display: none; }
+.sov-boss--c .sov-boss__col { padding: 8px 16px; }
+.sov-boss--c .sov-boss__name { font-size: 18px; }
+.sov-boss--c .sov-boss__hp { height: 20px; }
+.sov-boss--c .sov-boss__clocks { display: flex; position: absolute; right: -118px; top: 10px; width: 110px; }
+.sov-boss--c .sov-boss__tracker { display: flex; }
+.sov-party--c { position: absolute; left: 6px; top: 170px; width: 252px; }
+.sov-hero--compact { height: 58px; padding: 3px 6px 3px 4px; margin: 2px 0; }
+.sov-hero--compact .sov-hero__portrait { width: 50px; height: 50px; }
+.sov-hero--compact .sov-portrait__live, .sov-hero--compact .sov-portrait__hurt, .sov-hero--compact .sov-portrait__dead { left: 5px; top: 5px; right: 5px; bottom: 5px; }
+.sov-hero--compact .sov-portrait__emblem { width: 18px; height: 18px; }
+.sov-hero--compact .sov-portrait__level { min-width: 18px; height: 16px; font-size: 10px; }
+.sov-hero--compact .sov-hero__name { font-size: 13px; }
+.sov-hero--compact .sov-hero__sub { display: none; }
+.sov-hero--compact .sov-hero__hp { height: 15px; }
+.sov-hero--compact .sov-hero__res { height: 8px; }
+.sov-hero--compact .sov-hero__statuses { position: absolute; right: 40px; top: 2px; height: 14px; }
+.sov-hero--compact .sov-status { width: 14px; height: 14px; }
+.sov-hero--compact .sov-hero__cd { width: 30px; height: 30px; top: 12px; }
+.sov-mechanics { position: absolute; right: 6px; top: 108px; width: 330px; }
+.sov-minimap--c { position: absolute; right: 8px; bottom: 60px; width: 186px; height: 186px; }
+.sov-expedition--c { right: 14px; bottom: 34px; }
+.sov-strip { position: absolute; bottom: 22px; left: 36%; right: 36%; flex-direction: row; justify-content: center; }
+.sov-btn--strip { width: 54px; height: 54px; margin: 0 4px 12px 4px; }
+.sov-btn--strip .sov-btn__icon, .sov-btn--strip .sov-btn__veil { left: 8px; top: 8px; right: 8px; bottom: 8px; }
+.sov-chronicle--c { position: absolute; left: 6px; bottom: 8px; width: 470px; height: 76px; }
+.sov-talk { top: 110px; }

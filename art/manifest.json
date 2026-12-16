@@ -2971,6 +2971,26 @@
       "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/Voice/necropolis_lines.json + VB_Necropolis.asset",
       "license": "teksty własne; głosy lokalny Qwen3-TTS (Apache-2.0) / Chatterbox (MIT), bez klonowania głosów aktorów",
       "note": "CP030 AUD-01/AUD-02. Odsłuch właściciela NOT RUN (PD-007); klipy nie trafiają do Git."
+    },
+    {
+      "id": "U09-UI-V2-ICONS",
+      "version": 1,
+      "status": "art_review_required",
+      "approved": false,
+      "source": "Lokalny FLUX.1-schnell fp8 (ComfyUI) - tools/local_ai/vis_ui_icons.py (prompty w pliku), surowe warianty A/B lokalnie w art/source/ui/vis/raw (gitignorowane), manifest raw/manifest.json, wybór picks.json",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI/V2/Icons/*.png (46 ikon 256 px)",
+      "license": "FLUX.1-schnell Apache-2.0; prompty własne, bez cudzych assetów i znaków towarowych",
+      "note": "U09-CP043 VIS-04. Wybór wariantu techniczny (Claude), nie ACCEPT_ART."
+    },
+    {
+      "id": "U09-UI-V2-KIT",
+      "version": 1,
+      "status": "art_review_required",
+      "approved": false,
+      "source": "Generator proceduralny tools/ui/vis_frames.py (numpy/scipy) z tekstur materiałów FLUX (mat_*); 3 frakcje",
+      "output": "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Resources/UI/V2/{crypt,kingdoms,tribes,fills}/*.png, kit.json, SovHud_Kit.uss",
+      "license": "własne (generowane); materiały FLUX.1-schnell Apache-2.0",
+      "note": "U09-CP043 VIS-04: ramki 9-slice, 8 stanów przycisku, paski. Nie ACCEPT_ART."
     }
   ]
 }

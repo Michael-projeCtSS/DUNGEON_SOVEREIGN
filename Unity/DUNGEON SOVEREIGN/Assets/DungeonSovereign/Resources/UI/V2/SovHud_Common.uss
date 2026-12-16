@@ -1,0 +1,180 @@
+/* VIS-04 (U09): shared structure of the V2 HUD components. Textures and colours per faction: SovHud_Kit.uss (generated
+   by tools/ui/vis_frames.py). Positions per layout: SovHud_Layout{A,B,C}.uss. Reference resolution 1920x1080. */
+.sov-root { position: absolute; left: 0; top: 0; right: 0; bottom: 0; color: var(--text); font-size: 15px; }
+.sov-nameplates { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.sov-tag { position: absolute; right: 14px; bottom: 4px; font-size: 11px; color: var(--muted); -unity-font-style: italic; }
+
+/* panels */
+.sov-panel { padding: 22px 24px; }
+.sov-panel-thin { padding: 10px 12px; }
+.sov-panel__title { font-size: 14px; -unity-font-style: bold; color: var(--title); letter-spacing: 2px; -unity-text-align: middle-center;
+    margin: -4px 0 6px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.95); }
+.sov-panel__body { flex-grow: 1; }
+.sov-corner { position: absolute; width: 46px; height: 46px; }
+.sov-corner--tl { left: -12px; top: -12px; }
+.sov-corner--tr { right: -12px; top: -12px; scale: -1 1; }
+.sov-corner--bl { left: -12px; bottom: -12px; scale: 1 -1; }
+.sov-corner--br { right: -12px; bottom: -12px; scale: -1 -1; }
+.sov-sep { height: 12px; margin: 8px 0; }
+.sov-section { font-size: 12px; color: var(--muted); letter-spacing: 2px; -unity-font-style: bold; margin: 2px 0 4px 2px; }
+
+/* buttons: eight states */
+.sov-btn { width: 62px; height: 62px; margin: 3px; }
+.sov-btn__icon { position: absolute; left: 10px; top: 10px; right: 10px; bottom: 10px; -unity-background-scale-mode: scale-and-crop; }
+.sov-btn__veil { position: absolute; left: 10px; right: 10px; top: 10px; height: 0; background-color: rgba(4,4,8,0.68); }
+.sov-btn__cd { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-text-align: middle-center; font-size: 19px; -unity-font-style: bold;
+    color: rgb(255,240,200); text-shadow: 1px 1px 2px rgba(0,0,0,1); }
+.sov-btn__key { position: absolute; right: 6px; top: 3px; font-size: 11px; -unity-font-style: bold; color: var(--title); text-shadow: 1px 1px 1px rgba(0,0,0,1); }
+.sov-btn__label { position: absolute; left: -14px; right: -14px; bottom: -17px; font-size: 11px; -unity-text-align: upper-center; color: var(--text);
+    text-shadow: 1px 1px 1px rgba(0,0,0,1); }
+.sov-btn.is-disabled .sov-btn__icon { -unity-background-image-tint-color: rgb(110,110,118); }
+.sov-btn.is-hover { scale: 1.04 1.04; }
+.sov-btn.is-pressed { scale: 0.96 0.96; }
+.sov-btn--mini { width: 34px; height: 34px; margin: 0; }
+.sov-btn--mini .sov-btn__icon, .sov-btn--mini .sov-btn__veil { left: 5px; right: 5px; top: 5px; bottom: 5px; }
+.sov-btn--mini .sov-btn__cd { font-size: 12px; }
+
+/* bars */
+.sov-bar { height: 18px; margin: 2px 0; }
+.sov-bar__back { position: absolute; left: 4px; top: 4px; right: 4px; bottom: 4px; background-color: rgba(8,8,12,0.9); }
+.sov-bar__trail { position: absolute; left: 4px; top: 4px; bottom: 4px; width: 0; background-color: rgba(236,222,190,0.55); }
+.sov-bar__fill { position: absolute; left: 4px; top: 4px; bottom: 4px; width: 0; -unity-background-scale-mode: stretch-to-fill; }
+.sov-bar__marks { position: absolute; left: 4px; top: 2px; right: 4px; bottom: 2px; }
+.sov-bar__mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background-color: rgba(250,240,210,0.9); }
+.sov-bar__frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.sov-bar__label { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-text-align: middle-center; font-size: 11px; -unity-font-style: bold;
+    color: rgb(250,246,236); text-shadow: 1px 1px 1px rgba(0,0,0,1); }
+.sov-bar.hp .sov-bar__fill { background-image: resource("UI/V2/fills/hp"); }
+.sov-bar.hp-foe .sov-bar__fill { background-image: resource("UI/V2/fills/hp_foe"); }
+.sov-bar.hp-boss .sov-bar__fill { background-image: resource("UI/V2/fills/hp_boss"); }
+.sov-bar.res-mana .sov-bar__fill { background-image: resource("UI/V2/fills/mana"); }
+.sov-bar.res-rage .sov-bar__fill { background-image: resource("UI/V2/fills/rage"); }
+.sov-bar.res-energy .sov-bar__fill { background-image: resource("UI/V2/fills/energy"); }
+.sov-bar.res-focus .sov-bar__fill { background-image: resource("UI/V2/fills/focus"); }
+.sov-bar.cast .sov-bar__fill { background-image: resource("UI/V2/fills/cast"); }
+.sov-bar.cast-locked .sov-bar__fill { background-image: resource("UI/V2/fills/cast_locked"); }
+.sov-bar.will .sov-bar__fill { background-image: resource("UI/V2/fills/will"); }
+
+/* portraits */
+.sov-portrait { width: 72px; height: 72px; flex-shrink: 0; }
+.sov-portrait__live { position: absolute; left: 7px; top: 7px; right: 7px; bottom: 7px; background-color: rgb(14,15,20); overflow: hidden; }
+.sov-portrait__live .ds-portrait__image { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-background-scale-mode: scale-and-crop; }
+.sov-portrait__live .ds-portrait__fallback { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-text-align: middle-center; font-size: 28px;
+    -unity-font-style: bold; color: rgba(230,215,180,0.4); }
+.sov-portrait__live .ds-portrait__frame { display: none; }
+.sov-portrait__hurt { position: absolute; left: 7px; top: 7px; right: 7px; bottom: 7px; background-color: rgba(200,20,20,0); transition-property: background-color; transition-duration: 0.4s; }
+.sov-portrait.is-low .sov-portrait__hurt { background-color: rgba(190,24,24,0.30); }
+.sov-portrait__dead { position: absolute; left: 7px; top: 7px; right: 7px; bottom: 7px; background-color: rgba(10,10,14,0); background-image: none;
+    -unity-background-scale-mode: scale-to-fit; transition-property: background-color; transition-duration: 0.6s; }
+.sov-portrait.is-dead .sov-portrait__dead { background-color: rgba(12,12,16,0.72); background-image: resource("UI/V2/Icons/st_dead"); -unity-background-image-tint-color: rgba(255,255,255,0.75); }
+.sov-portrait__frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.sov-portrait.is-casting .sov-portrait__frame { -unity-background-image-tint-color: var(--accent); }
+.sov-portrait.is-speaking .sov-portrait__frame { -unity-background-image-tint-color: rgb(255,236,170); }
+.sov-portrait__emblem { position: absolute; left: -6px; bottom: -6px; width: 26px; height: 26px; border-radius: 13px; border-width: 1px; border-color: rgba(0,0,0,0.9);
+    -unity-background-scale-mode: scale-and-crop; }
+.sov-portrait__level { position: absolute; right: -4px; bottom: -6px; min-width: 24px; height: 22px; border-radius: 11px; padding: 0 5px;
+    background-color: rgb(16,16,22); border-width: 1px; border-color: var(--accent); -unity-text-align: middle-center; font-size: 12px; -unity-font-style: bold; color: var(--title); }
+.sov-portrait--round .sov-portrait__live, .sov-portrait--round .sov-portrait__hurt, .sov-portrait--round .sov-portrait__dead { border-radius: 50%; }
+.sov-portrait--round .sov-portrait__live { left: 9px; top: 9px; right: 9px; bottom: 9px; }
+
+/* hero modules */
+.sov-hero { flex-direction: row; align-items: center; margin: 3px 0; padding: 5px 8px 5px 6px; }
+.sov-hero__info { flex-grow: 1; margin-left: 8px; }
+.sov-hero__head { flex-direction: row; align-items: center; }
+.sov-hero__role { width: 18px; height: 18px; margin-right: 5px; -unity-background-scale-mode: scale-and-crop; border-radius: 3px; }
+.sov-hero__name { font-size: 15px; -unity-font-style: bold; color: var(--title); text-shadow: 1px 1px 2px rgba(0,0,0,0.95); }
+.sov-hero__sub { font-size: 11px; color: var(--muted); margin: -1px 0 1px 0; }
+.sov-hero__hp { height: 18px; }
+.sov-hero__res { height: 11px; }
+.sov-hero__res .sov-bar__back, .sov-hero__res .sov-bar__fill, .sov-hero__res .sov-bar__trail { left: 3px; top: 3px; bottom: 3px; right: 3px; }
+.sov-hero__res .sov-bar__label { display: none; }
+.sov-hero__castrow { flex-direction: row; align-items: center; height: 14px; }
+.sov-hero__cast { flex-grow: 1; height: 12px; }
+.sov-hero__cast .sov-bar__label { display: none; }
+.sov-hero__castlabel { position: absolute; left: 6px; top: -2px; font-size: 10px; color: rgb(255,240,210); text-shadow: 1px 1px 1px rgba(0,0,0,1); }
+.sov-hero__statuses { flex-direction: row; height: 18px; }
+.sov-status { width: 18px; height: 18px; margin-right: 2px; -unity-background-scale-mode: scale-and-crop; border-radius: 3px; border-width: 1px; border-color: rgba(0,0,0,0.8); }
+.sov-hero__cd { position: absolute; right: 4px; top: 4px; }
+.sov-hero.is-dead { opacity: 0.72; }
+.sov-hero.is-dead .sov-hero__name { color: rgb(150,146,140); }
+.sov-hero.is-target .sov-hero__name { color: rgb(255,140,110); }
+
+/* boss */
+.sov-boss { flex-direction: row; align-items: center; }
+.sov-boss__portrait { width: 104px; height: 104px; margin-right: -20px; }
+.sov-boss__col { flex-grow: 1; padding: 14px 28px 14px 30px; }
+.sov-boss__head { flex-direction: row; justify-content: center; align-items: flex-end; }
+.sov-boss__name { font-size: 21px; -unity-font-style: bold; color: var(--title); letter-spacing: 1px; text-shadow: 1px 2px 3px rgba(0,0,0,1); }
+.sov-boss__phase { font-size: 13px; color: var(--accent); margin-left: 12px; margin-bottom: 3px; }
+.sov-boss__hp { height: 26px; }
+.sov-boss__hp .sov-bar__label { font-size: 13px; }
+.sov-boss__pct { position: absolute; right: 12px; top: 0; bottom: 0; -unity-text-align: middle-right; font-size: 13px; -unity-font-style: bold; color: rgb(255,236,200); }
+.sov-boss__castrow { flex-direction: row; align-items: center; height: 22px; opacity: 1; transition-property: opacity; transition-duration: 0.2s; }
+.sov-boss__castrow.is-off { opacity: 0; }
+.sov-boss__casticon { width: 22px; height: 22px; margin-right: 4px; -unity-background-scale-mode: scale-and-crop; border-radius: 4px; }
+.sov-boss__cast { flex-grow: 1; height: 20px; }
+.sov-boss__cast .sov-bar__label { display: none; }
+.sov-boss__castname { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-text-align: middle-center; font-size: 12px; -unity-font-style: bold;
+    color: rgb(255,246,230); text-shadow: 1px 1px 1px rgba(0,0,0,1); }
+.sov-boss__clocks { flex-direction: column; display: none; }
+.sov-clock { flex-direction: row; align-items: center; margin: 1px 0; }
+.sov-clock__icon { width: 20px; height: 20px; margin-right: 5px; -unity-background-scale-mode: scale-and-crop; border-radius: 4px; }
+.sov-clock__text { font-size: 15px; -unity-font-style: bold; color: var(--title); }
+.sov-clock--enrage .sov-clock__text { color: rgb(240,120,90); }
+.sov-boss__clocks.is-warning .sov-clock--enrage .sov-clock__text { color: rgb(255,80,60); }
+.sov-boss__tracker { flex-direction: row; justify-content: center; height: 14px; margin-top: 3px; display: none; }
+.sov-pip { width: 12px; height: 12px; margin: 0 4px; border-radius: 6px; border-width: 1px; border-color: var(--muted); background-color: rgba(0,0,0,0.6); rotate: 45deg; border-radius: 2px; }
+.sov-pip.is-done { background-color: var(--muted); }
+.sov-pip.is-on { background-color: var(--accent); border-color: rgb(255,255,255); }
+.sov-boss.is-enraged .sov-boss__name { color: rgb(255,110,80); }
+
+/* minimap */
+.sov-minimap { width: 200px; height: 200px; flex-shrink: 0; }
+.sov-minimap__back { position: absolute; left: 14px; top: 14px; right: 14px; bottom: 14px; background-color: rgb(12,13,18); border-radius: 50%; }
+.sov-minimap__map { position: absolute; left: 22px; top: 22px; right: 22px; bottom: 22px; }
+.sov-minimap__room { position: absolute; background-color: rgba(70,76,90,0.75); border-width: 1px; border-color: rgba(150,160,180,0.5); border-radius: 2px; }
+.sov-minimap__room.is-visited { background-color: rgba(96,104,122,0.9); }
+.sov-minimap__room.is-current { background-color: rgba(118,214,232,0.35); border-color: var(--accent); }
+.sov-minimap__dot { position: absolute; width: 7px; height: 7px; margin-left: -3px; margin-top: -3px; border-radius: 4px; background-color: rgb(255,214,120); }
+.sov-minimap__focus { position: absolute; width: 22px; height: 22px; margin-left: -11px; margin-top: -11px; border-width: 1px; border-color: rgba(255,255,255,0.7); }
+.sov-minimap__frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
+/* chronicle, mechanics, alerts, expedition */
+.sov-chron__line { font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; margin: 0; padding: 0; }
+.sov-mech__line { font-size: 13px; color: var(--text); margin: 2px 0; padding: 3px 6px; background-color: rgba(0,0,0,0.35); border-left-width: 3px; border-color: var(--accent); }
+.sov-expedition { position: absolute; font-size: 13px; color: var(--title); text-shadow: 1px 1px 2px rgba(0,0,0,1); }
+.sov-alert { font-size: 16px; -unity-font-style: bold; color: var(--title); padding: 6px 18px; margin: 3px 0; background-color: rgba(10,8,12,0.78);
+    border-width: 1px; border-color: var(--accent); border-radius: 3px; -unity-text-align: middle-center; text-shadow: 1px 1px 2px rgba(0,0,0,1); }
+.sov-alert.is-death { border-color: rgb(214,58,52); color: rgb(255,170,150); }
+.sov-alert.is-boss { border-color: rgb(226,162,64); }
+
+/* nameplates */
+.sov-plate { position: absolute; width: 74px; margin-left: -37px; margin-top: -14px; }
+.sov-plate__bar { height: 11px; }
+.sov-plate__bar .sov-bar__label { display: none; }
+.sov-plate.is-selected .sov-plate__bar { height: 14px; }
+
+/* talking head (legacy component placed for V2) */
+.sov-talk { position: absolute; left: 30%; right: 30%; top: 150px; }
+
+/* 9-slice scale per component size (kit borders are authored for 256 px pieces) */
+.sov-panel { -unity-slice-scale: 0.6; }
+.sov-panel-thin, .sov-hero { -unity-slice-scale: 0.55; }
+.sov-console { -unity-slice-scale: 0.75; }
+.sov-btn { -unity-slice-scale: 0.42; }
+.sov-btn--ability, .sov-btn--cmd { -unity-slice-scale: 0.5; }
+.sov-btn--mini { -unity-slice-scale: 0.25; }
+.sov-bar__frame { -unity-slice-scale: 0.5; }
+.sov-hero__res .sov-bar__frame, .sov-hero__cast .sov-bar__frame { -unity-slice-scale: 0.32; }
+.sov-boss__hp .sov-bar__frame, .sov-unit__hp .sov-bar__frame { -unity-slice-scale: 0.7; }
+.sov-portrait__frame { -unity-slice-scale: 0.3; }
+.sov-unit__portrait .sov-portrait__frame { -unity-slice-scale: 0.7; }
+.sov-hero--compact .sov-portrait__frame { -unity-slice-scale: 0.22; }
+.sov-boss__col { -unity-slice-scale: 0.6; }
+.sov-portrait__live { left: 4px; top: 4px; right: 4px; bottom: 4px; }
+.sov-unit__portrait .sov-portrait__live { left: 12px; top: 12px; right: 12px; bottom: 12px; }
+.sov-portrait__live { -unity-background-scale-mode: scale-and-crop; }
+.sov-chron__line { text-overflow: ellipsis; }
+.sov-chron--b { flex-grow: 1; height: auto; min-height: 150px; }
+.sov-btn__glyph { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-text-align: middle-center; font-size: 22px; -unity-font-style: bold; color: var(--title); }
+.sov-tag { top: 2px; bottom: auto; right: 10px; }

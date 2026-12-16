@@ -1,0 +1,654 @@
+{
+ "model": "flux1-schnell-fp8 (Apache-2.0), local ComfyUI",
+ "cost_pln": 0,
+ "items": {
+  "lord_reinforce_A": {
+   "kind": "icons",
+   "prompt": "two skeletal warriors rising from a glowing pale-blue summoning circle in cracked black stone, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2485,
+   "size": 768
+  },
+  "lord_reinforce_B": {
+   "kind": "icons",
+   "prompt": "two skeletal warriors rising from a glowing pale-blue summoning circle in cracked black stone, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2502,
+   "size": 768
+  },
+  "lord_empower_A": {
+   "kind": "icons",
+   "prompt": "a skeletal clawed hand gripping a sword wreathed in cold blue soul fire, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2295,
+   "size": 768
+  },
+  "lord_empower_B": {
+   "kind": "icons",
+   "prompt": "a skeletal clawed hand gripping a sword wreathed in cold blue soul fire, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2312,
+   "size": 768
+  },
+  "lord_trap_A": {
+   "kind": "icons",
+   "prompt": "a dark runic floor trap with iron spikes erupting and frost-blue runes glowing, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1967,
+   "size": 768
+  },
+  "lord_trap_B": {
+   "kind": "icons",
+   "prompt": "a dark runic floor trap with iron spikes erupting and frost-blue runes glowing, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1984,
+   "size": 768
+  },
+  "lord_auto_A": {
+   "kind": "icons",
+   "prompt": "an ornate black iron hourglass with pale blue soul sand and small skull finial, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1969,
+   "size": 768
+  },
+  "lord_auto_B": {
+   "kind": "icons",
+   "prompt": "an ornate black iron hourglass with pale blue soul sand and small skull finial, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1986,
+   "size": 768
+  },
+  "lord_will_A": {
+   "kind": "icons",
+   "prompt": "a floating pale-blue soul flame inside an iron crown of bone, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1968,
+   "size": 768
+  },
+  "lord_will_B": {
+   "kind": "icons",
+   "prompt": "a floating pale-blue soul flame inside an iron crown of bone, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1985,
+   "size": 768
+  },
+  "res_souls_A": {
+   "kind": "icons",
+   "prompt": "a cluster of small translucent wailing soul wisps, pale cyan glow, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1991,
+   "size": 768
+  },
+  "res_souls_B": {
+   "kind": "icons",
+   "prompt": "a cluster of small translucent wailing soul wisps, pale cyan glow, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2008,
+   "size": 768
+  },
+  "class_warrior_A": {
+   "kind": "icons",
+   "prompt": "a heavy notched greatsword crossed with a battered round iron shield, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2403,
+   "size": 768
+  },
+  "class_warrior_B": {
+   "kind": "icons",
+   "prompt": "a heavy notched greatsword crossed with a battered round iron shield, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2420,
+   "size": 768
+  },
+  "class_paladin_A": {
+   "kind": "icons",
+   "prompt": "a radiant warhammer over a tall kite shield with a golden sun emblem, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2358,
+   "size": 768
+  },
+  "class_paladin_B": {
+   "kind": "icons",
+   "prompt": "a radiant warhammer over a tall kite shield with a golden sun emblem, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2375,
+   "size": 768
+  },
+  "class_hunter_A": {
+   "kind": "icons",
+   "prompt": "a recurve longbow with a nocked arrow and a wolf fang charm, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2291,
+   "size": 768
+  },
+  "class_hunter_B": {
+   "kind": "icons",
+   "prompt": "a recurve longbow with a nocked arrow and a wolf fang charm, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2308,
+   "size": 768
+  },
+  "class_rogue_A": {
+   "kind": "icons",
+   "prompt": "two curved daggers dripping green poison crossed in shadow, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2175,
+   "size": 768
+  },
+  "class_rogue_B": {
+   "kind": "icons",
+   "prompt": "two curved daggers dripping green poison crossed in shadow, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2192,
+   "size": 768
+  },
+  "class_priest_A": {
+   "kind": "icons",
+   "prompt": "a glowing white-gold holy chalice with rays of soft light, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2292,
+   "size": 768
+  },
+  "class_priest_B": {
+   "kind": "icons",
+   "prompt": "a glowing white-gold holy chalice with rays of soft light, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2309,
+   "size": 768
+  },
+  "class_shaman_A": {
+   "kind": "icons",
+   "prompt": "a carved wooden totem with a crackling lightning bolt and a water swirl, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2261,
+   "size": 768
+  },
+  "class_shaman_B": {
+   "kind": "icons",
+   "prompt": "a carved wooden totem with a crackling lightning bolt and a water swirl, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2278,
+   "size": 768
+  },
+  "class_mage_A": {
+   "kind": "icons",
+   "prompt": "a floating crystal orb of swirling frost and arcane violet energy above an open palm, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2039,
+   "size": 768
+  },
+  "class_mage_B": {
+   "kind": "icons",
+   "prompt": "a floating crystal orb of swirling frost and arcane violet energy above an open palm, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2056,
+   "size": 768
+  },
+  "class_warlock_A": {
+   "kind": "icons",
+   "prompt": "a green fel flame burning in a horned skull, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2384,
+   "size": 768
+  },
+  "class_warlock_B": {
+   "kind": "icons",
+   "prompt": "a green fel flame burning in a horned skull, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2401,
+   "size": 768
+  },
+  "class_druid_A": {
+   "kind": "icons",
+   "prompt": "a gnarled oak staff sprouting leaves with a bear claw mark, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2165,
+   "size": 768
+  },
+  "class_druid_B": {
+   "kind": "icons",
+   "prompt": "a gnarled oak staff sprouting leaves with a bear claw mark, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2182,
+   "size": 768
+  },
+  "role_tank_A": {
+   "kind": "icons",
+   "prompt": "a massive tower shield made of iron, front view, dented and riveted, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1959,
+   "size": 768
+  },
+  "role_tank_B": {
+   "kind": "icons",
+   "prompt": "a massive tower shield made of iron, front view, dented and riveted, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1976,
+   "size": 768
+  },
+  "role_healer_A": {
+   "kind": "icons",
+   "prompt": "a glowing green-gold healing rune cross of light, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2154,
+   "size": 768
+  },
+  "role_healer_B": {
+   "kind": "icons",
+   "prompt": "a glowing green-gold healing rune cross of light, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2171,
+   "size": 768
+  },
+  "role_melee_A": {
+   "kind": "icons",
+   "prompt": "a single bloody broadsword pointing down, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2049,
+   "size": 768
+  },
+  "role_melee_B": {
+   "kind": "icons",
+   "prompt": "a single bloody broadsword pointing down, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2066,
+   "size": 768
+  },
+  "role_ranged_A": {
+   "kind": "icons",
+   "prompt": "a single arrow in flight with motion trail, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2154,
+   "size": 768
+  },
+  "role_ranged_B": {
+   "kind": "icons",
+   "prompt": "a single arrow in flight with motion trail, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2171,
+   "size": 768
+  },
+  "role_caster_A": {
+   "kind": "icons",
+   "prompt": "a crackling magic spark bursting from a wand tip, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2171,
+   "size": 768
+  },
+  "role_caster_B": {
+   "kind": "icons",
+   "prompt": "a crackling magic spark bursting from a wand tip, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2188,
+   "size": 768
+  },
+  "st_stun_A": {
+   "kind": "icons",
+   "prompt": "stars and a cracked helmet, stunning blow impact, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1784,
+   "size": 768
+  },
+  "st_stun_B": {
+   "kind": "icons",
+   "prompt": "stars and a cracked helmet, stunning blow impact, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1801,
+   "size": 768
+  },
+  "st_dodge_A": {
+   "kind": "icons",
+   "prompt": "a blurred afterimage silhouette sidestepping a blade, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1841,
+   "size": 768
+  },
+  "st_dodge_B": {
+   "kind": "icons",
+   "prompt": "a blurred afterimage silhouette sidestepping a blade, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1858,
+   "size": 768
+  },
+  "st_curse_A": {
+   "kind": "icons",
+   "prompt": "a purple necrotic skull mark curse sigil dripping shadow, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1872,
+   "size": 768
+  },
+  "st_curse_B": {
+   "kind": "icons",
+   "prompt": "a purple necrotic skull mark curse sigil dripping shadow, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1889,
+   "size": 768
+  },
+  "st_wall_A": {
+   "kind": "icons",
+   "prompt": "a wall of overlapping glowing shields, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1758,
+   "size": 768
+  },
+  "st_wall_B": {
+   "kind": "icons",
+   "prompt": "a wall of overlapping glowing shields, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1775,
+   "size": 768
+  },
+  "st_power_A": {
+   "kind": "icons",
+   "prompt": "a fist surrounded by a red-orange power aura, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1883,
+   "size": 768
+  },
+  "st_power_B": {
+   "kind": "icons",
+   "prompt": "a fist surrounded by a red-orange power aura, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1900,
+   "size": 768
+  },
+  "st_dead_A": {
+   "kind": "icons",
+   "prompt": "a cracked skull on a dark tombstone, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1724,
+   "size": 768
+  },
+  "st_dead_B": {
+   "kind": "icons",
+   "prompt": "a cracked skull on a dark tombstone, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1741,
+   "size": 768
+  },
+  "boss_enrage_A": {
+   "kind": "icons",
+   "prompt": "a screaming horned demon skull engulfed in red flame, enrage, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2160,
+   "size": 768
+  },
+  "boss_enrage_B": {
+   "kind": "icons",
+   "prompt": "a screaming horned demon skull engulfed in red flame, enrage, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2177,
+   "size": 768
+  },
+  "boss_cast_A": {
+   "kind": "icons",
+   "prompt": "a pair of skeletal hands channeling a cold blue spell circle, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1961,
+   "size": 768
+  },
+  "boss_cast_B": {
+   "kind": "icons",
+   "prompt": "a pair of skeletal hands channeling a cold blue spell circle, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1978,
+   "size": 768
+  },
+  "boss_phase_A": {
+   "kind": "icons",
+   "prompt": "a cracked frozen crown split in two halves, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2063,
+   "size": 768
+  },
+  "boss_phase_B": {
+   "kind": "icons",
+   "prompt": "a cracked frozen crown split in two halves, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2080,
+   "size": 768
+  },
+  "ab_wall_A": {
+   "kind": "icons",
+   "prompt": "a knight bracing behind a huge shield wall, shield bash glow, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1722,
+   "size": 768
+  },
+  "ab_wall_B": {
+   "kind": "icons",
+   "prompt": "a knight bracing behind a huge shield wall, shield bash glow, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1739,
+   "size": 768
+  },
+  "ab_taunt_A": {
+   "kind": "icons",
+   "prompt": "a roaring warrior helmet with a red challenge shout wave, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1846,
+   "size": 768
+  },
+  "ab_taunt_B": {
+   "kind": "icons",
+   "prompt": "a roaring warrior helmet with a red challenge shout wave, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1863,
+   "size": 768
+  },
+  "ab_slam_A": {
+   "kind": "icons",
+   "prompt": "a shield slamming the ground with a shockwave of dust, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1719,
+   "size": 768
+  },
+  "ab_slam_B": {
+   "kind": "icons",
+   "prompt": "a shield slamming the ground with a shockwave of dust, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1736,
+   "size": 768
+  },
+  "ab_thunder_A": {
+   "kind": "icons",
+   "prompt": "a hammer striking the ground with blue thunder rings, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2052,
+   "size": 768
+  },
+  "ab_thunder_B": {
+   "kind": "icons",
+   "prompt": "a hammer striking the ground with blue thunder rings, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2069,
+   "size": 768
+  },
+  "ab_dispel_A": {
+   "kind": "icons",
+   "prompt": "a hand of light shattering a purple curse chain, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1931,
+   "size": 768
+  },
+  "ab_dispel_B": {
+   "kind": "icons",
+   "prompt": "a hand of light shattering a purple curse chain, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1948,
+   "size": 768
+  },
+  "ab_ward_A": {
+   "kind": "icons",
+   "prompt": "a translucent golden protective bubble around a small figure, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1720,
+   "size": 768
+  },
+  "ab_ward_B": {
+   "kind": "icons",
+   "prompt": "a translucent golden protective bubble around a small figure, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1737,
+   "size": 768
+  },
+  "ab_group_A": {
+   "kind": "icons",
+   "prompt": "three green healing rays descending on three silhouettes, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1847,
+   "size": 768
+  },
+  "ab_group_B": {
+   "kind": "icons",
+   "prompt": "three green healing rays descending on three silhouettes, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1864,
+   "size": 768
+  },
+  "ab_focus_A": {
+   "kind": "icons",
+   "prompt": "a praying priest silhouette with a pillar of warm light, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1834,
+   "size": 768
+  },
+  "ab_focus_B": {
+   "kind": "icons",
+   "prompt": "a praying priest silhouette with a pillar of warm light, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1851,
+   "size": 768
+  },
+  "ab_backstab_A": {
+   "kind": "icons",
+   "prompt": "a dagger plunging into a back from shadow, red slash, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2117,
+   "size": 768
+  },
+  "ab_backstab_B": {
+   "kind": "icons",
+   "prompt": "a dagger plunging into a back from shadow, red slash, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2134,
+   "size": 768
+  },
+  "ab_volley_A": {
+   "kind": "icons",
+   "prompt": "a rain of arrows falling from a dark sky, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1957,
+   "size": 768
+  },
+  "ab_volley_B": {
+   "kind": "icons",
+   "prompt": "a rain of arrows falling from a dark sky, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1974,
+   "size": 768
+  },
+  "ab_blizzard_A": {
+   "kind": "icons",
+   "prompt": "a swirling blizzard of ice shards from a storm cloud, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2156,
+   "size": 768
+  },
+  "ab_blizzard_B": {
+   "kind": "icons",
+   "prompt": "a swirling blizzard of ice shards from a storm cloud, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2173,
+   "size": 768
+  },
+  "ab_evocation_A": {
+   "kind": "icons",
+   "prompt": "a mage absorbing a spiral of blue arcane energy, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2258,
+   "size": 768
+  },
+  "ab_evocation_B": {
+   "kind": "icons",
+   "prompt": "a mage absorbing a spiral of blue arcane energy, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2275,
+   "size": 768
+  },
+  "ab_kick_A": {
+   "kind": "icons",
+   "prompt": "an armored boot kicking and breaking a glowing spell sigil, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1708,
+   "size": 768
+  },
+  "ab_kick_B": {
+   "kind": "icons",
+   "prompt": "an armored boot kicking and breaking a glowing spell sigil, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1725,
+   "size": 768
+  },
+  "res_mana_A": {
+   "kind": "icons",
+   "prompt": "a glowing deep-blue mana crystal droplet, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1838,
+   "size": 768
+  },
+  "res_mana_B": {
+   "kind": "icons",
+   "prompt": "a glowing deep-blue mana crystal droplet, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1855,
+   "size": 768
+  },
+  "res_rage_A": {
+   "kind": "icons",
+   "prompt": "a burning red angry flame fist, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1840,
+   "size": 768
+  },
+  "res_rage_B": {
+   "kind": "icons",
+   "prompt": "a burning red angry flame fist, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1857,
+   "size": 768
+  },
+  "res_energy_A": {
+   "kind": "icons",
+   "prompt": "a bright yellow lightning spark, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2075,
+   "size": 768
+  },
+  "res_energy_B": {
+   "kind": "icons",
+   "prompt": "a bright yellow lightning spark, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 2092,
+   "size": 768
+  },
+  "res_focus_A": {
+   "kind": "icons",
+   "prompt": "an aiming eye with crosshair reticle in green, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1969,
+   "size": 768
+  },
+  "res_focus_B": {
+   "kind": "icons",
+   "prompt": "an aiming eye with crosshair reticle in green, square game ability icon, stylized hand-painted dark fantasy strategy game art, bold readable central shape, strong silhouette, dramatic rim light, rich but limited palette, painterly texture, dark vignette background, no text, no letters, no border, no frame, centered composition",
+   "seed": 1986,
+   "size": 768
+  },
+  "mat_black_stone_A": {
+   "kind": "materials",
+   "prompt": "dark weathered black basalt stone blocks, subtle cracks, cold blue-grey, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 2574,
+   "size": 1024
+  },
+  "mat_black_stone_B": {
+   "kind": "materials",
+   "prompt": "dark weathered black basalt stone blocks, subtle cracks, cold blue-grey, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 2591,
+   "size": 1024
+  },
+  "mat_dark_iron_A": {
+   "kind": "materials",
+   "prompt": "dark forged iron plate, hammered, slightly rusty edges, cold steel highlights, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 2370,
+   "size": 1024
+  },
+  "mat_dark_iron_B": {
+   "kind": "materials",
+   "prompt": "dark forged iron plate, hammered, slightly rusty edges, cold steel highlights, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 2387,
+   "size": 1024
+  },
+  "mat_bone_A": {
+   "kind": "materials",
+   "prompt": "polished old ivory bone surface with fine cracks and pores, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 1837,
+   "size": 1024
+  },
+  "mat_bone_B": {
+   "kind": "materials",
+   "prompt": "polished old ivory bone surface with fine cracks and pores, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 1854,
+   "size": 1024
+  },
+  "mat_parchment_A": {
+   "kind": "materials",
+   "prompt": "dark aged leather surface, worn, deep brown, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 2379,
+   "size": 1024
+  },
+  "mat_parchment_B": {
+   "kind": "materials",
+   "prompt": "dark aged leather surface, worn, deep brown, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 2396,
+   "size": 1024
+  },
+  "mat_wood_A": {
+   "kind": "materials",
+   "prompt": "dark oak wood planks, rough grain, tribal carved notches, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 1858,
+   "size": 1024
+  },
+  "mat_wood_B": {
+   "kind": "materials",
+   "prompt": "dark oak wood planks, rough grain, tribal carved notches, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 1875,
+   "size": 1024
+  },
+  "mat_leather_A": {
+   "kind": "materials",
+   "prompt": "stitched tanned hide leather, rough tribal, warm brown, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 2158,
+   "size": 1024
+  },
+  "mat_leather_B": {
+   "kind": "materials",
+   "prompt": "stitched tanned hide leather, rough tribal, warm brown, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 2175,
+   "size": 1024
+  },
+  "mat_light_stone_A": {
+   "kind": "materials",
+   "prompt": "pale grey castle limestone blocks, clean royal masonry, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 2601,
+   "size": 1024
+  },
+  "mat_light_stone_B": {
+   "kind": "materials",
+   "prompt": "pale grey castle limestone blocks, clean royal masonry, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 2618,
+   "size": 1024
+  },
+  "mat_steel_A": {
+   "kind": "materials",
+   "prompt": "polished blued steel plate with subtle engraving lines, navy tint, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 1958,
+   "size": 1024
+  },
+  "mat_steel_B": {
+   "kind": "materials",
+   "prompt": "polished blued steel plate with subtle engraving lines, navy tint, seamless tileable texture, flat orthographic top view, even lighting, no perspective, no objects, game UI material, hand-painted stylized",
+   "seed": 1975,
+   "size": 1024
+  }
+ }
+}
