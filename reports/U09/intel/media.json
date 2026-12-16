@@ -1704,5 +1704,12 @@
   "title": "CP036 · HUD A / B / C na jednej klatce",
   "note": "[Claude] PD-003 – wybór właściciela",
   "cp": "CP036"
+ },
+ {
+  "file": "reports/U09/review/cp037/CP037_ROOM_LIGHT_BEFORE_AFTER.jpg",
+  "cat": "comparisons",
+  "title": "CP037 · Światło sala po sali przed/po",
+  "note": "[Claude] ten sam kadr gry; czerń Sanktuarium 71% → 37%",
+  "cp": "CP037"
  }
 ]

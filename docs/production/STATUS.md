@@ -8,7 +8,7 @@ Statusy: ART_REVIEW 2 · BASELINE_REPORTED 1 · PARTIAL 22 · PLANNED 86 · TECH
 ```
 OPS-01    WSP PARTIAL           Kontrakt agentów  [U09-CP028]
 OPS-04    CLA PARTIAL           Odtwarzalny profil renderowania  [U09-CP029]
-ENV-02    CLA PARTIAL           Kontrakt materiałów i oświetlenia  [U09-CP029,U09-CP032]
+ENV-02    CLA PARTIAL           Kontrakt materiałów i oświetlenia  [U09-CP032,U09-CP037]
 CF-01     COD PARTIAL           Audyt i domknięcie baz orka i trollki  [U09-CF-CP003,U09-CF-CP004]
 CF-02     COD PARTIAL           Kontrakt tożsamości wizualnej  [U09-CF-CP004]
 UI-04     CLA PARTIAL           Obserwacja 5 bohaterów  [U09-CP032,U09-CP036]
@@ -27,7 +27,7 @@ SIM-05    CLA PARTIAL           Popyt na wyprawy  [U09-CP028]
 SIM-06    CLA PARTIAL           Gildie i relacje  [U09-CP028]
 ECO-02    CLA PARTIAL           Ekonomia Władcy V2  [U09-CP028,U09-CP031]
 PERF-01   CLA PARTIAL           Profilowanie wieloskalowe  [U09-CP028,U09-CP029]
-AUD-07    CLA PARTIAL           SFX Event Director V1  [U09-CP032,U09-CP034]
+AUD-07    CLA PARTIAL           SFX Event Director V1  [U09-CP034,U09-CP037]
 ```
 
 ## Gotowe do realizacji

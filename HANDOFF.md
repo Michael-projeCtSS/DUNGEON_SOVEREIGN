@@ -50,6 +50,14 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP037 · AMBIENT SAL, ŚWIATŁO SALA PO SALI (16.12.2026, Claude, faza E)
+- **Ambient:** `Scripts/Runtime/Audio/Ambience` – `AmbienceProfiles` (nazwa sali → warstwy), `AmbienceCore` (przejście 2,5 s, −5 dB w walce, nakładka pętli 1,5 s o stałej mocy), `AmbienceDirector` (dodawany przez NecropolisDirector), `AmbienceBank` → `Resources/Audio/AMB_Necropolis.asset`. Klipy lokalne: `python tools/audio/amb_gate.py` (kopiuje z `../DS_AUDIO_FACTORY` do gitignorowanego `Audio/Ambience/Local`), potem `U09AmbienceBank.Build`. Kontrakt 7.3b.
+- **Światło:** `tools/unity/u09/U09RoomLightTune.cs` (stare → nowe wartości w skrypcie). Dowód: `U09RoomWalk.cs` (Play → Arm(dir, settle) → Status; ten sam kadr ze starymi/nowymi wartościami) → `reports/U09/data/room_light_cp037.json`, plansza `tools/report/room_light_board.py`.
+- **Pułapki:** edycja .cs w Assets podczas sondy przeładowuje domenę (przebieg tracony); Status musi szukać hosta przez `GameObject.Find` + refleksję (inny zestaw na każde wywołanie). Audyt w trybie edycji nie odpowiada grze.
+- **Problemy do CP039:** płaska nieoteksturowana płaszczyzna widoczna z mostu; Plac/Schody nie zmierzone; sprzeczne statusy AMB_* u Groka.
+- **Testy:** test-unity PASS – EditMode 185/185, PlayMode 7/7, konsola 0. **Commit:** 9a6164d. **Koszt:** ≈ 23,64 PLN, API 0, Meshy 0.
+- **Następne:** CP038 – bramka integracji Codexa.
+
 ## CP036 · KAMERA WALKI V2, HUD A/B/C (16.12.2026, Claude, faza D)
 - **Przyczyna:** w walce kamera liczyła środek drużyny z `runner.heroes` (agenci nawigacji), a walczące postacie przesuwa `EncounterView` – ognisko nad pustą posadzką.
 - **`NecropolisDirector` (framingV2, domyślnie ON; false = CP032):** żywi aktorzy walki, marginesy x 0,06–0,94, wyśrodkowanie zbyt wysokiej drużyny, oddalenie do `MaxZoomOut` 1,7×, `SafeAreaForTheme` (B: lewa kolumna 0,22, bez dolnego paska).

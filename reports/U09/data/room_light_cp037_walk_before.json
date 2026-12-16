@@ -1,0 +1,12 @@
+[
+  {"i": 3, "room": "Wielka Hala", "visited": true, "fight": true, "node": "node_003", "mean": 0.144, "p5": 0.039, "p50": 0.106, "p95": 0.392, "crushed": 0.005, "clipped": 0.0019},
+  {"i": 6, "room": "Ossuarium", "visited": true, "fight": false, "node": "node_004", "mean": 0.046, "p5": 0.012, "p50": 0.024, "p95": 0.198, "crushed": 0.619, "clipped": 0.0000},
+  {"i": 5, "room": "Most nad otchłanią", "visited": true, "fight": false, "node": "node_005", "mean": 0.137, "p5": 0.026, "p50": 0.076, "p95": 0.383, "crushed": 0.065, "clipped": 0.0006},
+  {"i": 7, "room": "Przedsionek krypty", "visited": true, "fight": false, "node": "node_005", "mean": 0.082, "p5": 0.015, "p50": 0.040, "p95": 0.240, "crushed": 0.376, "clipped": 0.0008},
+  {"i": 8, "room": "Sanktuarium pieczęci", "visited": true, "fight": false, "node": "node_005", "mean": 0.035, "p5": 0.008, "p50": 0.023, "p95": 0.108, "crushed": 0.688, "clipped": 0.0000},
+  {"i": 9, "room": "Krypta Pana Kości", "visited": true, "fight": true, "node": "node_006", "mean": 0.405, "p5": 0.012, "p50": 0.359, "p95": 0.932, "crushed": 0.109, "clipped": 0.0285},
+  {"i": 10, "room": "Sala Tronowa", "visited": true, "fight": false, "node": "node_007", "mean": 0.095, "p5": 0.008, "p50": 0.063, "p95": 0.287, "crushed": 0.321, "clipped": 0.0008},
+  {"room": "Plac nekropolii", "visited": false},
+  {"room": "Brama nekropolii", "visited": false},
+  {"room": "Schody w głąb", "visited": false}
+]

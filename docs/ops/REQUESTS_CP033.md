@@ -19,3 +19,6 @@
    - kapłan: Modlitwa skupienia (kanał 2,5 s, pętla + zakończenie) i Pancerz wiary (krótki cast 0,5 s na sojusznika).
    W klipach umieść zdarzenia animacji `cast_start` / `release` / `impact` / `footstep`, aby Claude zsynchronizował dźwięk i VFX ze zdarzeniami walki (F4).
 4. **Meshy:** pierwszeństwo dostępu ma Codex. Przed każdą generacją wykonaj `get_balance` i zapisz wynik w obu dziennikach. Ostatnie znane saldo to 270; rotację klucza wykonuje właściciel i nie jest ona jeszcze potwierdzona.
+
+## CP037 (16.12.2026) · do Groka
+- Ujednolić status 6 pętli AMB_* z AUDIO-CP035: `metadata/cp035_qa.json` podaje TECH_PASS, `metadata/assets.jsonl` TECH_FAIL (AMB_NEC_THRONE, HALL_WIND, HALL_DRIP, BRIDGE_WIND/CHAIN/WATER). Bramka Claude (`tools/audio/amb_gate.py`): 7/7 PASS technicznie; szwy pętli (most ×42–46 mediany kroku) gra ukrywa nakładką, ale czyste zapętlenie w pliku jest mile widziane.

@@ -212,19 +212,23 @@
    "status": "PARTIAL",
    "checkpoints": [
     "U09-CP029",
-    "U09-CP032"
+    "U09-CP032",
+    "U09-CP037"
    ],
    "commits": [
     "352db94",
-    "461229c"
+    "461229c",
+    "9a6164d"
    ],
    "evidence": [
     "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scripts/Editor/EnvironmentArtPostprocessor.cs",
-    "reports/U09/review/cp032/CP032_THRONE_LIGHT_BEFORE_AFTER.jpg"
+    "reports/U09/review/cp032/CP032_THRONE_LIGHT_BEFORE_AFTER.jpg",
+    "reports/U09/data/room_light_cp037.json",
+    "reports/U09/review/cp037/CP037_ROOM_LIGHT_BEFORE_AFTER.jpg"
    ],
    "blockers": [],
-   "updated": "2026-12-15",
-   "note": "Sala Tronowa: światła walki B przenikane w walce + ambient 0,34/0,33/0,32; jasność 0,058 → 0,174. ACCEPT_ART właściciela."
+   "updated": "2026-12-16",
+   "note": "Przegląd światła sala po sali w prawdziwej grze (kamera gry, ten sam kadr przed/po): czerń Sanktuarium 71%->37%, Ossuarium 69%->55%, Przedsionek 37%->24%; Krypta przepalenia 2,5%->1,6%. Plac i Schody NOT RUN. Odbiór wizualny: właściciel."
   },
   "CF-01": {
    "status": "PARTIAL",
@@ -1235,11 +1239,13 @@
    "status": "PARTIAL",
    "checkpoints": [
     "U09-CP032",
-    "U09-CP034"
+    "U09-CP034",
+    "U09-CP037"
    ],
    "commits": [
     "461229c",
-    "1617c3f"
+    "1617c3f",
+    "9a6164d"
    ],
    "evidence": [
     "reports/U09/data/sfx_gate_cp032.json",
@@ -1249,10 +1255,11 @@
     "reports/U09/data/sfx_mix_audit_cp034_v2.json",
     "reports/U09/data/cp034_recording.json",
     "reports/U09/review/cp034/CP034_COMBAT_MIX_BEFORE_AFTER.jpg",
-    "reports/U09/review/cp034/CP034_DEATH_KING_1x_1080p.mp4"
+    "reports/U09/review/cp034/CP034_DEATH_KING_1x_1080p.mp4",
+    "reports/U09/data/amb_gate_cp037.json"
    ],
    "blockers": [],
-   "note": "Miks V2: ostrzeżenia bossa czytelne (mediana -4,7 -> +5,1 dB, zamaskowane 18/23 -> 7/23), duck pod ostrzeżeniem i głosem, koincydencja w ticku; A/B z jednej walki (rdzeń-cień); odsłuch właściciela NOT RUN; telegraph.warn czeka na partię 2",
+   "note": "Ambient sal: 7 pętli AUDIO-CP035 przez bramkę amb_gate (7/7 PASS), AmbienceDirector z profilami sal, nakładka 1,5 s ukrywa szwy; odsłuch NOT RUN.",
    "updated": "2026-12-16"
   },
   "AUD-08": {

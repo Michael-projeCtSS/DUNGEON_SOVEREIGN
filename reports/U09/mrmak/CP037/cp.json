@@ -1,0 +1,154 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP037",
+ "generated_utc": "2026-12-16T10:05:48+00:00",
+ "title": "Nekropolia brzmi salami: ambient z pętli Fabryki Audio; przegląd światła sala po sali zmierzony w grze",
+ "date": "2026-12-16",
+ "goal": "U09-CP037 (faza E): świat i oświetlenie sala po sali, ambient.",
+ "sections": [
+  "overview",
+  "improvements",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 185/185 · PlayMode 7/7",
+ "cp_cost_pln": 23.63,
+ "commits": [
+  {
+   "hash": "9a6164d",
+   "subject": "U09 checkpoint 37 (world/audio): room ambience from the Audio Factory loops, room-by-room light pass measured in the real game"
+  },
+  {
+   "hash": "e884b46",
+   "subject": "U09 CP036: report data (latest CP036 - combat camera framing V2, HUD A/B/C on one frame for PD-003; Mr. Mak tab U09-CP036 under CLAUDE; graph UI-04 with evidence; test-unity 182/7/0; camera probes; costs; handoff)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP037",
+  "previous": "CP036",
+  "date": "2026-12-16",
+  "title": "Nekropolia brzmi salami: ambient z pętli Fabryki Audio; przegląd światła sala po sali zmierzony w grze",
+  "goal": "U09-CP037 (faza E): świat i oświetlenie sala po sali, ambient.",
+  "highlights": [
+   "[Claude] Ambient sal: każda z 10 sal ma swój profil z 7 pętli Groka (AUDIO-CP035: sala tronowa, hala – wiatr/kapanie/kamień, most – wiatr/łańcuchy/woda). Przejście 2,5 s między salami, −5 dB w walce. W grze: 3–6 warstw na salę, pętle przechodzą płynnie (16 przekazań do Sali Tronowej).",
+   "[Claude] Szwy pętli Groka (na moście skok ×42–46 mediany kroku sygnału) ukrywa nakładka dwóch źródeł 1,5 s o stałej mocy – bez zmian w plikach Fabryki. Bramka amb_gate: 7/7 PASS. Odsłuch właściciela: NOT RUN.",
+   "[Claude] Światło sala po sali zmierzone w prawdziwej grze (kamera gry, bez HUD; ten sam kadr ze starymi i nowymi wartościami): czerń Sanktuarium 71% → 37%, Ossuarium 69% → 55%, Przedsionek 37% → 24%; Krypta Pana Kości – przepalenia 2,5% → 1,6%.",
+   "[Claude] Audyt w trybie edycji był mylący (bez zanikania ścian i świateł z gry: Sala Tronowa czarna, choć w grze oświetlona) – zastąpiony audytem w Play Mode."
+  ],
+  "done": [
+   "[Claude] Audio/Ambience: AmbienceProfiles, AmbienceCore, AmbienceDirector, AmbienceBank; kontrakt AUDIO_EVENTS 7.3b",
+   "[Claude] tools/audio/amb_gate.py, U09AmbienceBank",
+   "[Claude] Przegląd świateł 4 sal (U09RoomLightTune) i sonda U09RoomWalk (A/B w jednej klatce)",
+   "[Claude] Testy U09AmbienceTests (3)",
+   "[Claude] Graf: ENV-02, AUD-07 PARTIAL + dowody"
+  ],
+  "new_media": [
+   "CP037_ROOM_LIGHT_BEFORE_AFTER.jpg – 8 sal z kamery gry, ten sam kadr przed/po, liczby i warstwy ambientu"
+  ],
+  "fixed": [
+   "Sanktuarium, Ossuarium, Przedsionek – bohaterowie ginęli w czerni",
+   "Krypta Pana Kości – przepalona różowa posadzka",
+   "Nekropolia bez ambientu (cisza między walkami)"
+  ],
+  "temporary": [
+   "Plac nekropolii i Schody w głąb nie zarejestrowane przez sondę (drużyna przechodzi je zanim sonda startuje / w < 1 s) – NOT RUN",
+   "Część „czerni” w metryce to otchłań i pustka poza bryłą sali – liczby porównują tylko ten sam kadr"
+  ],
+  "new_problems": [
+   "Most nad otchłanią: kamera widzi dużą płaską, nieoteksturowaną płaszczyznę (szary prostokąt) – do listy P0–P3 w CP039",
+   "Metadane Fabryki Audio sprzeczne: cp035_qa TECH_PASS vs assets.jsonl TECH_FAIL dla 6 pętli – prośba do Groka o ujednolicenie"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Odsłuch ambientu sal (ART REVIEW, odsłuch NOT RUN)",
+   "Odbiór światła 4 sal (ART REVIEW)",
+   "Otwarte: PD-003 (HUD), PD-009, PD-010, odsłuch V1/V2 (CP034), PD-007, rotacja klucza Meshy, licencja SFX"
+  ],
+  "next": [
+   "[Claude] CP038: bramka integracji Fabryki Postaci Codexa (techniczna i wizualna, zdarzenia animacji/audio)",
+   "[Grok] ujednolicić status pętli AMB_* w assets.jsonl i cp035_qa.json",
+   "[Codex] bez zmian"
+  ],
+  "cost_note": "CP037 ≈ 23,64 PLN hipotetycznej wartości tokenów Claude (3193,97 − 3170,33); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3193,97 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "Pełny test-unity: kompilacja PASS, EditMode 185/185 (+3 ambient), PlayMode 7/7, konsola 0. Sonda sal w Play Mode: 3 udane przebiegi (przed, po, A/B w jednej klatce), 2 przebiegi utracone przez błąd sondy (naprawiony).",
+  "gameplay": [],
+  "content": [],
+  "improvements": [
+   {
+    "title": "[Claude] Światło sala po sali – ten sam kadr przed / po",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Kamera gry w Play Mode, bez HUD. Czerń Sanktuarium 71% → 37%, Ossuarium 69% → 55%, Przedsionek 37% → 24%; Krypta przepalenia 2,5% → 1,6%. Przy każdej sali warstwy ambientu.",
+    "images": [
+     "reports/U09/review/cp037/CP037_ROOM_LIGHT_BEFORE_AFTER.jpg"
+    ]
+   }
+  ],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Audio: Scripts/Runtime/Audio/Ambience/*.cs, Resources/Audio/AMB_Necropolis.asset (klipy lokalne, gitignore)",
+   "Bramka: tools/audio/amb_gate.py → reports/U09/data/amb_gate_cp037.json",
+   "Światło: tools/unity/u09/U09RoomLightTune.cs, sonda U09RoomWalk.cs → reports/U09/data/room_light_cp037.json"
+  ],
+  "branch": "main",
+  "commits": [
+   "9a6164d"
+  ],
+  "current_task": {
+   "title": "Świat, światło, ambient (faza E)",
+   "state": "IN PROGRESS",
+   "nodes": [
+    "ENV-02",
+    "AUD-07"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "ART REVIEW REQUIRED",
+  "changed": [
+   "Ambient sal (nowy system)",
+   "Światła 4 sal w scenie świata"
+  ],
+  "coordination": "Grok: prośba o ujednolicenie statusów AMB_* (sprzeczne metadane). Pliki Fabryki tylko czytane, nie edytowane."
+ }
+}
