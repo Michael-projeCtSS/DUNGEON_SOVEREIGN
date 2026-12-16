@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: SFX_Necropolis
   m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Audio.Sfx.SfxBank
   entries:
+  - key: sfx.arrow.impact
+    clips:
+    - {fileID: 8300000, guid: 67ae6c9fe5107564c8630ad59b9bbca9, type: 3}
+    - {fileID: 8300000, guid: 381aaa6826f25334c96d8fabd413d387, type: 3}
+    volume: 0.65
+    jitter: 0
   - key: sfx.boss.bone_spear
     clips:
     - {fileID: 8300000, guid: 8d83f5b2822dfb249850b9c11ddfdb1a, type: 3}
@@ -21,7 +27,18 @@ MonoBehaviour:
     jitter: 0
   - key: sfx.boss.bone_spear.hit
     clips:
+    - {fileID: 8300000, guid: f1e9783c53228d74e8a98904276c112e, type: 3}
     - {fileID: 8300000, guid: 58d67532f4b218d4fbb119998d3cd4ac, type: 3}
+    volume: 0.85
+    jitter: 0
+  - key: sfx.boss.enrage
+    clips:
+    - {fileID: 8300000, guid: 02a05384e41e9634fb68a8efd8c40401, type: 3}
+    volume: 0.85
+    jitter: 0
+  - key: sfx.boss.phase
+    clips:
+    - {fileID: 8300000, guid: 6010e7370a038a94bb5da83ca5c5c616, type: 3}
     volume: 0.85
     jitter: 0
   - key: sfx.bow.release
@@ -70,6 +87,13 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 345f6ee292ddf5e43be3c60682bc262b, type: 3}
     volume: 0.65
     jitter: 0
+  - key: sfx.foot.bone.stone
+    clips:
+    - {fileID: 8300000, guid: 0db05e44b9a4bda45a6b0adfe41fd502, type: 3}
+    - {fileID: 8300000, guid: d9eb06fe6452e2c4c949d38428bdb38a, type: 3}
+    - {fileID: 8300000, guid: 4a9c7f56c770291458f698f2add7b0ec, type: 3}
+    volume: 0.35
+    jitter: 1
   - key: sfx.foot.heavy.stone
     clips:
     - {fileID: 8300000, guid: 0291216a732677642b1440d3bc942090, type: 3}
@@ -134,10 +158,36 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 09c05cffe2d63b14bb156844331d2c7e, type: 3}
     volume: 0.85
     jitter: 0
+  - key: sfx.stinger.boss_start
+    clips:
+    - {fileID: 8300000, guid: c55a429d53f72c043a69d12d2e1ab4f2, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.stinger.victory
+    clips:
+    - {fileID: 8300000, guid: 9adc319c93307664785dc2ec6a5d7871, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.stinger.wipe
+    clips:
+    - {fileID: 8300000, guid: 27e7773bfc590094997d8bea70a858e1, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.summon.rise
+    clips:
+    - {fileID: 8300000, guid: b8e442d5af1ea3f4f916a090c7968bb3, type: 3}
+    volume: 0.65
+    jitter: 0
   - key: sfx.tank.taunt
     clips:
     - {fileID: 8300000, guid: 2bc81bf66dc10cd46be942ce41dc2059, type: 3}
     - {fileID: 8300000, guid: d0cfc2147c47c8b4cbb5de3b6aaa1968, type: 3}
+    volume: 0.65
+    jitter: 0
+  - key: sfx.telegraph.warn
+    clips:
+    - {fileID: 8300000, guid: 41ae161191e4ded4e86b7c37a31ef6f0, type: 3}
+    - {fileID: 8300000, guid: f8e7007f2a129624eb23b76dac980e6c, type: 3}
     volume: 0.65
     jitter: 0
   - key: sfx.weapon.impact.bone
@@ -145,6 +195,12 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 38bf226644b3cc040838192f53b89dad, type: 3}
     - {fileID: 8300000, guid: 4b449162e6c895345a5392e089caec3e, type: 3}
     - {fileID: 8300000, guid: eb16165c666b206469178896ea318985, type: 3}
+    volume: 0.55
+    jitter: 1
+  - key: sfx.weapon.impact.flesh
+    clips:
+    - {fileID: 8300000, guid: 3397609e787d7d547978d184cacdb3ae, type: 3}
+    - {fileID: 8300000, guid: 7c20fdbdb4d195848b00a046ab7bbc61, type: 3}
     volume: 0.55
     jitter: 1
   - key: sfx.weapon.impact.metal

@@ -116,6 +116,7 @@ namespace DungeonSovereign.Audio.Sfx
                 int first = -1; foreach (var h in sim.Party) { first = h.id; break; }
                 Play(new SfxCue("sfx.encounter.start", first, SfxDirectorCore.PBoss));
                 Play(new SfxCue("sfx.encounter.ready", -1, SfxDirectorCore.PBoss));
+                foreach (var en in sim.Enemies) if (en.isBoss) { Play(new SfxCue("sfx.stinger.boss_start", -1, SfxDirectorCore.PBoss)); break; }   // CP038
             }
             if (sim == null) return;
             for (; seen < sim.events.Count; seen++)
@@ -140,9 +141,9 @@ namespace DungeonSovereign.Audio.Sfx
                 {
                     float d = Vector3.Distance(new Vector3(p.x, 0, p.z), new Vector3(q.x, 0, q.z));
                     if (d < 3f) walked[kv.Key] = (walked.TryGetValue(kv.Key, out var w) ? w : 0) + d;   // ignore teleports
-                    bool heavy = a.c.isBoss || a.c.isElite || a.c.role == HeroRole.Tank;
+                    string foot = SfxDirectorCore.FootFor(a.c); bool heavy = foot == "sfx.foot.heavy.stone";
                     if (walked.TryGetValue(kv.Key, out var sum) && sum >= (heavy ? strideHeavy : strideLight))
-                    { walked[kv.Key] = 0; Play(new SfxCue(heavy ? "sfx.foot.heavy.stone" : "sfx.foot.light.stone", kv.Key, SfxDirectorCore.PFoot)); }
+                    { walked[kv.Key] = 0; Play(new SfxCue(foot, kv.Key, SfxDirectorCore.PFoot)); }
                 }
                 lastPos[kv.Key] = p;
             }

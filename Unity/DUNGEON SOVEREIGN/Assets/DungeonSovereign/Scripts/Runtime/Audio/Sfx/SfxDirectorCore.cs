@@ -111,8 +111,17 @@ namespace DungeonSovereign.Audio.Sfx
 
         public void Missing(string key) => missing[key] = (missing.TryGetValue(key, out var n) ? n : 0) + 1;
 
-        /// <summary>Key to play when the bank has no file for <paramref name="key"/> (null = stay silent).</summary>
-        public static string Fallback(string key) => key == "sfx.telegraph.warn" ? "sfx.spell.cast.shadow" : null;
+        /// <summary>Key to play when the bank has no file for <paramref name="key"/> (null = stay silent).
+        /// CP038: Audio Factory batch 2 keys fall back to the nearest batch 1 sound; stingers, phase and enrage stay silent.</summary>
+        public static string Fallback(string key) => key switch
+        {
+            "sfx.telegraph.warn" => "sfx.spell.cast.shadow",
+            "sfx.summon.rise" => "sfx.creature.skeleton.aggro",
+            "sfx.foot.bone.stone" => "sfx.foot.light.stone",
+            "sfx.weapon.impact.flesh" => "sfx.weapon.impact.metal",
+            "sfx.arrow.impact" => "sfx.weapon.impact.bone",
+            _ => null,
+        };
 
         /// <summary>Contract keys for one combat event (empty when the event has no sound).</summary>
         public static void Map(in CombatEvent e, Combatant src, Combatant tgt, List<SfxCue> outCues)
@@ -130,7 +139,8 @@ namespace DungeonSovereign.Audio.Sfx
                             HeroRole.Ranged => "sfx.bow.release", HeroRole.Caster => "sfx.spell.cast.frost", _ => "sfx.weapon.swing.sword",
                         };
                         outCues.Add(new SfxCue(swing, src.id, src.role == HeroRole.Caster ? PSpell : PWeapon));
-                        if (tgt != null && e.amount > 0 && src.role != HeroRole.Caster) outCues.Add(new SfxCue("sfx.weapon.impact.bone", tgt.id, PWeapon));
+                        if (tgt != null && e.amount > 0 && src.role != HeroRole.Caster)
+                            outCues.Add(new SfxCue(src.role == HeroRole.Ranged ? "sfx.arrow.impact" : "sfx.weapon.impact.bone", tgt.id, PWeapon));
                     }
                     else
                     {
@@ -142,7 +152,7 @@ namespace DungeonSovereign.Audio.Sfx
                         }
                         outCues.Add(new SfxCue(src.isBoss || src.isElite ? "sfx.weapon.swing.heavy" : "sfx.weapon.swing.claw", src.id, src.isBoss ? PBoss : PCreature));
                         if (tgt != null && e.amount > 0)
-                            outCues.Add(new SfxCue(tgt.role == HeroRole.Tank ? "sfx.shield.block" : "sfx.weapon.impact.metal", tgt.id, PWeapon));
+                            outCues.Add(new SfxCue(HitOnHero(tgt), tgt.id, PWeapon));
                     }
                     break;
                 case CombatEventKind.MechanicHit:
@@ -174,7 +184,20 @@ namespace DungeonSovereign.Audio.Sfx
                     if (src != null) outCues.Add(new SfxCue("sfx.tank.taunt", src.id, PSpell));
                     break;
                 case CombatEventKind.Summon:
-                    if (src != null) outCues.Add(new SfxCue("sfx.creature.skeleton.aggro", src.id, PCreature));
+                    // CP038: the risen or summoned unit (target); the Lord's reinforcements have no source
+                    if (tgt != null || src != null) outCues.Add(new SfxCue("sfx.summon.rise", (tgt ?? src).id, PCreature));
+                    break;
+                case CombatEventKind.Phase:
+                    if (src != null) outCues.Add(new SfxCue("sfx.boss.phase", src.id, PBoss));
+                    break;
+                case CombatEventKind.Enrage:
+                    if (src != null) outCues.Add(new SfxCue("sfx.boss.enrage", src.id, PBoss));
+                    break;
+                case CombatEventKind.Victory:
+                    outCues.Add(new SfxCue("sfx.stinger.victory", -1, PBoss));
+                    break;
+                case CombatEventKind.Wipe:
+                    outCues.Add(new SfxCue("sfx.stinger.wipe", -1, PBoss));
                     break;
                 case CombatEventKind.Death:
                     if (tgt == null) break;
@@ -184,6 +207,22 @@ namespace DungeonSovereign.Audio.Sfx
                     break;
             }
         }
+
+        /// <summary>CP038: what an enemy hit on a hero sounds like - the tank's shield, plate on the melee, flesh on light armour.</summary>
+        public static string HitOnHero(Combatant hero) => hero.role switch
+        {
+            HeroRole.Tank => "sfx.shield.block",
+            HeroRole.Melee => "sfx.weapon.impact.metal",
+            _ => "sfx.weapon.impact.flesh",
+        };
+
+        /// <summary>CP038: footstep key of an actor - heavy (boss, elite, the party's tank), bone (other undead), light (heroes).
+        /// Dungeon units carry the default HeroRole (Tank), so the role only counts on the party side: until CP038 every
+        /// skeleton walked with the boss's heavy steps.</summary>
+        public static string FootFor(Combatant c) =>
+            c.isBoss || c.isElite ? "sfx.foot.heavy.stone"
+            : c.side == Side.Dungeon ? "sfx.foot.bone.stone"
+            : c.role == HeroRole.Tank ? "sfx.foot.heavy.stone" : "sfx.foot.light.stone";
 
         /// <summary>Budget check at time <paramref name="now"/> for a cue of <paramref name="length"/> seconds; true = play it.</summary>
         public bool Admit(SfxCue c, float now, float length)

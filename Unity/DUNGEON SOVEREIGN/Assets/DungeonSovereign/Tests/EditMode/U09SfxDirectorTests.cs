@@ -39,6 +39,49 @@ namespace DungeonSovereign.Tests.EditMode
         }
 
         [Test]
+        public void AudioFactoryBatch2KeysComeFromRealFightEvents()
+        {
+            // CP038: the batch 2 keys (AUDIO-CP035) are driven by simulation events, not by a timer
+            var cat = U05ArchitectContent.Load();
+            var slice = ArchitectDemoLayouts.VerticalSlice(cat);
+            var keys = new HashSet<string>();
+            for (ulong seed = 1; seed <= 3; seed++)
+            {
+                var ex = new PartyExpedition(cat, seed * 19, LordPlan.Preset("balanced"));
+                var node = slice.progression.nodes.First(n => n.label == "Król Śmierci");
+                var sim = ex.Begin("Król Śmierci", ex.Enemies(slice, node), true);
+                sim.UseArena(ArenaGrid.Open(Vector2.zero, 20f, 0.5f, new[] { (new Vector2(-7f, 2f), 1.4f), (new Vector2(7f, 2f), 1.4f) }), new Vector2(0, -12), new Vector2(0, 5));
+                sim.Run();
+                var cues = new List<SfxCue>();
+                foreach (var e in sim.events) SfxDirectorCore.Map(e, sim.Get(e.source), sim.Get(e.target), cues);
+                foreach (var c in cues) keys.Add(c.key);
+            }
+            foreach (var k in new[] { "sfx.arrow.impact", "sfx.weapon.impact.flesh", "sfx.boss.phase", "sfx.summon.rise" })
+                Assert.IsTrue(keys.Contains(k), $"{k} is triggered by a real fight (got: {string.Join(", ", keys.OrderBy(x => x))})");
+            Assert.IsTrue(keys.Contains("sfx.stinger.victory") || keys.Contains("sfx.stinger.wipe"), "the fight's end is heard");
+            Assert.IsFalse(keys.Contains("sfx.creature.skeleton.aggro"), "summons use the new key (old one is only a fallback)");
+        }
+
+        [Test]
+        public void Batch2KeysFallBackToBatch1AndStepsFollowTheBody()
+        {
+            Assert.AreEqual("sfx.foot.light.stone", SfxDirectorCore.Fallback("sfx.foot.bone.stone"));
+            Assert.AreEqual("sfx.weapon.impact.metal", SfxDirectorCore.Fallback("sfx.weapon.impact.flesh"));
+            Assert.AreEqual("sfx.creature.skeleton.aggro", SfxDirectorCore.Fallback("sfx.summon.rise"));
+            Assert.IsNull(SfxDirectorCore.Fallback("sfx.stinger.victory"), "a missing stinger stays silent");
+            var skeleton = new Combatant { side = Side.Dungeon };
+            var boss = new Combatant { side = Side.Dungeon, isBoss = true };
+            var healer = new Combatant { side = Side.Party, role = HeroRole.Healer };
+            var tank = new Combatant { side = Side.Party, role = HeroRole.Tank };
+            Assert.AreEqual("sfx.foot.bone.stone", SfxDirectorCore.FootFor(skeleton));
+            Assert.AreEqual("sfx.foot.heavy.stone", SfxDirectorCore.FootFor(boss));
+            Assert.AreEqual("sfx.foot.light.stone", SfxDirectorCore.FootFor(healer));
+            Assert.AreEqual("sfx.weapon.impact.flesh", SfxDirectorCore.HitOnHero(healer));
+            Assert.AreEqual("sfx.shield.block", SfxDirectorCore.HitOnHero(tank));
+            Assert.IsTrue(SfxDirectorCore.IsHeadline("sfx.stinger.wipe") && SfxDirectorCore.IsHeadline("sfx.boss.phase"));
+        }
+
+        [Test]
         public void BudgetLimitsVoicesAndRespectsPriority()
         {
             var core = new SfxDirectorCore { mixV2 = false };          // CP032 budget; V2 additions in MixV2* below

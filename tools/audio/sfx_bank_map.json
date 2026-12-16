@@ -1,33 +1,268 @@
 {
- "_doc": "AUD-07 SfxBank V1 (U09 CP032): contract key -> Audio Factory files (paths relative to ../DS_AUDIO_FACTORY). Gate: tools/audio/sfx_gate.py. Keys: docs/production/contracts/AUDIO_EVENTS_CONTRACT.md v1.1.",
+ "_doc": "AUD-07 SfxBank V1 (U09 CP032): contract key -> Audio Factory files (paths relative to ../DS_AUDIO_FACTORY). Gate: tools/audio/sfx_gate.py. Keys: docs/production/contracts/AUDIO_EVENTS_CONTRACT.md v1.1. CP038: Audio Factory batch 2 (AUDIO-CP035) added; bone spear hit R02 dropped for R03 (Grok handoff).",
  "keys": {
-  "sfx.weapon.swing.sword": {"family": "swing", "files": ["audio/factory/PROCESSED/cp014/SFX_WPN_SWORD_SWING_S01.wav", "audio/factory/PROCESSED/cp014/SFX_WPN_SWORD_SWING_S03.wav", "audio/factory/PROCESSED/cp014/SFX_WPN_SWORD_SWING_S05.wav"]},
-  "sfx.weapon.swing.heavy": {"family": "swing", "files": ["audio/factory/PROCESSED/audio-cp023/SFX_AXE_SWING_S01.wav", "audio/factory/PROCESSED/audio-cp023/SFX_HAMMER_SWING_S01.wav", "audio/factory/PROCESSED/audio-cp018/SFX_WAR_HEAVY_SWING_S01.wav"]},
-  "sfx.weapon.swing.dagger": {"family": "swing", "files": ["audio/factory/PROCESSED/audio-cp018/SFX_ROG_DAGGER_S01.wav"]},
-  "sfx.weapon.swing.claw": {"family": "swing", "files": ["audio/factory/PROCESSED/audio-cp025/SFX_SKEL_ATTACK_S01.wav", "audio/factory/PROCESSED/audio-cp025/SFX_GUARD_ATTACK_S01.wav", "audio/factory/PROCESSED/audio-cp025/SFX_SHADE_ATTACK_S01.wav"]},
-  "sfx.weapon.impact.metal": {"family": "impact", "files": ["audio/factory/PROCESSED/cp014/SFX_WPN_LIGHT_HIT_S01.wav", "audio/factory/PROCESSED/cp014/SFX_WPN_LIGHT_HIT_S05.wav", "audio/factory/PROCESSED/cp014/SFX_WPN_SWORD_HIT_005.wav", "audio/factory/PROCESSED/cp014/SFX_WPN_HEAVY_HIT_002.wav", "audio/factory/PROCESSED/cp014/SFX_WPN_HEAVY_HIT_005.wav"]},
-  "sfx.weapon.impact.bone": {"family": "impact", "files": ["audio/factory/PROCESSED/audio-cp023/SFX_MACE_HIT_S01.wav", "audio/factory/PROCESSED/audio-cp023/SFX_HAMMER_HIT_S01.wav", "audio/factory/PROCESSED/audio-cp023/SFX_AXE_HIT_S01.wav"]},
-  "sfx.shield.block": {"family": "block", "files": ["audio/factory/PROCESSED/cp014/SFX_WPN_SHIELD_BLOCK_001.wav", "audio/factory/PROCESSED/cp014/SFX_WPN_SHIELD_BLOCK_002.wav", "audio/factory/PROCESSED/cp014/SFX_WPN_SHIELD_BLOCK_004.wav"]},
-  "sfx.bow.release": {"family": "short", "files": ["audio/factory/PROCESSED/cp014/SFX_WPN_BOW_SHOT_002.wav", "audio/factory/PROCESSED/cp014/SFX_WPN_BOW_SHOT_004.wav"]},
-  "sfx.spell.cast.frost": {"family": "cast", "files": ["audio/factory/PROCESSED/cp014/SFX_MAGIC_FROST_S01.wav"]},
-  "sfx.spell.cast.fire": {"family": "cast", "files": ["audio/factory/PROCESSED/cp014/SFX_MAGIC_FIRE_CAST_001.wav"]},
-  "sfx.spell.cast.shadow": {"family": "cast", "files": ["audio/factory/PROCESSED/cp014/SFX_MAGIC_SHADOW_S01.wav", "audio/factory/PROCESSED/audio-cp025/SFX_NECRO_CAST_S01.wav"]},
-  "sfx.spell.impact.fire": {"family": "spell_impact", "files": ["audio/factory/PROCESSED/cp014/SFX_MAGIC_FIRE_IMPACT_003.wav", "audio/factory/PROCESSED/cp014/SFX_MAGIC_FIRE_IMPACT_005.wav"]},
-  "sfx.spell.interrupt": {"family": "short", "files": ["audio/factory/PROCESSED/cp014/SFX_CAST_INTERRUPT_S01.wav", "audio/factory/PROCESSED/cp014/SFX_CAST_INTERRUPT_S02.wav"]},
-  "sfx.heal.holy": {"family": "heal", "files": ["audio/factory/PROCESSED/cp014/SFX_MAGIC_HOLY_HEAL_001.wav", "audio/factory/PROCESSED/cp014/SFX_MAGIC_HOLY_HEAL_003.wav"]},
-  "sfx.heal.ward": {"family": "short", "files": ["audio/factory/PROCESSED/cp014/SFX_HEAL_FAITH_ARMOR_S02.wav", "audio/factory/PROCESSED/audio-cp016/SFX_HEAL_FAITH_ARMOR_RISE_S01.wav"]},
-  "sfx.heal.focus": {"family": "cast", "files": ["audio/factory/PROCESSED/cp014/SFX_HEAL_FOCUS_PRAYER_S02.wav", "audio/factory/PROCESSED/audio-cp016/SFX_HEAL_FOCUS_PRAYER_END_S01.wav"]},
-  "sfx.tank.taunt": {"family": "short", "files": ["audio/factory/PROCESSED/cp014/SFX_TANK_TAUNT_S01.wav", "audio/factory/PROCESSED/cp014/SFX_TANK_TAUNT_S02.wav"]},
-  "sfx.boss.bone_spear": {"family": "short", "files": ["audio/factory/PROCESSED/cp014/SFX_BOSS_BONE_SPEAR_S02.wav", "audio/factory/PROCESSED/audio-cp016/SFX_BOSS_BONE_SPEAR_RELEASE_S01.wav"]},
-  "sfx.boss.bone_spear.hit": {"family": "impact", "files": ["audio/factory/PROCESSED/audio-cp016/SFX_BOSS_BONE_SPEAR_HIT_S01.wav", "audio/factory/PROCESSED/audio-cp023/SFX_BOSS_BONE_SPEAR_HIT_R02.wav"]},
-  "sfx.foot.heavy.stone": {"family": "foot", "files": ["audio/factory/PROCESSED/cp014/SFX_MOV_STONE_STEP_S01.wav", "audio/factory/PROCESSED/cp014/SFX_MOV_STONE_STEP_S04.wav"]},
-  "sfx.foot.light.stone": {"family": "foot", "files": ["audio/factory/PROCESSED/cp014/SFX_MOV_STONE_STEP_S03.wav"]},
-  "sfx.creature.skeleton.pain": {"family": "vocal", "files": ["audio/factory/PROCESSED/audio-cp025/SFX_SKEL_PAIN_S01.wav"]},
-  "sfx.creature.skeleton.aggro": {"family": "vocal", "files": ["audio/factory/PROCESSED/audio-cp025/SFX_SKEL_AGGRO_S01.wav"]},
-  "sfx.death.fall.heavy": {"family": "death", "files": ["audio/factory/PROCESSED/cp014/SFX_CRE_DEATH_001.wav", "audio/factory/PROCESSED/cp014/SFX_CRE_DEATH_003.wav", "audio/factory/PROCESSED/audio-cp016/SFX_DEATH_HERO_PLATE_S01.wav"]},
-  "sfx.death.fall.light": {"family": "death", "files": ["audio/factory/PROCESSED/cp014/SFX_CRE_DEATH_004.wav", "audio/factory/PROCESSED/cp014/SFX_CRE_DEATH_005.wav", "audio/factory/PROCESSED/audio-cp016/SFX_DEATH_HERO_CLOTH_S01.wav"]},
-  "sfx.death.boss": {"family": "death", "files": ["audio/factory/PROCESSED/audio-cp016/SFX_DEATH_BOSS_KING_S01.wav", "audio/factory/PROCESSED/audio-cp016/SFX_DEATH_BOSS_KING_S02.wav"]},
-  "sfx.encounter.start": {"family": "short", "files": ["audio/factory/PROCESSED/audio-cp023/SFX_WPN_DRAW_S01.wav"]},
-  "sfx.encounter.ready": {"family": "ui", "files": ["audio/factory/UI/PROCEDURAL/SFX_UI_READY_P01.wav"]}
+  "sfx.weapon.swing.sword": {
+   "family": "swing",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_WPN_SWORD_SWING_S01.wav",
+    "audio/factory/PROCESSED/cp014/SFX_WPN_SWORD_SWING_S03.wav",
+    "audio/factory/PROCESSED/cp014/SFX_WPN_SWORD_SWING_S05.wav"
+   ]
+  },
+  "sfx.weapon.swing.heavy": {
+   "family": "swing",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp023/SFX_AXE_SWING_S01.wav",
+    "audio/factory/PROCESSED/audio-cp023/SFX_HAMMER_SWING_S01.wav",
+    "audio/factory/PROCESSED/audio-cp018/SFX_WAR_HEAVY_SWING_S01.wav"
+   ]
+  },
+  "sfx.weapon.swing.dagger": {
+   "family": "swing",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp018/SFX_ROG_DAGGER_S01.wav"
+   ]
+  },
+  "sfx.weapon.swing.claw": {
+   "family": "swing",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp025/SFX_SKEL_ATTACK_S01.wav",
+    "audio/factory/PROCESSED/audio-cp025/SFX_GUARD_ATTACK_S01.wav",
+    "audio/factory/PROCESSED/audio-cp025/SFX_SHADE_ATTACK_S01.wav"
+   ]
+  },
+  "sfx.weapon.impact.metal": {
+   "family": "impact",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_WPN_LIGHT_HIT_S01.wav",
+    "audio/factory/PROCESSED/cp014/SFX_WPN_LIGHT_HIT_S05.wav",
+    "audio/factory/PROCESSED/cp014/SFX_WPN_SWORD_HIT_005.wav",
+    "audio/factory/PROCESSED/cp014/SFX_WPN_HEAVY_HIT_002.wav",
+    "audio/factory/PROCESSED/cp014/SFX_WPN_HEAVY_HIT_005.wav"
+   ]
+  },
+  "sfx.weapon.impact.bone": {
+   "family": "impact",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp023/SFX_MACE_HIT_S01.wav",
+    "audio/factory/PROCESSED/audio-cp023/SFX_HAMMER_HIT_S01.wav",
+    "audio/factory/PROCESSED/audio-cp023/SFX_AXE_HIT_S01.wav"
+   ]
+  },
+  "sfx.shield.block": {
+   "family": "block",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_WPN_SHIELD_BLOCK_001.wav",
+    "audio/factory/PROCESSED/cp014/SFX_WPN_SHIELD_BLOCK_002.wav",
+    "audio/factory/PROCESSED/cp014/SFX_WPN_SHIELD_BLOCK_004.wav"
+   ]
+  },
+  "sfx.bow.release": {
+   "family": "short",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_WPN_BOW_SHOT_002.wav",
+    "audio/factory/PROCESSED/cp014/SFX_WPN_BOW_SHOT_004.wav"
+   ]
+  },
+  "sfx.spell.cast.frost": {
+   "family": "cast",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_MAGIC_FROST_S01.wav"
+   ]
+  },
+  "sfx.spell.cast.fire": {
+   "family": "cast",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_MAGIC_FIRE_CAST_001.wav"
+   ]
+  },
+  "sfx.spell.cast.shadow": {
+   "family": "cast",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_MAGIC_SHADOW_S01.wav",
+    "audio/factory/PROCESSED/audio-cp025/SFX_NECRO_CAST_S01.wav"
+   ]
+  },
+  "sfx.spell.impact.fire": {
+   "family": "spell_impact",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_MAGIC_FIRE_IMPACT_003.wav",
+    "audio/factory/PROCESSED/cp014/SFX_MAGIC_FIRE_IMPACT_005.wav"
+   ]
+  },
+  "sfx.spell.interrupt": {
+   "family": "short",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_CAST_INTERRUPT_S01.wav",
+    "audio/factory/PROCESSED/cp014/SFX_CAST_INTERRUPT_S02.wav"
+   ]
+  },
+  "sfx.heal.holy": {
+   "family": "heal",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_MAGIC_HOLY_HEAL_001.wav",
+    "audio/factory/PROCESSED/cp014/SFX_MAGIC_HOLY_HEAL_003.wav"
+   ]
+  },
+  "sfx.heal.ward": {
+   "family": "short",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_HEAL_FAITH_ARMOR_S02.wav",
+    "audio/factory/PROCESSED/audio-cp016/SFX_HEAL_FAITH_ARMOR_RISE_S01.wav"
+   ]
+  },
+  "sfx.heal.focus": {
+   "family": "cast",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_HEAL_FOCUS_PRAYER_S02.wav",
+    "audio/factory/PROCESSED/audio-cp016/SFX_HEAL_FOCUS_PRAYER_END_S01.wav"
+   ]
+  },
+  "sfx.tank.taunt": {
+   "family": "short",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_TANK_TAUNT_S01.wav",
+    "audio/factory/PROCESSED/cp014/SFX_TANK_TAUNT_S02.wav"
+   ]
+  },
+  "sfx.boss.bone_spear": {
+   "family": "short",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_BOSS_BONE_SPEAR_S02.wav",
+    "audio/factory/PROCESSED/audio-cp016/SFX_BOSS_BONE_SPEAR_RELEASE_S01.wav"
+   ]
+  },
+  "sfx.boss.bone_spear.hit": {
+   "family": "impact",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp016/SFX_BOSS_BONE_SPEAR_HIT_S01.wav",
+    "audio/factory/PROCESSED/audio-cp035/SFX_BOSS_BONE_SPEAR_HIT_R03.wav"
+   ]
+  },
+  "sfx.foot.heavy.stone": {
+   "family": "foot",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_MOV_STONE_STEP_S01.wav",
+    "audio/factory/PROCESSED/cp014/SFX_MOV_STONE_STEP_S04.wav"
+   ]
+  },
+  "sfx.foot.light.stone": {
+   "family": "foot",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_MOV_STONE_STEP_S03.wav"
+   ]
+  },
+  "sfx.creature.skeleton.pain": {
+   "family": "vocal",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp025/SFX_SKEL_PAIN_S01.wav"
+   ]
+  },
+  "sfx.creature.skeleton.aggro": {
+   "family": "vocal",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp025/SFX_SKEL_AGGRO_S01.wav"
+   ]
+  },
+  "sfx.death.fall.heavy": {
+   "family": "death",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_CRE_DEATH_001.wav",
+    "audio/factory/PROCESSED/cp014/SFX_CRE_DEATH_003.wav",
+    "audio/factory/PROCESSED/audio-cp016/SFX_DEATH_HERO_PLATE_S01.wav"
+   ]
+  },
+  "sfx.death.fall.light": {
+   "family": "death",
+   "files": [
+    "audio/factory/PROCESSED/cp014/SFX_CRE_DEATH_004.wav",
+    "audio/factory/PROCESSED/cp014/SFX_CRE_DEATH_005.wav",
+    "audio/factory/PROCESSED/audio-cp016/SFX_DEATH_HERO_CLOTH_S01.wav"
+   ]
+  },
+  "sfx.death.boss": {
+   "family": "death",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp016/SFX_DEATH_BOSS_KING_S01.wav",
+    "audio/factory/PROCESSED/audio-cp016/SFX_DEATH_BOSS_KING_S02.wav"
+   ]
+  },
+  "sfx.encounter.start": {
+   "family": "short",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp023/SFX_WPN_DRAW_S01.wav"
+   ]
+  },
+  "sfx.encounter.ready": {
+   "family": "ui",
+   "files": [
+    "audio/factory/UI/PROCEDURAL/SFX_UI_READY_P01.wav"
+   ]
+  },
+  "sfx.telegraph.warn": {
+   "family": "short",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp035/SFX_TEL_WARN_P01.wav",
+    "audio/factory/PROCESSED/audio-cp035/SFX_TEL_WARN_P02.wav"
+   ]
+  },
+  "sfx.foot.bone.stone": {
+   "family": "foot",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp035/SFX_FOOT_BONE_P01.wav",
+    "audio/factory/PROCESSED/audio-cp035/SFX_FOOT_BONE_P02.wav",
+    "audio/factory/PROCESSED/audio-cp035/SFX_FOOT_BONE_P03.wav"
+   ]
+  },
+  "sfx.weapon.impact.flesh": {
+   "family": "impact",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp035/SFX_IMPACT_FLESH_P01.wav",
+    "audio/factory/PROCESSED/audio-cp035/SFX_IMPACT_FLESH_P02.wav"
+   ]
+  },
+  "sfx.arrow.impact": {
+   "family": "impact",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp035/SFX_ARROW_IMPACT_P01.wav",
+    "audio/factory/PROCESSED/audio-cp035/SFX_ARROW_IMPACT_P02.wav"
+   ]
+  },
+  "sfx.boss.phase": {
+   "family": "short",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp035/SFX_BOSS_PHASE_P01.wav"
+   ]
+  },
+  "sfx.boss.enrage": {
+   "family": "short",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp035/SFX_BOSS_ENRAGE_P01.wav"
+   ]
+  },
+  "sfx.summon.rise": {
+   "family": "cast",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp035/SFX_SUMMON_RISE_P01.wav"
+   ]
+  },
+  "sfx.stinger.boss_start": {
+   "family": "stinger",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp035/SFX_STING_BOSS_START_P01.wav"
+   ]
+  },
+  "sfx.stinger.victory": {
+   "family": "stinger",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp035/SFX_STING_VICTORY_P01.wav"
+   ]
+  },
+  "sfx.stinger.wipe": {
+   "family": "stinger",
+   "files": [
+    "audio/factory/PROCESSED/audio-cp035/SFX_STING_WIPE_P01.wav"
+   ]
+  }
  }
 }
