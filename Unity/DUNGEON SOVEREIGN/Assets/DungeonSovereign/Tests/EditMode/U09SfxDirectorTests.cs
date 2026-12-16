@@ -33,7 +33,7 @@ namespace DungeonSovereign.Tests.EditMode
             }
             // swing, impact, block, cast, heal, interrupt, death (the view adds footsteps and the encounter start)
             foreach (var k in new[] { "sfx.weapon.swing.heavy", "sfx.weapon.swing.dagger", "sfx.bow.release", "sfx.shield.block", "sfx.weapon.impact.bone",
-                                      "sfx.spell.cast.shadow", "sfx.heal.holy", "sfx.spell.interrupt", "sfx.tank.taunt" })
+                                      "sfx.telegraph.warn", "sfx.heal.holy", "sfx.spell.interrupt", "sfx.tank.taunt" })
                 Assert.IsTrue(keys.Contains(k), $"{k} is triggered by a real fight (got: {string.Join(", ", keys.OrderBy(x => x))})");
             Assert.IsTrue(keys.Any(k => k.StartsWith("sfx.death.")), "deaths are heard");
         }
@@ -41,7 +41,7 @@ namespace DungeonSovereign.Tests.EditMode
         [Test]
         public void BudgetLimitsVoicesAndRespectsPriority()
         {
-            var core = new SfxDirectorCore();
+            var core = new SfxDirectorCore { mixV2 = false };          // CP032 budget; V2 additions in MixV2* below
             Assert.IsTrue(core.Admit(new SfxCue("sfx.foot.light.stone", 1, SfxDirectorCore.PFoot), 0f, 0.2f));
             Assert.IsFalse(core.Admit(new SfxCue("sfx.foot.light.stone", 1, SfxDirectorCore.PFoot), 0.05f, 0.2f), "same key from the same source is gated");
             int swings = 0;
@@ -53,6 +53,56 @@ namespace DungeonSovereign.Tests.EditMode
             Assert.IsFalse(fill.Admit(new SfxCue("sfx.foot.extra", 99, SfxDirectorCore.PFoot), 0.1f, 1f), "no room for an equal priority");
             Assert.IsTrue(fill.Admit(new SfxCue("sfx.spell.interrupt", 99, SfxDirectorCore.PBoss), 0.1f, 1f), "a boss/interrupt cue steals a footstep voice");
             Assert.AreEqual(SfxDirectorCore.MaxVoices, fill.Playing(0.1f));
+        }
+
+        [Test]
+        public void MixV2DucksWeaponsUnderABossWarningAndDialogue()
+        {
+            var core = new SfxDirectorCore();
+            Assert.AreEqual(0f, core.DuckDb(1f, SfxDirectorCore.PWeapon), 1e-4f, "no duck before any warning");
+            Assert.IsTrue(core.Admit(new SfxCue("sfx.telegraph.warn", 7, SfxDirectorCore.PBoss), 1f, 0.6f));
+            Assert.AreEqual(SfxDirectorCore.DuckHeadlineDb, core.DuckDb(1.2f, SfxDirectorCore.PWeapon), 1e-4f, "weapons duck under the warning");
+            Assert.AreEqual(SfxDirectorCore.DuckHeadlineDb, core.DuckDb(1.2f, SfxDirectorCore.PFoot), 1e-4f, "steps too");
+            Assert.AreEqual(0f, core.DuckDb(1.2f, SfxDirectorCore.PSpell), 1e-4f, "heals and spells keep their level");
+            Assert.AreEqual(SfxDirectorCore.DuckHeadlineDb / 2f, core.DuckDb(1.6f + SfxDirectorCore.DuckRelease / 2f, SfxDirectorCore.PWeapon), 0.05f, "release");
+            Assert.AreEqual(0f, core.DuckDb(2f, SfxDirectorCore.PWeapon), 1e-4f, "back to full level");
+            core.Voice(true, 3f);
+            Assert.AreEqual(SfxDirectorCore.DuckVoiceDb, core.DuckDb(3.5f, SfxDirectorCore.PCreature), 1e-4f, "dialogue ducks creatures");
+            core.Voice(false, 5f);
+            Assert.AreEqual(0f, core.DuckDb(5f + SfxDirectorCore.DuckRelease + 0.01f, SfxDirectorCore.PCreature), 1e-4f);
+            Assert.AreEqual(2, core.duckLog.Count, "both windows are logged for the offline mix");
+            var v1 = new SfxDirectorCore { mixV2 = false };
+            v1.Admit(new SfxCue("sfx.telegraph.warn", 7, SfxDirectorCore.PBoss), 1f, 0.6f);
+            Assert.AreEqual(0f, v1.DuckDb(1.2f, SfxDirectorCore.PWeapon), 1e-4f, "V1 has no duck");
+            Assert.AreEqual(1f, v1.Trim(new SfxCue("sfx.foot.light.stone", 1, SfxDirectorCore.PFoot)), 1e-5f, "V1 has no trims");
+        }
+
+        [Test]
+        public void MixV2TrimsTheDenseFamiliesAndLiftsWarnings()
+        {
+            Assert.Greater(SfxDirectorCore.TrimDb(new SfxCue("sfx.spell.interrupt", 1, SfxDirectorCore.PBoss)), 0f);
+            Assert.Greater(SfxDirectorCore.TrimDb(new SfxCue("sfx.telegraph.warn", 1, SfxDirectorCore.PBoss)), 0f);
+            Assert.Less(SfxDirectorCore.TrimDb(new SfxCue("sfx.foot.light.stone", 1, SfxDirectorCore.PFoot)), -3f);
+            Assert.Less(SfxDirectorCore.TrimDb(new SfxCue("sfx.weapon.impact.bone", 1, SfxDirectorCore.PWeapon)), 0f);
+            Assert.Less(SfxDirectorCore.TrimDb(new SfxCue("sfx.weapon.swing.dagger", 1, SfxDirectorCore.PWeapon)), 0f);
+            Assert.AreEqual(0f, SfxDirectorCore.TrimDb(new SfxCue("sfx.weapon.swing.heavy", 1, SfxDirectorCore.PBoss)), 1e-5f, "the boss swing stays");
+            Assert.AreEqual("sfx.spell.cast.shadow", SfxDirectorCore.Fallback("sfx.telegraph.warn"), "warning falls back until batch 2");
+            Assert.IsNull(SfxDirectorCore.Fallback("sfx.weapon.impact.bone"));
+        }
+
+        [Test]
+        public void MixV2StaggersAndCapsTheSameKeyStartedInOneTick()
+        {
+            var core = new SfxDirectorCore();
+            int ok = 0; var delays = new List<float>();
+            for (int i = 0; i < 6; i++)
+                if (core.Admit(new SfxCue("sfx.weapon.impact.bone", 100 + i, SfxDirectorCore.PWeapon), 2f, 0.4f)) { ok++; delays.Add(core.LastDelay); }
+            Assert.AreEqual(SfxDirectorCore.CoincidenceMax, ok, "one tick: at most two starts of a key");
+            Assert.AreEqual(0f, delays[0], 1e-6f);
+            Assert.AreEqual(SfxDirectorCore.CoincidenceDelay, delays[1], 1e-6f, "the second one starts late (no phase-locked sum)");
+            Assert.AreEqual(4, core.droppedCoincident);
+            Assert.IsTrue(core.Admit(new SfxCue("sfx.weapon.impact.bone", 200, SfxDirectorCore.PWeapon), 2.1f, 0.4f), "next tick plays again");
+            Assert.AreEqual(7, core.requested);
         }
     }
 }

@@ -115,9 +115,23 @@ Nowe klucze względem v1: `sfx.weapon.swing.heavy`, `sfx.weapon.impact.bone`, `s
 | `sfx.weapon.swing.heavy` | 3 |
 | `sfx.weapon.swing.sword` | 3 |
 
-Mapowanie zdarzeń (źródło prawdy: `SfxDirectorCore.Map`): Attack drużyny → zamach wg roli + trafienie na celu (kość dla nieumarłych); Attack bossa „Kościana włócznia” → `sfx.boss.bone_spear` + `.hit`; trafienie w tanka → `sfx.shield.block`; Cast → shadow (loch) / focus / holy (leczący) / fire; Telegraph wroga z obrażeniami → `sfx.spell.cast.shadow`; Heal → `sfx.heal.holy`; udane przerwanie („przerywa:”) → `sfx.spell.interrupt`; Defensive leczącego → `sfx.heal.ward`, pozostałe → `sfx.shield.block`; Taunt → `sfx.tank.taunt`; Summon → `sfx.creature.skeleton.aggro`; Death → `sfx.death.boss` / ból szkieleta + upadek lekki / upadek ciężki (tank) lub lekki. Kroki z dystansu aktora (krok co 1,5 m ciężki, 1,2 m lekki).
+Mapowanie zdarzeń (źródło prawdy: `SfxDirectorCore.Map`): Attack drużyny → zamach wg roli + trafienie na celu (kość dla nieumarłych); Attack bossa „Kościana włócznia” → `sfx.boss.bone_spear` + `.hit`; trafienie w tanka → `sfx.shield.block`; Cast → shadow (loch) / focus / holy (leczący) / fire; Telegraph wroga z obrażeniami → `sfx.telegraph.warn` (od CP034; dopóki partia 2 go nie dostarczy, `SfxDirectorCore.Fallback` gra `sfx.spell.cast.shadow`, a brak liczy audyt); Heal → `sfx.heal.holy`; udane przerwanie („przerywa:”) → `sfx.spell.interrupt`; Defensive leczącego → `sfx.heal.ward`, pozostałe → `sfx.shield.block`; Taunt → `sfx.tank.taunt`; Summon → `sfx.creature.skeleton.aggro`; Death → `sfx.death.boss` / ból szkieleta + upadek lekki / upadek ciężki (tank) lub lekki. Kroki z dystansu aktora (krok co 1,5 m ciężki, 1,2 m lekki).
 
 Brakujące klucze (prośba do Groka, AUD-08 partia 2): `sfx.telegraph.warn`, `sfx.stinger.{boss_start,victory,wipe}`, `sfx.boss.{phase,enrage}`, `sfx.summon.rise`, `sfx.foot.bone.stone`, `sfx.weapon.impact.flesh`, `sfx.arrow.impact`, wariant `sfx.boss.bone_spear.hit` ≤ 0,8 s, pętla `amb.necropolis.throne` 30–90 s.
+
+### 7.3a Miks walki V2 (CP034)
+Pomiar CP032 (`reports/U09/data/sfx_mix_audit_cp032.json`): 17 z 19 sygnałów kluczowych zamaskowanych (mediana −5,7 dB względem reszty miksu), zamachy + trafienia 64% energii, szczyt +5 dBFS przed limiterem przez identyczne pliki startujące w tym samym ticku symulacji. Priorytety miksu (źródło prawdy: `SfxDirectorCore`):
+
+| Poziom | Kategoria (priorytet) | Poziom V2 | Duck |
+|---|---|---|---|
+| 1 | ostrzeżenia bossa, przerwania, śmierć bossa, stingery, `sfx.boss.*` (PBoss) | +3 dB | – (wyzwalają duck) |
+| 1 | głos (szyna Dialogue) | – | wyzwala duck −6 dB |
+| 2 | zaklęcia i leczenie (PSpell) | czary drużyny −2 dB | nie |
+| 3 | zamachy i trafienia (PWeapon), zamach bossa (PBoss) | −4 dB (blok −2 dB, zamach bossa 0 dB) | −8 dB pod ostrzeżeniem, −6 dB pod głosem |
+| 4 | stwory i upadki (PCreature) | 0 dB | jak wyżej |
+| 5 | kroki (PFoot) | −6 dB | jak wyżej |
+
+Duck: atak 30 ms, trzymanie = długość ostrzeżenia (maks. 1 s), puszczenie 250 ms; działa też na dźwiękach już grających. Ten sam klucz w oknie 30 ms: najwyżej 2 starty, drugi 25 ms później. `SfxDirector.mixV2 = false` przywraca miks CP032. Przy nagraniu rdzeń‑cień z drugim miksem widzi te same zdarzenia, pliki i jitter (A/B z jednej walki). Wymagania wobec fabryki: pliki ostrzegawcze z wyraźnym atakiem w pierwszych 100 ms i krótkim ogonem; warianty ≥ 3 dla kluczy granych > 1/s.
 
 ### 7.4 Licencja i dystrybucja (decyzja CP032)
 Metadane fabryki: `INTERNAL_PROTOTYPE_ONLY` (Stable Audio / ACE-Step przez Mirli; UI proceduralne – oryginalna synteza). Dlatego: pliki tylko lokalnie w `Audio/Sfx/Local/` (gitignorowane), wyłącznie do testów wewnętrznych; **publiczne nagrania i Release bez SFX** (wersja z głosem albo bez dźwięku). Wersja z SFX zostaje lokalnie do odsłuchu właściciela. Zmiana tego wymaga decyzji właściciela o licencji modeli. Odsłuch właściciela: NOT RUN.

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using DungeonSovereign.Combat;
 
@@ -16,6 +17,11 @@ namespace DungeonSovereign.Audio.Sfx
     /// (docs/production/contracts/AUDIO_EVENTS_CONTRACT.md v1.1) and enforces the playback budget: voices per key,
     /// 32 voices in total, minimum retrigger gap per key and source, priority on overflow. No Unity objects: tested in
     /// EditMode; <see cref="SfxDirector"/> plays the accepted cues.
+    /// Mix V2 (CP034, reports/U09/data/sfx_mix_audit_cp03*.json): the CP032 fight had 17 of 19 headline cues (boss casts,
+    /// interrupts, boss death, voice) masked by swings and impacts (median -5.7 dB against everything else, swings + impacts
+    /// 64% of the energy) and a +5 dBFS pre-limit peak from identical files started in the same simulation tick. V2 adds
+    /// category trims, a sidechain duck of weapons/creatures/steps under headline cues and dialogue, and at most two
+    /// starts of one key within 30 ms (the second 25 ms late). <see cref="mixV2"/> = false restores the CP032 mix.
     /// </summary>
     public sealed class SfxDirectorCore
     {
@@ -32,6 +38,77 @@ namespace DungeonSovereign.Audio.Sfx
         readonly Dictionary<(string, int), float> lastPlay = new();
         readonly List<(string key, float end, int priority)> playing = new();
         public int accepted, droppedGap, droppedVoices;
+
+        // ------------------------------------------------------------------ mix V2 (CP034)
+        public bool mixV2 = true;
+        public const float CoincidenceWindow = 0.03f, CoincidenceDelay = 0.025f;
+        public const int CoincidenceMax = 2;
+        public const float DuckHeadlineDb = -8f, DuckVoiceDb = -6f, DuckAttack = 0.03f, DuckRelease = 0.25f, DuckHoldMax = 1f;
+        /// <summary>Requested cues, cues dropped as coincident (same key, same instant), voices stolen on overflow.</summary>
+        public int requested, droppedCoincident, stolen;
+        /// <summary>Keys asked for that the bank has no file for (silent keys), with counts.</summary>
+        public readonly Dictionary<string, int> missing = new();
+        /// <summary>Delay (s) the last admitted cue must start with (staggered coincident start).</summary>
+        public float LastDelay { get; private set; }
+        /// <summary>Every duck window (from, to, depth dB), in order: recorders replay the envelope offline.</summary>
+        public readonly List<(float from, float to, float db)> duckLog = new();
+        readonly List<(float from, float to, float db)> ducks = new();
+        readonly Dictionary<string, (float t, int n)> coincident = new();
+        float voiceFrom = -1f;
+
+        /// <summary>Cues that must stay readable over the fight: boss casts and warnings, interrupts, boss death, stingers.</summary>
+        public static bool IsHeadline(string key) =>
+            key == "sfx.spell.cast.shadow" || key == "sfx.telegraph.warn" || key == "sfx.spell.interrupt" || key == "sfx.death.boss"
+            || key.StartsWith("sfx.boss.") || key.StartsWith("sfx.encounter.") || key.StartsWith("sfx.stinger.");
+
+        /// <summary>Weapons, creatures and steps give way to headline cues and dialogue.</summary>
+        public static bool Duckable(int priority) => priority <= PWeapon;
+
+        /// <summary>V2 category level (dB) against the bank volume: the dense families down, warnings up.</summary>
+        public static float TrimDb(SfxCue c)
+        {
+            string k = c.key;
+            if (IsHeadline(k)) return 3f;
+            if (k.StartsWith("sfx.foot.")) return -6f;
+            if (k.StartsWith("sfx.weapon.impact.")) return -4f;
+            if (k.StartsWith("sfx.weapon.swing.") || k == "sfx.bow.release") return c.priority >= PBoss ? 0f : -4f;
+            if (k == "sfx.shield.block") return -2f;
+            if (k.StartsWith("sfx.spell.cast.")) return -2f;
+            return 0f;
+        }
+
+        /// <summary>Duck (dB, ≤ 0) for a cue of this priority at <paramref name="now"/>.</summary>
+        public float DuckDb(float now, int priority)
+        {
+            if (!mixV2 || !Duckable(priority)) return 0f;
+            float d = 0f;
+            if (voiceFrom >= 0 && now >= voiceFrom) d = DuckVoiceDb * Math.Min(1f, (now - voiceFrom) / DuckAttack);
+            for (int i = ducks.Count - 1; i >= 0; i--)
+            {
+                var w = ducks[i];
+                if (now > w.to + DuckRelease + 5f) { ducks.RemoveAt(i); continue; }
+                if (now < w.from) continue;
+                float a = now < w.from + DuckAttack ? (now - w.from) / DuckAttack : now <= w.to ? 1f : 1f - (now - w.to) / DuckRelease;
+                if (a > 0) d = Math.Min(d, w.db * a);
+            }
+            return d;
+        }
+
+        /// <summary>Linear gain of a cue relative to the bank volume, without the duck (trim only; 1 in V1).</summary>
+        public float Trim(SfxCue c) => mixV2 ? AudioBusLevels.DbToLinear(TrimDb(c)) : 1f;
+
+        /// <summary>Dialogue on/off (VoiceDirector): ducks weapons, creatures and steps while a line plays.</summary>
+        public void Voice(bool speaking, float now)
+        {
+            if (!mixV2) return;
+            if (speaking && voiceFrom < 0) voiceFrom = now;
+            else if (!speaking && voiceFrom >= 0) { var w = (voiceFrom, now, DuckVoiceDb); ducks.Add(w); duckLog.Add(w); voiceFrom = -1f; }
+        }
+
+        public void Missing(string key) => missing[key] = (missing.TryGetValue(key, out var n) ? n : 0) + 1;
+
+        /// <summary>Key to play when the bank has no file for <paramref name="key"/> (null = stay silent).</summary>
+        public static string Fallback(string key) => key == "sfx.telegraph.warn" ? "sfx.spell.cast.shadow" : null;
 
         /// <summary>Contract keys for one combat event (empty when the event has no sound).</summary>
         public static void Map(in CombatEvent e, Combatant src, Combatant tgt, List<SfxCue> outCues)
@@ -75,8 +152,9 @@ namespace DungeonSovereign.Audio.Sfx
                     else outCues.Add(new SfxCue("sfx.spell.cast.fire", src.id, PSpell));
                     break;
                 case CombatEventKind.Telegraph:
-                    // enemy casts (amount = cast time); informational lines (amount 0) are silent
-                    if (src != null && src.side == Side.Dungeon && e.amount > 0) outCues.Add(new SfxCue("sfx.spell.cast.shadow", src.id, PBoss));
+                    // enemy casts (amount = cast time); informational lines (amount 0) are silent. Contract v1.1: the warning key;
+                    // until Audio Factory batch 2 delivers it the director falls back to sfx.spell.cast.shadow (Fallback).
+                    if (src != null && src.side == Side.Dungeon && e.amount > 0) outCues.Add(new SfxCue("sfx.telegraph.warn", src.id, PBoss));
                     break;
                 case CombatEventKind.Heal:
                     if (tgt != null) outCues.Add(new SfxCue("sfx.heal.holy", tgt.id, PSpell));
@@ -106,8 +184,14 @@ namespace DungeonSovereign.Audio.Sfx
         /// <summary>Budget check at time <paramref name="now"/> for a cue of <paramref name="length"/> seconds; true = play it.</summary>
         public bool Admit(SfxCue c, float now, float length)
         {
+            requested++; LastDelay = 0f;
             playing.RemoveAll(p => p.end <= now);
             if (lastPlay.TryGetValue((c.key, c.at), out var last) && now - last < GapFor(c.key)) { droppedGap++; return false; }
+            if (mixV2 && coincident.TryGetValue(c.key, out var co) && now - co.t < CoincidenceWindow)
+            {
+                if (co.n >= CoincidenceMax) { droppedCoincident++; return false; }
+                LastDelay = CoincidenceDelay * co.n;
+            }
             int sameKey = 0; foreach (var p in playing) if (p.key == c.key) sameKey++;
             if (sameKey >= VoicesFor(c.key)) { droppedVoices++; return false; }
             if (playing.Count >= MaxVoices)
@@ -115,9 +199,15 @@ namespace DungeonSovereign.Audio.Sfx
                 int low = -1; for (int i = 0; i < playing.Count; i++) if (playing[i].priority < c.priority && (low < 0 || playing[i].priority < playing[low].priority)) low = i;
                 if (low < 0) { droppedVoices++; return false; }
                 playing.RemoveAt(low);                                   // steal the lowest-priority voice
+                stolen++;
             }
-            playing.Add((c.key, now + length, c.priority));
+            playing.Add((c.key, now + LastDelay + length, c.priority));
             lastPlay[(c.key, c.at)] = now;
+            if (mixV2)
+            {
+                coincident[c.key] = coincident.TryGetValue(c.key, out var k0) && now - k0.t < CoincidenceWindow ? (k0.t, k0.n + 1) : (now, 1);
+                if (IsHeadline(c.key)) { var w = (now, now + Math.Min(length, DuckHoldMax), DuckHeadlineDb); ducks.Add(w); duckLog.Add(w); }
+            }
             accepted++;
             return true;
         }

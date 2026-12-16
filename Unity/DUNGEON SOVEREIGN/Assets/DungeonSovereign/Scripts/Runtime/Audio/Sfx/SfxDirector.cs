@@ -10,11 +10,12 @@ namespace DungeonSovereign.Audio.Sfx
     /// bridge as <see cref="Voice.VoiceDirector"/>), maps them to contract keys with <see cref="SfxDirectorCore"/>, and plays
     /// the admitted cues from a pool of 32 AudioSources at the combatant's position on the Sfx bus. Footsteps come from
     /// the view (distance walked by each actor). Variants: <see cref="ShuffleBag"/>, ±2 semitones / ±1.5 dB jitter.
-    /// <see cref="Timeline"/> lists every played clip in game seconds for frame-accurate recordings.
+    /// <see cref="Timeline"/> lists every played clip in game seconds for frame-accurate recordings (volume = level before
+    /// the duck; the duck envelope is <see cref="SfxDirectorCore.duckLog"/>). CP034: mix V2 (see <see cref="SfxDirectorCore"/>).
     /// </summary>
     public sealed class SfxDirector : MonoBehaviour
     {
-        public struct Shot { public float t; public string clip; public float volume; public float pan; public string key; }
+        public struct Shot { public float t; public string clip; public float volume; public float pan; public string key; public int priority; }
 
         public static SfxDirector Instance { get; private set; }
         public SfxBank bank;
@@ -24,13 +25,24 @@ namespace DungeonSovereign.Audio.Sfx
         [Range(0, 1)] public float spatial = 0.55f;
         public float strideHeavy = 1.5f, strideLight = 1.2f;
         public bool recordTimeline;
+        [Tooltip("CP034 mix V2: category trims, duck under boss warnings and dialogue, staggered coincident starts. Off = CP032 mix.")]
+        public bool mixV2 = true;
 
         public SfxDirectorCore Core { get; } = new();
+        /// <summary>While recording: a second core with the other mix sees the same cues, files and jitter, so one fight
+        /// yields both timelines (A/B that differs only in the mix). <see cref="ShadowTimeline"/> holds its plays.</summary>
+        public SfxDirectorCore Shadow { get; private set; }
+        public readonly List<Shot> ShadowTimeline = new();
         public float Clock { get; private set; }
         public readonly List<Shot> Timeline = new();
         public int Played { get; private set; }
+        /// <summary>Main-thread cost of the director (bridge, footsteps, duck), ms: total, worst frame, frames measured.</summary>
+        public double CpuMs { get; private set; }
+        public double CpuMaxMs { get; private set; }
+        public int CpuFrames { get; private set; }
 
         AudioSource[] pool;
+        float[] poolBase; int[] poolPriority;
         int next;
         CombatSim sim;
         int seen;
@@ -46,6 +58,7 @@ namespace DungeonSovereign.Audio.Sfx
             if (!bank) bank = Resources.Load<SfxBank>("Audio/SFX_Necropolis");
             if (!runner) runner = FindAnyObjectByType<Architect.View.PartyRunner>();
             pool = new AudioSource[SfxDirectorCore.MaxVoices];
+            poolBase = new float[pool.Length]; poolPriority = new int[pool.Length];
             for (int i = 0; i < pool.Length; i++)
             {
                 var go = new GameObject($"Sfx{i:00}"); go.transform.SetParent(transform, false);
@@ -62,8 +75,30 @@ namespace DungeonSovereign.Audio.Sfx
             float dt = Time.timeScale > 0 ? Time.deltaTime : 0f;          // game seconds: follows the 1/2/4 speed-up and captureFramerate
             Clock += dt;
             if (dt <= 0 || !bank) return;
+            long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+            Core.mixV2 = mixV2;
+            if (recordTimeline && Shadow == null) Shadow = new SfxDirectorCore { mixV2 = !mixV2 };
+            if (!recordTimeline) Shadow = null;
+            var v = Voice.VoiceDirector.Instance;
+            bool speaking = v && v.HasClip;
+            Core.Voice(speaking, Clock); Shadow?.Voice(speaking, Clock);
             Bridge();
             Footsteps();
+            Duck();
+            double ms = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            CpuMs += ms; CpuFrames++; if (ms > CpuMaxMs) CpuMaxMs = ms;
+        }
+
+        /// <summary>V2: weapons, creatures and steps that are already sounding follow the duck envelope.</summary>
+        void Duck()
+        {
+            float bus = AudioMix.Levels.Linear(AudioBus.Sfx);
+            for (int i = 0; i < pool.Length; i++)
+            {
+                var s = pool[i];
+                if (!s.isPlaying || !SfxDirectorCore.Duckable(poolPriority[i])) continue;
+                s.volume = poolBase[i] * AudioBusLevels.DbToLinear(Core.DuckDb(Clock, poolPriority[i])) * bus;
+            }
         }
 
         Transform At(int id) => runner && runner.encounter && runner.encounter.actors.TryGetValue(id, out var a) && a.t ? a.t : null;
@@ -111,27 +146,38 @@ namespace DungeonSovereign.Audio.Sfx
         public bool Play(SfxCue c)
         {
             var entry = bank ? bank.Get(c.key) : null;
-            if (entry == null || entry.clips.Count == 0) return false;
+            if (entry == null || entry.clips.Count == 0)
+            {
+                Core.Missing(c.key);
+                var fb = SfxDirectorCore.Fallback(c.key);
+                if (fb == null) return false;
+                c = new SfxCue(fb, c.at, c.priority);
+                entry = bank ? bank.Get(c.key) : null;
+                if (entry == null || entry.clips.Count == 0) return false;
+            }
             if (!bags.TryGetValue(c.key, out var bag)) bags[c.key] = bag = new ShuffleBag(entry.clips.Count, (ulong)c.key.GetHashCode() & 0xffffffffUL);
             var clip = entry.clips[bag.Next()];
-            if (!clip || !Core.Admit(c, Clock, clip.length)) return false;
-            var src = pool[next]; next = (next + 1) % pool.Length;
+            if (!clip) return false;
+            // jitter is drawn for every cue so the live and the shadow mix share one random stream
+            float semis = entry.jitter ? Mathf.Lerp(-2f, 2f, rng.Value()) : 0f, jdb = entry.jitter ? Mathf.Lerp(-1.5f, 1.5f, rng.Value()) : 0f;
+            float raw = entry.volume * volume * AudioBusLevels.DbToLinear(jdb);
             var t = c.at >= 0 ? At(c.at) : null;
             var cam = Camera.main ? Camera.main.transform : null;
+            float pan = 0f;
+            if (recordTimeline && t && cam) { var local = cam.InverseTransformPoint(t.position); pan = Mathf.Clamp(local.x / Mathf.Max(8f, local.z), -1f, 1f) * spatial; }
+            if (recordTimeline && Shadow != null && Shadow.Admit(c, Clock, clip.length))
+                ShadowTimeline.Add(new Shot { t = Clock + Shadow.LastDelay, clip = clip.name, volume = raw * Shadow.Trim(c), pan = pan, key = c.key, priority = c.priority });
+            if (!Core.Admit(c, Clock, clip.length)) return false;
+            float delay = Core.LastDelay, vol = raw * Core.Trim(c);
+            int slot = next; var src = pool[slot]; next = (next + 1) % pool.Length;
             src.transform.position = t ? t.position + Vector3.up : cam ? cam.position : Vector3.zero;
             src.spatialBlend = t ? spatial : 0f;
-            float pitch = entry.jitter ? Mathf.Pow(2f, Mathf.Lerp(-2f, 2f, rng.Value()) / 12f) : 1f;
-            float vol = entry.volume * volume * (entry.jitter ? AudioBusLevels.DbToLinear(Mathf.Lerp(-1.5f, 1.5f, rng.Value())) : 1f);
-            src.pitch = pitch; src.clip = clip;
-            src.volume = vol * AudioMix.Levels.Linear(AudioBus.Sfx);
-            src.Play();
+            src.pitch = Mathf.Pow(2f, semis / 12f); src.clip = clip;
+            poolBase[slot] = vol; poolPriority[slot] = c.priority;
+            src.volume = vol * AudioBusLevels.DbToLinear(Core.DuckDb(Clock, c.priority)) * AudioMix.Levels.Linear(AudioBus.Sfx);
+            if (delay > 0f) src.PlayDelayed(delay); else src.Play();
             Played++;
-            if (recordTimeline)
-            {
-                float pan = 0f;
-                if (t && cam) { var local = cam.InverseTransformPoint(t.position); pan = Mathf.Clamp(local.x / Mathf.Max(8f, local.z), -1f, 1f) * spatial; }
-                Timeline.Add(new Shot { t = Clock, clip = clip.name, volume = vol, pan = pan, key = c.key });
-            }
+            if (recordTimeline) Timeline.Add(new Shot { t = Clock + delay, clip = clip.name, volume = vol, pan = pan, key = c.key, priority = c.priority });
             return true;
         }
     }
