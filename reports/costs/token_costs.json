@@ -1,6 +1,6 @@
 {
  "schema": "ds.costs.v1",
- "generated_utc": "2026-12-16T17:24:08+00:00",
+ "generated_utc": "2026-12-16T17:28:07+00:00",
  "definitions": {
   "total_tokens": "input_uncached + cache_write_5m + cache_write_1h + cache_read + output (reasoning is inside output)",
   "hypothetical": "value of the logged tokens at public list API prices; NOT money paid",
@@ -494,22 +494,22 @@
    "sprint": "U09",
    "agent": "claude-code",
    "model": "claude-opus-5-5",
-   "requests": 5949,
+   "requests": 5954,
    "sessions": 3,
-   "input_uncached": 12130,
+   "input_uncached": 12140,
    "cache_write_5m": 0,
-   "cache_write_1h": 17777735,
-   "cache_read": 1393954390,
-   "output": 6046269,
-   "of_which_reasoning": 1798808,
-   "total_tokens": 1417790524,
+   "cache_write_1h": 17786169,
+   "cache_read": 1394973482,
+   "output": 6053219,
+   "of_which_reasoning": 1799173,
+   "total_tokens": 1418825010,
    "web_searches": 0,
-   "hypothetical_usd": 541.99,
-   "hypothetical_pln": 2233.62,
-   "cumulative_project_pln": 3393.92,
+   "hypothetical_usd": 542.4,
+   "hypothetical_pln": 2235.33,
+   "cumulative_project_pln": 3395.63,
    "unpriced_requests": 0,
    "first_utc": "2026-12-09T09:40:00+00:00",
-   "last_utc": "2026-12-16T17:23:58+00:00"
+   "last_utc": "2026-12-16T17:27:55+00:00"
   },
   {
    "sprint": "U09",
@@ -527,7 +527,7 @@
    "web_searches": 0,
    "hypothetical_usd": 0.0,
    "hypothetical_pln": 0.0,
-   "cumulative_project_pln": 3393.92,
+   "cumulative_project_pln": 3395.63,
    "unpriced_requests": 936,
    "first_utc": "2026-12-14T14:44:42+00:00",
    "last_utc": "2026-12-16T08:21:17+00:00"
@@ -549,9 +549,9 @@
   "U06": 46.42,
   "U07": 118.56,
   "U08": 171.91,
-  "U09": 2233.64
+  "U09": 2235.35
  },
- "total_hypothetical_pln": 3393.92,
+ "total_hypothetical_pln": 3395.63,
  "actual_additional_api_pln": 0.0,
  "subscriptions": "NOT PROVIDED (właściciel nie podał kosztów abonamentów). Plan Codex odczytany z logu: plus, team",
  "generations": {

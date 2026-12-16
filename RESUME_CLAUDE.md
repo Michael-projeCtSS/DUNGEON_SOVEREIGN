@@ -1,10 +1,12 @@
-# RESUME · Claude (Core Engineering, integracja main)
+# RESUME · Claude (Core Engineering + Technical Art Lead, integracja main)
 
-Stan na 16.12.2026, koniec sesji „OPERATION VERTICAL SLICE MASTERY” (U09-CP033 → CP040). U09 **otwarty**.
+Stan na 16.12.2026, koniec sesji „OPERATION U09 FINALIZATION” (CP041–CP042) → „OPERATION VISUAL OVERHAUL” (CP043–CP045). U09 **otwarty**. Gameplay zamrożony (tylko krytyczne poprawki).
 
-1. Czytaj: `HANDOFF.md` (sekcje CP033–CP040 na górze), `docs/production/RC_REVIEW_CP040.md`, `docs/production/RC_P0_P3_CP039.md`, `docs/production/STATUS.md`.
-2. Czekaj na decyzje właściciela/GD: PD-003 (HUD), PD-010 (Pancerz wiary), PD-009 (parzystość), ISS-006 (Król Śmierci w świecie), odsłuchy, odbiór światła, akceptacja baz Codexa. Nie rozstrzygaj ich sam.
-3. Gotowe do pracy bez decyzji: ISS-007 (przycięcia klatek – profiler w buildzie, `tools/perf/build_perf.py`), ISS-008 (płaszczyzna z mostu), ISS-009 (pomiar Placu i Schodów – `tools/unity/u09/U09RoomWalk.cs`, stinger startu bossa – `U09SfxProbe.cs`), próba ISS-006 w świecie (`U09Playthrough.cs`, różne `combatSeed`).
-4. Integracja Codexa: dopiero po CF CP005 z pakietem CF-04 i akceptacji właściciela; plan konfliktów `docs/ops/CP038_CODEX_GATE.md`; lokalna referencja `refs/gate/codex-cf-cp004`.
-5. Sondy Play Mode: nie edytuj .cs w Assets w trakcie (przeładowanie domeny); Status przez `GameObject.Find` + refleksję; po Play Mode `StopPlay.Run`, potem `StopPlay.Save`; `CleanScene` przed `tools/test-unity.ps1`.
-6. Pliki lokalne (gitignore): `Audio/Sfx/Local`, `Audio/Ambience/Local` – odtwarzane przez `tools/audio/sfx_gate.py` i `tools/audio/amb_gate.py` z `../DS_AUDIO_FACTORY`.
+1. Czytaj: `HANDOFF.md` (sekcje CP045 → CP041 na górze), `docs/production/VIS01_UI_CONCEPT_ANALYSIS.md`, `docs/production/VIS_CODEX_SUPPORT.md`, `docs/production/STATUS.md`, `docs/production/decision_center.json` (PD-003 = HUD V2 A/B/C).
+2. Czekaj na właściciela: PD-003 (wybór HUD V2 A CLASSIC / B OVERLORD / C TACTICAL – stare HUD z CP036 są archiwalne), ART REVIEW: podgląd wyposażenia klas (F6, CP044), reakcje portretów (CP045), zestaw UI (CP043). PD-004…PD-011 otwarte. Nie rozstrzygaj ich sam.
+3. **Następne zadanie (dokładnie):** nagranie Play Mode walki z Królem Śmierci (`boss:death_king`) pokazujące HUD V2 A/B/C (F4, frakcja F5), podgląd klas (F6) i reakcje portretów, oraz pomiar HUD V2 w buildzie Windows 1080p i 1440p (`tools/perf/build_perf.py`, porównanie z HUD legacy). Potem VIS-A7: istniejące ekrany (wynik wyprawy, kartoteka) w systemie V2; nieistniejące systemy tylko jako FUTURE_UI.
+4. Przełączniki w grze: F4 HUD (legacy → A → B → C), F5 frakcja (crypt/kingdoms/tribes), F6 wyposażenie klas (domyślnie OFF). A/B portretów: `PortraitStudio.reactions`, budżet `PortraitStudio.renderBudget` (8).
+5. Sondy (kopie w `tools/unity/u09/`, uruchamiane z `AgentScripts/`): `U09VisHud` (HUD A/B/C), `U09LoadoutProbe` (klasy przed/po), `U09PortraitReact` (portrety + rajd 40), `U09HeroAudit`, `U09BuildLoadouts` (przebudowa `Resources/Presentation/ClassLoadouts.asset` po `python tools/anim_factory/install_library.py`). Wzorzec: Play() → Arm(dir) → czekaj na plik wynikowy → `StopPlay.Run`; `CleanScene` przed `tools/test-unity.ps1`.
+6. Granice: pliki Codexa (Art/Characters, Art/Equipment, Animation, Prefabs/Characters, Data/Characters) tylko do odczytu na main; klon `../DS_CF_U09` (codex/u09-cf-cp005, CP005 w toku) i `../DS_AUDIO_FACTORY` tylko do odczytu. Mixamo i generowane surowe PNG FLUX tylko lokalnie (gitignore). Meshy: 0 kredytów bez potwierdzenia budżetu; rotacja klucza – tylko właściciel.
+7. Raport każdego CP: commit produkcyjny → `.local/cp0NN/spec.json` + `python .local/tools/cp_update.py` → graf (`tools/production/graph.py set/evidence/check/render`) → `python tools/report_intel.py U09 --all` (0 ERROR) → `python tools/mrmak_agents.py publish --agent CLAUDE --who claude` → `sh .local/tools/commit_data.sh CPnnn "msg" ...` → `python tools/publish_review.py U09 CPnnn` → `python tools/cost_tracking/cost_report.py --current U09`.
+8. Nie zamykaj U09, nie zaczynaj U10, nie uruchamiaj Codexa.
