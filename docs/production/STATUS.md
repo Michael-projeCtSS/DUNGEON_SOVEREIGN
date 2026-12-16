@@ -27,7 +27,7 @@ SIM-05    CLA PARTIAL           Popyt na wyprawy  [U09-CP028]
 SIM-06    CLA PARTIAL           Gildie i relacje  [U09-CP028]
 ECO-02    CLA PARTIAL           Ekonomia Władcy V2  [U09-CP028,U09-CP031]
 PERF-01   CLA PARTIAL           Profilowanie wieloskalowe  [U09-CP028,U09-CP029]
-AUD-07    CLA PARTIAL           SFX Event Director V1  [U09-CP032]
+AUD-07    CLA PARTIAL           SFX Event Director V1  [U09-CP032,U09-CP034]
 ```
 
 ## Gotowe do realizacji

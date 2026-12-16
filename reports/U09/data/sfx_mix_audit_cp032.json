@@ -1,0 +1,329 @@
+{
+ "label": "CP032 (miks V1)",
+ "rec": "rec",
+ "duration_s": 172.6,
+ "cues": 1700,
+ "cues_per_s": 9.85,
+ "polyphony": {
+  "mean": 3.96,
+  "mean_while_sounding": 4.08,
+  "p95": 8,
+  "max": 17
+ },
+ "level": {
+  "peak_dbfs": 5.0,
+  "share_over_minus1_dbfs": 0.00024,
+  "share_over_0_dbfs": 8e-05,
+  "rms400_median_dbfs": -17.1,
+  "rms400_p95_dbfs": -12.0,
+  "note": "mono mix, 24 kHz; RMS without K-weighting (not LUFS)"
+ },
+ "categories": {
+  "zamachy": {
+   "cues": 580,
+   "energy_share": 0.325,
+   "per_s": 3.36
+  },
+  "trafienia": {
+   "cues": 553,
+   "energy_share": 0.315,
+   "per_s": 3.2
+  },
+  "voice": {
+   "cues": 6,
+   "energy_share": 0.212,
+   "per_s": 0.03
+  },
+  "zaklęcia": {
+   "cues": 132,
+   "energy_share": 0.06,
+   "per_s": 0.76
+  },
+  "kroki": {
+   "cues": 381,
+   "energy_share": 0.047,
+   "per_s": 2.21
+  },
+  "stwory/upadki": {
+   "cues": 35,
+   "energy_share": 0.032,
+   "per_s": 0.2
+  },
+  "boss/ostrzeżenia": {
+   "cues": 13,
+   "energy_share": 0.009,
+   "per_s": 0.08
+  }
+ },
+ "readability": {
+  "headline_cues": 19,
+  "median_sbr_db": -5.7,
+  "masked_below_0db": 17,
+  "below_6db": 18,
+  "cues": [
+   {
+    "t": 0.0,
+    "key": "voice",
+    "file": "DS2_INTRO_01_PL_CINEMATIC.mp3",
+    "sbr_db": 7.3
+   },
+   {
+    "t": 41.32,
+    "key": "sfx.spell.cast.shadow",
+    "file": "SFX_NECRO_CAST_S01.wav",
+    "sbr_db": -9.1
+   },
+   {
+    "t": 41.37,
+    "key": "voice",
+    "file": "DS2_PHASE_01_PL_POWER.mp3",
+    "sbr_db": 0.8
+   },
+   {
+    "t": 59.42,
+    "key": "sfx.spell.cast.shadow",
+    "file": "SFX_MAGIC_SHADOW_S01.wav",
+    "sbr_db": -9.6
+   },
+   {
+    "t": 67.57,
+    "key": "voice",
+    "file": "DS2_SUMMON_01_PL_POWER.mp3",
+    "sbr_db": -2.0
+   },
+   {
+    "t": 77.51,
+    "key": "sfx.spell.cast.shadow",
+    "file": "SFX_NECRO_CAST_S01.wav",
+    "sbr_db": -4.8
+   },
+   {
+    "t": 95.61,
+    "key": "sfx.spell.cast.shadow",
+    "file": "SFX_MAGIC_SHADOW_S01.wav",
+    "sbr_db": -9.0
+   },
+   {
+    "t": 113.71,
+    "key": "sfx.spell.cast.shadow",
+    "file": "SFX_NECRO_CAST_S01.wav",
+    "sbr_db": -7.0
+   },
+   {
+    "t": 115.97,
+    "key": "voice",
+    "file": "DS2_SUMMON_01_PL_POWER.mp3",
+    "sbr_db": -2.1
+   },
+   {
+    "t": 122.0,
+    "key": "sfx.spell.cast.shadow",
+    "file": "SFX_MAGIC_SHADOW_S01.wav",
+    "sbr_db": -9.2
+   },
+   {
+    "t": 123.1,
+    "key": "sfx.spell.interrupt",
+    "file": "SFX_CAST_INTERRUPT_S01.wav",
+    "sbr_db": -1.9
+   },
+   {
+    "t": 131.7,
+    "key": "sfx.spell.cast.shadow",
+    "file": "SFX_NECRO_CAST_S01.wav",
+    "sbr_db": -5.7
+   },
+   {
+    "t": 142.0,
+    "key": "sfx.spell.cast.shadow",
+    "file": "SFX_MAGIC_SHADOW_S01.wav",
+    "sbr_db": -11.5
+   },
+   {
+    "t": 143.1,
+    "key": "sfx.spell.interrupt",
+    "file": "SFX_CAST_INTERRUPT_S02.wav",
+    "sbr_db": -3.0
+   },
+   {
+    "t": 149.7,
+    "key": "sfx.spell.cast.shadow",
+    "file": "SFX_NECRO_CAST_S01.wav",
+    "sbr_db": -7.7
+   },
+   {
+    "t": 161.99,
+    "key": "sfx.spell.cast.shadow",
+    "file": "SFX_MAGIC_SHADOW_S01.wav",
+    "sbr_db": -6.0
+   },
+   {
+    "t": 164.67,
+    "key": "voice",
+    "file": "DS2_SUMMON_01_PL_POWER.mp3",
+    "sbr_db": -3.5
+   },
+   {
+    "t": 165.29,
+    "key": "sfx.death.boss",
+    "file": "SFX_DEATH_BOSS_KING_S02.wav",
+    "sbr_db": -9.8
+   },
+   {
+    "t": 170.17,
+    "key": "voice",
+    "file": "R-DWARF-MALE_calm_PL.mp3",
+    "sbr_db": -0.5
+   }
+  ]
+ },
+ "keys": {
+  "sfx.weapon.impact.bone": {
+   "cues": 456,
+   "files": 3,
+   "same_file_in_a_row": 17,
+   "shortest_same_file_gap_s": 0.0,
+   "mean_len_s": 0.37
+  },
+  "sfx.foot.light.stone": {
+   "cues": 283,
+   "files": 1,
+   "same_file_in_a_row": 282,
+   "shortest_same_file_gap_s": 0.0,
+   "mean_len_s": 0.15
+  },
+  "sfx.weapon.swing.heavy": {
+   "cues": 221,
+   "files": 3,
+   "same_file_in_a_row": 4,
+   "shortest_same_file_gap_s": 0.3,
+   "mean_len_s": 0.37
+  },
+  "sfx.weapon.swing.dagger": {
+   "cues": 168,
+   "files": 1,
+   "same_file_in_a_row": 167,
+   "shortest_same_file_gap_s": 0.1,
+   "mean_len_s": 0.13
+  },
+  "sfx.bow.release": {
+   "cues": 140,
+   "files": 2,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": 1.3,
+   "mean_len_s": 0.61
+  },
+  "sfx.foot.heavy.stone": {
+   "cues": 98,
+   "files": 2,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": 0.27,
+   "mean_len_s": 0.15
+  },
+  "sfx.shield.block": {
+   "cues": 96,
+   "files": 3,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": 1.7,
+   "mean_len_s": 0.36
+  },
+  "sfx.spell.cast.frost": {
+   "cues": 66,
+   "files": 1,
+   "same_file_in_a_row": 65,
+   "shortest_same_file_gap_s": 0.1,
+   "mean_len_s": 0.43
+  },
+  "sfx.heal.holy": {
+   "cues": 61,
+   "files": 2,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": 3.0,
+   "mean_len_s": 1.6
+  },
+  "sfx.weapon.swing.sword": {
+   "cues": 41,
+   "files": 3,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": 3.2,
+   "mean_len_s": 0.24
+  },
+  "sfx.creature.skeleton.pain": {
+   "cues": 14,
+   "files": 1,
+   "same_file_in_a_row": 13,
+   "shortest_same_file_gap_s": 0.4,
+   "mean_len_s": 0.31
+  },
+  "sfx.death.fall.light": {
+   "cues": 14,
+   "files": 3,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": 2.2,
+   "mean_len_s": 1.25
+  },
+  "sfx.spell.cast.shadow": {
+   "cues": 10,
+   "files": 2,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": 17.99,
+   "mean_len_s": 0.54
+  },
+  "sfx.weapon.swing.claw": {
+   "cues": 10,
+   "files": 3,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": 1.2,
+   "mean_len_s": 0.36
+  },
+  "sfx.creature.skeleton.aggro": {
+   "cues": 7,
+   "files": 1,
+   "same_file_in_a_row": 6,
+   "shortest_same_file_gap_s": 0.2,
+   "mean_len_s": 0.29
+  },
+  "voice": {
+   "cues": 6,
+   "files": 4,
+   "same_file_in_a_row": 2,
+   "shortest_same_file_gap_s": 48.4,
+   "mean_len_s": 8.38
+  },
+  "sfx.tank.taunt": {
+   "cues": 4,
+   "files": 2,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": 115.47,
+   "mean_len_s": 0.28
+  },
+  "sfx.spell.interrupt": {
+   "cues": 2,
+   "files": 2,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": null,
+   "mean_len_s": 0.35
+  },
+  "sfx.heal.focus": {
+   "cues": 1,
+   "files": 1,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": null,
+   "mean_len_s": 0.38
+  },
+  "sfx.death.boss": {
+   "cues": 1,
+   "files": 1,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": null,
+   "mean_len_s": 1.4
+  },
+  "sfx.weapon.impact.metal": {
+   "cues": 1,
+   "files": 1,
+   "same_file_in_a_row": 0,
+   "shortest_same_file_gap_s": null,
+   "mean_len_s": 0.25
+  }
+ }
+}

@@ -50,6 +50,16 @@
 - Klon Codexa ma niezacommitowane zmiany w ProjectSettings/QualitySettings/URP → możliwy konflikt z moim audytem ustawień grafiki; uzgadniać przed zmianą.
 - Właściciel: BUILD THE GAME FIRST; kinematyki i trailery wstrzymane.
 
+## CP034 · MIKS WALKI V2, AUDYT DŹWIĘKU, NAGRANIE A/B (16.12.2026, Claude, faza B)
+- **Audyt (CP032):** `tools/audio/sfx_mix_audit.py <rec> <out.json> [--timeline] [--duck]` – z osi czasu dźwięków granych przez grę: gęstość, polifonia, powtórzenia, szczyt/RMS (mono 24 kHz, bez ważenia K), energia kategorii, czytelność sygnałów kluczowych (energia 400 ms vs reszta). CP032: 17/19 zamaskowanych, zamachy+trafienia 64% energii, +5 dBFS przed limiterem (identyczne pliki w jednym ticku).
+- **Miks V2 (`SfxDirectorCore`, domyślnie ON, `SfxDirector.mixV2=false` = CP032):** trymy kategorii, duck −8 dB pod ostrzeżeniem / −6 dB pod głosem (atak 30 ms, puszczenie 250 ms, także na grających źródłach), ten sam klucz ≤ 2× w 30 ms (drugi +25 ms, `PlayDelayed`). Telegraf → `sfx.telegraph.warn` (kontrakt v1.1) z `Fallback` → `cast.shadow`. Liczniki: requested, droppedGap/Voices/Coincident, stolen, missing. CPU 0,015 ms/klatkę. Kontrakt §7.3a = tabela priorytetów.
+- **Nagranie A/B:** `tools/unity/u09/U09Cp034Rec.cs` (Play → Arm(abs dir,"death_king",9000,8) → Status; `StopPlay.cs` wychodzi z Play i zapisuje `runInBackground=0`). Rdzeń‑cień z miksem CP032 widzi te same zdarzenia/pliki/jitter → `sfx_timeline.json` (V2) + `sfx_timeline_v1.json` + `sfx_duck.json`. Wynik: mediana −4,7 → +5,1 dB, zamaskowane 18/23 → 7/23, > −1 dBFS 0,025% → 0,002%.
+- **Mux:** `py -3.12 tools/audio/mux_sfx_timeline.py <rec> <out.mp4> [--timeline ...] [--duck sfx_duck.json] [--voice-only <pub.mp4>]` – ścieżka `audioop` (45 s zamiast ~45 min; zgodna z wolną ±1 LSB). Lokalnie: `.local/cp034/CP034_DEATH_KING_SFX_{V1,V2}_LOCAL_1x_1080p.mp4` (do odsłuchu). Publicznie: `reports/U09/review/cp034/CP034_DEATH_KING_1x_1080p.mp4` (głos).
+- **Walka w nagraniu:** porażka po szale (152 s; tank padł 153,7 s), druga faza wcześniej niż w CP032 (118,7 vs 122,2 s) – krawędź szału, pojedyncza próba; balans bez zmian. VFX w prawdziwej walce: 2 włócznie, 1 Pancerz, 2 modlitwy.
+- **Problemy:** 3/23 sygnałów < 0 dB (telegraf przy 41,4 s zbiega się z kwestią bossa); włócznia: rzut −13,5 dB i trafienie jednocześnie (obrażenia natychmiastowe) → CP035 opóźni trafienie o lot 0,45 s; 5 kluczy z 1 plikiem; kadr w 120 s – drużyna przy górnej krawędzi, środek pusty (CP036).
+- **Testy:** test-unity PASS – kompilacja, EditMode 180/180, PlayMode 7/7, konsola 0 (`test-unity-cp034.json`). Odsłuch NOT RUN.
+- **Commit:** 1617c3f. **Koszt:** od raportu CP033 ≈ 39,23 PLN (hipotetycznie), API 0 PLN, Meshy 0.
+
 ## CP033 · PARZYSTOŚĆ KRÓLA ŚMIERCI, AI POZA NOWĄ, M+4 NA 60 SEEDACH (16.12.2026, Claude, dyrektywa GD „OPERATION VERTICAL SLICE MASTERY”, faza A)
 - **Sesja:** osierocona blokada `claude` z 10.12 przejęta (`session.py end` + `start`; kopia `.local/session.lock.prev_2026-12-10.json`; jedyny `claude.exe` = bieżąca sesja). main = origin/main = 2b91363 na starcie. Codex aktywny we własnym klonie (Unity MCP → DS_CF_U09) – nie ruszany.
 - **„M23” w raportach** = Mythic przy ekwipunku ilvl 23 (U09Parity), nie Mythic+23.

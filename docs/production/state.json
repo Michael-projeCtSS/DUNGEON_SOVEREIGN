@@ -1222,18 +1222,26 @@
   "AUD-07": {
    "status": "PARTIAL",
    "checkpoints": [
-    "U09-CP032"
+    "U09-CP032",
+    "U09-CP034"
    ],
    "commits": [
-    "461229c"
+    "461229c",
+    "1617c3f"
    ],
    "evidence": [
     "reports/U09/data/sfx_gate_cp032.json",
-    "reports/U09/data/cp032_recording.json"
+    "reports/U09/data/cp032_recording.json",
+    "reports/U09/data/sfx_mix_audit_cp032.json",
+    "reports/U09/data/sfx_mix_audit_cp034_v1.json",
+    "reports/U09/data/sfx_mix_audit_cp034_v2.json",
+    "reports/U09/data/cp034_recording.json",
+    "reports/U09/review/cp034/CP034_COMBAT_MIX_BEFORE_AFTER.jpg",
+    "reports/U09/review/cp034/CP034_DEATH_KING_1x_1080p.mp4"
    ],
    "blockers": [],
-   "note": "SfxDirector V1 działa (zdarzenia CombatSim, 32 głosy, bramka 57/58); PARTIAL do domknięcia COM-01 (kontrakt zdarzeń). Odsłuch NOT RUN, licencja INTERNAL_PROTOTYPE_ONLY.",
-   "updated": "2026-12-15"
+   "note": "Miks V2: ostrzeżenia bossa czytelne (mediana -4,7 -> +5,1 dB, zamaskowane 18/23 -> 7/23), duck pod ostrzeżeniem i głosem, koincydencja w ticku; A/B z jednej walki (rdzeń-cień); odsłuch właściciela NOT RUN; telegraph.warn czeka na partię 2",
+   "updated": "2026-12-16"
   },
   "AUD-08": {
    "status": "PLANNED",

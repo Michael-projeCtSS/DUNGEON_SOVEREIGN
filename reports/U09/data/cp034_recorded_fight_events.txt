@@ -1,0 +1,871 @@
+    0,1 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Alda (Kapłan)
+    0,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+    0,8 Taunt        Borin (Wojownik): Prowokacja → Król Śmierci (archetyp roboczy)
+    1,1 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+    1,4 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 77
+    1,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 184
+    1,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 72
+    1,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+    2,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 156
+    2,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 33
+    2,3 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 131
+    2,7 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 73
+    3,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 59
+    3,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 206
+    3,7 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+    3,7 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 67
+    4,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 49
+    4,6 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+    4,6 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 125
+    4,7 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+    5,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+    5,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 186
+    5,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+    5,7 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 68
+    6,7 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 36
+    6,7 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 73
+    6,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+    6,9 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +246
+    6,9 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 129
+    7,1 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 20
+    7,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 170
+    7,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 175
+    7,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 66
+    7,8 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 75
+    7,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+    8,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+    8,8 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+    8,9 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +175
+    9,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+    9,2 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 128
+    9,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 189
+    9,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+    9,8 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 82
+   10,1 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+   10,1 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 212
+   10,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+   10,8 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 80
+   10,9 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   11,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+   11,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 50
+   11,5 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 120
+   11,5 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 178
+   11,8 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 80
+   12,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 171
+   12,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+   12,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 32
+   12,9 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 67
+   13,0 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +250
+   13,2 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 23
+   13,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 68
+   13,5 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 195
+   13,8 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 136
+   13,9 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 72
+   13,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+   14,4 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+   14,9 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 79
+   15,0 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +195
+   15,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+   15,5 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 207
+   15,9 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+   15,9 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 73
+   16,1 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 135
+   16,1 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Ilmar (Mag)
+   16,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 55
+   16,9 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 82
+   17,0 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +207
+   17,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 159
+   17,4 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 33
+   17,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 49
+   17,6 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 184
+   18,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 71
+   18,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 49
+   18,9 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+   19,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 75
+   19,1 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +184
+   19,1 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+   19,1 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 252
+   19,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 67
+   19,7 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 195
+   19,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 49
+   20,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 81
+   20,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+   20,6 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   20,8 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 23
+   21,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 74
+   21,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 51
+   21,3 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 139
+   21,7 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 195
+   22,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 36
+   22,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 71
+   22,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 156
+   22,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 55
+   23,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+   23,2 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +312
+   23,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 33
+   23,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+   23,6 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 129
+   23,7 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 198
+   24,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 76
+   24,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+   25,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+   25,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 68
+   25,2 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +198
+   25,4 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 20
+   25,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 69
+   25,7 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 187
+   25,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+   25,9 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 131
+   26,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 68
+   26,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+   27,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 172
+   27,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+   27,2 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +187
+   27,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 74
+   27,7 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 192
+   28,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+   28,1 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+   28,1 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 224
+   28,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 67
+   28,2 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 138
+   28,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+   29,2 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   29,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 67
+   29,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+   29,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 34
+   29,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 189
+   30,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 68
+   30,5 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 125
+   30,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+   31,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+   31,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 74
+   31,3 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +275
+   31,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 70
+   31,5 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 21
+   31,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 177
+   31,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+   32,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 172
+   32,1 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Kesh (Łotrzyk)
+   32,7 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+   32,8 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 126
+   33,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+   33,3 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +177
+   33,9 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 205
+   34,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+   34,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 60
+   35,1 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 124
+   35,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 67
+   35,4 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +205
+   35,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+   35,7 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 34
+   35,9 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 180
+   36,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 81
+   36,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+   37,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+   37,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 155
+   37,2 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+   37,2 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 242
+   37,4 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   37,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 73
+   37,4 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 116
+   37,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 76
+   37,6 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 21
+   37,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+   38,0 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 208
+   38,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 79
+   38,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+   39,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 59
+   39,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 79
+   39,5 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +300
+   39,7 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 131
+   40,0 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 173
+   40,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+   40,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 51
+   40,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 80
+   41,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 82
+   41,5 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +173
+   41,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+   41,5 Phase        Król Śmierci (archetyp roboczy): faza „Zima dusz”
+   41,5 Telegraph    Król Śmierci (archetyp roboczy): Nowa śmierci – pierścień runiczny rośnie wokół bossa
+   41,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+   42,0 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 122
+   42,5 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 23
+   42,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 60
+   43,5 Dodge        Borin (Wojownik) unika: Nowa śmierci
+   43,5 Dodge        Alda (Kapłan) unika: Nowa śmierci
+   43,5 Dodge        Kesh (Łotrzyk) unika: Nowa śmierci
+   43,6 Ability      Król Śmierci (archetyp roboczy): Przywołanie umarłych
+   43,6 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+   43,6 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+   43,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Salwa 46
+   43,7 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 58
+   43,7 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 49
+   43,8 Taunt        Borin (Wojownik): Prowokacja → Szkielet wojownik
+   44,0 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 57
+   44,1 Attack       Alda (Kapłan) → Szkielet wojownik: Pokuta 27
+   44,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 68
+   44,2 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 204
+   44,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Grzmot młota 33
+   44,3 Attack       Borin (Wojownik) → Szkielet wojownik: Grzmot młota 37
+   44,3 Attack       Borin (Wojownik) → Szkielet wojownik: Grzmot młota 38
+   44,3 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 118
+   44,4 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Zamieć 81
+   44,4 Attack       Ilmar (Mag) → Szkielet wojownik: Zamieć 77
+   44,4 Attack       Ilmar (Mag) → Szkielet wojownik: Zamieć 81
+   44,5 Attack       Kesh (Łotrzyk) → Szkielet wojownik: Cios w plecy 42
+   44,5 Death        Szkielet wojownik ginie
+   45,1 Attack       Kesh (Łotrzyk) → Szkielet wojownik: Cios 88
+   45,2 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 42
+   45,2 Death        Szkielet wojownik ginie
+   45,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 33
+   45,7 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +204
+   46,2 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 210
+   46,3 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+   46,3 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 237
+   46,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+   46,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+   47,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 36
+   47,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 76
+   47,6 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 59
+   47,7 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   48,2 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Sylwen (Łowca)
+   48,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 76
+   48,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 203
+   48,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+   49,0 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 130
+   49,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 79
+   49,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 154
+   49,9 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +321
+   50,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+   50,2 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 23
+   50,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 65
+   50,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 211
+   50,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 80
+   51,3 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 125
+   51,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 74
+   51,7 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+   51,8 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 21
+   51,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+   52,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 203
+   52,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 81
+   53,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+   53,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 36
+   53,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 78
+   53,6 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 127
+   53,9 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   54,2 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+   54,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 177
+   54,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+   54,7 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+   54,7 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 171
+   55,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+   55,4 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+   55,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 233
+   55,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 75
+   55,9 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   55,9 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 134
+   56,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+   56,4 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 66
+   56,4 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 21
+   56,5 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 177
+   56,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 79
+   56,6 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+   57,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 72
+   57,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 33
+   57,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+   58,0 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   58,2 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 116
+   58,5 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 181
+   58,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 73
+   59,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+   59,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+   59,5 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 24
+   59,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 73
+   59,6 Telegraph    Król Śmierci (archetyp roboczy): Nowa śmierci – pierścień runiczny rośnie wokół bossa
+   59,8 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 155
+   60,2 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+   60,5 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 133
+   61,1 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 22
+   61,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 50
+   61,6 Dodge        Borin (Wojownik) unika: Nowa śmierci
+   61,6 Dodge        Kesh (Łotrzyk) unika: Nowa śmierci
+   62,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 71
+   62,6 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+   62,6 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 176
+   62,8 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 115
+   63,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+   63,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+   63,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+   64,1 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   64,2 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 21
+   64,3 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Kesh (Łotrzyk)
+   64,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+   64,5 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+   64,5 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 243
+   64,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 187
+   65,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+   65,1 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 131
+   66,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+   66,0 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   66,2 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 60
+   66,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 189
+   67,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 150
+   67,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+   67,4 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 125
+   67,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+   67,7 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+   67,7 Ability      Król Śmierci (archetyp roboczy): Przywołanie umarłych
+   67,7 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+   67,7 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+   67,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Grzmot młota 34
+   67,8 Attack       Borin (Wojownik) → Szkielet wojownik: Grzmot młota 37
+   67,8 Attack       Borin (Wojownik) → Szkielet wojownik: Grzmot młota 34
+   67,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Salwa 53
+   67,8 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 53
+   67,8 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 54
+   68,3 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +325
+   68,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 73
+   68,7 Attack       Kesh (Łotrzyk) → Szkielet wojownik: Cios 88
+   68,7 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 62
+   68,8 Attack       Alda (Kapłan) → Szkielet wojownik: Pokuta 25
+   68,9 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 198
+   69,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+   69,3 Attack       Szkielet wojownik → Borin (Wojownik): cios 19
+   69,5 Attack       Szkielet wojownik → Borin (Wojownik): cios 21
+   69,7 Attack       Kesh (Łotrzyk) → Szkielet wojownik: Cios 34
+   69,7 Death        Szkielet wojownik ginie
+   69,7 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 118
+   69,9 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 63
+   70,7 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+   70,9 Attack       Kesh (Łotrzyk) → Szkielet wojownik: Cios 80
+   70,9 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 179
+   71,0 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   71,0 Attack       Szkielet wojownik → Borin (Wojownik): cios 19
+   71,1 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 63
+   71,9 Attack       Alda (Kapłan) → Szkielet wojownik: Pokuta 5
+   71,9 Death        Szkielet wojownik ginie
+   71,9 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 67
+   72,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+   72,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+   72,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 165
+   72,9 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 190
+   73,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 78
+   73,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+   73,6 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+   73,6 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 223
+   73,7 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+   74,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 78
+   74,3 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 134
+   74,4 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   74,7 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 76
+   74,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+   75,0 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 21
+   75,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+   75,0 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 175
+   75,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+   75,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+   76,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 76
+   76,5 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   76,6 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 121
+   76,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 33
+   77,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 68
+   77,0 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 201
+   77,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 50
+   77,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 153
+   77,7 Telegraph    Król Śmierci (archetyp roboczy): Nowa śmierci – pierścień runiczny rośnie wokół bossa
+   78,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 76
+   78,3 Mistake      Borin (Wojownik): błąd – zostaje w obszarze (Nowa śmierci)
+   78,3 Mistake      Kesh (Łotrzyk): błąd – zostaje w obszarze (Nowa śmierci)
+   78,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+   78,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 55
+   78,5 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +235
+   78,9 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 127
+   79,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+   79,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 50
+   79,6 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 20
+   79,7 MechanicHit   → Borin (Wojownik): Nowa śmierci 577
+   79,7 MechanicHit   → Kesh (Łotrzyk): Nowa śmierci 768
+   79,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+   80,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 72
+   80,4 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Sylwen (Łowca)
+   80,6 Heal         Alda (Kapłan) leczy Kesh (Łotrzyk): Szybkie leczenie +260
+   80,7 Cast         Alda (Kapłan): Modlitwa skupienia (mana)
+   80,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 68
+   81,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 68
+   81,2 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 122
+   81,2 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 175
+   81,4 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+   82,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+   82,7 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 166
+   82,7 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+   82,7 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 230
+   82,8 Defensive    Borin (Wojownik): Mur tarcz (−50% obrażeń, 8 s)
+   83,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+   83,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 77
+   83,3 Resource     Alda (Kapłan): Modlitwa skupienia (+40 many)
+   83,3 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 93
+   83,5 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 116
+   83,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 55
+   84,2 Heal         Alda (Kapłan) leczy Borin (Wojownik): Szybkie leczenie +260
+   84,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 71
+   84,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 33
+   84,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 55
+   85,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 73
+   85,3 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 105
+   85,7 Heal         Alda (Kapłan) leczy Borin (Wojownik): Szybkie leczenie +260
+   85,8 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 126
+   86,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 36
+   86,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+   86,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 82
+   86,9 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 74
+   87,2 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   87,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+   87,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+   87,3 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 94
+   87,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 34
+   87,8 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 153
+   88,1 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 135
+   88,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 82
+   88,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+   88,7 Heal         Alda (Kapłan) leczy Kesh (Łotrzyk): Leczenie +330
+   89,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+   89,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 80
+   89,3 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 93
+   89,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+   90,2 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   90,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 77
+   90,4 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 122
+   90,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 36
+   90,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 50
+   91,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 77
+   91,3 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 205
+   91,8 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+   91,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 245
+   91,9 Ability      Król Śmierci (archetyp roboczy): Przywołanie umarłych
+   91,9 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+   91,9 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+   92,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Grzmot młota 34
+   92,0 Attack       Borin (Wojownik) → Szkielet wojownik: Grzmot młota 34
+   92,0 Attack       Borin (Wojownik) → Szkielet wojownik: Grzmot młota 33
+   92,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Salwa 52
+   92,0 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 52
+   92,0 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 49
+   92,0 Blocked      Sylwen (Łowca): utknął w drodze – szuka innej pozycji
+   92,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 36
+   92,2 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 57
+   92,3 Attack       Kesh (Łotrzyk) → Szkielet wojownik: Cios 88
+   92,7 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 117
+   92,8 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   92,8 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Zamieć 74
+   92,8 Attack       Ilmar (Mag) → Szkielet wojownik: Zamieć 68
+   92,8 Death        Szkielet wojownik ginie
+   92,8 Attack       Ilmar (Mag) → Szkielet wojownik: Zamieć 80
+   92,9 Attack       Kesh (Łotrzyk) → Szkielet wojownik: Cios w plecy 137
+   92,9 Death        Szkielet wojownik ginie
+   93,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 69
+   93,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+   93,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 59
+   93,5 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 189
+   93,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+   94,3 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   94,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 80
+   94,6 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 55
+   94,7 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 24
+   95,1 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 137
+   95,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+   95,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+   95,5 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 183
+   95,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+   95,8 Telegraph    Król Śmierci (archetyp roboczy): Nowa śmierci – pierścień runiczny rośnie wokół bossa
+   97,0 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+   97,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+   97,4 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 124
+   97,8 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 22
+   97,8 Dodge        Borin (Wojownik) unika: Nowa śmierci
+   97,8 Dodge        Kesh (Łotrzyk) unika: Nowa śmierci
+   97,9 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Ilmar (Mag)
+   98,2 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+   98,9 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 32
+   99,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 78
+   99,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 150
+   99,4 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 20
+   99,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 78
+   99,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+   99,7 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 182
+  100,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+  100,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 34
+  100,6 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 59
+  100,9 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+  100,9 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 228
+  101,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 76
+  101,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+  101,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 175
+  102,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+  102,4 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  102,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 72
+  103,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 59
+  103,2 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 140
+  103,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 78
+  103,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 34
+  103,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 201
+  103,9 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  104,0 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 20
+  104,2 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+  104,4 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 173
+  104,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 74
+  105,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+  105,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 74
+  105,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 55
+  105,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+  105,5 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 126
+  105,6 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 24
+  105,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 181
+  106,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 74
+  106,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 34
+  106,6 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+  107,3 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +328
+  107,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+  107,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+  107,8 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 134
+  107,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 190
+  108,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 33
+  108,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 68
+  108,7 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 20
+  109,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 60
+  109,5 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 164
+  109,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+  109,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+  109,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 193
+  110,0 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+  110,0 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 218
+  110,1 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 139
+  110,2 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+  110,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 72
+  111,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+  111,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 74
+  111,3 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  111,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+  111,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 78
+  111,9 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 205
+  112,4 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 121
+  112,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+  112,6 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+  112,7 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 36
+  112,8 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  113,3 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 20
+  113,6 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 71
+  113,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+  113,9 Telegraph    Król Śmierci (archetyp roboczy): Nowa śmierci – pierścień runiczny rośnie wokół bossa
+  114,2 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 36
+  114,7 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 134
+  114,9 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 24
+  115,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 49
+  115,9 Dodge        Borin (Wojownik) unika: Nowa śmierci
+  115,9 Dodge        Kesh (Łotrzyk) unika: Nowa śmierci
+  116,0 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Alda (Kapłan)
+  116,1 Ability      Król Śmierci (archetyp roboczy): Przywołanie umarłych
+  116,1 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+  116,1 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+  116,2 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Salwa 49
+  116,2 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 58
+  116,2 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 57
+  116,3 Taunt        Borin (Wojownik): Prowokacja → Szkielet wojownik
+  116,3 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 55
+  116,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Grzmot młota 32
+  116,5 Attack       Borin (Wojownik) → Szkielet wojownik: Grzmot młota 39
+  116,5 Attack       Borin (Wojownik) → Szkielet wojownik: Grzmot młota 35
+  116,5 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 210
+  117,0 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 137
+  117,1 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Zamieć 83
+  117,1 Attack       Ilmar (Mag) → Szkielet wojownik: Zamieć 91
+  117,1 Attack       Ilmar (Mag) → Szkielet wojownik: Zamieć 85
+  117,4 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 69
+  117,5 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 56
+  117,5 Death        Szkielet wojownik ginie
+  117,8 Attack       Kesh (Łotrzyk) → Szkielet wojownik: Cios w plecy 122
+  117,8 Death        Szkielet wojownik ginie
+  117,9 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+  118,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 71
+  118,5 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 200
+  118,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 55
+  118,7 Phase        Król Śmierci (archetyp roboczy): faza „Przemiana”
+  118,7 Ability      Król Śmierci (archetyp roboczy): przemiana – siła +25%
+  118,7 Telegraph    Król Śmierci (archetyp roboczy): Wskrzeszenie poległych – zielone płomienie nad zwłokami (do przerwania)
+  119,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 76
+  119,4 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+  119,8 Interrupt    Kesh (Łotrzyk) przerywa: Wskrzeszenie poległych (Król Śmierci (archetyp roboczy))
+  119,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+  120,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 75
+  120,5 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  120,9 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 34
+  120,9 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+  120,9 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 295
+  121,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 77
+  121,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+  121,7 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 123
+  122,0 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  122,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 82
+  122,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+  122,4 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+  122,5 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 23
+  122,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 231
+  122,9 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 177
+  123,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 80
+  123,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 70
+  123,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 55
+  124,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+  124,0 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 139
+  124,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 68
+  124,3 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  124,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+  124,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 253
+  125,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+  125,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+  125,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 56
+  126,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 75
+  126,3 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  126,3 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 138
+  126,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 226
+  127,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+  127,1 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 74
+  127,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 51
+  128,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 162
+  128,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+  128,3 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +242
+  128,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+  128,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+  128,6 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 24
+  128,6 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 136
+  128,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 256
+  129,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 77
+  129,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 74
+  129,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+  129,9 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+  129,9 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 286
+  130,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+  130,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 73
+  130,3 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  130,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+  130,9 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 132
+  130,9 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 248
+  131,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 77
+  131,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 39
+  131,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+  131,9 Telegraph    Król Śmierci (archetyp roboczy): Nowa śmierci – pierścień runiczny rośnie wokół bossa
+  132,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 71
+  132,4 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  132,5 Mistake      Borin (Wojownik): błąd – zostaje w obszarze (Nowa śmierci)
+  133,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+  133,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+  133,2 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 20
+  133,2 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 137
+  133,9 MechanicHit   → Borin (Wojownik): Nowa śmierci 731
+  133,9 Dodge        Kesh (Łotrzyk) unika: Nowa śmierci
+  134,0 Defensive    Alda (Kapłan): Pancerz wiary na Borin (Wojownik) (−50% obrażeń, 5 s)
+  134,0 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Kesh (Łotrzyk)
+  134,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+  134,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+  135,1 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 114
+  135,2 Defensive    Borin (Wojownik): Mur tarcz (−50% obrażeń, 8 s)
+  135,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 69
+  135,5 Heal         Alda (Kapłan) leczy Borin (Wojownik): Szybkie leczenie +260
+  135,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 50
+  135,5 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 130
+  136,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+  136,4 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 24
+  136,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 50
+  137,1 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 113
+  137,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 33
+  137,8 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 137
+  137,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+  138,0 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 21
+  138,0 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 169
+  138,7 Telegraph    Król Śmierci (archetyp roboczy): Wskrzeszenie poległych – zielone płomienie nad zwłokami (do przerwania)
+  138,8 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 74
+  139,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 59
+  139,3 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 32
+  139,5 Heal         Alda (Kapłan) leczy Borin (Wojownik): Leczenie +330
+  139,8 Interrupt    Kesh (Łotrzyk) przerywa: Wskrzeszenie poległych (Król Śmierci (archetyp roboczy))
+  139,8 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 72
+  140,1 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 124
+  140,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+  140,8 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+  140,8 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 81
+  140,8 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+  140,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 158
+  140,9 Ability      Król Śmierci (archetyp roboczy): Przywołanie umarłych
+  140,9 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+  140,9 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+  141,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Grzmot młota 32
+  141,0 Attack       Borin (Wojownik) → Szkielet wojownik: Grzmot młota 35
+  141,0 Attack       Borin (Wojownik) → Szkielet wojownik: Grzmot młota 35
+  141,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Salwa 45
+  141,0 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 55
+  141,0 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 58
+  141,1 Attack       Alda (Kapłan) → Szkielet wojownik: Pokuta 26
+  141,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 111
+  141,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 71
+  141,6 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 56
+  141,8 Attack       Kesh (Łotrzyk) → Szkielet wojownik: Cios 85
+  142,3 Attack       Szkielet wojownik → Borin (Wojownik): cios 9
+  142,4 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 126
+  142,4 Attack       Szkielet wojownik → Borin (Wojownik): cios 10
+  142,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 32
+  142,5 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Zamieć 77
+  142,5 Attack       Ilmar (Mag) → Szkielet wojownik: Zamieć 86
+  142,5 Attack       Ilmar (Mag) → Szkielet wojownik: Zamieć 39
+  142,5 Death        Szkielet wojownik ginie
+  142,8 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 62
+  143,1 Attack       Kesh (Łotrzyk) → Szkielet wojownik: Cios 61
+  143,1 Death        Szkielet wojownik ginie
+  143,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 153
+  143,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 224
+  144,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 37
+  144,0 Heal         Alda (Kapłan) leczy Borin (Wojownik): Szybkie leczenie +260
+  144,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 60
+  144,2 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 20
+  144,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 76
+  145,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 69
+  145,2 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+  145,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 225
+  145,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 38
+  145,8 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 22
+  146,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 76
+  146,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 51
+  147,0 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 35
+  147,1 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 131
+  147,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 72
+  147,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 224
+  147,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 73
+  147,6 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+  148,0 Heal         Alda (Kapłan) leczy Borin (Wojownik): Szybkie leczenie +260
+  148,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 161
+  148,3 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 20
+  148,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 76
+  148,6 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 34
+  148,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 51
+  149,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 70
+  149,4 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 116
+  149,4 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 244
+  149,8 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+  149,8 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): Rozpłatanie 285
+  149,9 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 24
+  149,9 Telegraph    Król Śmierci (archetyp roboczy): Nowa śmierci – pierścień runiczny rośnie wokół bossa
+  150,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+  150,1 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Cios młotem 33
+  150,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 78
+  151,2 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+  151,5 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 21
+  151,7 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 128
+  151,9 Dodge        Borin (Wojownik) unika: Nowa śmierci
+  151,9 Dodge        Kesh (Łotrzyk) unika: Nowa śmierci
+  152,0 Enrage       Król Śmierci (archetyp roboczy) wpada w szał (limit czasu)
+  152,0 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Alda (Kapłan)
+  152,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+  153,3 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios w plecy 171
+  153,5 Attack       Borin (Wojownik) → Król Śmierci (archetyp roboczy): Uderzenie tarczą 75
+  153,6 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+  153,7 Attack       Król Śmierci (archetyp roboczy) → Borin (Wojownik): cios 31
+  153,7 Death        Borin (Wojownik) ginie
+  154,0 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 127
+  154,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 75
+  154,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 50
+  155,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 77
+  155,7 Cast         Alda (Kapłan): Modlitwa skupienia (mana)
+  155,7 Attack       Król Śmierci (archetyp roboczy) → Kesh (Łotrzyk): cios 462
+  156,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+  156,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 80
+  156,3 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 130
+  157,2 Attack       Kesh (Łotrzyk) → Król Śmierci (archetyp roboczy): Cios 75
+  157,2 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+  157,7 Attack       Król Śmierci (archetyp roboczy) → Kesh (Łotrzyk): cios 417
+  157,7 Death        Kesh (Łotrzyk) ginie
+  158,3 Resource     Alda (Kapłan): Modlitwa skupienia (+40 many)
+  158,4 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 53
+  158,6 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 132
+  158,7 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 24
+  158,7 Telegraph    Król Śmierci (archetyp roboczy): Wskrzeszenie poległych – zielone płomienie nad zwłokami (nie do przerwania – szał)
+  159,6 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+  160,3 Attack       Alda (Kapłan) → Król Śmierci (archetyp roboczy): Pokuta 24
+  160,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+  160,9 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 126
+  161,3 Summon       Szkielet wojownik powstaje
+  161,3 Summon       Szkielet wojownik powstaje
+  161,3 Attack       Szkielet wojownik → Alda (Kapłan): cios 26
+  161,9 Attack       Alda (Kapłan) → Szkielet wojownik: Pokuta 22
+  162,0 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 62
+  162,8 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Salwa 52
+  162,8 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 59
+  162,8 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 50
+  163,2 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Lodowy pocisk 129
+  163,3 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 6
+  163,3 Death        Szkielet wojownik ginie
+  163,3 Cast         Ilmar (Mag): Przywołanie many
+  163,5 Attack       Alda (Kapłan) → Szkielet wojownik: Pokuta 25
+  164,5 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 65
+  164,9 Ability      Król Śmierci (archetyp roboczy): Przywołanie umarłych
+  164,9 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+  164,9 Summon       Król Śmierci (archetyp roboczy) przyzywa: Szkielet wojownik
+  165,0 Attack       Król Śmierci (archetyp roboczy) → Alda (Kapłan): Kościana włócznia 407
+  165,7 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 9
+  165,7 Death        Szkielet wojownik ginie
+  166,1 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+  166,4 Resource     Ilmar (Mag): Przywołanie many (+60)
+  166,4 Attack       Król Śmierci (archetyp roboczy) → Alda (Kapłan): cios 387
+  166,4 Death        Alda (Kapłan) ginie
+  166,5 Attack       Ilmar (Mag) → Król Śmierci (archetyp roboczy): Zamieć 75
+  166,5 Attack       Ilmar (Mag) → Szkielet wojownik: Zamieć 82
+  166,5 Attack       Ilmar (Mag) → Szkielet wojownik: Zamieć 87
+  166,9 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 64
+  167,9 Telegraph    Król Śmierci (archetyp roboczy): Nowa śmierci – pierścień runiczny rośnie wokół bossa
+  168,1 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 64
+  168,1 Attack       Szkielet wojownik → Sylwen (Łowca): cios 23
+  168,8 Attack       Ilmar (Mag) → Szkielet wojownik: Lodowy pocisk 85
+  168,8 Death        Szkielet wojownik ginie
+  169,3 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 56
+  169,5 Attack       Szkielet wojownik → Ilmar (Mag): cios 26
+  169,9 Dodge        Sylwen (Łowca) unika: Nowa śmierci
+  170,0 Ability      Król Śmierci (archetyp roboczy): Uchwyt grobu unieruchamia Ilmar (Mag)
+  170,7 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 56
+  171,9 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 59
+  173,1 Attack       Sylwen (Łowca) → Szkielet wojownik: Strzał 46
+  173,1 Death        Szkielet wojownik ginie
+  173,1 Attack       Król Śmierci (archetyp roboczy) → Ilmar (Mag): Kościana włócznia 410
+  174,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 54
+  174,4 Attack       Król Śmierci (archetyp roboczy) → Ilmar (Mag): cios 364
+  174,4 Death        Ilmar (Mag) ginie
+  175,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 58
+  175,8 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+  176,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+  177,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 49
+  178,2 Blocked      Sylwen (Łowca): brak przejścia – szuka innej pozycji
+  178,4 Attack       Król Śmierci (archetyp roboczy) → Sylwen (Łowca): cios 414
+  178,7 Telegraph    Król Śmierci (archetyp roboczy): Wskrzeszenie poległych – zielone płomienie nad zwłokami (nie do przerwania – szał)
+  179,1 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 50
+  180,3 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 51
+  181,3 Summon       Szkielet wojownik powstaje
+  181,3 Summon       Szkielet wojownik powstaje
+  181,4 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Król Śmierci (archetyp roboczy)
+  181,5 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 59
+  181,7 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Szkielet wojownik
+  182,0 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Król Śmierci (archetyp roboczy)
+  182,2 Blocked      Sylwen (Łowca): brak przejścia – szuka innej pozycji
+  182,3 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Szkielet wojownik
+  182,6 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Król Śmierci (archetyp roboczy)
+  182,7 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 57
+  182,9 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Salwa 52
+  182,9 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 49
+  182,9 Attack       Sylwen (Łowca) → Szkielet wojownik: Salwa 54
+  182,9 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Szkielet wojownik
+  183,1 Attack       Król Śmierci (archetyp roboczy) → Sylwen (Łowca): cios 415
+  183,2 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Król Śmierci (archetyp roboczy)
+  183,5 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Szkielet wojownik
+  183,8 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Król Śmierci (archetyp roboczy)
+  184,0 Attack       Sylwen (Łowca) → Król Śmierci (archetyp roboczy): Strzał 52
+  184,1 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Szkielet wojownik
+  184,4 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Król Śmierci (archetyp roboczy)
+  184,7 Retarget     Sylwen (Łowca): nie może dojść do celu – atakuje Szkielet wojownik
+  184,8 Ability      Król Śmierci (archetyp roboczy): Rozpłatanie
+  184,8 Attack       Król Śmierci (archetyp roboczy) → Sylwen (Łowca): Rozpłatanie 7
+  184,8 Death        Sylwen (Łowca) ginie
+  184,8 Wipe         Drużyna poległa: Król Śmierci (184,8 s)
