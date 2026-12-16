@@ -208,7 +208,7 @@ namespace DungeonSovereign.UI.Hud
             Ds.Toggle(this, "is-casting", alive && casting);
             Ds.Toggle(this, "is-speaking", speaking);
             Sov.SetIcon(emblem, emblemIcon);
-            if (portrait.Handle != null) portrait.Handle.SetDead(!alive);
+            if (portrait.Handle != null) { portrait.Handle.SetDead(!alive); portrait.Handle.SetHealth(hpPct); portrait.Handle.SetCasting(alive && casting); }   // VIS-05
         }
     }
 

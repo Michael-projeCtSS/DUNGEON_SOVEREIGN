@@ -204,6 +204,7 @@ namespace DungeonSovereign.UI.Hud
             if (portrait.Handle != null)
             {
                 portrait.Handle.SetDead(!h.alive);
+                portrait.Handle.SetHealth(h.maxHp > 0 ? h.hp / h.maxHp : 1f); portrait.Handle.SetCasting(h.alive && !string.IsNullOrEmpty(h.cast));   // VIS-05
                 if (lastHp >= 0 && h.hp < lastHp - h.maxHp * 0.04f) portrait.Handle.Hit();
                 portrait.Handle.Priority = speaking || selected ? PortraitPriority.High : PortraitPriority.Normal;
             }
