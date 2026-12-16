@@ -8,7 +8,9 @@ namespace DungeonSovereign.Audio.Sfx
     public readonly struct SfxCue
     {
         public readonly string key; public readonly int at; public readonly int priority;
-        public SfxCue(string key, int at, int priority) { this.key = key; this.at = at; this.priority = priority; }
+        /// <summary>Seconds after the event (CP035: the bone spear hit lands when the projectile arrives).</summary>
+        public readonly float delay;
+        public SfxCue(string key, int at, int priority, float delay = 0f) { this.key = key; this.at = at; this.priority = priority; this.delay = delay; }
         public override string ToString() => $"{key}@{at}";
     }
 
@@ -26,6 +28,8 @@ namespace DungeonSovereign.Audio.Sfx
     public sealed class SfxDirectorCore
     {
         public const int MaxVoices = 32;
+        /// <summary>Flight time of the bone spear projectile (CombatVfx) = delay of its hit sound.</summary>
+        public const float SpearFlight = 0.45f;
         public const int PBoss = 5, PSpell = 4, PWeapon = 3, PCreature = 2, PFoot = 1;
 
         public static int VoicesFor(string key) =>
@@ -133,7 +137,7 @@ namespace DungeonSovereign.Audio.Sfx
                         if (text.Contains("Kościana włócznia"))
                         {
                             outCues.Add(new SfxCue("sfx.boss.bone_spear", src.id, PBoss));
-                            if (tgt != null) outCues.Add(new SfxCue("sfx.boss.bone_spear.hit", tgt.id, PBoss));
+                            if (tgt != null) outCues.Add(new SfxCue("sfx.boss.bone_spear.hit", tgt.id, PBoss, SpearFlight));
                             break;
                         }
                         outCues.Add(new SfxCue(src.isBoss || src.isElite ? "sfx.weapon.swing.heavy" : "sfx.weapon.swing.claw", src.id, src.isBoss ? PBoss : PCreature));

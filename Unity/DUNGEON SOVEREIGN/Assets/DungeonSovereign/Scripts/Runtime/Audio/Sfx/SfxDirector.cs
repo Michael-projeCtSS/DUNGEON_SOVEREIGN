@@ -50,6 +50,7 @@ namespace DungeonSovereign.Audio.Sfx
         readonly Dictionary<int, Vector3> lastPos = new();
         readonly Dictionary<int, float> walked = new();
         readonly List<SfxCue> cues = new();
+        readonly List<(float due, SfxCue cue)> pending = new();
         DeterministicRandom rng = new(0xA0D07);
 
         void Awake()
@@ -82,6 +83,8 @@ namespace DungeonSovereign.Audio.Sfx
             var v = Voice.VoiceDirector.Instance;
             bool speaking = v && v.HasClip;
             Core.Voice(speaking, Clock); Shadow?.Voice(speaking, Clock);
+            for (int i = 0; i < pending.Count; i++)
+                if (pending[i].due <= Clock) { var c = pending[i].cue; pending.RemoveAt(i--); Play(c); }
             Bridge();
             Footsteps();
             Duck();
@@ -108,7 +111,7 @@ namespace DungeonSovereign.Audio.Sfx
             var s = runner && runner.encounter ? runner.encounter.Sim : null;
             if (s != sim)
             {
-                sim = s; seen = 0; lastPos.Clear(); walked.Clear();
+                sim = s; seen = 0; lastPos.Clear(); walked.Clear(); pending.Clear();
                 if (sim == null) return;
                 int first = -1; foreach (var h in sim.Party) { first = h.id; break; }
                 Play(new SfxCue("sfx.encounter.start", first, SfxDirectorCore.PBoss));
@@ -120,7 +123,9 @@ namespace DungeonSovereign.Audio.Sfx
                 var e = sim.events[seen];
                 cues.Clear();
                 SfxDirectorCore.Map(e, sim.Get(e.source), sim.Get(e.target), cues);
-                foreach (var c in cues) Play(c);
+                foreach (var c in cues)
+                    if (c.delay > 0f) pending.Add((Clock + c.delay, new SfxCue(c.key, c.at, c.priority)));
+                    else Play(c);
             }
         }
 

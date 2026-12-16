@@ -171,8 +171,12 @@ namespace DungeonSovereign.Architect.View
         }
 
         // ------------------------------------------------------------------ telegraphed areas (real shapes from the sim)
-        readonly Dictionary<int, (Transform root, Transform fill)> areaViews = new();
-        static Material areaEdge, areaFill;
+        readonly Dictionary<int, (Transform root, Transform fill, Renderer outline)> areaViews = new();
+        static Material areaEdge, areaFill, areaOutline;
+        /// <summary>CP035: crisp outline on the edge of every telegraphed area, pulsing in the last quarter of the cast
+        /// (CP034 frames: the soft 0.22 disc edge was hard to read on the dark floor). Off = CP032 look (evidence A/B).</summary>
+        public static bool telegraphOutline = true;
+        static MaterialPropertyBlock outlineBlock;      // created on first use: Unity objects cannot be built in a type initializer
 
         void DrawAreas()
         {
@@ -191,10 +195,23 @@ namespace DungeonSovereign.Architect.View
                     root.position = World(a.center) + Vector3.up * 0.06f;
                     root.rotation = Quaternion.LookRotation(new Vector3(a.dir.x, 0, a.dir.y));
                     fill.localPosition = Vector3.up * 0.01f;
-                    v = areaViews[a.id] = (root, fill);
+                    Renderer outline = null;
+                    if (telegraphOutline)
+                    {
+                        var o = Shape("Outline", OutlineMesh(a.cone ? a.halfAngle : 180f, a.radius), areaOutline, root);
+                        o.localPosition = Vector3.up * 0.02f; outline = o.GetComponent<Renderer>();
+                    }
+                    v = areaViews[a.id] = (root, fill, outline);
                 }
                 float k = Mathf.Clamp01((Sim.time - a.start) / Mathf.Max(0.1f, a.resolveAt - a.start));
                 v.fill.localScale = new Vector3(a.radius * k, 1, a.radius * k);
+                if (v.outline)
+                {
+                    float alpha = k < 0.75f ? 0.75f : 0.5f + 0.5f * Mathf.Abs(Mathf.Sin(Sim.time * 12f));
+                    outlineBlock ??= new MaterialPropertyBlock();
+                    outlineBlock.SetColor("_BaseColor", new Color(1f, 0.42f, 0.16f, alpha));
+                    v.outline.SetPropertyBlock(outlineBlock);
+                }
             }
             foreach (var id in areaViews.Keys.Where(id => !live.Contains(id)).ToList()) { if (areaViews[id].root) Destroy(areaViews[id].root.gameObject); areaViews.Remove(id); }
         }
@@ -207,6 +224,24 @@ namespace DungeonSovereign.Architect.View
             go.AddComponent<MeshFilter>().sharedMesh = m;
             var r = go.AddComponent<MeshRenderer>(); r.sharedMaterial = mat; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; r.receiveShadows = false;
             return go.transform;
+        }
+
+        static readonly Dictionary<(int, int), Mesh> outlines = new();
+        /// <summary>Edge band of an area in world metres (0.16 m wide, independent of the radius); cones add both sides.</summary>
+        static Mesh OutlineMesh(float halfAngle, float radius)
+        {
+            var key = (Mathf.RoundToInt(halfAngle), Mathf.RoundToInt(radius * 10f));
+            if (outlines.TryGetValue(key, out var m) && m) return m;
+            const float w = 0.16f;
+            var parts = new List<CombineInstance> { new() { mesh = CombatVfx.Annulus(radius - w, radius, Mathf.Max(24, Mathf.CeilToInt(halfAngle / 3f)), -halfAngle, halfAngle), transform = Matrix4x4.identity } };
+            if (halfAngle < 179f)
+                foreach (float side in new[] { -halfAngle, halfAngle })
+                {
+                    var q = new Mesh(); q.SetVertices(new List<Vector3> { new(-w / 2, 0, 0), new(w / 2, 0, 0), new(w / 2, 0, radius), new(-w / 2, 0, radius) }); q.SetTriangles(new[] { 0, 2, 1, 0, 3, 2 }, 0);
+                    parts.Add(new CombineInstance { mesh = q, transform = Matrix4x4.Rotate(Quaternion.Euler(0, side, 0)) });
+                }
+            m = new Mesh { name = $"Outline{key.Item1}_{key.Item2}" }; m.CombineMeshes(parts.ToArray(), true, true); m.RecalculateNormals(); m.RecalculateBounds();
+            return outlines[key] = m;
         }
 
         static readonly Dictionary<int, Mesh> fans = new();
@@ -232,6 +267,7 @@ namespace DungeonSovereign.Architect.View
             if (areaEdge != null) return;
             areaEdge = Transparent(new Color(0.95f, 0.18f, 0.08f, 0.22f));
             areaFill = Transparent(new Color(1f, 0.32f, 0.1f, 0.38f));
+            areaOutline = Transparent(new Color(1f, 0.42f, 0.16f, 0.75f));
         }
 
         static Material Transparent(Color c)

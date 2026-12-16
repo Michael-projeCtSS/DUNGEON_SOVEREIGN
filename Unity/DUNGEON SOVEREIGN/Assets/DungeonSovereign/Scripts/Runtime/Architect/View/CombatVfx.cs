@@ -11,11 +11,18 @@ namespace DungeonSovereign.Architect.View
     /// Kościana włócznia (bone spear projectile from the boss to its target + impact burst), Pancerz wiary (golden
     /// shell around the tank for the 5 s of the ward), Modlitwa skupienia (blue pillar on the healer for the cast and a
     /// flash when the mana returns). Effects are never parented to actors, so living portraits do not clone them.
+    /// CP035: Pancerz wiary in three variants for the owner's choice (A = CP032 shell, B = ground sigil with light
+    /// streaks, C = orbiting aegis plates; default A until decided), each ward with its own material instance (the CP032
+    /// fade wrote the shared material); bone spear flight = SfxDirectorCore.SpearFlight so its hit sound lands with it.
     /// </summary>
     public sealed class CombatVfx : MonoBehaviour
     {
+        public enum WardStyle { A_Shell, B_Sigil, C_Aegis }
+
         public PartyRunner runner;
         public bool lights = true;
+        [Tooltip("CP035 Pancerz wiary variants for the owner's choice; A = CP032 (default until decided).")]
+        public WardStyle wardStyle = WardStyle.A_Shell;
         public int spears, wards, prayers;          // counters for tests and evidence
 
         CombatSim sim; int seen;
@@ -93,7 +100,7 @@ namespace DungeonSovereign.Architect.View
             trail.widthCurve = AnimationCurve.Linear(0, 1, 1, 0); trail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             AddLight(root, new Color(1f, 0.9f, 0.7f), 6f, 3f);
             Vector3 a = from.position + Vector3.up * 2.4f;
-            float dur = 0.45f;
+            float dur = Audio.Sfx.SfxDirectorCore.SpearFlight;
             for (float k = 0; k < 1 && to; k += Time.deltaTime / dur)
             {
                 Vector3 b = to.position + Vector3.up * 1.2f;
@@ -124,23 +131,138 @@ namespace DungeonSovereign.Architect.View
         // ------------------------------------------------------------------ Pancerz wiary
         IEnumerator Ward(Transform tank, float seconds)
         {
+            var w = BuildWard(wardStyle);
+            for (float t = 0; t < seconds && tank; t += Time.deltaTime) { PoseWard(w, tank.position, t, seconds); yield return null; }
+            Destroy(w.root); Destroy(w.mat);
+        }
+
+        /// <summary>Evidence: one ward of <paramref name="style"/> on <paramref name="tank"/> posed at <paramref name="age"/> s of
+        /// a 5 s ward (works with Time.timeScale = 0). The caller destroys the returned object.</summary>
+        public GameObject PreviewWard(Transform tank, WardStyle style, float age)
+        {
+            var w = BuildWard(style); PoseWard(w, tank.position, age, 5f); return w.root;
+        }
+
+        sealed class WardRig { public WardStyle style; public GameObject root; public Material mat; public Light light; public Transform a, b; public Transform[] parts; }
+
+        WardRig BuildWard(WardStyle style)
+        {
             EnsureMats();
-            var shell = Prim(PrimitiveType.Sphere, "VFX_FaithWard", goldMat);
-            var ring = Prim(PrimitiveType.Cylinder, "Ring", goldMat); ring.transform.SetParent(shell.transform, false);
-            ring.transform.localScale = new Vector3(1.25f, 0.005f, 1.25f); ring.transform.localPosition = new Vector3(0, -0.48f, 0);
-            var l = AddLight(shell, new Color(1f, 0.8f, 0.4f), 7f, 2.5f);
-            for (float t = 0; t < seconds && tank; t += Time.deltaTime)
+            var w = new WardRig { style = style, root = new GameObject("VFX_FaithWard_" + style) };
+            switch (style)
             {
-                float rise = Mathf.Clamp01(t / 0.25f), fade = Mathf.Clamp01((seconds - t) / 0.5f);
-                float pulse = 1f + 0.05f * Mathf.Sin(t * 6f);
-                shell.transform.position = tank.position + Vector3.up * 1.1f;
-                shell.transform.localScale = Vector3.one * 2.6f * rise * pulse;
-                if (l) l.intensity = 2.5f * fade;
-                goldMat.SetColor("_BaseColor", new Color(1f, 0.78f, 0.3f, WardAlpha * fade));
-                yield return null;
+                case WardStyle.A_Shell:
+                    w.mat = Mat(new Color(1f, 0.78f, 0.3f, WardAlpha), true);
+                    w.a = Prim(PrimitiveType.Sphere, "Shell", w.mat).transform; w.a.SetParent(w.root.transform, false);
+                    w.b = Prim(PrimitiveType.Cylinder, "Ring", w.mat).transform; w.b.SetParent(w.a, false);
+                    w.b.localScale = new Vector3(1.25f, 0.005f, 1.25f); w.b.localPosition = new Vector3(0, -0.48f, 0);
+                    break;
+                case WardStyle.B_Sigil:
+                    // nothing over the model: a bright rune circle on the floor and eight thin light streaks rising from it
+                    w.mat = Mat(new Color(1f, 0.8f, 0.35f, 0.8f), true);
+                    w.a = Flat("Sigil", SigilMesh(), w.mat, w.root.transform);
+                    w.parts = new Transform[8];
+                    for (int i = 0; i < 8; i++)
+                    {
+                        var st = Prim(PrimitiveType.Cylinder, "Streak", w.mat).transform; st.SetParent(w.root.transform, false);
+                        w.parts[i] = st;
+                    }
+                    break;
+                default:
+                    // three golden plates orbiting the tank at chest height + a thin ground ring
+                    w.mat = Mat(new Color(1f, 0.78f, 0.32f, 0.5f), true);
+                    w.a = Flat("Ring", Annulus(1.15f, 1.27f, 64), w.mat, w.root.transform);
+                    w.parts = new Transform[3];
+                    for (int i = 0; i < 3; i++)
+                    {
+                        var plate = Prim(PrimitiveType.Cube, "Plate", w.mat).transform; plate.SetParent(w.root.transform, false);
+                        w.parts[i] = plate;
+                    }
+                    break;
             }
-            goldMat.SetColor("_BaseColor", new Color(1f, 0.78f, 0.3f, WardAlpha));
-            Destroy(shell);
+            var lightGo = new GameObject("Light"); lightGo.transform.SetParent(w.root.transform, false);   // a child: posing it must not move the ward
+            lightGo.transform.localPosition = Vector3.up * 1.2f;
+            w.light = AddLight(lightGo, new Color(1f, 0.8f, 0.4f), 7f, 2.5f);
+            return w;
+        }
+
+        void PoseWard(WardRig w, Vector3 at, float t, float seconds)
+        {
+            float rise = Mathf.Clamp01(t / 0.25f), fade = Mathf.Clamp01((seconds - t) / 0.5f);
+            w.root.transform.position = at;
+            if (w.light) w.light.intensity = 2.5f * fade;
+            switch (w.style)
+            {
+                case WardStyle.A_Shell:
+                    w.a.localPosition = Vector3.up * 1.1f;
+                    w.a.localScale = Vector3.one * 2.6f * rise * (1f + 0.05f * Mathf.Sin(t * 6f));
+                    w.mat.SetColor("_BaseColor", new Color(1f, 0.78f, 0.3f, WardAlpha * fade));
+                    break;
+                case WardStyle.B_Sigil:
+                    w.a.localPosition = Vector3.up * 0.07f;
+                    w.a.localScale = Vector3.one * (0.6f + 0.4f * rise);
+                    w.a.localRotation = Quaternion.Euler(0, t * 30f, 0);
+                    for (int i = 0; i < w.parts.Length; i++)
+                    {
+                        float ang = (i * 45f + t * 30f) * Mathf.Deg2Rad, h = 2.2f * rise * (0.75f + 0.25f * Mathf.Sin(t * 5f + i));
+                        w.parts[i].localPosition = new Vector3(Mathf.Sin(ang) * 1.45f, h * 0.5f, Mathf.Cos(ang) * 1.45f);
+                        w.parts[i].localScale = new Vector3(0.05f, h * 0.5f, 0.05f);
+                    }
+                    w.mat.SetColor("_BaseColor", new Color(1f, 0.8f, 0.35f, 0.8f * fade));
+                    break;
+                default:
+                    w.a.localPosition = Vector3.up * 0.07f;
+                    w.a.localScale = Vector3.one * rise;
+                    for (int i = 0; i < w.parts.Length; i++)
+                    {
+                        float ang = (i * 120f + t * 60f) * Mathf.Deg2Rad;
+                        var dir = new Vector3(Mathf.Sin(ang), 0, Mathf.Cos(ang));
+                        w.parts[i].localPosition = dir * 1.05f * rise + Vector3.up * (1.2f + 0.08f * Mathf.Sin(t * 4f + i * 2f));
+                        w.parts[i].localRotation = Quaternion.LookRotation(dir) * Quaternion.Euler(0, 0, 45f);
+                        w.parts[i].localScale = new Vector3(0.62f, 0.62f, 0.05f) * rise;
+                    }
+                    w.mat.SetColor("_BaseColor", new Color(1f, 0.78f, 0.32f, 0.5f * fade));
+                    break;
+            }
+        }
+
+        static Transform Flat(string n, Mesh m, Material mat, Transform parent)
+        {
+            var go = new GameObject(n); go.transform.SetParent(parent, false);
+            go.AddComponent<MeshFilter>().sharedMesh = m;
+            var r = go.AddComponent<MeshRenderer>(); r.sharedMaterial = mat; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; r.receiveShadows = false;
+            return go.transform;
+        }
+
+        /// <summary>Flat ring in XZ between radii <paramref name="r0"/> and <paramref name="r1"/>.</summary>
+        public static Mesh Annulus(float r0, float r1, int seg, float fromDeg = -180f, float toDeg = 180f)
+        {
+            var v = new List<Vector3>(); var tri = new List<int>();
+            for (int i = 0; i <= seg; i++)
+            {
+                float a = Mathf.Deg2Rad * Mathf.Lerp(fromDeg, toDeg, i / (float)seg);
+                var d = new Vector3(Mathf.Sin(a), 0, Mathf.Cos(a));
+                v.Add(d * r0); v.Add(d * r1);
+                if (i > 0) { int k = 2 * i; tri.AddRange(new[] { k - 2, k - 1, k, k, k - 1, k + 1 }); }
+            }
+            var m = new Mesh { name = "Annulus" }; m.SetVertices(v); m.SetTriangles(tri, 0); m.RecalculateNormals(); m.RecalculateBounds();
+            return m;
+        }
+
+        static Mesh sigil;
+        /// <summary>Rune circle: two rings and six diamonds between them.</summary>
+        static Mesh SigilMesh()
+        {
+            if (sigil) return sigil;
+            var parts = new List<CombineInstance>
+            {
+                new() { mesh = Annulus(1.5f, 1.62f, 72), transform = Matrix4x4.identity },
+                new() { mesh = Annulus(1.0f, 1.06f, 64), transform = Matrix4x4.identity },
+            };
+            var dia = new Mesh(); dia.SetVertices(new List<Vector3> { new(0, 0, -0.2f), new(0.09f, 0, 0), new(0, 0, 0.2f), new(-0.09f, 0, 0) }); dia.SetTriangles(new[] { 0, 1, 2, 0, 2, 3 }, 0);
+            for (int i = 0; i < 6; i++) parts.Add(new CombineInstance { mesh = dia, transform = Matrix4x4.TRS(Quaternion.Euler(0, i * 60f, 0) * new Vector3(0, 0, 1.28f), Quaternion.Euler(0, i * 60f, 0), Vector3.one) });
+            sigil = new Mesh { name = "WardSigil" }; sigil.CombineMeshes(parts.ToArray(), true, true); sigil.RecalculateNormals(); sigil.RecalculateBounds();
+            return sigil;
         }
 
         // ------------------------------------------------------------------ Modlitwa skupienia
