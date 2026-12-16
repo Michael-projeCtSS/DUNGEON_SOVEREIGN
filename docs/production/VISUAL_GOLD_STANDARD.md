@@ -33,6 +33,7 @@ Każdy nowy model porównuj z referencją swojej kategorii w tym samym studiu. R
 | Borin | `PF_U09_BORIN_RECON_v2` (CP046) | TECH_PASS · ART_REVIEW_REQUIRED | punkt odniesienia; według GD nie jest finalny |
 | Borin | `PF_U09_BORIN_RECON_v3` (CP048) | TECH_PASS · ART_REVIEW_REQUIRED | proporcje krasnoluda, powieki bez smug, broda z fartuchami, ciepła skóra, włosy A/B, hełm A/B/C; izolowany, nie w grze |
 | Alda | `PF_U09_HERO_HEALER` | INTEGRATED · RECONSTRUCTION_IN_PROGRESS | twarz U09 zostaje, strój do przebudowy |
+| Alda | `PF_U09_ALDA_RECON_v1` (CP049) | TECH_PASS · ART_REVIEW_REQUIRED | prawdziwe gałki oczne, powieki z Blink (bez smug), kość Jaw, warkocze jako osobny `SK_ALDA_HAIR`; strój, różdżka i odcień skóry bez zmian; izolowany, nie w grze |
 | Kesh | `PF_U09_HERO_ROGUE` | INTEGRATED · CURRENT_CANDIDATE | po Aldzie |
 | Sylwen | `PF_U09_HERO_HUNTER` | INTEGRATED · CURRENT_CANDIDATE | |
 | Ilmar | `PF_U09_HERO_MAGE` | INTEGRATED · CURRENT_CANDIDATE | |

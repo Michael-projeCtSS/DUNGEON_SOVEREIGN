@@ -1,0 +1,69 @@
+{
+ "_doc": "Alda (HERO-HEALER) face landmarks - u09_hero_prep.py landmarks.json + ortho renders (0.2 mm/px), CP049",
+ "head": "SK_ALDA_BODY",
+ "prefix": "ALDA",
+ "beard": null,
+ "out_name": "SK_ALDA_RECON_v1",
+ "zc": 1.735,
+ "eyes": {
+  "L": 0.0462,
+  "R": -0.0445
+ },
+ "ax": 0.0145,
+ "az": 0.0062,
+ "rad": 0.0165,
+ "cy": -0.0605,
+ "cutx": 1.25,
+ "cutz": 1.45,
+ "lid_up": 0.88,
+ "lid_lo": 0.95,
+ "tilt": 0.04,
+ "iris_inner": [
+  0.46,
+  0.52,
+  0.55
+ ],
+ "iris_outer": [
+  0.2,
+  0.25,
+  0.3
+ ],
+ "mouth_z": 1.66,
+ "chin_z": 1.612,
+ "jaw_y": 0.0,
+ "jaw_zmin": 1.575,
+ "jaw_bone": [
+  0.002,
+  0.012,
+  1.676
+ ],
+ "jaw_mode": "scale",
+ "lid_uv_dz": 0.02,
+ "lid_uv_r": 0.012,
+ "keep_r": 0.04,
+ "keep_y": 0.03,
+ "hair_rule": {
+  "zmin": 1.45,
+  "face_zmax": 1.72,
+  "face_y": -0.06,
+  "face_x": 0.05,
+  "min_r": 0.3,
+  "k_rg": 1.45,
+  "k_gb": 1.0,
+  "free_z": 1.66,
+  "free_y": 0.07,
+  "lift": 0.0008,
+  "k_grow": 1.25,
+  "sat_grow": 0.4,
+  "dark_grow": 0,
+  "under_r": 0.0,
+  "under_zmax": 1.56,
+  "under_dark": 0.42,
+  "dark_zmax": 1.55,
+  "patch_value": 0.45
+ },
+ "hair_albedo_out": ".local/alda/tex/T_HERO_HEALER_BaseColor.png",
+ "fbx_out": ".local/alda/r1/SK_ALDA_RECON_v1.fbx",
+ "fbx_scale": "FBX_SCALE_ALL",
+ "_paths": "fbx_out / hair_albedo_out are relative to the repository root"
+}

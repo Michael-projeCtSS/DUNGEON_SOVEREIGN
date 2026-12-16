@@ -35,7 +35,7 @@ public static class U09BorinClips
             await Task.Delay(1200);
             go.transform.position = Vector3.zero; go.transform.rotation = Quaternion.identity;
             var head = an.GetBoneTransform(HumanBodyBones.Head);
-            var jaw = an.GetBoneTransform(HumanBodyBones.Jaw);
+            var jaw = an.GetBoneTransform(HumanBodyBones.Jaw) ?? go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "mixamorig:Jaw");   // CP049: CF avatar keeps Jaw unmapped (Alda)
             float s = go.transform.lossyScale.y / 0.88f;
             var l = an.GetBoneTransform(HumanBodyBones.LeftUpperArm); var r = an.GetBoneTransform(HumanBodyBones.RightUpperArm);
             var fwd = Vector3.Cross(r.position - l.position, Vector3.up); fwd.y = 0; fwd.Normalize();

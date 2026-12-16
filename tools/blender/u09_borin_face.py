@@ -22,17 +22,33 @@ SRC, OUT = a[0], a[1]
 os.makedirs(OUT, exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=SRC)
 arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
-head = bpy.data.objects['SK_BORIN_HEAD_B']
+# CP049: generalised for other heroes - FACECFG (JSON file) overrides the Borin defaults below: head (object), prefix,
+# zc, eyes {L,R: x}, ax, az, rad, cy, cutx, cutz, lid_up, lid_lo, tilt, iris_inner, iris_outer, mouth_z, chin_z, jaw_y,
+# jaw_zmin, jaw_bone [x,y,z] (added under Head when the rig has none), beard (object or null), out_name
+CFG = json.load(open(os.environ['FACECFG'], encoding='utf-8')) if os.environ.get('FACECFG') else {}
+PFX = CFG.get('prefix', 'BORIN')
+head = bpy.data.objects[CFG.get('head', 'SK_BORIN_HEAD_B')]
 rep = {}
 # --- measured on ortho_front.png (centre px 350 = x 0.004 / z 1.53, 5000 px per metre) --------------------------------
-ZC = 1.5248
-EYES = {'L': {'x': 0.0335, 'bone': 'mixamorig:LeftEye'}, 'R': {'x': -0.0350, 'bone': 'mixamorig:RightEye'}}
-AX, AZ = 0.0098, 0.0052          # painted aperture half width / half height
-RAD = 0.0125                     # eyeball radius (the aperture corners wrap around the globe, as on a real eye)
-CY = -0.0180                     # eyeball centre depth (front of the globe at -0.0305, painted surface at ~-0.029)
-CUTX, CUTZ = 1.32, 1.5           # cut outside the painted white so the rim lies on lid skin / lash paint
-LID_UP, LID_LO = 0.80, 0.94      # open lid edge, fraction of the painted aperture (upper lid lower: a set, determined look)
-TILT = 0.06                      # outer corner slightly higher (dz per dx, mirrored)
+ZC = CFG.get('zc', 1.5248)
+EYES = {'L': {'x': CFG.get('eyes', {}).get('L', 0.0335), 'bone': 'mixamorig:LeftEye'}, 'R': {'x': CFG.get('eyes', {}).get('R', -0.0350), 'bone': 'mixamorig:RightEye'}}
+AX, AZ = CFG.get('ax', 0.0098), CFG.get('az', 0.0052)          # painted aperture half width / half height
+RAD = CFG.get('rad', 0.0125)                     # eyeball radius (the aperture corners wrap around the globe, as on a real eye)
+CY = CFG.get('cy', -0.0180)                      # eyeball centre depth (front of the globe at -0.0305, painted surface at ~-0.029)
+CUTX, CUTZ = CFG.get('cutx', 1.32), CFG.get('cutz', 1.5)           # cut outside the painted white so the rim lies on lid skin / lash paint
+LID_UP, LID_LO = CFG.get('lid_up', 0.80), CFG.get('lid_lo', 0.94)  # open lid edge, fraction of the painted aperture
+TILT = CFG.get('tilt', 0.06)                     # outer corner slightly higher (dz per dx, mirrored)
+# eye bones: the Meshy rigs of the other heroes have none -> created under Head (Humanoid LeftEye/RightEye)
+bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT')
+_eb = arm.data.edit_bones; _inv = arm.matrix_world.inverted()
+for _n, _x in (('mixamorig:LeftEye', 0), ('mixamorig:RightEye', 0)):
+    if _n not in _eb:
+        _b = _eb.new(_n); _b.parent = _eb['mixamorig:Head']; _b.head = _inv @ Vector((0, CY, ZC)); _b.tail = _b.head + Vector((0, 0, 0.02))
+if 'jaw_bone' in CFG and 'mixamorig:Jaw' not in _eb:
+    _b = _eb.new('mixamorig:Jaw'); _b.parent = _eb['mixamorig:Head']; _b.head = _inv @ Vector(CFG['jaw_bone']); _b.tail = _b.head + _inv.to_3x3() @ Vector((0, -0.05, -0.02))
+bpy.ops.object.mode_set(mode='OBJECT')
+for _n in ('mixamorig:Head', 'mixamorig:Jaw'):
+    if _n not in head.vertex_groups: head.vertex_groups.new(name=_n)
 rep.update(zc=ZC, eyes={k: v['x'] for k, v in EYES.items()}, aperture=[AX, AZ], rad=RAD, cy=CY)
 
 # --- 1. eye bones to the eye centres ------------------------------------------------------------------------------------
@@ -55,17 +71,17 @@ fib = np.sin(71 * ang + 0.8 * np.sin(19 * ang)) * 0.5 + 0.35 * np.cos(137 * ang 
 pix = np.ones((N, N, 3), 'f') * np.array([0.86, 0.83, 0.78])                     # sclera
 pix *= (1 - 0.18 * np.clip((np.hypot(x, y) - 0.55) / 0.45, 0, 1) ** 2)[:, :, None]  # darker towards the lids
 ir = (rho < 1.0)
-inner = np.array([0.66, 0.48, 0.20]); outer = np.array([0.36, 0.22, 0.08])   # brighter: Unity showed 0.42/0.20 as almost black
+inner = np.array(CFG.get('iris_inner', [0.66, 0.48, 0.20])); outer = np.array(CFG.get('iris_outer', [0.36, 0.22, 0.08]))   # brighter: Unity showed 0.42/0.20 as almost black
 t = np.clip(rho, 0, 1)[:, :, None]
 col = inner * (1 - t) + outer * t
 col *= (0.85 + 0.25 * fib)[:, :, None]
 pix[ir] = col[ir]
 pix[(rho >= 0.97) & (rho < 1.06)] = [0.07, 0.05, 0.04]                         # limbal ring
 pix[rho < 0.38] = [0.02, 0.015, 0.012]                                           # pupil
-img = bpy.data.images.new('T_BORIN_EYE_Iris', N, N, alpha=False)
+img = bpy.data.images.new(f'T_{PFX}_EYE_Iris', N, N, alpha=False)
 rgba = np.ones((N, N, 4), 'f'); rgba[:, :, :3] = np.clip(pix, 0, 1)
-img.pixels.foreach_set(rgba.ravel()); img.filepath_raw = os.path.join(OUT, 'T_BORIN_EYE_Iris.png'); img.file_format = 'PNG'; img.save()
-mat = bpy.data.materials.new('M_BORIN_EYE'); mat.use_nodes = True
+img.pixels.foreach_set(rgba.ravel()); img.filepath_raw = os.path.join(OUT, f'T_{PFX}_EYE_Iris.png'); img.file_format = 'PNG'; img.save()
+mat = bpy.data.materials.new(f'M_{PFX}_EYE'); mat.use_nodes = True
 tn = mat.node_tree.nodes.new('ShaderNodeTexImage'); tn.image = img
 bsdf = mat.node_tree.nodes.get('Principled BSDF')
 mat.node_tree.links.new(tn.outputs['Color'], bsdf.inputs['Base Color']); bsdf.inputs['Roughness'].default_value = 0.12
@@ -74,7 +90,7 @@ mat.node_tree.links.new(tn.outputs['Color'], bsdf.inputs['Base Color']); bsdf.in
 for k, e in EYES.items():
     c = Vector((e['x'], CY, ZC))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=RAD, location=(0, 0, 0))
-    eye = bpy.context.object; eye.name = 'SK_BORIN_EYE_' + k
+    eye = bpy.context.object; eye.name = f'SK_{PFX}_EYE_' + k
     for p in eye.data.polygons: p.use_smooth = True
     uv = eye.data.uv_layers.active
     for l in eye.data.loops:
@@ -129,7 +145,7 @@ for k, e in EYES.items():
         if not extra: break
         region |= extra
     edges = {ed for f in region for ed in f.edges if any(n not in region for n in ed.link_faces)}
-    keep_verts = [v for v in bm.verts if (W(v)).y < CY + 0.004 and not inside(W(v), CUTX * 1.2, CUTZ * 1.3) and abs(W(v).x - xc) < 0.022 and abs(W(v).z - ZC) < 0.022]
+    keep_verts = [v for v in bm.verts if (W(v)).y < CY + CFG.get('keep_y', 0.004) and not inside(W(v), CUTX * 1.2, CUTZ * 1.3) and abs(W(v).x - xc) < CFG.get('keep_r', 0.022) and abs(W(v).z - ZC) < CFG.get('keep_r', 0.022)]
     def skin_uv(px, pz):
         best = min(keep_verts, key=lambda v: (W(v).x - px) ** 2 + (W(v).z - pz) ** 2)
         return best.link_loops[0][uvl].uv.copy()
@@ -138,8 +154,8 @@ for k, e in EYES.items():
     # CP048: lid UVs by a planar map fitted to the cheek skin (least squares uv ~ x, z over the cheek vertices), shifted so
     # the eye centre lands on the cheek: the lid keeps the skin's texel scale (v2 collapsed ring UVs to one point - the
     # radial streaks the GD saw in the blink)
-    zc_cheek = ZC - AZ * CUTZ - 0.006
-    pts = [(W(v).x, W(v).z, v.link_loops[0][uvl].uv) for v in keep_verts if v.link_loops and (W(v).x - xc) ** 2 + (W(v).z - zc_cheek) ** 2 < 0.009 ** 2 and W(v).z < ZC - AZ]
+    zc_cheek = ZC - AZ * CUTZ - CFG.get('lid_uv_dz', 0.006)   # Alda: lower, below the painted eye make-up
+    pts = [(W(v).x, W(v).z, v.link_loops[0][uvl].uv) for v in keep_verts if v.link_loops and (W(v).x - xc) ** 2 + (W(v).z - zc_cheek) ** 2 < CFG.get('lid_uv_r', 0.009) ** 2 and W(v).z < ZC - AZ]
     M = np.array([[x, z, 1.0] for x, z, _ in pts]); Uv = np.array([[u.x, u.y] for _, _, u in pts])
     fit, res_, *_ = np.linalg.lstsq(M, Uv, rcond=None)
     rep['lid_uv_fit_' + k] = {'n': len(pts), 'texel_per_mm': round(float(np.hypot(fit[0, 0], fit[0, 1])) * 2048 / 1000, 2)}
@@ -214,16 +230,18 @@ rep['head_verts'] = len(me.vertices)
 
 # --- 4b. jaw: weld the TRELLIS-style beard soup and give it one smooth Head->Jaw gradient (the TANK-B weights split the
 #          beard into two hard islands, which tore it open at any jaw angle); the head keeps the TANK-B jaw weights
-MOUTH_Z, CHIN_Z = 1.492, 1.455
+MOUTH_Z, CHIN_Z = CFG.get('mouth_z', 1.492), CFG.get('chin_z', 1.455)
+JAW_Y, JAW_ZMIN = CFG.get('jaw_y', 0.03), CFG.get('jaw_zmin', 1.40)
 def smooth(t): t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
-beard = bpy.data.objects['SK_BORIN_BEARD_B']
-bmb = bmesh.new(); bmb.from_mesh(beard.data); nb = len(bmb.verts)
-bmesh.ops.remove_doubles(bmb, verts=bmb.verts, dist=0.0002)
-rep['beard_weld'] = [nb, len(bmb.verts)]
-bmb.to_mesh(beard.data); bmb.free(); beard.data.update()
-gH = beard.vertex_groups['mixamorig:Head']; gJ = beard.vertex_groups['mixamorig:Jaw']
-bw = beard.matrix_world
-for v in beard.data.vertices:
+beard = bpy.data.objects.get(CFG.get('beard', 'SK_BORIN_BEARD_B') or '')
+if beard:
+  bmb = bmesh.new(); bmb.from_mesh(beard.data); nb = len(bmb.verts)
+  bmesh.ops.remove_doubles(bmb, verts=bmb.verts, dist=0.0002)
+  rep['beard_weld'] = [nb, len(bmb.verts)]
+  bmb.to_mesh(beard.data); bmb.free(); beard.data.update()
+  gH = beard.vertex_groups['mixamorig:Head']; gJ = beard.vertex_groups['mixamorig:Jaw']
+  bw = beard.matrix_world
+  for v in beard.data.vertices:
     p = bw @ v.co
     wj = smooth((MOUTH_Z - p.z) / (MOUTH_Z - CHIN_Z))
     gJ.add([v.index], wj, 'REPLACE'); gH.add([v.index], 1 - wj, 'REPLACE')
@@ -232,21 +250,26 @@ hd = head.data; gHH = head.vertex_groups['mixamorig:Head']; gHJ = head.vertex_gr
 jaw_n = 0
 for v in hd.vertices:
     p = head.matrix_world @ v.co
-    if p.z < MOUTH_Z + 0.004 and p.y < 0.03 and p.z > 1.40:
-        wj = smooth((MOUTH_Z - p.z) / (MOUTH_Z - CHIN_Z)) * smooth((0.03 - p.y) / 0.03)
+    if p.z < MOUTH_Z + 0.004 and p.y < JAW_Y and p.z > JAW_ZMIN:
+        wj = smooth((MOUTH_Z - p.z) / (MOUTH_Z - CHIN_Z)) * smooth((JAW_Y - p.y) / 0.03)
         others = sum(g.weight for g in v.groups if head.vertex_groups[g.group].name not in ('mixamorig:Head', 'mixamorig:Jaw'))
+        if CFG.get('jaw_mode') == 'scale':   # Meshy auto-rig: chin skin shares Neck weight - scale every weight by (1-wj)
+            if wj <= 0: continue
+            for g in v.groups:
+                if head.vertex_groups[g.group].name != 'mixamorig:Jaw': g.weight *= (1 - wj)
+            gHJ.add([v.index], wj, 'REPLACE'); jaw_n += 1; continue
         if others > 0.05: continue          # neck / shoulder vertices keep their weights
         gHJ.add([v.index], wj, 'REPLACE'); gHH.add([v.index], 1 - wj, 'REPLACE'); jaw_n += 1
 rep['head_jaw_reweighted'] = jaw_n
 
 # --- 5. export ----------------------------------------------------------------------------------------------------------
 bpy.ops.object.select_all(action='DESELECT')
-objs = [arm, head, bpy.data.objects['SK_BORIN_BEARD_B'], bpy.data.objects['SK_BORIN_BODY_NOHEAD'], EYES['L']['obj'], EYES['R']['obj']]
+objs = [arm] + [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(f'SK_{PFX}_')]
 for o in objs: o.select_set(True)
 bpy.context.view_layer.objects.active = arm
-bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, 'SK_BORIN_RECON_v2.fbx'), use_selection=True, object_types={'ARMATURE', 'MESH'},
+bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, CFG.get('out_name', 'SK_BORIN_RECON_v2') + '.fbx'), use_selection=True, object_types={'ARMATURE', 'MESH'},
                          add_leaf_bones=False, bake_anim=False, apply_unit_scale=True, apply_scale_options='FBX_SCALE_NONE',
                          axis_forward='-Z', axis_up='Y', use_tspace=True, path_mode='STRIP', use_mesh_modifiers=False, mesh_smooth_type='FACE')
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'BORIN_RECON_v2.blend'))
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, CFG.get('out_name', 'SK_BORIN_RECON_v2').replace('SK_', '') + '.blend'))
 json.dump(rep, open(os.path.join(OUT, 'face_report.json'), 'w'), indent=1)
 print('REPORT', json.dumps(rep))

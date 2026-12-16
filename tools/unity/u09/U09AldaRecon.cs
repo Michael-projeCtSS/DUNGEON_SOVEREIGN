@@ -1,0 +1,107 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+
+/// OPERATION CHARACTER RECONSTRUCTION REV.3 · Alda candidate prefab (CP049, Claude, isolated; the Character Factory's
+/// PF_U09_HERO_HEALER, FBX and materials are not modified). Built from an unpacked copy of PF_U09_HERO_HEALER: the
+/// root (Animator + controller, HeadPosture) and SmartRigArmature stay; Mesh_0 is replaced by the meshes of
+/// SK_ALDA_RECON_v1.fbx (tools/blender/u09_alda_v1_build.sh: real eyeballs + lids with the Blink shape key, Jaw bone with
+/// scaled chin weights, braids split into the separate SK_ALDA_HAIR object, holes under them closed), bound by bone
+/// name; LeftEye/RightEye/Jaw are added under Head at the candidate rig's rest; the Animator takes the candidate avatar.
+public static class U09AldaRecon
+{
+    const string Src = "Assets/DungeonSovereign/Prefabs/Characters/Heroes/PF_U09_HERO_HEALER.prefab";
+    const string CF = "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-HEALER/";
+    const string Dir = "Assets/DungeonSovereign/Art/Reconstruction/Alda/";
+    const string Fbx = Dir + "SK_ALDA_RECON_v1.fbx";
+    const string Out = "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_ALDA_RECON_v1.prefab";
+
+    static Material Mat(string name, string albedo, string normal, string ms, float smooth)
+    {
+        var path = Dir + name + ".mat";
+        var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (!m) { m = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(m, path); }
+        m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(albedo)); m.SetColor("_BaseColor", Color.white);
+        if (normal != null) { m.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(normal)); m.EnableKeyword("_NORMALMAP"); m.SetFloat("_BumpScale", 1f); }
+        else { m.SetTexture("_BumpMap", null); m.DisableKeyword("_NORMALMAP"); }
+        if (ms != null) { m.SetTexture("_MetallicGlossMap", AssetDatabase.LoadAssetAtPath<Texture2D>(ms)); m.EnableKeyword("_METALLICSPECGLOSSMAP"); m.SetFloat("_Smoothness", 1f); }
+        else { m.SetTexture("_MetallicGlossMap", null); m.DisableKeyword("_METALLICSPECGLOSSMAP"); m.SetFloat("_Smoothness", smooth); }
+        m.SetFloat("_Metallic", 0f); m.SetFloat("_SmoothnessTextureChannel", 0f);
+        EditorUtility.SetDirty(m); return m;
+    }
+
+    public static string Import()
+    {
+        var imp = (ModelImporter)AssetImporter.GetAtPath(Fbx);
+        if (imp == null) return "missing " + Fbx;
+        imp.animationType = ModelImporterAnimationType.Human;
+        imp.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+        imp.importAnimation = false;
+        imp.materialImportMode = ModelImporterMaterialImportMode.None;
+        imp.importBlendShapes = true;
+        imp.importNormals = ModelImporterNormals.Import;
+        imp.SaveAndReimport();
+        var hd = imp.humanDescription;
+        var list = hd.human.ToList();
+        foreach (var (hn, bn) in new[] { ("LeftEye", "mixamorig:LeftEye"), ("RightEye", "mixamorig:RightEye"), ("Jaw", "mixamorig:Jaw") })
+            if (!list.Any(h => h.humanName == hn)) list.Add(new HumanBone { humanName = hn, boneName = bn, limit = new HumanLimit { useDefaultValues = true } });
+        hd.human = list.ToArray(); imp.humanDescription = hd; imp.SaveAndReimport();
+        var ip = (TextureImporter)AssetImporter.GetAtPath(Dir + "T_ALDA_BaseColor.png");
+        if (ip != null && ip.maxTextureSize < 2048) { ip.maxTextureSize = 2048; ip.SaveAndReimport(); }
+        var av = AssetDatabase.LoadAllAssetsAtPath(Fbx).OfType<Avatar>().FirstOrDefault();
+        var hum = av ? av.humanDescription.human.Select(h => h.humanName + "=" + h.boneName).ToList() : new List<string>();
+        return $"avatar {(av ? av.name : "none")} valid {(av && av.isValid)} human {(av && av.isHuman)} jaw {hum.FirstOrDefault(h => h.StartsWith("Jaw=")) ?? "-"} eyes {hum.FirstOrDefault(h => h.StartsWith("LeftEye=")) ?? "-"}";
+    }
+
+    public static string Build(string avatarFrom = "original")
+    {
+        var skin = Mat("M_ALDA_SKIN", Dir + "T_ALDA_BaseColor.png", CF + "T_HERO_HEALER_Normal.png", CF + "T_HERO_HEALER_MetallicSmoothness.png", 0.3f);
+        var eye = Mat("M_ALDA_EYE", Dir + "T_ALDA_EYE_Iris.png", null, null, 0.86f);
+        AssetDatabase.SaveAssets();
+        var src = AssetDatabase.LoadAssetAtPath<GameObject>(Src);
+        var model = AssetDatabase.LoadAssetAtPath<GameObject>(Fbx);
+        var avatar = AssetDatabase.LoadAllAssetsAtPath(Fbx).OfType<Avatar>().FirstOrDefault();
+        if (!src || !model || !avatar) return "missing source/model/avatar";
+        var go = (GameObject)PrefabUtility.InstantiatePrefab(src);
+        PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+        go.name = "PF_U09_ALDA_RECON_v1";
+        var log = new List<string>();
+        var bones = go.GetComponentsInChildren<Transform>(true).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
+        var tmp = Object.Instantiate(model);
+        var mt = tmp.GetComponentsInChildren<Transform>(true).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
+        foreach (var n in new[] { "mixamorig:LeftEye", "mixamorig:RightEye", "mixamorig:Jaw" })
+        {
+            if (!mt.TryGetValue(n, out var src2)) { log.Add(n + " missing in candidate FBX"); continue; }
+            if (!bones.TryGetValue(n, out var b))
+            {
+                b = new GameObject(n).transform; b.SetParent(bones["mixamorig:Head"], false); bones[n] = b; log.Add(n + " added under Head");
+            }
+            b.localPosition = src2.localPosition; b.localRotation = src2.localRotation; b.localScale = Vector3.one;
+        }
+        var old = go.transform.Find("Mesh_0").GetComponent<SkinnedMeshRenderer>();
+        foreach (var s in tmp.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+        {
+            var g = new GameObject(s.name); g.transform.SetParent(go.transform, false);
+            var r = g.AddComponent<SkinnedMeshRenderer>();
+            r.sharedMesh = s.sharedMesh;
+            var missing = s.bones.Where(b => b && !bones.ContainsKey(b.name)).Select(b => b.name).ToList();
+            r.bones = s.bones.Select(b => b && bones.TryGetValue(b.name, out var t) ? t : null).ToArray();
+            r.rootBone = bones["mixamorig:Hips"];
+            r.updateWhenOffscreen = false; r.localBounds = old.localBounds;
+            var m = s.name.Contains("_EYE_") ? eye : skin;
+            r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(_ => m).ToArray();
+            log.Add($"{s.name}: shapes {s.sharedMesh.blendShapeCount} verts {s.sharedMesh.vertexCount} bones {s.bones.Length} missing [{string.Join(",", missing)}]");
+        }
+        Object.DestroyImmediate(tmp);
+        Object.DestroyImmediate(old.gameObject);
+        if (avatarFrom == "candidate") go.GetComponent<Animator>().avatar = avatar;   // "original": keep the CF avatar (no eye/jaw muscles)
+        System.IO.Directory.CreateDirectory("Assets/DungeonSovereign/Prefabs/Reconstruction");
+        // CP049: the candidate FBX avatar (eye/jaw mapped) collapses the pose under the CF controller (hips at the floor);
+        // the CF avatar is kept - eyes and jaw are plain bones driven by name (Blink is a shape key)
+        var outPath = avatarFrom == "original" ? Out : Out.Replace(".prefab", "_" + avatarFrom + "Avatar.prefab");
+        PrefabUtility.SaveAsPrefabAsset(go, outPath);
+        Object.DestroyImmediate(go);
+        return string.Join("\n", log) + "\nsaved " + outPath + " guid " + AssetDatabase.AssetPathToGUID(outPath);
+    }
+}

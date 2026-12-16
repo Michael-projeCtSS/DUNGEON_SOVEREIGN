@@ -11,7 +11,7 @@ for m in bpy.data.materials:
     m.use_nodes = True; nt = m.node_tree
     bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if not bsdf: continue
-    base = 'T_HERO_TANK_B_BODY' if 'TANK_B' in m.name else ('T_HERO_TANK_C_HAIR' if 'HAIR' in m.name else ('T_HERO_TANK_C_BODY' if 'BODY' in m.name else None))
+    base = os.environ.get('BASETEX') if os.environ.get('BASETEX') and 'EYE' not in m.name.upper() and 'IRIS' not in m.name.upper() else 'T_HERO_TANK_B_BODY' if 'TANK_B' in m.name else ('T_HERO_TANK_C_HAIR' if 'HAIR' in m.name else ('T_HERO_TANK_C_BODY' if 'BODY' in m.name else None))
     if not base: continue
     for kind in ('BaseColor', 'Normal'):
         for d in texdirs:
@@ -25,11 +25,11 @@ for m in bpy.data.materials:
                 break
     bsdf.inputs['Metallic'].default_value = 0; bsdf.inputs['Roughness'].default_value = 0.6
 for o in sc.objects:
-    if o.type == 'MESH': o.hide_render = not (o.name.startswith('SK_BORIN_')) or any(h and h in o.name for h in os.environ.get('HIDE', '').split(','))
+    if o.type == 'MESH': o.hide_render = not (o.name.startswith('SK_' + os.environ.get('PFX', 'BORIN') + '_')) or any(h and h in o.name for h in os.environ.get('HIDE', '').split(','))
 sc.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE'
 sc.render.resolution_x = sc.render.resolution_y = 520
 w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.16, 0.16, 0.18, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.7; sc.world = w
-c = Vector((0.0, -0.02, float(os.environ.get('CZ', '1.515'))))
+c = Vector((0.0, float(os.environ.get('CY_', '-0.02')), float(os.environ.get('CZ', '1.515'))))
 def light(name, loc, energy):
     l = bpy.data.lights.new(name, 'AREA'); l.energy = energy; l.size = 0.5
     ob = bpy.data.objects.new(name, l); sc.collection.objects.link(ob); ob.location = c + Vector(loc)
@@ -37,7 +37,7 @@ def light(name, loc, energy):
 light('key', (-0.6, -0.9, 0.5), 45); light('fill', (0.8, -0.7, 0.1), 18); light('rim', (0.3, 0.9, 0.6), 30)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 85
 arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
-head = bpy.data.objects['SK_BORIN_HEAD_B']
+head = bpy.data.objects[os.environ.get('HEAD', 'SK_BORIN_HEAD_B')]
 kb = head.data.shape_keys.key_blocks['Blink']
 pb = arm.pose.bones
 def state(blink=0.0, jaw=0.0, gaze=0.0, gazex=0.0, gazey=0.0):
