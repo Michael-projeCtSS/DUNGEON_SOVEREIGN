@@ -39,6 +39,15 @@ public static class U09CharStudio
             var flags = path.Contains('#') ? path.Substring(path.IndexOf('#') + 1).Split('#') : new string[0];
             path = path.Split('#')[0];
             bool noHelm = flags.Contains("nohelm"), blink = flags.Contains("blink"), turn = flags.Contains("turn"), game = flags.Contains("game");
+            // CP048: blinkNN (partial blink, 0-100), hairB (hair variant B: HAIR_B on, HAIR_A off), helmopen (open-face helmet
+            // piece HELM_OPEN instead of the closed one), gazeL/gazeR/gazeU/gazeD (eye bones turned 18 degrees, animator frozen)
+            float blinkW = blink ? 100 : -1;
+            foreach (var f in flags) if (f.StartsWith("blink") && f.Length > 5 && float.TryParse(f.Substring(5), out var bw)) { blink = true; blinkW = bw; }
+            bool hairB = flags.Contains("hairB"), helmOpen = flags.Contains("helmopen");
+            // CP048 armour diagnosis: noshadow (no renderer casts shadows), twoside (material copies with Cull Off), collar (extra
+            // shoulder/collar close-ups front-left, front-right and from above at the RTS pitch)
+            bool noShadow = flags.Contains("noshadow"), twoSide = flags.Contains("twoside"), collar = flags.Contains("collar");
+            string gaze = flags.FirstOrDefault(f => f.StartsWith("gaze"));
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (!prefab) { log.Add(tag + ": missing " + path); continue; }
             var go = Object.Instantiate(prefab, Vector3.zero, Quaternion.identity);
@@ -47,6 +56,18 @@ public static class U09CharStudio
             if (an) { an.applyRootMotion = false; an.cullingMode = AnimatorCullingMode.AlwaysAnimate; }
             var outfit = go.GetComponent<DungeonSovereign.Characters.ModularOutfit>();
             if (noHelm && outfit) outfit.SetSlot(DungeonSovereign.Characters.EquipmentSlot.Head, false);
+            if (helmOpen && outfit)
+            {
+                var closed = outfit.InSlot(DungeonSovereign.Characters.EquipmentSlot.Head).FirstOrDefault(p => p.id != "HELM_OPEN");
+                if (closed != null) outfit.Swap(closed.id, "HELM_OPEN");
+            }
+            if (hairB)
+                foreach (var t in go.GetComponentsInChildren<Transform>(true))
+                { if (t.name.Contains("HAIR_A")) t.gameObject.SetActive(false); else if (t.name.Contains("HAIR_B")) t.gameObject.SetActive(true); }
+            if (noShadow) foreach (var r in go.GetComponentsInChildren<Renderer>(true)) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (twoSide)
+                foreach (var r in go.GetComponentsInChildren<Renderer>(true))
+                    r.sharedMaterials = r.sharedMaterials.Select(m => { if (!m) return m; var c = new Material(m); if (c.HasProperty("_Cull")) c.SetFloat("_Cull", 0); c.doubleSidedGI = true; return c; }).ToArray();
             await Task.Delay(1200);
             if (!Application.isPlaying) return "play mode ended";
             go.transform.position = Vector3.zero; go.transform.rotation = Quaternion.identity;
@@ -55,7 +76,14 @@ public static class U09CharStudio
             if (blink)
                 foreach (var smr in go.GetComponentsInChildren<SkinnedMeshRenderer>())
                     for (int i = 0; smr.sharedMesh && i < smr.sharedMesh.blendShapeCount; i++)
-                        if (smr.sharedMesh.GetBlendShapeName(i).ToLowerInvariant().Contains("blink")) { smr.SetBlendShapeWeight(i, 100); blinkShapes++; }
+                        if (smr.sharedMesh.GetBlendShapeName(i).ToLowerInvariant().Contains("blink")) { smr.SetBlendShapeWeight(i, blinkW); blinkShapes++; }
+            if (gaze != null && an && an.isHuman)
+            {
+                an.enabled = false;
+                float yaw = gaze == "gazeL" ? 18 : gaze == "gazeR" ? -18 : 0, pitch = gaze == "gazeU" ? -14 : gaze == "gazeD" ? 14 : 0;
+                foreach (var eb in new[] { an.GetBoneTransform(HumanBodyBones.LeftEye), an.GetBoneTransform(HumanBodyBones.RightEye) })
+                    if (eb) eb.rotation = Quaternion.AngleAxis(yaw, Vector3.up) * Quaternion.AngleAxis(pitch, go.transform.right) * eb.rotation;
+            }
             await Task.Delay(50);
             var rs = go.GetComponentsInChildren<Renderer>().Where(r => r is SkinnedMeshRenderer || r is MeshRenderer).ToArray();
             var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
@@ -101,6 +129,17 @@ public static class U09CharStudio
             }
             if (hand) Shot("hand", hand.position, 50, 0.32f, 18);
             Shot("full", mid, 30, H * 1.3f, 30);
+            if (collar && head)
+            {
+                var c0 = head.position - Vector3.up * 0.12f;
+                Shot("collar_l", c0, faceYaw + 35, 0.62f, 20); Shot("collar_r", c0, faceYaw - 35, 0.62f, 20);
+                cam.fieldOfView = 20; var d0 = 0.7f * 0.5f / Mathf.Tan(10 * Mathf.Deg2Rad);
+                cam.transform.position = c0 + Quaternion.Euler(52, faceYaw + 20, 0) * Vector3.back * -d0; cam.transform.LookAt(c0);
+                cam.Render();
+                var pr = RenderTexture.active; RenderTexture.active = rt;
+                var tx = new Texture2D(size, size, TextureFormat.RGB24, false); tx.ReadPixels(new Rect(0, 0, size, size), 0, 0); tx.Apply();
+                RenderTexture.active = pr; File.WriteAllBytes(Path.Combine(od, "collar_top.png"), tx.EncodeToPNG()); Object.Destroy(tx);
+            }
             log.Add($"{tag}: {path} height {H:0.000} m head {(head ? "bone" : "bounds")} renderers {rs.Length} blinkShapes {blinkShapes}");
             Object.Destroy(go);
             await Task.Delay(100);

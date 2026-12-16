@@ -71,3 +71,6 @@ Statusy artystyczne: ART REVIEW REQUIRED. ACCEPT_ART nadaje tylko właściciel; 
 1. **Borin:** zastąpić w świecie TANK-C-MOD kandydatem RECON (po ocenie właściciela). Następnie osobne włosy, materiał skóry (matowy, cieplejszy), opcjonalnie hełm z otwartą twarzą (decyzja: kierunek hełmu z CP023).
 2. **Alda / Kesh / Ilmar:** zachować twarze U09 i odbudować tożsamość klasy w stroju jako osobne siatki (faza D). Sylwetki U08 to referencje.
 3. **Król Śmierci / Pan Kości:** właściciel wybiera model (DSM vs DS v4; frost knight vs wariant kościany). Przy wyborze warto sprawdzić dystans wizualny od znanego IP.
+
+## Zmiany po audycie (aktualizowane tylko o rzeczywiste zmiany)
+- **CP048 (16.12.2026):** Borin – nowy izolowany kandydat `PF_U09_BORIN_RECON_v3` (Prefabs/Reconstruction, GUID ba04a9aedf865c048a6c7b6698a02036; lokalny, poza gitem jak v2). Źródła: TANK-C body + TANK-B head/beard (jak v2) + surowe włosy Meshy HERO-TANK-C-HAIR (task 01a26286-76b7, pobrane w CP048, 0 kredytów) + hełm TANK-C z wyciętą zasłoną twarzy (wariant B). Świat gry bez zmian: w grze nadal `PF_U09_HERO_TANK_C_MOD`. Pozostałych 136 aktorów nie zmieniono.

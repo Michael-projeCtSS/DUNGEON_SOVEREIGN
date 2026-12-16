@@ -18,7 +18,8 @@ public static class U09BorinRecon
     static string Out = "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_BORIN_RECON_v2.prefab";
     const string HeadMat = "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/M_HERO_TANK_B_MOD_BODY.mat";
 
-    /// version: "v1" (head transplant only) or "v2" (+ eyeballs, lids with the Blink shape key, smoothed jaw weights)
+    /// version: "v1" (head transplant only), "v2" (+ eyeballs, lids with the Blink shape key, smoothed jaw weights) or "v3"
+    /// (CP048: dwarf sculpt, beard skirts, warm skin set, hair A/B, open-face helmet piece)
     static void Use(string v) { Fbx = Dir + "SK_BORIN_RECON_" + v + ".fbx"; Out = "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_BORIN_RECON_" + v + ".prefab"; }
 
     static Material EyeMaterial()
@@ -34,6 +35,30 @@ public static class U09BorinRecon
         m.SetFloat("_Smoothness", 0.86f); m.SetFloat("_Metallic", 0f);
         EditorUtility.SetDirty(m); AssetDatabase.SaveAssets();
         return m;
+    }
+
+    /// v3 materials (CP048): own skin set instead of the CF head material (smoothness 1 - grey glossy plastic)
+    static Material Mat(string name, string albedo, string normal, string ms, float smooth)
+    {
+        var path = Dir + name + ".mat";
+        var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (!m) { m = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(m, path); }
+        m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(albedo)); m.SetColor("_BaseColor", Color.white);
+        if (normal != null) { m.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(normal)); m.EnableKeyword("_NORMALMAP"); m.SetFloat("_BumpScale", 1f); }
+        if (ms != null) { m.SetTexture("_MetallicGlossMap", AssetDatabase.LoadAssetAtPath<Texture2D>(ms)); m.EnableKeyword("_METALLICSPECGLOSSMAP"); m.SetFloat("_Smoothness", 1f); }
+        else { m.SetTexture("_MetallicGlossMap", null); m.DisableKeyword("_METALLICSPECGLOSSMAP"); m.SetFloat("_Smoothness", smooth); }
+        m.SetFloat("_Metallic", 0f); m.SetFloat("_SmoothnessTextureChannel", 0f);
+        EditorUtility.SetDirty(m); return m;
+    }
+
+    static void LinearTexture(string path, bool normal)
+    {
+        var ti = (TextureImporter)AssetImporter.GetAtPath(path);
+        if (ti == null) return;
+        bool dirty = false;
+        if (normal && ti.textureType != TextureImporterType.NormalMap) { ti.textureType = TextureImporterType.NormalMap; dirty = true; }
+        if (!normal && path.Contains("MetallicSmoothness") && ti.sRGBTexture) { ti.sRGBTexture = false; dirty = true; }
+        if (dirty) ti.SaveAndReimport();
     }
 
     public static string Import(string v = "v2")
@@ -69,6 +94,16 @@ public static class U09BorinRecon
     {
         Use(v);
         var eyeMat = v == "v1" ? null : EyeMaterial();
+        Material skinMat = null, beardMat = null, hairAMat = null;
+        const string B = "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/";
+        if (v == "v3")
+        {
+            LinearTexture(Dir + "T_BORIN_SKIN_MetallicSmoothness.png", false);
+            skinMat = Mat("M_BORIN_SKIN", Dir + "T_BORIN_SKIN_BaseColor.png", B + "T_HERO_TANK_B_BODY_Normal.png", Dir + "T_BORIN_SKIN_MetallicSmoothness.png", 0.3f);
+            beardMat = Mat("M_BORIN_BEARD", B + "T_HERO_TANK_B_BODY_BaseColor.png", B + "T_HERO_TANK_B_BODY_Normal.png", null, 0.16f);
+            hairAMat = Mat("M_BORIN_HAIR_A", Dir + "T_BORIN_HAIR_A_BaseColor.png", null, null, 0.14f);
+            AssetDatabase.SaveAssets();
+        }
         var src = AssetDatabase.LoadAssetAtPath<GameObject>(Src);
         var model = AssetDatabase.LoadAssetAtPath<GameObject>(Fbx);
         var avatar = AssetDatabase.LoadAllAssetsAtPath(Fbx).OfType<Avatar>().FirstOrDefault();
@@ -107,6 +142,10 @@ public static class U09BorinRecon
             r.updateWhenOffscreen = false; r.localBounds = oldBody.localBounds;
             if (s.name.Contains("BODY")) { r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(i => i < bodyMats.Length ? bodyMats[i] : bodyMats[0]).ToArray(); newBody = r; }
             else if (s.name.Contains("_EYE_")) r.sharedMaterials = new[] { eyeMat };
+            else if (v == "v3" && s.name.Contains("HELM_OPEN")) { var hm = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "SM_HERO_TANK_C_HELM"); r.sharedMaterials = hm ? hm.GetComponent<Renderer>().sharedMaterials : r.sharedMaterials; }
+            else if (v == "v3" && s.name.Contains("HAIR_A")) r.sharedMaterials = new[] { hairAMat };
+            else if (v == "v3" && (s.name.Contains("BEARD") || s.name.Contains("HAIR_B"))) r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(_ => beardMat).ToArray();
+            else if (v == "v3") r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(_ => skinMat).ToArray();
             else r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(_ => headMat).ToArray();
             log.Add($"{s.name}: shapes {s.sharedMesh.blendShapeCount} verts {s.sharedMesh.vertexCount} submeshes {s.sharedMesh.subMeshCount} bones {s.bones.Length} missing [{string.Join(",", missing)}]");
         }
@@ -128,6 +167,21 @@ public static class U09BorinRecon
                 log.Add($"  {piece.id} covers {(i >= 0 ? i.ToString() : "NONE")}");
             }
             piece_hides_fix(outfit, go, log);
+            if (v == "v3")
+            {
+                // hair variants are separate swappable objects: A (Meshy hairstyle with braid) active, B (close crop) inactive;
+                // both helmets hide both; helmet B (open face) is a second head-slot piece, not worn by default
+                var hairA = go.transform.Find("SK_BORIN_HAIR_A")?.GetComponent<Renderer>(); var hairB = go.transform.Find("SK_BORIN_HAIR_B")?.GetComponent<Renderer>();
+                if (hairB) hairB.gameObject.SetActive(false);
+                var hides = new[] { hairA, hairB }.Where(r => r).ToArray();
+                var closed = outfit.pieces.FirstOrDefault(p => p.slot == EquipmentSlot.Head);
+                if (closed != null) closed.hides = hides;
+                var open = go.transform.Find("SK_BORIN_HELM_OPEN")?.GetComponent<Renderer>();
+                if (open && outfit.Find("HELM_OPEN") == null)
+                    outfit.pieces.Add(new ModularOutfit.Piece { id = "HELM_OPEN", slot = EquipmentSlot.Head, rigidity = closed != null ? closed.rigidity : default, renderer = open, hides = hides, equipped = false });
+                if (open) open.enabled = false;
+                log.Add($"v3: hair A {(hairA ? "on" : "-")}, hair B {(hairB ? "off (variant)" : "-")}, helmet closed '{closed?.id}', open {(open ? "HELM_OPEN" : "-")}");
+            }
             log.Add($"outfit body -> {newBody.name} ({newBody.sharedMesh.subMeshCount} submeshes) order [{string.Join(",", names)}]");
         }
         var an = go.GetComponent<Animator>(); an.avatar = avatar;

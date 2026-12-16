@@ -7,11 +7,11 @@ bpy.ops.wm.open_mainfile(filepath=blend)
 sc = bpy.context.scene
 texdirs = os.environ['TEXDIR'].split(';')
 for m in bpy.data.materials:
-    if m.name.startswith('M_BORIN_EYE'): continue
+    if m.name.startswith('M_BORIN_EYE') or m.name.startswith('M_BORIN_RAW'): continue
     m.use_nodes = True; nt = m.node_tree
     bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     if not bsdf: continue
-    base = 'T_HERO_TANK_B_BODY' if 'TANK_B' in m.name else ('T_HERO_TANK_C_BODY' if 'BODY' in m.name else None)
+    base = 'T_HERO_TANK_B_BODY' if 'TANK_B' in m.name else ('T_HERO_TANK_C_HAIR' if 'HAIR' in m.name else ('T_HERO_TANK_C_BODY' if 'BODY' in m.name else None))
     if not base: continue
     for kind in ('BaseColor', 'Normal'):
         for d in texdirs:
@@ -25,7 +25,7 @@ for m in bpy.data.materials:
                 break
     bsdf.inputs['Metallic'].default_value = 0; bsdf.inputs['Roughness'].default_value = 0.6
 for o in sc.objects:
-    if o.type == 'MESH': o.hide_render = not (o.name.startswith('SK_BORIN_'))
+    if o.type == 'MESH': o.hide_render = not (o.name.startswith('SK_BORIN_')) or any(h and h in o.name for h in os.environ.get('HIDE', '').split(','))
 sc.render.engine = 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE'
 sc.render.resolution_x = sc.render.resolution_y = 520
 w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.16, 0.16, 0.18, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.7; sc.world = w

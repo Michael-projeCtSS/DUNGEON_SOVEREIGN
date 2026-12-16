@@ -25,6 +25,10 @@ namespace DungeonSovereign.UI.Portraits
         public void SetCasting(bool casting, Color tint = default) { if (rig != null) { rig.casting = casting; if (tint.a > 0) rig.castTint = tint; } }
         /// <summary>True when the model has eyelids the studio can drive (blend shape or lid bones); false = no blink.</summary>
         public bool CanBlink => rig != null && rig.CanBlink;
+        /// <summary>Presentation only (CP048): show or hide the head-slot equipment (helmet) in this portrait; the hair it
+        /// covers comes back. The world actor's equipment is not changed. Shared by every owner of the same actor.</summary>
+        public void SetHelmetVisible(bool visible) { if (rig != null) rig.SetHelmet(visible); }
+        public bool HelmetVisible => rig == null || rig.helmetVisible;
     }
 
     /// <summary>
@@ -134,16 +138,21 @@ namespace DungeonSovereign.UI.Portraits
             frame++;
             want.Clear();
             foreach (var r in rigs.Values) { r.Tick(frame); if (r.cam && r.cam.enabled) want.Add(r); }
-            // budget: High always first, then the others rotating so every portrait still refreshes
-            int n = 0, skipped = 0;
-            foreach (var r in want) if (r.priority >= PortraitPriority.High) n++;
-            int others = want.Count - n, start = others > 0 ? frame % others : 0, k = 0;
+            // budget (hard cap, CP048): High first, then the others; each group rotates when it does not fit, so the number of
+            // rendering cameras never exceeds renderBudget - even when more than renderBudget portraits are High - and every
+            // visible portrait still refreshes within a few frames
+            int budget = Mathf.Max(1, renderBudget), n = 0, skipped = 0, highs = 0;
+            foreach (var r in want) if (r.priority >= PortraitPriority.High) highs++;
+            int others = want.Count - highs;
+            int highSlots = Mathf.Min(highs, budget), otherSlots = Mathf.Min(others, budget - highSlots);
+            int hStart = highs > highSlots ? frame % highs : 0, oStart = others > otherSlots ? frame % Mathf.Max(1, others) : 0;
+            int hk = 0, ok = 0;
             for (int i = 0; i < want.Count; i++)
             {
                 var r = want[i];
-                if (r.priority >= PortraitPriority.High) continue;
-                int order = (k++ - start + others) % Mathf.Max(1, others);
-                if (n < renderBudget && order < renderBudget - (want.Count - others)) n++;
+                bool high = r.priority >= PortraitPriority.High;
+                int order = high ? (hk++ - hStart + highs) % highs : (ok++ - oStart + others) % others;
+                if (order < (high ? highSlots : otherSlots)) n++;
                 else { r.cam.enabled = false; skipped++; }
             }
             RenderingCount = n; SkippedLastFrame = skipped;
@@ -166,6 +175,14 @@ namespace DungeonSovereign.UI.Portraits
             public float speak, health = 1f;
             public Color castTint = new(0.45f, 0.75f, 1f, 1f);
             public bool CanBlink => blinkShapes.Count > 0 || lids.Count > 0;
+            public bool helmetVisible = true;
+            readonly List<Renderer> helmet = new(), underHelmet = new();
+            public void SetHelmet(bool visible)
+            {
+                helmetVisible = visible;
+                foreach (var r in helmet) if (r) r.enabled = visible;
+                foreach (var r in underHelmet) if (r) r.enabled = !visible;
+            }
             readonly List<(SkinnedMeshRenderer r, int i)> blinkShapes = new();
             readonly List<(Transform t, Quaternion rest)> lids = new();
             Light rim, key, fill; Color keyColor, fillColor; float keyIntensity, rimIntensity, fillIntensity;
@@ -203,6 +220,15 @@ namespace DungeonSovereign.UI.Portraits
                 var holder = new GameObject("holder"); holder.SetActive(false); holder.transform.SetParent(root.transform, false);
                 clone = Instantiate(actor.gameObject, holder.transform);
                 clone.name = "Clone";
+                // head-slot pieces worn by the actor and the renderers they hide (read before the scripts are stripped)
+                var outfit = clone.GetComponent<DungeonSovereign.Characters.ModularOutfit>();
+                if (outfit)
+                    foreach (var p in outfit.pieces)
+                        if (p.slot == DungeonSovereign.Characters.EquipmentSlot.Head && p.equipped && p.renderer)
+                        {
+                            helmet.Add(p.renderer);
+                            if (p.hides != null) foreach (var h in p.hides) if (h) underHelmet.Add(h);
+                        }
                 Strip(clone);
                 clone.transform.SetParent(root.transform, false);
                 clone.transform.localPosition = Vector3.zero;
@@ -229,6 +255,7 @@ namespace DungeonSovereign.UI.Portraits
                 if (jaw) jawRest = jaw.localRotation;
                 if (head) headRest = head.localRotation;
                 FindEyelids();
+                if (id && !id.portraitHelmet) SetHelmet(false);
                 blinkAt = 1.5f + (seed % 2f); glanceAt = 2f + (seed % 3f);
                 // VIS-05: frame the animated idle pose, not the bind pose (a combat stance turns the torso away)
                 if (reactions && anim && anim.runtimeAnimatorController) anim.Update(0f);

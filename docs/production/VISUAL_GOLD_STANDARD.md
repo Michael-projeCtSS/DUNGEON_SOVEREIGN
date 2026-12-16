@@ -31,7 +31,7 @@ Każdy nowy model porównuj z referencją swojej kategorii w tym samym studiu. R
 |---|---|---|---|
 | Borin | `PF_U09_HERO_TANK_C_MOD` | INTEGRATED · REJECTED_ART (twarz, ocena GD 16.12) | twarz Meshy-ogólna, oczy namalowane, brak szczęki |
 | Borin | `PF_U09_BORIN_RECON_v2` (CP046) | TECH_PASS · ART_REVIEW_REQUIRED | punkt odniesienia; według GD nie jest finalny |
-| Borin | RECON v3 | RECONSTRUCTION_IN_PROGRESS | CP048 |
+| Borin | `PF_U09_BORIN_RECON_v3` (CP048) | TECH_PASS · ART_REVIEW_REQUIRED | proporcje krasnoluda, powieki bez smug, broda z fartuchami, ciepła skóra, włosy A/B, hełm A/B/C; izolowany, nie w grze |
 | Alda | `PF_U09_HERO_HEALER` | INTEGRATED · RECONSTRUCTION_IN_PROGRESS | twarz U09 zostaje, strój do przebudowy |
 | Kesh | `PF_U09_HERO_ROGUE` | INTEGRATED · CURRENT_CANDIDATE | po Aldzie |
 | Sylwen | `PF_U09_HERO_HUNTER` | INTEGRATED · CURRENT_CANDIDATE | |

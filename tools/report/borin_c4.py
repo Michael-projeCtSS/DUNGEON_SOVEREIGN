@@ -9,6 +9,10 @@ from PIL import Image, ImageDraw, ImageFont
 studio, clips, blender, out = sys.argv[1:5]
 world = sys.argv[5] if len(sys.argv) > 5 else None
 os.makedirs(out, exist_ok=True)
+# CP048: labels configurable (BEFORE/AFTER pair), defaults = CP046 (TANK-C-MOD -> RECON v2)
+BL_ = os.environ.get('BEFORE_LABEL', 'TANK-C-MOD'); AL_ = os.environ.get('AFTER_LABEL', 'RECON v2')
+BP_ = os.environ.get('BEFORE_PREFAB', 'PF_U09_HERO_TANK_C_MOD (świat)'); AP_ = os.environ.get('AFTER_PREFAB', 'kandydat PF_U09_BORIN_RECON_v2 (izolowany, nie w grze)')
+BE_ = os.environ.get('BEFORE_EYES', 'oczy (namalowane)')
 try:
     F = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 22); FB = ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf', 30); FS = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 18)
 except OSError:
@@ -39,9 +43,9 @@ def board(name, title, sub, rows, cell=360, crop=1.0, cy=0.5):
 S = lambda tag, v: os.path.join(studio, tag, v + '.png')
 C = lambda tag, seq, i: os.path.join(clips, tag, seq, f'f_{i:03d}.png')
 made = []
-made.append(board('BORIN_BEFORE_AFTER_FACE', 'Borin · twarz PRZED / PO', 'Unity URP, to samo studio i kamera; PRZED = PF_U09_HERO_TANK_C_MOD (świat), PO = kandydat PF_U09_BORIN_RECON_v2 (izolowany, nie w grze) · ART REVIEW REQUIRED', [
-    ('PRZED\nTANK-C-MOD', [(S('before_nohelm', 'face'), 'twarz, bez hełmu'), (S('before_nohelm', 'eyes'), 'oczy (namalowane)'), (S('before', 'face'), 'w hełmie')]),
-    ('PO\nRECON v2', [(S('after_nohelm', 'face'), 'twarz TANK-B, bez hełmu'), (S('after_nohelm', 'eyes'), 'gałki oczne + powieki'), (S('after', 'face'), 'w hełmie')])]))
+made.append(board('BORIN_BEFORE_AFTER_FACE', 'Borin · twarz PRZED / PO', 'Unity URP, to samo studio i kamera; PRZED = ' + BP_ + ', PO = ' + AP_ + ' · ART REVIEW REQUIRED', [
+    ('PRZED\n' + BL_, [(S('before_nohelm', 'face'), 'twarz, bez hełmu'), (S('before_nohelm', 'eyes'), BE_), (S('before', 'face'), 'w hełmie')]),
+    ('PO\n' + AL_, [(S('after_nohelm', 'face'), 'twarz, bez hełmu'), (S('after_nohelm', 'eyes'), 'gałki oczne + powieki'), (S('after', 'face'), 'w hełmie')])]))
 made.append(board('BORIN_BEFORE_AFTER_PROFILE', 'Borin · profil PRZED / PO', 'Unity URP; profil i 3/4 bez hełmu i w hełmie', [
     ('PRZED', [(S('before_nohelm', 'face_profile'), 'profil'), (S('before_nohelm', 'q45'), '3/4'), (S('before', 'face_profile'), 'profil w hełmie')]),
     ('PO', [(S('after_nohelm', 'face_profile'), 'profil'), (S('after_nohelm', 'q45'), '3/4'), (S('after', 'face_profile'), 'profil w hełmie')])]))
@@ -51,11 +55,11 @@ made.append(board('BORIN_BEFORE_AFTER_ARMOR', 'Borin · zbroja i sylwetka PRZED 
 made.append(board('BORIN_HEAD_TURN', 'Borin · obrót głowy (kość Head ±35°) PRZED / PO', 'Unity, animator wstrzymany na pozie combat idle; klatki 0/5/10/15/20/30 sekwencji (film BORIN_HEAD_TURN.mp4)', [
     ('PRZED', [(C('before', 'turn', i), f'klatka {i}') for i in (0, 5, 10, 15, 20, 30)]),
     ('PO', [(C('after', 'turn', i), f'klatka {i}') for i in (0, 5, 10, 15, 20, 30)])], cell=260))
-made.append(board('BORIN_BLINK', 'Borin · mrugnięcie (shape key Blink) PRZED / PO', 'Unity: 0 → 100 → 0 w 0,35 s; PRZED nie ma powiek (brak mrugania); PO: powieki z kształtem Blink, czytane przez PortraitStudio', [
+made.append(board('BORIN_BLINK', 'Borin · mrugnięcie (shape key Blink) PRZED / PO', os.environ.get('BLINK_SUB', 'Unity: 0 → 100 → 0 w 0,35 s; PRZED nie ma powiek (brak mrugania); PO: powieki z kształtem Blink, czytane przez PortraitStudio'), [
     ('PRZED', [(C('before', 'blink', i), f'klatka {i}') for i in (0, 2, 4, 6, 8)]),
     ('PO', [(C('after', 'blink', i), f'klatka {i}') for i in (0, 2, 4, 6, 8)]),
     ('PO · Blender\n(Eevee)', [(os.path.join(blender, n + '_front.png'), c) for n, c in (('open', 'otwarte'), ('half', 'Blink 50%'), ('blink', 'Blink 100%'))])], cell=260, crop=0.6, cy=0.5))
-made.append(board('BORIN_JAW', 'Borin · szczęka (kość mixamorig:Jaw, mapowana w Humanoid) PRZED / PO', 'Unity: 0 → 9° → 0; PRZED nie ma kości Jaw w awatarze; PO: kość + gładkie wagi brody; Blender: ±8°', [
+made.append(board('BORIN_JAW', 'Borin · szczęka (kość mixamorig:Jaw, mapowana w Humanoid) PRZED / PO', os.environ.get('JAW_SUB', 'Unity: 0 → 9° → 0; PRZED nie ma kości Jaw w awatarze; PO: kość + gładkie wagi brody; Blender: ±8°'), [
     ('PRZED', [(C('before', 'jaw', i), f'klatka {i}') for i in (0, 4, 7, 11)]),
     ('PO', [(C('after', 'jaw', i), f'klatka {i}') for i in (0, 4, 7, 11)]),
     ('PO · Blender', [(os.path.join(blender, 'open_front.png'), 'spoczynek'), (os.path.join(blender, 'jaw8_front.png'), 'otwarcie 8°'), (os.path.join(blender, 'jaw8_q45.png'), 'otwarcie 8°, 3/4')])], cell=260, crop=0.7, cy=0.42))
@@ -74,7 +78,7 @@ def clip(name, seq, a, b, label):
     for i in range(n * (2 if seq != 'idle' else 1)):
         j = i % n; c = Image.new('RGB', (1080, 600), BG); d = ImageDraw.Draw(c)
         c.paste(im(fa[j], 530), (6, 60)); c.paste(im(fb[j], 530), (544, 60))
-        d.text((12, 14), 'PRZED · TANK-C-MOD', font=F, fill=(230, 120, 100)); d.text((550, 14), 'PO · RECON v2 (kandydat)', font=F, fill=(120, 210, 140))
+        d.text((12, 14), 'PRZED · ' + BL_, font=F, fill=(230, 120, 100)); d.text((550, 14), 'PO · ' + AL_ + ' (kandydat)', font=F, fill=(120, 210, 140))
         d.text((760, 14), label, font=FS, fill=(170, 170, 175))
         c.save(os.path.join(tmp, f'f_{i:03d}.png'))
     mp4 = os.path.join(out, name + '.mp4')

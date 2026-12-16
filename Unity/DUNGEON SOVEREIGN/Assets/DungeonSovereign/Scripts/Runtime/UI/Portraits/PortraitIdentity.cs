@@ -22,6 +22,8 @@ namespace DungeonSovereign.UI.Portraits
         public string blinkShape;
         [Tooltip("Extra vertical framing offset (metres) for helmets, crowns, tall headgear.")]
         public float headroom = 0.12f;
+        [Tooltip("Presentation setting (CP048): show the head-slot equipment (helmet) in the portrait. The world actor keeps its equipment either way.")]
+        public bool portraitHelmet = true;
 
         public static PortraitIdentity Tag(GameObject actor, GameObject prefab, string id, PortraitFamily family, float scale = 1f)
         {

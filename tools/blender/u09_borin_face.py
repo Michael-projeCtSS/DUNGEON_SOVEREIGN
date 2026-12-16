@@ -135,6 +135,17 @@ for k, e in EYES.items():
         return best.link_loops[0][uvl].uv.copy()
     # lid skin: clean cheek skin under the eye (the texture paints a dark crease above it, which read as a brown lid)
     lower = skin_uv(xc, ZC - AZ * CUTZ - 0.004); upper = lower
+    # CP048: lid UVs by a planar map fitted to the cheek skin (least squares uv ~ x, z over the cheek vertices), shifted so
+    # the eye centre lands on the cheek: the lid keeps the skin's texel scale (v2 collapsed ring UVs to one point - the
+    # radial streaks the GD saw in the blink)
+    zc_cheek = ZC - AZ * CUTZ - 0.006
+    pts = [(W(v).x, W(v).z, v.link_loops[0][uvl].uv) for v in keep_verts if v.link_loops and (W(v).x - xc) ** 2 + (W(v).z - zc_cheek) ** 2 < 0.009 ** 2 and W(v).z < ZC - AZ]
+    M = np.array([[x, z, 1.0] for x, z, _ in pts]); Uv = np.array([[u.x, u.y] for _, _, u in pts])
+    fit, res_, *_ = np.linalg.lstsq(M, Uv, rcond=None)
+    rep['lid_uv_fit_' + k] = {'n': len(pts), 'texel_per_mm': round(float(np.hypot(fit[0, 0], fit[0, 1])) * 2048 / 1000, 2)}
+    def lid_uv(q):
+        a_ = np.array([q.x, q.z - (ZC - zc_cheek), 1.0]) @ fit
+        return Vector((float(a_[0]), float(a_[1])))
     bmesh.ops.delete(bm, geom=list(region), context='FACES')
     chain = {}
     for ed in edges:
@@ -180,7 +191,7 @@ for k, e in EYES.items():
                 src = None
                 if ri == 0 and l.vert in (a0, b0):
                     src = next((ll[uvl].uv for ll in l.vert.link_loops if ll.face is not f), None)
-                l[uvl].uv = src if src is not None else (upper if W(l.vert).z > ZC else lower)
+                l[uvl].uv = lid_uv(W(l.vert))
         prev = new
     # rim skin vertices follow the blink a little (skin fold), the brow does not
     for j, v in enumerate(vs):
@@ -189,7 +200,7 @@ for k, e in EYES.items():
     pole = bm.verts.new(mwi @ Vector((xc, CY + RAD * 0.5, ZC))); pole[dfm][hg] = 1.0
     for j in range(len(prev)):
         f = bm.faces.new((prev[j - 1], prev[j], pole))
-        for l in f.loops: l[uvl].uv = lower
+        for l in f.loops: l[uvl].uv = lid_uv(W(l.vert))
 bm.verts.index_update()
 upd = [(v.index, co) for v, co in moves]
 bm.normal_update(); bm.to_mesh(me); bm.free(); me.update()
