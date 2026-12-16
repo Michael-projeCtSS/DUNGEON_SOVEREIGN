@@ -11,11 +11,19 @@ using UnityEngine;
 /// name; LeftEye/RightEye/Jaw are added under Head at the candidate rig's rest; the Animator takes the candidate avatar.
 public static class U09AldaRecon
 {
-    const string Src = "Assets/DungeonSovereign/Prefabs/Characters/Heroes/PF_U09_HERO_HEALER.prefab";
-    const string CF = "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-HEALER/";
-    const string Dir = "Assets/DungeonSovereign/Art/Reconstruction/Alda/";
-    const string Fbx = Dir + "SK_ALDA_RECON_v1.fbx";
-    const string Out = "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_ALDA_RECON_v1.prefab";
+    // CP050: one builder for the Meshy/SmartRig slice heroes - hero = ALDA (HERO-HEALER) or KESH (HERO-ROGUE)
+    static string Hero = "ALDA", Cls = "HEALER", Name = "Alda";
+    static void Use(string hero)
+    {
+        Hero = hero.ToUpperInvariant();
+        Cls = Hero == "KESH" ? "ROGUE" : Hero == "SYLWEN" ? "HUNTER" : Hero == "ILMAR" ? "MAGE" : "HEALER";
+        Name = Hero.Substring(0, 1) + Hero.Substring(1).ToLowerInvariant();
+    }
+    static string Src => "Assets/DungeonSovereign/Prefabs/Characters/Heroes/PF_U09_HERO_" + Cls + ".prefab";
+    static string CF => "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-" + Cls + "/";
+    static string Dir => "Assets/DungeonSovereign/Art/Reconstruction/" + Name + "/";
+    static string Fbx => Dir + "SK_" + Hero + "_RECON_v1.fbx";
+    static string Out => "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_" + Hero + "_RECON_v1.prefab";
 
     static Material Mat(string name, string albedo, string normal, string ms, float smooth)
     {
@@ -31,8 +39,9 @@ public static class U09AldaRecon
         EditorUtility.SetDirty(m); return m;
     }
 
-    public static string Import()
+    public static string Import(string hero = "ALDA")
     {
+        Use(hero);
         var imp = (ModelImporter)AssetImporter.GetAtPath(Fbx);
         if (imp == null) return "missing " + Fbx;
         imp.animationType = ModelImporterAnimationType.Human;
@@ -47,17 +56,18 @@ public static class U09AldaRecon
         foreach (var (hn, bn) in new[] { ("LeftEye", "mixamorig:LeftEye"), ("RightEye", "mixamorig:RightEye"), ("Jaw", "mixamorig:Jaw") })
             if (!list.Any(h => h.humanName == hn)) list.Add(new HumanBone { humanName = hn, boneName = bn, limit = new HumanLimit { useDefaultValues = true } });
         hd.human = list.ToArray(); imp.humanDescription = hd; imp.SaveAndReimport();
-        var ip = (TextureImporter)AssetImporter.GetAtPath(Dir + "T_ALDA_BaseColor.png");
+        var ip = (TextureImporter)AssetImporter.GetAtPath(Dir + "T_" + Hero + "_BaseColor.png");
         if (ip != null && ip.maxTextureSize < 2048) { ip.maxTextureSize = 2048; ip.SaveAndReimport(); }
         var av = AssetDatabase.LoadAllAssetsAtPath(Fbx).OfType<Avatar>().FirstOrDefault();
         var hum = av ? av.humanDescription.human.Select(h => h.humanName + "=" + h.boneName).ToList() : new List<string>();
         return $"avatar {(av ? av.name : "none")} valid {(av && av.isValid)} human {(av && av.isHuman)} jaw {hum.FirstOrDefault(h => h.StartsWith("Jaw=")) ?? "-"} eyes {hum.FirstOrDefault(h => h.StartsWith("LeftEye=")) ?? "-"}";
     }
 
-    public static string Build(string avatarFrom = "original")
+    public static string Build(string avatarFrom = "original", string hero = "ALDA")
     {
-        var skin = Mat("M_ALDA_SKIN", Dir + "T_ALDA_BaseColor.png", CF + "T_HERO_HEALER_Normal.png", CF + "T_HERO_HEALER_MetallicSmoothness.png", 0.3f);
-        var eye = Mat("M_ALDA_EYE", Dir + "T_ALDA_EYE_Iris.png", null, null, 0.86f);
+        Use(hero);
+        var skin = Mat("M_" + Hero + "_SKIN", Dir + "T_" + Hero + "_BaseColor.png", CF + "T_HERO_" + Cls + "_Normal.png", CF + "T_HERO_" + Cls + "_MetallicSmoothness.png", 0.3f);
+        var eye = Mat("M_" + Hero + "_EYE", Dir + "T_" + Hero + "_EYE_Iris.png", null, null, 0.86f);
         AssetDatabase.SaveAssets();
         var src = AssetDatabase.LoadAssetAtPath<GameObject>(Src);
         var model = AssetDatabase.LoadAssetAtPath<GameObject>(Fbx);
@@ -65,7 +75,7 @@ public static class U09AldaRecon
         if (!src || !model || !avatar) return "missing source/model/avatar";
         var go = (GameObject)PrefabUtility.InstantiatePrefab(src);
         PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-        go.name = "PF_U09_ALDA_RECON_v1";
+        go.name = "PF_U09_" + Hero + "_RECON_v1";
         var log = new List<string>();
         var bones = go.GetComponentsInChildren<Transform>(true).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
         var tmp = Object.Instantiate(model);

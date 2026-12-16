@@ -140,6 +140,18 @@ for k, e in EYES.items():
         return xc + u, ZC + w + side * u * TILT
     region = {f for f in bm.faces if (c := mw @ f.calc_center_median()).y < CY and inside(c, CUTX, CUTZ)}
     assert region, 'no socket ' + k
+    if CFG.get('region_skin_only'):
+        # CP050 (Kesh): hair strands hanging in front of the eye are also inside the ellipse - keep only the skin sheet
+        # connected to the face nearest the eye's front surface
+        tgt = Vector((xc, CY - RAD, ZC))
+        seed = min(region, key=lambda f: ((mw @ f.calc_center_median()) - tgt).length)
+        comp = {seed}; st = [seed]
+        while st:
+            f = st.pop()
+            for ed in f.edges:
+                for n in ed.link_faces:
+                    if n in region and n not in comp: comp.add(n); st.append(n)
+        rep['region_dropped_' + k] = len(region) - len(comp); region = comp
     for _ in range(4):   # fill notches: faces with >= 2 edges on the region
         extra = {n for f in region for ed in f.edges for n in ed.link_faces if n not in region and sum(any(q in region for q in ed2.link_faces) for ed2 in n.edges) >= 2}
         if not extra: break
@@ -156,11 +168,16 @@ for k, e in EYES.items():
     # radial streaks the GD saw in the blink)
     zc_cheek = ZC - AZ * CUTZ - CFG.get('lid_uv_dz', 0.006)   # Alda: lower, below the painted eye make-up
     pts = [(W(v).x, W(v).z, v.link_loops[0][uvl].uv) for v in keep_verts if v.link_loops and (W(v).x - xc) ** 2 + (W(v).z - zc_cheek) ** 2 < CFG.get('lid_uv_r', 0.009) ** 2 and W(v).z < ZC - AZ]
+    # CP050: cheek points across a UV seam (Kesh) poison the fit - keep the island around the median UV
+    mu = np.median(np.array([[u.x, u.y] for _, _, u in pts]), axis=0)
+    isl = [t for t in pts if abs(t[2].x - mu[0]) < CFG.get('lid_uv_island', 1.0) and abs(t[2].y - mu[1]) < CFG.get('lid_uv_island', 1.0)]
+    if len(isl) >= 3: pts = isl
     M = np.array([[x, z, 1.0] for x, z, _ in pts]); Uv = np.array([[u.x, u.y] for _, _, u in pts])
     fit, res_, *_ = np.linalg.lstsq(M, Uv, rcond=None)
     rep['lid_uv_fit_' + k] = {'n': len(pts), 'texel_per_mm': round(float(np.hypot(fit[0, 0], fit[0, 1])) * 2048 / 1000, 2)}
     def lid_uv(q):
-        a_ = np.array([q.x, q.z - (ZC - zc_cheek), 1.0]) @ fit
+        sc_ = CFG.get('lid_uv_scale', 1.0)   # CP050: <1 samples a smaller cheek patch (Kesh: a UV seam beside the outer corner)
+        a_ = np.array([xc + sc_ * (q.x - xc), zc_cheek + sc_ * (q.z - ZC), 1.0]) @ fit
         return Vector((float(a_[0]), float(a_[1])))
     bmesh.ops.delete(bm, geom=list(region), context='FACES')
     chain = {}
@@ -268,7 +285,7 @@ objs = [arm] + [o for o in bpy.data.objects if o.type == 'MESH' and o.name.start
 for o in objs: o.select_set(True)
 bpy.context.view_layer.objects.active = arm
 bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, CFG.get('out_name', 'SK_BORIN_RECON_v2') + '.fbx'), use_selection=True, object_types={'ARMATURE', 'MESH'},
-                         add_leaf_bones=False, bake_anim=False, apply_unit_scale=True, apply_scale_options='FBX_SCALE_NONE',
+                         add_leaf_bones=False, bake_anim=False, apply_unit_scale=True, apply_scale_options=CFG.get('fbx_scale', 'FBX_SCALE_NONE'),
                          axis_forward='-Z', axis_up='Y', use_tspace=True, path_mode='STRIP', use_mesh_modifiers=False, mesh_smooth_type='FACE')
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, CFG.get('out_name', 'SK_BORIN_RECON_v2').replace('SK_', '') + '.blend'))
 json.dump(rep, open(os.path.join(OUT, 'face_report.json'), 'w'), indent=1)

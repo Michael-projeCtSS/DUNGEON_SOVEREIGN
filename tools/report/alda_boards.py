@@ -4,6 +4,9 @@ python tools/report/alda_boards.py <studio> <clips> <blender_alda_dir> <out_dir>
 import os, sys, subprocess, glob
 from PIL import Image, ImageDraw, ImageFont
 studio, clips, bl, out = sys.argv[1:5]
+# CP050: any slice hero - HERO=Kesh PFX=KESH CLS=ROGUE WEAPON=dagger (defaults: Alda / HEALER / wand)
+HERO = os.environ.get('HERO', 'Alda'); PFX = os.environ.get('PFX', HERO.upper()); CLS = os.environ.get('CLS', 'HEALER')
+WEAPON = os.environ.get('WEAPON', 'wand'); WTXT = os.environ.get('WEAPON_TXT', '')
 os.makedirs(out, exist_ok=True)
 try:
     F = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 22); FB = ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf', 30); FS = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 18)
@@ -35,22 +38,23 @@ S = lambda tag, v: os.path.join(studio, tag, v + '.png')
 C = lambda tag, seq, i: os.path.join(clips, tag, seq, f'f_{i:03d}.png')
 B = lambda *p: os.path.join(bl, *p)
 made = []
-made.append(board('ALDA_BEFORE_AFTER_FACE', 'Alda · twarz PRZED / PO', 'Unity URP, to samo studio i kamera; PRZED = PF_U09_HERO_HEALER (gra), PO = kandydat PF_U09_ALDA_RECON_v1 (izolowany, nie w grze) · ART REVIEW REQUIRED', [
-    ('PRZED\nHEALER (U09)', [(S('before', 'face'), 'twarz'), (S('before', 'eyes'), 'oczy namalowane na teksturze'), (S('before', 'face_profile'), 'profil'), (S('before', 'q45'), '3/4')]),
+made.append(board(PFX + '_BEFORE_AFTER_FACE', HERO + ' · twarz PRZED / PO', 'Unity URP, to samo studio i kamera; PRZED = PF_U09_HERO_' + CLS + ' (gra), PO = kandydat PF_U09_' + PFX + '_RECON_v1 (izolowany, nie w grze) · ART REVIEW REQUIRED', [
+    ('PRZED\n' + CLS + ' (U09)', [(S('before', 'face'), 'twarz'), (S('before', 'eyes'), 'oczy namalowane'), (S('before', 'face_profile'), 'profil'), (S('before', 'q45'), '3/4')]),
     ('PO\nRECON v1', [(S('after', 'face'), 'twarz U09 zachowana'), (S('after', 'eyes'), 'gałki oczne + powieki'), (S('after', 'face_profile'), 'profil'), (S('after', 'q45'), '3/4')])]))
-made.append(board('ALDA_BLINK_GAZE', 'Alda · powieki (Blink 0/25/50/75/100 %) i kierunki spojrzenia', 'Unity: shape key Blink na nowych powiekach (UV z policzka, bez smug); kości LeftEye/RightEye pod Head, obrót 18°/14°', [
+made.append(board(PFX + '_BLINK_GAZE', HERO + ' · powieki (Blink 0/25/50/75/100 %) i kierunki spojrzenia', 'Unity: shape key Blink na nowych powiekach (UV z policzka, bez smug); kości LeftEye/RightEye pod Head, obrót 18°/14°', [
     ('Blink', [(S('blink0', 'eyes'), '0 %'), (S('blink25', 'eyes'), '25 %'), (S('blink50', 'eyes'), '50 %'), (S('blink75', 'eyes'), '75 %'), (S('blink100', 'eyes'), '100 %')]),
     ('Spojrzenie', [(S('gazeL', 'eyes'), 'w lewo'), (S('gazeR', 'eyes'), 'w prawo'), (S('gazeU', 'eyes'), 'w górę'), (S('gazeD', 'eyes'), 'w dół'), (S('jaw', 'face'), 'szczęka 12°')])], cell=300))
-made.append(board('ALDA_HAIR_SEPARATE', 'Alda · włosy jako osobny obiekt SK_ALDA_HAIR', 'Warkocze były zrośnięte z szatą (jedna siatka Meshy): wycięte do osobnej siatki, otwory w szacie zamknięte łatami w tonie szaty · ukrycie włosów = stan pomocniczy (np. kaptur)', [
+if os.path.isdir(os.path.join(studio, 'nohair')): made.append(board('ALDA_HAIR_SEPARATE', 'Alda · włosy jako osobny obiekt SK_ALDA_HAIR', 'Warkocze były zrośnięte z szatą (jedna siatka Meshy): wycięte do osobnej siatki, otwory w szacie zamknięte łatami w tonie szaty · ukrycie włosów = stan pomocniczy (np. kaptur)', [
     ('Blender\nEevee', [(B('h_with', 'open_front.png'), 'z włosami'), (B('h_with', 'open_q45.png'), 'z włosami 3/4'), (B('h_nohair', 'open_front.png'), 'SK_ALDA_HAIR ukryty'), (B('h_nohair', 'open_q45.png'), 'ukryty 3/4')]),
     ('Unity', [(S('after', 'face'), 'z włosami'), (S('after', 'back'), 'tył'), (S('nohair', 'face'), 'włosy ukryte (renderer off)'), (S('after', 'turn_6'), 'tył głowy')])], cell=320))
-made.append(board('ALDA_SILHOUETTE', 'Alda · sylwetka PRZED / PO', 'Strój, buty, pas i torby bez zmian (geometria CF); zmiana: oczy, powieki, szczęka, osobne włosy', [
+made.append(board(PFX + '_SILHOUETTE', HERO + ' · sylwetka PRZED / PO', os.environ.get('SIL_SUB', 'Strój, buty, pas i torby bez zmian (geometria CF); zmiana: oczy, powieki, szczęka, osobne włosy'), [
     ('PRZED', [(S('before', 'front'), 'przód'), (S('before', 'profile'), 'bok'), (S('before', 'back'), 'tył'), (S('before', 'game'), 'kamera RTS')]),
     ('PO', [(S('after', 'front'), 'przód'), (S('after', 'profile'), 'bok'), (S('after', 'back'), 'tył'), (S('after', 'game'), 'kamera RTS')])], cell=300))
-made.append(board('ALDA_WAND_DIAG', 'Alda · różdżka WAND_VIGIL w dłoni (F6, ClassLoadouts) - diagnoza', 'W idle dłoń spoczywa przy torbie: różdżka (AutoGrip wzdłuż osi pięści) chowa się w torbie - widać tylko kryształ. Tak samo PRZED i PO (nie regresja). Naprawa: idle uzdrowicielki z uniesioną dłonią albo kabura', [
-    ('PRZED', [(S('wandB', 'full'), 'pełna postać'), (S('wandB', 'hand_front'), 'dłoń z przodu'), (S('wandB', 'hand_side'), 'dłoń z boku')]),
-    ('PO', [(S('wand', 'full'), 'pełna postać'), (S('wand', 'hand_front'), 'dłoń z przodu'), (S('wand', 'hand_side'), 'dłoń z boku')])], cell=320))
-made.append(board('ALDA_HEAD_TURN', 'Alda · obrót głowy, mrugnięcie, szczęka PRZED / PO', 'Unity, 20 kl./s 1x (filmy ALDA_*.mp4); PRZED nie ma powiek ani kości Jaw', [
+wt = os.environ.get('WEAPON_TITLE', 'Alda · różdżka WAND_VIGIL w dłoni (F6, ClassLoadouts) - diagnoza')
+ws = WTXT or 'W idle dłoń spoczywa przy torbie: różdżka (AutoGrip wzdłuż osi pięści) chowa się w torbie - widać tylko kryształ. Tak samo PRZED i PO (nie regresja). Naprawa: idle uzdrowicielki z uniesioną dłonią albo kabura'
+wcells = lambda t: [(S(t, 'full'), 'pełna postać'), (S(t, 'hand_front'), 'prawa dłoń z przodu'), (S(t, 'hand_side'), 'prawa dłoń z boku')] + ([(S(t, 'hand_close'), 'prawa dłoń z bliska'), (S(t, 'lhand_close'), 'lewa dłoń z bliska')] if os.path.exists(S(t, 'lhand_close')) else [])
+made.append(board(PFX + '_' + WEAPON.upper() + '_DIAG', wt, ws, [('PRZED', wcells(WEAPON + 'B')), ('PO', wcells(WEAPON))], cell=300))
+made.append(board(PFX + '_HEAD_TURN', HERO + ' · obrót głowy, mrugnięcie, szczęka PRZED / PO', 'Unity, 20 kl./s 1x (filmy ' + PFX + '_*.mp4); PRZED nie ma powiek ani kości Jaw', [
     ('PRZED', [(C('before', 'turn', i), f'obrót kl. {i}') for i in (0, 10, 20)] + [(C('before', 'blink', 4), 'mrugnięcie kl. 4'), (C('before', 'jaw', 7), 'szczęka kl. 7')]),
     ('PO', [(C('after', 'turn', i), f'obrót kl. {i}') for i in (0, 10, 20)] + [(C('after', 'blink', 4), 'mrugnięcie kl. 4'), (C('after', 'jaw', 7), 'szczęka kl. 7')])], cell=260))
 def clip(name, seq, label):
@@ -60,15 +64,15 @@ def clip(name, seq, label):
     for i in range(n * (2 if seq != 'idle' else 1)):
         j = i % n; c = Image.new('RGB', (1080, 600), BG); d = ImageDraw.Draw(c)
         c.paste(im(fa[j], 530), (6, 60)); c.paste(im(fb[j], 530), (544, 60))
-        d.text((12, 14), 'PRZED · HEALER (U09)', font=F, fill=(230, 120, 100)); d.text((550, 14), 'PO · RECON v1 (kandydat)', font=F, fill=(120, 210, 140))
+        d.text((12, 14), 'PRZED · ' + CLS + ' (U09)', font=F, fill=(230, 120, 100)); d.text((550, 14), 'PO · RECON v1 (kandydat)', font=F, fill=(120, 210, 140))
         d.text((830, 14), label, font=FS, fill=(170, 170, 175))
         c.save(os.path.join(tmp, f'f_{i:03d}.png'))
     mp4 = os.path.join(out, name + '.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '20', '-i', os.path.join(tmp, 'f_%03d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', mp4], check=True)
     for f in glob.glob(os.path.join(tmp, '*.png')): os.remove(f)
     os.rmdir(tmp); return name + '.mp4'
-made.append(clip('ALDA_HEAD_TURN', 'turn', 'obrót głowy ±35°'))
-made.append(clip('ALDA_BLINK', 'blink', 'mrugnięcie'))
-made.append(clip('ALDA_JAW', 'jaw', 'szczęka 0–9°'))
-made.append(clip('ALDA_IDLE', 'idle', 'idle, 20 kl./s'))
+made.append(clip(PFX + '_HEAD_TURN', 'turn', 'obrót głowy ±35°'))
+made.append(clip(PFX + '_BLINK', 'blink', 'mrugnięcie'))
+made.append(clip(PFX + '_JAW', 'jaw', 'szczęka 0–9°'))
+made.append(clip(PFX + '_IDLE', 'idle', 'idle, 20 kl./s'))
 print('\n'.join(made))

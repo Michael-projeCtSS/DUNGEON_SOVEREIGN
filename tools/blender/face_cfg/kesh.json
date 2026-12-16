@@ -1,0 +1,49 @@
+{
+ "_doc": "Kesh (HERO-ROGUE) face landmarks - ortho renders 0.2 mm/px (.local/kesh/ortho) + u09_hero_prep.py, CP050. No hair split: black hair and black hood share one colour (hair stays in the body mesh). Depth from ray casts (surface y -0.101 at the eyes).",
+ "head": "SK_KESH_BODY",
+ "prefix": "KESH",
+ "beard": null,
+ "out_name": "SK_KESH_RECON_v1",
+ "zc": 1.7515,
+ "eyes": {
+  "L": 0.038,
+  "R": -0.04
+ },
+ "ax": 0.0145,
+ "az": 0.0046,
+ "rad": 0.0165,
+ "cy": -0.0835,
+ "cutx": 1.25,
+ "cutz": 1.45,
+ "lid_up": 0.8,
+ "lid_lo": 0.95,
+ "tilt": 0.06,
+ "iris_inner": [
+  0.3,
+  0.24,
+  0.18
+ ],
+ "iris_outer": [
+  0.12,
+  0.09,
+  0.07
+ ],
+ "mouth_z": 1.675,
+ "chin_z": 1.636,
+ "jaw_y": 0.0,
+ "jaw_zmin": 1.6,
+ "jaw_bone": [
+  0.004,
+  -0.025,
+  1.71
+ ],
+ "jaw_mode": "scale",
+ "keep_r": 0.04,
+ "keep_y": 0.03,
+ "lid_uv_dz": 0.016,
+ "lid_uv_r": 0.02,
+ "fbx_scale": "FBX_SCALE_ALL",
+ "region_skin_only": true,
+ "lid_uv_island": 0.025,
+ "lid_uv_scale": 0.3
+}

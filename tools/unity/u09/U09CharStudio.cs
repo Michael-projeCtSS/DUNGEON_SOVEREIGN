@@ -135,6 +135,10 @@ public static class U09CharStudio
             Shot("face_profile", hp - Vector3.up * 0.04f, faceYaw + 80, 0.42f, 18);
             // eye line: ~0.10 m above the Head joint on the Mixamo heads (scaled with the prefab)
             var eyeLine = head ? head.position + Vector3.up * 0.10f * go.transform.lossyScale.y / 0.88f : hp;
+            // CP050: real eye bones (reconstruction candidates) give the exact eye line
+            var eL = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "mixamorig:LeftEye");
+            var eR = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "mixamorig:RightEye");
+            if (eL && eR && (eL.position - eR.position).sqrMagnitude > 1e-4f) eyeLine = (eL.position + eR.position) * 0.5f;
             Shot("eyes", eyeLine, faceYaw + 8, 0.15f, 16);
             if (turn) for (int k = 0; k < 7; k++) Shot("turn_" + k, hp - Vector3.up * 0.05f, faceYaw - 90 + k * 30, 0.46f, 18);
             if (game)
@@ -146,6 +150,8 @@ public static class U09CharStudio
                 RenderTexture.active = prev; File.WriteAllBytes(Path.Combine(od, "game.png"), t.EncodeToPNG()); Object.Destroy(t);
             }
             if (hand) { Shot("hand", hand.position, 50, 0.32f, 18); if (loadout != null) { Shot("hand_front", hand.position, faceYaw + 20, 0.7f, 18); Shot("hand_side", hand.position, faceYaw + 100, 0.7f, 18); } }
+            var lhand = an && an.isHuman ? an.GetBoneTransform(HumanBodyBones.LeftHand) : null;
+            if (lhand && loadout != null) { Shot("lhand_front", lhand.position, faceYaw - 20, 0.7f, 18); Shot("lhand_side", lhand.position, faceYaw - 100, 0.7f, 18); Shot("hand_close", hand.position, faceYaw + 60, 0.28f, 18); Shot("lhand_close", lhand.position, faceYaw - 60, 0.28f, 18); }
             Shot("full", mid, 30, H * 1.3f, 30);
             if (collar && head)
             {
