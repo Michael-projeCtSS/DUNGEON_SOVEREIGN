@@ -133,5 +133,11 @@ Pomiar CP032 (`reports/U09/data/sfx_mix_audit_cp032.json`): 17 z 19 sygnałów k
 
 Duck: atak 30 ms, trzymanie = długość ostrzeżenia (maks. 1 s), puszczenie 250 ms; działa też na dźwiękach już grających. Ten sam klucz w oknie 30 ms: najwyżej 2 starty, drugi 25 ms później. `SfxDirector.mixV2 = false` przywraca miks CP032. Przy nagraniu rdzeń‑cień z drugim miksem widzi te same zdarzenia, pliki i jitter (A/B z jednej walki). Wymagania wobec fabryki: pliki ostrzegawcze z wyraźnym atakiem w pierwszych 100 ms i krótkim ogonem; warianty ≥ 3 dla kluczy granych > 1/s.
 
+### 7.3b Ambient sal (CP037, AUD-07)
+- Warstwy pętli z Audio Factory (AUDIO-CP035): `amb.necropolis.throne` oraz `amb.necropolis.hall.{wind,drip,stone}` i `amb.necropolis.bridge.{wind,chain,water}` – rozszerzenie strefy `amb.necropolis.<z>` z tabeli 1.
+- Format: WAV 48 kHz stereo, 15–90 s, szczyt ≤ −1 dBFS, RMS −45…−24 dBFS. Bramka: `tools/audio/amb_gate.py` → lokalnie `Audio/Ambience/Local/<key>.wav` (gitignore), bank `Resources/Audio/AMB_Necropolis.asset` (`tools/unity/u09/U09AmbienceBank.cs`, Streaming, Vorbis q0,6).
+- Gra: `AmbienceDirector` gra profil aktywnej sali (`AmbienceProfiles`, nazwa sali z `NecropolisWorld`), przejście 2,5 s, −5 dB w trakcie walki, magistrala Ambient. Każda pętla gra na dwóch źródłach z nakładką 1,5 s o stałej mocy – szew pętli nie musi być idealny (bramka zgłasza go jako WARN).
+- Odsłuch właściciela: NOT RUN.
+
 ### 7.4 Licencja i dystrybucja (decyzja CP032)
 Metadane fabryki: `INTERNAL_PROTOTYPE_ONLY` (Stable Audio / ACE-Step przez Mirli; UI proceduralne – oryginalna synteza). Dlatego: pliki tylko lokalnie w `Audio/Sfx/Local/` (gitignorowane), wyłącznie do testów wewnętrznych; **publiczne nagrania i Release bez SFX** (wersja z głosem albo bez dźwięku). Wersja z SFX zostaje lokalnie do odsłuchu właściciela. Zmiana tego wymaga decyzji właściciela o licencji modeli. Odsłuch właściciela: NOT RUN.

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f94d9c8ab4ed0b46ad66122f5b40225, type: 3}
+  m_Name: AMB_Necropolis
+  m_EditorClassIdentifier: DungeonSovereign.Runtime::DungeonSovereign.Audio.Ambience.AmbienceBank
+  entries:
+  - key: amb.necropolis.throne
+    clip: {fileID: 8300000, guid: e951b1666c2104e46936c3b7c090b807, type: 3}
+    volume: 0.9
+  - key: amb.necropolis.hall.wind
+    clip: {fileID: 8300000, guid: b006094a3e4fb3548897a3e7a216fcf7, type: 3}
+    volume: 0.75
+  - key: amb.necropolis.hall.drip
+    clip: {fileID: 8300000, guid: 6c532ead778866a4e81fcbe23d168b71, type: 3}
+    volume: 0.75
+  - key: amb.necropolis.hall.stone
+    clip: {fileID: 8300000, guid: ffffeac8b8fbf1c48b0d25eddcff1029, type: 3}
+    volume: 0.75
+  - key: amb.necropolis.bridge.wind
+    clip: {fileID: 8300000, guid: e06d409abdc9f774fae618834683768e, type: 3}
+    volume: 0.75
+  - key: amb.necropolis.bridge.chain
+    clip: {fileID: 8300000, guid: 9f64421d3ba7c89489ef06c1ccde836e, type: 3}
+    volume: 0.75
+  - key: amb.necropolis.bridge.water
+    clip: {fileID: 8300000, guid: 01ef3170c5eec0749b7cde0319077642, type: 3}
+    volume: 0.75

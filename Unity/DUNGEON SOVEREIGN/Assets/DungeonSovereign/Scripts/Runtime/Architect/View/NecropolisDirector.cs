@@ -42,6 +42,8 @@ namespace DungeonSovereign.Architect.View
             if (!FindAnyObjectByType<Audio.Voice.VoiceDirector>()) gameObject.AddComponent<Audio.Voice.VoiceDirector>().runner = runner;
             // CP032 (AUD-07): combat sound effects from the real combat events (silent where the local bank has no clips)
             if (!FindAnyObjectByType<Audio.Sfx.SfxDirector>()) gameObject.AddComponent<Audio.Sfx.SfxDirector>().runner = runner;
+            // CP037 (AUD-07 ambience): room ambience loops (silent where the local bank has no clips)
+            if (!FindAnyObjectByType<Audio.Ambience.AmbienceDirector>()) gameObject.AddComponent<Audio.Ambience.AmbienceDirector>().world = world;
             if (!FindAnyObjectByType<CombatVfx>()) gameObject.AddComponent<CombatVfx>().runner = runner;
             if (!FindAnyObjectByType<CombatLighting>()) { var cl = gameObject.AddComponent<CombatLighting>(); cl.runner = runner; cl.world = world; }
             if (!FindAnyObjectByType<UI.Hud.DsHud>()) { var h = gameObject.AddComponent<UI.Hud.DsHud>(); h.runner = runner; }

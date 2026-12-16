@@ -154,6 +154,9 @@ exports/
 !/audio/factory/REVIEW/.gitkeep
 /Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Audio/Sfx/Local/
 /Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Audio/Sfx/Local.meta
+# CP037 (AUD-07 ambience): ambience loops from the Audio Factory, gated by tools/audio/amb_gate.py (owner listening NOT RUN)
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Audio/Ambience/Local/
+/Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Audio/Ambience/Local.meta
 
 # OPS-CLEANUP-001: local full-audit packages, not source
 /PELEN_AUDYT_MR_MAK_PROJEKTU/

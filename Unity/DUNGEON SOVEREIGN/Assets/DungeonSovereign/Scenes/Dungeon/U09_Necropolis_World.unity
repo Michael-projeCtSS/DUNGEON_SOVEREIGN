@@ -13673,7 +13673,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.7720001, g: 0.66999996, b: 1, a: 1}
-  m_Intensity: 675
+  m_Intensity: 400
   m_Range: 38
   m_SpotAngle: 60
   m_InnerSpotAngle: 33
@@ -25293,8 +25293,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.62, b: 0.32, a: 1}
-  m_Intensity: 14
-  m_Range: 16
+  m_Intensity: 26
+  m_Range: 20
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -32895,6 +32895,8 @@ MonoBehaviour:
   follow: 3
   safeBottom: 0.27
   safeTop: 0.86
+  safeLeft: 0.06
+  safeRight: 0.94
 --- !u!114 &529479106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33259,8 +33261,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.65199995, g: 0.844, b: 1, a: 1}
-  m_Intensity: 30
-  m_Range: 30
+  m_Intensity: 70
+  m_Range: 34
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -57350,7 +57352,7 @@ Light:
   m_Type: 2
   m_Color: {r: 0.42, g: 0.74, b: 1, a: 1}
   m_Intensity: 48
-  m_Range: 11.2
+  m_Range: 16
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -58220,8 +58222,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.847, g: 0.7525, b: 1, a: 1}
-  m_Intensity: 22.1
-  m_Range: 26
+  m_Intensity: 40
+  m_Range: 30
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -96008,7 +96010,7 @@ MonoBehaviour:
     arena: 13
     fog: {r: 0.10349999, g: 0.0945, b: 0.11699999, a: 1}
     fogDensity: 0.009
-    ambient: {r: 0.2376, g: 0.22, b: 0.264, a: 1}
+    ambient: {r: 0.30888, g: 0.28599998, b: 0.3432, a: 1}
     content:
     - {fileID: 713201002}
   - name: Przedsionek krypty
@@ -96018,7 +96020,7 @@ MonoBehaviour:
     arena: 18
     fog: {r: 0.099, g: 0.108, b: 0.126, a: 1}
     fogDensity: 0.008
-    ambient: {r: 0.22, g: 0.2332, b: 0.264, a: 1}
+    ambient: {r: 0.28599998, g: 0.30315998, b: 0.3432, a: 1}
     content:
     - {fileID: 795441833}
   - name: "Sanktuarium piecz\u0119ci"
@@ -96028,7 +96030,7 @@ MonoBehaviour:
     arena: 16
     fog: {r: 0.117, g: 0.13499999, b: 0.162, a: 1}
     fogDensity: 0.007
-    ambient: {r: 0.264, g: 0.2904, b: 0.3344, a: 1}
+    ambient: {r: 0.3432, g: 0.37752, b: 0.43471998, a: 1}
     content:
     - {fileID: 1208636675}
   - name: "Krypta Pana Ko\u015Bci"
@@ -123249,8 +123251,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.7925, g: 0.8375, b: 0.95, a: 1}
-  m_Intensity: 10.200001
-  m_Range: 30
+  m_Intensity: 28
+  m_Range: 36
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -130396,7 +130398,7 @@ Light:
   m_Type: 2
   m_Color: {r: 0.42, g: 0.74, b: 1, a: 1}
   m_Intensity: 48
-  m_Range: 11.2
+  m_Range: 16
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -131953,7 +131955,7 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 0.9325, g: 0.919, b: 1, a: 1}
-  m_Intensity: 442
+  m_Intensity: 320
   m_Range: 30
   m_SpotAngle: 45
   m_InnerSpotAngle: 24.75
