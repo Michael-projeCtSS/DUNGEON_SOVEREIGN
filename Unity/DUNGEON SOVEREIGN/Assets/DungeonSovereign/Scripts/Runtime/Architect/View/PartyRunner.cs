@@ -4,6 +4,7 @@ using System.Linq;
 using DungeonSovereign.Characters;
 using DungeonSovereign.Combat;
 using Unity.AI.Navigation;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -281,8 +282,11 @@ namespace DungeonSovereign.Architect.View
 
         /// <summary>World mode: the node's defenders as production models (Meshy skins, local prefabs) at the encounter
         /// point in a formation facing the way the party comes from; spawned once, reused on retries.</summary>
+        static readonly ProfilerMarker EnemiesMarker = new("DS.Runner.WorldEnemies"), LocksMarker = new("DS.Runner.RefreshLocks");   // CP042
+
         List<Transform> WorldEnemies(ProgressionNode n, List<Combatant> enemies)
         {
+            using var _ = EnemiesMarker.Auto();
             if (worldEnemies.TryGetValue(n.id, out var list) && list.Count == enemies.Count) return list;
             if (list != null) foreach (var t in list) if (t) Destroy(t.gameObject);
             list = new List<Transform>();
@@ -320,6 +324,7 @@ namespace DungeonSovereign.Architect.View
 
         void RefreshLocks()
         {
+            using var _ = LocksMarker.Auto();
             if (world) world.RefreshLocks(layout, State); else view.RefreshLocks(layout, State);
         }
 

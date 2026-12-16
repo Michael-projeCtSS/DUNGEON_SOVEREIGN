@@ -34,6 +34,9 @@ namespace DungeonSovereign.UI.Portraits
     {
         /// <summary>Unnamed user layer reserved for portrait rigs (no ProjectSettings change; excluded from game cameras).</summary>
         public const int Layer = 31;
+        /// <summary>CP042 A/B: true = portrait clones keep the actor's PhysX Cloth (before CP042). False = dropped (no
+        /// 48-65 ms cloth creation hitch when a cloaked boss's portrait is built at fight start).</summary>
+        public static bool portraitCloth;
         static PortraitStudio instance;
         public static PortraitStudio Instance => instance ? instance : instance = new GameObject("Portrait Studio").AddComponent<PortraitStudio>();
         public static bool Exists => instance;
@@ -200,6 +203,10 @@ namespace DungeonSovereign.UI.Portraits
                 foreach (var b in go.GetComponentsInChildren<Behaviour>(true))
                     if (b is Light || b is Camera || b is AudioSource || b is UnityEngine.AI.NavMeshAgent || b is UnityEngine.AI.NavMeshObstacle || b is AudioListener)
                         Object.DestroyImmediate(b);
+                // CP042 (ISS-007): a copied PhysX Cloth (the Death King's cape, CapeClothRig) was created on the clone's first
+                // ClothScene.Update - 48-65 ms on the main thread in the first frame of the King fight, in every build run - and
+                // then simulated every frame without its body colliders (removed below); the portrait cape follows its skinning
+                if (!portraitCloth) foreach (var c in go.GetComponentsInChildren<Cloth>(true)) Object.DestroyImmediate(c);
                 foreach (var c in go.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c);
                 foreach (var r in go.GetComponentsInChildren<Rigidbody>(true)) Object.DestroyImmediate(r);
                 foreach (var ps in go.GetComponentsInChildren<ParticleSystem>(true)) if (ps) Object.DestroyImmediate(ps.gameObject);

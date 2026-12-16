@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DungeonSovereign.Combat;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -69,7 +70,7 @@ namespace DungeonSovereign.Architect.View
             actors.Clear();
             foreach (var (c, t) in map) Register(c, t);
             if (spatial) BeginSpatial(sim);
-            onFightStart?.Invoke(sim);
+            using (FightStartMarker.Auto()) onFightStart?.Invoke(sim);
             sim.OnEvent += OnEvent;
             Note($"— {sim.encounterName}{(attempt > 1 ? $" (próba {attempt})" : "")} —");
             float acc = 0;
@@ -97,8 +98,12 @@ namespace DungeonSovereign.Architect.View
         // ------------------------------------------------------------------ detailed level: arena from the scene, sim-driven actors
         /// <summary>Samples the scene around the fight into an ArenaGrid: NavMesh = walkable; colliders at chest
         /// height = blocks sight (pillars, walls); an abyss is neither walkable nor blocking.</summary>
+        static readonly ProfilerMarker FightStartMarker = new("DS.Encounter.FightStartListeners");
+        static readonly ProfilerMarker SampleMarker = new("DS.Encounter.SampleArena"), BeginMarker = new("DS.Encounter.BeginSpatial");   // CP042
+
         public static ArenaGrid SampleArena(Vector3 center, float radius, float floorY, float cell = 0.5f)
         {
+            using var _ = SampleMarker.Auto();
             int n = Mathf.CeilToInt(radius * 2 / cell);
             var g = new ArenaGrid(new Vector2(center.x - n * cell / 2, center.z - n * cell / 2), cell, n, n);
             var filter = new NavMeshQueryFilter { agentTypeID = 0, areaMask = NavMesh.AllAreas };
@@ -121,6 +126,7 @@ namespace DungeonSovereign.Architect.View
 
         void BeginSpatial(CombatSim sim)
         {
+            using var _ = BeginMarker.Auto();
             var party = actors.Values.Where(a => a.c.side == Side.Party && a.t).ToList();
             var foes = actors.Values.Where(a => a.c.side == Side.Dungeon && a.t).ToList();
             var pc = party.Count > 0 ? party.Aggregate(Vector3.zero, (s, a) => s + a.t.position) / party.Count : Vector3.zero;

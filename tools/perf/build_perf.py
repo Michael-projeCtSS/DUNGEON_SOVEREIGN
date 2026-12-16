@@ -93,6 +93,48 @@ def run(heroes, seconds):
     return res
 
 
+SAMPLE = True
+PROFILE = False
+FULLSCREEN = '0'
+
+
+def run_walk(seconds):
+    """CP042: the real expedition (-dsWalk, WalkPerf.cs) with per-frame hitch attribution, plus the external samples."""
+    RAW.mkdir(parents=True, exist_ok=True)
+    out = RAW / f'walk_{RES[1]}p.json'
+    out.unlink(missing_ok=True)
+    gpu_idle = gpu_sample()
+    extra = ['-dsProfile', str(RAW / f'profile_{RES[1]}p')] if PROFILE else []
+    p = subprocess.Popen([str(EXE), '-dsWalk', '-dsSeconds', str(seconds), '-dsOut', str(out), *extra,
+                          '-screen-width', str(RES[0]), '-screen-height', str(RES[1]), '-screen-fullscreen', FULLSCREEN, '-logFile', str(RAW / f'player_walk_{RES[1]}p.log')])
+    samples, t0 = [], time.time()
+    while p.poll() is None:
+        time.sleep(1.0)
+        if not SAMPLE:                       # CP042: nvidia-smi/PowerShell polling off (does the measurement itself cause hitches?)
+            if time.time() - t0 > seconds + 240:
+                p.kill(); break
+            continue
+        try:
+            g = gpu_sample(); pr = proc_sample(p.pid)
+        except Exception:
+            continue
+        if pr:
+            samples.append(dict(t=round(time.time() - t0, 1), gpu_util=g[0], vram_mb=g[1], ws_mb=pr[0] / 2**20, private_mb=pr[1] / 2**20, cpu_s=pr[2]))
+        if time.time() - t0 > seconds + 240:
+            p.kill(); break
+    res = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {'error': 'no walk output'}
+    meas = [s for s in samples if s['t'] > 10]
+    if len(meas) > 1:
+        span = meas[-1]['t'] - meas[0]['t']
+        res['external'] = dict(gpu_util_avg=round(sum(s['gpu_util'] for s in meas) / len(meas), 1),
+                               vram_game_mb=round(max(s['vram_mb'] for s in meas) - gpu_idle[1], 0),
+                               working_set_mb_max=round(max(s['ws_mb'] for s in meas), 0),
+                               private_mb_start=round(meas[0]['private_mb'], 0), private_mb_end=round(meas[-1]['private_mb'], 0),
+                               cpu_cores_busy=round((meas[-1]['cpu_s'] - meas[0]['cpu_s']) / span, 2),
+                               note='nvidia-smi (VRAM gry = maks. − przed startem) i licznik procesu Windows')
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--skip-build', action='store_true')
@@ -101,9 +143,20 @@ def main():
     ap.add_argument('--heroes', type=int, nargs='*', default=[5, 20, 40])
     ap.add_argument('--cp', default='cp028')
     ap.add_argument('--res', default='1920x1080', help='window size; several: 1920x1080,2560x1440')
+    ap.add_argument('--walk', type=float, default=0, help='CP042: also play the real expedition (max seconds) per resolution')
+    ap.add_argument('--no-sample', action='store_true', help='CP042: walk without nvidia-smi/process polling')
+    ap.add_argument('--profile', action='store_true', help='CP042: binary profiler log around room changes and fight starts')
+    ap.add_argument('--fullscreen', action='store_true', help='CP042: walk in fullscreen instead of a window')
+    ap.add_argument('--tag', default='', help='CP042: suffix of the output file (e.g. before / after)')
     a = ap.parse_args()
     resolutions = a.res.split(',')
+    global SAMPLE, FULLSCREEN, PROFILE
+    PROFILE = a.profile
+    SAMPLE = not a.no_sample; FULLSCREEN = '1' if a.fullscreen else '0'
     configure(a.cp, resolutions[0])
+    global OUT
+    if a.tag:
+        OUT = OUT.with_name(OUT.stem + '_' + a.tag + OUT.suffix)
     with gpu_guard.heavy_job('unity-build-perf', f'{CP.upper()} Windows build + {"/".join(map(str, a.heroes))} @ {a.res}', timeout=5400) as rec:
         report = dict(generated=f'{CP.upper()} tools/perf/build_perf.py', build=str(EXE.relative_to(ROOT)).replace('\\', '/'), runs={})
         if not a.skip_build:
@@ -125,7 +178,17 @@ def main():
                 report['runs'][key]['resolution'] = f'{RES[0]}x{RES[1]}'
                 ph = report['runs'][key].get('phases', {}).get('gameplay', {})
                 print(f"  {key}: {ph.get('fps')} fps, 1% {ph.get('fps_1pct_low')}, draw {ph.get('draw_calls')}", flush=True)
+        if a.walk:
+            report['walks'] = {}
+            for res in resolutions:
+                configure(a.cp, res)
+                print(f'walk {RES[1]}p ...', flush=True)
+                report['walks'][f'{RES[1]}p'] = run_walk(a.walk)
+                o = report['walks'][f'{RES[1]}p'].get('overall', {})
+                print(f"  walk {RES[1]}p: {o.get('fps')} fps, 1% {o.get('fps_1pct_low')}, 0.1% {o.get('fps_01pct_low')}, max {o.get('ft_max_ms')} ms, >50 ms {o.get('frames_over_50ms')}", flush=True)
         configure(a.cp, resolutions[0])
+        if a.tag:
+            OUT = OUT.with_name(OUT.stem + '_' + a.tag + OUT.suffix)
         prev = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
         if not a.long and 'long_session' in prev:
             report['long_session'] = prev['long_session']

@@ -218,6 +218,7 @@ namespace DungeonSovereign.Dev
             ("anim_ms", ProfilerCategory.Animation, "PreLateUpdate.DirectorUpdateAnimationEnd"),
             ("anim_begin_ms", ProfilerCategory.Animation, "PreLateUpdate.DirectorUpdateAnimationBegin"),
             ("render_ms", ProfilerCategory.Render, "PostLateUpdate.FinishFrameRendering"),
+            ("gc_alloc_bytes", ProfilerCategory.Memory, "GC Allocated In Frame"),          // CP042
         };
 
         static Dictionary<string, ProfilerRecorder> Recorders()
@@ -271,6 +272,10 @@ namespace DungeonSovereign.Dev
                 sb.Append($"    \"{phases[p].Key}\": {{\"frames\": {ss.Count}, \"frametime_ms\": {F(avg)}, \"fps\": {F(1000 / avg)}, \"fps_1pct_low\": {F(1000 / low1)}, " +
                           $"\"frametime_p99_ms\": {F(low1)}, \"cpu_main_ms\": {F(Med(ss.Select(s => s.cpuMain)))}, \"cpu_render_ms\": {F(Med(ss.Select(s => s.cpuRender)))}, \"gpu_ms\": {F(Med(ss.Select(s => s.gpu)))}, " +
                           $"\"timing_samples_valid\": {ss.Count(s => Valid(s.gpu))}");
+                // CP042: true percentiles, 0.1% low and the worst frame ("frametime_p99_ms" above is the mean of the worst 1%)
+                double Q(double q) => dts[(int)(q * (dts.Count - 1))];
+                double low01 = dts.Skip(dts.Count - System.Math.Max(1, dts.Count / 1000)).Average();
+                sb.Append($", \"fps_01pct_low\": {F(1000 / low01)}, \"ft_p95_ms\": {F(Q(0.95))}, \"ft_p99_ms\": {F(Q(0.99))}, \"ft_max_ms\": {F(dts[^1])}");
                 foreach (var key in Counters.Select(c => c.key))
                 {
                     var vals = ss.Where(s => s.v.ContainsKey(key)).Select(s => s.v[key]).ToList();

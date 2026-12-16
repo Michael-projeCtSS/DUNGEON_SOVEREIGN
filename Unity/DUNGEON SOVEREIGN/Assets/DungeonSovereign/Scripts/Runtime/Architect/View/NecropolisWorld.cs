@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -135,8 +136,11 @@ namespace DungeonSovereign.Architect.View
         }
 
         /// <summary>Room streaming: content of rooms far from the current one is switched off (draw calls, lights).</summary>
+        static readonly ProfilerMarker StreamMarker = new("DS.World.Stream");   // CP042 hitch attribution
+
         public void Stream(Room current)
         {
+            using var _ = StreamMarker.Auto();
             foreach (var r in rooms)
             {
                 if (r.content == null || !r.anchor) continue;
