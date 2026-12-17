@@ -1,5 +1,5 @@
 {
- "_doc": "AUD-07 SfxBank V1 (U09 CP032): contract key -> Audio Factory files (paths relative to ../DS_AUDIO_FACTORY). Gate: tools/audio/sfx_gate.py. Keys: docs/production/contracts/AUDIO_EVENTS_CONTRACT.md v1.1. CP038: Audio Factory batch 2 (AUDIO-CP035) added; bone spear hit R02 dropped for R03 (Grok handoff).",
+ "_doc": "AUD-07 SfxBank V1 (U09 CP032): contract key -> Audio Factory files (paths relative to .worktrees/DS_AUDIO_FACTORY). Gate: tools/audio/sfx_gate.py. Keys: docs/production/contracts/AUDIO_EVENTS_CONTRACT.md v1.1. CP038: Audio Factory batch 2 (AUDIO-CP035) added; bone spear hit R02 dropped for R03 (Grok handoff).",
  "keys": {
   "sfx.weapon.swing.sword": {
    "family": "swing",

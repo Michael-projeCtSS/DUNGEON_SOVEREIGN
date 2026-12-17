@@ -6,11 +6,12 @@ Checks the AUDIO-CP035 necropolis loops (contract AUDIO_EVENTS 7.3b): WAV 48 kHz
 equal-power overlap of two sources, so a seam is a WARN, not a FAIL). PASS files are copied to the gitignored
 Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Audio/Ambience/Local/<key>.wav. Writes reports/U09/data/amb_gate_<tag>.json.
 
-Usage: python tools/audio/amb_gate.py [--factory ../DS_AUDIO_FACTORY] [--tag cp037] [--dry-run]
+Usage: python tools/audio/amb_gate.py [--factory .worktrees/DS_AUDIO_FACTORY] [--tag cp037] [--dry-run]
 """
 import argparse, hashlib, json, math, shutil, struct, sys, wave
 from pathlib import Path
 
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'ops')); import studio_paths as SP  # noqa: E402 (CP059 studio layout)
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT / 'Unity' / 'DUNGEON SOVEREIGN' / 'Assets' / 'DungeonSovereign' / 'Audio' / 'Ambience' / 'Local'
 MAP = {
@@ -45,7 +46,7 @@ def measure(p: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--factory', default=str(ROOT.parent / 'DS_AUDIO_FACTORY'))
+    ap.add_argument('--factory', default=str(SP.AUDIO_FACTORY))
     ap.add_argument('--tag', default='cp037')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()

@@ -3,13 +3,13 @@
 
   archive <plan.txt> <BATCH> --reason "..." [--successor "..."]
       copies every '#exclusive' asset of a U09PurgePlan output (+ its .meta) to
-      .local/legacy_archive/<BATCH>/ keeping the Unity folder structure, writes MANIFEST.json (sha256, size, git
+      STUDIO/08_LEGACY_ARCHIVE/archive/<BATCH>/ keeping the Unity folder structure, writes MANIFEST.json (sha256, size, git
       tracked + last commit, reason, successor) and RESTORE.md, then re-reads every copy and compares hashes.
   verify <BATCH>      re-hashes the archive against its manifest.
   delete <BATCH>      removes the originals only when verify passes (git rm for tracked files, unlink for local ones).
   restore <BATCH>     copies the archive back into the project (Unity re-imports with the same GUIDs from the .meta files).
 
-The archive lives outside Assets, so Unity never imports it. CP058: it lives inside the repo folder (.local, gitignored) -
+The archive lives outside Assets, so Unity never imports it. CP058/CP059: it lives inside the repo folder (STUDIO/08_LEGACY_ARCHIVE/archive, gitignored) -
 the sibling folder ../DS_LEGACY_ARCHIVE was lost in a disk clean-up on 17.12.2026 - and every MANIFEST.json is also
 copied to docs/production/legacy_manifests/ (tracked), so the file list, hashes and restore commits survive the archive.
 Override the location with the DS_LEGACY_ARCHIVE environment variable (e.g. a second disk). Local-only (gitignored, e.g. Meshy-derived) files are
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 UP = ROOT / 'Unity' / 'DUNGEON SOVEREIGN'
 import os
-ARCH = Path(os.environ.get('DS_LEGACY_ARCHIVE') or ROOT / '.local' / 'legacy_archive')
+ARCH = Path(os.environ.get('DS_LEGACY_ARCHIVE') or ROOT / 'STUDIO' / '08_LEGACY_ARCHIVE' / 'archive')   # CP059 studio layout
 MANIFESTS = ROOT / 'docs' / 'production' / 'legacy_manifests'
 
 

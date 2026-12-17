@@ -3,11 +3,11 @@
 Dyrektywa GD-2026-12-15-003-A. Role: **Claude** = Core Engineering, Gameplay & World, integracja `main` i infrastruktura produkcyjna · **Codex** = Character & Graphics Factory · **Grok (Cursor)** = Audio & Support Factory. Nikt nie wykonuje zadań innego pionu. Szczegóły ról: `docs/AGENT_COORDINATION.md`.
 
 ## 1. Workspace i gałęzie (osobne drzewa, nigdy wspólne)
-| Agent | Katalog (obok siebie w `PROJEKTY_AI`) | Gałęzie | Unity |
+| Agent | Katalog (od CP059 wewnątrz `DUNGEON_SOVEREIGN`, `.worktrees/`) | Gałęzie | Unity |
 |---|---|---|---|
 | Claude | `DUNGEON_SOVEREIGN` | `main`, `integration/*` (worktree `DS_INTEGRATION`), `claude/*` | edytor projektu `DUNGEON_SOVEREIGN\Unity\DUNGEON SOVEREIGN` |
-| Codex | `DS_CF_U09` (klon, origin = repo główne) | `codex/*` | własny edytor w klonie |
-| Grok | `DS_OPS_CLEANUP` (worktree repo głównego) | `ops/*`, `grok/*` | brak pracy w Unity |
+| Codex | `.worktrees/DS_CF_U09` (klon, origin = repo główne; odtwarza Codex) | `codex/*` | własny edytor w klonie |
+| Grok | `.worktrees/DS_OPS_CLEANUP` + `.worktrees/DS_AUDIO_FACTORY` (worktree repo głównego) | `ops/*`, `grok/*` | brak pracy w Unity |
 
 Zasady: nie piszemy w drzewie innego agenta (także „naprawczo”), nie przełączamy jego gałęzi, nie zwalniamy jego blokad. Dane dla innego agenta przekazujemy commitem na własnej gałęzi + wpisem w kolejce integracji (pkt 6).
 
@@ -24,7 +24,7 @@ Kontrola (tylko odczyt, bez wypisywania sekretów): `python tools/ops/check_mcp_
 Stan 15.12.2026 (audyt CP031): Codex ma Unity MCP wskazujący `…\DUNGEON_SOVEREIGN\Unity` (projekt Claude’a, katalog nadrzędny); Cursor ma Unity MCP na projekcie Claude’a, Meshy MCP i klucz Meshy jawnym tekstem w globalnej konfiguracji. Zmiana globalnych konfiguracji klientów = decyzja właściciela (agent ich nie edytuje).
 
 ## 4. GPU
-Jedna blokada maszynowa `PROJEKTY_AI/.ds_shared/gpu_heavy.lock` + kopie lokalne wszystkich worktree (`tools/local_ai/gpu_guard.py`).
+Jedna blokada maszynowa `DUNGEON_SOVEREIGN/.local/shared/gpu_heavy.lock` + kopie lokalne wszystkich worktree (`tools/local_ai/gpu_guard.py`).
 - Skrypt Python: `with gpu_guard.heavy_job(kind, tag): …`
 - Narzędzie zewnętrzne (Mirli, interaktywny Blender, ComfyUI UI): w osobnym terminalu `python tools/local_ai/gpu_guard.py hold mirli <tag> 30`, render, potem Ctrl+C.
 - Kto trzyma: `python tools/local_ai/gpu_guard.py status`. Zajęte = czekaj albo rób pracę CPU; nigdy nie usuwaj cudzej blokady (wygasa sama po śmierci procesu).

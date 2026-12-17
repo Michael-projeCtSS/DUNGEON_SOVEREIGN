@@ -20,7 +20,7 @@ AI = Path(__file__).resolve().parents[3]          # PROJEKTY_AI
 PROJECT = 'Unity\\DUNGEON SOVEREIGN'
 EXPECT = {   # agent -> (Unity project the agent may drive, may use Meshy, may use Mirli/soundbox for production)
     'claude': (AI / 'DUNGEON_SOVEREIGN' / PROJECT, True, False),
-    'codex': (AI / 'DS_CF_U09' / PROJECT, True, False),
+    'codex': (AI / 'DUNGEON_SOVEREIGN' / '.worktrees' / 'DS_CF_U09' / PROJECT, True, False),   # CP059 layout
     'cursor': (None, False, True),
 }
 

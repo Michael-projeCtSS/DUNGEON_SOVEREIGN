@@ -18,11 +18,12 @@ import argparse, json, re, subprocess, sys
 from datetime import date
 from pathlib import Path
 
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'ops')); import studio_paths as SP  # noqa: E402 (CP059 studio layout)
 ROOT = Path(__file__).resolve().parents[2]
 CAT = ROOT / 'reports' / 'catalog' / 'catalog_meta.json'
 UP = ROOT / 'Unity' / 'DUNGEON SOVEREIGN'
 DS = 'Assets/DungeonSovereign/'
-CF = ROOT.parent / 'DS_CF_U09'
+CF = SP.CF_CLONE
 RES = ROOT / 'docs' / 'production' / 'reservations.json'
 STATUSES = ['ACTIVE_PRODUCTION', 'CURRENT_CANDIDATE', 'ART_REVIEW_REQUIRED', 'LEGACY_REFERENCE_ONLY', 'ARCHIVE_ONLY', 'PURGE_CANDIDATE']
 GUID = re.compile(r'guid: ([0-9a-f]{32})')
@@ -74,7 +75,7 @@ def auto(prefab):
     tracked = bool(git('ls-files', '--', rel))
     return {
         'exists': (UP / a).is_file(), 'guid': meta_guid(a), 'git_tracked': tracked,
-        'commit': git('log', '-1', '--format=%h %ad', '--date=short', '--', rel) if tracked else 'LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)',
+        'commit': git('log', '-1', '--format=%h %ad', '--date=short', '--', rel) if tracked else 'LOCAL (gitignored, backup STUDIO/08_LEGACY_ARCHIVE when retired)',
         'source_models': [m.replace(DS, '') for m in models][:6],
         'controller': next((x.replace(DS, '') for x in r if x.endswith(('.controller', '.overrideController'))), None),
         'materials': [m.replace(DS, '') for m in mats][:12], 'textures': [t.replace(DS, '') for t in tex][:16],

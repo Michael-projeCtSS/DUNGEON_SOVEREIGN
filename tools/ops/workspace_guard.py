@@ -6,7 +6,7 @@
                         legacy archive files vs their committed manifests, age of the last snapshot. Exit 1 on problems.
   snapshot [--dest D]   for each present workspace: SNAPSHOT.json (HEAD, branch, status), a git bundle of the commits
                         that exist on no remote, and a zip of uncommitted files (modified + untracked) plus the
-                        gitignored-but-valuable globs ('keep_ignored'). Default destination: DUNGEON_SOVEREIGN/.local/backups
+                        gitignored-but-valuable globs ('keep_ignored'). Default destination: STUDIO/09_BACKUPS/snapshots
                         (gitignored, outside Unity Assets). Pass --dest on another disk for a second copy.
 
 Read-only towards the workspaces: never runs prune, gc, reset, checkout or stash; never writes in another agent's tree.
@@ -16,10 +16,12 @@ import argparse, fnmatch, hashlib, json, os, subprocess, sys, time, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import studio_paths as SP  # noqa: E402
+ROOT = SP.MAIN_ROOT
+BASE = ROOT                      # CP059: every workspace lives inside DUNGEON_SOVEREIGN
 CFG = json.loads((ROOT / 'tools' / 'ops' / 'workspaces.json').read_text(encoding='utf-8'))
-SKIP_DIRS = {'.git', 'Library', 'Temp', 'Logs', 'obj', 'UserSettings', 'node_modules', '__pycache__', 'backups', 'recovery'}
+SKIP_DIRS = {'.git', '.worktrees', 'snapshots', 'archive', 'Library', 'Temp', 'Logs', 'obj', 'UserSettings', 'node_modules', '__pycache__', 'backups', 'recovery'}
 
 
 def git(cwd, *a):
@@ -60,8 +62,9 @@ def check(a):
         s = status(ws)
         rep.append(s)
         if not s['present']:
-            problems.append(f"{ws['id']}: folder {ws['path']} missing")
-        elif not s.get('git'):
+            if not ws.get('optional'):
+                problems.append(f"{ws['id']}: folder {ws['path']} missing")
+        elif not s.get('git') and not ws.get('optional'):
             problems.append(f"{ws['id']}: not a git repository")
     wt, _ = git(ROOT, 'worktree', 'list', '--porcelain')
     for block in wt.split('\n\n'):
@@ -80,7 +83,9 @@ def check(a):
             if man.get('status') == 'RECONSTRUCTED_AFTER_LOSS':
                 continue
             for f in man.get('files', []):
-                fp = BASE / arc['path'] / man['batch'] / 'Unity' / f['path']
+                if isinstance(f.get('archived'), str):      # deliberately not restored (CP059 owner rule)
+                    continue
+                fp = ROOT / arc['path'] / man['batch'] / 'Unity' / f['path']
                 if not fp.is_file():
                     problems.append(f"archive {man['batch']}: {f['path']} missing")
                     break
@@ -127,7 +132,7 @@ def snapshot(a):
         s = status(ws)
         p = BASE / ws['path']
         if s['present'] and s.get('git'):
-            if s['unpushed']:
+            if s['unpushed'] and ws.get('kind') != 'worktree':     # worktrees share the main .git (bundled once)
                 b = out / f"{ws['id']}_unpushed.bundle"
                 r = subprocess.run(['git', 'bundle', 'create', str(b), '--branches', '--not', '--remotes'], cwd=p,
                                    capture_output=True, text=True)

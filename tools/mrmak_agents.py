@@ -29,13 +29,14 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools' / 'ops')); import studio_paths as SP  # noqa: E402 (CP059 studio layout)
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 WS = ROOT / 'workspace'
 REGISTRY = WS / 'workspace.json'
 CARD_ID = 'dungeon-sovereign'
 FOLDER = '2026-12-05_dungeon-sovereign'
-LOCK = ROOT.parent / '.ds_shared' / 'mrmak_publish.lock'
+LOCK = SP.SHARED / 'mrmak_publish.lock'   # CP059: inside the main repo
 SCHEMA = 'ds-agent-report/1'
 AGENTS = ['CLAUDE', 'CODEX', 'GROK']
 MAIN_TABS = [('Przegląd projektu', 'OVERVIEW/index.html'), ('CLAUDE', 'AGENTS/CLAUDE/index.html'), ('CODEX', 'AGENTS/CODEX/index.html'),
@@ -305,6 +306,48 @@ def _summary(r, base_rel, full_link):
 {f'<h3>Koordynacja</h3><p>{esc(r.get("coordination"))}</p>' if r.get('coordination') else ''}{f'<h3>Koszt</h3><p>{esc(r.get("cost"))}</p>' if r.get('cost') else ''}</div></div>'''
 
 
+def _departments_html(cfg):
+    """CP059: studio departments (STUDIO/<dir>/backlog.json + REPORTS/*.json, schema ds-dept-task/1), CLAUDE tab only."""
+    deps = cfg.get('departments') or []
+    if not deps:
+        return ''
+    out = []
+    for d in deps:
+        base = ROOT / 'STUDIO' / d['dir']
+        bl = jload(base / 'backlog.json', {}) or {}
+        items = bl.get('items') or []
+        reps = []
+        for f in sorted((base / 'REPORTS').glob('*.json')) if (base / 'REPORTS').is_dir() else []:
+            r = jload(f, {}) or {}
+            if r.get('schema') == 'ds-dept-task/1':
+                reps.append(r)
+        reps.sort(key=lambda r: r.get('finished_utc') or r.get('started_utc') or '', reverse=True)
+        cnt = {}
+        for it in items:
+            cnt[it.get('state', '?')] = cnt.get(it.get('state', '?'), 0) + 1
+        cur = [it for it in items if it.get('state') in ('IN PROGRESS', 'ASSIGNED', 'QA')]
+        done = [it for it in items if it.get('state') == 'DONE']
+        blocked = [it for it in items if it.get('state') == 'BLOCKED']
+        prog = ' · '.join(f'{k} {v}' for k, v in sorted(cnt.items())) or '—'
+        rows = ''
+        for r in reps[:4]:
+            qa = r.get('qa') or {}
+            verdict = qa.get('verdict') or 'czeka na kontrolę TD'
+            tests = r.get('tests') or []
+            ttxt = '; '.join(f"{t.get('name')}: {t.get('result')}" for t in tests if isinstance(t, dict)) or 'NOT RUN'
+            rows += (f"<div class='box' style='margin-top:8px'><b>{esc(r.get('task'))}</b> {esc(r.get('title'))} {badge(r.get('state'))} "
+                     f"· QA TD: {badge(verdict)}<div class='cols'><div><h3>Wykonane</h3>{_bul(r.get('done'))}"
+                     f"<h3>Zmodyfikowane zasoby</h3>{_bul(r.get('changed'))}</div><div><h3>Testy</h3><p>{esc(ttxt)}</p>"
+                     f"<h3>Problemy</h3>{_bul(r.get('issues'))}<h3>Blokady</h3>{_bul(r.get('blocked'))}</div></div></div>")
+        out.append(f"""<div class='box' style='margin-top:14px'><h3 style='margin-top:0'>{esc(d['name'])} <small>· {esc(d.get('role', ''))} · <code>{esc(d.get('agent', ''))}</code></small></h3>
+<p><b>Backlog:</b> {esc(prog)} (razem {len(items)})</p>
+<div class='cols'><div><h3>Aktualne zadania</h3>{_bul([f"{it['id']} · {it['title']} [{it['state']}]" for it in cur])}</div>
+<div><h3>Zakończone</h3>{_bul([f"{it['id']} · {it['title']}" for it in done])}<h3>Zablokowane</h3>{_bul([f"{it['id']} · {it['title']} — {it.get('blocked_by', '')}" for it in blocked])}</div></div>
+{rows or "<p><i>Brak raportów zadań.</i></p>"}</div>""")
+    return ("<section><h2>Działy studia (Technical Director: Claude)</h2><p class='lead'>Stan z <code>STUDIO/&lt;dział&gt;/backlog.json</code> "
+            "i raportów zadań <code>ds-dept-task/1</code>; werdykt QA nadaje wyłącznie TD. Wyniki bez werdyktu są oznaczone.</p>" + ''.join(out) + '</section>')
+
+
 STATUS_CLS = {'TECH_PASS': 'ok', 'TECHNICAL PASS': 'ok', 'COMPLETE': 'ok', 'PASS': 'ok', 'ACCEPT_ART': 'ok', 'PARTIAL': 'warn', 'IN PROGRESS': 'info',
               'NEXT': 'info', 'ART_REVIEW': 'review', 'ART REVIEW REQUIRED': 'review', 'BLOCKED': 'bad', 'FAILED': 'bad', 'NEEDS REPAIR': 'warn'}
 
@@ -383,6 +426,7 @@ def render_agent(card_dir: Path, agent):
                 f'<code>docs/ops/AGENT_REPORT_CONTRACT.md</code> (skill <code>ds-agent-reporting</code>): plik '
                 f'<code>reports/agents/{agent}/&lt;ID&gt;/report.json</code> we własnym drzewie, potem '
                 f'<code>python tools/mrmak_agents.py publish --agent {agent}</code>.</p></div></section>')
+    body += _departments_html(cfg)
     rows = ''.join(f'<tr><td>{esc(r.get("date"))}</td><td><a href="{r["_full"]}">{esc(r["id"])}</a></td><td>{esc(r.get("title"))}</td>'
                    f'<td>{badge((r.get("status") or {}).get("technical"))} {badge((r.get("status") or {}).get("art"))}</td></tr>' for r in reps)
     if rows:

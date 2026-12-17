@@ -28,3 +28,6 @@ Każdy checkpoint dostaje własną stronę `<Uxx>-CPnnn` (od CP031 w zakładce C
 
 ## LATEST ONLY (od U09 CP023, obowiązkowe dla Claude Code i Codexa; od CP025 dotyczy panelu projektu, biblioteki i statusów)
 Mr. Mak, REPORT.html, LATEST.md/LATEST.json i galeria pokazują tylko stan bieżący: jeden raport sprintu, zastępowany w całości przy każdej publikacji. Na górze „Co nowego” z `reports/<Uxx>/intel/latest.json` (checkpoint, data, wykonane prace, nowe materiały, naprawy, nowe problemy, decyzje właściciela, koszt checkpointu, następne zadania), potem „Aktualny stan projektu”. Każdy asset raz, w najnowszej wersji; nowe media mają pole `cp`; zastąpione wersje wpisuj do `intel/media_policy.json` albo `status` w `media.json`. BEFORE/AFTER tylko dla zmian bieżącego checkpointu. Historia wyłącznie na GitHubie (checkpoints/, Releases). Szczegóły: `docs/REPORTING_STANDARD.md`.
+
+## Technical Director studia (od CP059)
+Claude prowadzi trzy działy-subagenty (`.claude/agents/studio-*.md`), przydziela zadania w `STUDIO/<dział>/backlog.json`, wykonuje QA (pole `qa` w raportach `ds-dept-task/1`), integruje, commituje i publikuje. Kolejka i równoległość: `STUDIO/00_DIRECTION/PRODUCTION_PLAN.md`; zasoby: `tools/ops/studio_lock.py status`. Mr. Mak: sekcja „Działy studia” w zakładce CLAUDE (`tools/mrmak_agents.py`).

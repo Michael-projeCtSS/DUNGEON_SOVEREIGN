@@ -1,7 +1,7 @@
 {
  "_doc": "Read-only report sources for Mr. Mak agent tabs (tools/mrmak_agents.py). Paths are relative to the main repository. Contract: docs/ops/AGENT_REPORT_CONTRACT.md.",
  "CLAUDE": {
-  "role": "Core Engineering · Gameplay & World · integracja main",
+  "role": "Core Engineering · Gameplay & World · integracja main · Technical Director studia (CP059)",
   "workspace": "DUNGEON_SOVEREIGN",
   "branch": "main",
   "roots": [
@@ -14,6 +14,26 @@
     "sprint": "U09",
     "workspace_dir": "U09"
    }
+  ],
+  "departments": [
+   {
+    "dir": "01_3D_ART_DEPARTMENT",
+    "name": "Dział Grafiki 3D",
+    "role": "Senior 3D Character & Environment Artist",
+    "agent": "studio-3d-art"
+   },
+   {
+    "dir": "02_ANIMATION_DEPARTMENT",
+    "name": "Dział Animacji",
+    "role": "Senior Technical Animator",
+    "agent": "studio-animation"
+   },
+   {
+    "dir": "03_GAMEPLAY_DEPARTMENT",
+    "name": "Dział Gameplayu",
+    "role": "Senior Unity Gameplay Engineer",
+    "agent": "studio-gameplay"
+   }
   ]
  },
  "CODEX": {
@@ -21,11 +41,11 @@
   "workspace": "DS_CF_U09",
   "branch": "codex/u09-cf-*",
   "roots": [
-   "../DS_CF_U09"
+   ".worktrees/DS_CF_U09"
   ],
   "checkpoint_pages": [
    {
-    "root": "../DS_CF_U09",
+    "root": ".worktrees/DS_CF_U09",
     "dir": "reports/U09-CF/mrmak",
     "sprint": "U09-CF"
    }
@@ -36,8 +56,8 @@
   "workspace": "DS_AUDIO_FACTORY",
   "branch": "audio/* · ops/* · grok/*",
   "roots": [
-   "../DS_AUDIO_FACTORY",
-   "../DS_OPS_CLEANUP"
+   ".worktrees/DS_AUDIO_FACTORY",
+   ".worktrees/DS_OPS_CLEANUP"
   ],
   "checkpoint_pages": []
  }

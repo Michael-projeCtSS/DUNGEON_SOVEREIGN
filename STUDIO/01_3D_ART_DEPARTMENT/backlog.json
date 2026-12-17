@@ -1,0 +1,69 @@
+{
+ "schema": "ds-dept-backlog/1",
+ "department": "01_3D_ART_DEPARTMENT",
+ "agent": "studio-3d-art",
+ "items": [
+  {
+   "id": "3D-001",
+   "title": "Audyt jakości modeli w aktywnym pipeline i plan wycofania",
+   "state": "ASSIGNED",
+   "goal": "Znaleźć stare modele niskiej jakości (prefaby/FBX postaci w świecie, Resources, rejestrach) i zestawić je z kanonicznym rejestrem (tools/production/canon.py, reports/catalog/catalog_meta.json); dla każdego: używany w grze?, następca?, propozycja statusu (ACTIVE / LEGACY_REFERENCE_ONLY / PURGE_CANDIDATE). Bez usuwania.",
+   "acceptance": [
+    "tabela STUDIO/01_3D_ART_DEPARTMENT/OUTPUT→REPORTS/3D-001.json + plansza miniatur (Unity, ta sama kamera)",
+    "zero zmian w Assets"
+   ]
+  },
+  {
+   "id": "3D-002",
+   "title": "Alda v1.2: łaty po warkoczach przy kołnierzu",
+   "state": "ASSIGNED",
+   "goal": "Na kandydacie Alda v1.1 (Art/Reconstruction/Alda, .local/alda) usunąć łaty w miejscu dawnych warkoczy przy kołnierzu (kolor łaty = średnia sąsiedniej szaty zamiast jednego texela; tools/blender/u09_hero_hair.py / skin_warm). Nowa wersja v1_2 obok v1_1.",
+   "acceptance": [
+    "BEFORE/AFTER tą samą kamerą z bliska (przód, bok, tył)",
+    "liczba: różnica koloru łaty vs otoczenie (ΔE lub RGB) przed/po",
+    "prefab PF_U09_ALDA_RECON_v1_2, v1_1 bez zmian"
+   ]
+  },
+  {
+   "id": "3D-003",
+   "title": "Kesh v1.2: malowany cień pod prawym okiem",
+   "state": "QUEUED",
+   "goal": "Usunąć ciemną plamę tekstury pod prawym okiem Kesh (v1.1 → v1_2), bez naruszenia poprawki normalnych z CP056.",
+   "acceptance": [
+    "BEFORE/AFTER z bliska",
+    "pomiar jasności regionu vs lewe oko"
+   ]
+  },
+  {
+   "id": "3D-004",
+   "title": "Borin v3.2: postrzępione krawędzie płytek brody i odłamki zębów w kącikach ust",
+   "state": "QUEUED",
+   "goal": "Na v3.1 wygładzić/oczyścić krawędzie płytek brody i usunąć odłamki zębów widoczne przy otwartej szczęce.",
+   "acceptance": [
+    "plansza szczęki 0/25/50/75/100 % (U09BorinClips jawsteps) przed/po",
+    "liczba odłamków/wysp siatki przed/po"
+   ]
+  },
+  {
+   "id": "3D-005",
+   "title": "Backlog bossów, przywódców frakcji i pozostałych postaci",
+   "state": "QUEUED",
+   "goal": "Dokument z listą postaci (bossowie: Death Sovereign v4, Król Śmierci odrębny, Pan Kości z katalogu Meshy; przywódcy frakcji LDR-*; przeciwnicy), stanem modelu, źródłem, ryzykiem IP i propozycją pracy bez wydatków Meshy.",
+   "acceptance": [
+    "STUDIO/01_3D_ART_DEPARTMENT/REPORTS/3D-005.md",
+    "koszt Meshy = 0, propozycje generacji tylko jako wniosek do właściciela"
+   ]
+  },
+  {
+   "id": "3D-006",
+   "title": "Pierścienie brzegowe w postaciach w grze",
+   "state": "BLOCKED",
+   "goal": "Zastosowanie ModularOutfit.borderRings w prefabach gry.",
+   "acceptance": [
+    "decyzja A/B/C"
+   ],
+   "blocked_by": "decyzja właściciela A 0 / B 2 / C 3 (CP057)"
+  }
+ ],
+ "updated": "2026-12-18"
+}

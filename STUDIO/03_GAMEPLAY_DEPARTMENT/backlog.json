@@ -1,0 +1,58 @@
+{
+ "schema": "ds-dept-backlog/1",
+ "department": "03_GAMEPLAY_DEPARTMENT",
+ "agent": "studio-gameplay",
+ "items": [
+  {
+   "id": "GP-001",
+   "title": "Żywe portrety: budżet renderowania przy 5/20/40 bohaterach",
+   "state": "ASSIGNED",
+   "goal": "Zbadać system portretów (living portraits, ds-living-portraits) pod obciążeniem 5/20/40 bohaterów w Play Mode: ile RenderTexture/kamer, koszt klatki, czy istnieje renderBudget. Jeśli brak budżetu — dodać go (bez zmiany gameplayu) z testem.",
+   "acceptance": [
+    "pomiar FPS/czasu klatki/pamięci dla 5/20/40 (albo NOT RUN z powodem)",
+    "test EditMode/PlayMode budżetu",
+    "test-unity bez błędów"
+   ]
+  },
+  {
+   "id": "GP-002",
+   "title": "Bazowa wydajność drużyny 5/20/40 w Play Mode",
+   "state": "QUEUED",
+   "goal": "Powtarzalny pomiar (tools/unity/u09/U09Perf.cs, tools/perf) wyprawy z 5/20/40 bohaterami: FPS p50/p95, pamięć, draw calls; przygotowanie do buildu Windows 1080p/1440p.",
+   "acceptance": [
+    "JSON wyników + wykres",
+    "metoda opisana; brak buildu = NOT RUN"
+   ]
+  },
+  {
+   "id": "GP-003",
+   "title": "Przegląd regresji slice po CP051–CP058",
+   "state": "QUEUED",
+   "goal": "Przejście wyprawy U09 (boss, Lord, ekonomia) z porównaniem do ostatnich wyników; lista regresji.",
+   "acceptance": [
+    "raport z seedami i wynikami",
+    "zero zmian mechaniki"
+   ]
+  },
+  {
+   "id": "GP-004",
+   "title": "Integracja zaakceptowanych kandydatów postaci do gry",
+   "state": "BLOCKED",
+   "goal": "Podmiana prefabów w świecie na zaakceptowanych następców.",
+   "acceptance": [
+    "ACCEPT_ART właściciela"
+   ],
+   "blocked_by": "brak ACCEPT_ART dla Borin v3.1 / Alda v1.1 / Kesh v1.1 / Sylwen v1 / Ilmar"
+  },
+  {
+   "id": "GP-005",
+   "title": "UI A/B/C w prawdziwej walce",
+   "state": "QUEUED",
+   "goal": "Zrzuty trzech prototypów UI w prawdziwej walce i na ekranach (CP063), bez zmiany mechaniki.",
+   "acceptance": [
+    "plansza A/B/C z gry"
+   ]
+  }
+ ],
+ "updated": "2026-12-18"
+}

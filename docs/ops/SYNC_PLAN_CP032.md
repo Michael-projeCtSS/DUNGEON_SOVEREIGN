@@ -38,6 +38,6 @@ Baseline `main`: `0c40326` i nowsze commity CP032.
 - Własne pliki fabryki (`audio/factory/**`, `reports/agents/GROK/**`) nie mają konfliktów.
 
 ## Mr. Mak
-Zakładka GROK czyta raporty z `../DS_AUDIO_FACTORY/reports/agents/GROK` (oraz starsze OPS z `../DS_OPS_CLEANUP`), konfiguracja w `tools/mrmak_sources.json`. Raportów nie kopiuje się między workspace'ami.
+Zakładka GROK czyta raporty z `.worktrees/DS_AUDIO_FACTORY/reports/agents/GROK` (oraz starsze OPS z `.worktrees/DS_OPS_CLEANUP`), konfiguracja w `tools/mrmak_sources.json`. Raportów nie kopiuje się między workspace'ami.
 
 Raport AUDIO-CP018 nie ma pola `commits` (kontrakt ds-agent-report/1). Poprawka należy do Groka.

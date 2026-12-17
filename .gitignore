@@ -169,3 +169,10 @@ art/source/ui/vis/raw/**/*.png
 /Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Reconstruction.meta
 /Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Reconstruction/
 /Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Reconstruction.meta
+
+# CP059 studio layout: agent worktrees/clones live inside the repo (never tracked); department work/output/backups
+/.worktrees/
+/STUDIO/**/WORK/
+/STUDIO/**/OUTPUT/
+/STUDIO/08_LEGACY_ARCHIVE/archive/
+/STUDIO/09_BACKUPS/snapshots/

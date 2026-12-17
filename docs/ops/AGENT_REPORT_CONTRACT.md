@@ -23,7 +23,7 @@ Po każdym znaczącym checkpoincie oraz obowiązkowo na koniec każdej sesji pra
 python <ścieżka do main>/tools/mrmak_agents.py publish --agent GROK --who grok
 python <ścieżka do main>/tools/mrmak_agents.py check
 ```
-Narzędzie pisze wyłącznie w `workspace/<karta>/{AGENTS,PRODUCTION,ARCHIWUM}/`, w pasku agentów panelu projektu i w liście zakładek karty. Zapis jest chroniony blokadą `PROJEKTY_AI/.ds_shared/mrmak_publish.lock` (jeden publikujący naraz, blokada martwego procesu wygasa) i zasadą compare-and-swap na `workspace/workspace.json` (tak jak w samym Mr. Mak): jeśli ktoś zmienił rejestr w trakcie, zapis jest powtarzany na świeżych danych, a nie nadpisywany.
+Narzędzie pisze wyłącznie w `workspace/<karta>/{AGENTS,PRODUCTION,ARCHIWUM}/`, w pasku agentów panelu projektu i w liście zakładek karty. Zapis jest chroniony blokadą `DUNGEON_SOVEREIGN/.local/shared/mrmak_publish.lock` (jeden publikujący naraz, blokada martwego procesu wygasa) i zasadą compare-and-swap na `workspace/workspace.json` (tak jak w samym Mr. Mak): jeśli ktoś zmienił rejestr w trakcie, zapis jest powtarzany na świeżych danych, a nie nadpisywany.
 
 ## `report.json` (wymagane pola oznaczone *)
 ```json

@@ -6,11 +6,12 @@ window and an ABSOLUTE limit, sample peak, leading silence) and copies PASS file
 Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Audio/Sfx/Local/<key>/ (internal test material, never committed or
 published - factory licence INTERNAL_PROTOTYPE_ONLY). Writes reports/U09/data/sfx_gate_<tag>.json.
 
-Usage: python tools/audio/sfx_gate.py [--factory ../DS_AUDIO_FACTORY] [--tag cp032] [--dry-run]
+Usage: python tools/audio/sfx_gate.py [--factory .worktrees/DS_AUDIO_FACTORY] [--tag cp032] [--dry-run]
 """
 import argparse, hashlib, json, shutil, struct, sys, wave
 from pathlib import Path
 
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'ops')); import studio_paths as SP  # noqa: E402 (CP059 studio layout)
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT / 'Unity' / 'DUNGEON SOVEREIGN' / 'Assets' / 'DungeonSovereign' / 'Audio' / 'Sfx' / 'Local'
 # contract v1.1: preferred window (min, max) and absolute limit (hard max); per family
@@ -43,7 +44,7 @@ def read_wav(p: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--factory', default=str(ROOT.parent / 'DS_AUDIO_FACTORY'))
+    ap.add_argument('--factory', default=str(SP.AUDIO_FACTORY))
     ap.add_argument('--tag', default='cp032')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()

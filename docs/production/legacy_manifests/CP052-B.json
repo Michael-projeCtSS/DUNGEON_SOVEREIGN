@@ -1,310 +1,515 @@
 {
  "batch": "CP052-B",
- "status": "RECONSTRUCTED_AFTER_LOSS",
+ "status": "RESTORED_FROM_GIT_CP059",
  "reconstructed": "U09-CP058 (18.12.2026) z planów partii i historii git; oryginalny MANIFEST.json (sha256) zginął razem z ../DS_LEGACY_ARCHIVE 17.12.2026",
  "reason": "Borin RECON v1/v2 prefaby, 13 scen lab, SampleScene, materiały TANK-B-MOD",
  "files": [
   {
    "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/M_HERO_TANK_B_MOD_BODY.mat",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/M_HERO_TANK_B_MOD_BODY.mat.meta",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_MetallicSmoothness.png",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_MetallicSmoothness.png.meta",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Atlas_Missing.mat",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Atlas_Missing.mat\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Atlas_Missing.mat\"",
+   "archived": {
+    "sha256": "0f5dea878c565a68d993120fc6d9827228f988d175568ea7c8f82d7a34aa4a5b",
+    "bytes": 3931
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Atlas_Missing.mat.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Atlas_Missing.mat.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Atlas_Missing.mat.meta\"",
+   "archived": {
+    "sha256": "64147081cc959cd0905d0f75dcc4a405470d6dd554dfe33bbf9a779c1e46f98c",
+    "bytes": 188
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Atlas_Ruler.mat",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Atlas_Ruler.mat\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Atlas_Ruler.mat\"",
+   "archived": {
+    "sha256": "3b4c697705718fbc79e9b9b1b56a78d45d300578637b89a790bb51fd0981aaf6",
+    "bytes": 3912
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Atlas_Ruler.mat.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Atlas_Ruler.mat.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Atlas_Ruler.mat.meta\"",
+   "archived": {
+    "sha256": "1effe0e6b2c9a21983aa1020ac2cc4eb09d8e216b7273eec6bbaf46146a408c6",
+    "bytes": 188
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Lab_Ground.mat",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Lab_Ground.mat\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Lab_Ground.mat\"",
+   "archived": {
+    "sha256": "5fa52dca7cf5a0d70be969b61f67004352ee42ad20161ec9c038b7aef957100e",
+    "bytes": 3930
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Lab_Ground.mat.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Lab_Ground.mat.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Lab_Ground.mat.meta\"",
+   "archived": {
+    "sha256": "07c10d73c36875ead6e02ff24675d6dcb829455df01434f1f707a60ca93ee6df",
+    "bytes": 188
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Lab_Marker.mat",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Lab_Marker.mat\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Lab_Marker.mat\"",
+   "archived": {
+    "sha256": "64c18dd0f9ccd84bc247cba9286c8eb1bb124aa6e31e2e32fe41be1b1bace4b2",
+    "bytes": 3929
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Lab_Marker.mat.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Lab_Marker.mat.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Lab_Marker.mat.meta\"",
+   "archived": {
+    "sha256": "b1db5cfebf1527be45c4b5fc500c4ef17dbe5cb4277b8b97a9e4c69757f9c136",
+    "bytes": 188
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Stage_Ground.mat",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_Ground.mat\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_Ground.mat\"",
+   "archived": {
+    "sha256": "02c398e859027a4c0c3768dad91df04351f4276de9b3354d49bdf6fa4190f869",
+    "bytes": 3931
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Stage_Ground.mat.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_Ground.mat.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_Ground.mat.meta\"",
+   "archived": {
+    "sha256": "e498f7f1875ae1a0a74b040f1cb59ab8fa785357afb935f58d58e67415f9f1aa",
+    "bytes": 188
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Stage_RulerDark.mat",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_RulerDark.mat\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_RulerDark.mat\"",
+   "archived": {
+    "sha256": "db446ea135453ace84ff3aa0b30d23b459a66d7880f438d814ce57e6cd9b98e8",
+    "bytes": 3934
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Stage_RulerDark.mat.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_RulerDark.mat.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_RulerDark.mat.meta\"",
+   "archived": {
+    "sha256": "d730fe24ebb01bcb82f3e74996ff89c9668a1cea32cc9bb14b060fefdee7eb1c",
+    "bytes": 188
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Stage_RulerLight.mat",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_RulerLight.mat\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_RulerLight.mat\"",
+   "archived": {
+    "sha256": "fd62fcf029e8e74e3b89e98ef584fa19ac4378af975218c7087778246ed213f1",
+    "bytes": 3923
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/M_Stage_RulerLight.mat.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_RulerLight.mat.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/M_Stage_RulerLight.mat.meta\"",
+   "archived": {
+    "sha256": "ee43039fef91373eada89045393d6f8fd73fb6ec9e6239fcea78748421c961ac",
+    "bytes": 188
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/VP_U01_Staging.asset",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/VP_U01_Staging.asset\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/VP_U01_Staging.asset\"",
+   "archived": {
+    "sha256": "fd0ba47fd48fb0775c9ae62c8b2f10f1af53e90be9281a331b8ebb3d41a3befe",
+    "bytes": 3460
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Art/Staging/VP_U01_Staging.asset.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/VP_U01_Staging.asset.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Staging/VP_U01_Staging.asset.meta\"",
+   "archived": {
+    "sha256": "1c8c11207bd0d63c8cfac88f8995bd3371f68d8a7cdffe88cd0ef181b965cff2",
+    "bytes": 189
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_BORIN_RECON_v1.prefab",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: tools/unity/u09/U09BorinRecon.cs Build(\"v1\") - 0 odwołań, nowy GUID dopuszczalny"
+   "restore": "LOCAL SOURCE: tools/unity/u09/U09BorinRecon.cs Build(\"v1\") - 0 odwołań, nowy GUID dopuszczalny",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_BORIN_RECON_v1.prefab.meta",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: tools/unity/u09/U09BorinRecon.cs Build(\"v1\") - 0 odwołań, nowy GUID dopuszczalny"
+   "restore": "LOCAL SOURCE: tools/unity/u09/U09BorinRecon.cs Build(\"v1\") - 0 odwołań, nowy GUID dopuszczalny",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_BORIN_RECON_v2.prefab",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: tools/unity/u09/U09BorinRecon.cs Build(\"v2\")"
+   "restore": "LOCAL SOURCE: tools/unity/u09/U09BorinRecon.cs Build(\"v2\")",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_BORIN_RECON_v2.prefab.meta",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: tools/unity/u09/U09BorinRecon.cs Build(\"v2\")"
+   "restore": "LOCAL SOURCE: tools/unity/u09/U09BorinRecon.cs Build(\"v2\")",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/M_U07_LineupFloor.mat",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/M_U07_LineupFloor.mat\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/M_U07_LineupFloor.mat\"",
+   "archived": {
+    "sha256": "475291bd2ce63a79ec19a4c97cac932eb06d43c825fe81fafac71ba1ff8f73f7",
+    "bytes": 3934
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/M_U07_LineupFloor.mat.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/M_U07_LineupFloor.mat.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/M_U07_LineupFloor.mat.meta\"",
+   "archived": {
+    "sha256": "baa37b1efff45c2eb63776482df89ed2841b3d1fba4fc676193f5151ab70d3df",
+    "bytes": 188
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U07_ArmsLineup.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U07_ArmsLineup.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U07_ArmsLineup.unity\"",
+   "archived": {
+    "sha256": "0f428cf1098afb975f88626e6fae3cb0cfc7975ff8259f4d8778a61cf74aa394",
+    "bytes": 129544
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U07_ArmsLineup.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U07_ArmsLineup.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U07_ArmsLineup.unity.meta\"",
+   "archived": {
+    "sha256": "cadaa3254c0135b5a4ba44f6b6ed0e89e5761b5298db46e2b4f9d10386b6c879",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio.unity\"",
+   "archived": {
+    "sha256": "4df279eb025314277dc050197f3330ba6500b1c663e23ce8022d10f12941c805",
+    "bytes": 29515
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio.unity.meta\"",
+   "archived": {
+    "sha256": "cdf499d669dd738c764fd29939efe7393d8f7e3711cdfcc45d6bd38f467c3c91",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1.unity\"",
+   "archived": {
+    "sha256": "86f7af62b52f8112644b7d229358be82c21d4f9c04270a2295ac3bbe0bf133d9",
+    "bytes": 29518
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1.unity.meta\"",
+   "archived": {
+    "sha256": "664811c089e85356357485d2866af62c11d23461cf756f3c58b7ad66a4c704c2",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1A.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1A.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1A.unity\"",
+   "archived": {
+    "sha256": "d571c17405f6154e975181d07d5965db68ba561b5dca32a3a6a4b0cd3f821e66",
+    "bytes": 29529
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1A.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1A.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_DeathSovereignStudio_v1A.unity.meta\"",
+   "archived": {
+    "sha256": "a0cbea856853df012d8ccf0df72a176841ce6d30b96681be2f92496098f9bb2e",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U09_EquipmentGate.unity",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: scena laboratoryjna; odtworzenie tylko na żądanie"
+   "restore": "LOCAL SOURCE: scena laboratoryjna; odtworzenie tylko na żądanie",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U09_EquipmentGate.unity.meta",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: scena laboratoryjna; odtworzenie tylko na żądanie"
+   "restore": "LOCAL SOURCE: scena laboratoryjna; odtworzenie tylko na żądanie",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U09_RigRepairGate.unity",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: scena laboratoryjna; odtworzenie tylko na żądanie"
+   "restore": "LOCAL SOURCE: scena laboratoryjna; odtworzenie tylko na żądanie",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Characters/U09_RigRepairGate.unity.meta",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: scena laboratoryjna; odtworzenie tylko na żądanie"
+   "restore": "LOCAL SOURCE: scena laboratoryjna; odtworzenie tylko na żądanie",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U02_CharacterLab.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U02_CharacterLab.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U02_CharacterLab.unity\"",
+   "archived": {
+    "sha256": "e20910640ea2674b47c8f45cac122b3132bc812773571c7904eb78512f152902",
+    "bytes": 49345
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U02_CharacterLab.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U02_CharacterLab.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U02_CharacterLab.unity.meta\"",
+   "archived": {
+    "sha256": "6ca1a63e8519e6ed0c563d25d263d0ad45be6f49b4b09a40b0525f0d52b446a8",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U02_Lineup.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U02_Lineup.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U02_Lineup.unity\"",
+   "archived": {
+    "sha256": "74e77148d64d8368b9a44873ebc91eb0223554859861073fe4afa900ae1d07c1",
+    "bytes": 586483
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U02_Lineup.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U02_Lineup.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U02_Lineup.unity.meta\"",
+   "archived": {
+    "sha256": "487c26b69caf06093393c5332b7af482b49b418d99cc72cb6ded9101a17256f6",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U03_CharacterAtlas.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03_CharacterAtlas.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03_CharacterAtlas.unity\"",
+   "archived": {
+    "sha256": "a3bca5e40248379b59f1ceffa3b4f68214f655a036c781a48e3ecb19ece818ab",
+    "bytes": 239028
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U03_CharacterAtlas.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03_CharacterAtlas.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03_CharacterAtlas.unity.meta\"",
+   "archived": {
+    "sha256": "191912ba8f273a8cce4136786e4726cb328d0a41eb65a2d88c86b9c025e48caf",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U03_RaceLab.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03_RaceLab.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03_RaceLab.unity\"",
+   "archived": {
+    "sha256": "08586e457fdf57d84d2f49fc86f7997fc0e9e0097abee593f3f41d3b9e9dd8d8",
+    "bytes": 178906
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U03_RaceLab.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03_RaceLab.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03_RaceLab.unity.meta\"",
+   "archived": {
+    "sha256": "b09846d64240044937d4f66718f5da422f877b0be04d1647aa12479756f7297b",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U03F_AnimLab.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03F_AnimLab.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03F_AnimLab.unity\"",
+   "archived": {
+    "sha256": "a29d8dd6299c9d32f14b2afaee81b72cc7826ab1e77e87abbbb0cfbc41ad9ba0",
+    "bytes": 31444
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U03F_AnimLab.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03F_AnimLab.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03F_AnimLab.unity.meta\"",
+   "archived": {
+    "sha256": "79d3104cd9c5c33260a0fa94c34e569ec0633104bebe50cbff9dff309486c360",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U03F_RaceLab.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03F_RaceLab.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03F_RaceLab.unity\"",
+   "archived": {
+    "sha256": "0fed6c64455ad6e694db04d99ae324f916cac91730eba088685fdf381a17b589",
+    "bytes": 221742
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U03F_RaceLab.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03F_RaceLab.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U03F_RaceLab.unity.meta\"",
+   "archived": {
+    "sha256": "5fb70ab11715e709b9d1a0d57069bb883fcfa34cab883803e9084abf6c718c41",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U09_CapeAB.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U09_CapeAB.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U09_CapeAB.unity\"",
+   "archived": {
+    "sha256": "eeeef144cf9a0bccd2ccd2f73eb4730be6e6bfe5e66256bd91f9b933e43d92be",
+    "bytes": 169237
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Lab/U09_CapeAB.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U09_CapeAB.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Lab/U09_CapeAB.unity.meta\"",
+   "archived": {
+    "sha256": "a72e5fcbc2898c10219b9694e35e68885e231d31d8b7ce942c7277a936746608",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Staging/U01_RaceLineup.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Staging/U01_RaceLineup.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Staging/U01_RaceLineup.unity\"",
+   "archived": {
+    "sha256": "4cbe47f9ab8eb02f370cf14a77b52ac98ee87f5396f4fa062cfbee7f86446452",
+    "bytes": 41431
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Scenes/Staging/U01_RaceLineup.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Staging/U01_RaceLineup.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Staging/U01_RaceLineup.unity.meta\"",
+   "archived": {
+    "sha256": "5fbbbe91ddf75dbe8dd3f7813f3658290b05bc146d6d0f7b43a91debfa73af79",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/Scenes/SampleScene.unity",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/Scenes/SampleScene.unity\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/Scenes/SampleScene.unity\"",
+   "archived": {
+    "sha256": "07fce8b04804ddccb3026db5b43d8dc41ba138e49d50d36a5c24877081eacdca",
+    "bytes": 11413
+   }
   },
   {
    "path": "Assets/Scenes/SampleScene.unity.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/Scenes/SampleScene.unity.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/Scenes/SampleScene.unity.meta\"",
+   "archived": {
+    "sha256": "b5815a6b12afaf810577bc89041c4ce46516c7cd6609693f8db616f8e5584d80",
+    "bytes": 155
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Tests/PlayMode/StagingScenePlayTests.cs",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/PlayMode/StagingScenePlayTests.cs\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/PlayMode/StagingScenePlayTests.cs\"",
+   "archived": {
+    "sha256": "2ac0363f957976a0274c11bf2e00ce51c7204d69abc7e76a7a2b5ecfcb5560c3",
+    "bytes": 1255
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Tests/PlayMode/StagingScenePlayTests.cs.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/PlayMode/StagingScenePlayTests.cs.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/PlayMode/StagingScenePlayTests.cs.meta\"",
+   "archived": {
+    "sha256": "452bb744bae0a92f6cc2357946985d2f1e24da9bd07a6db2c9e69fc9a260536e",
+    "bytes": 59
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Tests/PlayMode/U02CharacterLabPlayTests.cs",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/PlayMode/U02CharacterLabPlayTests.cs\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/PlayMode/U02CharacterLabPlayTests.cs\"",
+   "archived": {
+    "sha256": "4f2d3d9e615cdd9264e27e26a7798ff8ff17d7cf089465ef476b1bf8e23a1eb8",
+    "bytes": 2043
+   }
   },
   {
    "path": "Assets/DungeonSovereign/Tests/PlayMode/U02CharacterLabPlayTests.cs.meta",
    "git_tracked": true,
-   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/PlayMode/U02CharacterLabPlayTests.cs.meta\""
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Tests/PlayMode/U02CharacterLabPlayTests.cs.meta\"",
+   "archived": {
+    "sha256": "d716888817273c09bd6ba8b6fbd92ac8542a02718f9f19ca017116d5257635da",
+    "bytes": 59
+   }
   }
  ],
  "tracked": 48,
- "local_only": 12
+ "local_only": 12,
+ "archive_path": "STUDIO/08_LEGACY_ARCHIVE/archive/CP052-B"
 }

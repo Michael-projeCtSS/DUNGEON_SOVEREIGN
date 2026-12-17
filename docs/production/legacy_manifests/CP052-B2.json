@@ -1,30 +1,35 @@
 {
  "batch": "CP052-B2",
- "status": "RECONSTRUCTED_AFTER_LOSS",
+ "status": "RESTORED_FROM_GIT_CP059",
  "reconstructed": "U09-CP058 (18.12.2026) z planów partii i historii git; oryginalny MANIFEST.json (sha256) zginął razem z ../DS_LEGACY_ARCHIVE 17.12.2026",
  "reason": "SK_BORIN_RECON_v1/v2.fbx (0 odwołań)",
  "files": [
   {
    "path": "Assets/DungeonSovereign/Art/Reconstruction/Borin/SK_BORIN_RECON_v1.fbx",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: .local/borin/recon1/SK_BORIN_RECON_v1.fbx (źródło kandydata, ta sama ścieżka budowy U09BorinRecon.Import(\"v1\"))"
+   "restore": "LOCAL SOURCE: .local/borin/recon1/SK_BORIN_RECON_v1.fbx (źródło kandydata, ta sama ścieżka budowy U09BorinRecon.Import(\"v1\"))",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Art/Reconstruction/Borin/SK_BORIN_RECON_v1.fbx.meta",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: .local/borin/recon1/SK_BORIN_RECON_v1.fbx (źródło kandydata, ta sama ścieżka budowy U09BorinRecon.Import(\"v1\"))"
+   "restore": "LOCAL SOURCE: .local/borin/recon1/SK_BORIN_RECON_v1.fbx (źródło kandydata, ta sama ścieżka budowy U09BorinRecon.Import(\"v1\"))",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Art/Reconstruction/Borin/SK_BORIN_RECON_v2.fbx",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: .local/borin/r3_2.0/SK_BORIN_RECON_v2.fbx (źródło kandydata)"
+   "restore": "LOCAL SOURCE: .local/borin/r3_2.0/SK_BORIN_RECON_v2.fbx (źródło kandydata)",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   },
   {
    "path": "Assets/DungeonSovereign/Art/Reconstruction/Borin/SK_BORIN_RECON_v2.fbx.meta",
    "git_tracked": false,
-   "restore": "LOCAL SOURCE: .local/borin/r3_2.0/SK_BORIN_RECON_v2.fbx (źródło kandydata)"
+   "restore": "LOCAL SOURCE: .local/borin/r3_2.0/SK_BORIN_RECON_v2.fbx (źródło kandydata)",
+   "archived": "NOT RESTORED (CP059 owner rule: do not rebuild outdated low-quality models; source kept as noted)"
   }
  ],
  "tracked": 0,
- "local_only": 4
+ "local_only": 4,
+ "archive_path": "STUDIO/08_LEGACY_ARCHIVE/archive/CP052-B2"
 }

@@ -100,3 +100,11 @@ Każdy checkpoint dostaje własną stronę `<Uxx>-CPnnn` (od CP031 w zakładce a
 
 ## LATEST ONLY (od U09 CP023, obowiązkowe dla Claude Code i Codexa; od CP025 dotyczy panelu projektu, biblioteki i statusów)
 Mr. Mak, REPORT.html, LATEST.md/LATEST.json i galeria pokazują tylko stan bieżący: jeden raport sprintu, zastępowany w całości przy każdej publikacji. Na górze „Co nowego” z `reports/<Uxx>/intel/latest.json` (checkpoint, data, wykonane prace, nowe materiały, naprawy, nowe problemy, decyzje właściciela, koszt checkpointu, następne zadania), potem „Aktualny stan projektu”. Każdy asset raz, w najnowszej wersji; nowe media mają pole `cp`; zastąpione wersje wpisuj do `intel/media_policy.json` albo `status` w `media.json`. BEFORE/AFTER tylko dla zmian bieżącego checkpointu. Historia wyłącznie na GitHubie (checkpoints/, Releases). Szczegóły: `docs/REPORTING_STANDARD.md`.
+
+## Studio · jeden katalog projektu (od U09 CP059, decyzja właściciela 18.12.2026, obowiązkowe dla wszystkich agentów)
+- Wszystkie workspace, archiwa i kopie są wewnątrz `DUNGEON_SOVEREIGN`; nie twórz katalogów projektu obok niego.
+  - Worktree i klony: `.worktrees/` (Codex `DS_CF_U09`, Grok `DS_AUDIO_FACTORY` i `DS_OPS_CLEANUP`, integracja `DS_INTEGRATION`).
+  - Organizacja: `STUDIO/` (działy, kontrakty, backlogi, QA, archiwum Legacy, kopie, handoffy). Opis: `STUDIO/README.md`.
+  - Wspólne blokady: `.local/shared/`.
+- Claude jest Technical Directorem i ma działy-subagenty w `.claude/agents/`: `studio-3d-art`, `studio-animation`, `studio-gameplay`. Działy nie commitują. Koordynacja: `python tools/ops/studio_lock.py` (blokady Unity i Blendera, rezerwacje plików).
+- Na początku i końcu sesji: `python tools/ops/workspace_guard.py check` oraz `snapshot`. Nigdy `git worktree prune`, `git gc --prune` ani usuwanie gałęzi bez kopii zdalnej. Ścieżki narzędzi: `tools/ops/studio_paths.py`.

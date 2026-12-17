@@ -24,15 +24,16 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'ops')); import studio_paths as SP  # noqa: E402 (CP059 studio layout)
 ROOT = Path(__file__).resolve().parents[2]
 SPRINT = os.environ.get('DS_SPRINT', 'U08')
 DATA = ROOT / 'reports' / SPRINT / 'data'
 LOG = DATA / 'resources.jsonl'
 JOBS = DATA / 'gpu_jobs.jsonl'
 LOCK = ROOT / '.local/gpu_heavy.lock'
-SHARED_LOCK = ROOT.parent / '.ds_shared' / 'gpu_heavy.lock'
-SIBLINGS = ('DUNGEON_SOVEREIGN', 'DS_CF_U09', 'DS_OPS_CLEANUP', 'DS_INTEGRATION')   # every agent worktree on this machine
-LOCKS = [SHARED_LOCK] + sorted({ROOT.parent / n / '.local' / 'gpu_heavy.lock' for n in SIBLINGS if (ROOT.parent / n).is_dir()} | {LOCK})
+SHARED_LOCK = SP.SHARED / 'gpu_heavy.lock'   # CP059: inside the main repo (was PROJEKTY_AI/.ds_shared)
+SIBLINGS = (SP.MAIN_ROOT, SP.CF_CLONE, SP.OPS, SP.INTEGRATION, SP.AUDIO_FACTORY)   # every agent tree (CP059: under .worktrees)
+LOCKS = [SHARED_LOCK] + sorted({n / '.local' / 'gpu_heavy.lock' for n in SIBLINGS if n.is_dir()} | {LOCK})
 
 
 class LowResources(RuntimeError):

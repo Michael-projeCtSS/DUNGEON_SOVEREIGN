@@ -1,0 +1,49 @@
+{
+ "schema": "ds-dept-backlog/1",
+ "department": "02_ANIMATION_DEPARTMENT",
+ "agent": "studio-animation",
+ "items": [
+  {
+   "id": "ANIM-001",
+   "title": "Macierz animacji bohaterów w prawdziwych klipach gry",
+   "state": "ASSIGNED",
+   "goal": "Dla kandydatów Borin v3.1, Alda v1.1, Kesh v1.1, Sylwen v1, Ilmar staff v1 i ich odpowiedników w grze: wszystkie kategorie klipów faktycznie używane (kontroler AC_U09_Hero_Shared + override ClassLoadouts: idle/chód/bieg/atak/cast/trafienie/śmierć i klasowe). Klatki 15/40/60/85 %, pomiar chwytu (dłoń–broń), clipping, deformacje. Lista wad: geometria → handoff do 3D, animacja → backlog ANIM.",
+   "acceptance": [
+    "plansza macierzy JPEG + tabela JSON z liczbami",
+    "zero zmian w plikach Codexa",
+    "lista defektów z priorytetem"
+   ]
+  },
+  {
+   "id": "ANIM-002",
+   "title": "Alda: postawa (sylwetka w idle/chodzie)",
+   "state": "QUEUED",
+   "goal": "Poprawić postawę Aldy w kandydacie (komponenty Presentation, np. ArmClearance/korekta kręgosłupa) w prawdziwych klipach, bez zmiany klipów Codexa.",
+   "acceptance": [
+    "BEFORE/AFTER w idle i chodzie tą samą kamerą",
+    "test EditMode komponentu"
+   ]
+  },
+  {
+   "id": "ANIM-003",
+   "title": "Oczy, mruganie i szczęka: gotowość do lip-sync",
+   "state": "QUEUED",
+   "goal": "Audyt kształtów Blink/JawFlex/oczu w kandydatach i prawdziwy mechanizm mrugania/ruchu oczu (bez udawania lip-sync).",
+   "acceptance": [
+    "tabela: postać × (blink, eyes, jaw)",
+    "film 1× z Play Mode"
+   ]
+  },
+  {
+   "id": "ANIM-004",
+   "title": "Rozszerzenie wspólnego kontrolera AC_U09_Hero_Shared",
+   "state": "BLOCKED",
+   "goal": "Nowe stany (np. kategorie GD 19) we wspólnym kontrolerze.",
+   "acceptance": [
+    "zgoda Codexa/właściciela"
+   ],
+   "blocked_by": "plik Codexa (Animation/**) — wniosek w STUDIO/05_EXTERNAL_AGENTS/CODEX/INBOX"
+  }
+ ],
+ "updated": "2026-12-18"
+}
