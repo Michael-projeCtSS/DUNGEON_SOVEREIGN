@@ -12,18 +12,18 @@ using UnityEngine;
 public static class U09AldaRecon
 {
     // CP050: one builder for the Meshy/SmartRig slice heroes - hero = ALDA (HERO-HEALER), KESH (HERO-ROGUE), SYLWEN (HERO-HUNTER, CP053), ILMAR (HERO-MAGE)
-    static string Hero = "ALDA", Cls = "HEALER", Name = "Alda";
-    static void Use(string hero)
+    static string Hero = "ALDA", Cls = "HEALER", Name = "Alda", Ver = "v1";
+    static void Use(string hero, string ver = "v1")
     {
-        Hero = hero.ToUpperInvariant();
+        Hero = hero.ToUpperInvariant(); Ver = ver;     // CP056: versioned candidates (v1_1 ...), v1 unchanged
         Cls = Hero == "KESH" ? "ROGUE" : Hero == "SYLWEN" ? "HUNTER" : Hero == "ILMAR" ? "MAGE" : "HEALER";
         Name = Hero.Substring(0, 1) + Hero.Substring(1).ToLowerInvariant();
     }
     static string Src => "Assets/DungeonSovereign/Prefabs/Characters/Heroes/PF_U09_HERO_" + Cls + ".prefab";
     static string CF => "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-" + Cls + "/";
     static string Dir => "Assets/DungeonSovereign/Art/Reconstruction/" + Name + "/";
-    static string Fbx => Dir + "SK_" + Hero + "_RECON_v1.fbx";
-    static string Out => "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_" + Hero + "_RECON_v1.prefab";
+    static string Fbx => Dir + "SK_" + Hero + "_RECON_" + Ver + ".fbx";
+    static string Out => "Assets/DungeonSovereign/Prefabs/Reconstruction/PF_U09_" + Hero + "_RECON_" + Ver + ".prefab";
 
     static Material Mat(string name, string albedo, string normal, string ms, float smooth)
     {
@@ -39,9 +39,9 @@ public static class U09AldaRecon
         EditorUtility.SetDirty(m); return m;
     }
 
-    public static string Import(string hero = "ALDA")
+    public static string Import(string hero = "ALDA", string ver = "v1")
     {
-        Use(hero);
+        Use(hero, ver);
         var imp = (ModelImporter)AssetImporter.GetAtPath(Fbx);
         if (imp == null) return "missing " + Fbx;
         imp.animationType = ModelImporterAnimationType.Human;
@@ -63,10 +63,12 @@ public static class U09AldaRecon
         return $"avatar {(av ? av.name : "none")} valid {(av && av.isValid)} human {(av && av.isHuman)} jaw {hum.FirstOrDefault(h => h.StartsWith("Jaw=")) ?? "-"} eyes {hum.FirstOrDefault(h => h.StartsWith("LeftEye=")) ?? "-"}";
     }
 
-    public static string Build(string avatarFrom = "original", string hero = "ALDA")
+    public static string Build(string avatarFrom = "original", string hero = "ALDA", string ver = "v1")
     {
-        Use(hero);
-        var skin = Mat("M_" + Hero + "_SKIN", Dir + "T_" + Hero + "_BaseColor.png", CF + "T_HERO_" + Cls + "_Normal.png", CF + "T_HERO_" + Cls + "_MetallicSmoothness.png", 0.3f);
+        Use(hero, ver);
+        // CP056: a versioned albedo (T_<HERO>_BaseColor_<ver>.png, e.g. Alda's warm skin) gets its own material; v1 keeps its own
+        var vAlb = Dir + "T_" + Hero + "_BaseColor_" + Ver + ".png"; bool hasV = Ver != "v1" && System.IO.File.Exists(vAlb);
+        var skin = Mat("M_" + Hero + "_SKIN" + (hasV ? "_" + Ver : ""), hasV ? vAlb : Dir + "T_" + Hero + "_BaseColor.png", CF + "T_HERO_" + Cls + "_Normal.png", CF + "T_HERO_" + Cls + "_MetallicSmoothness.png", 0.3f);
         var eye = Mat("M_" + Hero + "_EYE", Dir + "T_" + Hero + "_EYE_Iris.png", null, null, 0.86f);
         AssetDatabase.SaveAssets();
         var src = AssetDatabase.LoadAssetAtPath<GameObject>(Src);
@@ -75,7 +77,7 @@ public static class U09AldaRecon
         if (!src || !model || !avatar) return "missing source/model/avatar";
         var go = (GameObject)PrefabUtility.InstantiatePrefab(src);
         PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-        go.name = "PF_U09_" + Hero + "_RECON_v1";
+        go.name = "PF_U09_" + Hero + "_RECON_" + Ver;
         var log = new List<string>();
         var bones = go.GetComponentsInChildren<Transform>(true).GroupBy(t => t.name).ToDictionary(g => g.Key, g => g.First());
         var tmp = Object.Instantiate(model);
@@ -108,7 +110,19 @@ public static class U09AldaRecon
         // CP053: SmartRig heroes without finger bones carry a palm/finger chain (Bone_0xx) parented to the FOREARM - the
         // palm did not follow the wrist and the hand could not close. Chain moved under the hand (world pose kept, bind
         // poses unchanged) and the finger bone curled about its local X (towards the palm, both sides) for the held weapon.
-        var curl = Hero == "SYLWEN" ? (70f, 25f) : (0f, 0f);       // HERO-MAGE (Ilmar) has real finger bones
+        var curl = Hero == "SYLWEN" ? (70f, 25f) : (0f, 0f);       // HERO-MAGE (Ilmar) and HERO-HEALER (Alda) have real finger bones
+        // CP056: Alda v1_1 - real finger bones: HandGrip closes the open wand hand (right fist) and relaxes the left one
+        if (Hero == "ALDA" && Ver != "v1")
+            foreach (var (side, c, th) in new[] { (DungeonSovereign.Presentation.HandGrip.Side.Right, -0.6f, -0.25f), (DungeonSovereign.Presentation.HandGrip.Side.Left, -0.3f, -0.1f) })
+            {
+                var hg = new GameObject("HandGrip_" + side).AddComponent<DungeonSovereign.Presentation.HandGrip>();
+                hg.transform.SetParent(go.transform, false); hg.side = side; hg.curl = c; hg.thumbCurl = th; log.Add($"HandGrip {side} curl {c}");
+            }
+        if (Hero == "ALDA" && Ver != "v1")
+        {   // CP056: the idle wand hand rested inside the hip bag - abduct the low right arm (raised hand: unchanged)
+            var ac = new GameObject("ArmClearance_Right").AddComponent<DungeonSovereign.Presentation.ArmClearance>();
+            ac.transform.SetParent(go.transform, false); ac.side = DungeonSovereign.Presentation.ArmClearance.Side.Right; ac.angle = 10f; log.Add("ArmClearance Right 10 deg");
+        }
         if (curl != (0f, 0f))
             foreach (var (fore, hand, deg) in new[] { ("mixamorig:LeftForeArm", "mixamorig:LeftHand", curl.Item1), ("mixamorig:RightForeArm", "mixamorig:RightHand", curl.Item2) })
             {

@@ -26,7 +26,9 @@ public static class U09PoseBoard
         bool wasOn = DungeonSovereign.Presentation.ClassLoadouts.On;
         if (loadoutKey != "") { DungeonSovereign.Presentation.ClassLoadouts.On = true; DungeonSovereign.Presentation.ClassLoadouts.Register(go, loadoutKey); }
         var an = go.GetComponentInChildren<Animator>(); an.applyRootMotion = false; an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-        an.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(controller);
+        // CP056: controller "" keeps the actor's own (with loadoutKey: the ClassLoadouts override = the real in-game class clips)
+        if (controller != "") an.runtimeAnimatorController = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(controller);
+        await Task.Delay(400);
         var focus = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "STAFF_FOCUS");
         var orb = GameObject.CreatePrimitive(PrimitiveType.Sphere); Object.Destroy(orb.GetComponent<Collider>()); orb.transform.localScale = Vector3.one * 0.07f;
         var om = new Material(Shader.Find("Universal Render Pipeline/Unlit")); orb.GetComponent<Renderer>().sharedMaterial = om;
@@ -35,7 +37,10 @@ public static class U09PoseBoard
         foreach (var item in list.Split(';').Where(x => x.Contains('@')))
         {
             var parts = item.Split('#'); var st = parts[0].Split('@')[0]; float t = float.Parse(parts[0].Split('@')[1], System.Globalization.CultureInfo.InvariantCulture);
-            var flags = parts.Skip(1).ToList(); bool close = flags.Remove("close"); string tint = flags.FirstOrDefault() ?? "";
+            var flags = parts.Skip(1).ToList(); bool close = flags.Remove("close"); bool closeR = flags.Remove("closeR");
+            // CP056: spdX sets the Speed parameter (Locomotion blend tree: 0 idle, 1.5 walk, 4.5 run)
+            var spd = flags.FirstOrDefault(f => f.StartsWith("spd")); if (spd != null) { flags.Remove(spd); an.SetFloat("Speed", float.Parse(spd.Substring(3), System.Globalization.CultureInfo.InvariantCulture)); }
+            string tint = flags.FirstOrDefault() ?? "";
             an.speed = 1; an.Play(st, 0, t); await Task.Delay(120); an.speed = 0; await Task.Delay(60);
             var col = tint == "fire" ? new Color(1f, 0.45f, 0.12f) : tint == "ice" ? new Color(0.45f, 0.8f, 1f) : tint == "arcane" ? new Color(0.72f, 0.4f, 1f) : Color.clear;
             orb.SetActive(tint != "" && focus); pl.enabled = tint != "" && focus;
@@ -47,7 +52,13 @@ public static class U09PoseBoard
             // camera from the hero's front-right (the staff hand), framing the whole figure with the staff
             cam.fieldOfView = 26; float d = H * 0.5f / Mathf.Tan(13 * Mathf.Deg2Rad);
             cam.transform.position = mid + Quaternion.Euler(8, 32, 0) * Vector3.forward * d; cam.transform.LookAt(mid);
-            if (close)
+            if (closeR)
+            {   // CP056: right-hand close-up (dagger), from the hero's front-right
+                var hp = an.GetBoneTransform(HumanBodyBones.RightHand).position; var aim = hp + Vector3.down * 0.03f;
+                var side = hp; side.y = 0; side = side.sqrMagnitude > 1e-4f ? side.normalized : Vector3.left;
+                cam.fieldOfView = 24; cam.transform.position = aim + (Vector3.forward * 1f + side * 0.6f + Vector3.up * 0.15f).normalized * 1.1f; cam.transform.LookAt(aim);
+            }
+            else if (close)
             {   // grip close-up: the hand that holds the staff (or the left hand), from the outside of the fist
                 var sbh = go.GetComponentInChildren<DungeonSovereign.Presentation.StaffBalance>();
                 var hand = sbh ? sbh.transform.parent : an.GetBoneTransform(HumanBodyBones.LeftHand);
@@ -58,7 +69,7 @@ public static class U09PoseBoard
             }
             cam.Render(); var prev = RenderTexture.active; RenderTexture.active = rt;
             var tx = new Texture2D(size, size, TextureFormat.RGB24, false); tx.ReadPixels(new Rect(0, 0, size, size), 0, 0); tx.Apply(); RenderTexture.active = prev;
-            var name = $"{i:00}_{st.Replace(' ', '_')}_{t:0.00}{(tint != "" ? "_" + tint : "")}{(close ? "_close" : "")}";
+            var name = $"{i:00}_{st.Replace(' ', '_')}_{t:0.00}{(tint != "" ? "_" + tint : "")}{(close ? "_close" : "")}{(closeR ? "_closeR" : "")}{(spd != null ? "_" + spd : "")}";
             File.WriteAllBytes(Path.Combine(dir, name + ".png"), tx.EncodeToPNG()); Object.Destroy(tx);
             var clip = an.GetCurrentAnimatorClipInfo(0).Select(c => c.clip.name).FirstOrDefault();
             log.Add($"{name}: clip {clip} focus {(focus ? (focus.position.y).ToString("0.00") : "-")}"); i++;

@@ -26,7 +26,7 @@ public static class U09BorinClips
         foreach (var item in list.Split(';').Where(s => s.Contains('=')))
         {
             var tag = item.Split('=')[0]; var path = item.Split('=')[1];
-            bool noHelm = path.Contains("#nohelm");
+            bool noHelm = path.Contains("#nohelm"); var flags = path;
             // CP055: #jawmaxNN - the jaw sequence opens to NN degrees (default 9, speech); 16 = the wide 100 % test
             float jawMax = 9f; foreach (var f in path.Split('#').Skip(1)) if (f.StartsWith("jawmax") && float.TryParse(f.Substring(6), out var jm)) jawMax = jm;
             path = path.Split('#')[0];
@@ -35,7 +35,12 @@ public static class U09BorinClips
             var an = go.GetComponentInChildren<Animator>(); an.applyRootMotion = false; an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             var outfit = go.GetComponent<DungeonSovereign.Characters.ModularOutfit>();
             if (noHelm && outfit) outfit.SetSlot(DungeonSovereign.Characters.EquipmentSlot.Head, false);
+            // CP056: #nohair hides the separate hair mesh (SK_*_HAIR) - proof that the hair is its own geometry
+            if (flags.Contains("#nohair")) foreach (var hr in go.GetComponentsInChildren<Renderer>(true).Where(x => x.name.Contains("_HAIR"))) hr.enabled = false;
             await Task.Delay(1200);
+            if (flags.Contains("#hairtint"))     // the hair renderer in plain red (own material, after the presentation components ran)
+                foreach (var hr in go.GetComponentsInChildren<Renderer>(true).Where(x => x.name.Contains("_HAIR")))
+                { var m = new Material(hr.sharedMaterial); m.SetTexture("_BaseMap", null); m.SetColor("_BaseColor", new Color(0.85f, 0.2f, 0.15f)); hr.sharedMaterial = m; }
             go.transform.position = Vector3.zero; go.transform.rotation = Quaternion.identity;
             var head = an.GetBoneTransform(HumanBodyBones.Head);
             var jaw = an.GetBoneTransform(HumanBodyBones.Jaw) ?? go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "mixamorig:Jaw");   // CP049: CF avatar keeps Jaw unmapped (Alda)

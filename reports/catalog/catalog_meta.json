@@ -484,6 +484,18 @@
    "video": ""
   },
   {
+   "id": "ALDA-RECON-v1_1",
+   "name": "Alda · kandydat RECON v1.1",
+   "category": "Bohater MMORPG",
+   "function": "Healer · Kapłanka",
+   "status": "ART REVIEW REQUIRED",
+   "version": "RECON v1.1 (CP056)",
+   "registry": "ART_REVIEW_REQUIRED",
+   "desc": "v1 + ciepła gradacja tylko skóry głowy i szyi (T_ALDA_BaseColor_v1_1, osobny materiał), HandGrip zaciska dłonie na różdżce (prawdziwe kości palców), ArmClearance odsuwa nisko opuszczoną prawą rękę od torby (różdżka już nie w torbie; ataki bez zmian). Nie w grze.",
+   "issues": "Łaty po warkoczach przy kołnierzu nadal widoczne; postawa bez zmian; strój jedną siatką.",
+   "video": ""
+  },
+  {
    "id": "KESH-RECON-v1",
    "name": "Kesh · kandydat RECON v1",
    "category": "Bohater MMORPG",
@@ -493,6 +505,18 @@
    "registry": "ART_REVIEW_REQUIRED",
    "desc": "Izolowany kandydat Claude: twarz U09, gałki oczne, powieki, szczęka; dwa sztylety w pięściach. Nie w grze (w grze HERO-ROGUE).",
    "issues": "Jasna smuga pod prawym okiem; włosy zrośnięte z kapturem; strój jedną siatką.",
+   "video": ""
+  },
+  {
+   "id": "KESH-RECON-v1_1",
+   "name": "Kesh · kandydat RECON v1.1",
+   "category": "Bohater MMORPG",
+   "function": "Rogue · Łotrzyk",
+   "status": "ART REVIEW REQUIRED",
+   "version": "RECON v1.1 (CP056)",
+   "registry": "ART_REVIEW_REQUIRED",
+   "desc": "v1 + normalne policzka z powierzchni sprzed zabiegu i podział 80 długich krawędzi przy oczodole (smuga pod okiem usunięta, odchylenie cieniowania p95 12,3° → 2,2°); włosy rozdzielone od kaptura po barwie albedo → osobna siatka SK_KESH_HAIR (skóra głowy pod spodem, bez dziur); sztylety sprawdzone w prawdziwych klipach łotrzyka. Nie w grze.",
+   "issues": "Delikatny namalowany cień pod wewnętrznym kącikiem prawego oka; kilka pasm przy policzku zostało w ciele (szara klasa); dalej strój jedną siatką.",
    "video": ""
   },
   {
@@ -926,6 +950,40 @@
       ],
       "equipment_prefabs": []
      }
+    },
+    {
+     "asset_id": "ALDA-RECON-v1_1",
+     "prefab": "Prefabs/Reconstruction/PF_U09_ALDA_RECON_v1_1.prefab",
+     "guid": "3586f8ea9565b5e4eb883f4ce88471a8",
+     "status": "ART_REVIEW_REQUIRED",
+     "owner": "CLAUDE",
+     "version": "RECON v1.1 (CP056)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "v1 + ciepła gradacja tylko skóry głowy i szyi (T_ALDA_BaseColor_v1_1, osobny materiał), HandGrip zaciska dłonie na różdżce (prawdziwe kości palców), ArmClearanc",
+     "auto": {
+      "exists": true,
+      "guid": "3586f8ea9565b5e4eb883f4ce88471a8",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Reconstruction/Alda/SK_ALDA_RECON_v1_1.fbx",
+       "Art/Characters/Heroes/HERO-HEALER/SK_HERO_HEALER_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+      "materials": [
+       "Art/Reconstruction/Alda/M_ALDA_SKIN_v1_1.mat",
+       "Art/Reconstruction/Alda/M_ALDA_EYE.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-HEALER/T_HERO_HEALER_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-HEALER/T_HERO_HEALER_Normal.png",
+       "Art/Reconstruction/Alda/T_ALDA_BaseColor_v1_1.png",
+       "Art/Reconstruction/Alda/T_ALDA_EYE_Iris.png"
+      ],
+      "equipment_prefabs": []
+     }
     }
    ],
    "superseded": [
@@ -1024,6 +1082,40 @@
       "materials": [
        "Art/Reconstruction/Kesh/M_KESH_EYE.mat",
        "Art/Reconstruction/Kesh/M_KESH_SKIN.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-ROGUE/T_HERO_ROGUE_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-ROGUE/T_HERO_ROGUE_Normal.png",
+       "Art/Reconstruction/Kesh/T_KESH_BaseColor.png",
+       "Art/Reconstruction/Kesh/T_KESH_EYE_Iris.png"
+      ],
+      "equipment_prefabs": []
+     }
+    },
+    {
+     "asset_id": "KESH-RECON-v1_1",
+     "prefab": "Prefabs/Reconstruction/PF_U09_KESH_RECON_v1_1.prefab",
+     "guid": "1b22caa7bd28ddf4e8ac4f923f8ad00c",
+     "status": "ART_REVIEW_REQUIRED",
+     "owner": "CLAUDE",
+     "version": "RECON v1.1 (CP056)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "v1 + normalne policzka z powierzchni sprzed zabiegu i podział 80 długich krawędzi przy oczodole (smuga pod okiem usunięta, odchylenie cieniowania p95 12,3° → 2,",
+     "auto": {
+      "exists": true,
+      "guid": "1b22caa7bd28ddf4e8ac4f923f8ad00c",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Reconstruction/Kesh/SK_KESH_RECON_v1_1.fbx",
+       "Art/Characters/Heroes/HERO-ROGUE/SK_HERO_ROGUE_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+      "materials": [
+       "Art/Reconstruction/Kesh/M_KESH_SKIN.mat",
+       "Art/Reconstruction/Kesh/M_KESH_EYE.mat"
       ],
       "textures": [
        "Art/Characters/Heroes/HERO-ROGUE/T_HERO_ROGUE_MetallicSmoothness.png",

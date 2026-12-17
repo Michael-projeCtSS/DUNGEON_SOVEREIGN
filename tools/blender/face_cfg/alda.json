@@ -65,5 +65,21 @@
  "hair_albedo_out": ".local/alda/tex/T_HERO_HEALER_BaseColor.png",
  "fbx_out": ".local/alda/r1/SK_ALDA_RECON_v1.fbx",
  "fbx_scale": "FBX_SCALE_ALL",
- "_paths": "fbx_out / hair_albedo_out are relative to the repository root"
+ "_paths": "fbx_out / hair_albedo_out are relative to the repository root",
+ "skin_warm": {
+  "_doc": "CP056 u09_hero_skin_warm.py: warm grade of the head/neck skin texels (lilac under cool light)",
+  "zmin": 1.47,
+  "h_max": 0.095,
+  "h_wrap": 0.95,
+  "s_min": 0.03,
+  "s_max": 0.48,
+  "v_min": 0.15,
+  "feather": 4,
+  "gain": [
+   1.05,
+   1.0,
+   0.9
+  ],
+  "sat_gain": 1.1
+ }
 }

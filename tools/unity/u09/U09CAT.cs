@@ -9,8 +9,8 @@ public static class U09CAT {
     {"HERO-HEALER", "Heroes/PF_U09_HERO_HEALER"}, {"HERO-HUNTER", "Heroes/PF_U09_HERO_HUNTER"}, {"HERO-MAGE", "Heroes/PF_U09_HERO_MAGE"}, {"HERO-ROGUE", "Heroes/PF_U09_HERO_ROGUE"},
     {"DSM", "Unique/PF_U09_DSM_Armed"}, {"DS-V4", "Unique/PF_U09_DeathSovereign_v4_Anim"},
     // CP051: isolated reconstruction candidates (Claude, local) - full path under Assets/DungeonSovereign/
-    {"BORIN-RECON-v3", "@Prefabs/Reconstruction/PF_U09_BORIN_RECON_v3"}, {"BORIN-RECON-v3_1", "@Prefabs/Reconstruction/PF_U09_BORIN_RECON_v3_1"}, {"ALDA-RECON-v1", "@Prefabs/Reconstruction/PF_U09_ALDA_RECON_v1"},
-    {"KESH-RECON-v1", "@Prefabs/Reconstruction/PF_U09_KESH_RECON_v1"},
+    {"BORIN-RECON-v3", "@Prefabs/Reconstruction/PF_U09_BORIN_RECON_v3"}, {"BORIN-RECON-v3_1", "@Prefabs/Reconstruction/PF_U09_BORIN_RECON_v3_1"}, {"ALDA-RECON-v1", "@Prefabs/Reconstruction/PF_U09_ALDA_RECON_v1"}, {"ALDA-RECON-v1_1", "@Prefabs/Reconstruction/PF_U09_ALDA_RECON_v1_1"},
+    {"KESH-RECON-v1", "@Prefabs/Reconstruction/PF_U09_KESH_RECON_v1"}, {"KESH-RECON-v1_1", "@Prefabs/Reconstruction/PF_U09_KESH_RECON_v1_1"},
     {"SYLWEN-RECON-v1", "@Prefabs/Reconstruction/PF_U09_SYLWEN_RECON_v1"}, {"ILMAR-STAFF-v1", "@Prefabs/Reconstruction/PF_U09_ILMAR_STAFF_v1"},
     {"LDR-BULLKIN", "Leaders/PF_U09_LDR_BULLKIN"}, {"LDR-DWARF", "Leaders/PF_U09_LDR_DWARF"}, {"LDR-GNOME", "Leaders/PF_U09_LDR_GNOME"}, {"LDR-GOBLIN", "Leaders/PF_U09_LDR_GOBLIN"},
     {"LDR-HELF", "Leaders/PF_U09_LDR_HELF"}, {"LDR-HUMAN", "Leaders/PF_U09_LDR_HUMAN"}, {"LDR-OGRE", "Leaders/PF_U09_LDR_OGRE"}, {"LDR-ORC", "Leaders/PF_U09_LDR_ORC"},
