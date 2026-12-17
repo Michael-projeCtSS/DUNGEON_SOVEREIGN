@@ -2159,5 +2159,12 @@
   "title": "CP050 · Kesh – idle (MP4)",
   "note": "[Claude] kontroler gry, 20 fps",
   "cp": "CP050"
+ },
+ {
+  "file": "reports/U09/review/cp051/CP051_CANON_REGISTRY.jpg",
+  "cat": "gameplay",
+  "title": "CP051 · Rejestr kanoniczny – model w grze i kandydat",
+  "note": "[Claude] rendery Unity katalogu",
+  "cp": "CP051"
  }
 ]

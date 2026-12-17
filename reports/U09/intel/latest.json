@@ -1,77 +1,58 @@
 {
- "checkpoint": "CP050",
- "previous": "CP049",
- "date": "2026-12-16",
- "title": "Kesh RECON v1: prawdziwe oczy, powieki z mrugnięciem, szczęka; dwa sztylety sprawdzone w dłoniach",
- "goal": "U09-CP050 (GD REV.3, krok 4): przebudować Kesha na izolowanej kopii tym samym narzędziem co Aldę – twarz U09 zostaje, dochodzą gałki oczne, powieki i szczęka – oraz sprawdzić chwyt obu sztyletów.",
+ "checkpoint": "CP051",
+ "previous": "CP050",
+ "date": "2026-12-17",
+ "title": "Rejestr kanoniczny postaci, bramka przed pracą i pierwsza partia Legacy Purge",
+ "goal": "U09-CP051 (OPERATION CHARACTER FACTORY CONSOLIDATION): jeden model produkcyjny na postać, obowiązkowa bramka przed pracą dla Claude'a i Codexa, galeria bez historycznych wersji oraz fizyczne usunięcie pierwszej partii przestarzałych modeli.",
  "highlights": [
-  "[Claude] Twarz U09 Kesha zachowana; namalowane oczy zastąpione gałkami ocznymi, powieki z kształtem Blink 0–100 %, spojrzenie w czterech kierunkach; wąskie oczy jak w oryginale",
-  "[Claude] Kość szczęki (Jaw) z wagami podbródka – usta otwierają się",
-  "[Claude] Dwa sztylety DAGGER_NIGHTGLASS (F6) w zamkniętych pięściach, ostrza do przodu – chwyt poprawny w obu dłoniach",
-  "[Claude] Narzędzie odporne na grzywkę przed okiem i szew UV przy kąciku; jeden builder Unity dla Aldy, Kesha, Sylwen i Ilmara"
+  "[Claude] Rejestr kanoniczny 7 postaci (5 bohaterów, Król Śmierci, Pan Kości): dokładnie jeden model W GRZE, kandydaci i wersje zastąpione – w istniejącym katalogu, bez nowej bazy danych",
+  "[Claude] Bramka przed pracą (canon.py gate/reserve) w skillach Claude'a i Codexa: GUID, stan Character Factory, rezerwacje",
+  "[Claude] Biblioteka Mr. Mak: główna siatka tylko W GRZE / KANDYDAT / CZEKA NA ACCEPT_ART; legacy zwinięte w archiwum",
+  "[Claude] Legacy Purge partia A: usunięto TANK-B-MOD, duplikaty U08 i nieużywanego strażnika U08 z dwiema scenami laboratoryjnymi (38 plików, 51,4 MB) po audycie zależności i zweryfikowanej kopii"
  ],
  "done": [
-  "[Claude] u09_borin_face.py: cięcie oka tylko w warstwie skóry, dopasowanie UV powiek na jednej wyspie UV, opcjonalne zagęszczenie próbkowania, skala eksportu FBX dla rigów SmartRig; face_cfg/kesh.json (pomiar głębi promieniami), u09_kesh_v1_build.sh",
-  "[Claude] U09AldaRecon: Import/Build dla dowolnego bohatera SmartRig (ALDA/KESH/SYLWEN/ILMAR)",
-  "[Claude] U09CharStudio: kadr oczu z prawdziwych kości oczu, ujęcia lewej dłoni i chwytu z bliska; alda_boards.py dla dowolnego bohatera",
-  "[Claude] Rejestr Visual Gold Standard i audyt źródeł: Kesh RECON v1 = TECH_PASS · ART_REVIEW_REQUIRED"
+  "[Claude] Sprawdzono rzeczywisty stan repozytoriów: main e363598; Codex codex/u09-cf-cp005 HEAD 2b91363 + niezacommitowany CF-CP005 (animacje chodu drużyny, prefab podróżny HEALER, skrypty przeglądu); Grok audio/factory-001 b9605b5. Nowszych modeli pięciu bohaterów ani krasnoluda w klonie Codexa nie ma; są bazy ork/troll CF09 i próba maga Meridian (CF-CP002)",
+  "[Claude] tools/production/canon.py (build/check/gate/reserve) + sekcja characters w catalog_meta.json; check 0 ERROR",
+  "[Claude] Audyt zależności przez AssetDatabase (tools/report/dep_audit.py + U09DepClosure): świat, Resources, Data, literały kodu, dynamiczne klucze prefabów ArchitectPrefabs/PartyRunner → docs/production/LEGACY_PURGE_AUDIT.json",
+  "[Claude] U09PurgePlan (tylko zależności wyłączne), tools/ops/legacy_archive.py (kopia z .meta, SHA-256, powód, następca, RESTORE.md, verify przed usunięciem), tools/ops/guid_check.py (brakujące referencje względem linii bazowej)",
+  "[Claude] Rendery katalogu Unity kandydatów Borin v3, Alda v1, Kesh v1 i DS v4 w tym samym studiu co modele w grze; wysokości zgodne z modelami w grze",
+  "[Claude] Test modularnego tanka sprawdza teraz wzorzec C z gry (B-MOD zarchiwizowany)"
  ],
  "new_media": [
-  "KESH_BEFORE_AFTER_FACE – twarz, oczy, profil, 3/4 (Unity)",
-  "KESH_BLINK_GAZE – powieki 0–100 %, spojrzenie, szczęka",
-  "KESH_DAGGER_DIAG – oba sztylety w dłoniach",
-  "KESH_SILHOUETTE – przód, bok, tył, kamera RTS",
-  "KESH_HEAD_TURN, KESH_BLINK, KESH_JAW, KESH_IDLE – plansza i MP4 1×"
+  "CP051_CANON_REGISTRY – model w grze obok kandydata dla każdej postaci (Unity)"
  ],
  "fixed": [
-  "Kesh (kandydat): namalowane oczy → gałki oczne z powiekami; brak szczęki → kość Jaw"
+  "Galeria nie pokazuje już historycznych wersji tego samego krasnoluda jako bieżących modeli",
+  "Ryzyko pracy na starym modelu: bramka canon.py gate wskazuje model w grze, GUID i aktywną pracę Codexa przed edycją"
  ],
  "temporary": [
-  "Kesh RECON v1 to izolowany kandydat – w grze nadal PF_U09_HERO_ROGUE do decyzji właściciela (ART-004)",
-  "Awatar CF zachowany (jak u Aldy): oczy i szczęka sterowane kośćmi"
+  "Kandydaci RECON nadal izolowani – w grze modele CF do decyzji właściciela (ART-004)",
+  "DS v1–v3 i bazy U03 spoza świata zostają do decyzji o bossie i integracji baz ras (powody w docs/production/LEGACY_PURGE.md)"
  ],
  "new_problems": [
-  "Jasna pionowa smuga na prawym policzku pod okiem kandydata – do diagnozy (geometria/normalne po przebudowie okolic oka)",
-  "Włosy Kesha nie są osobną siatką: czarne włosy i czarny kaptur mają ten sam kolor w teksturze, wydzielenie wymaga ręcznej selekcji",
-  "Kaptur, chusta i pancerz to nadal jedna siatka CF; lewe ostrze blisko uda w idle"
+  "Niezgodność tożsamości: HERO-MAGE (Ilmar w grze) to jasnowłosa elfka, a dane gry opisują Ilmara jako człowieka (zgłoszone też przez Codexa w CF-CP002) – decyzja właściciela",
+  "Rodzina Death Sovereign v1–v3 blokuje test regresji WeaponGrip (używa v2) – przeniesienie testu na model docelowy razem z decyzją DSM/v4"
  ],
  "regressions": [],
  "owner_decisions": [
-  "Do oceny (ART REVIEW REQUIRED): Kesh RECON v1 i Alda RECON v1 zamiast obecnych modeli. Otwarte z CP048: Borin v3, włosy A/B, hełm A/B/C; z CP047: wzorce Gold Standard i ryzyko IP (Król Śmierci, troll)."
+  "Ilmar: zachować model elfki (zmiana opisu w danych) czy nowy model maga-człowieka – decyzja właściciela; do tego czasu rekonstrukcja twarzy na modelu z gry",
+  "Do oceny bez zmian: Borin v3 (włosy A/B, hełm A/B/C), Alda v1, Kesh v1, Król Śmierci DSM vs DS v4, Pan Kości"
  ],
  "next": [
-  "[Claude] Sylwen (łuk, kołczan, sekwencja strzału) i Ilmar (laska w dłoni zamiast na plecach) – to samo narzędzie twarzy",
-  "[Claude] Diagnoza smugi na policzku Kesha; ocieplenie skóry Aldy",
-  "[Claude] Test portretów na prawdziwych modelach (5/20/40) i nagranie 1×"
+  "[Claude] CP052: kolejne partie Legacy Purge (kandydaci lokalni Borin v1/v2, sceny lab bez zależności)",
+  "[Claude] CP053 Sylwen RECON v1 (twarz, łuk z katalogu Meshy, kołczan, sekwencja strzału 1×)",
+  "[Claude] CP054 Ilmar RECON v1 (twarz, włosy, laska w dłoni)"
  ],
- "cost_note": "CP050 ≈ 13,15 PLN (3550,32 − 3537,17; ESTIMATE, hipotetyczna wartość tokenów wg cennika API); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (saldo 270); wartość kumulatywna projektu 3550,32 PLN",
+ "cost_note": "CP051 ≈ 37,32 PLN (3587,64 − 3550,32; ESTIMATE, hipotetyczna wartość tokenów wg cennika API); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (ostatnie saldo 270, bez wydatków); wartość kumulatywna projektu 3587,64 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "test-unity PASS: kompilacja, EditMode 193/193, PlayMode 7/7, konsola 0. Kandydat poza światem gry.",
+ "tests_note": "test-unity PASS: kompilacja, EditMode 193/193, PlayMode 7/7, konsola 0; guid_check: 0 nowych brakujących referencji po partii A; canon check 0 ERROR.",
  "gameplay": [
   {
-   "title": "[Claude] Kesh: twarz PRZED / PO",
-   "status": "ART REVIEW REQUIRED",
-   "desc": "Unity URP, to samo studio i kamera. Twarz U09 zachowana; gałki oczne i powieki zamiast namalowanych oczu. Izolowany kandydat PF_U09_KESH_RECON_v1.",
-   "images": [
-    "reports/U09/review/cp050/KESH_BEFORE_AFTER_FACE.jpg"
-   ]
-  },
-  {
-   "title": "[Claude] Powieki, spojrzenie, szczęka",
+   "title": "[Claude] Rejestr kanoniczny: model w grze i kandydat",
    "status": "TECHNICAL PASS",
-   "desc": "Blink 0/25/50/75/100 %, cztery kierunki spojrzenia, szczęka 12°; filmy 1× przed/po.",
+   "desc": "Dla każdej postaci jeden model W GRZE (ACTIVE_PRODUCTION) i kandydat czekający na ACCEPT_ART. Rendery Unity w tym samym studiu.",
    "images": [
-    "reports/U09/review/cp050/KESH_BLINK_GAZE.jpg",
-    "reports/U09/review/cp050/KESH_HEAD_TURN.jpg"
-   ]
-  },
-  {
-   "title": "[Claude] Dwa sztylety w dłoniach",
-   "status": "TECHNICAL PASS",
-   "desc": "DAGGER_NIGHTGLASS w prawej i lewej pięści, ostrza do przodu; lewe ostrze blisko uda w idle.",
-   "images": [
-    "reports/U09/review/cp050/KESH_DAGGER_DIAG.jpg",
-    "reports/U09/review/cp050/KESH_SILHOUETTE.jpg"
+    "reports/U09/review/cp051/CP051_CANON_REGISTRY.jpg"
    ]
   }
  ],
@@ -127,19 +108,20 @@
  ],
  "branch": "main",
  "commits": [
-  "9ec4b3b"
+  "865bd77"
  ],
  "current_task": {
-  "title": "Rekonstrukcja postaci: Kesh v1, potem Sylwen i Ilmar",
-  "state": "ART REVIEW REQUIRED",
+  "title": "Character Factory Consolidation: rejestr + Legacy Purge, potem Sylwen i Ilmar",
+  "state": "IN PROGRESS",
   "nodes": [
+   "CHR-00",
    "CHR-01"
   ]
  },
  "status_tech": "TECHNICAL PASS",
  "status_art": "ART REVIEW REQUIRED",
  "changed": [
-  "Izolowany kandydat Kesh RECON v1 (lokalnie); narzędzia Blender/Unity; świat gry bez zmian wizualnych"
+  "Rejestr kanoniczny, bramka przed pracą, galeria Mr. Mak, partia A Legacy Purge (38 plików poza projektem, kopia DS_LEGACY_ARCHIVE/CP052-A)"
  ],
- "coordination": "Codex: pliki, FBX, prefaby i GUID Codexa nienaruszone (SK_HERO_ROGUE_Rig.fbx i tekstury HERO-ROGUE tylko odczyt); kandydat w Art/Reconstruction i Prefabs/Reconstruction (lokalnie, poza gitem)."
+ "coordination": "Codex: klon DS_CF_U09 nietknięty (niezacommitowany CF-CP005 zachowany). Usunięte pliki main z Art/Characters i Prefabs/Characters (ścieżki Codexa) dotyczą wyłącznie modeli zastąpionych i nieużywanych; kopia z GUID w DS_LEGACY_ARCHIVE/CP052-A; Codex otrzymuje bramkę w skillu ds-character-integration-gate."
 }

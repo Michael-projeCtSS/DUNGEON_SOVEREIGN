@@ -69,6 +69,13 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP051 · Rejestr kanoniczny + Legacy Purge A (Claude, 17.12.2026)
+- Rejestr: sekcja `characters` w `reports/catalog/catalog_meta.json`; `python tools/production/canon.py build|check|gate <CHAR> --agent CLA|COD|reserve`. Rezerwacje `docs/production/reservations.json` (SYLWEN, ILMAR = CLA).
+- Purge: `docs/production/LEGACY_PURGE.md` (metoda, partie, zablokowane z powodami). Partia CP052-A usunięta (38 plików, 51,4 MB), kopia `../DS_LEGACY_ARCHIVE/CP052-A` verify PASS, odzysk `python tools/ops/legacy_archive.py restore CP052-A`.
+- Nowe: `tools/report/dep_audit.py`, `tools/unity/u09/U09DepClosure.cs`, `U09PurgePlan.cs`, `tools/ops/legacy_archive.py`, `tools/ops/guid_check.py` (linia bazowa: 2 pliki URP Settings z brakami sprzed partii).
+- Otwarte: niezgodność tożsamości Ilmara (model elfki vs człowiek w danych).
+- Testy: 193/193, 7/7. Commit 865bd77.
+
 ## CP050 · Kesh RECON v1 (Claude, 16.12.2026)
 - Kandydat `Prefabs/Reconstruction/PF_U09_KESH_RECON_v1.prefab` (lokalny, gitignore; GUID 96271dc6458e88741811330b84570c02). Odbudowa: `sh tools/blender/u09_kesh_v1_build.sh` → Unity `U09AldaRecon.Import("KESH")` + `U09AldaRecon.Build("original","KESH")`.
 - Nowe opcje cfg twarzy: `region_skin_only` (grzywka przed okiem), `lid_uv_island`, `lid_uv_scale` (szew UV przy kąciku), `fbx_scale` (FBX_SCALE_ALL dla SmartRig). Głębię oka mierzyć promieniem (powierzchnia y przy oku + 1,07·rad).
