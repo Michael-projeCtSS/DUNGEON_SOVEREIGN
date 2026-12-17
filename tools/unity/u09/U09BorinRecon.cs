@@ -185,6 +185,9 @@ public static class U09BorinRecon
             log.Add($"outfit body -> {newBody.name} ({newBody.sharedMesh.subMeshCount} submeshes) order [{string.Join(",", names)}]");
         }
         var an = go.GetComponent<Animator>(); an.avatar = avatar;
+        // CP057: v3_1 keeps 2 rings of covered skin along the plate borders (visible holes -78 %, U09ModHoles); v3 unchanged
+        var mo = go.GetComponentInChildren<DungeonSovereign.Characters.ModularOutfit>(true);
+        if (mo && v != "v3") { mo.borderRings = 2; log.Add("ModularOutfit borderRings 2"); }
         var saved = PrefabUtility.SaveAsPrefabAsset(go, Out);
         Object.DestroyImmediate(go);
         return string.Join("\n", log) + "\nsaved " + Out + " guid " + AssetDatabase.AssetPathToGUID(Out);

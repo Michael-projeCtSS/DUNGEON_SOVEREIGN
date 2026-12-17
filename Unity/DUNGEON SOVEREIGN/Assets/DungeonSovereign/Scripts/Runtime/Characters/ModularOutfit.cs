@@ -37,12 +37,16 @@ namespace DungeonSovereign.Characters
         [Tooltip("Material of the visible body (all body submeshes share it). Empty: the first body material.")]
         public Material bodyMaterial;
         public List<Piece> pieces = new();
+        [Tooltip("U09-CP057: rings of triangles of a hidden (covered) body region kept along its border with the visible body, " +
+                 "so no gap opens under the edge of a plate. 0 = hide whole covered submeshes (CP024 behaviour).")]
+        [Range(0, 4)] public int borderRings = 0;
 
         public event Action<ModularOutfit> Changed;
 
         Mesh _source, _instance;
         int[][][] _sourceTriangles;          // [submesh][lod] → triangles (Unity Mesh LOD, CP026)
         int _lods = 1;
+        int[] _weld;                         // source vertex → position-welded id (CP057 border rings; UV seams split vertices)
 
         void Awake() => Apply();
 
@@ -97,6 +101,48 @@ namespace DungeonSovereign.Characters
             var set = new HashSet<string>(ids);
             foreach (var p in pieces) p.equipped = set.Contains(p.id);
             Apply();
+        }
+
+        /// <summary>Position-welded vertex ids (1e-4 m grid): split UV seams count as one vertex.</summary>
+        public static int[] WeldByPosition(Vector3[] v)
+        {
+            var map = new Dictionary<Vector3Int, int>(v.Length); var w = new int[v.Length];
+            for (int i = 0; i < v.Length; i++)
+            {
+                var k = Vector3Int.RoundToInt(v[i] * 10000f);
+                if (!map.TryGetValue(k, out var id)) { id = map.Count; map[k] = id; }
+                w[i] = id;
+            }
+            return w;
+        }
+
+        /// <summary>CP057: appends to <paramref name="tris"/> (visible triangles of one LOD from <paramref name="start"/>)
+        /// the triangles of hidden submeshes within <see cref="borderRings"/> rings of the visible ones.</summary>
+        void AddBorderRings(List<int> tris, int start, int lod, List<int> visible)
+        {
+            var reached = new HashSet<int>();
+            for (int i = start; i < tris.Count; i++) reached.Add(_weld[tris[i]]);
+            var hiddenTris = new List<int[]>();
+            for (int s = 0; s < _sourceTriangles.Length; s++) if (!visible.Contains(s)) hiddenTris.Add(_sourceTriangles[s][lod]);
+            var taken = new HashSet<long>();
+            for (int ring = 0; ring < borderRings; ring++)
+            {
+                var add = new List<int>();
+                for (int h = 0; h < hiddenTris.Count; h++)
+                {
+                    var t = hiddenTris[h];
+                    for (int i = 0; i + 2 < t.Length; i += 3)
+                    {
+                        long id = ((long)h << 32) | (uint)i;
+                        if (taken.Contains(id)) continue;
+                        if (reached.Contains(_weld[t[i]]) || reached.Contains(_weld[t[i + 1]]) || reached.Contains(_weld[t[i + 2]]))
+                        { taken.Add(id); add.Add(t[i]); add.Add(t[i + 1]); add.Add(t[i + 2]); }
+                    }
+                }
+                if (add.Count == 0) break;
+                foreach (var v in add) reached.Add(_weld[v]);
+                tris.AddRange(add);
+            }
         }
 
         /// <summary>Body submeshes visible for the given pieces: every submesh not covered by a worn piece.</summary>
@@ -155,10 +201,13 @@ namespace DungeonSovereign.Characters
             var visible = VisibleSubmeshes(_sourceTriangles.Length, pieces);
             var tris = new List<int>();
             var ranges = new MeshLodRange[_lods];
+            if (borderRings > 0 && _weld == null) _weld = WeldByPosition(_source.vertices);
             for (int l = 0; l < _lods; l++)
             {
                 int start = tris.Count;
                 foreach (var s in visible) tris.AddRange(_sourceTriangles[s][l]);
+                if (borderRings > 0 && visible.Count < _sourceTriangles.Length)
+                    AddBorderRings(tris, start, l, visible);
                 ranges[l] = new MeshLodRange((uint)start, (uint)(tris.Count - start));
             }
             _instance.subMeshCount = 1;
