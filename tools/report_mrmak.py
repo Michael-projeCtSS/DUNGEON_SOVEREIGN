@@ -340,37 +340,63 @@ def build_overview(S, intel, ctx):
         state += f'<div class="box"><h3 style="margin-top:0">{esc(grp)}</h3>{rows}</div>'
     risks = [r for r in intel.get('risks') or [] if r.get('priority') == 'P0' and r.get('status') not in ('zamknięte', 'closed')]
     probs = [f'{r.get("desc")} — {r.get("mitigation")}' for r in risks] + list(latest.get('new_problems') or [])
-    # visual library
-    cats = [c for c in CAT_ORDER if any(i['category'] == c for i in items)]
+    # visual library (CP051: canonical registry - main grid = in game, candidates and models awaiting an art decision;
+    # legacy / archive / purge candidates only in a collapsed archive block, never as the source of current production)
+    MAIN = ('ACTIVE_PRODUCTION', 'CURRENT_CANDIDATE', 'ART_REVIEW_REQUIRED')
+    RLBL = {'ACTIVE_PRODUCTION': 'W GRZE', 'CURRENT_CANDIDATE': 'KANDYDAT', 'ART_REVIEW_REQUIRED': 'CZEKA NA ACCEPT_ART',
+            'LEGACY_REFERENCE_ONLY': 'LEGACY · tylko referencja', 'ARCHIVE_ONLY': 'ARCHIWUM', 'PURGE_CANDIDATE': 'DO USUNIĘCIA'}
+    def reg(it):
+        return it.get('registry') or ('LEGACY_REFERENCE_ONLY' if it['status'] == 'LEGACY' else 'CURRENT_CANDIDATE')
+    main_items = [i for i in items if reg(i) in MAIN]
+    arch_items = [i for i in items if reg(i) not in MAIN]
+    cats = [c for c in CAT_ORDER if any(i['category'] == c for i in main_items)]
     filt = ('<div class="filters" data-target="#lib"><button class="on" data-f="">Wszystkie</button>'
             + ''.join(f'<button data-f="{esc(c)}">{esc(c)}</button>' for c in cats)
-            + ''.join(f'<button data-f="{esc(s)}">{esc(s)}</button>' for s in ['WORK IN PROGRESS', 'ART REVIEW REQUIRED', 'PLACEHOLDER', 'LEGACY'] if s in counts) + '</div>')
-    cards, tmpl = [], []
+            + ''.join(f'<button data-f="{esc(RLBL[s])}">{esc(RLBL[s])}</button>' for s in MAIN if any(reg(i) == s for i in main_items)) + '</div>')
+    cards, tmpl, acards = [], [], []
     order = {c: i for i, c in enumerate(CAT_ORDER)}
-    srank = {'WORK IN PROGRESS': 0, 'ART REVIEW REQUIRED': 1, 'PLACEHOLDER': 2, 'LEGACY': 3}
-    for it in sorted(items, key=lambda x: (order.get(x['category'], 9), srank.get(x['status'], 2), x['id'])):
+    srank = {'ACTIVE_PRODUCTION': 0, 'ART_REVIEW_REQUIRED': 1, 'CURRENT_CANDIDATE': 2}
+    for it in sorted(items, key=lambda x: (order.get(x['category'], 9), srank.get(reg(x), 5), x['id'])):
         rid = it['id']
+        main = reg(it) in MAIN
         rd = ROOT / 'reports' / 'catalog' / 'renders' / rid
         views = {v: m.image(rd / f'{v}.png', maxw=900, name=f'{rid}_{v}.jpg', q=84) for v in ('front', 'q3', 'side', 'back') if (rd / f'{v}.png').is_file()}
-        thumb = m.image(rd / 'q3.png', maxw=480, name=f'{rid}_card.jpg', q=82) if (rd / 'q3.png').is_file() else None
+        thumb = m.image(rd / 'q3.png', maxw=480 if main else 240, name=f'{rid}_card.jpg', q=82) if (rd / 'q3.png').is_file() else None
         tk = tech.get(rid) or {}
         vid = video_block(m, it['video'], f'Film · {it["name"]}') if it.get('video') else ''
-        cards.append(f'<div class="card" data-cat="{esc(it["category"])}" data-st="{esc(it["status"])}">'
-                     + (f'<a class="im" data-item="{esc(rid)}"><img src="{thumb}" alt="{esc(it["name"])}" loading="lazy"></a>' if thumb else '')
-                     + f'<div class="bd" data-item="{esc(rid)}" style="cursor:pointer"><h4>{esc(it["name"])}</h4><div class="meta">{esc(it["category"])} · {esc(it["function"])} · {esc(it["version"])}</div>'
-                     f'<div style="margin-top:6px">{badge(it["status"])}</div><p>{esc(it["desc"])}</p>'
-                     + (f'<div class="iss">⚠ {esc(it["issues"])}</div>' if it.get('issues') else '') + '</div></div>')
+        card = (f'<div class="card" data-cat="{esc(it["category"])}" data-st="{esc(RLBL.get(reg(it), ""))}">'
+                + (f'<a class="im" data-item="{esc(rid)}"><img src="{thumb}" alt="{esc(it["name"])}" loading="lazy"></a>' if thumb else '')
+                + f'<div class="bd" data-item="{esc(rid)}" style="cursor:pointer"><h4>{esc(it["name"])}</h4><div class="meta">{esc(it["category"])} · {esc(it["function"])} · {esc(it["version"])}</div>'
+                f'<div style="margin-top:6px">{badge(RLBL.get(reg(it), reg(it)))} {badge(it["status"])}</div><p>{esc(it["desc"])}</p>'
+                + (f'<div class="iss">⚠ {esc(it["issues"])}</div>' if it.get('issues') else '') + '</div></div>')
+        (cards if main else acards).append(card)
         trows = ''.join(f'<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>' for k, v in [
-            ('ID', rid), ('Wysokość wizualna', f'{tk["height_visual_m"]} m' if 'height_visual_m' in tk else None), ('Trójkąty (widoczne)', tk.get('tris')),
+            ('ID', rid), ('Rejestr', RLBL.get(reg(it))), ('Wysokość wizualna', f'{tk["height_visual_m"]} m' if 'height_visual_m' in tk else None), ('Trójkąty (widoczne)', tk.get('tris')),
             ('Kości', tk.get('bones')), ('Materiały', tk.get('materials')), ('Części modularne', tk.get('modular_pieces') or None),
             ('Prefab', tk.get('prefab')), ('Poza renderu', tk.get('pose'))] if v not in (None, ''))
-        tmpl.append(f'<template id="it-{esc(rid)}"><h2>{esc(it["name"])} {badge(it["status"])}</h2><p class="muted">{esc(it["category"])} · {esc(it["function"])} · {esc(it["version"])}</p>'
+        tmpl.append(f'<template id="it-{esc(rid)}"><h2>{esc(it["name"])} {badge(RLBL.get(reg(it), ""))}</h2><p class="muted">{esc(it["category"])} · {esc(it["function"])} · {esc(it["version"])}</p>'
                     f'<div class="views">' + ''.join(f'<figure style="margin:0"><img class="zoom" data-group="v-{esc(rid)}" src="{v}" alt="{esc(it["name"])} · {n}"><figcaption class="small muted">{n}</figcaption></figure>'
                                                    for n, v in [('przód', views.get('front')), ('3/4', views.get('q3')), ('bok', views.get('side')), ('tył', views.get('back'))] if v)
                     + f'</div><p>{esc(it["desc"])}</p>' + (f'<p class="iss">⚠ {esc(it["issues"])}</p>' if it.get('issues') else '') + vid
                     + f'<table>{trows}</table></template>')
-    lib = (f'<p class="muted">Rzeczywiste rendery Unity (Play Mode, idle, to samo światło i kamera dla wszystkich). Kliknij kartę: przód, bok, tył, 3/4 i dane techniczne. '
-           f'{esc(meta.get("legacy_note") or "")} ACCEPT_ART nadaje wyłącznie właściciel.</p>{filt}<div class="grid" id="lib">{"".join(cards)}</div>{"".join(tmpl)}')
+    # canonical registry: one row per character (in game / candidate / in development / awaiting ACCEPT_ART)
+    rrows = ''
+    for c in meta.get('characters') or []:
+        a = c.get('active') or {}
+        cand = [x for x in c.get('candidates') or []]
+        dev = [x['asset_id'] for x in cand if x.get('owner', '').startswith('CLAUDE') or x.get('owner', '').startswith('CODEX')]
+        wait = [x['asset_id'] for x in cand if x.get('status') == 'ART_REVIEW_REQUIRED']
+        old = [f'{x["asset_id"]} ({RLBL.get(x.get("status"), x.get("status"))})' for x in c.get('superseded') or []]
+        rrows += (f'<tr><th>{esc(c["name"])}<div class="small muted">{esc(c.get("role", ""))}</div></th><td><b>{esc(a.get("asset_id", "—"))}</b><div class="small muted">{esc(a.get("prefab") or "")}</div></td>'
+                  f'<td>{esc(", ".join(x["asset_id"] for x in cand) or "—")}</td><td>{esc(", ".join(wait) or "—")}</td>'
+                  f'<td class="small muted">{esc("; ".join(old) or "—")}</td></tr>'
+                  + (f'<tr><td></td><td colspan="4" class="small">⚠ {esc(a.get("note"))}</td></tr>' if 'NIEZGODNO' in (a.get('note') or '') else ''))
+    regtab = (f'<h3>Rejestr kanoniczny postaci (jeden model produkcyjny na postać)</h3><table><tr><th>Postać</th><th>W grze</th><th>Kandydaci</th><th>Czeka na ACCEPT_ART</th><th>Zastąpione</th></tr>{rrows}</table>'
+              if rrows else '')
+    lib = (f'<p class="muted">Rzeczywiste rendery Unity (Play Mode, idle, to samo światło i kamera dla wszystkich). Główna biblioteka pokazuje tylko modele w grze, kandydatów i modele czekające na decyzję właściciela. '
+           f'Kliknij kartę: przód, bok, tył, 3/4 i dane techniczne. ACCEPT_ART nadaje wyłącznie właściciel.</p>{regtab}{filt}<div class="grid" id="lib">{"".join(cards)}</div>'
+           + (f'<details style="margin-top:14px"><summary>Archiwum modeli: legacy i zastąpione ({len(arch_items)}) – nie są źródłem bieżącej produkcji</summary><div class="grid">{"".join(acards)}</div></details>' if acards else '')
+           + "".join(tmpl))
     costs = ''
     if ctx.get('per_sprint'):
         mx = max(v for _, v in ctx['per_sprint']) or 1

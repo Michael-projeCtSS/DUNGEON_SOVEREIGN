@@ -11,7 +11,7 @@ namespace DungeonSovereign.Tests.EditMode
     /// while their piece is worn, the source mesh asset never modified, and the HERO-TANK-B pattern prefab.</summary>
     public class U09ModularOutfitTests
     {
-        const string TankPrefab = "Assets/DungeonSovereign/Prefabs/Characters/Heroes/PF_U09_HERO_TANK_B_MOD.prefab";
+        const string TankPrefab = "Assets/DungeonSovereign/Prefabs/Characters/Heroes/PF_U09_HERO_TANK_C_MOD.prefab"; // CP052: B-MOD archived (Legacy Purge), C-MOD is the modular pattern in the game
 
         // body with 4 submeshes: 0 = always visible, 1 = under the cuirass, 2/3 = under the left/right pauldron (1/2/3/4 quads)
         static Mesh BodyMesh()
@@ -125,7 +125,7 @@ namespace DungeonSovereign.Tests.EditMode
         public void TankPatternPrefabHasSeparatePiecesOnTheBodySkeleton()
         {
             var pf = AssetDatabase.LoadAssetAtPath<GameObject>(TankPrefab);
-            if (pf == null) Assert.Ignore("PF_U09_HERO_TANK_B_MOD is a local Meshy-derived asset (gitignored); not present in this checkout");
+            if (pf == null) Assert.Ignore("PF_U09_HERO_TANK_C_MOD is a local Meshy-derived asset (gitignored); not present in this checkout");
             var o = pf.GetComponent<ModularOutfit>();
             Assert.NotNull(o, "ModularOutfit");
             Assert.NotNull(o.body, "body renderer");
@@ -146,7 +146,7 @@ namespace DungeonSovereign.Tests.EditMode
                 if (p.renderer is SkinnedMeshRenderer smr)
                     Assert.IsTrue(smr.bones.All(b => b == null || bodyBones.Contains(b)), p.id + " skinned to the body skeleton");
             }
-            foreach (var id in new[] { "CUIRASS", "PAULDRON_L", "PAULDRON_R", "BRACER_L", "BRACER_R", "GAUNTLET_L", "GAUNTLET_R", "BELT_TASSETS" })
+            foreach (var id in new[] { "CUIRASS", "PAULDRON_L", "PAULDRON_R", "BRACER_L", "BRACER_R", "GAUNTLET_L", "GAUNTLET_R", "FAULD", "GREAVE_L", "GREAVE_R", "SABATON_L", "SABATON_R" }) // C pattern: FAULD = belt + tassets (B-MOD called it BELT_TASSETS)
                 Assert.NotNull(o.Find(id), id);
         }
     }

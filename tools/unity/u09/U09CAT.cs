@@ -5,9 +5,12 @@ using DungeonSovereign.Characters; using System.Threading.Tasks; using System.Gl
 public static class U09CAT {
   const string P = "Assets/DungeonSovereign/Prefabs/Characters/";
   static readonly string[,] List = {
-    {"HERO-TANK-C-MOD", "Heroes/PF_U09_HERO_TANK_C_MOD"}, {"HERO-TANK-B-MOD", "Heroes/PF_U09_HERO_TANK_B_MOD"}, {"HERO-TANK-B", "Heroes/PF_U09_HERO_TANK_B"}, {"HERO-TANK", "Heroes/PF_U09_HERO_TANK"},
+    {"HERO-TANK-C-MOD", "Heroes/PF_U09_HERO_TANK_C_MOD"}, {"HERO-TANK-B", "Heroes/PF_U09_HERO_TANK_B"}, {"HERO-TANK", "Heroes/PF_U09_HERO_TANK"},
     {"HERO-HEALER", "Heroes/PF_U09_HERO_HEALER"}, {"HERO-HUNTER", "Heroes/PF_U09_HERO_HUNTER"}, {"HERO-MAGE", "Heroes/PF_U09_HERO_MAGE"}, {"HERO-ROGUE", "Heroes/PF_U09_HERO_ROGUE"},
-    {"DSM", "Unique/PF_U09_DSM_Armed"},
+    {"DSM", "Unique/PF_U09_DSM_Armed"}, {"DS-V4", "Unique/PF_U09_DeathSovereign_v4_Anim"},
+    // CP051: isolated reconstruction candidates (Claude, local) - full path under Assets/DungeonSovereign/
+    {"BORIN-RECON-v3", "@Prefabs/Reconstruction/PF_U09_BORIN_RECON_v3"}, {"ALDA-RECON-v1", "@Prefabs/Reconstruction/PF_U09_ALDA_RECON_v1"},
+    {"KESH-RECON-v1", "@Prefabs/Reconstruction/PF_U09_KESH_RECON_v1"},
     {"LDR-BULLKIN", "Leaders/PF_U09_LDR_BULLKIN"}, {"LDR-DWARF", "Leaders/PF_U09_LDR_DWARF"}, {"LDR-GNOME", "Leaders/PF_U09_LDR_GNOME"}, {"LDR-GOBLIN", "Leaders/PF_U09_LDR_GOBLIN"},
     {"LDR-HELF", "Leaders/PF_U09_LDR_HELF"}, {"LDR-HUMAN", "Leaders/PF_U09_LDR_HUMAN"}, {"LDR-OGRE", "Leaders/PF_U09_LDR_OGRE"}, {"LDR-ORC", "Leaders/PF_U09_LDR_ORC"},
     {"LDR-TROLL", "Leaders/PF_U09_LDR_TROLL"}, {"LDR-UNDEAD", "Leaders/PF_U09_LDR_UNDEAD"}, {"LDR-WELF", "Leaders/PF_U09_LDR_WELF"}, {"LDR-WEREWOLF", "Leaders/PF_U09_LDR_WEREWOLF"},
@@ -37,7 +40,7 @@ public static class U09CAT {
     cam.gameObject.AddComponent<UniversalAdditionalCameraData>().antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
     var tech = new StringBuilder("{\n"); int done = 0; var log = new StringBuilder();
     for (int i = 0; i < List.GetLength(0); i++) {
-      string id = List[i, 0], path = P + List[i, 1] + ".prefab";
+      string id = List[i, 0], path = (List[i, 1].StartsWith("@") ? "Assets/DungeonSovereign/" + List[i, 1].Substring(1) : P + List[i, 1]) + ".prefab";
       if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains(id)) continue;
       var pf = AssetDatabase.LoadAssetAtPath<GameObject>(path); if (pf == null) { log.Append(id + ": MISSING; "); continue; }
       var g = Object.Instantiate(pf, Vector3.zero, Quaternion.identity);

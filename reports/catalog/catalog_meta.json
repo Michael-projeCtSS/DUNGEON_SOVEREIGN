@@ -12,18 +12,8 @@
    "version": "MOD C v2 (CP026)",
    "desc": "Pipeline GD CP024: czyste ciało bazowe (przeszywanica, spodnie, buty), osobno wygenerowane części – napierśnik, taszki, naramienniki, karwasze, rękawice, nagolenniki, trzewiki – oraz niezależne siatki brody i włosów. CP026: masa sylwetki B (tułów, szyja, ramiona, uda; zbroja ponownie dopasowana), matowy metal z polerowanymi krawędziami i brudem we wgłębieniach, ciało z 12 poziomami LOD pod ModularOutfit, atak młotem z góry wybrany pomiarem toru dłoni, bieg z tarczą. Tank drużyny w vertical slice.",
    "issues": "ART REVIEW REQUIRED: twarz B nie przeniesiona (decyzja właściciela); krawędź czepca przy uszach i szczelina bokobrodów – poprawki wg docs/HAIR_BEARD_FITTING_STANDARD.md; combo ataku unosi tarczę nad głowę; ok. 70 draw calli na postać (17 materiałów) – potrzebny atlas.",
-   "video": "reports/U09/review/cp026/CP026_TANK_C_STATES.mp4"
-  },
-  {
-   "id": "HERO-TANK-B-MOD",
-   "name": "Krasnoludzki obrońca (wzorzec modularny)",
-   "category": "Bohater MMORPG",
-   "function": "Tank · Warrior",
-   "status": "LEGACY",
-   "version": "MOD v1 (CP024)",
-   "desc": "Pierwszy bohater z osobnym ciałem i 15 wymiennymi częściami pancerza (ModularOutfit). Twarz i proporcje HERO-TANK-B.",
-   "issues": "Zastąpiony przez HERO-TANK-C-MOD (CP025): pancerz wycięty z modelu zrośniętego nie jest wzorcem produkcji (GD CP024).",
-   "video": "reports/U09/review/modular/CP024_MODULAR_TANK_B_states.mp4"
+   "video": "reports/U09/review/cp026/CP026_TANK_C_STATES.mp4",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "HERO-TANK-B",
@@ -34,7 +24,8 @@
    "version": "v1",
    "desc": "Źródło twarzy i stylu dla wersji modularnej. Pancerz zrośnięty z ciałem.",
    "issues": "Zastępowany przez HERO-TANK-B-MOD.",
-   "video": ""
+   "video": "",
+   "registry": "LEGACY_REFERENCE_ONLY"
   },
   {
    "id": "HERO-TANK",
@@ -45,7 +36,8 @@
    "version": "v1",
    "desc": "Pierwsza wersja tanka drużyny; GD wybrał wariant B.",
    "issues": "Zrośnięty hełm i pancerz.",
-   "video": ""
+   "video": "",
+   "registry": "LEGACY_REFERENCE_ONLY"
   },
   {
    "id": "HERO-HEALER",
@@ -56,7 +48,8 @@
    "version": "v1",
    "desc": "Bohaterka drużyny 5 (healer).",
    "issues": "Wyposażenie zrośnięte z ciałem – do przebudowy modularnej.",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "HERO-HUNTER",
@@ -67,7 +60,8 @@
    "version": "v1",
    "desc": "Bohater drużyny 5 (dystans).",
    "issues": "Rig bez palców; wyposażenie zrośnięte.",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "HERO-MAGE",
@@ -78,7 +72,8 @@
    "version": "v1",
    "desc": "Bohaterka drużyny 5 (czary).",
    "issues": "Szata usunięta – docelowo osobna siatka Cloth.",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "HERO-ROGUE",
@@ -89,7 +84,8 @@
    "version": "v1",
    "desc": "Bohaterka drużyny 5 (walka wręcz, lekka).",
    "issues": "Kaptur utracony w referencji; wyposażenie zrośnięte.",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "DSM",
@@ -100,7 +96,8 @@
    "version": "DSM v3",
    "desc": "Władca krypty, 3,00 m anatomicznie. Peleryna Cloth, miecz na WeaponGrip, intro na tronie.",
    "issues": "Sztywne wyposażenie (korona, naramienniki) nadal zrośnięte z ciałem.",
-   "video": "reports/U09/review/meshy/ds/DSM_throne_intro_PL.mp4"
+   "video": "reports/U09/review/meshy/ds/DSM_throne_intro_PL.mp4",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "LDR-BULLKIN",
@@ -111,7 +108,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Rogi liczone poza wzrostem.",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-DWARF",
@@ -122,7 +120,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Broda zrośnięta z twarzą (pęknięcie nosa w ruchu).",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-GNOME",
@@ -133,7 +132,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Korona/hełm zrośnięte z głową – docelowo osobna siatka.",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-GOBLIN",
@@ -144,7 +144,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Korona/hełm zrośnięte z głową – docelowo osobna siatka.",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-HELF",
@@ -155,7 +156,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Szata do rozdzielenia (Cloth).",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-HUMAN",
@@ -166,7 +168,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Korona/hełm zrośnięte z głową – docelowo osobna siatka.",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-OGRE",
@@ -177,7 +180,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Rig dwóch głów (MultiHeadRig).",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-ORC",
@@ -188,7 +192,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Sylwetka i emblemat do odróżnienia (IP).",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-TROLL",
@@ -199,7 +204,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Korona/hełm zrośnięte z głową – docelowo osobna siatka.",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-UNDEAD",
@@ -210,7 +216,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Szata do rozdzielenia (Cloth).",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-WELF",
@@ -221,7 +228,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Spódnica do rozdzielenia (Cloth).",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "LDR-WEREWOLF",
@@ -232,7 +240,8 @@
    "version": "v1",
    "desc": "Legendarny przywódca rasy z rigiem Humanoid.",
    "issues": "Korona/hełm zrośnięte z głową – docelowo osobna siatka.",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "CRYPT-002",
@@ -243,7 +252,8 @@
    "version": "v1",
    "desc": "Władca krypty (Crypt Lord) z rigiem Humanoid.",
    "issues": "Szata do rozdzielenia (Cloth).",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "CRYPT-003",
@@ -254,7 +264,8 @@
    "version": "v1",
    "desc": "Władca krypty (Crypt Lord) z rigiem Humanoid.",
    "issues": "",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "CRYPT-004",
@@ -265,7 +276,8 @@
    "version": "v1",
    "desc": "Władca krypty (Crypt Lord) z rigiem Humanoid.",
    "issues": "Szata do rozdzielenia (Cloth).",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "CRYPT-005",
@@ -276,7 +288,8 @@
    "version": "v1",
    "desc": "Władca krypty (Crypt Lord) z rigiem Humanoid.",
    "issues": "Rig bez palców.",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "CRYPT-006",
@@ -287,7 +300,8 @@
    "version": "v1",
    "desc": "Władca krypty (Crypt Lord) z rigiem Humanoid.",
    "issues": "",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "CRYPT-007",
@@ -298,7 +312,8 @@
    "version": "v1",
    "desc": "Władca krypty (Crypt Lord) z rigiem Humanoid.",
    "issues": "Brak charakterystycznej długiej szaty i własnej broni (GD).",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "CRE-ARMORED-ELITE",
@@ -309,7 +324,8 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "CRE-FROST-KNIGHT",
@@ -320,7 +336,8 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "CRE-GARGOYLE",
@@ -331,7 +348,8 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "Skrzydła bez kości (rig dwunożny) – potrzebny własny rig.",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "CRE-GHOUL",
@@ -342,7 +360,8 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "CRE-ICE-CONSTRUCT",
@@ -353,7 +372,8 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "Szkielet ludzki – docelowo własny rig stwora.",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "CRE-NECROMANCER",
@@ -364,7 +384,8 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "CRE-SKEL-ARCHER",
@@ -375,7 +396,8 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "CRE-SKEL-SWORD",
@@ -386,7 +408,8 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "CRE-STITCHED-BRUTE",
@@ -397,7 +420,8 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "",
-   "video": ""
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
   },
   {
    "id": "CRE-STONE-CONSTRUCT",
@@ -408,7 +432,8 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "Rig bez palców; proporcje konstruktu na szkielecie ludzkim.",
-   "video": ""
+   "video": "",
+   "registry": "CURRENT_CANDIDATE"
   },
   {
    "id": "CRE-UNDEAD-GUARD",
@@ -419,7 +444,1051 @@
    "version": "v1",
    "desc": "Przeciwnik lochu z rigiem i animacjami.",
    "issues": "",
+   "video": "",
+   "registry": "ACTIVE_PRODUCTION"
+  },
+  {
+   "id": "BORIN-RECON-v3",
+   "name": "Borin · kandydat RECON v3",
+   "category": "Bohater MMORPG",
+   "function": "Tank · Warrior (młot + tarcza)",
+   "status": "ART REVIEW REQUIRED",
+   "version": "RECON v3 (CP048)",
+   "registry": "ART_REVIEW_REQUIRED",
+   "desc": "Izolowany kandydat Claude: twarz TANK-B na ciele C, gałki oczne, powieki z mrugnięciem, kość szczęki, osobne włosy A/B, hełm A/B/C. Nie w grze (w grze HERO-TANK-C-MOD).",
+   "issues": "Drobne przerwy brody przy szerokiej szczęce; odłamki zębów w kącikach ust.",
+   "video": ""
+  },
+  {
+   "id": "ALDA-RECON-v1",
+   "name": "Alda · kandydat RECON v1",
+   "category": "Bohater MMORPG",
+   "function": "Healer · Kapłanka",
+   "status": "ART REVIEW REQUIRED",
+   "version": "RECON v1 (CP049)",
+   "registry": "ART_REVIEW_REQUIRED",
+   "desc": "Izolowany kandydat Claude: twarz U09 zachowana, gałki oczne, powieki, szczęka, warkocze jako osobna siatka. Nie w grze (w grze HERO-HEALER).",
+   "issues": "Chłodna skóra; ślady łat po warkoczach na szacie; różdżka w torbie w idle; strój jedną siatką.",
+   "video": ""
+  },
+  {
+   "id": "KESH-RECON-v1",
+   "name": "Kesh · kandydat RECON v1",
+   "category": "Bohater MMORPG",
+   "function": "Rogue · Łotrzyk",
+   "status": "ART REVIEW REQUIRED",
+   "version": "RECON v1 (CP050)",
+   "registry": "ART_REVIEW_REQUIRED",
+   "desc": "Izolowany kandydat Claude: twarz U09, gałki oczne, powieki, szczęka; dwa sztylety w pięściach. Nie w grze (w grze HERO-ROGUE).",
+   "issues": "Jasna smuga pod prawym okiem; włosy zrośnięte z kapturem; strój jedną siatką.",
+   "video": ""
+  },
+  {
+   "id": "DS-V4",
+   "name": "Death Sovereign v4 (kandydat bossa)",
+   "category": "Boss / władca",
+   "function": "Król Śmierci – kandydat",
+   "status": "ART REVIEW REQUIRED",
+   "version": "v4 + peleryna V4",
+   "registry": "ART_REVIEW_REQUIRED",
+   "desc": "Świecące oczy, peleryna V4, chwyt miecza ze szkieletu źródłowego. Decyzja właściciela: DSM (w grze) czy DS v4.",
+   "issues": "Przegląd podobieństwa IP (CP061) przed wyborem.",
    "video": ""
   }
- ]
+ ],
+ "registry_note": "CP051 · ONE CANONICAL PRODUCTION MODEL PER CHARACTER. Sekcja characters to rejestr kanoniczny: dokładnie jeden ACTIVE_PRODUCTION na postać (model faktycznie użyty w świecie U09), kandydaci, wersje zastąpione. Pola auto odświeża `python tools/production/canon.py build`; przed każdą pracą nad modelem: `canon.py gate <CHAR> --agent CLA|COD` + `canon.py reserve`. ACCEPT_ART nadaje wyłącznie właściciel (art: ACCEPT_ART tylko z decyzji).",
+ "registry_statuses": [
+  "ACTIVE_PRODUCTION",
+  "CURRENT_CANDIDATE",
+  "ART_REVIEW_REQUIRED",
+  "LEGACY_REFERENCE_ONLY",
+  "ARCHIVE_ONLY",
+  "PURGE_CANDIDATE"
+ ],
+ "characters": [
+  {
+   "character_id": "BORIN",
+   "name": "Borin",
+   "role": "Tank · Warrior (krasnolud, młot + tarcza)",
+   "active": {
+    "asset_id": "HERO-TANK-C-MOD",
+    "prefab": "Prefabs/Characters/Heroes/PF_U09_HERO_TANK_C_MOD.prefab",
+    "guid": "dce259e5355a40f41b5384536a0544e7",
+    "status": "ACTIVE_PRODUCTION",
+    "owner": "CODEX (CF) · integracja CLAUDE",
+    "version": "MOD C v2 (CP026)",
+    "tech": "TECH_PASS",
+    "art": "ART_REVIEW_REQUIRED",
+    "integration": "INTEGRATED",
+    "note": "18 rendererów, ModularOutfit; oczy namalowane, brak Jaw",
+    "auto": {
+     "exists": true,
+     "guid": "dce259e5355a40f41b5384536a0544e7",
+     "git_tracked": false,
+     "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+     "source_models": [
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/SK_HERO_TANK_C_MOD_Rig.fbx"
+     ],
+     "controller": "Animation/U09/AOC_U09_HeroTank_SS.overrideController",
+     "materials": [
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_SABATON.mat",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_FAULD.mat",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_CUIRASS.mat",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BEARD.mat",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BODY.mat",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BRACER.mat",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_GAUNTLET.mat",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_GREAVE.mat",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_PAULDRON.mat",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_HELM.mat",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_HAIR.mat"
+     ],
+     "textures": [
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BEARD_BaseColor.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_BaseColor.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_MetallicSmoothness.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_Normal.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_BaseColor.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_MetallicSmoothness.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_Normal.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_BaseColor.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_MetallicSmoothness.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_Normal.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_BaseColor.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_MetallicSmoothness.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_Normal.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_GAUNTLET_BaseColor.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_GAUNTLET_MetallicSmoothness.png",
+      "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_GAUNTLET_Normal.png"
+     ],
+     "equipment_prefabs": [
+      "Prefabs/Equipment/U09/PF_U09_ARM_KINGDOM_SHIELD.prefab",
+      "Prefabs/Equipment/U09/PF_U09_ARM_HAMMER.prefab"
+     ]
+    }
+   },
+   "candidates": [
+    {
+     "asset_id": "BORIN-RECON-v3",
+     "prefab": "Prefabs/Reconstruction/PF_U09_BORIN_RECON_v3.prefab",
+     "guid": "ba04a9aedf865c048a6c7b6698a02036",
+     "status": "ART_REVIEW_REQUIRED",
+     "owner": "CLAUDE",
+     "version": "RECON v3 (CP048)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "twarz TANK-B na ciele C, oczy/powieki/Jaw, włosy A/B, hełm A/B/C; lokalny",
+     "auto": {
+      "exists": true,
+      "guid": "ba04a9aedf865c048a6c7b6698a02036",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/SK_HERO_TANK_C_MOD_Rig.fbx",
+       "Art/Equipment/U09/ARM-KINGDOM_SHIELD/SM_ARM_KINGDOM_SHIELD.fbx",
+       "Art/Reconstruction/Borin/SK_BORIN_RECON_v3.fbx",
+       "Art/Equipment/U09/ARM-HAMMER/SM_ARM_HAMMER.fbx"
+      ],
+      "controller": "Animation/U09/AOC_U09_HeroTank_SS.overrideController",
+      "materials": [
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_PAULDRON.mat",
+       "Art/Equipment/U09/ARM-KINGDOM_SHIELD/M_ARM_KINGDOM_SHIELD.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_HELM.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_CUIRASS.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BODY.mat",
+       "Art/Reconstruction/Borin/M_BORIN_SKIN.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BRACER.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_SABATON.mat",
+       "Art/Reconstruction/Borin/M_BORIN_EYE.mat",
+       "Art/Reconstruction/Borin/M_BORIN_BEARD.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_FAULD.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_GAUNTLET.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_GAUNTLET_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_GAUNTLET_MetallicSmoothness.png"
+      ],
+      "equipment_prefabs": []
+     }
+    }
+   ],
+   "superseded": [
+    {
+     "asset_id": "BORIN-RECON-v2",
+     "prefab": "Prefabs/Reconstruction/PF_U09_BORIN_RECON_v2.prefab",
+     "guid": "9539d1be1f0ce7343bba2aa47f94d84a",
+     "status": "PURGE_CANDIDATE",
+     "owner": "CLAUDE",
+     "version": "RECON v2 (CP046)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "zastąpiony przez v3",
+     "auto": {
+      "exists": true,
+      "guid": "9539d1be1f0ce7343bba2aa47f94d84a",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/SK_HERO_TANK_C_MOD_Rig.fbx",
+       "Art/Reconstruction/Borin/SK_BORIN_RECON_v2.fbx",
+       "Art/Equipment/U09/ARM-KINGDOM_SHIELD/SM_ARM_KINGDOM_SHIELD.fbx",
+       "Art/Equipment/U09/ARM-HAMMER/SM_ARM_HAMMER.fbx"
+      ],
+      "controller": "Animation/U09/AOC_U09_HeroTank_SS.overrideController",
+      "materials": [
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_SABATON.mat",
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/M_HERO_TANK_B_MOD_BODY.mat",
+       "Art/Reconstruction/Borin/M_BORIN_EYE.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_PAULDRON.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_CUIRASS.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_HELM.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_GAUNTLET.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BODY.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BRACER.mat",
+       "Art/Equipment/U09/ARM-KINGDOM_SHIELD/M_ARM_KINGDOM_SHIELD.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_FAULD.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_GREAVE.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_GAUNTLET_BaseColor.png"
+      ],
+      "equipment_prefabs": []
+     }
+    },
+    {
+     "asset_id": "BORIN-RECON-v1",
+     "prefab": "Prefabs/Reconstruction/PF_U09_BORIN_RECON_v1.prefab",
+     "guid": "f676fe4f02027fd45a6d3f22026eccba",
+     "status": "PURGE_CANDIDATE",
+     "owner": "CLAUDE",
+     "version": "RECON v1 (CP046)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "zastąpiony przez v3",
+     "auto": {
+      "exists": true,
+      "guid": "f676fe4f02027fd45a6d3f22026eccba",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Reconstruction/Borin/SK_BORIN_RECON_v1.fbx",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/SK_HERO_TANK_C_MOD_Rig.fbx",
+       "Art/Equipment/U09/ARM-HAMMER/SM_ARM_HAMMER.fbx",
+       "Art/Equipment/U09/ARM-KINGDOM_SHIELD/SM_ARM_KINGDOM_SHIELD.fbx"
+      ],
+      "controller": "Animation/U09/AOC_U09_HeroTank_SS.overrideController",
+      "materials": [
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BODY.mat",
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/M_HERO_TANK_B_MOD_BODY.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_PAULDRON.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_GAUNTLET.mat",
+       "Art/Equipment/U09/ARM-HAMMER/M_ARM_HAMMER.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_CUIRASS.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_GREAVE.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_SABATON.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BRACER.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_HELM.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_FAULD.mat",
+       "Art/Equipment/U09/ARM-KINGDOM_SHIELD/M_ARM_KINGDOM_SHIELD.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_GAUNTLET_BaseColor.png"
+      ],
+      "equipment_prefabs": []
+     }
+    },
+    {
+     "asset_id": "HERO-TANK-B",
+     "prefab": "Prefabs/Characters/Heroes/PF_U09_HERO_TANK_B.prefab",
+     "guid": "ca36edde8440ff04c9eef8f2df86af81",
+     "status": "LEGACY_REFERENCE_ONLY",
+     "owner": "CODEX",
+     "version": "v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "źródło twarzy i brody kandydata RECON (u09_borin_head.py) - zostaje do decyzji o Borinie",
+     "auto": {
+      "exists": true,
+      "guid": "ca36edde8440ff04c9eef8f2df86af81",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Characters/Heroes/HERO-TANK-B/SK_HERO_TANK_B_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+      "materials": [
+       "Art/Characters/Heroes/HERO-TANK-B/M_HERO_TANK_B.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-TANK-B/T_HERO_TANK_B_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-B/T_HERO_TANK_B_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-B/T_HERO_TANK_B_Normal.png"
+      ],
+      "equipment_prefabs": [
+       "Prefabs/Characters/Heroes/PF_U09_HELM_TANK.prefab"
+      ]
+     }
+    },
+    {
+     "asset_id": "HERO-TANK",
+     "prefab": "Prefabs/Characters/Heroes/PF_U09_HERO_TANK.prefab",
+     "guid": "a271cb1884352bd4db68fc0ddca84a13",
+     "status": "LEGACY_REFERENCE_ONLY",
+     "owner": "CODEX",
+     "version": "v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "pierwszy tank Meshy; zastąpiony przez TANK-B/C",
+     "auto": {
+      "exists": true,
+      "guid": "a271cb1884352bd4db68fc0ddca84a13",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Characters/Heroes/HERO-TANK/SK_HERO_TANK_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+      "materials": [
+       "Art/Characters/Heroes/HERO-TANK/M_HERO_TANK.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-TANK/T_HERO_TANK_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK/T_HERO_TANK_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK/T_HERO_TANK_Normal.png"
+      ],
+      "equipment_prefabs": []
+     }
+    },
+    {
+     "asset_id": "HERO-TANK-B-MOD",
+     "prefab": null,
+     "guid": null,
+     "status": "ARCHIVE_ONLY",
+     "owner": "CODEX",
+     "version": "MOD v1 (CP024)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "REMOVED",
+     "note": "usunięty z projektu w CP052-A (DS_LEGACY_ARCHIVE/CP052-A)"
+    },
+    {
+     "asset_id": "U08-HERO-TANK",
+     "prefab": "Prefabs/Characters/Unique/PF_U08_HeroTank_v1_Rig.prefab",
+     "guid": null,
+     "status": "LEGACY_REFERENCE_ONLY",
+     "owner": "CLAUDE (U08)",
+     "version": "v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "scena świata nadal zawiera odwołanie tekstowe; wersja bez riggu usunięta w CP052-A",
+     "auto": {
+      "exists": true,
+      "guid": "fb973ee9ff233b3408f274f00dcbf64e",
+      "git_tracked": true,
+      "commit": "059513a 2026-12-09",
+      "source_models": [
+       "Art/Characters/Unique/Party/Tank/SK_HeroTank_v1_Rig.fbx"
+      ],
+      "controller": "Animation/U03F/AC_U03F_HumanMale.controller",
+      "materials": [
+       "Art/Characters/Unique/Party/Tank/M_HeroTank_v1.mat"
+      ],
+      "textures": [
+       "Art/Characters/Unique/Party/Tank/T_HeroTank_v1_BaseColor.png",
+       "Art/Characters/Unique/Party/Tank/T_HeroTank_v1_MetallicSmoothness.png",
+       "Art/Characters/Unique/Party/Tank/T_HeroTank_v1_Normal.png",
+       "Art/Characters/Unique/Party/Tank/T_HeroTank_v1_Occlusion.png"
+      ],
+      "equipment_prefabs": []
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "character_id": "ALDA",
+   "name": "Alda",
+   "role": "Healer · Kapłanka",
+   "active": {
+    "asset_id": "HERO-HEALER",
+    "prefab": "Prefabs/Characters/Heroes/PF_U09_HERO_HEALER.prefab",
+    "guid": "643382d8045b9b94e902ad750f3d7db9",
+    "status": "ACTIVE_PRODUCTION",
+    "owner": "CODEX (CF) · integracja CLAUDE",
+    "version": "v1 (Meshy, SmartRig)",
+    "tech": "TECH_PASS",
+    "art": "ART_REVIEW_REQUIRED",
+    "integration": "INTEGRATED",
+    "note": "jedna siatka 80k, oczy namalowane",
+    "auto": {
+     "exists": true,
+     "guid": "643382d8045b9b94e902ad750f3d7db9",
+     "git_tracked": false,
+     "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+     "source_models": [
+      "Art/Characters/Heroes/HERO-HEALER/SK_HERO_HEALER_Rig.fbx"
+     ],
+     "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+     "materials": [
+      "Art/Characters/Heroes/HERO-HEALER/M_HERO_HEALER.mat"
+     ],
+     "textures": [
+      "Art/Characters/Heroes/HERO-HEALER/T_HERO_HEALER_BaseColor.png",
+      "Art/Characters/Heroes/HERO-HEALER/T_HERO_HEALER_MetallicSmoothness.png",
+      "Art/Characters/Heroes/HERO-HEALER/T_HERO_HEALER_Normal.png"
+     ],
+     "equipment_prefabs": []
+    }
+   },
+   "candidates": [
+    {
+     "asset_id": "ALDA-RECON-v1",
+     "prefab": "Prefabs/Reconstruction/PF_U09_ALDA_RECON_v1.prefab",
+     "guid": "a82c89c72d83cc647a8ae3ba50e1eea5",
+     "status": "ART_REVIEW_REQUIRED",
+     "owner": "CLAUDE",
+     "version": "RECON v1 (CP049)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "oczy/powieki/Jaw, osobne warkocze; lokalny",
+     "auto": {
+      "exists": true,
+      "guid": "a82c89c72d83cc647a8ae3ba50e1eea5",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Reconstruction/Alda/SK_ALDA_RECON_v1.fbx",
+       "Art/Characters/Heroes/HERO-HEALER/SK_HERO_HEALER_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+      "materials": [
+       "Art/Reconstruction/Alda/M_ALDA_EYE.mat",
+       "Art/Reconstruction/Alda/M_ALDA_SKIN.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-HEALER/T_HERO_HEALER_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-HEALER/T_HERO_HEALER_Normal.png",
+       "Art/Reconstruction/Alda/T_ALDA_BaseColor.png",
+       "Art/Reconstruction/Alda/T_ALDA_EYE_Iris.png"
+      ],
+      "equipment_prefabs": []
+     }
+    }
+   ],
+   "superseded": [
+    {
+     "asset_id": "U08-HERO-HEALER",
+     "prefab": "Prefabs/Characters/Unique/PF_U08_HeroHealer_v1_Rig.prefab",
+     "guid": null,
+     "status": "LEGACY_REFERENCE_ONLY",
+     "owner": "CLAUDE (U08)",
+     "version": "v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "referencja sylwetki (rude warkocze, szal); wersja bez riggu usunięta CP052-A",
+     "auto": {
+      "exists": true,
+      "guid": "8676da8364bf1d647b1fdce426f96343",
+      "git_tracked": true,
+      "commit": "2f80ba7 2026-12-09",
+      "source_models": [
+       "Art/Characters/Unique/Party/Healer/SK_HeroHealer_v1_Rig.fbx"
+      ],
+      "controller": "Animation/U03F/AC_U03F_DwarfFemale.controller",
+      "materials": [
+       "Art/Characters/Unique/Party/Healer/M_HeroHealer_v1.mat"
+      ],
+      "textures": [
+       "Art/Characters/Unique/Party/Healer/T_HeroHealer_v1_BaseColor.png",
+       "Art/Characters/Unique/Party/Healer/T_HeroHealer_v1_MetallicSmoothness.png",
+       "Art/Characters/Unique/Party/Healer/T_HeroHealer_v1_Normal.png",
+       "Art/Characters/Unique/Party/Healer/T_HeroHealer_v1_Occlusion.png"
+      ],
+      "equipment_prefabs": []
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "character_id": "KESH",
+   "name": "Kesh",
+   "role": "Rogue · Łotrzyk (dwa sztylety)",
+   "active": {
+    "asset_id": "HERO-ROGUE",
+    "prefab": "Prefabs/Characters/Heroes/PF_U09_HERO_ROGUE.prefab",
+    "guid": "36e722c5ed42e1b488013021383d1369",
+    "status": "ACTIVE_PRODUCTION",
+    "owner": "CODEX (CF) · integracja CLAUDE",
+    "version": "v1 (Meshy, SmartRig)",
+    "tech": "TECH_PASS",
+    "art": "ART_REVIEW_REQUIRED",
+    "integration": "INTEGRATED",
+    "note": "",
+    "auto": {
+     "exists": true,
+     "guid": "36e722c5ed42e1b488013021383d1369",
+     "git_tracked": false,
+     "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+     "source_models": [
+      "Art/Characters/Heroes/HERO-ROGUE/SK_HERO_ROGUE_Rig.fbx"
+     ],
+     "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+     "materials": [
+      "Art/Characters/Heroes/HERO-ROGUE/M_HERO_ROGUE.mat"
+     ],
+     "textures": [
+      "Art/Characters/Heroes/HERO-ROGUE/T_HERO_ROGUE_BaseColor.png",
+      "Art/Characters/Heroes/HERO-ROGUE/T_HERO_ROGUE_MetallicSmoothness.png",
+      "Art/Characters/Heroes/HERO-ROGUE/T_HERO_ROGUE_Normal.png"
+     ],
+     "equipment_prefabs": []
+    }
+   },
+   "candidates": [
+    {
+     "asset_id": "KESH-RECON-v1",
+     "prefab": "Prefabs/Reconstruction/PF_U09_KESH_RECON_v1.prefab",
+     "guid": "96271dc6458e88741811330b84570c02",
+     "status": "ART_REVIEW_REQUIRED",
+     "owner": "CLAUDE",
+     "version": "RECON v1 (CP050)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "oczy/powieki/Jaw; lokalny",
+     "auto": {
+      "exists": true,
+      "guid": "96271dc6458e88741811330b84570c02",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Reconstruction/Kesh/SK_KESH_RECON_v1.fbx",
+       "Art/Characters/Heroes/HERO-ROGUE/SK_HERO_ROGUE_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+      "materials": [
+       "Art/Reconstruction/Kesh/M_KESH_EYE.mat",
+       "Art/Reconstruction/Kesh/M_KESH_SKIN.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-ROGUE/T_HERO_ROGUE_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-ROGUE/T_HERO_ROGUE_Normal.png",
+       "Art/Reconstruction/Kesh/T_KESH_BaseColor.png",
+       "Art/Reconstruction/Kesh/T_KESH_EYE_Iris.png"
+      ],
+      "equipment_prefabs": []
+     }
+    }
+   ],
+   "superseded": [
+    {
+     "asset_id": "U08-HERO-ROGUE",
+     "prefab": "Prefabs/Characters/Unique/PF_U08_HeroRogue_v1_Rig.prefab",
+     "guid": null,
+     "status": "LEGACY_REFERENCE_ONLY",
+     "owner": "CLAUDE (U08)",
+     "version": "v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "referencja kaptura/płaszcza",
+     "auto": {
+      "exists": true,
+      "guid": "bbe049edb33c8e8469c00edfaea64d8f",
+      "git_tracked": true,
+      "commit": "2f80ba7 2026-12-09",
+      "source_models": [
+       "Art/Characters/Unique/Party/Rogue/SK_HeroRogue_v1_Rig.fbx"
+      ],
+      "controller": "Animation/U03F/AC_U03F_HumanFemale.controller",
+      "materials": [
+       "Art/Characters/Unique/Party/Rogue/M_HeroRogue_v1.mat"
+      ],
+      "textures": [
+       "Art/Characters/Unique/Party/Rogue/T_HeroRogue_v1_BaseColor.png",
+       "Art/Characters/Unique/Party/Rogue/T_HeroRogue_v1_MetallicSmoothness.png",
+       "Art/Characters/Unique/Party/Rogue/T_HeroRogue_v1_Normal.png",
+       "Art/Characters/Unique/Party/Rogue/T_HeroRogue_v1_Occlusion.png"
+      ],
+      "equipment_prefabs": []
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "character_id": "SYLWEN",
+   "name": "Sylwen",
+   "role": "Hunter · Łowczyni (elfka, łuk)",
+   "active": {
+    "asset_id": "HERO-HUNTER",
+    "prefab": "Prefabs/Characters/Heroes/PF_U09_HERO_HUNTER.prefab",
+    "guid": "4382952ca27e0cc49ab8e8b770e1aeb9",
+    "status": "ACTIVE_PRODUCTION",
+    "owner": "CODEX (CF) · integracja CLAUDE",
+    "version": "v1 (Meshy, SmartRig)",
+    "tech": "TECH_PASS",
+    "art": "ART_REVIEW_REQUIRED",
+    "integration": "INTEGRATED",
+    "note": "",
+    "auto": {
+     "exists": true,
+     "guid": "4382952ca27e0cc49ab8e8b770e1aeb9",
+     "git_tracked": false,
+     "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+     "source_models": [
+      "Art/Characters/Heroes/HERO-HUNTER/SK_HERO_HUNTER_Rig.fbx"
+     ],
+     "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+     "materials": [
+      "Art/Characters/Heroes/HERO-HUNTER/M_HERO_HUNTER.mat"
+     ],
+     "textures": [
+      "Art/Characters/Heroes/HERO-HUNTER/T_HERO_HUNTER_BaseColor.png",
+      "Art/Characters/Heroes/HERO-HUNTER/T_HERO_HUNTER_MetallicSmoothness.png",
+      "Art/Characters/Heroes/HERO-HUNTER/T_HERO_HUNTER_Normal.png"
+     ],
+     "equipment_prefabs": []
+    }
+   },
+   "candidates": [],
+   "superseded": [
+    {
+     "asset_id": "U08-HERO-HUNTER",
+     "prefab": "Prefabs/Characters/Unique/PF_U08_HeroHunter_v1_Rig.prefab",
+     "guid": null,
+     "status": "LEGACY_REFERENCE_ONLY",
+     "owner": "CLAUDE (U08)",
+     "version": "v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "fioletowa skóra: ryzyko skojarzenia z cudzym IP",
+     "auto": {
+      "exists": true,
+      "guid": "f31f2bd5cab079d4f8d1ba3c764f387d",
+      "git_tracked": true,
+      "commit": "059513a 2026-12-09",
+      "source_models": [
+       "Art/Characters/Unique/Party/Hunter/SK_HeroHunter_v1_Rig.fbx"
+      ],
+      "controller": "Animation/U03F/AC_U03F_HumanMale.controller",
+      "materials": [
+       "Art/Characters/Unique/Party/Hunter/M_HeroHunter_v1.mat"
+      ],
+      "textures": [
+       "Art/Characters/Unique/Party/Hunter/T_HeroHunter_v1_BaseColor.png",
+       "Art/Characters/Unique/Party/Hunter/T_HeroHunter_v1_MetallicSmoothness.png",
+       "Art/Characters/Unique/Party/Hunter/T_HeroHunter_v1_Normal.png",
+       "Art/Characters/Unique/Party/Hunter/T_HeroHunter_v1_Occlusion.png"
+      ],
+      "equipment_prefabs": []
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "character_id": "ILMAR",
+   "name": "Ilmar",
+   "role": "Mage · Mag mrozu (dane gry: Człowiek)",
+   "active": {
+    "asset_id": "HERO-MAGE",
+    "prefab": "Prefabs/Characters/Heroes/PF_U09_HERO_MAGE.prefab",
+    "guid": "cb8cbf8e8136ff84683bc8aad963fe7c",
+    "status": "ACTIVE_PRODUCTION",
+    "owner": "CODEX (CF) · integracja CLAUDE",
+    "version": "v1 (Meshy, SmartRig)",
+    "tech": "TECH_PASS",
+    "art": "ART_REVIEW_REQUIRED",
+    "integration": "INTEGRATED",
+    "note": "NIEZGODNOŚĆ TOŻSAMOŚCI: model to jasnowłosa elfka, dane gry (PartyExpedition) opisują Ilmara jako człowieka; zgłoszone przez Codexa w CF-CP002 - decyzja właściciela",
+    "auto": {
+     "exists": true,
+     "guid": "cb8cbf8e8136ff84683bc8aad963fe7c",
+     "git_tracked": false,
+     "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+     "source_models": [
+      "Art/Characters/Heroes/HERO-MAGE/SK_HERO_MAGE_Rig.fbx"
+     ],
+     "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+     "materials": [
+      "Art/Characters/Heroes/HERO-MAGE/M_HERO_MAGE.mat"
+     ],
+     "textures": [
+      "Art/Characters/Heroes/HERO-MAGE/T_HERO_MAGE_BaseColor.png",
+      "Art/Characters/Heroes/HERO-MAGE/T_HERO_MAGE_MetallicSmoothness.png",
+      "Art/Characters/Heroes/HERO-MAGE/T_HERO_MAGE_Normal.png"
+     ],
+     "equipment_prefabs": []
+    }
+   },
+   "candidates": [
+    {
+     "asset_id": "CF-MERIDIAN",
+     "prefab": null,
+     "guid": null,
+     "status": "CURRENT_CANDIDATE",
+     "owner": "CODEX",
+     "version": "CF-CP002 (klon DS_CF_U09, lokalnie)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "HERO-MAGE z osobnymi pasmami Sunweave, diademem Meridian i LOD; nie w main"
+    }
+   ],
+   "superseded": [
+    {
+     "asset_id": "U08-HERO-MAGE",
+     "prefab": "Prefabs/Characters/Unique/PF_U08_HeroMage_v1_Rig.prefab",
+     "guid": null,
+     "status": "LEGACY_REFERENCE_ONLY",
+     "owner": "CLAUDE (U08)",
+     "version": "v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "niebieska długa szata - referencja sylwetki maga",
+     "auto": {
+      "exists": true,
+      "guid": "28ce8eb96b31d0d44abc5a8f96ac8b06",
+      "git_tracked": true,
+      "commit": "2f80ba7 2026-12-09",
+      "source_models": [
+       "Art/Characters/Unique/Party/Mage/SK_HeroMage_v1_Rig.fbx"
+      ],
+      "controller": "Animation/U03F/AC_U03F_HumanFemale.controller",
+      "materials": [
+       "Art/Characters/Unique/Party/Mage/M_HeroMage_v1.mat"
+      ],
+      "textures": [
+       "Art/Characters/Unique/Party/Mage/T_HeroMage_v1_BaseColor.png",
+       "Art/Characters/Unique/Party/Mage/T_HeroMage_v1_MetallicSmoothness.png",
+       "Art/Characters/Unique/Party/Mage/T_HeroMage_v1_Normal.png",
+       "Art/Characters/Unique/Party/Mage/T_HeroMage_v1_Occlusion.png"
+      ],
+      "equipment_prefabs": []
+     }
+    }
+   ],
+   "note": ""
+  },
+  {
+   "character_id": "DEATH_KING",
+   "name": "Król Śmierci",
+   "role": "Boss końcowy (Tron Wiecznej Zimy)",
+   "active": {
+    "asset_id": "DSM",
+    "prefab": "Prefabs/Characters/Unique/PF_U09_DSM_Armed.prefab",
+    "guid": "a88e7631f95e35b4b817e2a36d23150f",
+    "status": "ACTIVE_PRODUCTION",
+    "owner": "CLAUDE (CP019) · źródło Meshy",
+    "version": "DSM v3",
+    "tech": "TECH_PASS",
+    "art": "ART_REVIEW_REQUIRED",
+    "integration": "INTEGRATED",
+    "note": "archetyp roboczy; ryzyko podobieństwa IP (DS_FROSTBLADE/DS_BODY) do przeglądu CP061",
+    "auto": {
+     "exists": true,
+     "guid": "a88e7631f95e35b4b817e2a36d23150f",
+     "git_tracked": false,
+     "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+     "source_models": [
+      "Art/Characters/Unique/DeathSovereignM/SK_DSM_Full_Rig.fbx",
+      "Art/Characters/Unique/DeathSovereignM/Blade/SM_DSM_Blade.fbx",
+      "Art/Characters/Unique/DeathSovereignM/Blade/SM_DSM_Blade_LOD1.fbx"
+     ],
+     "controller": "Animation/U09/AC_U09_DSM.controller",
+     "materials": [
+      "Art/Characters/Unique/DeathSovereignM/M_DSM_Body_v2.mat",
+      "Art/Characters/Unique/DeathSovereignM/M_DSM_Cape.mat",
+      "Art/Characters/Unique/DeathSovereignM/M_DSM_Blade.mat"
+     ],
+     "textures": [
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Blade_BaseColor.png",
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Blade_Emission.png",
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Blade_MetallicSmoothness.png",
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Blade_Normal.png",
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Body_BaseColor_v2.png",
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Body_Emission.png",
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Body_MetallicSmoothness_v2.png",
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Body_Normal.png",
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Cape_BaseColor.png",
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Cape_MetallicSmoothness.png",
+      "Art/Characters/Unique/DeathSovereignM/T_DSM_Cape_Normal.png"
+     ],
+     "equipment_prefabs": []
+    }
+   },
+   "candidates": [
+    {
+     "asset_id": "DS-V4",
+     "prefab": "Prefabs/Characters/Unique/PF_U09_DeathSovereign_v4_Anim.prefab",
+     "guid": "8e2d5a94f8bf2004084344a2ba57197e",
+     "status": "ART_REVIEW_REQUIRED",
+     "owner": "CLAUDE (CP014)",
+     "version": "v4 + peleryna V4",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "kandydat do decyzji DSM vs v4",
+     "auto": {
+      "exists": true,
+      "guid": "8e2d5a94f8bf2004084344a2ba57197e",
+      "git_tracked": true,
+      "commit": "663b327 2026-12-09",
+      "source_models": [
+       "Art/Characters/Unique/DeathSovereign/Greatsword/SM_DS_Greatsword_v2.fbx",
+       "Art/Characters/Unique/DeathSovereign/SK_DeathSovereign_v4_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_DS_V2.controller",
+      "materials": [
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Silver.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Fuller.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_DarkSteel.mat",
+       "Art/Characters/Unique/DeathSovereign/M_DS_Cape_v4.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Rune.mat",
+       "Art/Characters/Unique/DeathSovereign/M_U08_DS_EyeGlow.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Wrap.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Edge.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Ice.mat",
+       "Art/Characters/Unique/DeathSovereign/M_DeathSovereign_v1_NoSword.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Steel.mat"
+      ],
+      "textures": [
+       "Art/Characters/Unique/DeathSovereign/T_DS_Cape_v4_BaseColor.png",
+       "Art/Characters/Unique/DeathSovereign/T_DeathSovereign_v0_BaseColor.png",
+       "Art/Characters/Unique/DeathSovereign/T_DeathSovereign_v0_MetallicSmoothness.png",
+       "Art/Characters/Unique/DeathSovereign/T_DeathSovereign_v0_Normal.png",
+       "Art/Characters/Unique/DeathSovereign/T_DeathSovereign_v0_Occlusion.png"
+      ],
+      "equipment_prefabs": []
+     }
+    },
+    {
+     "asset_id": "DSN-v1",
+     "prefab": "Prefabs/Characters/Unique/PF_U09_DSN_v1_Armed.prefab",
+     "guid": "1bac6b0ad6ae4a344a44a03187837712",
+     "status": "CURRENT_CANDIDATE",
+     "owner": "CLAUDE (CP015)",
+     "version": "DSN v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "słabszy od v4 (audyt CP046)",
+     "auto": {
+      "exists": true,
+      "guid": "1bac6b0ad6ae4a344a44a03187837712",
+      "git_tracked": true,
+      "commit": "e89d9fe 2026-12-09",
+      "source_models": [
+       "Art/Characters/Unique/DeathSovereign/Greatsword/SM_DS_Greatsword_v2.fbx",
+       "Art/Characters/Unique/DeathSovereignN/SK_DSN_v1_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_DS_V2.controller",
+      "materials": [
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Wrap.mat",
+       "Art/Characters/Unique/DeathSovereignN/M_DSN_v1.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Silver.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Fuller.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Ice.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Rune.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Steel.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_Edge.mat",
+       "Art/Characters/Unique/DeathSovereign/Greatsword/M_DSG_DarkSteel.mat"
+      ],
+      "textures": [
+       "Art/Characters/Unique/DeathSovereignN/T_DSN_v1_BaseColor.png",
+       "Art/Characters/Unique/DeathSovereignN/T_DSN_v1_MetallicSmoothness.png",
+       "Art/Characters/Unique/DeathSovereignN/T_DSN_v1_Normal.png"
+      ],
+      "equipment_prefabs": []
+     }
+    }
+   ],
+   "superseded": [
+    {
+     "asset_id": "DS-V1-V3",
+     "prefab": null,
+     "guid": null,
+     "status": "PURGE_CANDIDATE",
+     "owner": "CLAUDE (CP005-CP013)",
+     "version": "v1-v3",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "Prefabs/Characters/Unique/PF_U09_DeathSovereign_v1..v3*; partia B po decyzji DSM/v4 (test regresji WeaponGrip używa v2)"
+    },
+    {
+     "asset_id": "U08-DS",
+     "prefab": null,
+     "guid": null,
+     "status": "PURGE_CANDIDATE",
+     "owner": "CLAUDE (U08)",
+     "version": "v0-v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "PF_U08_DeathSovereign_v0/v1*, PF_U08_DS_Sword_v1; partia B"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "character_id": "BONE_LORD",
+   "name": "Pan Kości",
+   "role": "Boss (Rotunda Królewskiego Ossuarium)",
+   "active": {
+    "asset_id": "CRE-FROST-KNIGHT",
+    "prefab": "Prefabs/Characters/Creatures/PF_U09_CRE_FROST_KNIGHT.prefab",
+    "guid": "15d933270413a2c42b1d7146559e6aa5",
+    "status": "ACTIVE_PRODUCTION",
+    "owner": "CODEX/CLAUDE (Meshy CP016)",
+    "version": "v1",
+    "tech": "TECH_PASS",
+    "art": "ART_REVIEW_REQUIRED",
+    "integration": "INTEGRATED",
+    "note": "niezgodność nazwy i modelu: rycerz mrozu nie jest kościany (GD REV.3 CP060)",
+    "auto": {
+     "exists": true,
+     "guid": "15d933270413a2c42b1d7146559e6aa5",
+     "git_tracked": false,
+     "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+     "source_models": [
+      "Art/Characters/Creatures/CRE-FROST-KNIGHT/SK_CRE_FROST_KNIGHT_Rig.fbx"
+     ],
+     "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+     "materials": [
+      "Art/Characters/Creatures/CRE-FROST-KNIGHT/M_CRE_FROST_KNIGHT.mat"
+     ],
+     "textures": [
+      "Art/Characters/Creatures/CRE-FROST-KNIGHT/T_CRE_FROST_KNIGHT_BaseColor.png",
+      "Art/Characters/Creatures/CRE-FROST-KNIGHT/T_CRE_FROST_KNIGHT_MetallicSmoothness.png",
+      "Art/Characters/Creatures/CRE-FROST-KNIGHT/T_CRE_FROST_KNIGHT_Normal.png"
+     ],
+     "equipment_prefabs": []
+    }
+   },
+   "candidates": [
+    {
+     "asset_id": "CRE-SKEL-SWORD",
+     "prefab": "Prefabs/Characters/Creatures/PF_U09_CRE_SKEL_SWORD.prefab",
+     "guid": "dc215e3b816f84a41be1a3155916f716",
+     "status": "CURRENT_CANDIDATE",
+     "owner": "Meshy (CP016)",
+     "version": "v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "INTEGRATED",
+     "note": "w grze jako zwykły przeciwnik; semantycznie kościany, ale nie monumentalny",
+     "auto": {
+      "exists": true,
+      "guid": "dc215e3b816f84a41be1a3155916f716",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Characters/Creatures/CRE-SKEL-SWORD/SK_CRE_SKEL_SWORD_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+      "materials": [
+       "Art/Characters/Creatures/CRE-SKEL-SWORD/M_CRE_SKEL_SWORD.mat"
+      ],
+      "textures": [
+       "Art/Characters/Creatures/CRE-SKEL-SWORD/T_CRE_SKEL_SWORD_BaseColor.png",
+       "Art/Characters/Creatures/CRE-SKEL-SWORD/T_CRE_SKEL_SWORD_MetallicSmoothness.png",
+       "Art/Characters/Creatures/CRE-SKEL-SWORD/T_CRE_SKEL_SWORD_Normal.png"
+      ],
+      "equipment_prefabs": []
+     }
+    },
+    {
+     "asset_id": "CRE-ARMORED-ELITE",
+     "prefab": "Prefabs/Characters/Creatures/PF_U09_CRE_ARMORED_ELITE.prefab",
+     "guid": null,
+     "status": "CURRENT_CANDIDATE",
+     "owner": "Meshy (CP016)",
+     "version": "v1",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "INTEGRATED",
+     "note": "katalog Meshy: kandydat Pana Kości",
+     "auto": {
+      "exists": true,
+      "guid": "f5ed8000e63912d4fa754823e7aff6d4",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Characters/Creatures/CRE-ARMORED-ELITE/SK_CRE_ARMORED_ELITE_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+      "materials": [
+       "Art/Characters/Creatures/CRE-ARMORED-ELITE/M_CRE_ARMORED_ELITE.mat"
+      ],
+      "textures": [
+       "Art/Characters/Creatures/CRE-ARMORED-ELITE/T_CRE_ARMORED_ELITE_BaseColor.png",
+       "Art/Characters/Creatures/CRE-ARMORED-ELITE/T_CRE_ARMORED_ELITE_MetallicSmoothness.png",
+       "Art/Characters/Creatures/CRE-ARMORED-ELITE/T_CRE_ARMORED_ELITE_Normal.png"
+      ],
+      "equipment_prefabs": []
+     }
+    }
+   ],
+   "superseded": [],
+   "note": ""
+  }
+ ],
+ "registry_updated": "2026-12-17"
 }

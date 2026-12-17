@@ -13,3 +13,5 @@ Source of truth: `docs/production/` (roadmap.json definition, state.json executi
 5. After the production commit: `set <ID> TECH_PASS|PARTIAL --commit <sha> --note "..."`, `evidence <ID> <paths>`, `block <ID> "reason"` for real blockers, `check` (must print 0 ERROR), `render`. Report `unlocks <ID>` in HANDOFF.
 6. Conflicts with docs/DECISIONS.md or GDD: add an OPEN entry to decisions.json for that node and continue other work. Only the owner sets ACCEPT_ART (`--decision <id>` required).
 7. Codex edits state of COD nodes in its clone; never edit another agent's node state or worktree.
+
+Character/model nodes (CHR-*, CF-*): run the canonical registry gate first (`python tools/production/canon.py gate <CHAR> --agent CLA|COD`, then `reserve`); see ds-character-integration-gate. A node never picks an ARCHIVE_ONLY / PURGE_CANDIDATE / LEGACY_REFERENCE_ONLY model as its source.
