@@ -50,7 +50,7 @@ UI-02     CLA ART_REVIEW        Komponenty HUD  [U09-CP030,U09-CP043]
 UI-03     CLA TECH_PASS         Portret 3D V1  [U09-CP030,U09-CP045]
 AUD-01    CLA TECH_PASS         Voice Event Director V1  [U09-CP030]
 AUD-02    CLA ART_REVIEW        Talking head V1  [U09-CP030]
-CHR-01    CLA ART_REVIEW        Rekonstrukcja postaci slice (Borin, potem 4 bohaterów)  [U09-CP055,U09-CP056]
+CHR-01    CLA ART_REVIEW        Rekonstrukcja postaci slice (Borin, potem 4 bohaterów)  [U09-CP056,U09-CP057]
 CHR-00    CLA ART_REVIEW        ONE GAME – ONE VISUAL QUALITY STANDARD: kontrakt jakości postaci, Visual Gold Standard, katalog Meshy  [U09-CP047]
 ```
 

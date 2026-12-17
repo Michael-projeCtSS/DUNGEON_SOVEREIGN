@@ -1330,7 +1330,8 @@
     "U09-CP053",
     "U09-CP054",
     "U09-CP055",
-    "U09-CP056"
+    "U09-CP056",
+    "U09-CP057"
    ],
    "commits": [
     "ee45038",
@@ -1342,7 +1343,8 @@
     "e48e0fb",
     "cd401d0",
     "77160d9",
-    "ff352b3"
+    "ff352b3",
+    "ae69a13"
    ],
    "evidence": [
     "docs/production/CHARACTER_SOURCE_AUDIT.md",
@@ -1376,10 +1378,11 @@
     "reports/U09/review/cp055/BORIN_V31_HEAD_TURN.jpg",
     "reports/U09/review/cp056/KESH_V11_FACE_HAIR.jpg",
     "reports/U09/review/cp056/ALDA_V11_SKIN_WAND.jpg",
-    "reports/U09/review/cp056/KESH_DAGGERS_GAME_CLIPS.jpg"
+    "reports/U09/review/cp056/KESH_DAGGERS_GAME_CLIPS.jpg",
+    "reports/U09/review/cp057/MODULAR_HOLES_RINGS.jpg"
    ],
    "blockers": [],
-   "note": "Kesh v1.1 (smuga, włosy osobną siatką, sztylety w klipach gry), Alda v1.1 (ciepła skóra, dłoń, różdżka poza torbą); łaty warkoczy i postawa Aldy otwarte",
+   "note": "Modularność bez dziur: test widocznych dziur, ModularOutfit.borderRings (gra 0, kandydat Borin v3.1 = 2); wybór A/B/C właściciela",
    "updated": "2026-12-17"
   },
   "CHR-00": {

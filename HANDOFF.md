@@ -78,6 +78,9 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP057 · Modularność bez dziur (Claude, 17.12.2026)
+- `U09ModHoles.Run(prefab, outDir, 512, rings)` (rings -1 = wartość z prefabu) i `U09ModAudit.Run(prefab, json)`; `ModularOutfit.borderRings` (0 w grze, 2 w kandydacie Borin v3.1).
+
 ## CP056 · Kesh v1.1 + Alda v1.1 (Claude, 17.12.2026)
 - Kesh: `u09_hero_face_normals.py -- .local/kesh/r1/KESH_RECON_v1.blend .local/kesh/r0/KESH_RECON_v0.blend .local/kesh/r1_1 tools/blender/face_cfg/kesh.json`, potem `u09_hero_hair_hue.py` (… r1_1/KESH_RECON_v1_1.blend → KESH_RECON_v1_1h.blend), eksport FBX z v1_1h → `U09AldaRecon.Import/Build("KESH","v1_1")`.
 - Alda: `u09_hero_skin_warm.py` → T_ALDA_BaseColor_v1_1.png; FBX = kopia v1; `U09AldaRecon.Build("original","ALDA","v1_1")` (HandGrip + ArmClearance).

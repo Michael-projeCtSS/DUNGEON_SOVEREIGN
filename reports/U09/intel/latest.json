@@ -1,74 +1,52 @@
 {
- "checkpoint": "CP056",
- "previous": "CP055",
+ "checkpoint": "CP057",
+ "previous": "CP056",
  "date": "2026-12-17",
- "title": "Kesh v1.1: bez smugi na policzku, włosy osobną siatką, sztylety w klipach gry · Alda v1.1: ciepła skóra, dłoń na różdżce, różdżka poza torbą",
- "goal": "U09-CP056: Alda (ciepła skóra, łaty warkoczy, różdżka przez torbę, dłoń, postawa) i Kesh (smuga, normalne, UV, włosy od kaptura geometrią, sztylety w prawdziwych animacjach).",
+ "title": "Modularność bez dziur: test widocznych dziur w każdym stanie stroju i pierścienie brzegowe w ModularOutfit (−78 % widocznego wnętrza)",
+ "goal": "U09-CP057: prawdziwa modularność bez dziur przy zachowaniu kontraktów ModularOutfit.",
  "highlights": [
-  "[Claude] Kesh: smuga pod okiem usunięta (odchylenie cieniowania p95 12,3° → 2,2°)",
-  "[Claude] Kesh: włosy oddzielone od kaptura po barwie → osobna siatka SK_KESH_HAIR",
-  "[Claude] Alda: ciepła skóra, pięść na różdżce, różdżka poza torbą w idle"
+  "[Claude] Test widocznych dziur: tylne ściany ciała w magencie, 15 stanów stroju × 8 kamer",
+  "[Claude] ModularOutfit.borderRings: 730 → 164 px widocznego wnętrza (2 pierścienie), 64 px (3)",
+  "[Claude] Kandydat Borin v3.1 z 2 pierścieniami: 744 → 164 px"
  ],
  "done": [
-  "[Claude] u09_hero_face_normals.py: podział długich krawędzi przy oczodole + normalne z powierzchni sprzed zabiegu (UV i tekstura bez zmian)",
-  "[Claude] u09_hero_hair_hue.py: podział włosów po barwie albedo, klasyfikacja włosy/kaptur",
-  "[Claude] u09_hero_skin_warm.py: gradacja tylko skóry głowy i szyi, osobny materiał v1_1",
-  "[Claude] Komponent ArmClearance (+3 testy EditMode); HandGrip dla Aldy",
-  "[Claude] Sztylety Kesh w 10 ujęciach z prawdziwych klipów łotrzyka (ClassLoadouts)"
+  "[Claude] U09ModAudit (topologia: krawędzie brzegowe po spawaniu) i U09ModHoles (test wizualny)",
+  "[Claude] ModularOutfit.borderRings (domyślnie 0, kontrakt bez zmian) + 5 testów EditMode",
+  "[Claude] Borin v3.1: borderRings 2 (GUID bez zmian)"
  ],
  "new_media": [
-  "KESH_V11_FACE_HAIR",
-  "KESH_DAGGERS_GAME_CLIPS",
-  "ALDA_V11_SKIN_WAND"
+  "MODULAR_HOLES_RINGS"
  ],
  "fixed": [
-  "Kesh (kandydat): smuga na policzku, włosy zrośnięte z kapturem",
-  "Alda (kandydat): chłodna skóra, otwarta dłoń z różdżką, różdżka w torbie w idle"
+  "Szczeliny pod krawędziami płyt w kandydacie Borin v3.1 (−78 %)"
  ],
  "temporary": [
-  "Kandydaci nie w grze; w grze nadal Kesh i Alda z CF"
+  "W grze HERO-TANK-C_MOD nadal 0 pierścieni (prefab Codexa, decyzja właściciela)"
  ],
  "new_problems": [
-  "Alda: łaty po warkoczach przy kołnierzu nadal widoczne (NOT DONE w CP056)",
-  "Alda: postawa bez zmian (NOT DONE)",
-  "Kesh: lekki namalowany cień pod wewnętrznym kącikiem prawego oka"
+  "2–3 pierścienie: drobne przebicia skóry z tyłu ud pod nagolennikami",
+  "Resztkowe szczeliny pach przy samym naramienniku (13–30 px)"
  ],
  "regressions": [],
  "owner_decisions": [
-  "Kesh v1.1 i Alda v1.1: ACCEPT_ART / poprawki",
-  "Borin: hełm A/B/C, włosy A/B; v3.1",
-  "Ilmar i Sylwen (CP053–CP054)"
+  "Modularność: A 0 / B 2 / C 3 pierścienie dla postaci w grze",
+  "Kesh v1.1 i Alda v1.1: ACCEPT_ART",
+  "Borin: hełm A/B/C, włosy A/B; v3.1"
  ],
  "next": [
-  "[Claude] CP056b/CP057: łaty warkoczy Aldy i postawa; modularność bez dziur",
-  "[Claude] CP058 wspólny pipeline CF z Codexem"
+  "[Claude] CP058 wspólny pipeline CF z Codexem (race-aware)",
+  "[Claude] Alda: łaty warkoczy i postawa"
  ],
- "cost_note": "CP056 ≈ 33,55 PLN hipotetycznej wartości tokenów (ESTIMATE: różnica kumulatywnych, cennik API, kurs NBP); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; kumulatywnie 3728,94 PLN",
+ "cost_note": "CP057 ≈ 22,51 PLN hipotetycznej wartości tokenów (ESTIMATE: różnica kumulatywnych, cennik API, kurs NBP); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; kumulatywnie 3751,45 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "test-unity CP056: edytor PASS, kompilacja PASS, EditMode 200/200 (+3 ArmClearance), PlayMode 5/5, konsola 0 błędów",
+ "tests_note": "test-unity CP057: edytor PASS, kompilacja PASS, EditMode 205/205 (+5 borderRings), PlayMode 5/5, konsola 0 błędów",
  "gameplay": [
   {
-   "title": "[Claude] Kesh · twarz i włosy PRZED / PO",
+   "title": "[Claude] Modularność · widoczne dziury A/B/C",
    "status": "ART REVIEW REQUIRED",
-   "desc": "Smuga pod okiem, włosy jako osobna siatka (czerwona).",
+   "desc": "Magenta = wnętrze ciała widoczne przez szczelinę.",
    "images": [
-    "reports/U09/review/cp056/KESH_V11_FACE_HAIR.jpg"
-   ]
-  },
-  {
-   "title": "[Claude] Kesh · sztylety w klipach gry",
-   "status": "TECH PASS",
-   "desc": "Idle, chód, bieg, atak, trafienie.",
-   "images": [
-    "reports/U09/review/cp056/KESH_DAGGERS_GAME_CLIPS.jpg"
-   ]
-  },
-  {
-   "title": "[Claude] Alda · skóra i różdżka PRZED / PO",
-   "status": "ART REVIEW REQUIRED",
-   "desc": "Ciepła skóra, pięść, różdżka poza torbą.",
-   "images": [
-    "reports/U09/review/cp056/ALDA_V11_SKIN_WAND.jpg"
+    "reports/U09/review/cp057/MODULAR_HOLES_RINGS.jpg"
    ]
   }
  ],
@@ -124,7 +102,7 @@
  ],
  "branch": "main",
  "commits": [
-  "ff352b3"
+  "ae69a13"
  ],
  "current_task": {
   "title": "Character Factory Consolidation: modularność, pipeline CF",
@@ -136,8 +114,8 @@
  "status_tech": "TECHNICAL PASS",
  "status_art": "ART REVIEW REQUIRED",
  "changed": [
-  "Kandydaci Kesh RECON v1.1 i Alda RECON v1.1",
-  "Nowy komponent prezentacji ArmClearance (nieużywany w grze)"
+  "ModularOutfit: opcjonalne borderRings (domyślnie 0)",
+  "Kandydat Borin v3.1: borderRings 2"
  ],
- "coordination": "Codex: klon DS_CF_U09 nietknięty. Rezerwacje ALDA i KESH (CLA) zwolnione po CP056."
+ "coordination": "Codex: klon DS_CF_U09 i prefab HERO-TANK-C_MOD nietknięte (pomiar tylko do odczytu)."
 }

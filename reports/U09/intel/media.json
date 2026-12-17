@@ -2306,5 +2306,12 @@
   "title": "Alda · skóra i różdżka PRZED / PO",
   "note": "[Claude] v1 vs v1.1",
   "cp": "CP056"
+ },
+ {
+  "file": "reports/U09/review/cp057/MODULAR_HOLES_RINGS.jpg",
+  "cat": "gameplay",
+  "title": "Modularność · widoczne dziury A/B/C",
+  "note": "[Claude] borderRings 0/2/3",
+  "cp": "CP057"
  }
 ]
