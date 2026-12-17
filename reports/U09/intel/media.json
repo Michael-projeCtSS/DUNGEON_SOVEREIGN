@@ -2257,5 +2257,33 @@
   "title": "Ilmar · laska w dłoni 1×",
   "note": "[Claude] Play Mode, 20 kl./s, dwa ujęcia",
   "cp": "CP054"
+ },
+ {
+  "file": "reports/U09/review/cp055/BORIN_V31_JAW_STEPS.jpg",
+  "cat": "gameplay",
+  "title": "Borin · szczęka 0–100 % PRZED / PO",
+  "note": "[Claude] v3 vs v3.1",
+  "cp": "CP055"
+ },
+ {
+  "file": "reports/U09/review/cp055/BORIN_V31_HEAD_TURN.jpg",
+  "cat": "gameplay",
+  "title": "Borin · obrót głowy PRZED / PO",
+  "note": "[Claude] ±35°",
+  "cp": "CP055"
+ },
+ {
+  "file": "reports/U09/review/cp055/BORIN_V31_HEAD_TURN.mp4",
+  "cat": "video",
+  "title": "Borin · obrót głowy 1×",
+  "note": "[Claude] PRZED/PO obok siebie",
+  "cp": "CP055"
+ },
+ {
+  "file": "reports/U09/review/cp055/BORIN_V31_JAW.mp4",
+  "cat": "video",
+  "title": "Borin · szczęka do 16° 1×",
+  "note": "[Claude] PRZED/PO obok siebie",
+  "cp": "CP055"
  }
 ]

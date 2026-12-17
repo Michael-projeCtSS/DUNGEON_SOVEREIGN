@@ -69,6 +69,9 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP055 · Borin v3.1 (Claude, 17.12.2026)
+- `blender -b --python tools/blender/u09_borin_v3_polish.py -- .local/borin/recon3/BORIN_RECON_v3.blend .local/borin/recon3_1 16` → kopia SK_BORIN_RECON_v3_1.fbx do Art/Reconstruction/Borin → `U09BorinRecon.Import/Build("v3_1")`. Dowody: `U09BorinClips` z `#nohelm#jawmax16`.
+
 ## CP054 · Ilmar laska (Claude, 17.12.2026)
 - Kandydat `PF_U09_ILMAR_STAFF_v1` (lokalny): `U09MageKit.Run(..., mode "grip", side "L")` na PF_U09_HERO_MAGE + ARM-ARCANE_STAFF; kontroler `AC_U09_ILMAR_GAME` (klipy z gry, `U09MageKit.IkPass`). Dowody: `U09PoseBoard.Run`, `U09ShotSeq.Record` (widoki mfront/mside), `tools/report/pose_media.py`.
 - Runtime: `HandGrip`, `StaffHandIK`, `StaffBalance` (Presentation) + testy U09HandGripTests / U09StaffBalanceTests.

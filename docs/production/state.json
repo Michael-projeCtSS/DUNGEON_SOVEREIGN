@@ -1328,7 +1328,8 @@
     "U09-CP051",
     "U09-CP052",
     "U09-CP053",
-    "U09-CP054"
+    "U09-CP054",
+    "U09-CP055"
    ],
    "commits": [
     "ee45038",
@@ -1338,7 +1339,8 @@
     "865bd77",
     "c8af3b6",
     "e48e0fb",
-    "cd401d0"
+    "cd401d0",
+    "77160d9"
    ],
    "evidence": [
     "docs/production/CHARACTER_SOURCE_AUDIT.md",
@@ -1367,10 +1369,12 @@
     "reports/U09/review/cp053/SYLWEN_SHOT_SEQUENCE.jpg",
     "reports/U09/review/cp053/SYLWEN_BEFORE_AFTER_FACE.jpg",
     "reports/U09/review/cp054/ILMAR_STAFF_BEFORE_AFTER.jpg",
-    "reports/U09/review/cp054/ILMAR_POSE_MATRIX.jpg"
+    "reports/U09/review/cp054/ILMAR_POSE_MATRIX.jpg",
+    "reports/U09/review/cp055/BORIN_V31_JAW_STEPS.jpg",
+    "reports/U09/review/cp055/BORIN_V31_HEAD_TURN.jpg"
    ],
    "blockers": [],
-   "note": "Ilmar STAFF v1: laska w pięści (IK ręki, nadgarstek, chwyt, luźna pięść), macierz póz, 1x; ART REVIEW REQUIRED",
+   "note": "Borin v3.1: broda przy szczęce 0-100 %, obrót głowy bez rozdarcia; ART REVIEW REQUIRED",
    "updated": "2026-12-17"
   },
   "CHR-00": {
