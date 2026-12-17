@@ -1,0 +1,2870 @@
+{
+ "batch": "CP052-C",
+ "status": "RECONSTRUCTED_AFTER_LOSS",
+ "reconstructed": "U09-CP058 (18.12.2026) z planów partii i historii git; oryginalny MANIFEST.json (sha256) zginął razem z ../DS_LEGACY_ARCHIVE 17.12.2026",
+ "reason": "13 baz ras U03 spoza świata, kontrolery AC_U03_*",
+ "files": [
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_DwarfFemale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_DwarfFemale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_DwarfFemale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_DwarfFemale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_GnomeFemale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_GnomeFemale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_GnomeFemale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_GnomeFemale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_GnomeMale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_GnomeMale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_GnomeMale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_GnomeMale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_HighElfMale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_HighElfMale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_HighElfMale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_HighElfMale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_HumanFemale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_HumanFemale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_HumanFemale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_HumanFemale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_HumanMale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_HumanMale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_HumanMale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_HumanMale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_MinotaurFemale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_MinotaurFemale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_MinotaurFemale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_MinotaurFemale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_MinotaurMale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_MinotaurMale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_MinotaurMale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_MinotaurMale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_OgreMale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_OgreMale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_OgreMale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_OgreMale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_OrcFemale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_OrcFemale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_OrcFemale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_OrcFemale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_TrollFemale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_TrollFemale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_TrollFemale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_TrollFemale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_TrollMale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_TrollMale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_TrollMale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_TrollMale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_WerewolfMale.controller",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_WerewolfMale.controller\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Animation/U03/AC_U03_WerewolfMale.controller.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Animation/U03/AC_U03_WerewolfMale.controller.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/M_DwarfFemale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/SK_DwarfFemale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/SK_DwarfFemale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/SK_DwarfFemale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/SK_DwarfFemale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/T_DwarfFemale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/DwarfFemale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/M_GnomeFemale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/SK_GnomeFemale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/SK_GnomeFemale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/SK_GnomeFemale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/SK_GnomeFemale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/T_GnomeFemale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeFemale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/M_GnomeMale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/SK_GnomeMale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/SK_GnomeMale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/SK_GnomeMale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/SK_GnomeMale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/T_GnomeMale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/GnomeMale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/M_HighElfMale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/SK_HighElfMale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/SK_HighElfMale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/SK_HighElfMale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/SK_HighElfMale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/T_HighElfMale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HighElfMale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/M_HumanFemale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/SK_HumanFemale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/SK_HumanFemale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/SK_HumanFemale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/SK_HumanFemale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/T_HumanFemale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanFemale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/M_HumanMale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/SK_HumanMale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/SK_HumanMale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/SK_HumanMale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/SK_HumanMale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/T_HumanMale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/HumanMale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/HumanMale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/M_MinotaurFemale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/SK_MinotaurFemale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/SK_MinotaurFemale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/SK_MinotaurFemale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/SK_MinotaurFemale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/T_MinotaurFemale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurFemale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/M_MinotaurMale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/SK_MinotaurMale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/SK_MinotaurMale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/SK_MinotaurMale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/SK_MinotaurMale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/T_MinotaurMale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/MinotaurMale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/M_OgreMale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/SK_OgreMale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/SK_OgreMale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/SK_OgreMale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/SK_OgreMale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/T_OgreMale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OgreMale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OgreMale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/M_OrcFemale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/SK_OrcFemale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/SK_OrcFemale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/SK_OrcFemale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/SK_OrcFemale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/T_OrcFemale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/OrcFemale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/M_TrollFemale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/SK_TrollFemale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/SK_TrollFemale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/SK_TrollFemale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/SK_TrollFemale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/T_TrollFemale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollFemale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/M_TrollMale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/SK_TrollMale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/SK_TrollMale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/SK_TrollMale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/SK_TrollMale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/T_TrollMale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/TrollMale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/TrollMale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone0.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone0.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone0.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone0.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone1.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone1.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone1.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone1.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone2.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone2.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone2.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone2.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone3.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone3.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone3.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone3.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone4.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone4.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone4.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone4.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone5.mat",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone5.mat\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone5.mat.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/M_WerewolfMale_Tone5.mat.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/SK_WerewolfMale.fbx",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/SK_WerewolfMale.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/SK_WerewolfMale.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/SK_WerewolfMale.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_BaseColor.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_BaseColor.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_BaseColor.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_BaseColor.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_MetallicSmoothness.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_MetallicSmoothness.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_MetallicSmoothness.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_MetallicSmoothness.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Normal.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Normal.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Normal.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Normal.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_SkinMask.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_SkinMask.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_SkinMask.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_SkinMask.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone0.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone0.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone0.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone0.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone1.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone1.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone1.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone1.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone2.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone2.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone2.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone2.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone3.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone3.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone3.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone3.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone4.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone4.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone4.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone4.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone5.png",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone5.png\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone5.png.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/T_WerewolfMale_Tone5.png.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/u03_base.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/u03_base.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/u03_base.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/u03_base.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/u03_skin.json",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/u03_skin.json\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/u03_skin.json.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/U03/WerewolfMale/u03_skin.json.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_DwarfFemale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_DwarfFemale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_DwarfFemale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_DwarfFemale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_GnomeFemale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_GnomeFemale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_GnomeFemale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_GnomeFemale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_GnomeMale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_GnomeMale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_GnomeMale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_GnomeMale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HighElfMale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HighElfMale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HighElfMale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HighElfMale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HumanFemale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HumanFemale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HumanFemale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HumanFemale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HumanMale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HumanMale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HumanMale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_HumanMale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_MinotaurFemale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_MinotaurFemale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_MinotaurFemale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_MinotaurFemale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_MinotaurMale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_MinotaurMale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_MinotaurMale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_MinotaurMale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_OgreMale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_OgreMale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_OgreMale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_OgreMale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_OrcFemale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_OrcFemale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_OrcFemale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_OrcFemale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_TrollFemale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_TrollFemale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_TrollFemale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_TrollFemale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_TrollMale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_TrollMale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_TrollMale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_TrollMale.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_WerewolfMale.prefab",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_WerewolfMale.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_WerewolfMale.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout c8af3b6~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/U03/PF_U03_WerewolfMale.prefab.meta\""
+  }
+ ],
+ "tracked": 572,
+ "local_only": 0
+}

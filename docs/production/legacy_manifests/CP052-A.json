@@ -1,0 +1,200 @@
+{
+ "batch": "CP052-A",
+ "status": "RECONSTRUCTED_AFTER_LOSS",
+ "reconstructed": "U09-CP058 (18.12.2026) z planów partii i historii git; oryginalny MANIFEST.json (sha256) zginął razem z ../DS_LEGACY_ARCHIVE 17.12.2026",
+ "reason": "TANK-B-MOD (zastąpiony TANK-C-MOD), prefaby U08 bez riggu, U08 Guard, sceny lab",
+ "files": [
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/M_HERO_TANK_B_MOD_ARMOR.mat",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/M_HERO_TANK_B_MOD_ARMOR.mat.meta",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/SK_HERO_TANK_B_MOD_Rig.fbx",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/SK_HERO_TANK_B_MOD_Rig.fbx.meta",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_ARMOR_BaseColor.png",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_ARMOR_BaseColor.png.meta",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_ARMOR_MetallicSmoothness.png",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_ARMOR_MetallicSmoothness.png.meta",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_ARMOR_Normal.png",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_ARMOR_Normal.png.meta",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: .local/meshy/heroes/rig/HERO-TANK-B.fbx + .local/meshy/heroes/tex/HERO-TANK-B (Meshy) przez tools/unity/u09/U09MOD.cs"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Guard/SK_HeroGuard_v1.fbx",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Guard/SK_HeroGuard_v1.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Guard/SK_HeroGuard_v1.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Guard/SK_HeroGuard_v1.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Healer/SK_HeroHealer_v1.fbx",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Healer/SK_HeroHealer_v1.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Healer/SK_HeroHealer_v1.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Healer/SK_HeroHealer_v1.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Hunter/SK_HeroHunter_v1.fbx",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Hunter/SK_HeroHunter_v1.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Hunter/SK_HeroHunter_v1.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Hunter/SK_HeroHunter_v1.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Mage/SK_HeroMage_v1.fbx",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Mage/SK_HeroMage_v1.fbx\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Art/Characters/Unique/Party/Mage/SK_HeroMage_v1.fbx.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Characters/Unique/Party/Mage/SK_HeroMage_v1.fbx.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Heroes/PF_U09_HERO_TANK_B_MOD.prefab",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: prefab budowany przez tools/unity/u09/U09MOD.cs z .local/meshy/heroes/rig/HERO-TANK-B.fbx (nowy GUID; 0 odwołań w świecie U09)"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Heroes/PF_U09_HERO_TANK_B_MOD.prefab.meta",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: prefab budowany przez tools/unity/u09/U09MOD.cs z .local/meshy/heroes/rig/HERO-TANK-B.fbx (nowy GUID; 0 odwołań w świecie U09)"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroGuard_v1.prefab",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroGuard_v1.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroGuard_v1.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroGuard_v1.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroGuard_v1_Rig.prefab",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroGuard_v1_Rig.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroGuard_v1_Rig.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroGuard_v1_Rig.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroHealer_v1.prefab",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroHealer_v1.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroHealer_v1.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroHealer_v1.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroHunter_v1.prefab",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroHunter_v1.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroHunter_v1.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroHunter_v1.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroMage_v1.prefab",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroMage_v1.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroMage_v1.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroMage_v1.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroRogue_v1.prefab",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroRogue_v1.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroRogue_v1.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroRogue_v1.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroTank_v1.prefab",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroTank_v1.prefab\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroTank_v1.prefab.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Unique/PF_U08_HeroTank_v1.prefab.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Scenes/Characters/U08_Lineup.unity",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_Lineup.unity\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Scenes/Characters/U08_Lineup.unity.meta",
+   "git_tracked": true,
+   "restore": "git checkout 865bd77~1 -- \"Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Scenes/Characters/U08_Lineup.unity.meta\""
+  },
+  {
+   "path": "Assets/DungeonSovereign/Scenes/Characters/U09_ModularGate.unity",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: scena laboratoryjna (zastąpiona U09_ModularGate_C); odtworzenie tylko na żądanie"
+  },
+  {
+   "path": "Assets/DungeonSovereign/Scenes/Characters/U09_ModularGate.unity.meta",
+   "git_tracked": false,
+   "restore": "LOCAL SOURCE: scena laboratoryjna (zastąpiona U09_ModularGate_C); odtworzenie tylko na żądanie"
+  }
+ ],
+ "tracked": 24,
+ "local_only": 14
+}

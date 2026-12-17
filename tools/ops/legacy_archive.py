@@ -3,13 +3,16 @@
 
   archive <plan.txt> <BATCH> --reason "..." [--successor "..."]
       copies every '#exclusive' asset of a U09PurgePlan output (+ its .meta) to
-      ../DS_LEGACY_ARCHIVE/<BATCH>/ keeping the Unity folder structure, writes MANIFEST.json (sha256, size, git
+      .local/legacy_archive/<BATCH>/ keeping the Unity folder structure, writes MANIFEST.json (sha256, size, git
       tracked + last commit, reason, successor) and RESTORE.md, then re-reads every copy and compares hashes.
   verify <BATCH>      re-hashes the archive against its manifest.
   delete <BATCH>      removes the originals only when verify passes (git rm for tracked files, unlink for local ones).
   restore <BATCH>     copies the archive back into the project (Unity re-imports with the same GUIDs from the .meta files).
 
-The archive lives outside Assets, so Unity never imports it. Local-only (gitignored, e.g. Meshy-derived) files are
+The archive lives outside Assets, so Unity never imports it. CP058: it lives inside the repo folder (.local, gitignored) -
+the sibling folder ../DS_LEGACY_ARCHIVE was lost in a disk clean-up on 17.12.2026 - and every MANIFEST.json is also
+copied to docs/production/legacy_manifests/ (tracked), so the file list, hashes and restore commits survive the archive.
+Override the location with the DS_LEGACY_ARCHIVE environment variable (e.g. a second disk). Local-only (gitignored, e.g. Meshy-derived) files are
 archived like the rest: git history is not a backup for them. Nothing here is published.
 """
 import argparse, hashlib, json, shutil, subprocess, sys
@@ -18,7 +21,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 UP = ROOT / 'Unity' / 'DUNGEON SOVEREIGN'
-ARCH = ROOT.parent / 'DS_LEGACY_ARCHIVE'
+import os
+ARCH = Path(os.environ.get('DS_LEGACY_ARCHIVE') or ROOT / '.local' / 'legacy_archive')
+MANIFESTS = ROOT / 'docs' / 'production' / 'legacy_manifests'
 
 
 def sha(p):
@@ -65,6 +70,8 @@ def archive(a):
                reason=a.reason, successor=a.successor, files=files, total_bytes=sum(f['bytes'] for f in files),
                local_only=sum(not f['git_tracked'] for f in files))
     (dst / 'MANIFEST.json').write_text(json.dumps(man, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    MANIFESTS.mkdir(parents=True, exist_ok=True)
+    (MANIFESTS / f'{a.batch}.json').write_text(json.dumps(man, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     (dst / 'RESTORE.md').write_text(
         f'# {a.batch} · odzyskanie\n\nPowód archiwizacji: {a.reason}\n\nNastępca: {a.successor}\n\n'
         f'Kopia z HEAD `{head}`; struktura `Unity/Assets/...` jak w projekcie, z plikami .meta (te same GUID).\n\n'

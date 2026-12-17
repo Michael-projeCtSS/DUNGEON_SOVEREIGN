@@ -12,7 +12,7 @@ a nie tylko zmieniają status. Rejestr kanoniczny: sekcja `characters` w `report
    - nazwy-literały w kodzie runtime (osobno: narzędzia edytora, `tools/`, inne sceny).
    Brak odwołania GUID nie jest dowodem nieużywania.
 2. **Plan partii:** Unity `U09PurgePlan.Run(cand.txt)` zwraca wyłącznie zależności, do których nie dociera żaden inny prefab, scena, Resources, Data ani kandydat Reconstruction. Pliki współdzielone zostają.
-3. **Kopia:** `python tools/ops/legacy_archive.py archive <plan> <BATCH> --reason … --successor …`. Zapis do `../DS_LEGACY_ARCHIVE/<BATCH>/` (poza Assets):
+3. **Kopia:** `python tools/ops/legacy_archive.py archive <plan> <BATCH> --reason … --successor …`. Zapis do `.local/legacy_archive/<BATCH>/` (poza Assets; od CP058, wcześniej `../DS_LEGACY_ARCHIVE` – utracone 17.12.2026, manifesty odtworzone w `docs/production/legacy_manifests/`):
    - pliki i `.meta` (te same GUID);
    - SHA-256;
    - stan git i ostatni commit;

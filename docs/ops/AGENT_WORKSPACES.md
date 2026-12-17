@@ -49,3 +49,10 @@ Prototyp Godota (`project.godot`, `scenes/`, `scripts/`, `assets/`, `addons/`) z
 - `tools/check-kit.py` – walidator pakietu S00; wymaga plików startowych Godota. Od CP031 akceptuje je w korzeniu albo w `archive/godot/` (bezpieczne przeniesienie później).
 - `tools/local_ai/asset_factory.py doctor` – sprawdzał tylko obecność `project.godot` jako znacznika projektu; od CP031 akceptuje projekt Unity. Moduł jest importowany przez fabryki ART-002…U03 (stała `ROOT`), bez innych zależności od Godota.
 Przeniesienie do `archive/godot/` = osobny krok przy zamkniętym edytorze, po decyzji właściciela; nic nie zostało usunięte.
+
+## 8. Ochrona przed utratą workspace (od U09-CP058)
+Po utracie katalogów obok repo 17.12.2026 (raport `docs/ops/RECOVERY_CP058.md`):
+- rejestr workspace i archiwów: `tools/ops/workspaces.json`;
+- na początku i końcu sesji: `python tools/ops/workspace_guard.py check` oraz `python tools/ops/workspace_guard.py snapshot` (bundle commitów spoza remote + zip plików niezacommitowanych i cennych ignorowanych; `.local/backups`, druga kopia `--dest`);
+- nigdy `git worktree prune`, `git gc --prune` ani usuwanie gałęzi bez kopii zdalnej, dopóki `check` zgłasza `prunable`/brak katalogu;
+- archiwum Legacy w `.local/legacy_archive` (poza Assets), manifesty w git `docs/production/legacy_manifests/`.

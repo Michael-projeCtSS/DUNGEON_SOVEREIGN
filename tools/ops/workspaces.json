@@ -1,0 +1,19 @@
+{
+ "schema": "ds.workspaces.v1",
+ "note": "U09-CP058 (recovery): every agent workspace and archive of the project. Paths relative to the folder that holds DUNGEON_SOVEREIGN. tools/ops/workspace_guard.py snapshots and checks them. 'keep_ignored' = gitignored but valuable files (git is not a backup for them).",
+ "workspaces": [
+  {"id": "MAIN", "agent": "Claude", "path": "DUNGEON_SOVEREIGN", "kind": "repo",
+   "keep_ignored": ["Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/Reconstruction/**", "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Reconstruction/**", "tools/blender/face_cfg/**"]},
+  {"id": "CF", "agent": "Codex", "path": "DS_CF_U09", "kind": "clone",
+   "keep_ignored": [".local/CF*/**", ".local/meshyCF/**", "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Art/CFMesh/**", "Unity/DUNGEON SOVEREIGN/Assets/DungeonSovereign/Prefabs/Characters/Travel/**", "reports/U09-CF/**"]},
+  {"id": "AUDIO", "agent": "Grok", "path": "DS_AUDIO_FACTORY", "kind": "worktree", "branch": "audio/factory-001",
+   "keep_ignored": ["audio/factory/SOURCE/**", "audio/factory/REVIEW/**"]},
+  {"id": "OPS", "agent": "Grok", "path": "DS_OPS_CLEANUP", "kind": "worktree", "branch": "ops/cleanup-001", "keep_ignored": []},
+  {"id": "INTEGRATION", "agent": "Claude", "path": "DS_INTEGRATION", "kind": "worktree", "branch": "integration/ops-cleanup-001", "keep_ignored": []}
+ ],
+ "archives": [
+  {"id": "LEGACY", "path": "DUNGEON_SOVEREIGN/.local/legacy_archive", "manifests": "DUNGEON_SOVEREIGN/docs/production/legacy_manifests"}
+ ],
+ "snapshot_dest": "DUNGEON_SOVEREIGN/.local/backups",
+ "max_ignored_mb": 4096
+}
