@@ -71,11 +71,7 @@ namespace DungeonSovereign.Tests.EditMode
             Assert.That(triangles, Is.GreaterThan(1000).And.LessThanOrEqualTo(RaceStagingBuilder.TriangleBudget), "triangle budget");
         }
 
-        [Test]
-        public void StagingSceneIsInBuildSettings()
-        {
-            Assert.IsTrue(EditorBuildSettings.scenes.Any(s => s.path == RaceStagingBuilder.ScenePath && s.enabled));
-        }
+        // CP052: U01 staging scene archived (Legacy Purge CP052-B) and removed from Build Settings; its build-settings test left with it.
 
         [Test]
         public void EquipmentSlotsCoverTheWorkingList()

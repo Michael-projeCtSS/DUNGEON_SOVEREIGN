@@ -11,21 +11,7 @@ namespace DungeonSovereign.Tests.EditMode
     /// <summary>U03 ATLAS contract: 24 slots, modules with their own bones, animation method test with finger bones.</summary>
     public class U03AtlasTests
     {
-        [Test]
-        public void AtlasHas24SlotsAndMarksMissingBases()
-        {
-            if (!System.IO.File.Exists(U03AtlasBuilder.Scene)) Assert.Inconclusive("atlas scene not built");
-            EditorSceneManager.OpenScene(U03AtlasBuilder.Scene);
-            var lab = Object.FindAnyObjectByType<RaceLab>();
-            Assert.NotNull(lab);
-            Assert.AreEqual(24, lab.entries.Length);
-            foreach (var e in lab.entries)
-            {
-                Assert.NotNull(e.instance, e.key);
-                if (e.body == null) Assert.IsTrue(e.instance.name.StartsWith("MISSING_"), $"{e.key}: missing base must be an explicit marker");
-            }
-            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
-        }
+        // CP052: the U03 atlas lab scene was archived (Legacy Purge CP052-B, DS_LEGACY_ARCHIVE); its scene test left with it.
 
         [Test]
         public void BasePrefabsShowTheStandardFace()

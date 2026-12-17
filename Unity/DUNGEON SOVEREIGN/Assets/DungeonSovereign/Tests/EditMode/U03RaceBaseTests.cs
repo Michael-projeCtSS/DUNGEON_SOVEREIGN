@@ -63,22 +63,7 @@ namespace DungeonSovereign.Tests.EditMode
             }
         }
 
-        [Test]
-        public void RaceLabListsEveryProducedBase()
-        {
-            EditorSceneManager.OpenScene(U03RaceLabBuilder.LabScene);
-            var lab = Object.FindAnyObjectByType<RaceLab>();
-            Assert.IsNotNull(lab);
-            CollectionAssert.AreEquivalent(Keys, lab.entries.Select(e => e.key).ToArray());
-            foreach (var e in lab.entries)
-            {
-                Assert.IsNotNull(e.body, e.key);
-                Assert.IsNotNull(e.animator, e.key);
-                Assert.AreEqual(7, e.tones.Length, $"{e.key}: generator + 6 palette tones");
-                lab.SetFace(System.Array.IndexOf(lab.entries, e), 1);
-                Assert.AreEqual(1, e.Face, $"{e.key}: face variant switch");
-                lab.SetFace(System.Array.IndexOf(lab.entries, e), 0);
-            }
-        }
+        // CP052: U03 race lab scene archived (Legacy Purge CP052-B); the per-base contract tests above still cover every remaining base.
+
     }
 }
