@@ -1,16 +1,14 @@
 # RESUME · Claude (Core Engineering + Technical Art Lead / Character Co-Producer, integracja main)
 
-Stan na 16.12.2026, koniec sesji „OPERATION CHARACTER RECONSTRUCTION — GLOBAL VISUAL QUALITY STANDARD — REV.3” (CP047–CP050). Wcześniej: CP046 (Borin v2 + audyt źródeł), VISUAL OVERHAUL (CP043–CP045).
+Stan na 17.12.2026, w trakcie dyrektywy „OPERATION CHARACTER FACTORY CONSOLIDATION — CHARACTER RECONSTRUCTION + LEGACY PURGE” (CP051–CP065); wykonane CP051–CP056 (HANDOFF: „STAN SESJI CLAUDE · 17.12.2026”). Wcześniej: REV.3 (CP047–CP050).
 - U09 jest **otwarty**. Gameplay zamrożony (bez AI, balansu, ekonomii i nowych systemów).
 - Zasada REV.3: ONE GAME — ONE VISUAL QUALITY STANDARD; modele U03/U07/U08 = LEGACY_REFERENCE_ONLY; TECH_PASS ≠ ART_PASS.
 
 1. **Czytaj:** `HANDOFF.md` (sekcje CP047–CP050), `docs/production/VISUAL_GOLD_STANDARD.md` (rejestr statusów postaci), `docs/production/MESHY_CATALOG.md`, `docs/production/CHARACTER_SOURCE_AUDIT.md` („Zmiany po audycie”), `docs/production/STATUS.md` (CHR-00, CHR-01).
-2. **Kolejność dyrektywy REV.3 i postęp:** standard + katalog (CP047 ✔) → Borin v3 (CP048 ✔) → Alda (CP049 ✔ v1) → Kesh (CP050 ✔ v1) → **Sylwen → Ilmar** → animacje bohaterów → bossowie → portrety na prawdziwych modelach → UI → pełny przegląd wizualny.
+2. **Kolejność dyrektywy CONSOLIDATION i postęp:** CP051 rejestr ✔ → CP052 purge ✔ → CP053 Sylwen ✔ → CP054 Ilmar laska ✔ → CP055 Borin v3.1 ✔ → CP056 Kesh/Alda v1.1 ✔ (łaty warkoczy i postawa Aldy otwarte) → **CP057 modularność bez dziur** → CP058 wspólny pipeline CF (race-aware) → CP059 macierz animacji 19 kategorii → CP060 bossowie → CP061 przegląd IP → CP062 portrety 5/20/40 → CP063 UI A/B/C → CP064 test drużyny + build → CP065 przegląd końcowy.
 3. **Czeka na właściciela (ART REVIEW):** Borin v3 (włosy A/B, hełm A/B/C), Alda v1, Kesh v1 zamiast modeli w świecie; wzorce Gold Standard; ryzyko IP (DS_FROSTBLADE/DS_BODY = Król Śmierci, LDR-TROLL); Król Śmierci DSM vs DS v4; Pan Kości.
-4. **Następne zadanie (dokładnie):**
-   - **Sylwen** (`PF_U09_HERO_HUNTER`, HERO-HUNTER): ortho (`u09_hero_ortho.py <fbx> <out> <cz> 0.12` + siatka cm), głębia oka promieniem (y powierzchni + 1,07·rad), `face_cfg/sylwen.json`, face → face_tex → (hair, jeśli kolor włosów odróżnia się od stroju) → `U09AldaRecon.Import/Build("…","SYLWEN")`; łuk, kołczan, strzały, cięciwa (F6 `loadoutHUNTER`); prawdziwa sekwencja strzału bez zmiany czasów mechaniki.
-   - **Ilmar** (`PF_U09_HERO_MAGE`): to samo + laska w dłoni zamiast na plecach (socket/oś/IK), szata warstwowo.
-   - Drobne: smuga na prawym policzku Kesha (diagnoza), ocieplenie skóry Aldy, różdżka Aldy schowana w torbie w idle (potrzebny idle z uniesioną dłonią albo kabura).
+4. **Następne zadanie (dokładnie):** CP057 – audyt `ModularOutfit` (sloty, maski ciała, LOD) na HERO-TANK-C i kandydatach: przełączanie każdego slotu bez dziur w ciele (render ciała z wyłączonym slotem, wykrycie krawędzi brzegowych), kontrakty bez zmian. Równolegle domknięcie Aldy: łaty po warkoczach (kolor łaty = średnia sąsiedniej szaty zamiast jednego teksela, `u09_hero_hair.py`) i postawa.
+   - Nowe narzędzia CP055–CP056: `u09_borin_v3_polish.py`, `u09_hero_face_normals.py`, `u09_hero_hair_hue.py`, `u09_hero_skin_warm.py`; `U09AldaRecon.Import/Build(hero, ver)`; `U09PoseBoard` (flagi `spdX`, `closeR`, kontroler "" = override ClassLoadouts); `U09BorinClips` (`#jawmaxNN`, `#nohair`, `#hairtint`, kroki `jawsteps`).
 5. **Pipeline twarzy (ogólny):** `tools/blender/u09_hero_prep.py` (import CF FBX, punkty twarzy) → `FACECFG=tools/blender/face_cfg/<hero>.json u09_borin_face.py` (gałki, powieki Blink, LeftEye/RightEye/Jaw) → `u09_hero_face_tex.py` (namalowana twardówka) → `u09_hero_hair.py` (włosy jako `SK_<P>_HAIR` + łaty otworów) → kopia do `Art/Reconstruction/<Hero>/` → Unity `U09AldaRecon.Import(hero)` + `Build("original", hero)`. Skrypty budowy: `u09_alda_v1_build.sh`, `u09_kesh_v1_build.sh`, `u09_borin_v3_build.sh`.
    - Dowody: `U09CharStudio` (flagi `#blinkNN #gazeL/R/U/D #jawNN #nohair #loadoutXXX #game #turn`), `U09BorinClips`, `HERO=… PFX=… CLS=… WEAPON=… python tools/report/alda_boards.py`.
 6. **Pułapki:**
