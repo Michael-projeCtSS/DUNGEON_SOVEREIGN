@@ -2173,5 +2173,68 @@
   "title": "CP052 · Legacy Purge – partie i przed/po",
   "note": "[Claude] 674 pliki, 181,1 MB poza projektem",
   "cp": "CP052"
+ },
+ {
+  "file": "reports/U09/review/cp053/SYLWEN_SHOT_SEQUENCE.jpg",
+  "cat": "gameplay",
+  "title": "Sylwen · sekwencja strzału (kluczowe klatki)",
+  "note": "[Claude] kandydat RECON v1, 1×",
+  "cp": "CP053"
+ },
+ {
+  "file": "reports/U09/review/cp053/SYLWEN_SHOT_1X.mp4",
+  "cat": "video",
+  "title": "Sylwen · strzał z łuku 1×",
+  "note": "[Claude] Play Mode, 20 kl./s",
+  "cp": "CP053"
+ },
+ {
+  "file": "reports/U09/review/cp053/SYLWEN_BEFORE_AFTER_FACE.jpg",
+  "cat": "gameplay",
+  "title": "Sylwen · twarz PRZED / PO",
+  "note": "[Claude]",
+  "cp": "CP053"
+ },
+ {
+  "file": "reports/U09/review/cp053/SYLWEN_BLINK_GAZE.jpg",
+  "cat": "gameplay",
+  "title": "Sylwen · powieki i spojrzenie",
+  "note": "[Claude]",
+  "cp": "CP053"
+ },
+ {
+  "file": "reports/U09/review/cp053/SYLWEN_BOW_DIAG.jpg",
+  "cat": "gameplay",
+  "title": "Sylwen · chwyt łuku PRZED / PO",
+  "note": "[Claude]",
+  "cp": "CP053"
+ },
+ {
+  "file": "reports/U09/review/cp053/SYLWEN_BOW_OPTIONS.jpg",
+  "cat": "gameplay",
+  "title": "Sylwen · łuk A/B do decyzji",
+  "note": "[Claude]",
+  "cp": "CP053"
+ },
+ {
+  "file": "reports/U09/review/cp053/SYLWEN_SILHOUETTE.jpg",
+  "cat": "gameplay",
+  "title": "Sylwen · sylwetka PRZED / PO",
+  "note": "[Claude]",
+  "cp": "CP053"
+ },
+ {
+  "file": "reports/U09/review/cp053/SYLWEN_HEAD_TURN.mp4",
+  "cat": "video",
+  "title": "Sylwen · obrót głowy PRZED / PO 1×",
+  "note": "[Claude]",
+  "cp": "CP053"
+ },
+ {
+  "file": "reports/U09/review/cp053/SYLWEN_BLINK.mp4",
+  "cat": "video",
+  "title": "Sylwen · mrugnięcie PRZED / PO 1×",
+  "note": "[Claude]",
+  "cp": "CP053"
  }
 ]

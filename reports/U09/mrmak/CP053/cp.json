@@ -1,0 +1,175 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP053",
+ "generated_utc": "2026-12-17T19:49:23+00:00",
+ "title": "Sylwen RECON v1: oczy, powieki, szczęka, chwyt łuku, osobna cięciwa i kołczan, pełna sekwencja strzału 1×",
+ "date": "2026-12-17",
+ "goal": "U09-CP053 (CHARACTER RECONSTRUCTION, Sylwen): prawdziwe oczy i powieki, łuk jako osobna geometria z chwytem, cięciwą, strzałą i kołczanem, sekwencja strzału bez zmiany czasów walki.",
+ "sections": [
+  "overview",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "PlayMode 5/5",
+ "cp_cost_pln": 58.46,
+ "commits": [
+  {
+   "hash": "e48e0fb",
+   "subject": "U09 checkpoint 53 (SYLWEN RECON v1): eyes, lids, jaw, SmartRig hand-chain repair, live-string bow, separate quiver and arrow, full shot sequence"
+  },
+  {
+   "hash": "e77c20d",
+   "subject": "U09 CP052: report data (latest CP052 - Legacy Purge batches B/B2/C, 674 files 181.1 MB archived and removed in CP051-CP052; node CHR-01; test-unity 190/5/0; Mr. Mak tab U09-CP052 under CLAUDE; costs; handoff)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP053",
+  "previous": "CP052",
+  "date": "2026-12-17",
+  "title": "Sylwen RECON v1: oczy, powieki, szczęka, chwyt łuku, osobna cięciwa i kołczan, pełna sekwencja strzału 1×",
+  "goal": "U09-CP053 (CHARACTER RECONSTRUCTION, Sylwen): prawdziwe oczy i powieki, łuk jako osobna geometria z chwytem, cięciwą, strzałą i kołczanem, sekwencja strzału bez zmiany czasów walki.",
+  "highlights": [
+   "[Claude] Sylwen ma gałki oczne, powieki (mrugnięcie 0–100 %), kierunki spojrzenia i kość szczęki; twarz U09 zachowana",
+   "[Claude] Naprawa rigu dłoni SmartRig: palce i dłoń były podpięte pod przedramię (dłoń nie szła za nadgarstkiem); teraz pod dłonią, lewa pięść zaciśnięta na majdanie",
+   "[Claude] Łuk z osobną cięciwą BowString: strzała z kołczanu, nałożenie, naciąg do twarzy, puszczenie i powrót – nagranie 1×"
+  ],
+  "done": [
+   "[Claude] Pipeline twarzy (ortho + ray cast, face_cfg/sylwen.json) → izolowany kandydat PF_U09_SYLWEN_RECON_v1 (nie w grze)",
+   "[Claude] tools/blender/u09_bow_live.py: łuk U07 bez cięciwy z zaczepami NOCK_TOP/NOCK_BOTTOM, strzała, kołczan z 7 strzałami (proceduralnie, 0 PLN)",
+   "[Claude] Runtime BowString (prezentacja): fazy spoczynek → strzała w dłoni → naciąg → puszczenie, sterowane wyłącznie pozycją dłoni z animacji; test EditMode",
+   "[Claude] Kalibracja łuku w pozie pełnego naciągu (U09ShotSeq.Calibrate): majdan pionowo, cięciwa po stronie łuczniczki; nagrania z blokadą klatek (Time.captureFramerate) = 1×",
+   "[Claude] Meshy ARM-BOW sprawdzony jako pierwszy: jedna siatka z cięciwą, 1,9 m – wariant B do decyzji"
+  ],
+  "new_media": [
+   "SYLWEN_SHOT_SEQUENCE + SYLWEN_SHOT_1X.mp4",
+   "SYLWEN_BEFORE_AFTER_FACE",
+   "SYLWEN_BLINK_GAZE",
+   "SYLWEN_BOW_DIAG",
+   "SYLWEN_BOW_OPTIONS",
+   "SYLWEN_SILHOUETTE",
+   "SYLWEN_HEAD_TURN + filmy mrugnięcia, szczęki, idle"
+  ],
+  "fixed": [
+   "Dłonie Sylwen: łańcuch palców pod kością dłoni (kandydat); ClassLoadouts: chwyt przy kostkach dla kandydatów z naprawionym łańcuchem (bohaterowie w świecie bez zmian)"
+  ],
+  "temporary": [
+   "Sekwencja strzału działa na kontrolerze demo kandydata (klipy Mixamo Pro Longbow, lokalne); w grze atak łowczyni nadal używa wspólnego klipu miecza – podmiana po akceptacji modelu, z zachowaniem czasu trafienia"
+  ],
+  "new_problems": [
+   "Palce SmartRig to jeden segment: chwyt przybliżony, w celowaniu palce lewej dłoni proste przed majdanem (prawdziwe kości palców = wspólny pipeline CF, CP058)",
+   "Kołczan proceduralny – prostszy detal niż strój Meshy"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Sylwen RECON v1: ACCEPT_ART / poprawki",
+   "Łuk: A (U07 z żywą cięciwą) czy B (Meshy ARM-BOW po wycięciu cięciwy)",
+   "Bez zmian: Borin v3, Alda v1, Kesh v1, Król Śmierci DSM vs v4, Pan Kości, tożsamość Ilmara"
+  ],
+  "next": [
+   "[Claude] CP054 Ilmar RECON v1: twarz, włosy, laska w dłoni (ta sama naprawa dłoni), pozy rzucania",
+   "[Claude] CP055 Borin v3 polish"
+  ],
+  "cost_note": "CP053 ≈ 58,46 PLN hipotetycznej wartości tokenów (ESTIMATE: różnica kumulatywnych 3657,24 − 3598,78 PLN, cennik API, kurs NBP); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (bez generacji, bez pobrań); kumulatywnie 3657,24 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "test-unity: kompilacja PASS, EditMode 192/192 (ponowienie z limitem 1500 s po przekroczeniu 600 s; w tym 2 nowe U09BowStringTests), PlayMode 5/5, konsola 0 błędów",
+  "gameplay": [
+   {
+    "title": "[Claude] Sylwen · sekwencja strzału 1×",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Wyjęcie strzały z kołczanu, nałożenie, naciąg z cięciwą do palców, puszczenie, powrót. Kandydat izolowany, czasy walki bez zmian.",
+    "images": [
+     "reports/U09/review/cp053/SYLWEN_SHOT_SEQUENCE.jpg"
+    ],
+    "video": "reports/U09/review/cp053/SYLWEN_SHOT_1X.mp4"
+   },
+   {
+    "title": "[Claude] Sylwen · twarz PRZED / PO",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Gałki oczne, powieki, szczęka; twarz U09 zachowana.",
+    "images": [
+     "reports/U09/review/cp053/SYLWEN_BEFORE_AFTER_FACE.jpg",
+     "reports/U09/review/cp053/SYLWEN_BLINK_GAZE.jpg"
+    ]
+   },
+   {
+    "title": "[Claude] Sylwen · łuk, chwyt i kołczan",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Łuk w pięści, osobna cięciwa, osobny kołczan; warianty A/B łuku.",
+    "images": [
+     "reports/U09/review/cp053/SYLWEN_BOW_DIAG.jpg",
+     "reports/U09/review/cp053/SYLWEN_BOW_OPTIONS.jpg",
+     "reports/U09/review/cp053/SYLWEN_SILHOUETTE.jpg"
+    ]
+   }
+  ],
+  "content": [],
+  "improvements": [],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Kod: UI/Portraits/PortraitStudio.cs (React, Pose, renderBudget, reactions A/B, FindEyelids), Hud/SovElements.cs, Hud/DsElements.cs",
+   "Budżet: Step() – High zawsze, pozostałe rotacyjnie do renderBudget; Animator klonu wyłączony i krokowany Update(dt od ostatniego renderu)",
+   "Pomiar rajdu (edytor, 40 portretów + 40 kopii bohaterów w świecie): bez limitu 24 render/klatkę 68,4 / 117,9 ms; limit 8: 53,2 / 89,8 ms (dwa przebiegi) – reports/U09/data/portraits_cp045*.txt",
+   "Sonda: tools/unity/u09/U09PortraitReact.cs (Play → Arm(dir) → portraits.txt), tablica tools/report/portrait_board.py"
+  ],
+  "branch": "main",
+  "commits": [
+   "e48e0fb"
+  ],
+  "current_task": {
+   "title": "Character Factory Consolidation: Ilmar",
+   "state": "IN PROGRESS",
+   "nodes": [
+    "CHR-01"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "ART REVIEW REQUIRED",
+  "changed": [
+   "Kandydat Sylwen RECON v1 z łukiem, cięciwą i kołczanem; BowString; naprawa łańcucha dłoni SmartRig w budowie kandydatów"
+  ],
+  "coordination": "Codex: klon DS_CF_U09 nietknięty; pliki CF HERO-HUNTER tylko odczyt. Rezerwacja SYLWEN (CLA) zwolniona po CP053."
+ }
+}

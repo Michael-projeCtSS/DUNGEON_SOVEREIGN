@@ -1,50 +1,80 @@
 {
- "checkpoint": "CP052",
- "previous": "CP051",
+ "checkpoint": "CP053",
+ "previous": "CP052",
  "date": "2026-12-17",
- "title": "Legacy Purge: sceny laboratoryjne, stare kandydaty Borina i nieużywane bazy ras U03 poza projektem",
- "goal": "U09-CP052 (OPERATION LEGACY PURGE): fizyczne usunięcie kolejnych partii przestarzałych assetów po audycie zależności, z kopią poza projektem i kontrolą referencji.",
+ "title": "Sylwen RECON v1: oczy, powieki, szczęka, chwyt łuku, osobna cięciwa i kołczan, pełna sekwencja strzału 1×",
+ "goal": "U09-CP053 (CHARACTER RECONSTRUCTION, Sylwen): prawdziwe oczy i powieki, łuk jako osobna geometria z chwytem, cięciwą, strzałą i kołczanem, sekwencja strzału bez zmiany czasów walki.",
  "highlights": [
-  "[Claude] Razem CP051–CP052: 674 pliki, 181,1 MB poza aktywnym projektem; prefaby postaci 137 → 116; sceny w Build Settings 12 → 4",
-  "[Claude] Każda partia z kopią w DS_LEGACY_ARCHIVE (pliki + .meta, SHA-256, powód, następca, instrukcja odzyskania) i weryfikacją odczytu przed usunięciem",
-  "[Claude] 0 nowych brakujących referencji po każdej partii; testy przechodzą"
+  "[Claude] Sylwen ma gałki oczne, powieki (mrugnięcie 0–100 %), kierunki spojrzenia i kość szczęki; twarz U09 zachowana",
+  "[Claude] Naprawa rigu dłoni SmartRig: palce i dłoń były podpięte pod przedramię (dłoń nie szła za nadgarstkiem); teraz pod dłonią, lewa pięść zaciśnięta na majdanie",
+  "[Claude] Łuk z osobną cięciwą BowString: strzała z kołczanu, nałożenie, naciąg do twarzy, puszczenie i powrót – nagranie 1×"
  ],
  "done": [
-  "[Claude] Partia B: 13 historycznych scen laboratoryjnych postaci + SampleScene z wyłącznymi materiałami, lokalne prefaby Borin RECON v1/v2",
-  "[Claude] Partia B2: siatki Borin RECON v1/v2 (0 odwołań)",
-  "[Claude] Partia C: 13 baz ras U03 nieużywanych w świecie, Architekcie ani PartyRunner (całe foldery ras + kontrolery)",
-  "[Claude] Build Settings oczyszczone (U09BuildScenesPrune); rejestr kanoniczny: Borin RECON v1/v2 = ARCHIVE_ONLY; audyt zależności odświeżony"
+  "[Claude] Pipeline twarzy (ortho + ray cast, face_cfg/sylwen.json) → izolowany kandydat PF_U09_SYLWEN_RECON_v1 (nie w grze)",
+  "[Claude] tools/blender/u09_bow_live.py: łuk U07 bez cięciwy z zaczepami NOCK_TOP/NOCK_BOTTOM, strzała, kołczan z 7 strzałami (proceduralnie, 0 PLN)",
+  "[Claude] Runtime BowString (prezentacja): fazy spoczynek → strzała w dłoni → naciąg → puszczenie, sterowane wyłącznie pozycją dłoni z animacji; test EditMode",
+  "[Claude] Kalibracja łuku w pozie pełnego naciągu (U09ShotSeq.Calibrate): majdan pionowo, cięciwa po stronie łuczniczki; nagrania z blokadą klatek (Time.captureFramerate) = 1×",
+  "[Claude] Meshy ARM-BOW sprawdzony jako pierwszy: jedna siatka z cięciwą, 1,9 m – wariant B do decyzji"
  ],
  "new_media": [
-  "CP052_LEGACY_PURGE – partie, pliki, rozmiar, przed/po"
+  "SYLWEN_SHOT_SEQUENCE + SYLWEN_SHOT_1X.mp4",
+  "SYLWEN_BEFORE_AFTER_FACE",
+  "SYLWEN_BLINK_GAZE",
+  "SYLWEN_BOW_DIAG",
+  "SYLWEN_BOW_OPTIONS",
+  "SYLWEN_SILHOUETTE",
+  "SYLWEN_HEAD_TURN + filmy mrugnięcia, szczęki, idle"
  ],
  "fixed": [
-  "Aktywny projekt nie zawiera już historycznych scen laboratoryjnych postaci ani nieużywanych baz ras U03"
+  "Dłonie Sylwen: łańcuch palców pod kością dłoni (kandydat); ClassLoadouts: chwyt przy kostkach dla kandydatów z naprawionym łańcuchem (bohaterowie w świecie bez zmian)"
  ],
  "temporary": [
-  "DS v1–v3 i bazy U03/U03F używane przez świat i Architekta zostają do decyzji właściciela / integracji następców (powody w docs/production/LEGACY_PURGE.md)"
+  "Sekwencja strzału działa na kontrolerze demo kandydata (klipy Mixamo Pro Longbow, lokalne); w grze atak łowczyni nadal używa wspólnego klipu miecza – podmiana po akceptacji modelu, z zachowaniem czasu trafienia"
  ],
  "new_problems": [
-  "Liczba testów spadła razem z zarchiwizowanymi scenami: EditMode 193 → 190, PlayMode 7 → 5 (testy sprawdzały wyłącznie usunięte sceny lab)"
+  "Palce SmartRig to jeden segment: chwyt przybliżony, w celowaniu palce lewej dłoni proste przed majdanem (prawdziwe kości palców = wspólny pipeline CF, CP058)",
+  "Kołczan proceduralny – prostszy detal niż strój Meshy"
  ],
  "regressions": [],
  "owner_decisions": [
-  "Bez zmian: Borin v3, Alda v1, Kesh v1, Król Śmierci DSM vs DS v4, Pan Kości, tożsamość Ilmara (model elfki vs człowiek w danych)"
+  "Sylwen RECON v1: ACCEPT_ART / poprawki",
+  "Łuk: A (U07 z żywą cięciwą) czy B (Meshy ARM-BOW po wycięciu cięciwy)",
+  "Bez zmian: Borin v3, Alda v1, Kesh v1, Król Śmierci DSM vs v4, Pan Kości, tożsamość Ilmara"
  ],
  "next": [
-  "[Claude] CP053 Sylwen RECON v1: twarz, łuk ze zbrojowni Meshy, kołczan, sekwencja strzału 1×",
-  "[Claude] CP054 Ilmar RECON v1: twarz, włosy, laska w dłoni"
+  "[Claude] CP054 Ilmar RECON v1: twarz, włosy, laska w dłoni (ta sama naprawa dłoni), pozy rzucania",
+  "[Claude] CP055 Borin v3 polish"
  ],
- "cost_note": "CP052 ≈ 11,14 PLN (3598,78 − 3587,64; ESTIMATE, hipotetyczna wartość tokenów wg cennika API); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3598,78 PLN",
+ "cost_note": "CP053 ≈ 58,46 PLN hipotetycznej wartości tokenów (ESTIMATE: różnica kumulatywnych 3657,24 − 3598,78 PLN, cennik API, kurs NBP); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (bez generacji, bez pobrań); kumulatywnie 3657,24 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "test-unity PASS: kompilacja, EditMode 190/190, PlayMode 5/5, konsola 0; guid_check 0 nowych braków; canon check 0 ERROR.",
+ "tests_note": "test-unity: kompilacja PASS, EditMode 192/192 (ponowienie z limitem 1500 s po przekroczeniu 600 s; w tym 2 nowe U09BowStringTests), PlayMode 5/5, konsola 0 błędów",
  "gameplay": [
   {
-   "title": "[Claude] Legacy Purge: partie A–C",
-   "status": "TECHNICAL PASS",
-   "desc": "674 pliki / 181,1 MB poza projektem, kopia zweryfikowana, prefaby postaci 137 → 116.",
+   "title": "[Claude] Sylwen · sekwencja strzału 1×",
+   "status": "ART REVIEW REQUIRED",
+   "desc": "Wyjęcie strzały z kołczanu, nałożenie, naciąg z cięciwą do palców, puszczenie, powrót. Kandydat izolowany, czasy walki bez zmian.",
    "images": [
-    "reports/U09/review/cp052/CP052_LEGACY_PURGE.jpg"
+    "reports/U09/review/cp053/SYLWEN_SHOT_SEQUENCE.jpg"
+   ],
+   "video": "reports/U09/review/cp053/SYLWEN_SHOT_1X.mp4"
+  },
+  {
+   "title": "[Claude] Sylwen · twarz PRZED / PO",
+   "status": "ART REVIEW REQUIRED",
+   "desc": "Gałki oczne, powieki, szczęka; twarz U09 zachowana.",
+   "images": [
+    "reports/U09/review/cp053/SYLWEN_BEFORE_AFTER_FACE.jpg",
+    "reports/U09/review/cp053/SYLWEN_BLINK_GAZE.jpg"
+   ]
+  },
+  {
+   "title": "[Claude] Sylwen · łuk, chwyt i kołczan",
+   "status": "ART REVIEW REQUIRED",
+   "desc": "Łuk w pięści, osobna cięciwa, osobny kołczan; warianty A/B łuku.",
+   "images": [
+    "reports/U09/review/cp053/SYLWEN_BOW_DIAG.jpg",
+    "reports/U09/review/cp053/SYLWEN_BOW_OPTIONS.jpg",
+    "reports/U09/review/cp053/SYLWEN_SILHOUETTE.jpg"
    ]
   }
  ],
@@ -100,10 +130,10 @@
  ],
  "branch": "main",
  "commits": [
-  "c8af3b6"
+  "e48e0fb"
  ],
  "current_task": {
-  "title": "Character Factory Consolidation: Sylwen i Ilmar",
+  "title": "Character Factory Consolidation: Ilmar",
   "state": "IN PROGRESS",
   "nodes": [
    "CHR-01"
@@ -112,7 +142,7 @@
  "status_tech": "TECHNICAL PASS",
  "status_art": "ART REVIEW REQUIRED",
  "changed": [
-  "Legacy Purge partie B, B2, C; Build Settings 12 → 4; testy scen lab usunięte razem ze scenami"
+  "Kandydat Sylwen RECON v1 z łukiem, cięciwą i kołczanem; BowString; naprawa łańcucha dłoni SmartRig w budowie kandydatów"
  ],
- "coordination": "Codex: klon DS_CF_U09 nietknięty. Usunięte z main bazy U03 (ścieżki Codexa) nie były używane w grze; kopia z GUID w DS_LEGACY_ARCHIVE/CP052-C, odzysk legacy_archive.py restore."
+ "coordination": "Codex: klon DS_CF_U09 nietknięty; pliki CF HERO-HUNTER tylko odczyt. Rezerwacja SYLWEN (CLA) zwolniona po CP053."
 }

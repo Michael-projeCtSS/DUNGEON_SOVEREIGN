@@ -69,6 +69,11 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP053 · Sylwen RECON v1 (Claude, 17.12.2026)
+- Kandydat `PF_U09_SYLWEN_RECON_v1` (lokalny, Prefabs/Reconstruction): `sh tools/blender/u09_sylwen_v1_build.sh` → Unity `U09AldaRecon.Import/Build("original","SYLWEN")` → `python tools/blender/u09_bow_live.py` (łuk/strzała/kołczan) → `U09SylwenKit.Run` (łuk w pięści, kołczan, BowString). Kontroler demo strzału: `U09ShotSeq.Controller`, nagranie `U09ShotSeq.Record`, kalibracja `U09ShotSeq.Calibrate`.
+- Runtime: `Presentation/BowString.cs` (test `U09BowStringTests`); `ClassLoadouts.AutoGrip` – ścieżka kostek tylko dla dłoni z łańcuchem Bone_ pod kością dłoni (kandydaci), świat bez zmian.
+- W grze nadal PF_U09_HERO_HUNTER; podmiana po ACCEPT_ART.
+
 ## CP052 · Legacy Purge B/B2/C (Claude, 17.12.2026)
 - Partie CP052-B (sceny lab + Borin v1/v2 prefaby), B2 (siatki Borin v1/v2), C (13 baz U03) w `../DS_LEGACY_ARCHIVE/`; verify PASS; odzysk `python tools/ops/legacy_archive.py restore <BATCH>`.
 - Build Settings 12 → 4. Testy EditMode 190/190, PlayMode 5/5 (5 testów scen lab usuniętych razem ze scenami – lista w docs/production/LEGACY_PURGE.md).

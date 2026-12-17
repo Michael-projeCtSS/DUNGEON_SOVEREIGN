@@ -1326,7 +1326,8 @@
     "U09-CP049",
     "U09-CP050",
     "U09-CP051",
-    "U09-CP052"
+    "U09-CP052",
+    "U09-CP053"
    ],
    "commits": [
     "ee45038",
@@ -1334,7 +1335,8 @@
     "f3bf018",
     "9ec4b3b",
     "865bd77",
-    "c8af3b6"
+    "c8af3b6",
+    "e48e0fb"
    ],
    "evidence": [
     "docs/production/CHARACTER_SOURCE_AUDIT.md",
@@ -1359,10 +1361,12 @@
     "docs/production/LEGACY_PURGE.md",
     "reports/U09/data/test-unity-cp051.json",
     "reports/U09/review/cp052/CP052_LEGACY_PURGE.jpg",
-    "reports/U09/data/test-unity-cp052.json"
+    "reports/U09/data/test-unity-cp052.json",
+    "reports/U09/review/cp053/SYLWEN_SHOT_SEQUENCE.jpg",
+    "reports/U09/review/cp053/SYLWEN_BEFORE_AFTER_FACE.jpg"
    ],
    "blockers": [],
-   "note": "Legacy Purge B/B2/C: 674 pliki / 181,1 MB poza projektem (CP051-052), prefaby postaci 137 -> 116, kopia DS_LEGACY_ARCHIVE",
+   "note": "Sylwen RECON v1: oczy/powieki/Jaw, naprawa dłoni SmartRig, łuk z BowString, kołczan, sekwencja strzału 1x; ART REVIEW REQUIRED",
    "updated": "2026-12-17"
   },
   "CHR-00": {
