@@ -1,66 +1,75 @@
 {
- "checkpoint": "CP055",
- "previous": "CP054",
+ "checkpoint": "CP056",
+ "previous": "CP055",
  "date": "2026-12-17",
- "title": "Borin v3.1: broda trzyma się przy otwartej szczęce, policzek nie rozdziera się przy obrocie głowy; szczęka 0–100 %",
- "goal": "U09-CP055 (Borin v3 polish): przerwy brody przy szerokiej szczęce, odłamki zębów, kolizja broda–kołnierz, deformacja przy obrocie głowy; szczęka 0/25/50/75/100 %; włosy A/B i hełm A/B/C zachowane.",
+ "title": "Kesh v1.1: bez smugi na policzku, włosy osobną siatką, sztylety w klipach gry · Alda v1.1: ciepła skóra, dłoń na różdżce, różdżka poza torbą",
+ "goal": "U09-CP056: Alda (ciepła skóra, łaty warkoczy, różdżka przez torbę, dłoń, postawa) i Kesh (smuga, normalne, UV, włosy od kaptura geometrią, sztylety w prawdziwych animacjach).",
  "highlights": [
-  "[Claude] Przerwy między płytkami brody przy pełnym otwarciu szczęki: 1,49 → 0,33 mm (95. percentyl)",
-  "[Claude] Obrót głowy ±35°: usunięte rozdarcie policzka (osierocona grupa wag Bone_016 z rigu TANK-B)",
-  "[Claude] Szczęka 0/25/50/75/100 % PRZED/PO z bliska i nagrania 1×"
+  "[Claude] Kesh: smuga pod okiem usunięta (odchylenie cieniowania p95 12,3° → 2,2°)",
+  "[Claude] Kesh: włosy oddzielone od kaptura po barwie → osobna siatka SK_KESH_HAIR",
+  "[Claude] Alda: ciepła skóra, pięść na różdżce, różdżka poza torbą w idle"
  ],
  "done": [
-  "[Claude] u09_borin_v3_polish.py: nieniszczący przebieg na v3 (v3 zostaje) z pomiarem PRZED/PO w posed mesh",
-  "[Claude] Kandydat PF_U09_BORIN_RECON_v3_1 (lokalny); rejestr BORIN-RECON-v3_1",
-  "[Claude] U09BorinClips: #jawmaxNN i dokładne kroki szczęki"
+  "[Claude] u09_hero_face_normals.py: podział długich krawędzi przy oczodole + normalne z powierzchni sprzed zabiegu (UV i tekstura bez zmian)",
+  "[Claude] u09_hero_hair_hue.py: podział włosów po barwie albedo, klasyfikacja włosy/kaptur",
+  "[Claude] u09_hero_skin_warm.py: gradacja tylko skóry głowy i szyi, osobny materiał v1_1",
+  "[Claude] Komponent ArmClearance (+3 testy EditMode); HandGrip dla Aldy",
+  "[Claude] Sztylety Kesh w 10 ujęciach z prawdziwych klipów łotrzyka (ClassLoadouts)"
  ],
  "new_media": [
-  "BORIN_V31_JAW_STEPS",
-  "BORIN_V31_HEAD_TURN + BORIN_V31_HEAD_TURN.mp4",
-  "BORIN_V31_JAW.mp4"
+  "KESH_V11_FACE_HAIR",
+  "KESH_DAGGERS_GAME_CLIPS",
+  "ALDA_V11_SKIN_WAND"
  ],
  "fixed": [
-  "Borin (kandydat): broda przy szerokiej szczęce, rozdarcie policzka przy obrocie głowy, wagi barków na twarzy"
+  "Kesh (kandydat): smuga na policzku, włosy zrośnięte z kapturem",
+  "Alda (kandydat): chłodna skóra, otwarta dłoń z różdżką, różdżka w torbie w idle"
  ],
  "temporary": [
-  "Kandydat nie w grze; w grze nadal Borin z CF"
+  "Kandydaci nie w grze; w grze nadal Kesh i Alda z CF"
  ],
  "new_problems": [
-  "Drobne jasne szczeliny w dolnej części brody przy 75–100 % (zmniejszone, nie usunięte)",
-  "Odłamki zębów w kącikach ust nadal widoczne (poprawka wag kącików przygotowana, wyłączona – brak potwierdzenia na ujęciach)",
-  "Postrzępiony zarys płytek brody to geometria źródła TANK-B"
+  "Alda: łaty po warkoczach przy kołnierzu nadal widoczne (NOT DONE w CP056)",
+  "Alda: postawa bez zmian (NOT DONE)",
+  "Kesh: lekki namalowany cień pod wewnętrznym kącikiem prawego oka"
  ],
  "regressions": [],
  "owner_decisions": [
-  "Borin: hełm A/B/C i włosy A/B (bez zmian od CP048)",
-  "Borin v3.1: ACCEPT_ART / poprawki",
+  "Kesh v1.1 i Alda v1.1: ACCEPT_ART / poprawki",
+  "Borin: hełm A/B/C, włosy A/B; v3.1",
   "Ilmar i Sylwen (CP053–CP054)"
  ],
  "next": [
-  "[Claude] CP056 Alda (ciepła skóra, łaty warkocza, różdżka przez torbę, dłoń, postawa) i Kesh (smuga, włosy od kaptura, sztylety)",
-  "[Claude] CP057 modularność bez dziur"
+  "[Claude] CP056b/CP057: łaty warkoczy Aldy i postawa; modularność bez dziur",
+  "[Claude] CP058 wspólny pipeline CF z Codexem"
  ],
- "cost_note": "CP055 ≈ 12,75 PLN hipotetycznej wartości tokenów (ESTIMATE: różnica kumulatywnych, cennik API, kurs NBP); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; kumulatywnie 3695,39 PLN",
+ "cost_note": "CP056 ≈ 33,55 PLN hipotetycznej wartości tokenów (ESTIMATE: różnica kumulatywnych, cennik API, kurs NBP); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; kumulatywnie 3728,94 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "CP055 nie zmienia kodu runtime ani testów (tylko narzędzia Blender/edytor); obowiązuje wynik test-unity z CP054: kompilacja PASS, EditMode 197/197, PlayMode 5/5, konsola 0 błędów",
+ "tests_note": "test-unity CP056: edytor PASS, kompilacja PASS, EditMode 200/200 (+3 ArmClearance), PlayMode 5/5, konsola 0 błędów",
  "gameplay": [
   {
-   "title": "[Claude] Borin · szczęka 0–100 % PRZED / PO",
+   "title": "[Claude] Kesh · twarz i włosy PRZED / PO",
    "status": "ART REVIEW REQUIRED",
-   "desc": "Twarz i broda z bliska przy 0/25/50/75/100 % (16°).",
+   "desc": "Smuga pod okiem, włosy jako osobna siatka (czerwona).",
    "images": [
-    "reports/U09/review/cp055/BORIN_V31_JAW_STEPS.jpg"
-   ],
-   "video": "reports/U09/review/cp055/BORIN_V31_JAW.mp4"
+    "reports/U09/review/cp056/KESH_V11_FACE_HAIR.jpg"
+   ]
   },
   {
-   "title": "[Claude] Borin · obrót głowy PRZED / PO",
-   "status": "ART REVIEW REQUIRED",
-   "desc": "±35°, rozdarcie policzka usunięte.",
+   "title": "[Claude] Kesh · sztylety w klipach gry",
+   "status": "TECH PASS",
+   "desc": "Idle, chód, bieg, atak, trafienie.",
    "images": [
-    "reports/U09/review/cp055/BORIN_V31_HEAD_TURN.jpg"
-   ],
-   "video": "reports/U09/review/cp055/BORIN_V31_HEAD_TURN.mp4"
+    "reports/U09/review/cp056/KESH_DAGGERS_GAME_CLIPS.jpg"
+   ]
+  },
+  {
+   "title": "[Claude] Alda · skóra i różdżka PRZED / PO",
+   "status": "ART REVIEW REQUIRED",
+   "desc": "Ciepła skóra, pięść, różdżka poza torbą.",
+   "images": [
+    "reports/U09/review/cp056/ALDA_V11_SKIN_WAND.jpg"
+   ]
   }
  ],
  "content": [],
@@ -115,10 +124,10 @@
  ],
  "branch": "main",
  "commits": [
-  "77160d9"
+  "ff352b3"
  ],
  "current_task": {
-  "title": "Character Factory Consolidation: Alda i Kesh",
+  "title": "Character Factory Consolidation: modularność, pipeline CF",
   "state": "IN PROGRESS",
   "nodes": [
    "CHR-01"
@@ -127,7 +136,8 @@
  "status_tech": "TECHNICAL PASS",
  "status_art": "ART REVIEW REQUIRED",
  "changed": [
-  "Kandydat Borin RECON v3.1 (wagi brody i głowy)"
+  "Kandydaci Kesh RECON v1.1 i Alda RECON v1.1",
+  "Nowy komponent prezentacji ArmClearance (nieużywany w grze)"
  ],
- "coordination": "Codex: klon DS_CF_U09 nietknięty. Rezerwacja BORIN (CLA) zwolniona po CP055."
+ "coordination": "Codex: klon DS_CF_U09 nietknięty. Rezerwacje ALDA i KESH (CLA) zwolnione po CP056."
 }

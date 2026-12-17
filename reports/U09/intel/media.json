@@ -2285,5 +2285,26 @@
   "title": "Borin · szczęka do 16° 1×",
   "note": "[Claude] PRZED/PO obok siebie",
   "cp": "CP055"
+ },
+ {
+  "file": "reports/U09/review/cp056/KESH_V11_FACE_HAIR.jpg",
+  "cat": "gameplay",
+  "title": "Kesh · twarz i włosy PRZED / PO",
+  "note": "[Claude] v1 vs v1.1",
+  "cp": "CP056"
+ },
+ {
+  "file": "reports/U09/review/cp056/KESH_DAGGERS_GAME_CLIPS.jpg",
+  "cat": "gameplay",
+  "title": "Kesh · sztylety w klipach gry",
+  "note": "[Claude] ClassLoadouts łotrzyka",
+  "cp": "CP056"
+ },
+ {
+  "file": "reports/U09/review/cp056/ALDA_V11_SKIN_WAND.jpg",
+  "cat": "gameplay",
+  "title": "Alda · skóra i różdżka PRZED / PO",
+  "note": "[Claude] v1 vs v1.1",
+  "cp": "CP056"
  }
 ]

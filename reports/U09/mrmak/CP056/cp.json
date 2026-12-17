@@ -1,0 +1,170 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP056",
+ "generated_utc": "2026-12-17T20:58:13+00:00",
+ "title": "Kesh v1.1: bez smugi na policzku, włosy osobną siatką, sztylety w klipach gry · Alda v1.1: ciepła skóra, dłoń na różdżce, różdżka poza torbą",
+ "date": "2026-12-17",
+ "goal": "U09-CP056: Alda (ciepła skóra, łaty warkoczy, różdżka przez torbę, dłoń, postawa) i Kesh (smuga, normalne, UV, włosy od kaptura geometrią, sztylety w prawdziwych animacjach).",
+ "sections": [
+  "overview",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 200/200 · PlayMode 5/5",
+ "cp_cost_pln": 33.56,
+ "commits": [
+  {
+   "hash": "ff352b3",
+   "subject": "U09 checkpoint 56 (KESH v1.1 + ALDA v1.1): Kesh cheek streak, hair split from the hood, daggers in game clips; Alda warm skin, wand grip, wand out of the bag"
+  },
+  {
+   "hash": "ca7f46a",
+   "subject": "U09 CP055: report data (latest CP055 - Borin v3.1: beard holds at 0-100 % jaw, head turn without cheek tear; node CHR-01; tests from CP054 (no runtime change); Mr. Mak tab U09-CP055 under CLAUDE; costs)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP056",
+  "previous": "CP055",
+  "date": "2026-12-17",
+  "title": "Kesh v1.1: bez smugi na policzku, włosy osobną siatką, sztylety w klipach gry · Alda v1.1: ciepła skóra, dłoń na różdżce, różdżka poza torbą",
+  "goal": "U09-CP056: Alda (ciepła skóra, łaty warkoczy, różdżka przez torbę, dłoń, postawa) i Kesh (smuga, normalne, UV, włosy od kaptura geometrią, sztylety w prawdziwych animacjach).",
+  "highlights": [
+   "[Claude] Kesh: smuga pod okiem usunięta (odchylenie cieniowania p95 12,3° → 2,2°)",
+   "[Claude] Kesh: włosy oddzielone od kaptura po barwie → osobna siatka SK_KESH_HAIR",
+   "[Claude] Alda: ciepła skóra, pięść na różdżce, różdżka poza torbą w idle"
+  ],
+  "done": [
+   "[Claude] u09_hero_face_normals.py: podział długich krawędzi przy oczodole + normalne z powierzchni sprzed zabiegu (UV i tekstura bez zmian)",
+   "[Claude] u09_hero_hair_hue.py: podział włosów po barwie albedo, klasyfikacja włosy/kaptur",
+   "[Claude] u09_hero_skin_warm.py: gradacja tylko skóry głowy i szyi, osobny materiał v1_1",
+   "[Claude] Komponent ArmClearance (+3 testy EditMode); HandGrip dla Aldy",
+   "[Claude] Sztylety Kesh w 10 ujęciach z prawdziwych klipów łotrzyka (ClassLoadouts)"
+  ],
+  "new_media": [
+   "KESH_V11_FACE_HAIR",
+   "KESH_DAGGERS_GAME_CLIPS",
+   "ALDA_V11_SKIN_WAND"
+  ],
+  "fixed": [
+   "Kesh (kandydat): smuga na policzku, włosy zrośnięte z kapturem",
+   "Alda (kandydat): chłodna skóra, otwarta dłoń z różdżką, różdżka w torbie w idle"
+  ],
+  "temporary": [
+   "Kandydaci nie w grze; w grze nadal Kesh i Alda z CF"
+  ],
+  "new_problems": [
+   "Alda: łaty po warkoczach przy kołnierzu nadal widoczne (NOT DONE w CP056)",
+   "Alda: postawa bez zmian (NOT DONE)",
+   "Kesh: lekki namalowany cień pod wewnętrznym kącikiem prawego oka"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Kesh v1.1 i Alda v1.1: ACCEPT_ART / poprawki",
+   "Borin: hełm A/B/C, włosy A/B; v3.1",
+   "Ilmar i Sylwen (CP053–CP054)"
+  ],
+  "next": [
+   "[Claude] CP056b/CP057: łaty warkoczy Aldy i postawa; modularność bez dziur",
+   "[Claude] CP058 wspólny pipeline CF z Codexem"
+  ],
+  "cost_note": "CP056 ≈ 33,55 PLN hipotetycznej wartości tokenów (ESTIMATE: różnica kumulatywnych, cennik API, kurs NBP); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; kumulatywnie 3728,94 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "test-unity CP056: edytor PASS, kompilacja PASS, EditMode 200/200 (+3 ArmClearance), PlayMode 5/5, konsola 0 błędów",
+  "gameplay": [
+   {
+    "title": "[Claude] Kesh · twarz i włosy PRZED / PO",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Smuga pod okiem, włosy jako osobna siatka (czerwona).",
+    "images": [
+     "reports/U09/review/cp056/KESH_V11_FACE_HAIR.jpg"
+    ]
+   },
+   {
+    "title": "[Claude] Kesh · sztylety w klipach gry",
+    "status": "TECH PASS",
+    "desc": "Idle, chód, bieg, atak, trafienie.",
+    "images": [
+     "reports/U09/review/cp056/KESH_DAGGERS_GAME_CLIPS.jpg"
+    ]
+   },
+   {
+    "title": "[Claude] Alda · skóra i różdżka PRZED / PO",
+    "status": "ART REVIEW REQUIRED",
+    "desc": "Ciepła skóra, pięść, różdżka poza torbą.",
+    "images": [
+     "reports/U09/review/cp056/ALDA_V11_SKIN_WAND.jpg"
+    ]
+   }
+  ],
+  "content": [],
+  "improvements": [],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Kod: UI/Portraits/PortraitStudio.cs (React, Pose, renderBudget, reactions A/B, FindEyelids), Hud/SovElements.cs, Hud/DsElements.cs",
+   "Budżet: Step() – High zawsze, pozostałe rotacyjnie do renderBudget; Animator klonu wyłączony i krokowany Update(dt od ostatniego renderu)",
+   "Pomiar rajdu (edytor, 40 portretów + 40 kopii bohaterów w świecie): bez limitu 24 render/klatkę 68,4 / 117,9 ms; limit 8: 53,2 / 89,8 ms (dwa przebiegi) – reports/U09/data/portraits_cp045*.txt",
+   "Sonda: tools/unity/u09/U09PortraitReact.cs (Play → Arm(dir) → portraits.txt), tablica tools/report/portrait_board.py"
+  ],
+  "branch": "main",
+  "commits": [
+   "ff352b3"
+  ],
+  "current_task": {
+   "title": "Character Factory Consolidation: modularność, pipeline CF",
+   "state": "IN PROGRESS",
+   "nodes": [
+    "CHR-01"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "ART REVIEW REQUIRED",
+  "changed": [
+   "Kandydaci Kesh RECON v1.1 i Alda RECON v1.1",
+   "Nowy komponent prezentacji ArmClearance (nieużywany w grze)"
+  ],
+  "coordination": "Codex: klon DS_CF_U09 nietknięty. Rezerwacje ALDA i KESH (CLA) zwolnione po CP056."
+ }
+}
