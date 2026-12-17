@@ -111,7 +111,10 @@ public static class U09ShotSeq
             var rt = new RenderTexture(size, size, 24) { antiAliasing = 4 }; cam.targetTexture = rt; cam.enabled = false;
             // views: front (full body, archer's front), side (behind the draw hand), bow (upper body close)
             // the longbow clips turn the body: the archer faces +X and aims along +Z (root frame)
-            if (v == "front") { cam.fieldOfView = 28; cam.transform.position = new Vector3(4.2f, 1.5f, 1.6f); cam.transform.LookAt(new Vector3(0, 1.1f, 0.35f)); }
+            // mage views (CP054): the Mixamo magic clips turn the hero to face +X; staff in the left hand (+Z side)
+            if (v == "mfront") { cam.fieldOfView = 27; cam.transform.position = new Vector3(4.3f, 1.45f, 1.5f); cam.transform.LookAt(new Vector3(0, 1.0f, 0.1f)); }
+            else if (v == "mside") { cam.fieldOfView = 27; cam.transform.position = new Vector3(1.0f, 1.45f, 4.5f); cam.transform.LookAt(new Vector3(0, 1.0f, 0.1f)); }
+            else if (v == "front") { cam.fieldOfView = 28; cam.transform.position = new Vector3(4.2f, 1.5f, 1.6f); cam.transform.LookAt(new Vector3(0, 1.1f, 0.35f)); }
             else if (v == "side") { cam.fieldOfView = 26; cam.transform.position = new Vector3(0.8f, 1.5f, -4.6f); cam.transform.LookAt(new Vector3(0, 1.15f, 0.2f)); }
             else { cam.fieldOfView = 26; cam.transform.position = new Vector3(1.9f, 1.75f, 1.5f); cam.transform.LookAt(new Vector3(0, 1.45f, 0.3f)); }
             cams.Add((v, cam, rt)); Directory.CreateDirectory(Path.Combine(dir, v));

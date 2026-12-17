@@ -496,6 +496,18 @@
    "video": ""
   },
   {
+   "id": "ILMAR-STAFF-v1",
+   "name": "Ilmar · kandydat laski v1",
+   "category": "Bohater MMORPG",
+   "function": "Mage · Mag (laska)",
+   "status": "ART REVIEW REQUIRED",
+   "version": "STAFF v1 (CP054)",
+   "registry": "ART_REVIEW_REQUIRED",
+   "desc": "Izolowany kandydat Claude na bazie HERO-MAGE (CF): laska Meshy ARM-ARCANE_STAFF (1,75 m) w lewej pięści – IK ręki (łokieć ugięty, przedramię do przodu), nadgarstek ustawiony osią chwytu w pionie, palce domknięte (HandGrip), luźna pięść utrzymująca pion (StaffBalance). Prawa ręka rzuca czary klipami z gry. Twarz, oczy i włosy: kandydat Codexa CF-MERIDIAN (nie powielane). Nie w grze.",
+   "issues": "Tożsamość: model to jasnowłosa elfka, dane gry: Ilmar, Człowiek – decyzja właściciela. Czar 2H traci gest lewej dłoni (IK trzyma laskę). Kontroler gry wymaga IK Pass przy integracji.",
+   "video": ""
+  },
+  {
    "id": "DS-V4",
    "name": "Death Sovereign v4 (kandydat bossa)",
    "category": "Boss / władca",
@@ -1156,6 +1168,42 @@
      "art": "ART_REVIEW_REQUIRED",
      "integration": "NOT_INTEGRATED",
      "note": "HERO-MAGE z osobnymi pasmami Sunweave, diademem Meridian i LOD; nie w main"
+    },
+    {
+     "asset_id": "ILMAR-STAFF-v1",
+     "prefab": "Prefabs/Reconstruction/PF_U09_ILMAR_STAFF_v1.prefab",
+     "guid": "77b9251243b38054fa572202de802ca4",
+     "status": "ART_REVIEW_REQUIRED",
+     "owner": "CLAUDE",
+     "version": "STAFF v1 (CP054)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "laska ARM-ARCANE_STAFF w lewej pięści: StaffHandIK (IK + nadgarstek), HandGrip, StaffBalance; twarz/włosy = CF-MERIDIAN (Codex); lokalny",
+     "auto": {
+      "exists": true,
+      "guid": "77b9251243b38054fa572202de802ca4",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Characters/Heroes/HERO-MAGE/SK_HERO_MAGE_Rig.fbx",
+       "Art/Equipment/U09/ARM-ARCANE_STAFF/SM_ARM_ARCANE_STAFF.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+      "materials": [
+       "Art/Characters/Heroes/HERO-MAGE/M_HERO_MAGE.mat",
+       "Art/Equipment/U09/ARM-ARCANE_STAFF/M_ARM_ARCANE_STAFF.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-MAGE/T_HERO_MAGE_BaseColor.png",
+       "Art/Characters/Heroes/HERO-MAGE/T_HERO_MAGE_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-MAGE/T_HERO_MAGE_Normal.png",
+       "Art/Equipment/U09/ARM-ARCANE_STAFF/T_ARM_ARCANE_STAFF_BaseColor.png",
+       "Art/Equipment/U09/ARM-ARCANE_STAFF/T_ARM_ARCANE_STAFF_MetallicSmoothness.png",
+       "Art/Equipment/U09/ARM-ARCANE_STAFF/T_ARM_ARCANE_STAFF_Normal.png"
+      ],
+      "equipment_prefabs": []
+     }
     }
    ],
    "superseded": [
