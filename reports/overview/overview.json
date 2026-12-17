@@ -1,18 +1,18 @@
 {
- "generated_utc": "2026-12-17T19:49:23+00:00",
+ "generated_utc": "2026-12-17T20:10:22+00:00",
  "sprint": "U09",
- "checkpoint": "CP053",
+ "checkpoint": "CP054",
  "kpis": {
   "Sprint": "U09 · w toku",
-  "Checkpoint": "CP053",
-  "Testy": "PlayMode 5/5",
-  "Koszt projektu (hipotetyczny)": "3 657.24 PLN",
+  "Checkpoint": "CP054",
+  "Testy": "EditMode 197/197 · PlayMode 5/5",
+  "Koszt projektu (hipotetyczny)": "3 682.64 PLN",
   "Faktyczny koszt API": "0.00 PLN",
   "Meshy · saldo kredytów": 270,
-  "Modele w bibliotece": 42
+  "Modele w bibliotece": 43
  },
  "status_counts": {
-  "ART REVIEW REQUIRED": 34,
+  "ART REVIEW REQUIRED": 35,
   "LEGACY": 2,
   "PLACEHOLDER": 4,
   "WORK IN PROGRESS": 2
@@ -59,6 +59,7 @@
   "ALDA-RECON-v1",
   "KESH-RECON-v1",
   "SYLWEN-RECON-v1",
+  "ILMAR-STAFF-v1",
   "DS-V4"
  ]
 }

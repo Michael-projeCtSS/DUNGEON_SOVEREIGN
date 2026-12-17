@@ -1327,7 +1327,8 @@
     "U09-CP050",
     "U09-CP051",
     "U09-CP052",
-    "U09-CP053"
+    "U09-CP053",
+    "U09-CP054"
    ],
    "commits": [
     "ee45038",
@@ -1336,7 +1337,8 @@
     "9ec4b3b",
     "865bd77",
     "c8af3b6",
-    "e48e0fb"
+    "e48e0fb",
+    "cd401d0"
    ],
    "evidence": [
     "docs/production/CHARACTER_SOURCE_AUDIT.md",
@@ -1363,10 +1365,12 @@
     "reports/U09/review/cp052/CP052_LEGACY_PURGE.jpg",
     "reports/U09/data/test-unity-cp052.json",
     "reports/U09/review/cp053/SYLWEN_SHOT_SEQUENCE.jpg",
-    "reports/U09/review/cp053/SYLWEN_BEFORE_AFTER_FACE.jpg"
+    "reports/U09/review/cp053/SYLWEN_BEFORE_AFTER_FACE.jpg",
+    "reports/U09/review/cp054/ILMAR_STAFF_BEFORE_AFTER.jpg",
+    "reports/U09/review/cp054/ILMAR_POSE_MATRIX.jpg"
    ],
    "blockers": [],
-   "note": "Sylwen RECON v1: oczy/powieki/Jaw, naprawa dłoni SmartRig, łuk z BowString, kołczan, sekwencja strzału 1x; ART REVIEW REQUIRED",
+   "note": "Ilmar STAFF v1: laska w pięści (IK ręki, nadgarstek, chwyt, luźna pięść), macierz póz, 1x; ART REVIEW REQUIRED",
    "updated": "2026-12-17"
   },
   "CHR-00": {

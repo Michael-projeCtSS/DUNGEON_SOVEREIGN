@@ -1,34 +1,26 @@
-{
-  "utc": "2026-12-17T19:14:19.5891497Z",
-  "project": "Unity/DUNGEON SOVEREIGN",
-  "steps": {
-    "editor": {
-      "status": "PASS",
-      "evidence": "playMode: stopped\r; unityVersion: 6000.6.12f1"
-    },
-    "csharp-compile": {
-      "status": "PASS",
-      "evidence": "recompile_status completed, failed=false"
-    },
-    "tests-editmode": {
-      "status": "PASS",
-      "evidence": "total 192, passed 192, failed 0 (unity command test run --mode editor --timeout 1500); pierwszy przebieg test-unity.ps1 przekroczył limit 600 s",
-      "summary": {
-        "total": 192,
-        "passed": 192,
-        "failed": 0,
-        "skipped": 0,
-        "inconclusive": 0
-      },
-      "note": "test-unity.ps1: 'test run' przekroczył domyślny limit 600 s (wynik 0/0, FAIL timeout); ponowienie tym samym edytorem: unity command test run --mode editor --timeout 1500 -> 192/192 PASS (w tym 2 nowe U09BowStringTests)"
-    },
-    "tests-playmode": {
-      "status": "PASS",
-      "evidence": "summary: {\"total\":5,\"passed\":5,\"failed\":0,\"skipped\":0,\"inconclusive\":0}"
-    },
-    "console": {
-      "status": "PASS",
-      "evidence": "consoleErrors=0, compilationFailed=false"
-    }
-  }
+﻿{
+    "utc":  "2026-12-17T20:06:31.8255743Z",
+    "project":  "Unity/DUNGEON SOVEREIGN",
+    "steps":  {
+                  "editor":  {
+                                 "status":  "PASS",
+                                 "evidence":  "playMode: stopped\r; unityVersion: 6000.6.12f1"
+                             },
+                  "csharp-compile":  {
+                                         "status":  "PASS",
+                                         "evidence":  "recompile_status completed, failed=false"
+                                     },
+                  "tests-editmode":  {
+                                         "status":  "PASS",
+                                         "evidence":  "197 passed, 0 failed"
+                                     },
+                  "tests-playmode":  {
+                                         "status":  "PASS",
+                                         "evidence":  "summary: {\"total\":5,\"passed\":5,\"failed\":0,\"skipped\":0,\"inconclusive\":0}"
+                                     },
+                  "console":  {
+                                  "status":  "PASS",
+                                  "evidence":  "consoleErrors=0, compilationFailed=false"
+                              }
+              }
 }

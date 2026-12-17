@@ -2236,5 +2236,26 @@
   "title": "Sylwen · mrugnięcie PRZED / PO 1×",
   "note": "[Claude]",
   "cp": "CP053"
+ },
+ {
+  "file": "reports/U09/review/cp054/ILMAR_STAFF_BEFORE_AFTER.jpg",
+  "cat": "gameplay",
+  "title": "Ilmar · laska PRZED / PO",
+  "note": "[Claude] gra vs kandydat, zbliżenia chwytu",
+  "cp": "CP054"
+ },
+ {
+  "file": "reports/U09/review/cp054/ILMAR_POSE_MATRIX.jpg",
+  "cat": "gameplay",
+  "title": "Ilmar · macierz póz z laską",
+  "note": "[Claude] klipy z gry",
+  "cp": "CP054"
+ },
+ {
+  "file": "reports/U09/review/cp054/ILMAR_STAFF_1X.mp4",
+  "cat": "video",
+  "title": "Ilmar · laska w dłoni 1×",
+  "note": "[Claude] Play Mode, 20 kl./s, dwa ujęcia",
+  "cp": "CP054"
  }
 ]

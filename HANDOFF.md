@@ -69,6 +69,11 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP054 · Ilmar laska (Claude, 17.12.2026)
+- Kandydat `PF_U09_ILMAR_STAFF_v1` (lokalny): `U09MageKit.Run(..., mode "grip", side "L")` na PF_U09_HERO_MAGE + ARM-ARCANE_STAFF; kontroler `AC_U09_ILMAR_GAME` (klipy z gry, `U09MageKit.IkPass`). Dowody: `U09PoseBoard.Run`, `U09ShotSeq.Record` (widoki mfront/mside), `tools/report/pose_media.py`.
+- Runtime: `HandGrip`, `StaffHandIK`, `StaffBalance` (Presentation) + testy U09HandGripTests / U09StaffBalanceTests.
+- Twarz/włosy maga = Codex CF-MERIDIAN. W grze nadal ORRERY na plecach.
+
 ## CP053 · Sylwen RECON v1 (Claude, 17.12.2026)
 - Kandydat `PF_U09_SYLWEN_RECON_v1` (lokalny, Prefabs/Reconstruction): `sh tools/blender/u09_sylwen_v1_build.sh` → Unity `U09AldaRecon.Import/Build("original","SYLWEN")` → `python tools/blender/u09_bow_live.py` (łuk/strzała/kołczan) → `U09SylwenKit.Run` (łuk w pięści, kołczan, BowString). Kontroler demo strzału: `U09ShotSeq.Controller`, nagranie `U09ShotSeq.Record`, kalibracja `U09ShotSeq.Calibrate`.
 - Runtime: `Presentation/BowString.cs` (test `U09BowStringTests`); `ClassLoadouts.AutoGrip` – ścieżka kostek tylko dla dłoni z łańcuchem Bone_ pod kością dłoni (kandydaci), świat bez zmian.
