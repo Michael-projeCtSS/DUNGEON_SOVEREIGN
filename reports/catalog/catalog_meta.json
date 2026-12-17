@@ -460,6 +460,18 @@
    "video": ""
   },
   {
+   "id": "BORIN-RECON-v3_1",
+   "name": "Borin · kandydat RECON v3.1",
+   "category": "Bohater MMORPG",
+   "function": "Tank · Warrior (młot + tarcza)",
+   "status": "ART REVIEW REQUIRED",
+   "version": "RECON v3.1 (CP055)",
+   "registry": "ART_REVIEW_REQUIRED",
+   "desc": "Dopracowanie v3 (bez nowej geometrii): wagi Jaw brody wygładzone także między sąsiednimi płytkami (21 płytek) i opadające pod brodą – przerwy przy szerokiej szczęce 95. percentyl 1,49 → 0,33 mm; usunięta osierocona grupa wag Bone_016 (z rigu TANK-B) i wagi barków na twarzy – rozdarcie policzka przy obrocie głowy usunięte. Włosy A/B i hełm A/B/C bez zmian. Nie w grze.",
+   "issues": "Postrzępiony zarys płytek brody (geometria źródła TANK-B); drobne jasne szczeliny w dolnej części brody przy 75–100 % szczęki; odłamki zębów w kącikach ust nadal widoczne; decyzja o hełmie należy do właściciela.",
+   "video": ""
+  },
+  {
    "id": "ALDA-RECON-v1",
    "name": "Alda · kandydat RECON v1",
    "category": "Bohater MMORPG",
@@ -628,6 +640,64 @@
        "Art/Reconstruction/Borin/M_BORIN_BEARD.mat",
        "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_FAULD.mat",
        "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_GAUNTLET.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BODY_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_BRACER_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_CUIRASS_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_FAULD_Normal.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_GAUNTLET_BaseColor.png",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/T_HERO_TANK_C_GAUNTLET_MetallicSmoothness.png"
+      ],
+      "equipment_prefabs": []
+     }
+    },
+    {
+     "asset_id": "BORIN-RECON-v3_1",
+     "prefab": "Prefabs/Reconstruction/PF_U09_BORIN_RECON_v3_1.prefab",
+     "guid": "25d756873d5f668469d9d7b68c369926",
+     "status": "ART_REVIEW_REQUIRED",
+     "owner": "CLAUDE",
+     "version": "RECON v3.1 (CP055)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "v3 + wagi brody (Jaw wygładzone między płytkami), usunięta osierocona grupa Bone_016 i wagi barków na twarzy; włosy A/B i hełm A/B/C jak v3; lokalny",
+     "auto": {
+      "exists": true,
+      "guid": "25d756873d5f668469d9d7b68c369926",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/SK_HERO_TANK_C_MOD_Rig.fbx",
+       "Art/Reconstruction/Borin/SK_BORIN_RECON_v3_1.fbx",
+       "Art/Equipment/U09/ARM-HAMMER/SM_ARM_HAMMER.fbx",
+       "Art/Equipment/U09/ARM-KINGDOM_SHIELD/SM_ARM_KINGDOM_SHIELD.fbx"
+      ],
+      "controller": "Animation/U09/AOC_U09_HeroTank_SS.overrideController",
+      "materials": [
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_GREAVE.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_GAUNTLET.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_CUIRASS.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_FAULD.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_SABATON.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BODY.mat",
+       "Art/Reconstruction/Borin/M_BORIN_SKIN.mat",
+       "Art/Reconstruction/Borin/M_BORIN_EYE.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_PAULDRON.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_HELM.mat",
+       "Art/Reconstruction/Borin/M_BORIN_HAIR_A.mat",
+       "Art/Characters/Heroes/HERO-TANK-C-MOD/M_HERO_TANK_C_MOD_BRACER.mat"
       ],
       "textures": [
        "Art/Characters/Heroes/HERO-TANK-B-MOD/T_HERO_TANK_B_BODY_BaseColor.png",

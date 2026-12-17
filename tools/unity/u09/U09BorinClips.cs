@@ -26,7 +26,10 @@ public static class U09BorinClips
         foreach (var item in list.Split(';').Where(s => s.Contains('=')))
         {
             var tag = item.Split('=')[0]; var path = item.Split('=')[1];
-            bool noHelm = path.Contains("#nohelm"); path = path.Split('#')[0];
+            bool noHelm = path.Contains("#nohelm");
+            // CP055: #jawmaxNN - the jaw sequence opens to NN degrees (default 9, speech); 16 = the wide 100 % test
+            float jawMax = 9f; foreach (var f in path.Split('#').Skip(1)) if (f.StartsWith("jawmax") && float.TryParse(f.Substring(6), out var jm)) jawMax = jm;
+            path = path.Split('#')[0];
             var go = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(path), Vector3.zero, Quaternion.identity);
             foreach (var c in go.GetComponentsInChildren<MonoBehaviour>()) if (c.GetType().Namespace != null && c.GetType().Namespace.StartsWith("DungeonSovereign.Architect")) c.enabled = false;
             var an = go.GetComponentInChildren<Animator>(); an.applyRootMotion = false; an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
@@ -85,10 +88,22 @@ public static class U09BorinClips
             var right = Vector3.Cross(Vector3.up, fwd);
             for (int i = 0; i < 30; i++)
             {
-                float a = Mathf.Sin((i % 15) / 15f * Mathf.PI) * 9f;
+                float a = Mathf.Sin((i % 15) / 15f * Mathf.PI) * jawMax;
                 if (jaw) { jaw.localRotation = jawRot; jaw.rotation = Quaternion.AngleAxis(a, right) * jaw.rotation; }
                 await Task.Yield(); Grab("jaw", i);
             }
+            // CP055 jawsteps: exact 0/25/50/75/100 % of jawMax, face camera and a 3/4 mouth close-up (+ a camera fill light,
+            // the studio key comes from behind the face at this yaw)
+            var fill = new GameObject("JawFill").AddComponent<Light>(); fill.type = LightType.Directional; fill.intensity = 0.9f; fill.shadows = LightShadows.Soft;
+            for (int k = 0; k <= 4; k++)
+            {
+                fill.transform.rotation = Quaternion.Euler(18, yaw - 25 + 180 + 20, 0);
+                if (jaw) { jaw.localRotation = jawRot; jaw.rotation = Quaternion.AngleAxis(jawMax * k / 4f, right) * jaw.rotation; }
+                Cam(eye + Vector3.down * 0.08f * s, yaw - 25, 0.38f * s, 18); await Task.Yield(); Grab("jawsteps", k);   // the shoulder yaw is ~35 deg off the face: -25 is frontal
+                Cam(eye + Vector3.down * 0.10f * s, yaw - 5, 0.20f * s, 18); await Task.Yield(); Grab("jawsteps_close", k);
+            }
+            if (jaw) jaw.localRotation = jawRot;
+            Object.Destroy(fill.gameObject);
             log.Add($"{tag}: blink shapes {shapes.Count} jaw {(jaw ? jaw.name : "none")} yaw {yaw:0}");
             Object.Destroy(go); await Task.Delay(100);
         }

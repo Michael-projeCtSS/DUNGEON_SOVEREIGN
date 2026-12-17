@@ -96,7 +96,7 @@ public static class U09BorinRecon
         var eyeMat = v == "v1" ? null : EyeMaterial();
         Material skinMat = null, beardMat = null, hairAMat = null;
         const string B = "Assets/DungeonSovereign/Art/Characters/Heroes/HERO-TANK-B-MOD/";
-        if (v == "v3")
+        if (v.StartsWith("v3"))
         {
             LinearTexture(Dir + "T_BORIN_SKIN_MetallicSmoothness.png", false);
             skinMat = Mat("M_BORIN_SKIN", Dir + "T_BORIN_SKIN_BaseColor.png", B + "T_HERO_TANK_B_BODY_Normal.png", Dir + "T_BORIN_SKIN_MetallicSmoothness.png", 0.3f);
@@ -142,10 +142,10 @@ public static class U09BorinRecon
             r.updateWhenOffscreen = false; r.localBounds = oldBody.localBounds;
             if (s.name.Contains("BODY")) { r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(i => i < bodyMats.Length ? bodyMats[i] : bodyMats[0]).ToArray(); newBody = r; }
             else if (s.name.Contains("_EYE_")) r.sharedMaterials = new[] { eyeMat };
-            else if (v == "v3" && s.name.Contains("HELM_OPEN")) { var hm = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "SM_HERO_TANK_C_HELM"); r.sharedMaterials = hm ? hm.GetComponent<Renderer>().sharedMaterials : r.sharedMaterials; }
-            else if (v == "v3" && s.name.Contains("HAIR_A")) r.sharedMaterials = new[] { hairAMat };
-            else if (v == "v3" && (s.name.Contains("BEARD") || s.name.Contains("HAIR_B"))) r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(_ => beardMat).ToArray();
-            else if (v == "v3") r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(_ => skinMat).ToArray();
+            else if (v.StartsWith("v3") && s.name.Contains("HELM_OPEN")) { var hm = go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "SM_HERO_TANK_C_HELM"); r.sharedMaterials = hm ? hm.GetComponent<Renderer>().sharedMaterials : r.sharedMaterials; }
+            else if (v.StartsWith("v3") && s.name.Contains("HAIR_A")) r.sharedMaterials = new[] { hairAMat };
+            else if (v.StartsWith("v3") && (s.name.Contains("BEARD") || s.name.Contains("HAIR_B"))) r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(_ => beardMat).ToArray();
+            else if (v.StartsWith("v3")) r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(_ => skinMat).ToArray();
             else r.sharedMaterials = Enumerable.Range(0, s.sharedMesh.subMeshCount).Select(_ => headMat).ToArray();
             log.Add($"{s.name}: shapes {s.sharedMesh.blendShapeCount} verts {s.sharedMesh.vertexCount} submeshes {s.sharedMesh.subMeshCount} bones {s.bones.Length} missing [{string.Join(",", missing)}]");
         }
@@ -167,7 +167,7 @@ public static class U09BorinRecon
                 log.Add($"  {piece.id} covers {(i >= 0 ? i.ToString() : "NONE")}");
             }
             piece_hides_fix(outfit, go, log);
-            if (v == "v3")
+            if (v.StartsWith("v3"))
             {
                 // hair variants are separate swappable objects: A (Meshy hairstyle with braid) active, B (close crop) inactive;
                 // both helmets hide both; helmet B (open face) is a second head-slot piece, not worn by default
