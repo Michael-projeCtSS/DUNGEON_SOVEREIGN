@@ -1,0 +1,49 @@
+{
+ "_doc": "Sylwen (HERO-HUNTER, SmartRig 30 bones, no fingers) face landmarks - ortho 0.2 mm/px (.local/sylwen/ortho, ortho2) + ray casts (eye surface y -0.115 at x +-0.038, z 1.746; nose tip 1.71; mouth 1.673; chin bottom 1.627), CP053. Hair not split in v1 (dark-brown hair vs dark leather/fur outfit).",
+ "head": "SK_SYLWEN_BODY",
+ "prefix": "SYLWEN",
+ "beard": null,
+ "out_name": "SK_SYLWEN_RECON_v1",
+ "zc": 1.746,
+ "eyes": {
+  "L": 0.038,
+  "R": -0.038
+ },
+ "ax": 0.0135,
+ "az": 0.0052,
+ "rad": 0.016,
+ "cy": -0.0979,
+ "cutx": 1.25,
+ "cutz": 1.45,
+ "lid_up": 0.8,
+ "lid_lo": 0.95,
+ "tilt": 0.09,
+ "iris_inner": [
+  0.34,
+  0.27,
+  0.15
+ ],
+ "iris_outer": [
+  0.13,
+  0.1,
+  0.06
+ ],
+ "mouth_z": 1.673,
+ "chin_z": 1.64,
+ "jaw_y": 0.0,
+ "jaw_zmin": 1.603,
+ "jaw_bone": [
+  0.004,
+  -0.03,
+  1.712
+ ],
+ "jaw_mode": "scale",
+ "keep_r": 0.04,
+ "keep_y": 0.03,
+ "lid_uv_dz": 0.016,
+ "lid_uv_r": 0.02,
+ "fbx_scale": "FBX_SCALE_ALL",
+ "region_skin_only": true,
+ "lid_uv_island": 0.025,
+ "lid_uv_scale": 0.3
+}

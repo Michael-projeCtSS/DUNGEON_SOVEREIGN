@@ -11,7 +11,7 @@ using UnityEngine;
 /// name; LeftEye/RightEye/Jaw are added under Head at the candidate rig's rest; the Animator takes the candidate avatar.
 public static class U09AldaRecon
 {
-    // CP050: one builder for the Meshy/SmartRig slice heroes - hero = ALDA (HERO-HEALER) or KESH (HERO-ROGUE)
+    // CP050: one builder for the Meshy/SmartRig slice heroes - hero = ALDA (HERO-HEALER), KESH (HERO-ROGUE), SYLWEN (HERO-HUNTER, CP053), ILMAR (HERO-MAGE)
     static string Hero = "ALDA", Cls = "HEALER", Name = "Alda";
     static void Use(string hero)
     {
@@ -105,6 +105,22 @@ public static class U09AldaRecon
         }
         Object.DestroyImmediate(tmp);
         Object.DestroyImmediate(old.gameObject);
+        // CP053: SmartRig heroes without finger bones carry a palm/finger chain (Bone_0xx) parented to the FOREARM - the
+        // palm did not follow the wrist and the hand could not close. Chain moved under the hand (world pose kept, bind
+        // poses unchanged) and the finger bone curled about its local X (towards the palm, both sides) for the held weapon.
+        var curl = Hero == "SYLWEN" ? (70f, 25f) : (0f, 0f);       // HERO-MAGE (Ilmar) has real finger bones
+        if (curl != (0f, 0f))
+            foreach (var (fore, hand, deg) in new[] { ("mixamorig:LeftForeArm", "mixamorig:LeftHand", curl.Item1), ("mixamorig:RightForeArm", "mixamorig:RightHand", curl.Item2) })
+            {
+                if (!bones.TryGetValue(fore, out var f) || !bones.TryGetValue(hand, out var h)) continue;
+                foreach (var c in f.Cast<Transform>().Where(t => t != h && t.name.StartsWith("Bone_")).ToList())
+                {
+                    c.SetParent(h, true);
+                    var tip = c.GetComponentsInChildren<Transform>(true).Last();
+                    tip.localRotation = tip.localRotation * Quaternion.AngleAxis(deg, Vector3.right);
+                    log.Add($"{c.name} chain -> {hand}, {tip.name} curl {deg}");
+                }
+            }
         if (avatarFrom == "candidate") go.GetComponent<Animator>().avatar = avatar;   // "original": keep the CF avatar (no eye/jaw muscles)
         System.IO.Directory.CreateDirectory("Assets/DungeonSovereign/Prefabs/Reconstruction");
         // CP049: the candidate FBX avatar (eye/jaw mapped) collapses the pose under the CF controller (hips at the floor);

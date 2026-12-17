@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DungeonSovereign.Characters;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -136,6 +137,30 @@ namespace DungeonSovereign.Presentation
             var mid = B(left ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal);
             var fore = B(left ? HumanBodyBones.LeftLowerArm : HumanBodyBones.RightLowerArm);
             if (!hand) return;
+            // CP053: reconstruction candidates of the finger-less SmartRig heroes carry the palm/finger chain under the hand
+            // (Bone_0xx palm -> finger bone curled about its local X): the fist axis is that curl axis, the grip sits in
+            // front of the knuckle on the palm side. Heroes in the world keep the chain under the forearm (unchanged path).
+            var palm = hand.Cast<Transform>().FirstOrDefault(t => t.name.StartsWith("Bone_") && t.childCount > 0);
+            if (palm && !idx)
+            {
+                var knuckle = palm.GetChild(0);
+                var f = (knuckle.position - palm.position).normalized;
+                var fist = knuckle.right;
+                var palmN = Vector3.Cross(fist, f).normalized;
+                var mf0 = w.GetComponentInChildren<MeshFilter>();
+                Vector3 ax0 = Vector3.up;
+                if (mf0 && mf0.sharedMesh)
+                {
+                    var b0 = mf0.sharedMesh.bounds; var e0 = b0.extents; int k0 = e0.x >= e0.y && e0.x >= e0.z ? 0 : e0.y >= e0.z ? 1 : 2;
+                    ax0 = Vector3.zero; ax0[k0] = Mathf.Abs(b0.max[k0]) >= Mathf.Abs(b0.min[k0]) ? 1 : -1;
+                    ax0 = mf0.transform.TransformDirection(ax0);
+                }
+                // far end of the weapon points up out of the fist (thumb side) in the hero's frame
+                if (Vector3.Dot(fist, transform.up) < 0) fist = -fist;
+                w.rotation = Quaternion.FromToRotation(ax0, fist) * w.rotation;
+                w.position = knuckle.position + palmN * 0.022f + f * 0.004f;
+                return;
+            }
             Vector3 fingers = mid ? (mid.position - hand.position) : fore ? (hand.position - fore.position).normalized * 0.08f : hand.up * 0.08f;
             Vector3 across = idx && lit ? (idx.position - lit.position) : Vector3.Cross(fingers, transform.right * (left ? -1 : 1));
             if (across.sqrMagnitude < 1e-6f) across = transform.forward;

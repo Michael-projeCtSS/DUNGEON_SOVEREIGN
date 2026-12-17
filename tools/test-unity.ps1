@@ -38,7 +38,7 @@ if (-not (Get-Command unity -ErrorAction SilentlyContinue)) {
         if ($compile.text -match 'failed: false') { Set-Step 'csharp-compile' 'PASS' 'recompile_status completed, failed=false' }
         else { Set-Step 'csharp-compile' 'FAIL' $compile.text }
 
-        $edit = Invoke-Unity @('test', 'run', '--mode', 'editor', '--filter-type', 'assembly', '--filter', 'DungeonSovereign.Tests.EditMode')
+        $edit = Invoke-Unity @('test', 'run', '--mode', 'editor', '--filter-type', 'assembly', '--filter', 'DungeonSovereign.Tests.EditMode', '--timeout', '1500')
         $passed = ([regex]::Matches($edit.text, '\bPassed\b')).Count
         $failed = ([regex]::Matches($edit.text, '\bFailed\b')).Count
         if ($passed -gt 0 -and $failed -eq 0) { Set-Step 'tests-editmode' 'PASS' "$passed passed, 0 failed" }

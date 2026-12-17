@@ -484,6 +484,18 @@
    "video": ""
   },
   {
+   "id": "SYLWEN-RECON-v1",
+   "name": "Sylwen · kandydat RECON v1",
+   "category": "Bohater MMORPG",
+   "function": "Hunter · Łowczyni (łuk)",
+   "status": "ART REVIEW REQUIRED",
+   "version": "RECON v1 (CP053)",
+   "registry": "ART_REVIEW_REQUIRED",
+   "desc": "Izolowany kandydat Claude: twarz U09, gałki oczne, powieki, szczęka; dłonie SmartRig naprawione (łańcuch palców pod dłonią, zgięcie na majdanie), łuk z osobną cięciwą (BowString), osobny kołczan ze strzałami, sekwencja strzału 1×. Nie w grze (w grze HERO-HUNTER).",
+   "issues": "Palce jednym segmentem (rig SmartRig bez kości palców) – chwyt przybliżony; kołczan proceduralny, prostszy niż strój Meshy; w grze atak łowczyni nadal korzysta ze wspólnego klipu miecza.",
+   "video": ""
+  },
+  {
    "id": "DS-V4",
    "name": "Death Sovereign v4 (kandydat bossa)",
    "category": "Boss / władca",
@@ -1012,7 +1024,55 @@
      "equipment_prefabs": []
     }
    },
-   "candidates": [],
+   "candidates": [
+    {
+     "asset_id": "SYLWEN-RECON-v1",
+     "prefab": "Prefabs/Reconstruction/PF_U09_SYLWEN_RECON_v1.prefab",
+     "guid": "adfbb0f927548254793aae5fb4ee14e3",
+     "status": "ART_REVIEW_REQUIRED",
+     "owner": "CLAUDE",
+     "version": "RECON v1 (CP053)",
+     "tech": "TECH_PASS",
+     "art": "ART_REVIEW_REQUIRED",
+     "integration": "NOT_INTEGRATED",
+     "note": "oczy/powieki/Jaw, łańcuch dłoni pod dłonią + chwyt, łuk z cięciwą BowString, kołczan; lokalny",
+     "auto": {
+      "exists": true,
+      "guid": "adfbb0f927548254793aae5fb4ee14e3",
+      "git_tracked": false,
+      "commit": "LOCAL (gitignored, backup DS_LEGACY_ARCHIVE when retired)",
+      "source_models": [
+       "Art/Reconstruction/Sylwen/SM_QUIVER_TRACKER.fbx",
+       "Art/Reconstruction/Sylwen/SK_SYLWEN_RECON_v1.fbx",
+       "Art/Reconstruction/Sylwen/SM_BOW_TRACKER_LIVE.fbx",
+       "Art/Characters/Heroes/HERO-HUNTER/SK_HERO_HUNTER_Rig.fbx"
+      ],
+      "controller": "Animation/U09/AC_U09_Hero_Shared.controller",
+      "materials": [
+       "Art/Reconstruction/Sylwen/M_SYLWEN_QUIVER_LEATHER.mat",
+       "Art/Reconstruction/Sylwen/M_SYLWEN_QUIVER_TRIM.mat",
+       "Art/Reconstruction/Sylwen/M_SYLWEN_ARROW_WOOD.mat",
+       "Art/Reconstruction/Sylwen/M_SYLWEN_ARROW_STEEL.mat",
+       "Art/Reconstruction/Sylwen/M_SYLWEN_ARROW_FEATHER.mat",
+       "Art/Reconstruction/Sylwen/M_SYLWEN_EYE.mat",
+       "Art/Equipment/U07/BOW_TRACKER/M_U07_ARM_BOW_TRACKER.mat",
+       "Art/Reconstruction/Sylwen/M_SYLWEN_BOW_STRING.mat",
+       "Art/Reconstruction/Sylwen/M_SYLWEN_SKIN.mat"
+      ],
+      "textures": [
+       "Art/Characters/Heroes/HERO-HUNTER/T_HERO_HUNTER_MetallicSmoothness.png",
+       "Art/Characters/Heroes/HERO-HUNTER/T_HERO_HUNTER_Normal.png",
+       "Art/Equipment/U07/BOW_TRACKER/T_BOW_TRACKER_BaseColor.png",
+       "Art/Equipment/U07/BOW_TRACKER/T_BOW_TRACKER_Normal.png",
+       "Art/Reconstruction/Sylwen/T_SYLWEN_BaseColor.png",
+       "Art/Reconstruction/Sylwen/T_SYLWEN_EYE_Iris.png"
+      ],
+      "equipment_prefabs": [
+       "Prefabs/Reconstruction/PF_U09_SYLWEN_ARROW.prefab"
+      ]
+     }
+    }
+   ],
    "superseded": [
     {
      "asset_id": "U08-HERO-HUNTER",
