@@ -1,4 +1,4 @@
-# Production graph · stan 2026-12-17
+# Production graph · stan 2026-12-18
 
 Generowane przez `python tools/production/graph.py render`. Nie edytuj ręcznie; zmieniaj state.json poleceniami CLI.
 

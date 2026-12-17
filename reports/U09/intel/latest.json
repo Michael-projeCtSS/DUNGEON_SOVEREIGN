@@ -1,52 +1,57 @@
 {
- "checkpoint": "CP057",
- "previous": "CP056",
- "date": "2026-12-17",
- "title": "Modularność bez dziur: test widocznych dziur w każdym stanie stroju i pierścienie brzegowe w ModularOutfit (−78 % widocznego wnętrza)",
- "goal": "U09-CP057: prawdziwa modularność bez dziur przy zachowaniu kontraktów ModularOutfit.",
+ "checkpoint": "CP058",
+ "previous": "CP057",
+ "date": "2026-12-18",
+ "title": "Odzyskiwanie po utracie katalogów agentów + reorganizacja w studio (worktree w repo, archiwum CP052, działy i subagenty)",
+ "goal": "U09-CP058 RECOVERY & PROJECT CONTINUITY (decyzja właściciela) i start CP059 STUDIO REORGANIZATION.",
  "highlights": [
-  "[Claude] Test widocznych dziur: tylne ściany ciała w magencie, 15 stanów stroju × 8 kamer",
-  "[Claude] ModularOutfit.borderRings: 730 → 164 px widocznego wnętrza (2 pierścienie), 64 px (3)",
-  "[Claude] Kandydat Borin v3.1 z 2 pierścieniami: 744 → 164 px"
+  "[Claude] Odzysk: gałąź audio kompletna + 10 szkiców CP046 z Mirli (SHA 10/10), kod Codexa CF na origin, 644/674 plików archiwum CP052 z git",
+  "[Claude] 3 worktree odtworzone wewnątrz repo (.worktrees) z zachowaniem gałęzi i reflogów",
+  "[Claude] Studio: STUDIO/ z działami 3D, Animacja, Gameplay; subagenty .claude/agents; studio_lock i workspace_guard"
  ],
  "done": [
-  "[Claude] U09ModAudit (topologia: krawędzie brzegowe po spawaniu) i U09ModHoles (test wizualny)",
-  "[Claude] ModularOutfit.borderRings (domyślnie 0, kontrakt bez zmian) + 5 testów EditMode",
-  "[Claude] Borin v3.1: borderRings 2 (GUID bez zmian)"
+  "[Claude] Kopia .git (2,8 GB) i bundle wszystkich refów przed jakąkolwiek zmianą; bez prune/gc",
+  "[Claude] Raport docs/ops/RECOVERY_CP058.md: odzyskane / utracone / do odtworzenia",
+  "[Claude] workspace_guard check/snapshot, studio_paths, studio_lock; narzędzia przeniesione na układ wewnątrz repo",
+  "[Claude] Archiwum CP052 odbudowane z git w STUDIO/08_LEGACY_ARCHIVE (bez 30 starych modeli lokalnych — decyzja właściciela)",
+  "[Claude] Sekcja „Działy studia” w zakładce CLAUDE (Mr. Mak)"
  ],
  "new_media": [
-  "MODULAR_HOLES_RINGS"
+  "RECOVERY_AND_STUDIO"
  ],
  "fixed": [
-  "Szczeliny pod krawędziami płyt w kandydacie Borin v3.1 (−78 %)"
+  "Worktree Groka i integracji (prunable) przywrócone",
+  "Archiwum Legacy i kopie zapasowe wewnątrz repo"
  ],
  "temporary": [
-  "W grze HERO-TANK-C_MOD nadal 0 pierścieni (prefab Codexa, decyzja właściciela)"
+  "Klon Codexa .worktrees/DS_CF_U09 odtworzy Codex po powrocie",
+  "Natywne typy subagentów z .claude/agents wczytają się w następnej sesji Claude Code; w tej działy działają jako subagenty ogólne z wczytaną konfiguracją"
  ],
  "new_problems": [
-  "2–3 pierścienie: drobne przebicia skóry z tyłu ud pod nagolennikami",
-  "Resztkowe szczeliny pach przy samym naramienniku (13–30 px)"
+  "Utracone binaria Codexa CF (CF-MERIDIAN, CF09 orc/troll, Travel) — do odbudowy przez Codexa",
+  "Gałęzie audio/factory-001 i ops/cleanup-001 bez kopii zdalnej (tylko lokalnie + migawki)"
  ],
  "regressions": [],
  "owner_decisions": [
-  "Modularność: A 0 / B 2 / C 3 pierścienie dla postaci w grze",
-  "Kesh v1.1 i Alda v1.1: ACCEPT_ART",
-  "Borin: hełm A/B/C, włosy A/B; v3.1"
+  "Prywatne repo na kopie gałęzi Groka (origin gry publiczny)",
+  "Druga kopia migawek na dysk zewnętrzny",
+  "Ponowne pobranie modeli Meshy dla Codexa (download, 0 kredytów)"
  ],
  "next": [
-  "[Claude] CP058 wspólny pipeline CF z Codexem (race-aware)",
-  "[Claude] Alda: łaty warkoczy i postawa"
+  "[3D] 3D-002 Alda v1.2 łaty po warkoczach; 3D-001 audyt jakości modeli",
+  "[ANIM] ANIM-001 macierz animacji w prawdziwych klipach",
+  "[GAMEPLAY] GP-001 budżet żywych portretów 5/20/40"
  ],
- "cost_note": "CP057 ≈ 22,51 PLN hipotetycznej wartości tokenów (ESTIMATE: różnica kumulatywnych, cennik API, kurs NBP); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; kumulatywnie 3751,45 PLN",
+ "cost_note": "CP058 ≈ 53,64 PLN hipotetycznej wartości tokenów (ESTIMATE: różnica kumulatywnych, cennik API, kurs NBP); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (saldo 270); kumulatywnie 3805,09 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "test-unity CP057: edytor PASS, kompilacja PASS, EditMode 205/205 (+5 borderRings), PlayMode 5/5, konsola 0 błędów",
+ "tests_note": "Bez zmian C# w CP058 (test-unity CP057: 205/5/0 aktualny). Kontrole: git fsck OK, workspace_guard check (3 problemy: 2 gałęzie bez remote, snapshot — rozwiązany), graph check 0 ERROR, sync-skills OK, mrmak check OK.",
  "gameplay": [
   {
-   "title": "[Claude] Modularność · widoczne dziury A/B/C",
-   "status": "ART REVIEW REQUIRED",
-   "desc": "Magenta = wnętrze ciała widoczne przez szczelinę.",
+   "title": "[Claude] Odzysk i struktura studia",
+   "status": "TECHNICAL PASS",
+   "desc": "Stan odzysku i nowa struktura katalogów.",
    "images": [
-    "reports/U09/review/cp057/MODULAR_HOLES_RINGS.jpg"
+    "reports/U09/review/cp058/RECOVERY_AND_STUDIO.jpg"
    ]
   }
  ],
@@ -102,20 +107,21 @@
  ],
  "branch": "main",
  "commits": [
-  "ae69a13"
+  "a2d28d5",
+  "ad8e85a"
  ],
  "current_task": {
-  "title": "Character Factory Consolidation: modularność, pipeline CF",
-  "state": "IN PROGRESS",
-  "nodes": [
-   "CHR-01"
-  ]
+  "title": "CP059 produkcja działów (3D-002, 3D-001, ANIM-001, GP-001)",
+  "state": "IN PROGRESS"
  },
- "status_tech": "TECHNICAL PASS",
- "status_art": "ART REVIEW REQUIRED",
+ "status_tech": "TECH_PASS",
+ "status_art": "NOT APPLICABLE",
  "changed": [
-  "ModularOutfit: opcjonalne borderRings (domyślnie 0)",
-  "Kandydat Borin v3.1: borderRings 2"
+  "STUDIO/ (nowe)",
+  ".claude/agents/ (nowe)",
+  ".worktrees/ (odtworzone, poza git)",
+  "tools/ops: studio_paths, studio_lock, workspace_guard, legacy_archive",
+  "gpu_guard / mrmak_agents / canon / bramki audio: nowe ścieżki"
  ],
- "coordination": "Codex: klon DS_CF_U09 i prefab HERO-TANK-C_MOD nietknięte (pomiar tylko do odczytu)."
+ "coordination": "Codex i Grok nieobecni do przyszłego tygodnia; ich worktree odtworzone bez zmian treści (czysty status). Działy studia uruchomione równolegle pod blokadami Unity/Blender."
 }

@@ -78,6 +78,9 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP058 · Odzysk + studio (Claude, 18.12.2026)
+- Raport: docs/ops/RECOVERY_CP058.md; studio: STUDIO/README.md; worktree w .worktrees/.
+
 ## CP057 · Modularność bez dziur (Claude, 17.12.2026)
 - `U09ModHoles.Run(prefab, outDir, 512, rings)` (rings -1 = wartość z prefabu) i `U09ModAudit.Run(prefab, json)`; `ModularOutfit.borderRings` (0 w grze, 2 w kandydacie Borin v3.1).
 
