@@ -1325,14 +1325,16 @@
     "U09-CP048",
     "U09-CP049",
     "U09-CP050",
-    "U09-CP051"
+    "U09-CP051",
+    "U09-CP052"
    ],
    "commits": [
     "ee45038",
     "e707da5",
     "f3bf018",
     "9ec4b3b",
-    "865bd77"
+    "865bd77",
+    "c8af3b6"
    ],
    "evidence": [
     "docs/production/CHARACTER_SOURCE_AUDIT.md",
@@ -1355,10 +1357,12 @@
     "reports/U09/data/test-unity-cp050.json",
     "reports/U09/review/cp051/CP051_CANON_REGISTRY.jpg",
     "docs/production/LEGACY_PURGE.md",
-    "reports/U09/data/test-unity-cp051.json"
+    "reports/U09/data/test-unity-cp051.json",
+    "reports/U09/review/cp052/CP052_LEGACY_PURGE.jpg",
+    "reports/U09/data/test-unity-cp052.json"
    ],
    "blockers": [],
-   "note": "Rejestr kanoniczny (jeden model w grze na postać), bramka canon.py gate/reserve, Legacy Purge A (38 plików, kopia DS_LEGACY_ARCHIVE); kandydaci Borin v3, Alda v1, Kesh v1 czekają na właściciela",
+   "note": "Legacy Purge B/B2/C: 674 pliki / 181,1 MB poza projektem (CP051-052), prefaby postaci 137 -> 116, kopia DS_LEGACY_ARCHIVE",
    "updated": "2026-12-17"
   },
   "CHR-00": {

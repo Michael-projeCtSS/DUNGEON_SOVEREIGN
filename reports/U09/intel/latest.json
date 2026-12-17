@@ -1,58 +1,50 @@
 {
- "checkpoint": "CP051",
- "previous": "CP050",
+ "checkpoint": "CP052",
+ "previous": "CP051",
  "date": "2026-12-17",
- "title": "Rejestr kanoniczny postaci, bramka przed pracą i pierwsza partia Legacy Purge",
- "goal": "U09-CP051 (OPERATION CHARACTER FACTORY CONSOLIDATION): jeden model produkcyjny na postać, obowiązkowa bramka przed pracą dla Claude'a i Codexa, galeria bez historycznych wersji oraz fizyczne usunięcie pierwszej partii przestarzałych modeli.",
+ "title": "Legacy Purge: sceny laboratoryjne, stare kandydaty Borina i nieużywane bazy ras U03 poza projektem",
+ "goal": "U09-CP052 (OPERATION LEGACY PURGE): fizyczne usunięcie kolejnych partii przestarzałych assetów po audycie zależności, z kopią poza projektem i kontrolą referencji.",
  "highlights": [
-  "[Claude] Rejestr kanoniczny 7 postaci (5 bohaterów, Król Śmierci, Pan Kości): dokładnie jeden model W GRZE, kandydaci i wersje zastąpione – w istniejącym katalogu, bez nowej bazy danych",
-  "[Claude] Bramka przed pracą (canon.py gate/reserve) w skillach Claude'a i Codexa: GUID, stan Character Factory, rezerwacje",
-  "[Claude] Biblioteka Mr. Mak: główna siatka tylko W GRZE / KANDYDAT / CZEKA NA ACCEPT_ART; legacy zwinięte w archiwum",
-  "[Claude] Legacy Purge partia A: usunięto TANK-B-MOD, duplikaty U08 i nieużywanego strażnika U08 z dwiema scenami laboratoryjnymi (38 plików, 51,4 MB) po audycie zależności i zweryfikowanej kopii"
+  "[Claude] Razem CP051–CP052: 674 pliki, 181,1 MB poza aktywnym projektem; prefaby postaci 137 → 116; sceny w Build Settings 12 → 4",
+  "[Claude] Każda partia z kopią w DS_LEGACY_ARCHIVE (pliki + .meta, SHA-256, powód, następca, instrukcja odzyskania) i weryfikacją odczytu przed usunięciem",
+  "[Claude] 0 nowych brakujących referencji po każdej partii; testy przechodzą"
  ],
  "done": [
-  "[Claude] Sprawdzono rzeczywisty stan repozytoriów: main e363598; Codex codex/u09-cf-cp005 HEAD 2b91363 + niezacommitowany CF-CP005 (animacje chodu drużyny, prefab podróżny HEALER, skrypty przeglądu); Grok audio/factory-001 b9605b5. Nowszych modeli pięciu bohaterów ani krasnoluda w klonie Codexa nie ma; są bazy ork/troll CF09 i próba maga Meridian (CF-CP002)",
-  "[Claude] tools/production/canon.py (build/check/gate/reserve) + sekcja characters w catalog_meta.json; check 0 ERROR",
-  "[Claude] Audyt zależności przez AssetDatabase (tools/report/dep_audit.py + U09DepClosure): świat, Resources, Data, literały kodu, dynamiczne klucze prefabów ArchitectPrefabs/PartyRunner → docs/production/LEGACY_PURGE_AUDIT.json",
-  "[Claude] U09PurgePlan (tylko zależności wyłączne), tools/ops/legacy_archive.py (kopia z .meta, SHA-256, powód, następca, RESTORE.md, verify przed usunięciem), tools/ops/guid_check.py (brakujące referencje względem linii bazowej)",
-  "[Claude] Rendery katalogu Unity kandydatów Borin v3, Alda v1, Kesh v1 i DS v4 w tym samym studiu co modele w grze; wysokości zgodne z modelami w grze",
-  "[Claude] Test modularnego tanka sprawdza teraz wzorzec C z gry (B-MOD zarchiwizowany)"
+  "[Claude] Partia B: 13 historycznych scen laboratoryjnych postaci + SampleScene z wyłącznymi materiałami, lokalne prefaby Borin RECON v1/v2",
+  "[Claude] Partia B2: siatki Borin RECON v1/v2 (0 odwołań)",
+  "[Claude] Partia C: 13 baz ras U03 nieużywanych w świecie, Architekcie ani PartyRunner (całe foldery ras + kontrolery)",
+  "[Claude] Build Settings oczyszczone (U09BuildScenesPrune); rejestr kanoniczny: Borin RECON v1/v2 = ARCHIVE_ONLY; audyt zależności odświeżony"
  ],
  "new_media": [
-  "CP051_CANON_REGISTRY – model w grze obok kandydata dla każdej postaci (Unity)"
+  "CP052_LEGACY_PURGE – partie, pliki, rozmiar, przed/po"
  ],
  "fixed": [
-  "Galeria nie pokazuje już historycznych wersji tego samego krasnoluda jako bieżących modeli",
-  "Ryzyko pracy na starym modelu: bramka canon.py gate wskazuje model w grze, GUID i aktywną pracę Codexa przed edycją"
+  "Aktywny projekt nie zawiera już historycznych scen laboratoryjnych postaci ani nieużywanych baz ras U03"
  ],
  "temporary": [
-  "Kandydaci RECON nadal izolowani – w grze modele CF do decyzji właściciela (ART-004)",
-  "DS v1–v3 i bazy U03 spoza świata zostają do decyzji o bossie i integracji baz ras (powody w docs/production/LEGACY_PURGE.md)"
+  "DS v1–v3 i bazy U03/U03F używane przez świat i Architekta zostają do decyzji właściciela / integracji następców (powody w docs/production/LEGACY_PURGE.md)"
  ],
  "new_problems": [
-  "Niezgodność tożsamości: HERO-MAGE (Ilmar w grze) to jasnowłosa elfka, a dane gry opisują Ilmara jako człowieka (zgłoszone też przez Codexa w CF-CP002) – decyzja właściciela",
-  "Rodzina Death Sovereign v1–v3 blokuje test regresji WeaponGrip (używa v2) – przeniesienie testu na model docelowy razem z decyzją DSM/v4"
+  "Liczba testów spadła razem z zarchiwizowanymi scenami: EditMode 193 → 190, PlayMode 7 → 5 (testy sprawdzały wyłącznie usunięte sceny lab)"
  ],
  "regressions": [],
  "owner_decisions": [
-  "Ilmar: zachować model elfki (zmiana opisu w danych) czy nowy model maga-człowieka – decyzja właściciela; do tego czasu rekonstrukcja twarzy na modelu z gry",
-  "Do oceny bez zmian: Borin v3 (włosy A/B, hełm A/B/C), Alda v1, Kesh v1, Król Śmierci DSM vs DS v4, Pan Kości"
+  "Bez zmian: Borin v3, Alda v1, Kesh v1, Król Śmierci DSM vs DS v4, Pan Kości, tożsamość Ilmara (model elfki vs człowiek w danych)"
  ],
  "next": [
-  "[Claude] CP052: kolejne partie Legacy Purge (kandydaci lokalni Borin v1/v2, sceny lab bez zależności)",
-  "[Claude] CP053 Sylwen RECON v1 (twarz, łuk z katalogu Meshy, kołczan, sekwencja strzału 1×)",
-  "[Claude] CP054 Ilmar RECON v1 (twarz, włosy, laska w dłoni)"
+  "[Claude] CP053 Sylwen RECON v1: twarz, łuk ze zbrojowni Meshy, kołczan, sekwencja strzału 1×",
+  "[Claude] CP054 Ilmar RECON v1: twarz, włosy, laska w dłoni"
  ],
- "cost_note": "CP051 ≈ 37,32 PLN (3587,64 − 3550,32; ESTIMATE, hipotetyczna wartość tokenów wg cennika API); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów (ostatnie saldo 270, bez wydatków); wartość kumulatywna projektu 3587,64 PLN",
+ "cost_note": "CP052 ≈ 11,14 PLN (3598,78 − 3587,64; ESTIMATE, hipotetyczna wartość tokenów wg cennika API); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3598,78 PLN",
  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
- "tests_note": "test-unity PASS: kompilacja, EditMode 193/193, PlayMode 7/7, konsola 0; guid_check: 0 nowych brakujących referencji po partii A; canon check 0 ERROR.",
+ "tests_note": "test-unity PASS: kompilacja, EditMode 190/190, PlayMode 5/5, konsola 0; guid_check 0 nowych braków; canon check 0 ERROR.",
  "gameplay": [
   {
-   "title": "[Claude] Rejestr kanoniczny: model w grze i kandydat",
+   "title": "[Claude] Legacy Purge: partie A–C",
    "status": "TECHNICAL PASS",
-   "desc": "Dla każdej postaci jeden model W GRZE (ACTIVE_PRODUCTION) i kandydat czekający na ACCEPT_ART. Rendery Unity w tym samym studiu.",
+   "desc": "674 pliki / 181,1 MB poza projektem, kopia zweryfikowana, prefaby postaci 137 → 116.",
    "images": [
-    "reports/U09/review/cp051/CP051_CANON_REGISTRY.jpg"
+    "reports/U09/review/cp052/CP052_LEGACY_PURGE.jpg"
    ]
   }
  ],
@@ -108,20 +100,19 @@
  ],
  "branch": "main",
  "commits": [
-  "865bd77"
+  "c8af3b6"
  ],
  "current_task": {
-  "title": "Character Factory Consolidation: rejestr + Legacy Purge, potem Sylwen i Ilmar",
+  "title": "Character Factory Consolidation: Sylwen i Ilmar",
   "state": "IN PROGRESS",
   "nodes": [
-   "CHR-00",
    "CHR-01"
   ]
  },
  "status_tech": "TECHNICAL PASS",
  "status_art": "ART REVIEW REQUIRED",
  "changed": [
-  "Rejestr kanoniczny, bramka przed pracą, galeria Mr. Mak, partia A Legacy Purge (38 plików poza projektem, kopia DS_LEGACY_ARCHIVE/CP052-A)"
+  "Legacy Purge partie B, B2, C; Build Settings 12 → 4; testy scen lab usunięte razem ze scenami"
  ],
- "coordination": "Codex: klon DS_CF_U09 nietknięty (niezacommitowany CF-CP005 zachowany). Usunięte pliki main z Art/Characters i Prefabs/Characters (ścieżki Codexa) dotyczą wyłącznie modeli zastąpionych i nieużywanych; kopia z GUID w DS_LEGACY_ARCHIVE/CP052-A; Codex otrzymuje bramkę w skillu ds-character-integration-gate."
+ "coordination": "Codex: klon DS_CF_U09 nietknięty. Usunięte z main bazy U03 (ścieżki Codexa) nie były używane w grze; kopia z GUID w DS_LEGACY_ARCHIVE/CP052-C, odzysk legacy_archive.py restore."
 }

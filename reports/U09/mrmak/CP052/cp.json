@@ -1,0 +1,145 @@
+{
+ "sprint": "U09",
+ "checkpoint": "CP052",
+ "generated_utc": "2026-12-17T18:13:48+00:00",
+ "title": "Legacy Purge: sceny laboratoryjne, stare kandydaty Borina i nieużywane bazy ras U03 poza projektem",
+ "date": "2026-12-17",
+ "goal": "U09-CP052 (OPERATION LEGACY PURGE): fizyczne usunięcie kolejnych partii przestarzałych assetów po audycie zależności, z kopią poza projektem i kontrolą referencji.",
+ "sections": [
+  "overview",
+  "improvements",
+  "gameplay",
+  "review",
+  "tech"
+ ],
+ "tests": "EditMode 193/193 · PlayMode 7/7",
+ "cp_cost_pln": 11.14,
+ "commits": [
+  {
+   "hash": "c8af3b6",
+   "subject": "U09 checkpoint 52 (LEGACY PURGE): batches B, B2 and C - lab scenes, superseded Borin candidates, unused U03 race bases"
+  },
+  {
+   "hash": "dbf7015",
+   "subject": "U09 CP051: report data (latest CP051 - canonical character registry, pre-work gate, Legacy Purge batch A 38 files backed up; node CHR-01; test-unity 193/7/0; Mr. Mak tab U09-CP051 under CLAUDE; costs; handoff)"
+  }
+ ],
+ "latest": {
+  "checkpoint": "CP052",
+  "previous": "CP051",
+  "date": "2026-12-17",
+  "title": "Legacy Purge: sceny laboratoryjne, stare kandydaty Borina i nieużywane bazy ras U03 poza projektem",
+  "goal": "U09-CP052 (OPERATION LEGACY PURGE): fizyczne usunięcie kolejnych partii przestarzałych assetów po audycie zależności, z kopią poza projektem i kontrolą referencji.",
+  "highlights": [
+   "[Claude] Razem CP051–CP052: 674 pliki, 181,1 MB poza aktywnym projektem; prefaby postaci 137 → 116; sceny w Build Settings 12 → 4",
+   "[Claude] Każda partia z kopią w DS_LEGACY_ARCHIVE (pliki + .meta, SHA-256, powód, następca, instrukcja odzyskania) i weryfikacją odczytu przed usunięciem",
+   "[Claude] 0 nowych brakujących referencji po każdej partii; testy przechodzą"
+  ],
+  "done": [
+   "[Claude] Partia B: 13 historycznych scen laboratoryjnych postaci + SampleScene z wyłącznymi materiałami, lokalne prefaby Borin RECON v1/v2",
+   "[Claude] Partia B2: siatki Borin RECON v1/v2 (0 odwołań)",
+   "[Claude] Partia C: 13 baz ras U03 nieużywanych w świecie, Architekcie ani PartyRunner (całe foldery ras + kontrolery)",
+   "[Claude] Build Settings oczyszczone (U09BuildScenesPrune); rejestr kanoniczny: Borin RECON v1/v2 = ARCHIVE_ONLY; audyt zależności odświeżony"
+  ],
+  "new_media": [
+   "CP052_LEGACY_PURGE – partie, pliki, rozmiar, przed/po"
+  ],
+  "fixed": [
+   "Aktywny projekt nie zawiera już historycznych scen laboratoryjnych postaci ani nieużywanych baz ras U03"
+  ],
+  "temporary": [
+   "DS v1–v3 i bazy U03/U03F używane przez świat i Architekta zostają do decyzji właściciela / integracji następców (powody w docs/production/LEGACY_PURGE.md)"
+  ],
+  "new_problems": [
+   "Liczba testów spadła razem z zarchiwizowanymi scenami: EditMode 193 → 190, PlayMode 7 → 5 (testy sprawdzały wyłącznie usunięte sceny lab)"
+  ],
+  "regressions": [],
+  "owner_decisions": [
+   "Bez zmian: Borin v3, Alda v1, Kesh v1, Król Śmierci DSM vs DS v4, Pan Kości, tożsamość Ilmara (model elfki vs człowiek w danych)"
+  ],
+  "next": [
+   "[Claude] CP053 Sylwen RECON v1: twarz, łuk ze zbrojowni Meshy, kołczan, sekwencja strzału 1×",
+   "[Claude] CP054 Ilmar RECON v1: twarz, włosy, laska w dłoni"
+  ],
+  "cost_note": "CP052 ≈ 11,14 PLN (3598,78 − 3587,64; ESTIMATE, hipotetyczna wartość tokenów wg cennika API); faktyczny dodatkowy koszt API 0 PLN; Meshy 0 kredytów; wartość kumulatywna projektu 3598,78 PLN",
+  "meshy": "0 kredytów (Claude) · saldo nie mierzone – NOT RUN",
+  "tests_note": "test-unity PASS: kompilacja, EditMode 190/190, PlayMode 5/5, konsola 0; guid_check 0 nowych braków; canon check 0 ERROR.",
+  "gameplay": [
+   {
+    "title": "[Claude] Legacy Purge: partie A–C",
+    "status": "TECHNICAL PASS",
+    "desc": "674 pliki / 181,1 MB poza projektem, kopia zweryfikowana, prefaby postaci 137 → 116.",
+    "images": [
+     "reports/U09/review/cp052/CP052_LEGACY_PURGE.jpg"
+    ]
+   }
+  ],
+  "content": [],
+  "improvements": [],
+  "progress": [
+   {
+    "task": "[Claude] Vertical slice rozgrywki (role, trudność, M+)",
+    "pct": 78,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Koordynacja trzech agentów (OPS)",
+    "pct": 70,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] HUD (jeden, motywy, komponenty)",
+    "pct": 55,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Portrety 3D i Talking Head",
+    "pct": 45,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Głos zdarzeniowy",
+    "pct": 50,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Claude] Grafika świata: jakość sali modelowej",
+    "pct": 25,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Codex] Character Factory U09-CF (CP004)",
+    "pct": 30,
+    "status": "IN PROGRESS"
+   },
+   {
+    "task": "[Grok] Audio & Support Factory (OPS-CLEANUP-002)",
+    "pct": 15,
+    "status": "IN PROGRESS"
+   }
+  ],
+  "tech": [
+   "Kod: UI/Portraits/PortraitStudio.cs (React, Pose, renderBudget, reactions A/B, FindEyelids), Hud/SovElements.cs, Hud/DsElements.cs",
+   "Budżet: Step() – High zawsze, pozostałe rotacyjnie do renderBudget; Animator klonu wyłączony i krokowany Update(dt od ostatniego renderu)",
+   "Pomiar rajdu (edytor, 40 portretów + 40 kopii bohaterów w świecie): bez limitu 24 render/klatkę 68,4 / 117,9 ms; limit 8: 53,2 / 89,8 ms (dwa przebiegi) – reports/U09/data/portraits_cp045*.txt",
+   "Sonda: tools/unity/u09/U09PortraitReact.cs (Play → Arm(dir) → portraits.txt), tablica tools/report/portrait_board.py"
+  ],
+  "branch": "main",
+  "commits": [
+   "c8af3b6"
+  ],
+  "current_task": {
+   "title": "Character Factory Consolidation: Sylwen i Ilmar",
+   "state": "IN PROGRESS",
+   "nodes": [
+    "CHR-01"
+   ]
+  },
+  "status_tech": "TECHNICAL PASS",
+  "status_art": "ART REVIEW REQUIRED",
+  "changed": [
+   "Legacy Purge partie B, B2, C; Build Settings 12 → 4; testy scen lab usunięte razem ze scenami"
+  ],
+  "coordination": "Codex: klon DS_CF_U09 nietknięty. Usunięte z main bazy U03 (ścieżki Codexa) nie były używane w grze; kopia z GUID w DS_LEGACY_ARCHIVE/CP052-C, odzysk legacy_archive.py restore."
+ }
+}

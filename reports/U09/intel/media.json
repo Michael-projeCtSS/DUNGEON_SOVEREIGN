@@ -2166,5 +2166,12 @@
   "title": "CP051 · Rejestr kanoniczny – model w grze i kandydat",
   "note": "[Claude] rendery Unity katalogu",
   "cp": "CP051"
+ },
+ {
+  "file": "reports/U09/review/cp052/CP052_LEGACY_PURGE.jpg",
+  "cat": "gameplay",
+  "title": "CP052 · Legacy Purge – partie i przed/po",
+  "note": "[Claude] 674 pliki, 181,1 MB poza projektem",
+  "cp": "CP052"
  }
 ]

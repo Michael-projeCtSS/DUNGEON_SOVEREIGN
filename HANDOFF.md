@@ -69,6 +69,11 @@
 - **Nie commitowane, nie moje:** AC_U09_QG_*, PF_U09_QG_*, Body/Race Dwarf, U09_ModularGate_C, zmodyfikowane materiały/ProjectSettings/URP – pozostawione bez zmian.
 - **Lock:** zwolniony (`python tools/session.py end claude`).
 
+## CP052 · Legacy Purge B/B2/C (Claude, 17.12.2026)
+- Partie CP052-B (sceny lab + Borin v1/v2 prefaby), B2 (siatki Borin v1/v2), C (13 baz U03) w `../DS_LEGACY_ARCHIVE/`; verify PASS; odzysk `python tools/ops/legacy_archive.py restore <BATCH>`.
+- Build Settings 12 → 4. Testy EditMode 190/190, PlayMode 5/5 (5 testów scen lab usuniętych razem ze scenami – lista w docs/production/LEGACY_PURGE.md).
+- Commit c8af3b6.
+
 ## CP051 · Rejestr kanoniczny + Legacy Purge A (Claude, 17.12.2026)
 - Rejestr: sekcja `characters` w `reports/catalog/catalog_meta.json`; `python tools/production/canon.py build|check|gate <CHAR> --agent CLA|COD|reserve`. Rezerwacje `docs/production/reservations.json` (SYLWEN, ILMAR = CLA).
 - Purge: `docs/production/LEGACY_PURGE.md` (metoda, partie, zablokowane z powodami). Partia CP052-A usunięta (38 plików, 51,4 MB), kopia `../DS_LEGACY_ARCHIVE/CP052-A` verify PASS, odzysk `python tools/ops/legacy_archive.py restore CP052-A`.
