@@ -710,10 +710,13 @@
     "docs/production/RC_P0_P3_CP039.md",
     "reports/U09/data/parity_cp041.json",
     "docs/production/PARITY_CP041.md",
-    "reports/U09/data/playthrough_cp041.json"
+    "reports/U09/data/playthrough_cp041.json",
+    "reports/U09/data/codex_cp061.json",
+    "reports/agents/CODEX/U09-CP060/report.json",
+    "reports/agents/CODEX/U09-CP061/report.json"
    ],
    "blockers": [],
-   "updated": "2026-12-16",
+   "updated": "2026-12-18",
    "note": "CP041 ISS-006: jedna reguła XP/boss/Władca dla świata i symulacji (wartość skalibrowana); świat 18/20, symulacja 165/200, determinizm 60/60; balans bez zmian; PD-011 otwarte."
   },
   "COM-08": {
@@ -1305,11 +1308,13 @@
     "reports/U09/review/cp034/CP034_DEATH_KING_1x_1080p.mp4",
     "reports/U09/data/amb_gate_cp037.json",
     "reports/U09/data/sfx_gate_cp038.json",
-    "reports/U09/data/sfx_probe_cp038.json"
+    "reports/U09/data/sfx_probe_cp038.json",
+    "reports/U09/data/ritual_cp062.json",
+    "reports/agents/CODEX/U09-CP062/report.json"
    ],
    "blockers": [],
    "note": "Partia 2 SFX (AUDIO-CP035) w grze z prawdziwych zdarzeń: 17/17 PASS bramki, sonda 1x – wszystkie nowe klucze grają (boss_start NOT MEASURED, victory nie wystąpiło), braki w banku 0; naprawione ciężkie kroki szkieletów. Odsłuch NOT RUN.",
-   "updated": "2026-12-16"
+   "updated": "2026-12-18"
   },
   "AUD-08": {
    "status": "PLANNED",

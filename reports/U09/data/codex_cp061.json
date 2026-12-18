@@ -1,0 +1,59 @@
+{
+  "auto": {
+    "clears": 985,
+    "no_wipe": 704,
+    "fights": 4367,
+    "wipes": 382,
+    "deaths": 2572,
+    "mean": 404.127,
+    "median": 336.35,
+    "p95": 711.7,
+    "timeout": 0,
+    "will": {
+      "Król Śmierci": 0,
+      "Krąg nekromanty": 0,
+      "Pan Kości": 3000,
+      "Straż Wielkiej Hali": 0
+    }
+  },
+  "no_auto_will": {
+    "clears": 985,
+    "no_wipe": 704,
+    "fights": 4367,
+    "wipes": 382,
+    "deaths": 2572,
+    "mean": 402.363,
+    "median": 334.6,
+    "p95": 710.3,
+    "timeout": 0,
+    "will": {
+      "Król Śmierci": 0,
+      "Krąg nekromanty": 0,
+      "Pan Kości": 0,
+      "Straż Wielkiej Hali": 0
+    }
+  },
+  "reserve_final": {
+    "clears": 973,
+    "no_wipe": 583,
+    "fights": 4527,
+    "wipes": 554,
+    "deaths": 3526,
+    "mean": 434.037,
+    "median": 342.95,
+    "p95": 720.6,
+    "timeout": 0,
+    "will": {
+      "Król Śmierci": 3000,
+      "Krąg nekromanty": 0,
+      "Pan Kości": 0,
+      "Straż Wielkiej Hali": 0
+    }
+  },
+  "paired": {
+    "WW": 965,
+    "WL": 20,
+    "LW": 8,
+    "LL": 7
+  }
+}

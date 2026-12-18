@@ -16,6 +16,7 @@
     "title": "Koniec wyprawy i 1000 par symulacji",
     "state": "PARTIAL",
     "nodes": [
+      "COM-07",
       "COM-02"
     ]
   },

@@ -1,0 +1,54 @@
+{
+  "schema": "ds-agent-report/1",
+  "agent": "CODEX",
+  "id": "U09-CP062",
+  "sprint": "U09",
+  "checkpoint": "CP062",
+  "date": "2026-12-18",
+  "updated_utc": "2026-12-18T22:55:42.310440+00:00",
+  "title": "Sanktuarium • pętla rytuału i alokacje miksera",
+  "goal": "Rozgrywka w nekropolii i jakość postaci",
+  "branch": "codex/u09-engineering-060",
+  "commits": [
+    "0e44cf1"
+  ],
+  "current_task": {
+    "title": "Sanktuarium • pętla rytuału i alokacje miksera",
+    "state": "PARTIAL",
+    "nodes": [
+      "AUD-07"
+    ]
+  },
+  "done": [
+    "Audio • zgodnie z AUDIO-CP058 użyto AMB_RITUAL_PROC_P01. Źródło 44,1 kHz i RMS −23,4 dBFS. Wersja lokalna 48 kHz, stereo 24-bit, RMS −25,4 dBFS, 18 s, współczynnik szwu 3,4. Osiem identyfikatorów banku wskazuje właściwe pliki.",
+    "QA • dla 10 000 wywołań Step w tym samym pomieszczeniu po rozgrzewce alokacje Mono spadły z 2 000 000 B do 0 B. Nie mierzono FPS.",
+    "Rozgrywka • testy końca wyprawy i rezerwy nadal przechodzą.",
+    "3D i animacja • bez podmiany modeli. Pozostają ostrzeżenia CP060."
+  ],
+  "tests": [
+    {
+      "name": "Roslyn Runtime, oba zestawy testów i narzędzie banku",
+      "result": "PASS"
+    },
+    {
+      "name": "Mono, logika wyprawy 10/10 i ambient 4/4",
+      "result": "PASS"
+    },
+    {
+      "name": "Import zasobów, Play Mode, odsłuch, build",
+      "result": "NOT RUN"
+    }
+  ],
+  "issues": [
+    "Oryginał Groka wymaga decyzji właściciela. WAV lokalnie. Unity w głównym drzewie należy do Claude."
+  ],
+  "next": [
+    "Po zwolnieniu edytora sprawdzić miks, oba HUD i zachowanie drużyny w grze."
+  ],
+  "status": {
+    "technical": "PARTIAL",
+    "art": "NOT APPLICABLE"
+  },
+  "coordination": "Osobny worktree. CP059 Claude pozostaje w main. Integracja wstrzymana do testów w edytorze.",
+  "cost": "0 PLN dodatkowych API. Tokeny NOT AVAILABLE. Meshy 0 kredytów, saldo NOT AVAILABLE."
+}

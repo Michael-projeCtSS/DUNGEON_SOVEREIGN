@@ -1,3 +1,7 @@
+## CODEX CP062 · otwarte
+
+GP-003 • parytet porażki i rezerwy w Play Mode. GP-001 • test portretów. AUD-07 • odsłuch rytuału po lokalnym imporcie. 3D i ANIM • sprawdzić 88 krawędzi i 86 próbek poniżej progu, bez automatycznych napraw.
+
 # Roadmap — gated, not dates
 
 **Od U00 (07.12.2026) produkcja w Unity 6 URP.** Pozycje S02–S06 opisują zakres projektowy niezależny od silnika; implementację budujemy od zera w Unity, bez migracji kodu Godota.
