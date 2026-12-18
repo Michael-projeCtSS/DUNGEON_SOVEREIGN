@@ -392,7 +392,7 @@ namespace DungeonSovereign.UI.Hud
             if (expedition != null)
             {
                 string room = necropolis && necropolis.Current != null ? necropolis.Current.name : "—";
-                string state = runner ? runner.outcome switch { PartyRunner.Outcome.Cleared => "wyprawa ukończona", PartyRunner.Outcome.Running => sim != null ? $"walka · próba {model.attempt}" : "marsz", _ => runner.outcome.ToString() } : "";
+                string state = runner ? runner.outcome switch { PartyRunner.Outcome.Cleared => "wyprawa ukończona", PartyRunner.Outcome.Running => sim != null ? $"walka · próba {model.attempt}" : "marsz", _ => runner.OutcomeLabel } : "";
                 Ds.Set(expedition, $"{room} · {state} · {Sov.Time(runner ? runner.Elapsed : 0)}");
             }
         }

@@ -1,0 +1,375 @@
+{
+  "status": "FAILED",
+  "floor_limit_m": 0.05,
+  "grip_limit_m": 0.05,
+  "actors": [
+    {
+      "tag": "ALDA_v1_1",
+      "frames": 28,
+      "errors": [],
+      "failures": [
+        "walk@0.60 floor -0.0713 m",
+        "run@0.15 floor -0.05146 m",
+        "run@0.60 floor -0.05765 m",
+        "attack@0.15 floor -0.14527 m",
+        "attack@0.40 floor -0.06455 m",
+        "attack@0.60 floor -0.05536 m",
+        "attack@0.85 floor -0.0637 m",
+        "cast@0.40 floor -0.21107 m",
+        "cast@0.60 floor -0.09572 m",
+        "cast@0.85 floor -0.05948 m",
+        "death@0.15 floor -0.05813 m",
+        "death@0.40 floor -0.1261 m",
+        "death@0.60 floor -0.08753 m",
+        "death@0.85 floor -0.10806 m"
+      ],
+      "capsule_review": [
+        "idle@0.15 Loadout \u00b7 WAND_VIGIL torso2 0.14458 m",
+        "idle@0.40 Loadout \u00b7 WAND_VIGIL torso2 0.14417 m",
+        "idle@0.60 Loadout \u00b7 WAND_VIGIL torso2 0.143 m",
+        "idle@0.85 Loadout \u00b7 WAND_VIGIL torso2 0.14559 m",
+        "walk@0.15 Loadout \u00b7 WAND_VIGIL torso2 0.11648 m",
+        "walk@0.40 Loadout \u00b7 WAND_VIGIL torso2 0.12051 m",
+        "walk@0.60 Loadout \u00b7 WAND_VIGIL torso2 0.09898 m",
+        "walk@0.85 Loadout \u00b7 WAND_VIGIL torso2 0.10013 m",
+        "run@0.15 Loadout \u00b7 WAND_VIGIL torso3 0.2288 m",
+        "run@0.40 Loadout \u00b7 WAND_VIGIL torso2 0.22181 m",
+        "run@0.60 Loadout \u00b7 WAND_VIGIL torso2 0.21438 m",
+        "run@0.85 Loadout \u00b7 WAND_VIGIL torso3 0.21772 m",
+        "attack@0.15 Loadout \u00b7 WAND_VIGIL uarmR 0.09273 m",
+        "attack@0.40 Loadout \u00b7 WAND_VIGIL head 0.14867 m",
+        "attack@0.60 Loadout \u00b7 WAND_VIGIL torso2 0.19867 m",
+        "attack@0.85 Loadout \u00b7 WAND_VIGIL torso3 0.13239 m",
+        "cast@0.15 Loadout \u00b7 WAND_VIGIL head 0.18855 m",
+        "cast@0.40 Loadout \u00b7 WAND_VIGIL uarmR 0.08776 m",
+        "cast@0.60 Loadout \u00b7 WAND_VIGIL head 0.23293 m",
+        "cast@0.85 Loadout \u00b7 WAND_VIGIL head 0.19605 m",
+        "hit@0.15 Loadout \u00b7 WAND_VIGIL torso2 0.15418 m",
+        "hit@0.40 Loadout \u00b7 WAND_VIGIL torso2 0.15879 m",
+        "hit@0.60 Loadout \u00b7 WAND_VIGIL torso2 0.15656 m",
+        "hit@0.85 Loadout \u00b7 WAND_VIGIL torso2 0.14558 m",
+        "death@0.15 Loadout \u00b7 WAND_VIGIL torso2 0.2453 m",
+        "death@0.40 Loadout \u00b7 WAND_VIGIL uarmR 0.08412 m",
+        "death@0.60 Loadout \u00b7 WAND_VIGIL head 0.08932 m",
+        "death@0.85 Loadout \u00b7 WAND_VIGIL head 0.09952 m"
+      ],
+      "extrema": {
+        "floorMinY": {
+          "value": -0.21107,
+          "image": "ALDA_v1_1/017_cast_0.40.png",
+          "clip": "Standing 2H Cast Spell 01(1.00)"
+        },
+        "shinGap": {
+          "value": -0.0689,
+          "image": "ALDA_v1_1/010_run_0.60.png",
+          "clip": "Armature|Jog_Fwd_Loop(1.00)"
+        },
+        "thighGap": {
+          "value": -0.38158,
+          "image": "ALDA_v1_1/005_walk_0.40.png",
+          "clip": "UAL_Walk_Loop(1.00)"
+        },
+        "armTorso": {
+          "value": 0.41334,
+          "image": "ALDA_v1_1/025_death_0.40.png",
+          "clip": "UAL_Death01(1.00)"
+        },
+        "stretchBadPct": {
+          "value": 1.87941,
+          "image": "ALDA_v1_1/009_run_0.40.png",
+          "clip": "Armature|Jog_Fwd_Loop(1.00)"
+        }
+      },
+      "grip_max_m": 0.00197,
+      "stretch_excluded": [],
+      "stretch_meshes_measured": 1,
+      "stretch_meshes_total": 1
+    },
+    {
+      "tag": "BORIN_v3_1",
+      "frames": 28,
+      "errors": [],
+      "failures": [
+        "idle@0.15 floor -0.07632 m",
+        "idle@0.40 floor -0.05898 m",
+        "idle@0.60 floor -0.0503 m",
+        "idle@0.85 floor -0.07075 m",
+        "walk@0.40 floor -0.14057 m",
+        "walk@0.85 floor -0.08647 m",
+        "run@0.40 floor -0.11907 m",
+        "run@0.60 floor -0.1086 m",
+        "run@0.85 floor -0.1086 m",
+        "attack@0.15 floor -0.10905 m",
+        "attack@0.60 floor -0.19826 m",
+        "attack@0.85 floor -0.10056 m",
+        "cast@0.15 floor -0.08165 m",
+        "cast@0.40 floor -0.0763 m",
+        "cast@0.60 floor -0.18985 m",
+        "cast@0.85 floor -0.18684 m",
+        "hit@0.15 floor -0.1183 m",
+        "hit@0.40 floor -0.10229 m",
+        "hit@0.60 floor -0.11645 m",
+        "hit@0.85 floor -0.13113 m",
+        "death@0.15 floor -0.07384 m",
+        "death@0.40 floor -0.08776 m",
+        "death@0.60 floor -0.20204 m",
+        "death@0.85 floor -0.19193 m"
+      ],
+      "capsule_review": [
+        "attack@0.60 Weapon_Hammer thighR 0.11592 m"
+      ],
+      "extrema": {
+        "floorMinY": {
+          "value": -0.20204,
+          "image": "BORIN_v3_1/026_death_0.60.png",
+          "clip": "sword and shield death(1.00)"
+        },
+        "shinGap": {
+          "value": 0.00909,
+          "image": "BORIN_v3_1/008_run_0.15.png",
+          "clip": "sword and shield run (2)(1.00)"
+        },
+        "thighGap": {
+          "value": -0.20742,
+          "image": "BORIN_v3_1/018_cast_0.60.png",
+          "clip": "sword and shield casting(1.00)"
+        },
+        "armTorso": {
+          "value": 0.16444,
+          "image": "BORIN_v3_1/020_hit_0.15.png",
+          "clip": "sword and shield impact(1.00)"
+        },
+        "stretchBadPct": {
+          "value": 5.67831,
+          "image": "BORIN_v3_1/014_attack_0.60.png",
+          "clip": "sword and shield slash (4)(1.00)"
+        }
+      },
+      "grip_max_m": 0.04542,
+      "stretch_excluded": [
+        "SK_HERO_TANK_C_BRACER_L v2839 edges 4933 bake L2W edges3mm 0 weights 2839",
+        "SK_HERO_TANK_C_BRACER_R v2869 edges 4946 bake L2W edges3mm 0 weights 2869",
+        "SK_HERO_TANK_C_CUIRASS v8966 edges 17230 bake L2W edges3mm 0 weights 8966",
+        "SK_HERO_TANK_C_GAUNTLET_L v4489 edges 8072 bake L2W edges3mm 0 weights 4489",
+        "SK_HERO_TANK_C_GAUNTLET_R v4485 edges 8072 bake L2W edges3mm 0 weights 4485",
+        "SK_HERO_TANK_C_GREAVE_L v4446 edges 6613 bake L2W edges3mm 0 weights 4446",
+        "SK_HERO_TANK_C_GREAVE_R v4456 edges 6620 bake L2W edges3mm 0 weights 4456",
+        "SK_HERO_TANK_C_PAULDRON_L v4297 edges 9636 bake L2W edges3mm 0 weights 4297",
+        "SK_HERO_TANK_C_PAULDRON_R v4164 edges 9540 bake L2W edges3mm 0 weights 4164",
+        "SK_HERO_TANK_C_SABATON_L v3078 edges 5851 bake L2W edges3mm 0 weights 3078",
+        "SK_HERO_TANK_C_SABATON_R v3036 edges 5823 bake L2W edges3mm 0 weights 3036"
+      ],
+      "stretch_meshes_measured": 3,
+      "stretch_meshes_total": 14
+    },
+    {
+      "tag": "HEALER_OFF",
+      "frames": 28,
+      "errors": [],
+      "failures": [
+        "walk@0.60 floor -0.0713 m",
+        "run@0.15 floor -0.05145 m",
+        "run@0.60 floor -0.0576 m",
+        "attack@0.15 floor -0.05818 m",
+        "attack@0.40 floor -0.11185 m",
+        "attack@0.60 floor -0.05204 m",
+        "death@0.15 floor -0.05812 m",
+        "death@0.40 floor -0.12606 m",
+        "death@0.60 floor -0.09078 m",
+        "death@0.85 floor -0.12531 m"
+      ],
+      "capsule_review": [],
+      "extrema": {
+        "floorMinY": {
+          "value": -0.12606,
+          "image": "HEALER_OFF/025_death_0.40.png",
+          "clip": "UAL_Death01(1.00)"
+        },
+        "shinGap": {
+          "value": -0.0688,
+          "image": "HEALER_OFF/010_run_0.60.png",
+          "clip": "Armature|Jog_Fwd_Loop(1.00)"
+        },
+        "thighGap": {
+          "value": -0.38036,
+          "image": "HEALER_OFF/005_walk_0.40.png",
+          "clip": "UAL_Walk_Loop(1.00)"
+        },
+        "armTorso": {
+          "value": 0.49718,
+          "image": "HEALER_OFF/015_attack_0.85.png",
+          "clip": "UAL_Sword_Regular_A(1.00)"
+        },
+        "stretchBadPct": {
+          "value": 2.7709,
+          "image": "HEALER_OFF/013_attack_0.40.png",
+          "clip": "UAL_Sword_Regular_A(1.00)"
+        }
+      },
+      "grip_max_m": "NOT RUN",
+      "stretch_excluded": [],
+      "stretch_meshes_measured": 1,
+      "stretch_meshes_total": 1
+    },
+    {
+      "tag": "HEALER_ON",
+      "frames": 28,
+      "errors": [],
+      "failures": [
+        "walk@0.60 floor -0.0713 m",
+        "run@0.15 floor -0.05145 m",
+        "run@0.60 floor -0.0576 m",
+        "attack@0.15 floor -0.14527 m",
+        "attack@0.40 floor -0.06369 m",
+        "attack@0.60 floor -0.05536 m",
+        "attack@0.85 floor -0.0637 m",
+        "cast@0.40 floor -0.21107 m",
+        "cast@0.60 floor -0.09572 m",
+        "cast@0.85 floor -0.05948 m",
+        "death@0.15 floor -0.05812 m",
+        "death@0.40 floor -0.12606 m",
+        "death@0.60 floor -0.09078 m",
+        "death@0.85 floor -0.12531 m"
+      ],
+      "capsule_review": [
+        "idle@0.15 Loadout \u00b7 WAND_VIGIL torso2 0.17591 m",
+        "idle@0.40 Loadout \u00b7 WAND_VIGIL torso2 0.17647 m",
+        "idle@0.60 Loadout \u00b7 WAND_VIGIL torso2 0.17441 m",
+        "idle@0.85 Loadout \u00b7 WAND_VIGIL torso2 0.17787 m",
+        "walk@0.15 Loadout \u00b7 WAND_VIGIL torso2 0.14898 m",
+        "walk@0.40 Loadout \u00b7 WAND_VIGIL torso2 0.15328 m",
+        "walk@0.60 Loadout \u00b7 WAND_VIGIL thighR 0.15196 m",
+        "walk@0.85 Loadout \u00b7 WAND_VIGIL torso2 0.13506 m",
+        "run@0.15 Loadout \u00b7 WAND_VIGIL torso3 0.23081 m",
+        "run@0.40 Loadout \u00b7 WAND_VIGIL torso2 0.21906 m",
+        "run@0.60 Loadout \u00b7 WAND_VIGIL torso2 0.20551 m",
+        "run@0.85 Loadout \u00b7 WAND_VIGIL torso3 0.21622 m",
+        "attack@0.15 Loadout \u00b7 WAND_VIGIL uarmR 0.08593 m",
+        "attack@0.40 Loadout \u00b7 WAND_VIGIL head 0.1088 m",
+        "attack@0.60 Loadout \u00b7 WAND_VIGIL torso3 0.19924 m",
+        "attack@0.85 Loadout \u00b7 WAND_VIGIL torso3 0.13616 m",
+        "cast@0.15 Loadout \u00b7 WAND_VIGIL neck 0.15653 m",
+        "cast@0.40 Loadout \u00b7 WAND_VIGIL torso2 0.09314 m",
+        "cast@0.60 Loadout \u00b7 WAND_VIGIL head 0.19306 m",
+        "cast@0.85 Loadout \u00b7 WAND_VIGIL neck 0.18048 m",
+        "hit@0.15 Loadout \u00b7 WAND_VIGIL torso2 0.1739 m",
+        "hit@0.40 Loadout \u00b7 WAND_VIGIL torso2 0.18059 m",
+        "hit@0.60 Loadout \u00b7 WAND_VIGIL torso2 0.18486 m",
+        "hit@0.85 Loadout \u00b7 WAND_VIGIL torso2 0.17749 m",
+        "death@0.15 Loadout \u00b7 WAND_VIGIL torso2 0.25592 m",
+        "death@0.40 Loadout \u00b7 WAND_VIGIL uarmR 0.07738 m",
+        "death@0.60 Loadout \u00b7 WAND_VIGIL uarmR 0.07903 m",
+        "death@0.85 Loadout \u00b7 WAND_VIGIL uarmR 0.07896 m"
+      ],
+      "extrema": {
+        "floorMinY": {
+          "value": -0.21107,
+          "image": "HEALER_ON/017_cast_0.40.png",
+          "clip": "Standing 2H Cast Spell 01(1.00)"
+        },
+        "shinGap": {
+          "value": -0.0688,
+          "image": "HEALER_ON/010_run_0.60.png",
+          "clip": "Armature|Jog_Fwd_Loop(1.00)"
+        },
+        "thighGap": {
+          "value": -0.38036,
+          "image": "HEALER_ON/005_walk_0.40.png",
+          "clip": "UAL_Walk_Loop(1.00)"
+        },
+        "armTorso": {
+          "value": 0.41094,
+          "image": "HEALER_ON/021_hit_0.40.png",
+          "clip": "UAL_Hit_Chest(1.00)"
+        },
+        "stretchBadPct": {
+          "value": 1.84726,
+          "image": "HEALER_ON/009_run_0.40.png",
+          "clip": "Armature|Jog_Fwd_Loop(1.00)"
+        }
+      },
+      "grip_max_m": 0.00197,
+      "stretch_excluded": [],
+      "stretch_meshes_measured": 1,
+      "stretch_meshes_total": 1
+    },
+    {
+      "tag": "TANK_C_MOD_ON",
+      "frames": 28,
+      "errors": [],
+      "failures": [
+        "idle@0.15 floor -0.07487 m",
+        "idle@0.40 floor -0.0721 m",
+        "idle@0.60 floor -0.07855 m",
+        "idle@0.85 floor -0.08242 m",
+        "walk@0.40 floor -0.15311 m",
+        "walk@0.85 floor -0.10622 m",
+        "run@0.40 floor -0.11569 m",
+        "run@0.60 floor -0.15249 m",
+        "run@0.85 floor -0.11237 m",
+        "attack@0.15 floor -0.11675 m",
+        "attack@0.60 floor -0.18826 m",
+        "attack@0.85 floor -0.10254 m",
+        "cast@0.15 floor -0.09478 m",
+        "cast@0.40 floor -0.08816 m",
+        "cast@0.60 floor -0.2128 m",
+        "cast@0.85 floor -0.20702 m",
+        "hit@0.15 floor -0.11409 m",
+        "hit@0.40 floor -0.11301 m",
+        "hit@0.60 floor -0.1098 m",
+        "hit@0.85 floor -0.12873 m",
+        "death@0.15 floor -0.08144 m",
+        "death@0.40 floor -0.08462 m",
+        "death@0.60 floor -0.15168 m",
+        "death@0.85 floor -0.19953 m"
+      ],
+      "capsule_review": [
+        "attack@0.60 Weapon_Hammer thighR 0.0628 m"
+      ],
+      "extrema": {
+        "floorMinY": {
+          "value": -0.2128,
+          "image": "TANK_C_MOD_ON/018_cast_0.60.png",
+          "clip": "sword and shield casting(1.00)"
+        },
+        "shinGap": {
+          "value": -0.03642,
+          "image": "TANK_C_MOD_ON/009_run_0.40.png",
+          "clip": "sword and shield run (2)(1.00)"
+        },
+        "thighGap": {
+          "value": -0.13671,
+          "image": "TANK_C_MOD_ON/008_run_0.15.png",
+          "clip": "sword and shield run (2)(1.00)"
+        },
+        "armTorso": {
+          "value": 0.08703,
+          "image": "TANK_C_MOD_ON/010_run_0.60.png",
+          "clip": "sword and shield run (2)(1.00)"
+        },
+        "stretchBadPct": {
+          "value": 0,
+          "image": "TANK_C_MOD_ON/000_idle_0.15.png",
+          "clip": "sword and shield idle(1.00)"
+        }
+      },
+      "grip_max_m": 0.04542,
+      "stretch_excluded": [
+        "SK_HERO_TANK_C_BODY v49395 edges 59993 bake L2W edges3mm 0 weights 49395",
+        "SK_HERO_TANK_C_BRACER_L v2839 edges 4933 bake L2W edges3mm 0 weights 2839",
+        "SK_HERO_TANK_C_BRACER_R v2869 edges 4946 bake L2W edges3mm 0 weights 2869",
+        "SK_HERO_TANK_C_CUIRASS v8966 edges 17230 bake L2W edges3mm 0 weights 8966",
+        "SK_HERO_TANK_C_GAUNTLET_L v4489 edges 8072 bake L2W edges3mm 0 weights 4489",
+        "SK_HERO_TANK_C_GAUNTLET_R v4485 edges 8072 bake L2W edges3mm 0 weights 4485",
+        "SK_HERO_TANK_C_GREAVE_L v4446 edges 6613 bake L2W edges3mm 0 weights 4446",
+        "SK_HERO_TANK_C_GREAVE_R v4456 edges 6620 bake L2W edges3mm 0 weights 4456",
+        "SK_HERO_TANK_C_PAULDRON_L v4297 edges 9636 bake L2W edges3mm 0 weights 4297",
+        "SK_HERO_TANK_C_PAULDRON_R v4164 edges 9540 bake L2W edges3mm 0 weights 4164",
+        "SK_HERO_TANK_C_SABATON_L v3078 edges 5851 bake L2W edges3mm 0 weights 3078",
+        "SK_HERO_TANK_C_SABATON_R v3036 edges 5823 bake L2W edges3mm 0 weights 3036"
+      ],
+      "stretch_meshes_measured": 1,
+      "stretch_meshes_total": 13
+    }
+  ]
+}

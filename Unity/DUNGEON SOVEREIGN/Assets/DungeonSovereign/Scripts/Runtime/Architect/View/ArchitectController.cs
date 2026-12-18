@@ -403,7 +403,7 @@ namespace DungeonSovereign.Architect.View
 
         void Expedition()
         {
-            GUILayout.Label($"Wynik: {party.outcome} · czas {party.Elapsed:0.0}s · węzeł: {party.CurrentNode}", small);
+            GUILayout.Label($"Wynik: {party.OutcomeLabel} · czas {party.Elapsed:0.0}s · węzeł: {party.CurrentNode}", small);
             leftScroll = GUILayout.BeginScrollView(leftScroll);
             foreach (var line in party.log) GUILayout.Label(line, small);
             GUILayout.EndScrollView();

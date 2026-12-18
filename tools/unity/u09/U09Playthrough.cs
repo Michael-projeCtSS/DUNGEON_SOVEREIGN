@@ -87,7 +87,7 @@ public sealed class PlaythroughHost : MonoBehaviour
             cur = s; curStart = t;
         }
         if (cur != null && cur.outcome != CombatOutcome.Running && !closed.Contains(cur)) Close(cur);
-        bool finished = r.outcome is PartyRunner.Outcome.Cleared or PartyRunner.Outcome.Stuck or PartyRunner.Outcome.Timeout;
+        bool finished = ExpeditionExit.Finished(r.outcome);
         if (finished || t > maxSeconds) { finalOutcome = finished ? r.outcome.ToString() : $"probe limit {maxSeconds / 60f:0} min ({r.outcome})"; ended = true; }
         state = $"t{t:0}s · {room} · node {r.CurrentNode} · fights {fights.Count} · err {errors + exceptions}";
         if (ended || t - lastWrite > 10f) { lastWrite = t; Write(r); }

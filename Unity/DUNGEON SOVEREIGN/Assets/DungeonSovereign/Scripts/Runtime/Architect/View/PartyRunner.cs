@@ -10,6 +10,15 @@ using UnityEngine.AI;
 
 namespace DungeonSovereign.Architect.View
 {
+    public static class ExpeditionExit
+    {
+        public static bool Finished(PartyRunner.Outcome value) =>
+            value is PartyRunner.Outcome.Cleared or PartyRunner.Outcome.Stuck or PartyRunner.Outcome.Timeout or PartyRunner.Outcome.Retreated;
+
+        public static bool RetryAllowed(CombatOutcome fight, int attempt, int limit) =>
+            (fight == CombatOutcome.Wipe || fight == CombatOutcome.Timeout) && attempt > 0 && attempt < limit;
+    }
+
     /// <summary>
     /// Expedition test: bakes a NavMesh over the built dungeon and walks a party of five (tank, healer, melee, ranged,
     /// caster) through any valid layout. The party picks the next node it can resolve (reachable room, condition met),
@@ -20,7 +29,17 @@ namespace DungeonSovereign.Architect.View
     /// </summary>
     public sealed class PartyRunner : MonoBehaviour
     {
-        public enum Outcome { NotRun, Running, Cleared, Stuck, Timeout }
+        public enum Outcome { NotRun, Running, Cleared, Stuck, Timeout, Retreated }
+
+        public string OutcomeLabel => outcome switch
+        {
+            Outcome.Cleared => "wyprawa ukończona",
+            Outcome.Retreated => "drużyna wycofała się po porażce",
+            Outcome.Stuck => "droga zablokowana",
+            Outcome.Timeout => "przekroczono czas marszu",
+            Outcome.Running => "wyprawa w toku",
+            _ => "przygotowanie"
+        };
         public enum Role { Tank, Healer, Melee, Ranged, Caster }
 
         public ArchitectView view;
@@ -214,6 +233,7 @@ namespace DungeonSovereign.Architect.View
         {
             bool boss = ExpeditionRunner.IsBoss(next);
             int tier = ExpeditionRunner.Tier(next);
+            lastFightWon = false;
             for (int attempt = 1; attempt <= PartyState.maxAttempts; attempt++)
             {
                 var enemies = PartyState.Enemies(layout, next);
@@ -231,24 +251,79 @@ namespace DungeonSovereign.Architect.View
                 for (int i = 0; i < enemies.Count; i++) map.Add((enemies[i], i < objs.Count ? objs[i] : null));
                 int j0 = PartyState.journal.Count, l0 = PartyState.loot.Count;
                 yield return encounter.Fight(sim, map, SpawnAdd, attempt);
-                PartyState.Finish(sim, tier, boss, next.kind == NodeKind.Elite); encounter.ReviveParty();
+                PartyState.Finish(sim, tier, boss, next.kind == NodeKind.Elite);
                 for (int j = j0; j < PartyState.journal.Count; j++) { log.Add($"{Time.time - startTime:0.0}s · {PartyState.journal[j]}"); encounter.Note(PartyState.journal[j]); }
                 for (int k = l0; k < PartyState.loot.Count; k++) if (PartyState.loot[k].equipped) ShowGear(PartyState.loot[k]);
-                if (sim.outcome == CombatOutcome.Victory) { lastFightWon = true; yield break; }
+                if (sim.outcome == CombatOutcome.Victory) { encounter.ReviveParty(); lastFightWon = true; yield break; }
+                if (!ExpeditionExit.RetryAllowed(sim.outcome, attempt, PartyState.maxAttempts)) yield break;
+                encounter.ReviveParty();
                 // death and retry: back to the last safe room, everyone revives, the encounter resets
                 encounter.ResetActors();
-                for (int i = 0; i < heroes.Count; i++) heroes[i].Warp(Sample(safe + Offset(i)));
+                for (int i = 0; i < heroes.Count; i++)
+                    if (!heroes[i].Warp(Sample(safe + Offset(i))))
+                    {
+                        StopLeg(Outcome.Stuck, $"Brak punktu odrodzenia dla {(Role)i}");
+                        yield break;
+                    }
                 encounter.Note("Drużyna odradza się i wraca do walki");
                 yield return new WaitForSeconds(1.5f);
                 var target = NodePoint(next, safe);
-                for (int i = 0; i < heroes.Count; i++) heroes[i].SetDestination(Sample(target + Offset(i)));
-                float leg = 0;
-                while (heroes.Any(a => a.pathPending || a.remainingDistance > 1.6f) && leg < legTimeout) { leg += Time.deltaTime; yield return null; }
+                yield return WalkTo(target, next.label ?? next.id);
+                if (outcome != Outcome.Running) yield break;
             }
-            lastFightWon = false;
         }
 
         bool lastFightWon;
+
+        void StopLeg(Outcome reason, string message)
+        {
+            log.Add(message);
+            outcome = reason;
+            endTime = Time.time;
+            CapStep(false);
+            foreach (var hero in heroes)
+                if (hero && hero.isActiveAndEnabled && hero.isOnNavMesh) hero.ResetPath();
+        }
+
+        // Initial approach and every retry have the same arrival gate.
+        IEnumerator WalkTo(Vector3 target, string label)
+        {
+            var goals = new Vector3[heroes.Count];
+            for (int i = 0; i < heroes.Count; i++)
+            {
+                var a = heroes[i];
+                goals[i] = Sample(target + Offset(i));
+                if (!a || !a.isActiveAndEnabled || !a.isOnNavMesh || !a.SetDestination(goals[i]))
+                {
+                    StopLeg(Outcome.Stuck, $"Brak trasy dla {(Role)i} do {label}");
+                    yield break;
+                }
+            }
+            float elapsed = 0;
+            while (true)
+            {
+                bool arrived = true;
+                for (int i = 0; i < heroes.Count; i++)
+                {
+                    var a = heroes[i];
+                    if (!a || !a.isActiveAndEnabled || !a.isOnNavMesh)
+                    {
+                        StopLeg(Outcome.Stuck, $"Utrata nawigacji w drodze do {label}");
+                        yield break;
+                    }
+                    if (a.pathPending || a.remainingDistance > 1.6f ||
+                        Vector3.Distance(a.transform.position, goals[i]) > 1.6f + Mathf.Abs(a.baseOffset)) arrived = false;
+                }
+                if (arrived) yield break;
+                elapsed += Time.deltaTime;
+                if (elapsed > legTimeout)
+                {
+                    StopLeg(Outcome.Timeout, $"Przekroczono czas marszu do {label}");
+                    yield break;
+                }
+                yield return null;
+            }
+        }
 
         static Vector3 Offset(int i) => i == 0 ? Vector3.zero : Quaternion.Euler(0, 72 * i, 0) * Vector3.forward * 1.4f;
 
@@ -389,21 +464,16 @@ namespace DungeonSovereign.Architect.View
                     yield return null;
                 }
                 for (int i = 1; i < path.corners.Length; i++) PathLength += Vector3.Distance(path.corners[i - 1], path.corners[i]);
-                for (int i = 0; i < heroes.Count; i++) heroes[i].SetDestination(Sample(target + Offset(i)));
-                float leg = 0;
-                while (heroes.Any(a => a.pathPending || a.remainingDistance > 1.6f))
-                {
-                    leg += Time.deltaTime;
-                    if (leg > legTimeout) { log.Add($"TIMEOUT w drodze do {next.label ?? next.id}"); outcome = Outcome.Timeout; endTime = Time.time; CapStep(false); yield break; }
-                    yield return null;
-                }
+                yield return WalkTo(target, next.label ?? next.id);
+                if (outcome != Outcome.Running) yield break;
                 if (simulateCombat && next.groupIds.Count + next.bossIds.Count > 0)
                 {
                     yield return Fight(next, lastSafe);
+                    if (outcome != Outcome.Running) yield break;
                     if (!lastFightWon)
                     {
                         log.Add($"Drużyna wycofuje się po {PartyState.maxAttempts} próbach: {next.label ?? next.id}");
-                        outcome = Outcome.Stuck; endTime = Time.time; CapStep(false); yield break;
+                        outcome = Outcome.Retreated; endTime = Time.time; CapStep(false); yield break;
                     }
                 }
                 else

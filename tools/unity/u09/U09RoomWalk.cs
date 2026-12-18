@@ -65,7 +65,7 @@ public sealed class RoomWalkHost : MonoBehaviour
         if (cur != room) { room = cur; inRoom = 0; }
         inRoom += Time.deltaTime;
         if (room != null && !done.Contains(room.name) && inRoom >= settle) Capture(room, fight);
-        bool finished = r.outcome is PartyRunner.Outcome.Cleared or PartyRunner.Outcome.Stuck or PartyRunner.Outcome.Timeout;
+        bool finished = ExpeditionExit.Finished(r.outcome);
         state = $"room {room?.name ?? "-"} · captured {done.Count}/{r.world.rooms.Count} · outcome {r.outcome}";
         if (done.Count == r.world.rooms.Count || finished) Finish();
     }

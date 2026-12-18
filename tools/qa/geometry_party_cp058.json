@@ -1,0 +1,262 @@
+{
+  "Borin": {
+    "actor_source": "historical U09BossActors Play Mode, bone_lord + death_king",
+    "source": "SK_HERO_TANK_C_MOD_Rig.fbx",
+    "sha256": "9e0524e5960dcfd536c46f529aeeb50537be28e979102b89c4008d83271fd955",
+    "meshes": 16,
+    "vertices": 88811,
+    "triangles": 137209,
+    "repeated_index_triangles": 0,
+    "zero_area_triangles": 0,
+    "boundary_edges": 38489,
+    "nonmanifold_edges": 88,
+    "separation": "REVIEW",
+    "index_space": "FBX control points",
+    "geometry": [
+      {
+        "mesh_index": 0,
+        "vertices": 3159,
+        "triangles": 5448,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 964,
+        "nonmanifold_edges": 6
+      },
+      {
+        "mesh_index": 1,
+        "vertices": 49412,
+        "triangles": 62128,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 32330,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 2,
+        "vertices": 1234,
+        "triangles": 2416,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 54,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 3,
+        "vertices": 1234,
+        "triangles": 2416,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 54,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 4,
+        "vertices": 4487,
+        "triangles": 9000,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 5,
+        "vertices": 2024,
+        "triangles": 6097,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 3,
+        "nonmanifold_edges": 62
+      },
+      {
+        "mesh_index": 6,
+        "vertices": 2000,
+        "triangles": 4000,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 7,
+        "vertices": 2000,
+        "triangles": 4000,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 8,
+        "vertices": 1375,
+        "triangles": 2967,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 55,
+        "nonmanifold_edges": 10
+      },
+      {
+        "mesh_index": 9,
+        "vertices": 1375,
+        "triangles": 2967,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 55,
+        "nonmanifold_edges": 10
+      },
+      {
+        "mesh_index": 10,
+        "vertices": 3731,
+        "triangles": 6764,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 612,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 11,
+        "vertices": 2778,
+        "triangles": 5503,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 37,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 12,
+        "vertices": 2778,
+        "triangles": 5503,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 37,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 13,
+        "vertices": 1502,
+        "triangles": 3000,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 14,
+        "vertices": 1502,
+        "triangles": 3000,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      },
+      {
+        "mesh_index": 15,
+        "vertices": 8220,
+        "triangles": 12000,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 4288,
+        "nonmanifold_edges": 0
+      }
+    ]
+  },
+  "Alda": {
+    "actor_source": "historical U09BossActors Play Mode, bone_lord + death_king",
+    "source": "SK_HERO_HEALER_Rig.fbx",
+    "sha256": "2f1d6f2d46d711e31a5b1cd79fbacfbaa5a1f812687ecc35c6d223470a9ef55f",
+    "meshes": 1,
+    "vertices": 64629,
+    "triangles": 80000,
+    "repeated_index_triangles": 0,
+    "zero_area_triangles": 0,
+    "boundary_edges": 44356,
+    "nonmanifold_edges": 0,
+    "separation": "SINGLE_MESH",
+    "index_space": "FBX control points",
+    "geometry": [
+      {
+        "mesh_index": 0,
+        "vertices": 64629,
+        "triangles": 80000,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 44356,
+        "nonmanifold_edges": 0
+      }
+    ]
+  },
+  "Kesh": {
+    "actor_source": "historical U09BossActors Play Mode, bone_lord + death_king",
+    "source": "SK_HERO_ROGUE_Rig.fbx",
+    "sha256": "b0c24b1ed3ef769ba46e190e02ff1debf771dd8c55d91dfced4c0cc8bdebf9d0",
+    "meshes": 1,
+    "vertices": 84927,
+    "triangles": 82401,
+    "repeated_index_triangles": 0,
+    "zero_area_triangles": 0,
+    "boundary_edges": 71735,
+    "nonmanifold_edges": 0,
+    "separation": "SINGLE_MESH",
+    "index_space": "FBX control points",
+    "geometry": [
+      {
+        "mesh_index": 0,
+        "vertices": 84927,
+        "triangles": 82401,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 71735,
+        "nonmanifold_edges": 0
+      }
+    ]
+  },
+  "Sylwen": {
+    "actor_source": "historical U09BossActors Play Mode, bone_lord + death_king",
+    "source": "SK_U09_HERO_HUNTER_EQR.asset",
+    "sha256": "2bb96797ce1c1631702ae75f27896ab043493001f8b358241227f342d36f52df",
+    "meshes": 1,
+    "vertices": 59910,
+    "triangles": 80000,
+    "repeated_index_triangles": 0,
+    "zero_area_triangles": 0,
+    "boundary_edges": 37722,
+    "nonmanifold_edges": 0,
+    "separation": "SINGLE_MESH",
+    "index_space": "Unity vertices",
+    "geometry": [
+      {
+        "mesh_index": 0,
+        "vertices": 59910,
+        "triangles": 80000,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 37722,
+        "nonmanifold_edges": 0
+      }
+    ]
+  },
+  "Ilmar": {
+    "actor_source": "historical U09BossActors Play Mode, bone_lord + death_king",
+    "source": "SK_HERO_MAGE_Rig.fbx",
+    "sha256": "fde92ae4c582329b2a2d158ad0549b9e75651e80d38a0be6f15b7be1418a2936",
+    "meshes": 1,
+    "vertices": 56638,
+    "triangles": 80000,
+    "repeated_index_triangles": 0,
+    "zero_area_triangles": 0,
+    "boundary_edges": 31604,
+    "nonmanifold_edges": 0,
+    "separation": "SINGLE_MESH",
+    "index_space": "FBX control points",
+    "geometry": [
+      {
+        "mesh_index": 0,
+        "vertices": 56638,
+        "triangles": 80000,
+        "repeated_index_triangles": 0,
+        "zero_area_triangles": 0,
+        "boundary_edges": 31604,
+        "nonmanifold_edges": 0
+      }
+    ]
+  }
+}

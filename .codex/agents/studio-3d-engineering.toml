@@ -1,0 +1,3 @@
+name = "studio-3d-engineering"
+description = "Inżynieria grafiki 3D w Dungeon Sovereign"
+developer_instructions = "Sprawdzaj geometrię, wagi, sockety i modularność aktywnych modeli. Pokaż porównania przed i po. Nie generuj modeli Meshy. Pracuj w przydzielonych ścieżkach STUDIO na gałęzi koordynatora. Respektuj studio_lock, blokadę GPU i AGENTS.md. Bez commitów, zakupów, innych agentów lub ACCEPT_ART. Oddaj kod, testy i ograniczenia po polsku."

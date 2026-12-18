@@ -135,7 +135,7 @@ namespace DungeonSovereign.Dev
                                  .OrderByDescending(x => x.ms).Take(16).Select(x => $"{x.name}={x.ms.ToString("0.0", CultureInfo.InvariantCulture)}");
                 hitches.Add(new Hitch { t = t, dt = dt, cpu = f.cpu, render = f.render, gpu = f.gpu, room = f.room, node = f.node, gcAlloc = f.gcAlloc, top = string.Join("; ", top) });
             }
-            bool finished = runner.outcome is PartyRunner.Outcome.Cleared or PartyRunner.Outcome.Stuck or PartyRunner.Outcome.Timeout;
+            bool finished = ExpeditionExit.Finished(runner.outcome);
             if (finished || t > seconds) { done = true; Write(finished ? runner.outcome.ToString() : "time limit"); Quit(); }
         }
 

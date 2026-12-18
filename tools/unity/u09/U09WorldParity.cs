@@ -74,7 +74,7 @@ public sealed class WorldParityHost : MonoBehaviour
         // close fights that ended
         foreach (var f in fights.Where(f => f.outcome == null && f.sim.outcome != CombatOutcome.Running)) Close(f);
         var king = fights.LastOrDefault(f => f.label == "Król Śmierci" && f.attempt == 1);
-        bool stuck = runner.outcome is PartyRunner.Outcome.Stuck or PartyRunner.Outcome.Timeout or PartyRunner.Outcome.Cleared;
+        bool stuck = ExpeditionExit.Finished(runner.outcome);
         wait += Time.unscaledDeltaTime;
         if ((king != null && king.outcome != null) || stuck || wait > 900f) { Finish(king, stuck ? runner.outcome.ToString() : wait > 900f ? "probe timeout" : "king"); Next(); return; }
         state = $"seed {idx + 1}/{seeds.Count} ({seeds[idx]}) · fights {fights.Count} · {runner.CurrentNode} · {wait:0}s";
