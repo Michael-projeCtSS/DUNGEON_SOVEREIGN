@@ -17,6 +17,10 @@ public static class U09AmbienceBank
     {
         AssetDatabase.Refresh();
         if (!AssetDatabase.IsValidFolder(Local)) return "no local ambience (run tools/audio/amb_gate.py first)";
+        // A partial recovery must never wipe the other seven entries.
+        var missing = AmbienceProfiles.Keys.Where(k => !(AssetImporter.GetAtPath($"{Local}/{k}.wav") is AudioImporter) ||
+            !AssetDatabase.LoadAssetAtPath<AudioClip>($"{Local}/{k}.wav")).ToArray();
+        if (missing.Length != 0) return "Incomplete ambience input: " + string.Join(", ", missing);
         var bank = AssetDatabase.LoadAssetAtPath<AmbienceBank>(BankPath);
         if (!bank) { bank = ScriptableObject.CreateInstance<AmbienceBank>(); AssetDatabase.CreateAsset(bank, BankPath); }
         bank.entries.Clear();

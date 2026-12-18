@@ -1,0 +1,27 @@
+﻿{
+  "id": "AMB_RITUAL_PROC_P01",
+  "source_sha256": "2421cff1d8e5553c23e85faaae9cf2f3c32f4df872ad5adefdad64dedc8bc0dd",
+  "output_sha256": "7d9a52e455058f845b3149db2e001c8494913b0dcd55af72300386fd78d82b5a",
+  "before": {
+    "channels": 2,
+    "sample_rate": 44100,
+    "bits": 24,
+    "duration_s": 18.0,
+    "peak_dbfs": -16.0,
+    "rms_dbfs": -23.4,
+    "seam_ratio": 3.7
+  },
+  "after": {
+    "channels": 2,
+    "sample_rate": 48000,
+    "bits": 24,
+    "duration_s": 18.0,
+    "peak_dbfs": -18.2,
+    "rms_dbfs": -25.4,
+    "seam_ratio": 3.4
+  },
+  "staged": true,
+  "listening": "NOT RUN",
+  "license": "ORIGINAL_PROCEDURAL",
+  "clearance": "OWNER_REVIEW_REQUIRED"
+}

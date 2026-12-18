@@ -25,6 +25,21 @@ namespace DungeonSovereign.Tests.EditMode
         }
 
         [Test]
+        public void RitualOnlyInSanctuaryAndDucksDuringCombat()
+        {
+            var c = new AmbienceCore { fadeSeconds = 0 };
+            c.Step(null, false, 1);
+            Assert.AreEqual(0, c.Gain(AmbienceProfiles.Ritual));
+            c.Step("Sanktuarium pieczęci", false, 1);
+            float gain = c.Gain(AmbienceProfiles.Ritual);
+            Assert.Greater(gain, 0);
+            c.Step("Sanktuarium pieczęci", true, 1);
+            Assert.AreEqual(gain * UnityEngine.Mathf.Pow(10f, -5f / 20f), c.Gain(AmbienceProfiles.Ritual), 1e-5f);
+            c.Step("Sala Tronowa", false, 1);
+            Assert.AreEqual(0, c.Gain(AmbienceProfiles.Ritual));
+        }
+
+        [Test]
         public void LayersGlideBetweenRoomsAndDuckUnderAFight()
         {
             var c = new AmbienceCore { fadeSeconds = 2f };

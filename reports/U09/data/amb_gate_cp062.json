@@ -1,0 +1,143 @@
+{
+ "tag": "cp062",
+ "factory_checkpoint": "AUDIO-CP035",
+ "listening": "NOT RUN",
+ "rows": [
+  {
+   "key": "amb.necropolis.throne",
+   "file": "audio/factory/PROCESSED/audio-cp035/AMB_NEC_THRONE_P01.wav",
+   "factory_qa": "TECH_PASS",
+   "factory_assets_jsonl": "TECH_PASS",
+   "license": "OWN_WORK_PROCEDURAL",
+   "channels": 2,
+   "sample_rate": 48000,
+   "bits": 24,
+   "duration_s": 34.2,
+   "peak_dbfs": -16.0,
+   "rms_dbfs": -32.7,
+   "seam_ratio": 15.9,
+   "sha256": "7b1d9a653cbc1efc3ca611a286d88b69307d862fd0afcf494f3eced75674e92d",
+   "verdict": "PASS",
+   "reasons": [],
+   "warnings": [
+    "loop seam x15.9 (hidden by the 1.5 s overlap)"
+   ]
+  },
+  {
+   "key": "amb.necropolis.hall.wind",
+   "file": "audio/factory/PROCESSED/audio-cp035/AMB_HALL_WIND_P01.wav",
+   "factory_qa": "TECH_PASS",
+   "factory_assets_jsonl": "TECH_PASS",
+   "license": "OWN_WORK_PROCEDURAL",
+   "channels": 2,
+   "sample_rate": 48000,
+   "bits": 24,
+   "duration_s": 18.2,
+   "peak_dbfs": -16.5,
+   "rms_dbfs": -31.4,
+   "seam_ratio": 1.7,
+   "sha256": "491e00931d6c764571d684212e7641fe9764278ef1f8022f3d18ca320c332d7d",
+   "verdict": "PASS",
+   "reasons": [],
+   "warnings": []
+  },
+  {
+   "key": "amb.necropolis.hall.drip",
+   "file": "audio/factory/PROCESSED/audio-cp035/AMB_HALL_DRIP_P01.wav",
+   "factory_qa": "TECH_PASS",
+   "factory_assets_jsonl": "TECH_PASS",
+   "license": "OWN_WORK_PROCEDURAL",
+   "channels": 2,
+   "sample_rate": 48000,
+   "bits": 24,
+   "duration_s": 18.2,
+   "peak_dbfs": -18.0,
+   "rms_dbfs": -33.4,
+   "seam_ratio": 10.7,
+   "sha256": "1e8869bba4e4c383d8c23b5956dd3533e37bf2523da90dde295958a66dc82aaf",
+   "verdict": "PASS",
+   "reasons": [],
+   "warnings": [
+    "loop seam x10.7 (hidden by the 1.5 s overlap)"
+   ]
+  },
+  {
+   "key": "amb.necropolis.hall.stone",
+   "file": "audio/factory/PROCESSED/audio-cp035/AMB_HALL_STONE_P01.wav",
+   "factory_qa": "TECH_PASS",
+   "factory_assets_jsonl": "TECH_PASS",
+   "license": "OWN_WORK_PROCEDURAL",
+   "channels": 2,
+   "sample_rate": 48000,
+   "bits": 24,
+   "duration_s": 18.2,
+   "peak_dbfs": -18.0,
+   "rms_dbfs": -40.5,
+   "seam_ratio": 8.6,
+   "sha256": "8d410d5b78ebe2c970b92c2f9e9b6353841aa79bf0bdf96c3008a4c346de46a8",
+   "verdict": "PASS",
+   "reasons": [],
+   "warnings": [
+    "loop seam x8.6 (hidden by the 1.5 s overlap)"
+   ]
+  },
+  {
+   "key": "amb.necropolis.bridge.wind",
+   "file": "audio/factory/PROCESSED/audio-cp035/AMB_BRIDGE_WIND_P01.wav",
+   "factory_qa": "TECH_PASS",
+   "factory_assets_jsonl": "TECH_PASS",
+   "license": "OWN_WORK_PROCEDURAL",
+   "channels": 2,
+   "sample_rate": 48000,
+   "bits": 24,
+   "duration_s": 18.2,
+   "peak_dbfs": -15.5,
+   "rms_dbfs": -30.1,
+   "seam_ratio": 45.8,
+   "sha256": "0170d1290ad6d132b0a3fd25fe9f78373610815d5c4d701869ff2b70894af004",
+   "verdict": "PASS",
+   "reasons": [],
+   "warnings": [
+    "loop seam x45.8 (hidden by the 1.5 s overlap)"
+   ]
+  },
+  {
+   "key": "amb.necropolis.bridge.chain",
+   "file": "audio/factory/PROCESSED/audio-cp035/AMB_BRIDGE_CHAIN_P01.wav",
+   "factory_qa": "TECH_PASS",
+   "factory_assets_jsonl": "TECH_PASS",
+   "license": "OWN_WORK_PROCEDURAL",
+   "channels": 2,
+   "sample_rate": 48000,
+   "bits": 24,
+   "duration_s": 18.2,
+   "peak_dbfs": -17.0,
+   "rms_dbfs": -35.0,
+   "seam_ratio": 3.7,
+   "sha256": "67b6512985ffbb30c2d7382f3a7069514b6970858b5f44d4b367e36d298105cf",
+   "verdict": "PASS",
+   "reasons": [],
+   "warnings": []
+  },
+  {
+   "key": "amb.necropolis.bridge.water",
+   "file": "audio/factory/PROCESSED/audio-cp035/AMB_BRIDGE_WATER_P01.wav",
+   "factory_qa": "TECH_PASS",
+   "factory_assets_jsonl": "TECH_PASS",
+   "license": "OWN_WORK_PROCEDURAL",
+   "channels": 2,
+   "sample_rate": 48000,
+   "bits": 24,
+   "duration_s": 18.2,
+   "peak_dbfs": -17.5,
+   "rms_dbfs": -31.6,
+   "seam_ratio": 41.9,
+   "sha256": "ec9eceac00dc487b4932bb16c205527b79298ba75aae08eda8f8ffe26c6a9320",
+   "verdict": "PASS",
+   "reasons": [],
+   "warnings": [
+    "loop seam x41.9 (hidden by the 1.5 s overlap)"
+   ]
+  }
+ ]
+}

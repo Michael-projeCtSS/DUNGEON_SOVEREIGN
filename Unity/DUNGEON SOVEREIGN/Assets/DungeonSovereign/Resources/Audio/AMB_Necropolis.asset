@@ -34,3 +34,6 @@ MonoBehaviour:
   - key: amb.necropolis.bridge.water
     clip: {fileID: 8300000, guid: 01ef3170c5eec0749b7cde0319077642, type: 3}
     volume: 0.75
+  - key: amb.necropolis.ritual
+    clip: {fileID: 8300000, guid: 65387e3205f140e1baf66002c3139a36, type: 3}
+    volume: 0.75

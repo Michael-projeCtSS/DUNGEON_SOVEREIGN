@@ -9,10 +9,11 @@ namespace DungeonSovereign.Audio.Ambience
     /// by their NecropolisWorld display name; gains are linear, before the Ambient bus.</summary>
     public static class AmbienceProfiles
     {
+        public const string Ritual = "amb.necropolis.ritual";
         public const string Throne = "amb.necropolis.throne";
         public const string HallWind = "amb.necropolis.hall.wind", HallDrip = "amb.necropolis.hall.drip", HallStone = "amb.necropolis.hall.stone";
         public const string BridgeWind = "amb.necropolis.bridge.wind", BridgeChain = "amb.necropolis.bridge.chain", BridgeWater = "amb.necropolis.bridge.water";
-        public static readonly string[] Keys = { Throne, HallWind, HallDrip, HallStone, BridgeWind, BridgeChain, BridgeWater };
+        public static readonly string[] Keys = { Throne, HallWind, HallDrip, HallStone, BridgeWind, BridgeChain, BridgeWater, Ritual };
 
         static readonly (string match, (string key, float gain)[] layers)[] Table =
         {
@@ -21,7 +22,7 @@ namespace DungeonSovereign.Audio.Ambience
             ("most",          new[] { (BridgeWind, 0.9f), (BridgeWater, 0.7f), (BridgeChain, 0.5f) }),
             ("ossuar",        new[] { (HallDrip, 0.8f), (HallStone, 0.6f), (HallWind, 0.25f) }),
             ("przedsion",     new[] { (HallDrip, 0.7f), (HallStone, 0.6f), (HallWind, 0.3f) }),
-            ("sanktu",        new[] { (HallDrip, 0.6f), (HallStone, 0.5f), (Throne, 0.3f) }),
+            ("sanktu",        new[] { (HallDrip, 0.6f), (HallStone, 0.5f), (Throne, 0.3f), (Ritual, 0.35f) }),
             ("hala",          new[] { (HallWind, 0.7f), (HallDrip, 0.6f), (HallStone, 0.5f) }),
             ("schody",        new[] { (HallWind, 0.6f), (HallDrip, 0.5f), (HallStone, 0.5f) }),
             ("brama",         new[] { (HallWind, 0.8f), (BridgeWind, 0.4f), (HallStone, 0.35f) }),
@@ -50,19 +51,24 @@ namespace DungeonSovereign.Audio.Ambience
         public float crossfade = 1.5f;
         readonly Dictionary<string, float> gains = new();
         public IReadOnlyDictionary<string, float> Gains => gains;
+        (string key, float gain)[] profile;
         public string Room { get; private set; }
 
         public void Step(string room, bool combat, float dt)
         {
-            Room = room;
+            if (profile == null || Room != room)
+            {
+                Room = room;
+                profile = AmbienceProfiles.For(room);
+            }
             float duck = combat ? Mathf.Pow(10f, combatDuckDb / 20f) : 1f;
-            var target = new Dictionary<string, float>();
-            foreach (var (k, g) in AmbienceProfiles.For(room)) target[k] = g * duck;
             float step = fadeSeconds <= 0 ? 1f : Mathf.Clamp01(dt / fadeSeconds);
             foreach (var k in AmbienceProfiles.Keys)
             {
                 gains.TryGetValue(k, out var g);
-                target.TryGetValue(k, out var t);
+                float t = 0f;
+                foreach (var entry in profile)
+                    if (entry.key == k) { t = entry.gain * duck; break; }
                 gains[k] = Mathf.MoveTowards(g, t, step);
             }
         }
