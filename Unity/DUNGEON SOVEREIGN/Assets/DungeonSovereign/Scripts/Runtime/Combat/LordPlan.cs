@@ -72,6 +72,7 @@ namespace DungeonSovereign.Combat
         public readonly Dictionary<string, List<string>> bossKits = new();
         /// <summary>In-fight policy: spend will automatically at boss health thresholds; false = only manual decisions.</summary>
         public bool autoWill = true;
+        public bool reserveFinalWill;
 
         public int Cost => extraUnits.Values.Sum() * 8 + eliteGroups.Count * 12 + armedTraps.Count * 10 + (featuredClass != null ? 15 : 0)
                          + (int)Math.Round(Math.Max(0f, lootGenerosity - 1f) * 40f) + will * 6 + (int)difficulty * 20;
@@ -88,7 +89,7 @@ namespace DungeonSovereign.Combat
         public LordPlan Clone()
         {
             var p = new LordPlan { id = id, name = name, souls = souls, will = will, lootGenerosity = lootGenerosity, featuredClass = featuredClass,
-                                   difficulty = difficulty, keyLevel = keyLevel, affix = affix, autoWill = autoWill };
+                                   difficulty = difficulty, keyLevel = keyLevel, affix = affix, autoWill = autoWill, reserveFinalWill = reserveFinalWill };
             foreach (var kv in extraUnits) p.extraUnits[kv.Key] = kv.Value;
             p.eliteGroups.UnionWith(eliteGroups); p.armedTraps.UnionWith(armedTraps);
             foreach (var kv in bossKits) p.bossKits[kv.Key] = new List<string>(kv.Value);

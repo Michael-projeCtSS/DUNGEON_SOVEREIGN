@@ -242,7 +242,13 @@ namespace DungeonSovereign.UI.Hud
                 parent.Add(b); lordButtons.Add(b);
             }
             autoButton = new SovButton("lord_auto", "V", "Auto", cls);
-            autoButton.clicked = () => { if (encounter) encounter.lordAuto = !encounter.lordAuto; };
+            autoButton.tooltip = "V — włącz lub wyłącz automat. Shift+V — zachowaj Wolę na bossa otwierającego koniec lochu. Ręczne rozkazy nadal działają.";
+            autoButton.clicked = () =>
+            {
+                if (!encounter) return;
+                encounter.reserveFinalWill = false;
+                encounter.lordAuto = !encounter.lordAuto;
+            };
             parent.Add(autoButton);
             if (layout == "B") return;
             pauseButton = new SovButton(null, "Spc", "Pauza", cls, "II");
@@ -268,7 +274,15 @@ namespace DungeonSovereign.UI.Hud
                     if (k.zKey.wasPressedThisFrame) lordButtons.ElementAtOrDefault(0)?.clicked?.Invoke();
                     if (k.xKey.wasPressedThisFrame) lordButtons.ElementAtOrDefault(1)?.clicked?.Invoke();
                     if (k.cKey.wasPressedThisFrame) lordButtons.ElementAtOrDefault(2)?.clicked?.Invoke();
-                    if (k.vKey.wasPressedThisFrame) autoButton?.clicked?.Invoke();
+                    if (k.vKey.wasPressedThisFrame)
+                    {
+                        if (encounter && (k.leftShiftKey.isPressed || k.rightShiftKey.isPressed))
+                        {
+                            encounter.lordAuto = true;
+                            encounter.reserveFinalWill = !encounter.reserveFinalWill;
+                        }
+                        else autoButton?.clicked?.Invoke();
+                    }
                 }
             }
             if (!Active) return;
@@ -366,7 +380,11 @@ namespace DungeonSovereign.UI.Hud
             int willMax = Mathf.Max(will, plan?.will ?? 3, 1);
             bool can = sim != null && sim.lordWill > 0 && sim.outcome == CombatOutcome.Running;
             foreach (var b in lordButtons) Sov.States(b, false, !can, false, can && model.boss != null && model.boss.Pct < 0.35f);
-            if (autoButton != null) Sov.States(autoButton, encounter && encounter.lordAuto);
+            if (autoButton != null)
+            {
+                Sov.States(autoButton, encounter && encounter.lordAuto);
+                autoButton.SetLabel(encounter && encounter.lordAuto && encounter.reserveFinalWill ? "Finał" : "Auto");
+            }
             if (pauseButton != null) Sov.States(pauseButton, Time.timeScale == 0);
             if (lordWill != null) { lordWill.SetValue((float)will / willMax); Ds.Set(lordWill.label, $"Wola {will} / {willMax}"); }
             if (lordPips != null)

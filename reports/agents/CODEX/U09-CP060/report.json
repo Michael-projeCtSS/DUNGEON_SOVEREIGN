@@ -1,0 +1,59 @@
+{
+  "schema": "ds-agent-report/1",
+  "agent": "CODEX",
+  "id": "U09-CP060",
+  "sprint": "U09",
+  "checkpoint": "CP060",
+  "date": "2026-12-18",
+  "updated_utc": "2026-12-18T22:48:54.498475+00:00",
+  "title": "Koniec wyprawy i 1000 par symulacji",
+  "goal": "Rozgrywka w nekropolii i jakość postaci",
+  "branch": "codex/u09-engineering-060",
+  "commits": [
+    "d2c8cd1"
+  ],
+  "current_task": {
+    "title": "Koniec wyprawy i 1000 par symulacji",
+    "state": "PARTIAL",
+    "nodes": [
+      "COM-02"
+    ]
+  },
+  "done": [
+    "Rozgrywka • po ostatniej porażce drużyna nie otrzymuje kolejnego rozkazu marszu. Odwrót ma osobny wynik. Powrót po wcześniejszej porażce wymaga dotarcia przed walką.",
+    "Symulacja • Normal, balanced, bez areny. 98/100 i 985/1000 ukończonych przy obu ustawieniach Auto. 3000 interwencji na Panu Kości, 0 na Królu. Średnio +1,76 s z Auto.",
+    "Grafika 3D • 20 siatek pięciu postaci. 88 krawędzi Borina współdzielonych przez ponad dwa trójkąty. Siatki bez zmian.",
+    "Animacja • 86 ze 140 wcześniejszych próbek przekracza roboczą granicę 5 cm pod podłogą. Do oceny w ruchu.",
+    "QA • skompilowano próbę 5/20/40 portretów. Brak pomiaru FPS."
+  ],
+  "tests": [
+    {
+      "name": "Roslyn z definicjami Unity, Runtime i dwa zestawy testów",
+      "result": "PASS"
+    },
+    {
+      "name": "Reguły powrotu Mono 8/8, analizatory 7/7",
+      "result": "PASS"
+    },
+    {
+      "name": "Zasięg stóp CP059",
+      "result": "FAIL"
+    },
+    {
+      "name": "Nowy Play Mode i build",
+      "result": "NOT RUN"
+    }
+  ],
+  "issues": [
+    "Blokada Claude w main. Symulacja bez przestrzeni i z katalogiem w pamięci. Brak podstaw do zmiany balansu."
+  ],
+  "next": [
+    "Sprawdzić zachowanie Woli na finał. Porównać w Play Mode."
+  ],
+  "status": {
+    "technical": "PARTIAL",
+    "art": "NOT APPLICABLE"
+  },
+  "coordination": "Osobny worktree. CP059 Claude pozostaje w main. Integracja wstrzymana do testów w edytorze.",
+  "cost": "0 PLN dodatkowych API. Tokeny NOT AVAILABLE. Meshy 0 kredytów, saldo NOT AVAILABLE."
+}

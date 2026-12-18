@@ -235,6 +235,12 @@ namespace DungeonSovereign.Combat
         /// <summary>Experience tier of a fight (PartyExpedition.Finish): bosses 3, every other fight 2 (calibrated rule).</summary>
         public static int Tier(ProgressionNode n) => IsBoss(n) ? 3 : 2;
 
+        // Respect authored end conditions. No assumptions about localized names or node order.
+        public static bool UnlocksFinale(DungeonLayout layout, ProgressionNode node) =>
+            IsBoss(node) && layout.progression.nodes.Any(end => end.kind == NodeKind.End &&
+                end.unlock != null && (end.unlock.kind == ConditionKind.NodeDone ||
+                end.unlock.kind == ConditionKind.AnyNodeDone) && end.unlock.ids.Contains(node.id));
+
         static readonly float[] LordThresholds = { 0.8f, 0.5f, 0.25f };
 
         /// <summary>The Lord's automatic will: at 80/50/25% of the boss's health, Reinforce, then Trap, then Empower; a
@@ -264,7 +270,8 @@ namespace DungeonSovereign.Combat
                         sim.UseArena(ArenaGrid.Open(UnityEngine.Vector2.zero, boss ? 20f : 15f, 0.5f,
                             new[] { (new UnityEngine.Vector2(-7f, 2f), 1.4f), (new UnityEngine.Vector2(7f, 2f), 1.4f) }),
                             new UnityEngine.Vector2(0, -12), new UnityEngine.Vector2(0, 5));
-                    int used = 0; bool lord = ex.plan != null && ex.plan.autoWill;
+                    int used = 0; bool lord = ex.plan != null && ex.plan.autoWill &&
+                        (!ex.plan.reserveFinalWill || UnlocksFinale(l, n));
                     while (sim.outcome == CombatOutcome.Running)
                     {
                         sim.Step();

@@ -26,6 +26,7 @@ static class Batch
         {
             var plan = LordPlan.Preset("balanced");
             plan.autoWill = bool.Parse(args[2]);
+            plan.reserveFinalWill = bool.Parse(args[3]);
             var ex = new PartyExpedition(catalog, (ulong)seed, plan);
             int will = ex.lordWill;
             var result = ExpeditionRunner.Run(ex, layout, spatial:false, keepSims:true);

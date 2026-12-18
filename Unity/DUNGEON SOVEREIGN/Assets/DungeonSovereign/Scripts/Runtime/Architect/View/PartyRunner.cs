@@ -233,6 +233,7 @@ namespace DungeonSovereign.Architect.View
         {
             bool boss = ExpeditionRunner.IsBoss(next);
             int tier = ExpeditionRunner.Tier(next);
+            encounter.finalEncounter = ExpeditionRunner.UnlocksFinale(layout, next);
             lastFightWon = false;
             for (int attempt = 1; attempt <= PartyState.maxAttempts; attempt++)
             {
@@ -435,6 +436,7 @@ namespace DungeonSovereign.Architect.View
                 if (!encounter) encounter = GetComponent<EncounterView>() ?? gameObject.AddComponent<EncounterView>();
                 encounter.expedition = PartyState;
                 encounter.lordAuto = plan.autoWill;
+                encounter.reserveFinalWill = plan.reserveFinalWill;
                 encounter.feed.Clear();
                 // the tank starts without helmet and pauldrons: loot shows the gear change on the modular hero
                 var outfit = heroes.Count > 0 ? heroes[0].GetComponentInChildren<ModularOutfit>() : null;

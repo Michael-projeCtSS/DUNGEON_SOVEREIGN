@@ -26,3 +26,9 @@ python tools/simulation/run_batch.py 100 1000 --no-auto-will
 Przełącznik ustawia wyłącznie LordPlan.autoWill na false. Pliki trafiają do podkatalogu no_auto_will w katalogu wyników. Obie grupy zachowują ten sam plan balanced i budżet początkowy.
 
 W 1000 parach włączenie automatycznych interwencji zwiększyło średni czas wyprawy z 402,36 s do 404,13 s. Różnica liczona z czasów zaokrąglonych do 0,1 s wyniosła średnio 1,76 s. Dla 990 ziaren wyprawa trwała dłużej, dla 5 krócej, a dla 5 tyle samo. Wszystkie 3000 interwencji przypadło na Pana Kości. Tylko jego walki różniły się w danych CSV. Liczba zdarzeń leczenia różniła się dla 934 ziaren, uników dla 898, przerwań dla 589. Wyniki 4367 walk i wszystkie pola 5000 rekordów bohaterów były jednakowe w obu grupach.
+
+## CP061 · Rezerwa Woli
+
+`python tools/simulation/run_batch.py 100 1000 --reserve-final` wykonuje trzeci wariant. Po uruchomieniu wszystkich trzech serii użyj `python tools/simulation/compare.py`. W tabeli par WW oznacza dwa ukończenia, WL ukończenie tylko w domyślnym Auto, LW tylko przy rezerwie, LL dwie porażki. Czas wyprawy dolicza 20 s na podejście i odpoczynek za każdą walkę.
+
+W HUD Sovereign skrót Shift+V przełącza między Auto a Finałem. Klawisz V przełącza zwykłe Auto. Finał dopuszcza automat u bossa wymaganego bezpośrednio przez zakończenie. W układach bez takiego bossa automat zachowa Wolę do ręcznego użycia. Interwencje ręczne pozostają dostępne.

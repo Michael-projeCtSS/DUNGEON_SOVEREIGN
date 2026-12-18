@@ -16,10 +16,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('counts', nargs='+', type=int)
     parser.add_argument('--out', type=Path, default=HERE / 'results')
-    parser.add_argument('--no-auto-will', action='store_true')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--no-auto-will', action='store_true')
+    group.add_argument('--reserve-final', action='store_true')
     args = parser.parse_args()
     if args.no_auto_will:
         args.out /= 'no_auto_will'
+    if args.reserve_final:
+        args.out /= 'reserve_final'
     if min(args.counts) < 1:
         parser.error('counts must be positive')
     sources = [*HERE.glob('*.cs'), R/'Characters/DeterministicRandom.cs',
@@ -35,7 +39,7 @@ def main():
                         *('-r:'+str(p) for p in refs), *sources], check=True)
         args.out.mkdir(exist_ok=True, parents=True)
         for count in args.counts:
-            subprocess.run([MONO/'bin/mono.exe', exe, str(count), args.out, str(not args.no_auto_will)],
+            subprocess.run([MONO/'bin/mono.exe', exe, str(count), args.out, str(not args.no_auto_will), str(args.reserve_final)],
                            env=dict(os.environ, MONO_PATH=str(MANAGED)), check=True)
 
 

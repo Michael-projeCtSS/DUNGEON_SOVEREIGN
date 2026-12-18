@@ -21,6 +21,7 @@ namespace DungeonSovereign.Architect.View
         public bool showHud = true;
         [Tooltip("Demo policy: the lord spends will at boss health thresholds (the player can also press the buttons).")]
         public bool lordAuto = true;
+        [System.NonSerialized] public bool reserveFinalWill, finalEncounter;
         public float heroSpeed = 4.5f, enemySpeed = 3.2f;
         [Header("CP027 detailed level")]
         [Tooltip("Play fights on the detailed (spatial) simulation level: positions, ranges, sight and areas come from the sim.")]
@@ -83,7 +84,7 @@ namespace DungeonSovereign.Architect.View
                     sim.Step(); acc -= CombatSim.Dt;
                     if (spatial) foreach (var a in actors.Values) a.cur = a.c.pos;
                 }
-                if (lordAuto) LordPolicy();
+                if (lordAuto && (!reserveFinalWill || finalEncounter)) LordPolicy();
                 foreach (var c in sim.all) if (!actors.ContainsKey(c.id)) { var a = Register(c, spawnAdd?.Invoke(c)); a.prev = a.cur = c.pos; if (spatial && a.t) a.t.position = World(c.pos); }
                 if (spatial) { SpatialMove(acc / CombatSim.Dt); DrawAreas(); } else Move();
                 yield return null;
